@@ -1,0 +1,2586 @@
+[
+ {
+  "id": "D8-AUTOCAD-CENSUS-0210",
+  "test": "extra::FamCensusFortyOneAutocad0210",
+  "key": "AUTOCOMPLETEDELAY",
+  "what": "waiting time before the command completion list shows",
+  "kind": "real",
+  "statement": "Dino 8 holds the setting AUTOCOMPLETEDELAY (waiting time before the command completion list shows) in its typed settings model (kernel census41_settings.h): declared as a plain decimal number from 0 to 10 (at most 15 digits before and after the point) with the default 0.3; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the AUTOCOMPLETEDELAY setting does to the rest of the program (waiting time before the command completion list shows), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting AUTOCOMPLETEDELAY is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "11 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 47,
+  "corpus": "tables of 47 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9501",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9501; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0238",
+  "test": "extra::FamCensusFortyOneAutocad0238",
+  "key": "CLIPROMPTUPDATELINES",
+  "what": "number of lines shown when the prompt refreshes",
+  "kind": "int",
+  "statement": "Dino 8 holds the setting CLIPROMPTUPDATELINES (number of lines shown when the prompt refreshes) in its typed settings model (kernel census41_settings.h): declared as a whole number from 1 to 50 (at most 15 digits) with the default 3; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the CLIPROMPTUPDATELINES setting does to the rest of the program (number of lines shown when the prompt refreshes), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting CLIPROMPTUPDATELINES is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "7 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "15 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 40,
+  "corpus": "tables of 40 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9502",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9502; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0242",
+  "test": "extra::FamCensusFortyOneAutocad0242",
+  "key": "CMDINPUTHISTORYMAX",
+  "what": "most entries kept in the command input history",
+  "kind": "int",
+  "statement": "Dino 8 holds the setting CMDINPUTHISTORYMAX (most entries kept in the command input history) in its typed settings model (kernel census41_settings.h): declared as a whole number from 0 to 200 (at most 15 digits) with the default 20; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the CMDINPUTHISTORYMAX setting does to the rest of the program (most entries kept in the command input history), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting CMDINPUTHISTORYMAX is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "8 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "14 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 40,
+  "corpus": "tables of 40 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9503",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9503; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0275",
+  "test": "extra::FamCensusFortyOneAutocad0275",
+  "key": "DIMALTTD",
+  "what": "decimal places of the alternate tolerance",
+  "kind": "int",
+  "statement": "Dino 8 holds the setting DIMALTTD (decimal places of the alternate tolerance) in its typed settings model (kernel census41_settings.h): declared as a whole number from 0 to 8 (at most 15 digits) with the default 2; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the DIMALTTD setting does to the rest of the program (decimal places of the alternate tolerance), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting DIMALTTD is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "8 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "14 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 40,
+  "corpus": "tables of 40 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9504",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9504; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0279",
+  "test": "extra::FamCensusFortyOneAutocad0279",
+  "key": "DIMANNO",
+  "what": "whether the dimension style scales with the annotation scale",
+  "kind": "bool",
+  "statement": "Dino 8 holds the setting DIMANNO (whether the dimension style scales with the annotation scale) in its typed settings model (kernel census41_settings.h): declared as a yes or no setting (true, false, 1 or 0) with the default false; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the DIMANNO setting does to the rest of the program (whether the dimension style scales with the annotation scale), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting DIMANNO is declared with its kind, default and two values"
+   },
+   {
+    "id": "c2",
+    "text": "4 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "9 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 3 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 30,
+  "corpus": "tables of 30 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9505",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9505; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0283",
+  "test": "extra::FamCensusFortyOneAutocad0283",
+  "key": "DIMATFIT",
+  "what": "where text and arrows go when there is too little room",
+  "kind": "enum",
+  "statement": "Dino 8 holds the setting DIMATFIT (where text and arrows go when there is too little room) in its typed settings model (kernel census41_settings.h): declared as one of the names text_and_arrows, arrows_first, text_first, best_fit with the default best_fit; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the DIMATFIT setting does to the rest of the program (where text and arrows go when there is too little room), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting DIMATFIT is declared with its kind, default and names"
+   },
+   {
+    "id": "c2",
+    "text": "4 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "10 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 32,
+  "corpus": "tables of 32 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9506",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9506; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0285",
+  "test": "extra::FamCensusFortyOneAutocad0285",
+  "key": "DIMAZIN",
+  "what": "which zeros of angular dimension values are dropped",
+  "kind": "enum",
+  "statement": "Dino 8 holds the setting DIMAZIN (which zeros of angular dimension values are dropped) in its typed settings model (kernel census41_settings.h): declared as one of the names keep_all, drop_leading, drop_trailing, drop_both with the default keep_all; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the DIMAZIN setting does to the rest of the program (which zeros of angular dimension values are dropped), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting DIMAZIN is declared with its kind, default and names"
+   },
+   {
+    "id": "c2",
+    "text": "4 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "10 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 32,
+  "corpus": "tables of 32 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9507",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9507; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0298",
+  "test": "extra::FamCensusFortyOneAutocad0298",
+  "key": "DIMJOGANG",
+  "what": "angle of the jog of a radius dimension",
+  "kind": "real",
+  "statement": "Dino 8 holds the setting DIMJOGANG (angle of the jog of a radius dimension) in its typed settings model (kernel census41_settings.h): declared as a plain decimal number from 5 to 90 (at most 15 digits before and after the point) with the default 45; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the DIMJOGANG setting does to the rest of the program (angle of the jog of a radius dimension), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting DIMJOGANG is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "9 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 45,
+  "corpus": "tables of 45 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9508",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9508; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0308",
+  "test": "extra::FamCensusFortyOneAutocad0308",
+  "key": "DIMSD1",
+  "what": "whether the first dimension line half is hidden",
+  "kind": "bool",
+  "statement": "Dino 8 holds the setting DIMSD1 (whether the first dimension line half is hidden) in its typed settings model (kernel census41_settings.h): declared as a yes or no setting (true, false, 1 or 0) with the default false; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the DIMSD1 setting does to the rest of the program (whether the first dimension line half is hidden), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting DIMSD1 is declared with its kind, default and two values"
+   },
+   {
+    "id": "c2",
+    "text": "4 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "9 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 3 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 30,
+  "corpus": "tables of 30 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9509",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9509; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0309",
+  "test": "extra::FamCensusFortyOneAutocad0309",
+  "key": "DIMSD2",
+  "what": "whether the second dimension line half is hidden",
+  "kind": "bool",
+  "statement": "Dino 8 holds the setting DIMSD2 (whether the second dimension line half is hidden) in its typed settings model (kernel census41_settings.h): declared as a yes or no setting (true, false, 1 or 0) with the default false; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the DIMSD2 setting does to the rest of the program (whether the second dimension line half is hidden), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting DIMSD2 is declared with its kind, default and two values"
+   },
+   {
+    "id": "c2",
+    "text": "4 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "9 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 3 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 30,
+  "corpus": "tables of 30 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9510",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9510; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0310",
+  "test": "extra::FamCensusFortyOneAutocad0310",
+  "key": "DIMSE1",
+  "what": "whether the first extension line is hidden",
+  "kind": "bool",
+  "statement": "Dino 8 holds the setting DIMSE1 (whether the first extension line is hidden) in its typed settings model (kernel census41_settings.h): declared as a yes or no setting (true, false, 1 or 0) with the default false; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the DIMSE1 setting does to the rest of the program (whether the first extension line is hidden), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting DIMSE1 is declared with its kind, default and two values"
+   },
+   {
+    "id": "c2",
+    "text": "4 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "9 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 3 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 30,
+  "corpus": "tables of 30 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9511",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9511; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0311",
+  "test": "extra::FamCensusFortyOneAutocad0311",
+  "key": "DIMSE2",
+  "what": "whether the second extension line is hidden",
+  "kind": "bool",
+  "statement": "Dino 8 holds the setting DIMSE2 (whether the second extension line is hidden) in its typed settings model (kernel census41_settings.h): declared as a yes or no setting (true, false, 1 or 0) with the default false; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the DIMSE2 setting does to the rest of the program (whether the second extension line is hidden), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting DIMSE2 is declared with its kind, default and two values"
+   },
+   {
+    "id": "c2",
+    "text": "4 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "9 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 3 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 30,
+  "corpus": "tables of 30 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9512",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9512; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0316",
+  "test": "extra::FamCensusFortyOneAutocad0316",
+  "key": "DIMTIX",
+  "what": "whether text is forced between the extension lines",
+  "kind": "bool",
+  "statement": "Dino 8 holds the setting DIMTIX (whether text is forced between the extension lines) in its typed settings model (kernel census41_settings.h): declared as a yes or no setting (true, false, 1 or 0) with the default false; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the DIMTIX setting does to the rest of the program (whether text is forced between the extension lines), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting DIMTIX is declared with its kind, default and two values"
+   },
+   {
+    "id": "c2",
+    "text": "4 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "9 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 3 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 30,
+  "corpus": "tables of 30 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9513",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9513; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0318",
+  "test": "extra::FamCensusFortyOneAutocad0318",
+  "key": "DIMTOLJ",
+  "what": "vertical justification of tolerance values",
+  "kind": "enum",
+  "statement": "Dino 8 holds the setting DIMTOLJ (vertical justification of tolerance values) in its typed settings model (kernel census41_settings.h): declared as one of the names bottom, middle, top with the default middle; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the DIMTOLJ setting does to the rest of the program (vertical justification of tolerance values), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting DIMTOLJ is declared with its kind, default and names"
+   },
+   {
+    "id": "c2",
+    "text": "3 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "10 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 31,
+  "corpus": "tables of 31 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9514",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9514; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0319",
+  "test": "extra::FamCensusFortyOneAutocad0319",
+  "key": "DIMTSZ",
+  "what": "size of the oblique tick strokes",
+  "kind": "real",
+  "statement": "Dino 8 holds the setting DIMTSZ (size of the oblique tick strokes) in its typed settings model (kernel census41_settings.h): declared as a plain decimal number from 0 to 100 (at most 15 digits before and after the point) with the default 0; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the DIMTSZ setting does to the rest of the program (size of the oblique tick strokes), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting DIMTSZ is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "11 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 47,
+  "corpus": "tables of 47 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9515",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9515; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0320",
+  "test": "extra::FamCensusFortyOneAutocad0320",
+  "key": "DIMTVP",
+  "what": "vertical offset of the dimension text",
+  "kind": "real",
+  "statement": "Dino 8 holds the setting DIMTVP (vertical offset of the dimension text) in its typed settings model (kernel census41_settings.h): declared as a plain decimal number from -10 to 10 (at most 15 digits before and after the point) with the default 0; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the DIMTVP setting does to the rest of the program (vertical offset of the dimension text), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting DIMTVP is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "11 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 47,
+  "corpus": "tables of 47 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9516",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9516; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0322",
+  "test": "extra::FamCensusFortyOneAutocad0322",
+  "key": "DIMTXTDIRECTION",
+  "what": "reading direction of the dimension text",
+  "kind": "enum",
+  "statement": "Dino 8 holds the setting DIMTXTDIRECTION (reading direction of the dimension text) in its typed settings model (kernel census41_settings.h): declared as one of the names left_to_right, right_to_left with the default left_to_right; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the DIMTXTDIRECTION setting does to the rest of the program (reading direction of the dimension text), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting DIMTXTDIRECTION is declared with its kind, default and names"
+   },
+   {
+    "id": "c2",
+    "text": "2 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "10 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 3 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 29,
+  "corpus": "tables of 29 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9517",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9517; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0286",
+  "test": "extra::FamCensusFortyOneAutocad0286",
+  "key": "DIMBLK",
+  "what": "name of the arrowhead block",
+  "kind": "text",
+  "statement": "Dino 8 holds the setting DIMBLK (name of the arrowhead block) in its typed settings model (kernel census41_settings.h): declared as a text of 1 to 31 characters without control characters with the default arrow; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the DIMBLK setting does to the rest of the program (name of the arrowhead block), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting DIMBLK is declared with its kind, default and limit"
+   },
+   {
+    "id": "c2",
+    "text": "6 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "8 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 32,
+  "corpus": "tables of 32 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9518",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9518; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0321",
+  "test": "extra::FamCensusFortyOneAutocad0321",
+  "key": "DIMTXSTY",
+  "what": "name of the text style of the dimension text",
+  "kind": "text",
+  "statement": "Dino 8 holds the setting DIMTXSTY (name of the text style of the dimension text) in its typed settings model (kernel census41_settings.h): declared as a text of 1 to 31 characters without control characters with the default standard; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the DIMTXSTY setting does to the rest of the program (name of the text style of the dimension text), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting DIMTXSTY is declared with its kind, default and limit"
+   },
+   {
+    "id": "c2",
+    "text": "6 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "8 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 32,
+  "corpus": "tables of 32 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9519",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9519; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0392",
+  "test": "extra::FamCensusFortyOneAutocad0392",
+  "key": "HPBOUNDRETAIN",
+  "what": "whether boundary objects are kept for new hatches",
+  "kind": "bool",
+  "statement": "Dino 8 holds the setting HPBOUNDRETAIN (whether boundary objects are kept for new hatches) in its typed settings model (kernel census41_settings.h): declared as a yes or no setting (true, false, 1 or 0) with the default false; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the HPBOUNDRETAIN setting does to the rest of the program (whether boundary objects are kept for new hatches), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting HPBOUNDRETAIN is declared with its kind, default and two values"
+   },
+   {
+    "id": "c2",
+    "text": "4 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "9 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 3 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 30,
+  "corpus": "tables of 30 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9520",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9520; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0399",
+  "test": "extra::FamCensusFortyOneAutocad0399",
+  "key": "HPSPACE",
+  "what": "spacing of the lines of a user-defined hatch",
+  "kind": "real",
+  "statement": "Dino 8 holds the setting HPSPACE (spacing of the lines of a user-defined hatch) in its typed settings model (kernel census41_settings.h): declared as a plain decimal number from 0.001 to 1000 (at most 15 digits before and after the point) with the default 1; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the HPSPACE setting does to the rest of the program (spacing of the lines of a user-defined hatch), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting HPSPACE is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "9 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 45,
+  "corpus": "tables of 45 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9521",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9521; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0394",
+  "test": "extra::FamCensusFortyOneAutocad0394",
+  "key": "HPISLANDDETECTION",
+  "what": "the island detection style of hatching",
+  "kind": "enum",
+  "statement": "Dino 8 holds the setting HPISLANDDETECTION (the island detection style of hatching) in its typed settings model (kernel census41_settings.h): declared as one of the names normal, outer, ignore with the default normal; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the HPISLANDDETECTION setting does to the rest of the program (the island detection style of hatching), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting HPISLANDDETECTION is declared with its kind, default and names"
+   },
+   {
+    "id": "c2",
+    "text": "3 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "10 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 31,
+  "corpus": "tables of 31 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9522",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9522; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0422",
+  "test": "extra::FamCensusFortyOneAutocad0422",
+  "key": "LISPINIT",
+  "what": "whether script variables persist between drawings",
+  "kind": "bool",
+  "statement": "Dino 8 holds the setting LISPINIT (whether script variables persist between drawings) in its typed settings model (kernel census41_settings.h): declared as a yes or no setting (true, false, 1 or 0) with the default true; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the LISPINIT setting does to the rest of the program (whether script variables persist between drawings), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting LISPINIT is declared with its kind, default and two values"
+   },
+   {
+    "id": "c2",
+    "text": "4 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "9 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 3 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 30,
+  "corpus": "tables of 30 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9523",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9523; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0472",
+  "test": "extra::FamCensusFortyOneAutocad0472",
+  "key": "PALETTEOPAQUE",
+  "what": "opacity of the palettes in percent",
+  "kind": "int",
+  "statement": "Dino 8 holds the setting PALETTEOPAQUE (opacity of the palettes in percent) in its typed settings model (kernel census41_settings.h): declared as a whole number from 0 to 100 (at most 15 digits) with the default 100; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the PALETTEOPAQUE setting does to the rest of the program (opacity of the palettes in percent), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting PALETTEOPAQUE is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "8 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "14 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 40,
+  "corpus": "tables of 40 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9524",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9524; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0482",
+  "test": "extra::FamCensusFortyOneAutocad0482",
+  "key": "PLOTTRANSPARENCYOVERRIDE",
+  "what": "whether the transparency of objects is plotted",
+  "kind": "enum",
+  "statement": "Dino 8 holds the setting PLOTTRANSPARENCYOVERRIDE (whether the transparency of objects is plotted) in its typed settings model (kernel census41_settings.h): declared as one of the names object_value, always_plot, never_plot with the default object_value; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the PLOTTRANSPARENCYOVERRIDE setting does to the rest of the program (whether the transparency of objects is plotted), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting PLOTTRANSPARENCYOVERRIDE is declared with its kind, default and names"
+   },
+   {
+    "id": "c2",
+    "text": "3 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "10 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 31,
+  "corpus": "tables of 31 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9525",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9525; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0511",
+  "test": "extra::FamCensusFortyOneAutocad0511",
+  "key": "RIBBONDOCKEDHEIGHT",
+  "what": "height of the docked horizontal ribbon",
+  "kind": "int",
+  "statement": "Dino 8 holds the setting RIBBONDOCKEDHEIGHT (height of the docked horizontal ribbon) in its typed settings model (kernel census41_settings.h): declared as a whole number from 100 to 1000 (at most 15 digits) with the default 200; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the RIBBONDOCKEDHEIGHT setting does to the rest of the program (height of the docked horizontal ribbon), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting RIBBONDOCKEDHEIGHT is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "7 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "15 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 40,
+  "corpus": "tables of 40 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9526",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9526; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0568",
+  "test": "extra::FamCensusFortyOneAutocad0568",
+  "key": "TOOLTIPTRANSPARENCY",
+  "what": "transparency of the tooltips in percent",
+  "kind": "int",
+  "statement": "Dino 8 holds the setting TOOLTIPTRANSPARENCY (transparency of the tooltips in percent) in its typed settings model (kernel census41_settings.h): declared as a whole number from 0 to 100 (at most 15 digits) with the default 0; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the TOOLTIPTRANSPARENCY setting does to the rest of the program (transparency of the tooltips in percent), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting TOOLTIPTRANSPARENCY is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "8 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "14 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 40,
+  "corpus": "tables of 40 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9527",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9527; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0578",
+  "test": "extra::FamCensusFortyOneAutocad0578",
+  "key": "TSPACEFAC",
+  "what": "line spacing factor of text",
+  "kind": "real",
+  "statement": "Dino 8 holds the setting TSPACEFAC (line spacing factor of text) in its typed settings model (kernel census41_settings.h): declared as a plain decimal number from 0.25 to 4 (at most 15 digits before and after the point) with the default 1; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the TSPACEFAC setting does to the rest of the program (line spacing factor of text), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting TSPACEFAC is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "9 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 45,
+  "corpus": "tables of 45 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9528",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9528; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0579",
+  "test": "extra::FamCensusFortyOneAutocad0579",
+  "key": "TSPACETYPE",
+  "what": "line spacing type of multiline text",
+  "kind": "enum",
+  "statement": "Dino 8 holds the setting TSPACETYPE (line spacing type of multiline text) in its typed settings model (kernel census41_settings.h): declared as one of the names at_least, exactly with the default at_least; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the TSPACETYPE setting does to the rest of the program (line spacing type of multiline text), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting TSPACETYPE is declared with its kind, default and names"
+   },
+   {
+    "id": "c2",
+    "text": "2 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "10 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 3 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 29,
+  "corpus": "tables of 29 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9529",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9529; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0580",
+  "test": "extra::FamCensusFortyOneAutocad0580",
+  "key": "TSTACKALIGN",
+  "what": "vertical alignment of stacked text",
+  "kind": "enum",
+  "statement": "Dino 8 holds the setting TSTACKALIGN (vertical alignment of stacked text) in its typed settings model (kernel census41_settings.h): declared as one of the names bottom, centre, top with the default centre; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the TSTACKALIGN setting does to the rest of the program (vertical alignment of stacked text), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting TSTACKALIGN is declared with its kind, default and names"
+   },
+   {
+    "id": "c2",
+    "text": "3 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "10 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 31,
+  "corpus": "tables of 31 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9530",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9530; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0636",
+  "test": "extra::FamCensusFortyOneAutocad0636",
+  "key": "WSCURRENT",
+  "what": "name of the current workspace",
+  "kind": "text",
+  "statement": "Dino 8 holds the setting WSCURRENT (name of the current workspace) in its typed settings model (kernel census41_settings.h): declared as a text of 1 to 63 characters without control characters with the default drafting; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the WSCURRENT setting does to the rest of the program (name of the current workspace), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting WSCURRENT is declared with its kind, default and limit"
+   },
+   {
+    "id": "c2",
+    "text": "6 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "8 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 32,
+  "corpus": "tables of 32 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9531",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9531; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-1000",
+  "test": "extra::FamCensusFortyOneAutocad1000",
+  "key": "suppress_dimension_line_1",
+  "what": "whether the first dimension line half is suppressed",
+  "kind": "bool",
+  "statement": "Dino 8 holds the setting suppress_dimension_line_1 (whether the first dimension line half is suppressed) in its typed settings model (kernel census41_settings.h): declared as a yes or no setting (true, false, 1 or 0) with the default false; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the suppress_dimension_line_1 setting does to the rest of the program (whether the first dimension line half is suppressed), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting suppress_dimension_line_1 is declared with its kind, default and two values"
+   },
+   {
+    "id": "c2",
+    "text": "4 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "9 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 3 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 30,
+  "corpus": "tables of 30 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9532",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9532; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-1017",
+  "test": "extra::FamCensusFortyOneAutocad1017",
+  "key": "round_off",
+  "what": "rounding increment of dimension values",
+  "kind": "real",
+  "statement": "Dino 8 holds the setting round_off (rounding increment of dimension values) in its typed settings model (kernel census41_settings.h): declared as a plain decimal number from 0 to 1000 (at most 15 digits before and after the point) with the default 0; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats; the value is rounded to the nearest multiple of an increment by a closed-form helper (a half goes away from zero). What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the round_off setting does to the rest of the program (rounding increment of dimension values), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting round_off is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "11 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   },
+   {
+    "id": "c7",
+    "text": "the value rounded to the nearest multiple of the increment (a half goes away from zero), an increment not above 0 leaves the value as it is"
+   }
+  ],
+  "cases": 67,
+  "corpus": "tables of 67 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 7 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9533",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9533; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-1013",
+  "test": "extra::FamCensusFortyOneAutocad1013",
+  "key": "overall_scale",
+  "what": "manual overall scale factor of a dimension style",
+  "kind": "real",
+  "statement": "Dino 8 holds the setting overall_scale (manual overall scale factor of a dimension style) in its typed settings model (kernel census41_settings.h): declared as a plain decimal number from 0.0001 to 10000 (at most 15 digits before and after the point) with the default 1; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the overall_scale setting does to the rest of the program (manual overall scale factor of a dimension style), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting overall_scale is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "9 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 45,
+  "corpus": "tables of 45 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9534",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9534; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-1011",
+  "test": "extra::FamCensusFortyOneAutocad1011",
+  "key": "offset_from_dim_line",
+  "what": "gap between the text and the dimension line",
+  "kind": "real",
+  "statement": "Dino 8 holds the setting offset_from_dim_line (gap between the text and the dimension line) in its typed settings model (kernel census41_settings.h): declared as a plain decimal number from 0 to 100 (at most 15 digits before and after the point) with the default 0.625; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the offset_from_dim_line setting does to the rest of the program (gap between the text and the dimension line), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting offset_from_dim_line is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "11 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 47,
+  "corpus": "tables of 47 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9535",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9535; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-1010",
+  "test": "extra::FamCensusFortyOneAutocad1010",
+  "key": "fraction_height_scale",
+  "what": "scale of the fraction text against the text height",
+  "kind": "real",
+  "statement": "Dino 8 holds the setting fraction_height_scale (scale of the fraction text against the text height) in its typed settings model (kernel census41_settings.h): declared as a plain decimal number from 0.1 to 10 (at most 15 digits before and after the point) with the default 1; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the fraction_height_scale setting does to the rest of the program (scale of the fraction text against the text height), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting fraction_height_scale is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "9 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 45,
+  "corpus": "tables of 45 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9536",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9536; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0059",
+  "test": "extra::FamCensusFortyOneArchicad0059",
+  "key": "wall_structure",
+  "what": "construction type of a wall",
+  "kind": "enum",
+  "statement": "Dino 8 holds the setting wall_structure (construction type of a wall) in its typed settings model (kernel census41_settings.h): declared as one of the names basic, composite, complex with the default basic; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the wall_structure setting does to the rest of the program (construction type of a wall), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting wall_structure is declared with its kind, default and names"
+   },
+   {
+    "id": "c2",
+    "text": "3 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "10 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 31,
+  "corpus": "tables of 31 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9537",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9537; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0060",
+  "test": "extra::FamCensusFortyOneArchicad0060",
+  "key": "wall_height",
+  "what": "vertical extent of a wall",
+  "kind": "real",
+  "statement": "Dino 8 holds the setting wall_height (vertical extent of a wall) in its typed settings model (kernel census41_settings.h): declared as a plain decimal number from 0.01 to 1000 (at most 15 digits before and after the point) with the default 3; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the wall_height setting does to the rest of the program (vertical extent of a wall), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting wall_height is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "9 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 45,
+  "corpus": "tables of 45 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9538",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9538; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0061",
+  "test": "extra::FamCensusFortyOneArchicad0061",
+  "key": "wall_thickness",
+  "what": "width of a wall",
+  "kind": "real",
+  "statement": "Dino 8 holds the setting wall_thickness (width of a wall) in its typed settings model (kernel census41_settings.h): declared as a plain decimal number from 0.001 to 100 (at most 15 digits before and after the point) with the default 0.2; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the wall_thickness setting does to the rest of the program (width of a wall), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting wall_thickness is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "9 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 45,
+  "corpus": "tables of 45 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9539",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9539; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0063",
+  "test": "extra::FamCensusFortyOneArchicad0063",
+  "key": "reference_line_offset",
+  "what": "offset of a wall from its drawn line",
+  "kind": "real",
+  "statement": "Dino 8 holds the setting reference_line_offset (offset of a wall from its drawn line) in its typed settings model (kernel census41_settings.h): declared as a plain decimal number from -100 to 100 (at most 15 digits before and after the point) with the default 0; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the reference_line_offset setting does to the rest of the program (offset of a wall from its drawn line), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting reference_line_offset is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "11 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 47,
+  "corpus": "tables of 47 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9540",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9540; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0079",
+  "test": "extra::FamCensusFortyOneArchicad0079",
+  "key": "column_cross_section",
+  "what": "shape of the column section",
+  "kind": "enum",
+  "statement": "Dino 8 holds the setting column_cross_section (shape of the column section) in its typed settings model (kernel census41_settings.h): declared as one of the names rectangular, circular, profile with the default rectangular; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the column_cross_section setting does to the rest of the program (shape of the column section), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting column_cross_section is declared with its kind, default and names"
+   },
+   {
+    "id": "c2",
+    "text": "3 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "10 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 31,
+  "corpus": "tables of 31 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9541",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9541; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0080",
+  "test": "extra::FamCensusFortyOneArchicad0080",
+  "key": "column_orientation",
+  "what": "rotation of a column in plan",
+  "kind": "angle",
+  "statement": "Dino 8 holds the setting column_orientation (rotation of a column in plan) in its typed settings model (kernel census41_settings.h): declared as an angle in degrees, a plain decimal number from -1e+06 to 1e+06 with the default 0, stored turned into the range from 0 up to below 360; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the column_orientation setting does to the rest of the program (rotation of a column in plan), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting column_orientation is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "16 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "11 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 45,
+  "corpus": "tables of 45 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9542",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9542; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0082",
+  "test": "extra::FamCensusFortyOneArchicad0082",
+  "key": "slab_thickness",
+  "what": "vertical depth of a slab",
+  "kind": "real",
+  "statement": "Dino 8 holds the setting slab_thickness (vertical depth of a slab) in its typed settings model (kernel census41_settings.h): declared as a plain decimal number from 0.001 to 100 (at most 15 digits before and after the point) with the default 0.25; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the slab_thickness setting does to the rest of the program (vertical depth of a slab), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting slab_thickness is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "9 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 45,
+  "corpus": "tables of 45 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9543",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9543; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0085",
+  "test": "extra::FamCensusFortyOneArchicad0085",
+  "key": "slab_edge_type",
+  "what": "the angle type of the slab edge",
+  "kind": "enum",
+  "statement": "Dino 8 holds the setting slab_edge_type (the angle type of the slab edge) in its typed settings model (kernel census41_settings.h): declared as one of the names vertical, perpendicular, custom with the default vertical; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the slab_edge_type setting does to the rest of the program (the angle type of the slab edge), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting slab_edge_type is declared with its kind, default and names"
+   },
+   {
+    "id": "c2",
+    "text": "3 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "10 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 31,
+  "corpus": "tables of 31 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9544",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9544; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0092",
+  "test": "extra::FamCensusFortyOneArchicad0092",
+  "key": "roof_eaves_overhang",
+  "what": "distance a roof reaches beyond the wall",
+  "kind": "real",
+  "statement": "Dino 8 holds the setting roof_eaves_overhang (distance a roof reaches beyond the wall) in its typed settings model (kernel census41_settings.h): declared as a plain decimal number from 0 to 100 (at most 15 digits before and after the point) with the default 0.5; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the roof_eaves_overhang setting does to the rest of the program (distance a roof reaches beyond the wall), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting roof_eaves_overhang is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "11 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 47,
+  "corpus": "tables of 47 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9545",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9545; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0094",
+  "test": "extra::FamCensusFortyOneArchicad0094",
+  "key": "roof_structure",
+  "what": "construction type of a roof",
+  "kind": "enum",
+  "statement": "Dino 8 holds the setting roof_structure (construction type of a roof) in its typed settings model (kernel census41_settings.h): declared as one of the names basic, composite, profile with the default basic; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the roof_structure setting does to the rest of the program (construction type of a roof), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting roof_structure is declared with its kind, default and names"
+   },
+   {
+    "id": "c2",
+    "text": "3 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "10 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 31,
+  "corpus": "tables of 31 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9546",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9546; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0099",
+  "test": "extra::FamCensusFortyOneArchicad0099",
+  "key": "shell_thickness",
+  "what": "thickness of a shell",
+  "kind": "real",
+  "statement": "Dino 8 holds the setting shell_thickness (thickness of a shell) in its typed settings model (kernel census41_settings.h): declared as a plain decimal number from 0.001 to 100 (at most 15 digits before and after the point) with the default 0.15; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the shell_thickness setting does to the rest of the program (thickness of a shell), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting shell_thickness is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "9 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 45,
+  "corpus": "tables of 45 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9547",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9547; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0101",
+  "test": "extra::FamCensusFortyOneArchicad0101",
+  "key": "shell_contour_edge_angle",
+  "what": "angle of the shell edge cut",
+  "kind": "real",
+  "statement": "Dino 8 holds the setting shell_contour_edge_angle (angle of the shell edge cut) in its typed settings model (kernel census41_settings.h): declared as a plain decimal number from 0 to 90 (at most 15 digits before and after the point) with the default 0; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the shell_contour_edge_angle setting does to the rest of the program (angle of the shell edge cut), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting shell_contour_edge_angle is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "11 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 47,
+  "corpus": "tables of 47 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9548",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9548; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1065",
+  "test": "extra::FamCensusFortyOneBlender1065",
+  "key": "display_tooltips",
+  "what": "whether tooltips show",
+  "kind": "bool",
+  "statement": "Dino 8 holds the setting display_tooltips (whether tooltips show) in its typed settings model (kernel census41_settings.h): declared as a yes or no setting (true, false, 1 or 0) with the default true; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the display_tooltips setting does to the rest of the program (whether tooltips show), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting display_tooltips is declared with its kind, default and two values"
+   },
+   {
+    "id": "c2",
+    "text": "4 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "9 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 3 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 30,
+  "corpus": "tables of 30 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9549",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9549; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1067",
+  "test": "extra::FamCensusFortyOneBlender1067",
+  "key": "developer_extras",
+  "what": "whether the developer menus are enabled",
+  "kind": "bool",
+  "statement": "Dino 8 holds the setting developer_extras (whether the developer menus are enabled) in its typed settings model (kernel census41_settings.h): declared as a yes or no setting (true, false, 1 or 0) with the default false; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the developer_extras setting does to the rest of the program (whether the developer menus are enabled), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting developer_extras is declared with its kind, default and two values"
+   },
+   {
+    "id": "c2",
+    "text": "4 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "9 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 3 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 30,
+  "corpus": "tables of 30 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9550",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9550; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1069",
+  "test": "extra::FamCensusFortyOneBlender1069",
+  "key": "translate_interface",
+  "what": "whether the interface text is translated",
+  "kind": "bool",
+  "statement": "Dino 8 holds the setting translate_interface (whether the interface text is translated) in its typed settings model (kernel census41_settings.h): declared as a yes or no setting (true, false, 1 or 0) with the default true; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the translate_interface setting does to the rest of the program (whether the interface text is translated), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting translate_interface is declared with its kind, default and two values"
+   },
+   {
+    "id": "c2",
+    "text": "4 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "9 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 3 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 30,
+  "corpus": "tables of 30 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9551",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9551; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1071",
+  "test": "extra::FamCensusFortyOneBlender1071",
+  "key": "language",
+  "what": "language of the interface",
+  "kind": "enum",
+  "statement": "Dino 8 holds the setting language (language of the interface) in its typed settings model (kernel census41_settings.h): declared as one of the names english, french, german, spanish with the default english; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the language setting does to the rest of the program (language of the interface), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting language is declared with its kind, default and names"
+   },
+   {
+    "id": "c2",
+    "text": "4 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "10 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 32,
+  "corpus": "tables of 32 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9552",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9552; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1076",
+  "test": "extra::FamCensusFortyOneBlender1076",
+  "key": "temporary_windows",
+  "what": "how temporary windows open",
+  "kind": "enum",
+  "statement": "Dino 8 holds the setting temporary_windows (how temporary windows open) in its typed settings model (kernel census41_settings.h): declared as one of the names popup, window with the default popup; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the temporary_windows setting does to the rest of the program (how temporary windows open), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting temporary_windows is declared with its kind, default and names"
+   },
+   {
+    "id": "c2",
+    "text": "2 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "10 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 3 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 29,
+  "corpus": "tables of 29 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9553",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9553; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1078",
+  "test": "extra::FamCensusFortyOneBlender1078",
+  "key": "header_menu_collapse",
+  "what": "when header menus collapse into one button",
+  "kind": "enum",
+  "statement": "Dino 8 holds the setting header_menu_collapse (when header menus collapse into one button) in its typed settings model (kernel census41_settings.h): declared as one of the names never, always, automatic with the default never; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the header_menu_collapse setting does to the rest of the program (when header menus collapse into one button), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting header_menu_collapse is declared with its kind, default and names"
+   },
+   {
+    "id": "c2",
+    "text": "3 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "10 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 31,
+  "corpus": "tables of 31 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9554",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9554; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1082",
+  "test": "extra::FamCensusFortyOneBlender1082",
+  "key": "mini_axis_size",
+  "what": "size of the axis gizmo",
+  "kind": "int",
+  "statement": "Dino 8 holds the setting mini_axis_size (size of the axis gizmo) in its typed settings model (kernel census41_settings.h): declared as a whole number from 10 to 64 (at most 15 digits) with the default 25; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the mini_axis_size setting does to the rest of the program (size of the axis gizmo), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting mini_axis_size is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "7 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "15 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 40,
+  "corpus": "tables of 40 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9555",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9555; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1063",
+  "test": "extra::FamCensusFortyOneBlender1063",
+  "key": "resolution_scale",
+  "what": "scale of the interface",
+  "kind": "real",
+  "statement": "Dino 8 holds the setting resolution_scale (scale of the interface) in its typed settings model (kernel census41_settings.h): declared as a plain decimal number from 0.25 to 4 (at most 15 digits before and after the point) with the default 1; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the resolution_scale setting does to the rest of the program (scale of the interface), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting resolution_scale is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "9 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 45,
+  "corpus": "tables of 45 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9556",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9556; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1092",
+  "test": "extra::FamCensusFortyOneBlender1092",
+  "key": "viewport_gizmo_size",
+  "what": "size of the viewport gizmos",
+  "kind": "int",
+  "statement": "Dino 8 holds the setting viewport_gizmo_size (size of the viewport gizmos) in its typed settings model (kernel census41_settings.h): declared as a whole number from 10 to 200 (at most 15 digits) with the default 75; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the viewport_gizmo_size setting does to the rest of the program (size of the viewport gizmos), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting viewport_gizmo_size is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "7 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "15 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 40,
+  "corpus": "tables of 40 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9557",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9557; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1096",
+  "test": "extra::FamCensusFortyOneBlender1096",
+  "key": "undo_steps",
+  "what": "number of undo steps kept",
+  "kind": "int",
+  "statement": "Dino 8 holds the setting undo_steps (number of undo steps kept) in its typed settings model (kernel census41_settings.h): declared as a whole number from 0 to 256 (at most 15 digits) with the default 32; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the undo_steps setting does to the rest of the program (number of undo steps kept), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting undo_steps is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "8 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "14 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 40,
+  "corpus": "tables of 40 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9558",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9558; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1100",
+  "test": "extra::FamCensusFortyOneBlender1100",
+  "key": "vertex_merge_distance",
+  "what": "distance under which vertices merge",
+  "kind": "real",
+  "statement": "Dino 8 holds the setting vertex_merge_distance (distance under which vertices merge) in its typed settings model (kernel census41_settings.h): declared as a plain decimal number from 0 to 1 (at most 15 digits before and after the point) with the default 0.0001; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the vertex_merge_distance setting does to the rest of the program (distance under which vertices merge), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting vertex_merge_distance is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "11 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 47,
+  "corpus": "tables of 47 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9559",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9559; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1103",
+  "test": "extra::FamCensusFortyOneBlender1103",
+  "key": "drag_threshold",
+  "what": "drag distance before a tweak starts",
+  "kind": "int",
+  "statement": "Dino 8 holds the setting drag_threshold (drag distance before a tweak starts) in its typed settings model (kernel census41_settings.h): declared as a whole number from 3 to 1024 (at most 15 digits) with the default 5; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the drag_threshold setting does to the rest of the program (drag distance before a tweak starts), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting drag_threshold is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "7 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "15 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 40,
+  "corpus": "tables of 40 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
+  },
+  "split_id": "D8-BIM-SPLITB-9560",
+  "notes": "P2 census41 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyone_tests.cpp, data from tools/xo/family_harness/gen_censusfortyone.py) of the typed settings model in kernel census41_settings.h; statement narrowed to what the table pins; the part not pinned lives in D8-BIM-SPLITB-9560; comparison with the reference application's own results is not claimed."
+ }
+]
