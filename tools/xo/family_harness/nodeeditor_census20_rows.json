@@ -1,0 +1,422 @@
+[
+ {
+  "id": "D8-BLENDER-NODE-0004",
+  "op": "add",
+  "label": "Add Color",
+  "kind": null,
+  "type": 11,
+  "flag": null,
+  "test": "extra::FamNodeEditorStateRow0004",
+  "cases": {
+   "1": 7,
+   "2": 9,
+   "3": 4
+  }
+ },
+ {
+  "id": "D8-BLENDER-NODE-0005",
+  "op": "add",
+  "label": "Add Empty Group",
+  "kind": null,
+  "type": 12,
+  "flag": null,
+  "test": "extra::FamNodeEditorStateRow0005",
+  "cases": {
+   "1": 7,
+   "2": 9,
+   "3": 4
+  }
+ },
+ {
+  "id": "D8-BLENDER-NODE-0007",
+  "op": "add",
+  "label": "Add Node Group",
+  "kind": null,
+  "type": 13,
+  "flag": null,
+  "test": "extra::FamNodeEditorStateRow0007",
+  "cases": {
+   "1": 7,
+   "2": 9,
+   "3": 4
+  }
+ },
+ {
+  "id": "D8-BLENDER-NODE-0014",
+  "op": "add",
+  "label": "Add Node",
+  "kind": null,
+  "type": 14,
+  "flag": null,
+  "test": "extra::FamNodeEditorStateRow0014",
+  "cases": {
+   "1": 7,
+   "2": 9,
+   "3": 4
+  }
+ },
+ {
+  "id": "D8-BLENDER-NODE-0017",
+  "op": "add",
+  "label": "Add Reroute",
+  "kind": null,
+  "type": 15,
+  "flag": null,
+  "test": "extra::FamNodeEditorStateRow0017",
+  "cases": {
+   "1": 7,
+   "2": 9,
+   "3": 4
+  }
+ },
+ {
+  "id": "D8-BLENDER-NODE-0002",
+  "op": "zone",
+  "label": "Add Closure Zone",
+  "kind": 1,
+  "type": null,
+  "flag": null,
+  "test": "extra::FamNodeEditorStateRow0002",
+  "cases": {
+   "1": 7,
+   "2": 7,
+   "3": 4
+  }
+ },
+ {
+  "id": "D8-BLENDER-NODE-0016",
+  "op": "zone",
+  "label": "Add Repeat Zone",
+  "kind": 2,
+  "type": null,
+  "flag": null,
+  "test": "extra::FamNodeEditorStateRow0016",
+  "cases": {
+   "1": 7,
+   "2": 7,
+   "3": 4
+  }
+ },
+ {
+  "id": "D8-BLENDER-NODE-0006",
+  "op": "zone",
+  "label": "Add For Each Geometry Element Zone",
+  "kind": 3,
+  "type": null,
+  "flag": null,
+  "test": "extra::FamNodeEditorStateRow0006",
+  "cases": {
+   "1": 7,
+   "2": 7,
+   "3": 4
+  }
+ },
+ {
+  "id": "D8-BLENDER-NODE-0020",
+  "op": "zone",
+  "label": "Add Zone",
+  "kind": 4,
+  "type": null,
+  "flag": null,
+  "test": "extra::FamNodeEditorStateRow0020",
+  "cases": {
+   "1": 7,
+   "2": 7,
+   "3": 4
+  }
+ },
+ {
+  "id": "D8-BLENDER-NODE-0026",
+  "op": "item_add",
+  "label": "Add Item (bake list)",
+  "kind": 21,
+  "type": null,
+  "flag": null,
+  "test": "extra::FamNodeEditorStateRow0026",
+  "cases": {
+   "1": 6,
+   "2": 4,
+   "3": 6
+  }
+ },
+ {
+  "id": "D8-BLENDER-NODE-0027",
+  "op": "item_move",
+  "label": "Move Item (bake list)",
+  "kind": 21,
+  "type": null,
+  "flag": null,
+  "test": "extra::FamNodeEditorStateRow0027",
+  "cases": {
+   "1": 8,
+   "2": 4,
+   "3": 7
+  }
+ },
+ {
+  "id": "D8-BLENDER-NODE-0028",
+  "op": "item_remove",
+  "label": "Remove Item (bake list)",
+  "kind": 21,
+  "type": null,
+  "flag": null,
+  "test": "extra::FamNodeEditorStateRow0028",
+  "cases": {
+   "1": 8,
+   "2": 4,
+   "3": 5
+  }
+ },
+ {
+  "id": "D8-BLENDER-NODE-0029",
+  "op": "item_add",
+  "label": "Add Item (capture attribute list)",
+  "kind": 22,
+  "type": null,
+  "flag": null,
+  "test": "extra::FamNodeEditorStateRow0029",
+  "cases": {
+   "1": 6,
+   "2": 4,
+   "3": 6
+  }
+ },
+ {
+  "id": "D8-BLENDER-NODE-0030",
+  "op": "item_move",
+  "label": "Move Item (capture attribute list)",
+  "kind": 22,
+  "type": null,
+  "flag": null,
+  "test": "extra::FamNodeEditorStateRow0030",
+  "cases": {
+   "1": 8,
+   "2": 4,
+   "3": 7
+  }
+ },
+ {
+  "id": "D8-BLENDER-NODE-0031",
+  "op": "item_remove",
+  "label": "Remove Item (capture attribute list)",
+  "kind": 22,
+  "type": null,
+  "flag": null,
+  "test": "extra::FamNodeEditorStateRow0031",
+  "cases": {
+   "1": 8,
+   "2": 4,
+   "3": 5
+  }
+ },
+ {
+  "id": "D8-BLENDER-NODE-0035",
+  "op": "item_add",
+  "label": "Add Item (closure input list)",
+  "kind": 23,
+  "type": null,
+  "flag": null,
+  "test": "extra::FamNodeEditorStateRow0035",
+  "cases": {
+   "1": 6,
+   "2": 4,
+   "3": 6
+  }
+ },
+ {
+  "id": "D8-BLENDER-NODE-0036",
+  "op": "item_move",
+  "label": "Move Item (closure input list)",
+  "kind": 23,
+  "type": null,
+  "flag": null,
+  "test": "extra::FamNodeEditorStateRow0036",
+  "cases": {
+   "1": 8,
+   "2": 4,
+   "3": 7
+  }
+ },
+ {
+  "id": "D8-BLENDER-NODE-0037",
+  "op": "item_remove",
+  "label": "Remove Item (closure input list)",
+  "kind": 23,
+  "type": null,
+  "flag": null,
+  "test": "extra::FamNodeEditorStateRow0037",
+  "cases": {
+   "1": 8,
+   "2": 4,
+   "3": 5
+  }
+ },
+ {
+  "id": "D8-BLENDER-NODE-0048",
+  "op": "item_add",
+  "label": "Add Item (combine list list)",
+  "kind": 24,
+  "type": null,
+  "flag": null,
+  "test": "extra::FamNodeEditorStateRow0048",
+  "cases": {
+   "1": 6,
+   "2": 4,
+   "3": 6
+  }
+ },
+ {
+  "id": "D8-BLENDER-NODE-0049",
+  "op": "item_move",
+  "label": "Move Item (combine list list)",
+  "kind": 24,
+  "type": null,
+  "flag": null,
+  "test": "extra::FamNodeEditorStateRow0049",
+  "cases": {
+   "1": 8,
+   "2": 4,
+   "3": 7
+  }
+ },
+ {
+  "id": "D8-BLENDER-NODE-0050",
+  "op": "item_remove",
+  "label": "Remove Item (combine list list)",
+  "kind": 24,
+  "type": null,
+  "flag": null,
+  "test": "extra::FamNodeEditorStateRow0050",
+  "cases": {
+   "1": 8,
+   "2": 4,
+   "3": 5
+  }
+ },
+ {
+  "id": "D8-BLENDER-NODE-0057",
+  "op": "delete",
+  "label": "Delete",
+  "kind": null,
+  "type": null,
+  "flag": null,
+  "test": "extra::FamNodeEditorStateRow0057",
+  "cases": {
+   "1": 8,
+   "2": 7,
+   "3": 2
+  }
+ },
+ {
+  "id": "D8-BLENDER-NODE-0066",
+  "op": "duplicate",
+  "label": "Duplicate",
+  "kind": null,
+  "type": null,
+  "flag": null,
+  "test": "extra::FamNodeEditorStateRow0066",
+  "cases": {
+   "1": 9,
+   "2": 8,
+   "3": 1
+  }
+ },
+ {
+  "id": "D8-BLENDER-NODE-0133",
+  "op": "flag",
+  "label": "Toggle Node Mute",
+  "kind": null,
+  "type": null,
+  "flag": 0,
+  "test": "extra::FamNodeEditorStateRow0133",
+  "cases": {
+   "1": 6,
+   "2": 5,
+   "3": 5
+  }
+ },
+ {
+  "id": "D8-BLENDER-NODE-0110",
+  "op": "flag",
+  "label": "Collapse",
+  "kind": null,
+  "type": null,
+  "flag": 1,
+  "test": "extra::FamNodeEditorStateRow0110",
+  "cases": {
+   "1": 6,
+   "2": 5,
+   "3": 5
+  }
+ },
+ {
+  "id": "D8-BLENDER-NODE-0144",
+  "op": "flag",
+  "label": "Toggle Node Preview",
+  "kind": null,
+  "type": null,
+  "flag": 2,
+  "test": "extra::FamNodeEditorStateRow0144",
+  "cases": {
+   "1": 6,
+   "2": 5,
+   "3": 5
+  }
+ },
+ {
+  "id": "D8-BLENDER-NODE-0142",
+  "op": "flag",
+  "label": "Toggle Node Options",
+  "kind": null,
+  "type": null,
+  "flag": 3,
+  "test": "extra::FamNodeEditorStateRow0142",
+  "cases": {
+   "1": 6,
+   "2": 5,
+   "3": 5
+  }
+ },
+ {
+  "id": "D8-BLENDER-NODE-0109",
+  "op": "flag",
+  "label": "Toggle Hidden Node Sockets",
+  "kind": null,
+  "type": null,
+  "flag": 4,
+  "test": "extra::FamNodeEditorStateRow0109",
+  "cases": {
+   "1": 6,
+   "2": 5,
+   "3": 5
+  }
+ },
+ {
+  "id": "D8-BLENDER-NODE-0157",
+  "op": "select",
+  "label": "Select",
+  "kind": null,
+  "type": null,
+  "flag": null,
+  "test": "extra::FamNodeEditorStateRow0157",
+  "cases": {
+   "1": 10,
+   "2": 6,
+   "3": 8
+  }
+ },
+ {
+  "id": "D8-BLENDER-NODE-0158",
+  "op": "selectall",
+  "label": "(De)select All",
+  "kind": null,
+  "type": null,
+  "flag": null,
+  "test": "extra::FamNodeEditorStateRow0158",
+  "cases": {
+   "1": 14,
+   "2": 12,
+   "3": 6
+  }
+ }
+]
