@@ -151,10 +151,11 @@ inline bool PlainNumber(const std::string& t, bool allow_fraction) {
   return fr >= 1 && fr <= 15 && i == t.size();
 }
 
-// The plain decimal text (no exponent) with the fewest digits after the point that reads back as exactly the same double.
+// The plain decimal text (no exponent) with the fewest digits after the point (0 to 15) that reads back as exactly the same double; a value that
+// was read from at most 15 digits after the point, or rounded to 9 places, always has one.
 inline std::string ShortestText(double v) {
   char buf[400];
-  for (int places = 0; places <= 17; ++places) {
+  for (int places = 0; places <= 15; ++places) {
     std::snprintf(buf, sizeof buf, "%.*f", places, v);
     if (std::strtod(buf, nullptr) == v) break;
   }
@@ -201,6 +202,7 @@ inline Outcome Canonicalise(const Spec& s, const std::string& in) {
       if (s.kind == Kind::Angle) {
         v = std::fmod(v, 360.0);
         if (v < 0) v += 360.0;
+        v = std::round(v * 1e9) / 1e9;  // nine places, so that the text is short and loads back
         if (v >= 360.0) v = 0.0;
       }
       if (v == 0.0) v = 0.0;  // minus zero is written as 0
@@ -224,7 +226,9 @@ inline Outcome Canonicalise(const Spec& s, const std::string& in) {
 // The values of all settings with undo and redo of accepted changes.
 class Store {
  public:
-  Store() { Defaults(); }
+  Store() {
+    for (const Spec& s : Table()) values_.push_back(s.def);
+  }
 
   static int Find(const std::string& key) {
     const std::vector<Spec>& t = Table();
@@ -338,10 +342,6 @@ class Store {
     std::string before;
     std::string after;
   };
-  void Defaults() {
-    values_.clear();
-    for (const Spec& s : Table()) values_.push_back(s.def);
-  }
   std::vector<std::string> values_;
   std::vector<Step> undo_;
   std::vector<Step> redo_;

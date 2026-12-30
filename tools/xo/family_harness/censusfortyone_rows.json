@@ -1772,7 +1772,7 @@
   "key": "column_orientation",
   "what": "rotation of a column in plan",
   "kind": "angle",
-  "statement": "Dino 8 holds the setting column_orientation (rotation of a column in plan) in its typed settings model (kernel census41_settings.h): declared as an angle in degrees, a plain decimal number from -1e+06 to 1e+06 with the default 0, stored turned into the range from 0 up to below 360; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "statement": "Dino 8 holds the setting column_orientation (rotation of a column in plan) in its typed settings model (kernel census41_settings.h): declared as an angle in degrees, a plain decimal number from -1e+06 to 1e+06 with the default 0, stored turned into the range from 0 up to below 360 and rounded to nine places; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
   "rest": "what the column_orientation setting does to the rest of the program (rotation of a column in plan), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
   "clauses": [
    {
@@ -1781,7 +1781,7 @@
    },
    {
     "id": "c2",
-    "text": "16 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    "text": "18 accepted spellings give the canonical value, change only this setting and show in the saved text"
    },
    {
     "id": "c3",
@@ -1800,8 +1800,8 @@
     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
    }
   ],
-  "cases": 45,
-  "corpus": "tables of 45 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "cases": 47,
+  "corpus": "tables of 47 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"

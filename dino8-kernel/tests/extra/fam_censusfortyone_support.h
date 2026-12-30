@@ -147,6 +147,12 @@ inline void RunRefuse(const char* row, const char* clause, const std::vector<Ref
     Eq(row, r.label, c + " saved text kept", st2.Save(), WithValue(Base(), r.key, r.preset_canon));
     d8test::Check(st2.Undo(), famh::Where(row, r.label, (c + " the preset is the only step").c_str()).c_str());
     d8test::Check(!st2.Undo(), famh::Where(row, r.label, (c + " the refusal made no step").c_str()).c_str());
+    // a name that is not declared
+    std::string msg3;
+    d8test::Check(!st2.Set("NOSUCH", r.input, &msg3), famh::Where(row, r.label, (c + " an undeclared name is refused").c_str()).c_str());
+    Eq(row, r.label, c + " undeclared name message", msg3, "unknown setting 'NOSUCH'");
+    d8test::Check(!st2.Reset("NOSUCH"), famh::Where(row, r.label, (c + " reset of an undeclared name is refused").c_str()).c_str());
+    Eq(row, r.label, c + " undeclared name has no value", st2.Get("NOSUCH"), "");
   }
 }
 
@@ -181,6 +187,17 @@ inline void RunLoad(const char* row, const char* clause, const std::vector<LoadC
       d8test::Check(st.Set(l.nkey, l.nin, nullptr), famh::Where(row, l.label, (c + " the other preset is accepted").c_str()).c_str());
       nbefore = WithValue(before, l.nkey, st.Get(l.nkey));
       (void)ns;
+    }
+    if (l.mode == 1) {
+      // a second store with a pending redo step: the load drops it
+      k::Store sb;
+      d8test::Check(sb.Set(l.key, l.preset_canon, nullptr), famh::Where(row, l.label, (c + " the preset is accepted (store 2)").c_str()).c_str());
+      d8test::Check(sb.Set(l.nkey, l.nin, nullptr), famh::Where(row, l.label, (c + " the other preset is accepted (store 2)").c_str()).c_str());
+      d8test::Check(sb.Undo(), famh::Where(row, l.label, (c + " one step undone").c_str()).c_str());
+      std::string m2;
+      d8test::Check(sb.Load(l.text, &m2), famh::Where(row, l.label, (c + " the load is accepted (store 2)").c_str()).c_str());
+      d8test::Check(!sb.Redo(), famh::Where(row, l.label, (c + " a load drops the redo steps").c_str()).c_str());
+      Eq(row, l.label, c + " saved text after load (store 2)", sb.Save(), WithValue(Base(), l.key, l.want));
     }
     std::string msg;
     const bool ok = st.Load(l.text, &msg);

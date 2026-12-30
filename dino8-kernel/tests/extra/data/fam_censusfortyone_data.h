@@ -127,7 +127,7 @@ inline const std::vector<LoadCase> k_autocad0210_c5 = {
     {"spelling is canonicalised", "AUTOCOMPLETEDELAY", "AUTOCOMPLETEDELAY=0\012", "0", 1, "0", "CLIPROMPTUPDATELINES", "1"},
 };
 inline const std::vector<UndoCase> k_autocad0210_c6 = {
-    {"history", "AUTOCOMPLETEDELAY", {{0, "0"}, {0, "10"}, {0, "10"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "0"}, {2, ""}, {3, ""}, {1, ""}, {0, "-0.000001"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "0"}, {true, "10"}, {true, "10"}, {true, "0"}, {true, "0.3"}, {false, "0.3"}, {true, "0"}, {true, "10"}, {false, "10"}, {true, "0"}, {true, "0"}, {true, "10"}, {true, "0.3"}, {true, "10"}, {false, "10"}, {true, "0"}, {true, "0.3"}, {false, "0.3"}}},
+    {"history", "AUTOCOMPLETEDELAY", {{0, "0"}, {0, "10"}, {0, "10"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "5.0"}, {2, ""}, {3, ""}, {1, ""}, {0, "-0.000001"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "0"}, {true, "10"}, {true, "10"}, {true, "0"}, {true, "0.3"}, {false, "0.3"}, {true, "0"}, {true, "10"}, {false, "10"}, {true, "0"}, {true, "5"}, {false, "5"}, {true, "0.3"}, {true, "5"}, {false, "5"}, {true, "0"}, {true, "0.3"}, {false, "0.3"}}},
     {"first steps", "AUTOCOMPLETEDELAY", {{0, "-0.000001"}, {1, ""}, {2, ""}, {0, "0.3"}, {1, ""}, {0, "0"}, {3, ""}, {1, ""}, {2, ""}, {1, ""}, {1, ""}}, {{false, "0.3"}, {false, "0.3"}, {false, "0.3"}, {true, "0.3"}, {false, "0.3"}, {true, "0"}, {true, "0.3"}, {true, "0"}, {true, "0.3"}, {true, "0"}, {true, "0.3"}}},
 };
 
@@ -181,7 +181,7 @@ inline const std::vector<LoadCase> k_autocad0238_c5 = {
     {"spelling is canonicalised", "CLIPROMPTUPDATELINES", "CLIPROMPTUPDATELINES=1\012", "1", 1, "1", "CMDINPUTHISTORYMAX", "0"},
 };
 inline const std::vector<UndoCase> k_autocad0238_c6 = {
-    {"history", "CLIPROMPTUPDATELINES", {{0, "1"}, {0, "50"}, {0, "50"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "1"}, {2, ""}, {3, ""}, {1, ""}, {0, "0"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "1"}, {true, "50"}, {true, "50"}, {true, "1"}, {true, "3"}, {false, "3"}, {true, "1"}, {true, "50"}, {false, "50"}, {true, "1"}, {true, "1"}, {true, "50"}, {true, "3"}, {true, "50"}, {false, "50"}, {true, "1"}, {true, "3"}, {false, "3"}}},
+    {"history", "CLIPROMPTUPDATELINES", {{0, "1"}, {0, "50"}, {0, "50"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "25"}, {2, ""}, {3, ""}, {1, ""}, {0, "0"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "1"}, {true, "50"}, {true, "50"}, {true, "1"}, {true, "3"}, {false, "3"}, {true, "1"}, {true, "50"}, {false, "50"}, {true, "1"}, {true, "25"}, {false, "25"}, {true, "3"}, {true, "25"}, {false, "25"}, {true, "1"}, {true, "3"}, {false, "3"}}},
     {"first steps", "CLIPROMPTUPDATELINES", {{0, "0"}, {1, ""}, {2, ""}, {0, "3"}, {1, ""}, {0, "1"}, {3, ""}, {1, ""}, {2, ""}, {1, ""}, {1, ""}}, {{false, "3"}, {false, "3"}, {false, "3"}, {true, "3"}, {false, "3"}, {true, "1"}, {true, "3"}, {true, "1"}, {true, "3"}, {true, "1"}, {true, "3"}}},
 };
 
@@ -235,7 +235,7 @@ inline const std::vector<LoadCase> k_autocad0242_c5 = {
     {"spelling is canonicalised", "CMDINPUTHISTORYMAX", "CMDINPUTHISTORYMAX=0\012", "0", 1, "0", "DIMALTTD", "0"},
 };
 inline const std::vector<UndoCase> k_autocad0242_c6 = {
-    {"history", "CMDINPUTHISTORYMAX", {{0, "0"}, {0, "200"}, {0, "200"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "0"}, {2, ""}, {3, ""}, {1, ""}, {0, "-1"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "0"}, {true, "200"}, {true, "200"}, {true, "0"}, {true, "20"}, {false, "20"}, {true, "0"}, {true, "200"}, {false, "200"}, {true, "0"}, {true, "0"}, {true, "200"}, {true, "20"}, {true, "200"}, {false, "200"}, {true, "0"}, {true, "20"}, {false, "20"}}},
+    {"history", "CMDINPUTHISTORYMAX", {{0, "0"}, {0, "200"}, {0, "200"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "100"}, {2, ""}, {3, ""}, {1, ""}, {0, "-1"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "0"}, {true, "200"}, {true, "200"}, {true, "0"}, {true, "20"}, {false, "20"}, {true, "0"}, {true, "200"}, {false, "200"}, {true, "0"}, {true, "100"}, {false, "100"}, {true, "20"}, {true, "100"}, {false, "100"}, {true, "0"}, {true, "20"}, {false, "20"}}},
     {"first steps", "CMDINPUTHISTORYMAX", {{0, "-1"}, {1, ""}, {2, ""}, {0, "20"}, {1, ""}, {0, "0"}, {3, ""}, {1, ""}, {2, ""}, {1, ""}, {1, ""}}, {{false, "20"}, {false, "20"}, {false, "20"}, {true, "20"}, {false, "20"}, {true, "0"}, {true, "20"}, {true, "0"}, {true, "20"}, {true, "0"}, {true, "20"}}},
 };
 
@@ -289,7 +289,7 @@ inline const std::vector<LoadCase> k_autocad0275_c5 = {
     {"spelling is canonicalised", "DIMALTTD", "DIMALTTD=0\012", "0", 1, "0", "DIMANNO", "true"},
 };
 inline const std::vector<UndoCase> k_autocad0275_c6 = {
-    {"history", "DIMALTTD", {{0, "0"}, {0, "8"}, {0, "8"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "0"}, {2, ""}, {3, ""}, {1, ""}, {0, "-1"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "0"}, {true, "8"}, {true, "8"}, {true, "0"}, {true, "2"}, {false, "2"}, {true, "0"}, {true, "8"}, {false, "8"}, {true, "0"}, {true, "0"}, {true, "8"}, {true, "2"}, {true, "8"}, {false, "8"}, {true, "0"}, {true, "2"}, {false, "2"}}},
+    {"history", "DIMALTTD", {{0, "0"}, {0, "8"}, {0, "8"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "4"}, {2, ""}, {3, ""}, {1, ""}, {0, "-1"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "0"}, {true, "8"}, {true, "8"}, {true, "0"}, {true, "2"}, {false, "2"}, {true, "0"}, {true, "8"}, {false, "8"}, {true, "0"}, {true, "4"}, {false, "4"}, {true, "2"}, {true, "4"}, {false, "4"}, {true, "0"}, {true, "2"}, {false, "2"}}},
     {"first steps", "DIMALTTD", {{0, "-1"}, {1, ""}, {2, ""}, {0, "2"}, {1, ""}, {0, "0"}, {3, ""}, {1, ""}, {2, ""}, {1, ""}, {1, ""}}, {{false, "2"}, {false, "2"}, {false, "2"}, {true, "2"}, {false, "2"}, {true, "0"}, {true, "2"}, {true, "0"}, {true, "2"}, {true, "0"}, {true, "2"}}},
 };
 
@@ -379,7 +379,7 @@ inline const std::vector<LoadCase> k_autocad0283_c5 = {
     {"spelling is canonicalised", "DIMATFIT", "DIMATFIT=text_and_arrows\012", "text_and_arrows", 1, "text_and_arrows", "DIMAZIN", "drop_leading"},
 };
 inline const std::vector<UndoCase> k_autocad0283_c6 = {
-    {"history", "DIMATFIT", {{0, "text_and_arrows"}, {0, "arrows_first"}, {0, "arrows_first"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "text_and_arrows"}, {2, ""}, {3, ""}, {1, ""}, {0, ""}, {1, ""}, {1, ""}, {1, ""}}, {{true, "text_and_arrows"}, {true, "arrows_first"}, {true, "arrows_first"}, {true, "text_and_arrows"}, {true, "best_fit"}, {false, "best_fit"}, {true, "text_and_arrows"}, {true, "arrows_first"}, {false, "arrows_first"}, {true, "text_and_arrows"}, {true, "text_and_arrows"}, {true, "arrows_first"}, {true, "best_fit"}, {true, "arrows_first"}, {false, "arrows_first"}, {true, "text_and_arrows"}, {true, "best_fit"}, {false, "best_fit"}}},
+    {"history", "DIMATFIT", {{0, "text_and_arrows"}, {0, "arrows_first"}, {0, "arrows_first"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "text_first"}, {2, ""}, {3, ""}, {1, ""}, {0, ""}, {1, ""}, {1, ""}, {1, ""}}, {{true, "text_and_arrows"}, {true, "arrows_first"}, {true, "arrows_first"}, {true, "text_and_arrows"}, {true, "best_fit"}, {false, "best_fit"}, {true, "text_and_arrows"}, {true, "arrows_first"}, {false, "arrows_first"}, {true, "text_and_arrows"}, {true, "text_first"}, {false, "text_first"}, {true, "best_fit"}, {true, "text_first"}, {false, "text_first"}, {true, "text_and_arrows"}, {true, "best_fit"}, {false, "best_fit"}}},
     {"first steps", "DIMATFIT", {{0, ""}, {1, ""}, {2, ""}, {0, "best_fit"}, {1, ""}, {0, "text_and_arrows"}, {3, ""}, {1, ""}, {2, ""}, {1, ""}, {1, ""}}, {{false, "best_fit"}, {false, "best_fit"}, {false, "best_fit"}, {true, "best_fit"}, {false, "best_fit"}, {true, "text_and_arrows"}, {true, "best_fit"}, {true, "text_and_arrows"}, {true, "best_fit"}, {true, "text_and_arrows"}, {true, "best_fit"}}},
 };
 
@@ -425,7 +425,7 @@ inline const std::vector<LoadCase> k_autocad0285_c5 = {
     {"spelling is canonicalised", "DIMAZIN", "DIMAZIN=keep_all\012", "drop_leading", 1, "keep_all", "DIMJOGANG", "5"},
 };
 inline const std::vector<UndoCase> k_autocad0285_c6 = {
-    {"history", "DIMAZIN", {{0, "drop_leading"}, {0, "keep_all"}, {0, "keep_all"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "drop_leading"}, {2, ""}, {3, ""}, {1, ""}, {0, ""}, {1, ""}, {1, ""}, {1, ""}}, {{true, "drop_leading"}, {true, "keep_all"}, {true, "keep_all"}, {true, "drop_leading"}, {true, "keep_all"}, {false, "keep_all"}, {true, "drop_leading"}, {true, "keep_all"}, {false, "keep_all"}, {true, "drop_leading"}, {true, "drop_leading"}, {true, "keep_all"}, {true, "keep_all"}, {true, "drop_leading"}, {false, "drop_leading"}, {true, "keep_all"}, {false, "keep_all"}, {false, "keep_all"}}},
+    {"history", "DIMAZIN", {{0, "drop_leading"}, {0, "keep_all"}, {0, "keep_all"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "drop_trailing"}, {2, ""}, {3, ""}, {1, ""}, {0, ""}, {1, ""}, {1, ""}, {1, ""}}, {{true, "drop_leading"}, {true, "keep_all"}, {true, "keep_all"}, {true, "drop_leading"}, {true, "keep_all"}, {false, "keep_all"}, {true, "drop_leading"}, {true, "keep_all"}, {false, "keep_all"}, {true, "drop_leading"}, {true, "drop_trailing"}, {false, "drop_trailing"}, {true, "keep_all"}, {true, "drop_trailing"}, {false, "drop_trailing"}, {true, "drop_leading"}, {true, "keep_all"}, {false, "keep_all"}}},
     {"first steps", "DIMAZIN", {{0, ""}, {1, ""}, {2, ""}, {0, "keep_all"}, {1, ""}, {0, "drop_leading"}, {3, ""}, {1, ""}, {2, ""}, {1, ""}, {1, ""}}, {{false, "keep_all"}, {false, "keep_all"}, {false, "keep_all"}, {true, "keep_all"}, {false, "keep_all"}, {true, "drop_leading"}, {true, "keep_all"}, {true, "drop_leading"}, {true, "keep_all"}, {true, "drop_leading"}, {true, "keep_all"}}},
 };
 
@@ -484,7 +484,7 @@ inline const std::vector<LoadCase> k_autocad0298_c5 = {
     {"spelling is canonicalised", "DIMJOGANG", "DIMJOGANG=5\012", "5", 1, "5", "DIMSD1", "true"},
 };
 inline const std::vector<UndoCase> k_autocad0298_c6 = {
-    {"history", "DIMJOGANG", {{0, "5"}, {0, "90"}, {0, "90"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "5"}, {2, ""}, {3, ""}, {1, ""}, {0, "4.999999"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "5"}, {true, "90"}, {true, "90"}, {true, "5"}, {true, "45"}, {false, "45"}, {true, "5"}, {true, "90"}, {false, "90"}, {true, "5"}, {true, "5"}, {true, "90"}, {true, "45"}, {true, "90"}, {false, "90"}, {true, "5"}, {true, "45"}, {false, "45"}}},
+    {"history", "DIMJOGANG", {{0, "5"}, {0, "90"}, {0, "90"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "47.5"}, {2, ""}, {3, ""}, {1, ""}, {0, "4.999999"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "5"}, {true, "90"}, {true, "90"}, {true, "5"}, {true, "45"}, {false, "45"}, {true, "5"}, {true, "90"}, {false, "90"}, {true, "5"}, {true, "47.5"}, {false, "47.5"}, {true, "45"}, {true, "47.5"}, {false, "47.5"}, {true, "5"}, {true, "45"}, {false, "45"}}},
     {"first steps", "DIMJOGANG", {{0, "4.999999"}, {1, ""}, {2, ""}, {0, "45"}, {1, ""}, {0, "5"}, {3, ""}, {1, ""}, {2, ""}, {1, ""}, {1, ""}}, {{false, "45"}, {false, "45"}, {false, "45"}, {true, "45"}, {false, "45"}, {true, "5"}, {true, "45"}, {true, "5"}, {true, "45"}, {true, "5"}, {true, "45"}}},
 };
 
@@ -749,7 +749,7 @@ inline const std::vector<LoadCase> k_autocad0318_c5 = {
     {"spelling is canonicalised", "DIMTOLJ", "DIMTOLJ=bottom\012", "bottom", 1, "bottom", "DIMTSZ", "100"},
 };
 inline const std::vector<UndoCase> k_autocad0318_c6 = {
-    {"history", "DIMTOLJ", {{0, "bottom"}, {0, "middle"}, {0, "middle"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "bottom"}, {2, ""}, {3, ""}, {1, ""}, {0, ""}, {1, ""}, {1, ""}, {1, ""}}, {{true, "bottom"}, {true, "middle"}, {true, "middle"}, {true, "bottom"}, {true, "middle"}, {false, "middle"}, {true, "bottom"}, {true, "middle"}, {false, "middle"}, {true, "bottom"}, {true, "bottom"}, {true, "middle"}, {true, "middle"}, {true, "bottom"}, {false, "bottom"}, {true, "middle"}, {false, "middle"}, {false, "middle"}}},
+    {"history", "DIMTOLJ", {{0, "bottom"}, {0, "middle"}, {0, "middle"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "top"}, {2, ""}, {3, ""}, {1, ""}, {0, ""}, {1, ""}, {1, ""}, {1, ""}}, {{true, "bottom"}, {true, "middle"}, {true, "middle"}, {true, "bottom"}, {true, "middle"}, {false, "middle"}, {true, "bottom"}, {true, "middle"}, {false, "middle"}, {true, "bottom"}, {true, "top"}, {false, "top"}, {true, "middle"}, {true, "top"}, {false, "top"}, {true, "bottom"}, {true, "middle"}, {false, "middle"}}},
     {"first steps", "DIMTOLJ", {{0, ""}, {1, ""}, {2, ""}, {0, "middle"}, {1, ""}, {0, "bottom"}, {3, ""}, {1, ""}, {2, ""}, {1, ""}, {1, ""}}, {{false, "middle"}, {false, "middle"}, {false, "middle"}, {true, "middle"}, {false, "middle"}, {true, "bottom"}, {true, "middle"}, {true, "bottom"}, {true, "middle"}, {true, "bottom"}, {true, "middle"}}},
 };
 
@@ -810,7 +810,7 @@ inline const std::vector<LoadCase> k_autocad0319_c5 = {
     {"spelling is canonicalised", "DIMTSZ", "DIMTSZ=0\012", "100", 1, "0", "DIMTVP", "-10"},
 };
 inline const std::vector<UndoCase> k_autocad0319_c6 = {
-    {"history", "DIMTSZ", {{0, "100"}, {0, "0"}, {0, "0"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "100"}, {2, ""}, {3, ""}, {1, ""}, {0, "-0.000001"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "100"}, {true, "0"}, {true, "0"}, {true, "100"}, {true, "0"}, {false, "0"}, {true, "100"}, {true, "0"}, {false, "0"}, {true, "100"}, {true, "100"}, {true, "0"}, {true, "0"}, {true, "100"}, {false, "100"}, {true, "0"}, {false, "0"}, {false, "0"}}},
+    {"history", "DIMTSZ", {{0, "100"}, {0, "0"}, {0, "0"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "50.0"}, {2, ""}, {3, ""}, {1, ""}, {0, "-0.000001"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "100"}, {true, "0"}, {true, "0"}, {true, "100"}, {true, "0"}, {false, "0"}, {true, "100"}, {true, "0"}, {false, "0"}, {true, "100"}, {true, "50"}, {false, "50"}, {true, "0"}, {true, "50"}, {false, "50"}, {true, "100"}, {true, "0"}, {false, "0"}}},
     {"first steps", "DIMTSZ", {{0, "-0.000001"}, {1, ""}, {2, ""}, {0, "0"}, {1, ""}, {0, "100"}, {3, ""}, {1, ""}, {2, ""}, {1, ""}, {1, ""}}, {{false, "0"}, {false, "0"}, {false, "0"}, {true, "0"}, {false, "0"}, {true, "100"}, {true, "0"}, {true, "100"}, {true, "0"}, {true, "100"}, {true, "0"}}},
 };
 
@@ -871,7 +871,7 @@ inline const std::vector<LoadCase> k_autocad0320_c5 = {
     {"spelling is canonicalised", "DIMTVP", "DIMTVP=-10\012", "-10", 1, "-10", "DIMTXTDIRECTION", "right_to_left"},
 };
 inline const std::vector<UndoCase> k_autocad0320_c6 = {
-    {"history", "DIMTVP", {{0, "-10"}, {0, "10"}, {0, "10"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "-10"}, {2, ""}, {3, ""}, {1, ""}, {0, "-10.000001"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "-10"}, {true, "10"}, {true, "10"}, {true, "-10"}, {true, "0"}, {false, "0"}, {true, "-10"}, {true, "10"}, {false, "10"}, {true, "-10"}, {true, "-10"}, {true, "10"}, {true, "0"}, {true, "10"}, {false, "10"}, {true, "-10"}, {true, "0"}, {false, "0"}}},
+    {"history", "DIMTVP", {{0, "-10"}, {0, "10"}, {0, "10"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "0.0"}, {2, ""}, {3, ""}, {1, ""}, {0, "-10.000001"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "-10"}, {true, "10"}, {true, "10"}, {true, "-10"}, {true, "0"}, {false, "0"}, {true, "-10"}, {true, "10"}, {false, "10"}, {true, "-10"}, {true, "0"}, {false, "0"}, {true, "0"}, {true, "-10"}, {false, "-10"}, {true, "0"}, {false, "0"}, {false, "0"}}},
     {"first steps", "DIMTVP", {{0, "-10.000001"}, {1, ""}, {2, ""}, {0, "0"}, {1, ""}, {0, "-10"}, {3, ""}, {1, ""}, {2, ""}, {1, ""}, {1, ""}}, {{false, "0"}, {false, "0"}, {false, "0"}, {true, "0"}, {false, "0"}, {true, "-10"}, {true, "0"}, {true, "-10"}, {true, "0"}, {true, "-10"}, {true, "0"}}},
 };
 
@@ -960,7 +960,7 @@ inline const std::vector<LoadCase> k_autocad0286_c5 = {
     {"spelling is canonicalised", "DIMBLK", "DIMBLK=a\012", "a", 1, "a", "DIMTXSTY", "a"},
 };
 inline const std::vector<UndoCase> k_autocad0286_c6 = {
-    {"history", "DIMBLK", {{0, "a"}, {0, "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, {0, "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "a"}, {2, ""}, {3, ""}, {1, ""}, {0, ""}, {1, ""}, {1, ""}, {1, ""}}, {{true, "a"}, {true, "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, {true, "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, {true, "a"}, {true, "arrow"}, {false, "arrow"}, {true, "a"}, {true, "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, {false, "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, {true, "a"}, {true, "a"}, {true, "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, {true, "arrow"}, {true, "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, {false, "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, {true, "a"}, {true, "arrow"}, {false, "arrow"}}},
+    {"history", "DIMBLK", {{0, "a"}, {0, "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, {0, "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "my style 2"}, {2, ""}, {3, ""}, {1, ""}, {0, ""}, {1, ""}, {1, ""}, {1, ""}}, {{true, "a"}, {true, "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, {true, "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, {true, "a"}, {true, "arrow"}, {false, "arrow"}, {true, "a"}, {true, "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, {false, "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, {true, "a"}, {true, "my style 2"}, {false, "my style 2"}, {true, "arrow"}, {true, "my style 2"}, {false, "my style 2"}, {true, "a"}, {true, "arrow"}, {false, "arrow"}}},
     {"first steps", "DIMBLK", {{0, ""}, {1, ""}, {2, ""}, {0, "arrow"}, {1, ""}, {0, "a"}, {3, ""}, {1, ""}, {2, ""}, {1, ""}, {1, ""}}, {{false, "arrow"}, {false, "arrow"}, {false, "arrow"}, {true, "arrow"}, {false, "arrow"}, {true, "a"}, {true, "arrow"}, {true, "a"}, {true, "arrow"}, {true, "a"}, {true, "arrow"}}},
 };
 
@@ -1006,7 +1006,7 @@ inline const std::vector<LoadCase> k_autocad0321_c5 = {
     {"spelling is canonicalised", "DIMTXSTY", "DIMTXSTY=a\012", "a", 1, "a", "HPBOUNDRETAIN", "true"},
 };
 inline const std::vector<UndoCase> k_autocad0321_c6 = {
-    {"history", "DIMTXSTY", {{0, "a"}, {0, "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, {0, "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "a"}, {2, ""}, {3, ""}, {1, ""}, {0, ""}, {1, ""}, {1, ""}, {1, ""}}, {{true, "a"}, {true, "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, {true, "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, {true, "a"}, {true, "standard"}, {false, "standard"}, {true, "a"}, {true, "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, {false, "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, {true, "a"}, {true, "a"}, {true, "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, {true, "standard"}, {true, "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, {false, "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, {true, "a"}, {true, "standard"}, {false, "standard"}}},
+    {"history", "DIMTXSTY", {{0, "a"}, {0, "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, {0, "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "my style 2"}, {2, ""}, {3, ""}, {1, ""}, {0, ""}, {1, ""}, {1, ""}, {1, ""}}, {{true, "a"}, {true, "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, {true, "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, {true, "a"}, {true, "standard"}, {false, "standard"}, {true, "a"}, {true, "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, {false, "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, {true, "a"}, {true, "my style 2"}, {false, "my style 2"}, {true, "standard"}, {true, "my style 2"}, {false, "my style 2"}, {true, "a"}, {true, "standard"}, {false, "standard"}}},
     {"first steps", "DIMTXSTY", {{0, ""}, {1, ""}, {2, ""}, {0, "standard"}, {1, ""}, {0, "a"}, {3, ""}, {1, ""}, {2, ""}, {1, ""}, {1, ""}}, {{false, "standard"}, {false, "standard"}, {false, "standard"}, {true, "standard"}, {false, "standard"}, {true, "a"}, {true, "standard"}, {true, "a"}, {true, "standard"}, {true, "a"}, {true, "standard"}}},
 };
 
@@ -1109,7 +1109,7 @@ inline const std::vector<LoadCase> k_autocad0399_c5 = {
     {"spelling is canonicalised", "HPSPACE", "HPSPACE=0.001\012", "0.001", 1, "0.001", "HPISLANDDETECTION", "outer"},
 };
 inline const std::vector<UndoCase> k_autocad0399_c6 = {
-    {"history", "HPSPACE", {{0, "0.001"}, {0, "1000"}, {0, "1000"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "0.001"}, {2, ""}, {3, ""}, {1, ""}, {0, "0.000999"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "0.001"}, {true, "1000"}, {true, "1000"}, {true, "0.001"}, {true, "1"}, {false, "1"}, {true, "0.001"}, {true, "1000"}, {false, "1000"}, {true, "0.001"}, {true, "0.001"}, {true, "1000"}, {true, "1"}, {true, "1000"}, {false, "1000"}, {true, "0.001"}, {true, "1"}, {false, "1"}}},
+    {"history", "HPSPACE", {{0, "0.001"}, {0, "1000"}, {0, "1000"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "500.0005"}, {2, ""}, {3, ""}, {1, ""}, {0, "0.000999"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "0.001"}, {true, "1000"}, {true, "1000"}, {true, "0.001"}, {true, "1"}, {false, "1"}, {true, "0.001"}, {true, "1000"}, {false, "1000"}, {true, "0.001"}, {true, "500.0005"}, {false, "500.0005"}, {true, "1"}, {true, "500.0005"}, {false, "500.0005"}, {true, "0.001"}, {true, "1"}, {false, "1"}}},
     {"first steps", "HPSPACE", {{0, "0.000999"}, {1, ""}, {2, ""}, {0, "1"}, {1, ""}, {0, "0.001"}, {3, ""}, {1, ""}, {2, ""}, {1, ""}, {1, ""}}, {{false, "1"}, {false, "1"}, {false, "1"}, {true, "1"}, {false, "1"}, {true, "0.001"}, {true, "1"}, {true, "0.001"}, {true, "1"}, {true, "0.001"}, {true, "1"}}},
 };
 
@@ -1154,7 +1154,7 @@ inline const std::vector<LoadCase> k_autocad0394_c5 = {
     {"spelling is canonicalised", "HPISLANDDETECTION", "HPISLANDDETECTION=normal\012", "outer", 1, "normal", "LISPINIT", "false"},
 };
 inline const std::vector<UndoCase> k_autocad0394_c6 = {
-    {"history", "HPISLANDDETECTION", {{0, "outer"}, {0, "normal"}, {0, "normal"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "outer"}, {2, ""}, {3, ""}, {1, ""}, {0, ""}, {1, ""}, {1, ""}, {1, ""}}, {{true, "outer"}, {true, "normal"}, {true, "normal"}, {true, "outer"}, {true, "normal"}, {false, "normal"}, {true, "outer"}, {true, "normal"}, {false, "normal"}, {true, "outer"}, {true, "outer"}, {true, "normal"}, {true, "normal"}, {true, "outer"}, {false, "outer"}, {true, "normal"}, {false, "normal"}, {false, "normal"}}},
+    {"history", "HPISLANDDETECTION", {{0, "outer"}, {0, "normal"}, {0, "normal"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "ignore"}, {2, ""}, {3, ""}, {1, ""}, {0, ""}, {1, ""}, {1, ""}, {1, ""}}, {{true, "outer"}, {true, "normal"}, {true, "normal"}, {true, "outer"}, {true, "normal"}, {false, "normal"}, {true, "outer"}, {true, "normal"}, {false, "normal"}, {true, "outer"}, {true, "ignore"}, {false, "ignore"}, {true, "normal"}, {true, "ignore"}, {false, "ignore"}, {true, "outer"}, {true, "normal"}, {false, "normal"}}},
     {"first steps", "HPISLANDDETECTION", {{0, ""}, {1, ""}, {2, ""}, {0, "normal"}, {1, ""}, {0, "outer"}, {3, ""}, {1, ""}, {2, ""}, {1, ""}, {1, ""}}, {{false, "normal"}, {false, "normal"}, {false, "normal"}, {true, "normal"}, {false, "normal"}, {true, "outer"}, {true, "normal"}, {true, "outer"}, {true, "normal"}, {true, "outer"}, {true, "normal"}}},
 };
 
@@ -1252,7 +1252,7 @@ inline const std::vector<LoadCase> k_autocad0472_c5 = {
     {"spelling is canonicalised", "PALETTEOPAQUE", "PALETTEOPAQUE=0\012", "0", 1, "0", "PLOTTRANSPARENCYOVERRIDE", "always_plot"},
 };
 inline const std::vector<UndoCase> k_autocad0472_c6 = {
-    {"history", "PALETTEOPAQUE", {{0, "0"}, {0, "100"}, {0, "100"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "0"}, {2, ""}, {3, ""}, {1, ""}, {0, "-1"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "0"}, {true, "100"}, {true, "100"}, {true, "0"}, {true, "100"}, {false, "100"}, {true, "0"}, {true, "100"}, {false, "100"}, {true, "0"}, {true, "0"}, {true, "100"}, {true, "100"}, {true, "0"}, {false, "0"}, {true, "100"}, {false, "100"}, {false, "100"}}},
+    {"history", "PALETTEOPAQUE", {{0, "0"}, {0, "100"}, {0, "100"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "50"}, {2, ""}, {3, ""}, {1, ""}, {0, "-1"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "0"}, {true, "100"}, {true, "100"}, {true, "0"}, {true, "100"}, {false, "100"}, {true, "0"}, {true, "100"}, {false, "100"}, {true, "0"}, {true, "50"}, {false, "50"}, {true, "100"}, {true, "50"}, {false, "50"}, {true, "0"}, {true, "100"}, {false, "100"}}},
     {"first steps", "PALETTEOPAQUE", {{0, "-1"}, {1, ""}, {2, ""}, {0, "100"}, {1, ""}, {0, "0"}, {3, ""}, {1, ""}, {2, ""}, {1, ""}, {1, ""}}, {{false, "100"}, {false, "100"}, {false, "100"}, {true, "100"}, {false, "100"}, {true, "0"}, {true, "100"}, {true, "0"}, {true, "100"}, {true, "0"}, {true, "100"}}},
 };
 
@@ -1297,7 +1297,7 @@ inline const std::vector<LoadCase> k_autocad0482_c5 = {
     {"spelling is canonicalised", "PLOTTRANSPARENCYOVERRIDE", "PLOTTRANSPARENCYOVERRIDE=object_value\012", "always_plot", 1, "object_value", "RIBBONDOCKEDHEIGHT", "100"},
 };
 inline const std::vector<UndoCase> k_autocad0482_c6 = {
-    {"history", "PLOTTRANSPARENCYOVERRIDE", {{0, "always_plot"}, {0, "object_value"}, {0, "object_value"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "always_plot"}, {2, ""}, {3, ""}, {1, ""}, {0, ""}, {1, ""}, {1, ""}, {1, ""}}, {{true, "always_plot"}, {true, "object_value"}, {true, "object_value"}, {true, "always_plot"}, {true, "object_value"}, {false, "object_value"}, {true, "always_plot"}, {true, "object_value"}, {false, "object_value"}, {true, "always_plot"}, {true, "always_plot"}, {true, "object_value"}, {true, "object_value"}, {true, "always_plot"}, {false, "always_plot"}, {true, "object_value"}, {false, "object_value"}, {false, "object_value"}}},
+    {"history", "PLOTTRANSPARENCYOVERRIDE", {{0, "always_plot"}, {0, "object_value"}, {0, "object_value"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "never_plot"}, {2, ""}, {3, ""}, {1, ""}, {0, ""}, {1, ""}, {1, ""}, {1, ""}}, {{true, "always_plot"}, {true, "object_value"}, {true, "object_value"}, {true, "always_plot"}, {true, "object_value"}, {false, "object_value"}, {true, "always_plot"}, {true, "object_value"}, {false, "object_value"}, {true, "always_plot"}, {true, "never_plot"}, {false, "never_plot"}, {true, "object_value"}, {true, "never_plot"}, {false, "never_plot"}, {true, "always_plot"}, {true, "object_value"}, {false, "object_value"}}},
     {"first steps", "PLOTTRANSPARENCYOVERRIDE", {{0, ""}, {1, ""}, {2, ""}, {0, "object_value"}, {1, ""}, {0, "always_plot"}, {3, ""}, {1, ""}, {2, ""}, {1, ""}, {1, ""}}, {{false, "object_value"}, {false, "object_value"}, {false, "object_value"}, {true, "object_value"}, {false, "object_value"}, {true, "always_plot"}, {true, "object_value"}, {true, "always_plot"}, {true, "object_value"}, {true, "always_plot"}, {true, "object_value"}}},
 };
 
@@ -1351,7 +1351,7 @@ inline const std::vector<LoadCase> k_autocad0511_c5 = {
     {"spelling is canonicalised", "RIBBONDOCKEDHEIGHT", "RIBBONDOCKEDHEIGHT=100\012", "100", 1, "100", "TOOLTIPTRANSPARENCY", "100"},
 };
 inline const std::vector<UndoCase> k_autocad0511_c6 = {
-    {"history", "RIBBONDOCKEDHEIGHT", {{0, "100"}, {0, "1000"}, {0, "1000"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "100"}, {2, ""}, {3, ""}, {1, ""}, {0, "99"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "100"}, {true, "1000"}, {true, "1000"}, {true, "100"}, {true, "200"}, {false, "200"}, {true, "100"}, {true, "1000"}, {false, "1000"}, {true, "100"}, {true, "100"}, {true, "1000"}, {true, "200"}, {true, "1000"}, {false, "1000"}, {true, "100"}, {true, "200"}, {false, "200"}}},
+    {"history", "RIBBONDOCKEDHEIGHT", {{0, "100"}, {0, "1000"}, {0, "1000"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "550"}, {2, ""}, {3, ""}, {1, ""}, {0, "99"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "100"}, {true, "1000"}, {true, "1000"}, {true, "100"}, {true, "200"}, {false, "200"}, {true, "100"}, {true, "1000"}, {false, "1000"}, {true, "100"}, {true, "550"}, {false, "550"}, {true, "200"}, {true, "550"}, {false, "550"}, {true, "100"}, {true, "200"}, {false, "200"}}},
     {"first steps", "RIBBONDOCKEDHEIGHT", {{0, "99"}, {1, ""}, {2, ""}, {0, "200"}, {1, ""}, {0, "100"}, {3, ""}, {1, ""}, {2, ""}, {1, ""}, {1, ""}}, {{false, "200"}, {false, "200"}, {false, "200"}, {true, "200"}, {false, "200"}, {true, "100"}, {true, "200"}, {true, "100"}, {true, "200"}, {true, "100"}, {true, "200"}}},
 };
 
@@ -1405,7 +1405,7 @@ inline const std::vector<LoadCase> k_autocad0568_c5 = {
     {"spelling is canonicalised", "TOOLTIPTRANSPARENCY", "TOOLTIPTRANSPARENCY=0\012", "100", 1, "0", "TSPACEFAC", "0.25"},
 };
 inline const std::vector<UndoCase> k_autocad0568_c6 = {
-    {"history", "TOOLTIPTRANSPARENCY", {{0, "100"}, {0, "0"}, {0, "0"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "100"}, {2, ""}, {3, ""}, {1, ""}, {0, "-1"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "100"}, {true, "0"}, {true, "0"}, {true, "100"}, {true, "0"}, {false, "0"}, {true, "100"}, {true, "0"}, {false, "0"}, {true, "100"}, {true, "100"}, {true, "0"}, {true, "0"}, {true, "100"}, {false, "100"}, {true, "0"}, {false, "0"}, {false, "0"}}},
+    {"history", "TOOLTIPTRANSPARENCY", {{0, "100"}, {0, "0"}, {0, "0"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "50"}, {2, ""}, {3, ""}, {1, ""}, {0, "-1"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "100"}, {true, "0"}, {true, "0"}, {true, "100"}, {true, "0"}, {false, "0"}, {true, "100"}, {true, "0"}, {false, "0"}, {true, "100"}, {true, "50"}, {false, "50"}, {true, "0"}, {true, "50"}, {false, "50"}, {true, "100"}, {true, "0"}, {false, "0"}}},
     {"first steps", "TOOLTIPTRANSPARENCY", {{0, "-1"}, {1, ""}, {2, ""}, {0, "0"}, {1, ""}, {0, "100"}, {3, ""}, {1, ""}, {2, ""}, {1, ""}, {1, ""}}, {{false, "0"}, {false, "0"}, {false, "0"}, {true, "0"}, {false, "0"}, {true, "100"}, {true, "0"}, {true, "100"}, {true, "0"}, {true, "100"}, {true, "0"}}},
 };
 
@@ -1464,7 +1464,7 @@ inline const std::vector<LoadCase> k_autocad0578_c5 = {
     {"spelling is canonicalised", "TSPACEFAC", "TSPACEFAC=0.25\012", "0.25", 1, "0.25", "TSPACETYPE", "exactly"},
 };
 inline const std::vector<UndoCase> k_autocad0578_c6 = {
-    {"history", "TSPACEFAC", {{0, "0.25"}, {0, "4"}, {0, "4"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "0.25"}, {2, ""}, {3, ""}, {1, ""}, {0, "0.249999"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "0.25"}, {true, "4"}, {true, "4"}, {true, "0.25"}, {true, "1"}, {false, "1"}, {true, "0.25"}, {true, "4"}, {false, "4"}, {true, "0.25"}, {true, "0.25"}, {true, "4"}, {true, "1"}, {true, "4"}, {false, "4"}, {true, "0.25"}, {true, "1"}, {false, "1"}}},
+    {"history", "TSPACEFAC", {{0, "0.25"}, {0, "4"}, {0, "4"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "2.125"}, {2, ""}, {3, ""}, {1, ""}, {0, "0.249999"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "0.25"}, {true, "4"}, {true, "4"}, {true, "0.25"}, {true, "1"}, {false, "1"}, {true, "0.25"}, {true, "4"}, {false, "4"}, {true, "0.25"}, {true, "2.125"}, {false, "2.125"}, {true, "1"}, {true, "2.125"}, {false, "2.125"}, {true, "0.25"}, {true, "1"}, {false, "1"}}},
     {"first steps", "TSPACEFAC", {{0, "0.249999"}, {1, ""}, {2, ""}, {0, "1"}, {1, ""}, {0, "0.25"}, {3, ""}, {1, ""}, {2, ""}, {1, ""}, {1, ""}}, {{false, "1"}, {false, "1"}, {false, "1"}, {true, "1"}, {false, "1"}, {true, "0.25"}, {true, "1"}, {true, "0.25"}, {true, "1"}, {true, "0.25"}, {true, "1"}}},
 };
 
@@ -1552,7 +1552,7 @@ inline const std::vector<LoadCase> k_autocad0580_c5 = {
     {"spelling is canonicalised", "TSTACKALIGN", "TSTACKALIGN=bottom\012", "bottom", 1, "bottom", "WSCURRENT", "a"},
 };
 inline const std::vector<UndoCase> k_autocad0580_c6 = {
-    {"history", "TSTACKALIGN", {{0, "bottom"}, {0, "centre"}, {0, "centre"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "bottom"}, {2, ""}, {3, ""}, {1, ""}, {0, ""}, {1, ""}, {1, ""}, {1, ""}}, {{true, "bottom"}, {true, "centre"}, {true, "centre"}, {true, "bottom"}, {true, "centre"}, {false, "centre"}, {true, "bottom"}, {true, "centre"}, {false, "centre"}, {true, "bottom"}, {true, "bottom"}, {true, "centre"}, {true, "centre"}, {true, "bottom"}, {false, "bottom"}, {true, "centre"}, {false, "centre"}, {false, "centre"}}},
+    {"history", "TSTACKALIGN", {{0, "bottom"}, {0, "centre"}, {0, "centre"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "top"}, {2, ""}, {3, ""}, {1, ""}, {0, ""}, {1, ""}, {1, ""}, {1, ""}}, {{true, "bottom"}, {true, "centre"}, {true, "centre"}, {true, "bottom"}, {true, "centre"}, {false, "centre"}, {true, "bottom"}, {true, "centre"}, {false, "centre"}, {true, "bottom"}, {true, "top"}, {false, "top"}, {true, "centre"}, {true, "top"}, {false, "top"}, {true, "bottom"}, {true, "centre"}, {false, "centre"}}},
     {"first steps", "TSTACKALIGN", {{0, ""}, {1, ""}, {2, ""}, {0, "centre"}, {1, ""}, {0, "bottom"}, {3, ""}, {1, ""}, {2, ""}, {1, ""}, {1, ""}}, {{false, "centre"}, {false, "centre"}, {false, "centre"}, {true, "centre"}, {false, "centre"}, {true, "bottom"}, {true, "centre"}, {true, "bottom"}, {true, "centre"}, {true, "bottom"}, {true, "centre"}}},
 };
 
@@ -1598,7 +1598,7 @@ inline const std::vector<LoadCase> k_autocad0636_c5 = {
     {"spelling is canonicalised", "WSCURRENT", "WSCURRENT=a\012", "a", 1, "a", "suppress_dimension_line_1", "true"},
 };
 inline const std::vector<UndoCase> k_autocad0636_c6 = {
-    {"history", "WSCURRENT", {{0, "a"}, {0, "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, {0, "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "a"}, {2, ""}, {3, ""}, {1, ""}, {0, ""}, {1, ""}, {1, ""}, {1, ""}}, {{true, "a"}, {true, "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, {true, "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, {true, "a"}, {true, "drafting"}, {false, "drafting"}, {true, "a"}, {true, "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, {false, "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, {true, "a"}, {true, "a"}, {true, "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, {true, "drafting"}, {true, "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, {false, "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, {true, "a"}, {true, "drafting"}, {false, "drafting"}}},
+    {"history", "WSCURRENT", {{0, "a"}, {0, "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, {0, "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "my style 2"}, {2, ""}, {3, ""}, {1, ""}, {0, ""}, {1, ""}, {1, ""}, {1, ""}}, {{true, "a"}, {true, "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, {true, "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, {true, "a"}, {true, "drafting"}, {false, "drafting"}, {true, "a"}, {true, "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, {false, "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, {true, "a"}, {true, "my style 2"}, {false, "my style 2"}, {true, "drafting"}, {true, "my style 2"}, {false, "my style 2"}, {true, "a"}, {true, "drafting"}, {false, "drafting"}}},
     {"first steps", "WSCURRENT", {{0, ""}, {1, ""}, {2, ""}, {0, "drafting"}, {1, ""}, {0, "a"}, {3, ""}, {1, ""}, {2, ""}, {1, ""}, {1, ""}}, {{false, "drafting"}, {false, "drafting"}, {false, "drafting"}, {true, "drafting"}, {false, "drafting"}, {true, "a"}, {true, "drafting"}, {true, "a"}, {true, "drafting"}, {true, "a"}, {true, "drafting"}}},
 };
 
@@ -1703,7 +1703,7 @@ inline const std::vector<LoadCase> k_autocad1017_c5 = {
     {"spelling is canonicalised", "round_off", "round_off=0\012", "1000", 1, "0", "overall_scale", "0.0001"},
 };
 inline const std::vector<UndoCase> k_autocad1017_c6 = {
-    {"history", "round_off", {{0, "1000"}, {0, "0"}, {0, "0"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "1000"}, {2, ""}, {3, ""}, {1, ""}, {0, "-0.000001"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "1000"}, {true, "0"}, {true, "0"}, {true, "1000"}, {true, "0"}, {false, "0"}, {true, "1000"}, {true, "0"}, {false, "0"}, {true, "1000"}, {true, "1000"}, {true, "0"}, {true, "0"}, {true, "1000"}, {false, "1000"}, {true, "0"}, {false, "0"}, {false, "0"}}},
+    {"history", "round_off", {{0, "1000"}, {0, "0"}, {0, "0"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "500.0"}, {2, ""}, {3, ""}, {1, ""}, {0, "-0.000001"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "1000"}, {true, "0"}, {true, "0"}, {true, "1000"}, {true, "0"}, {false, "0"}, {true, "1000"}, {true, "0"}, {false, "0"}, {true, "1000"}, {true, "500"}, {false, "500"}, {true, "0"}, {true, "500"}, {false, "500"}, {true, "1000"}, {true, "0"}, {false, "0"}}},
     {"first steps", "round_off", {{0, "-0.000001"}, {1, ""}, {2, ""}, {0, "0"}, {1, ""}, {0, "1000"}, {3, ""}, {1, ""}, {2, ""}, {1, ""}, {1, ""}}, {{false, "0"}, {false, "0"}, {false, "0"}, {true, "0"}, {false, "0"}, {true, "1000"}, {true, "0"}, {true, "1000"}, {true, "0"}, {true, "1000"}, {true, "0"}}},
 };
 inline const std::vector<RoundCase> k_autocad1017_c7 = {
@@ -1784,7 +1784,7 @@ inline const std::vector<LoadCase> k_autocad1013_c5 = {
     {"spelling is canonicalised", "overall_scale", "overall_scale=0.0001\012", "0.0001", 1, "0.0001", "offset_from_dim_line", "0"},
 };
 inline const std::vector<UndoCase> k_autocad1013_c6 = {
-    {"history", "overall_scale", {{0, "0.0001"}, {0, "10000"}, {0, "10000"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "0.0001"}, {2, ""}, {3, ""}, {1, ""}, {0, "0.000099"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "0.0001"}, {true, "10000"}, {true, "10000"}, {true, "0.0001"}, {true, "1"}, {false, "1"}, {true, "0.0001"}, {true, "10000"}, {false, "10000"}, {true, "0.0001"}, {true, "0.0001"}, {true, "10000"}, {true, "1"}, {true, "10000"}, {false, "10000"}, {true, "0.0001"}, {true, "1"}, {false, "1"}}},
+    {"history", "overall_scale", {{0, "0.0001"}, {0, "10000"}, {0, "10000"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "5000.00005"}, {2, ""}, {3, ""}, {1, ""}, {0, "0.000099"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "0.0001"}, {true, "10000"}, {true, "10000"}, {true, "0.0001"}, {true, "1"}, {false, "1"}, {true, "0.0001"}, {true, "10000"}, {false, "10000"}, {true, "0.0001"}, {true, "5000.00005"}, {false, "5000.00005"}, {true, "1"}, {true, "5000.00005"}, {false, "5000.00005"}, {true, "0.0001"}, {true, "1"}, {false, "1"}}},
     {"first steps", "overall_scale", {{0, "0.000099"}, {1, ""}, {2, ""}, {0, "1"}, {1, ""}, {0, "0.0001"}, {3, ""}, {1, ""}, {2, ""}, {1, ""}, {1, ""}}, {{false, "1"}, {false, "1"}, {false, "1"}, {true, "1"}, {false, "1"}, {true, "0.0001"}, {true, "1"}, {true, "0.0001"}, {true, "1"}, {true, "0.0001"}, {true, "1"}}},
 };
 
@@ -1845,7 +1845,7 @@ inline const std::vector<LoadCase> k_autocad1011_c5 = {
     {"spelling is canonicalised", "offset_from_dim_line", "offset_from_dim_line=0\012", "0", 1, "0", "fraction_height_scale", "0.1"},
 };
 inline const std::vector<UndoCase> k_autocad1011_c6 = {
-    {"history", "offset_from_dim_line", {{0, "0"}, {0, "100"}, {0, "100"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "0"}, {2, ""}, {3, ""}, {1, ""}, {0, "-0.000001"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "0"}, {true, "100"}, {true, "100"}, {true, "0"}, {true, "0.625"}, {false, "0.625"}, {true, "0"}, {true, "100"}, {false, "100"}, {true, "0"}, {true, "0"}, {true, "100"}, {true, "0.625"}, {true, "100"}, {false, "100"}, {true, "0"}, {true, "0.625"}, {false, "0.625"}}},
+    {"history", "offset_from_dim_line", {{0, "0"}, {0, "100"}, {0, "100"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "50.0"}, {2, ""}, {3, ""}, {1, ""}, {0, "-0.000001"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "0"}, {true, "100"}, {true, "100"}, {true, "0"}, {true, "0.625"}, {false, "0.625"}, {true, "0"}, {true, "100"}, {false, "100"}, {true, "0"}, {true, "50"}, {false, "50"}, {true, "0.625"}, {true, "50"}, {false, "50"}, {true, "0"}, {true, "0.625"}, {false, "0.625"}}},
     {"first steps", "offset_from_dim_line", {{0, "-0.000001"}, {1, ""}, {2, ""}, {0, "0.625"}, {1, ""}, {0, "0"}, {3, ""}, {1, ""}, {2, ""}, {1, ""}, {1, ""}}, {{false, "0.625"}, {false, "0.625"}, {false, "0.625"}, {true, "0.625"}, {false, "0.625"}, {true, "0"}, {true, "0.625"}, {true, "0"}, {true, "0.625"}, {true, "0"}, {true, "0.625"}}},
 };
 
@@ -1904,7 +1904,7 @@ inline const std::vector<LoadCase> k_autocad1010_c5 = {
     {"spelling is canonicalised", "fraction_height_scale", "fraction_height_scale=0.1\012", "0.1", 1, "0.1", "wall_structure", "composite"},
 };
 inline const std::vector<UndoCase> k_autocad1010_c6 = {
-    {"history", "fraction_height_scale", {{0, "0.1"}, {0, "10"}, {0, "10"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "0.1"}, {2, ""}, {3, ""}, {1, ""}, {0, "0.099999"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "0.1"}, {true, "10"}, {true, "10"}, {true, "0.1"}, {true, "1"}, {false, "1"}, {true, "0.1"}, {true, "10"}, {false, "10"}, {true, "0.1"}, {true, "0.1"}, {true, "10"}, {true, "1"}, {true, "10"}, {false, "10"}, {true, "0.1"}, {true, "1"}, {false, "1"}}},
+    {"history", "fraction_height_scale", {{0, "0.1"}, {0, "10"}, {0, "10"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "5.05"}, {2, ""}, {3, ""}, {1, ""}, {0, "0.099999"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "0.1"}, {true, "10"}, {true, "10"}, {true, "0.1"}, {true, "1"}, {false, "1"}, {true, "0.1"}, {true, "10"}, {false, "10"}, {true, "0.1"}, {true, "5.05"}, {false, "5.05"}, {true, "1"}, {true, "5.05"}, {false, "5.05"}, {true, "0.1"}, {true, "1"}, {false, "1"}}},
     {"first steps", "fraction_height_scale", {{0, "0.099999"}, {1, ""}, {2, ""}, {0, "1"}, {1, ""}, {0, "0.1"}, {3, ""}, {1, ""}, {2, ""}, {1, ""}, {1, ""}}, {{false, "1"}, {false, "1"}, {false, "1"}, {true, "1"}, {false, "1"}, {true, "0.1"}, {true, "1"}, {true, "0.1"}, {true, "1"}, {true, "0.1"}, {true, "1"}}},
 };
 
@@ -1949,7 +1949,7 @@ inline const std::vector<LoadCase> k_archicad0059_c5 = {
     {"spelling is canonicalised", "wall_structure", "wall_structure=basic\012", "composite", 1, "basic", "wall_height", "0.01"},
 };
 inline const std::vector<UndoCase> k_archicad0059_c6 = {
-    {"history", "wall_structure", {{0, "composite"}, {0, "basic"}, {0, "basic"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "composite"}, {2, ""}, {3, ""}, {1, ""}, {0, ""}, {1, ""}, {1, ""}, {1, ""}}, {{true, "composite"}, {true, "basic"}, {true, "basic"}, {true, "composite"}, {true, "basic"}, {false, "basic"}, {true, "composite"}, {true, "basic"}, {false, "basic"}, {true, "composite"}, {true, "composite"}, {true, "basic"}, {true, "basic"}, {true, "composite"}, {false, "composite"}, {true, "basic"}, {false, "basic"}, {false, "basic"}}},
+    {"history", "wall_structure", {{0, "composite"}, {0, "basic"}, {0, "basic"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "complex"}, {2, ""}, {3, ""}, {1, ""}, {0, ""}, {1, ""}, {1, ""}, {1, ""}}, {{true, "composite"}, {true, "basic"}, {true, "basic"}, {true, "composite"}, {true, "basic"}, {false, "basic"}, {true, "composite"}, {true, "basic"}, {false, "basic"}, {true, "composite"}, {true, "complex"}, {false, "complex"}, {true, "basic"}, {true, "complex"}, {false, "complex"}, {true, "composite"}, {true, "basic"}, {false, "basic"}}},
     {"first steps", "wall_structure", {{0, ""}, {1, ""}, {2, ""}, {0, "basic"}, {1, ""}, {0, "composite"}, {3, ""}, {1, ""}, {2, ""}, {1, ""}, {1, ""}}, {{false, "basic"}, {false, "basic"}, {false, "basic"}, {true, "basic"}, {false, "basic"}, {true, "composite"}, {true, "basic"}, {true, "composite"}, {true, "basic"}, {true, "composite"}, {true, "basic"}}},
 };
 
@@ -2008,7 +2008,7 @@ inline const std::vector<LoadCase> k_archicad0060_c5 = {
     {"spelling is canonicalised", "wall_height", "wall_height=0.01\012", "0.01", 1, "0.01", "wall_thickness", "0.001"},
 };
 inline const std::vector<UndoCase> k_archicad0060_c6 = {
-    {"history", "wall_height", {{0, "0.01"}, {0, "1000"}, {0, "1000"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "0.01"}, {2, ""}, {3, ""}, {1, ""}, {0, "0.009999"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "0.01"}, {true, "1000"}, {true, "1000"}, {true, "0.01"}, {true, "3"}, {false, "3"}, {true, "0.01"}, {true, "1000"}, {false, "1000"}, {true, "0.01"}, {true, "0.01"}, {true, "1000"}, {true, "3"}, {true, "1000"}, {false, "1000"}, {true, "0.01"}, {true, "3"}, {false, "3"}}},
+    {"history", "wall_height", {{0, "0.01"}, {0, "1000"}, {0, "1000"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "500.005"}, {2, ""}, {3, ""}, {1, ""}, {0, "0.009999"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "0.01"}, {true, "1000"}, {true, "1000"}, {true, "0.01"}, {true, "3"}, {false, "3"}, {true, "0.01"}, {true, "1000"}, {false, "1000"}, {true, "0.01"}, {true, "500.005"}, {false, "500.005"}, {true, "3"}, {true, "500.005"}, {false, "500.005"}, {true, "0.01"}, {true, "3"}, {false, "3"}}},
     {"first steps", "wall_height", {{0, "0.009999"}, {1, ""}, {2, ""}, {0, "3"}, {1, ""}, {0, "0.01"}, {3, ""}, {1, ""}, {2, ""}, {1, ""}, {1, ""}}, {{false, "3"}, {false, "3"}, {false, "3"}, {true, "3"}, {false, "3"}, {true, "0.01"}, {true, "3"}, {true, "0.01"}, {true, "3"}, {true, "0.01"}, {true, "3"}}},
 };
 
@@ -2067,7 +2067,7 @@ inline const std::vector<LoadCase> k_archicad0061_c5 = {
     {"spelling is canonicalised", "wall_thickness", "wall_thickness=0.001\012", "0.001", 1, "0.001", "reference_line_offset", "-100"},
 };
 inline const std::vector<UndoCase> k_archicad0061_c6 = {
-    {"history", "wall_thickness", {{0, "0.001"}, {0, "100"}, {0, "100"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "0.001"}, {2, ""}, {3, ""}, {1, ""}, {0, "0.000999"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "0.001"}, {true, "100"}, {true, "100"}, {true, "0.001"}, {true, "0.2"}, {false, "0.2"}, {true, "0.001"}, {true, "100"}, {false, "100"}, {true, "0.001"}, {true, "0.001"}, {true, "100"}, {true, "0.2"}, {true, "100"}, {false, "100"}, {true, "0.001"}, {true, "0.2"}, {false, "0.2"}}},
+    {"history", "wall_thickness", {{0, "0.001"}, {0, "100"}, {0, "100"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "50.0005"}, {2, ""}, {3, ""}, {1, ""}, {0, "0.000999"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "0.001"}, {true, "100"}, {true, "100"}, {true, "0.001"}, {true, "0.2"}, {false, "0.2"}, {true, "0.001"}, {true, "100"}, {false, "100"}, {true, "0.001"}, {true, "50.0005"}, {false, "50.0005"}, {true, "0.2"}, {true, "50.0005"}, {false, "50.0005"}, {true, "0.001"}, {true, "0.2"}, {false, "0.2"}}},
     {"first steps", "wall_thickness", {{0, "0.000999"}, {1, ""}, {2, ""}, {0, "0.2"}, {1, ""}, {0, "0.001"}, {3, ""}, {1, ""}, {2, ""}, {1, ""}, {1, ""}}, {{false, "0.2"}, {false, "0.2"}, {false, "0.2"}, {true, "0.2"}, {false, "0.2"}, {true, "0.001"}, {true, "0.2"}, {true, "0.001"}, {true, "0.2"}, {true, "0.001"}, {true, "0.2"}}},
 };
 
@@ -2128,7 +2128,7 @@ inline const std::vector<LoadCase> k_archicad0063_c5 = {
     {"spelling is canonicalised", "reference_line_offset", "reference_line_offset=-100\012", "-100", 1, "-100", "column_cross_section", "circular"},
 };
 inline const std::vector<UndoCase> k_archicad0063_c6 = {
-    {"history", "reference_line_offset", {{0, "-100"}, {0, "100"}, {0, "100"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "-100"}, {2, ""}, {3, ""}, {1, ""}, {0, "-100.000001"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "-100"}, {true, "100"}, {true, "100"}, {true, "-100"}, {true, "0"}, {false, "0"}, {true, "-100"}, {true, "100"}, {false, "100"}, {true, "-100"}, {true, "-100"}, {true, "100"}, {true, "0"}, {true, "100"}, {false, "100"}, {true, "-100"}, {true, "0"}, {false, "0"}}},
+    {"history", "reference_line_offset", {{0, "-100"}, {0, "100"}, {0, "100"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "0.0"}, {2, ""}, {3, ""}, {1, ""}, {0, "-100.000001"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "-100"}, {true, "100"}, {true, "100"}, {true, "-100"}, {true, "0"}, {false, "0"}, {true, "-100"}, {true, "100"}, {false, "100"}, {true, "-100"}, {true, "0"}, {false, "0"}, {true, "0"}, {true, "-100"}, {false, "-100"}, {true, "0"}, {false, "0"}, {false, "0"}}},
     {"first steps", "reference_line_offset", {{0, "-100.000001"}, {1, ""}, {2, ""}, {0, "0"}, {1, ""}, {0, "-100"}, {3, ""}, {1, ""}, {2, ""}, {1, ""}, {1, ""}}, {{false, "0"}, {false, "0"}, {false, "0"}, {true, "0"}, {false, "0"}, {true, "-100"}, {true, "0"}, {true, "-100"}, {true, "0"}, {true, "-100"}, {true, "0"}}},
 };
 
@@ -2173,7 +2173,7 @@ inline const std::vector<LoadCase> k_archicad0079_c5 = {
     {"spelling is canonicalised", "column_cross_section", "column_cross_section=rectangular\012", "circular", 1, "rectangular", "column_orientation", "90"},
 };
 inline const std::vector<UndoCase> k_archicad0079_c6 = {
-    {"history", "column_cross_section", {{0, "circular"}, {0, "rectangular"}, {0, "rectangular"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "circular"}, {2, ""}, {3, ""}, {1, ""}, {0, ""}, {1, ""}, {1, ""}, {1, ""}}, {{true, "circular"}, {true, "rectangular"}, {true, "rectangular"}, {true, "circular"}, {true, "rectangular"}, {false, "rectangular"}, {true, "circular"}, {true, "rectangular"}, {false, "rectangular"}, {true, "circular"}, {true, "circular"}, {true, "rectangular"}, {true, "rectangular"}, {true, "circular"}, {false, "circular"}, {true, "rectangular"}, {false, "rectangular"}, {false, "rectangular"}}},
+    {"history", "column_cross_section", {{0, "circular"}, {0, "rectangular"}, {0, "rectangular"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "profile"}, {2, ""}, {3, ""}, {1, ""}, {0, ""}, {1, ""}, {1, ""}, {1, ""}}, {{true, "circular"}, {true, "rectangular"}, {true, "rectangular"}, {true, "circular"}, {true, "rectangular"}, {false, "rectangular"}, {true, "circular"}, {true, "rectangular"}, {false, "rectangular"}, {true, "circular"}, {true, "profile"}, {false, "profile"}, {true, "rectangular"}, {true, "profile"}, {false, "profile"}, {true, "circular"}, {true, "rectangular"}, {false, "rectangular"}}},
     {"first steps", "column_cross_section", {{0, ""}, {1, ""}, {2, ""}, {0, "rectangular"}, {1, ""}, {0, "circular"}, {3, ""}, {1, ""}, {2, ""}, {1, ""}, {1, ""}}, {{false, "rectangular"}, {false, "rectangular"}, {false, "rectangular"}, {true, "rectangular"}, {false, "rectangular"}, {true, "circular"}, {true, "rectangular"}, {true, "circular"}, {true, "rectangular"}, {true, "circular"}, {true, "rectangular"}}},
 };
 
@@ -2189,12 +2189,14 @@ inline const std::vector<AcceptCase> k_archicad0080_c2 = {
     {"minus ninety", "column_orientation", "-90", "270"},
     {"minus a full turn", "column_orientation", "-360", "0"},
     {"minus a quarter and a bit", "column_orientation", "-0.25", "359.75"},
-    {"just below a full turn", "column_orientation", "359.999999999999", "359.999999999999"},
+    {"just below a full turn", "column_orientation", "359.9999999994", "359.999999999"},
+    {"rounds up to a full turn, so to zero", "column_orientation", "359.9999999996", "0"},
+    {"digits beyond nine places are rounded", "column_orientation", "1.2345678906", "1.234567891"},
     {"lowest", "column_orientation", "-1000000", "80"},
     {"highest", "column_orientation", "1000000", "280"},
     {"minus zero", "column_orientation", "-0", "0"},
     {"tiny negative", "column_orientation", "-0.000000000000001", "0"},
-    {"tiny positive", "column_orientation", "0.000000000000001", "0.000000000000001"},
+    {"tiny positive", "column_orientation", "0.000000000000001", "0"},
     {"middle", "column_orientation", "7.25", "7.25"},
     {"default", "column_orientation", "0", "0"},
 };
@@ -2232,7 +2234,7 @@ inline const std::vector<LoadCase> k_archicad0080_c5 = {
     {"spelling is canonicalised", "column_orientation", "column_orientation=0\012", "90", 1, "0", "slab_thickness", "0.001"},
 };
 inline const std::vector<UndoCase> k_archicad0080_c6 = {
-    {"history", "column_orientation", {{0, "90"}, {0, "0"}, {0, "0"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "90"}, {2, ""}, {3, ""}, {1, ""}, {0, "-1000000.5"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "90"}, {true, "0"}, {true, "0"}, {true, "90"}, {true, "0"}, {false, "0"}, {true, "90"}, {true, "0"}, {false, "0"}, {true, "90"}, {true, "90"}, {true, "0"}, {true, "0"}, {true, "90"}, {false, "90"}, {true, "0"}, {false, "0"}, {false, "0"}}},
+    {"history", "column_orientation", {{0, "90"}, {0, "0"}, {0, "0"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "450.5"}, {2, ""}, {3, ""}, {1, ""}, {0, "-1000000.5"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "90"}, {true, "0"}, {true, "0"}, {true, "90"}, {true, "0"}, {false, "0"}, {true, "90"}, {true, "0"}, {false, "0"}, {true, "90"}, {true, "90.5"}, {false, "90.5"}, {true, "0"}, {true, "90.5"}, {false, "90.5"}, {true, "90"}, {true, "0"}, {false, "0"}}},
     {"first steps", "column_orientation", {{0, "-1000000.5"}, {1, ""}, {2, ""}, {0, "0"}, {1, ""}, {0, "90"}, {3, ""}, {1, ""}, {2, ""}, {1, ""}, {1, ""}}, {{false, "0"}, {false, "0"}, {false, "0"}, {true, "0"}, {false, "0"}, {true, "90"}, {true, "0"}, {true, "90"}, {true, "0"}, {true, "90"}, {true, "0"}}},
 };
 
@@ -2291,7 +2293,7 @@ inline const std::vector<LoadCase> k_archicad0082_c5 = {
     {"spelling is canonicalised", "slab_thickness", "slab_thickness=0.001\012", "0.001", 1, "0.001", "slab_edge_type", "perpendicular"},
 };
 inline const std::vector<UndoCase> k_archicad0082_c6 = {
-    {"history", "slab_thickness", {{0, "0.001"}, {0, "100"}, {0, "100"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "0.001"}, {2, ""}, {3, ""}, {1, ""}, {0, "0.000999"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "0.001"}, {true, "100"}, {true, "100"}, {true, "0.001"}, {true, "0.25"}, {false, "0.25"}, {true, "0.001"}, {true, "100"}, {false, "100"}, {true, "0.001"}, {true, "0.001"}, {true, "100"}, {true, "0.25"}, {true, "100"}, {false, "100"}, {true, "0.001"}, {true, "0.25"}, {false, "0.25"}}},
+    {"history", "slab_thickness", {{0, "0.001"}, {0, "100"}, {0, "100"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "50.0005"}, {2, ""}, {3, ""}, {1, ""}, {0, "0.000999"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "0.001"}, {true, "100"}, {true, "100"}, {true, "0.001"}, {true, "0.25"}, {false, "0.25"}, {true, "0.001"}, {true, "100"}, {false, "100"}, {true, "0.001"}, {true, "50.0005"}, {false, "50.0005"}, {true, "0.25"}, {true, "50.0005"}, {false, "50.0005"}, {true, "0.001"}, {true, "0.25"}, {false, "0.25"}}},
     {"first steps", "slab_thickness", {{0, "0.000999"}, {1, ""}, {2, ""}, {0, "0.25"}, {1, ""}, {0, "0.001"}, {3, ""}, {1, ""}, {2, ""}, {1, ""}, {1, ""}}, {{false, "0.25"}, {false, "0.25"}, {false, "0.25"}, {true, "0.25"}, {false, "0.25"}, {true, "0.001"}, {true, "0.25"}, {true, "0.001"}, {true, "0.25"}, {true, "0.001"}, {true, "0.25"}}},
 };
 
@@ -2336,7 +2338,7 @@ inline const std::vector<LoadCase> k_archicad0085_c5 = {
     {"spelling is canonicalised", "slab_edge_type", "slab_edge_type=vertical\012", "perpendicular", 1, "vertical", "roof_eaves_overhang", "0"},
 };
 inline const std::vector<UndoCase> k_archicad0085_c6 = {
-    {"history", "slab_edge_type", {{0, "perpendicular"}, {0, "vertical"}, {0, "vertical"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "perpendicular"}, {2, ""}, {3, ""}, {1, ""}, {0, ""}, {1, ""}, {1, ""}, {1, ""}}, {{true, "perpendicular"}, {true, "vertical"}, {true, "vertical"}, {true, "perpendicular"}, {true, "vertical"}, {false, "vertical"}, {true, "perpendicular"}, {true, "vertical"}, {false, "vertical"}, {true, "perpendicular"}, {true, "perpendicular"}, {true, "vertical"}, {true, "vertical"}, {true, "perpendicular"}, {false, "perpendicular"}, {true, "vertical"}, {false, "vertical"}, {false, "vertical"}}},
+    {"history", "slab_edge_type", {{0, "perpendicular"}, {0, "vertical"}, {0, "vertical"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "custom"}, {2, ""}, {3, ""}, {1, ""}, {0, ""}, {1, ""}, {1, ""}, {1, ""}}, {{true, "perpendicular"}, {true, "vertical"}, {true, "vertical"}, {true, "perpendicular"}, {true, "vertical"}, {false, "vertical"}, {true, "perpendicular"}, {true, "vertical"}, {false, "vertical"}, {true, "perpendicular"}, {true, "custom"}, {false, "custom"}, {true, "vertical"}, {true, "custom"}, {false, "custom"}, {true, "perpendicular"}, {true, "vertical"}, {false, "vertical"}}},
     {"first steps", "slab_edge_type", {{0, ""}, {1, ""}, {2, ""}, {0, "vertical"}, {1, ""}, {0, "perpendicular"}, {3, ""}, {1, ""}, {2, ""}, {1, ""}, {1, ""}}, {{false, "vertical"}, {false, "vertical"}, {false, "vertical"}, {true, "vertical"}, {false, "vertical"}, {true, "perpendicular"}, {true, "vertical"}, {true, "perpendicular"}, {true, "vertical"}, {true, "perpendicular"}, {true, "vertical"}}},
 };
 
@@ -2397,7 +2399,7 @@ inline const std::vector<LoadCase> k_archicad0092_c5 = {
     {"spelling is canonicalised", "roof_eaves_overhang", "roof_eaves_overhang=0\012", "0", 1, "0", "roof_structure", "composite"},
 };
 inline const std::vector<UndoCase> k_archicad0092_c6 = {
-    {"history", "roof_eaves_overhang", {{0, "0"}, {0, "100"}, {0, "100"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "0"}, {2, ""}, {3, ""}, {1, ""}, {0, "-0.000001"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "0"}, {true, "100"}, {true, "100"}, {true, "0"}, {true, "0.5"}, {false, "0.5"}, {true, "0"}, {true, "100"}, {false, "100"}, {true, "0"}, {true, "0"}, {true, "100"}, {true, "0.5"}, {true, "100"}, {false, "100"}, {true, "0"}, {true, "0.5"}, {false, "0.5"}}},
+    {"history", "roof_eaves_overhang", {{0, "0"}, {0, "100"}, {0, "100"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "50.0"}, {2, ""}, {3, ""}, {1, ""}, {0, "-0.000001"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "0"}, {true, "100"}, {true, "100"}, {true, "0"}, {true, "0.5"}, {false, "0.5"}, {true, "0"}, {true, "100"}, {false, "100"}, {true, "0"}, {true, "50"}, {false, "50"}, {true, "0.5"}, {true, "50"}, {false, "50"}, {true, "0"}, {true, "0.5"}, {false, "0.5"}}},
     {"first steps", "roof_eaves_overhang", {{0, "-0.000001"}, {1, ""}, {2, ""}, {0, "0.5"}, {1, ""}, {0, "0"}, {3, ""}, {1, ""}, {2, ""}, {1, ""}, {1, ""}}, {{false, "0.5"}, {false, "0.5"}, {false, "0.5"}, {true, "0.5"}, {false, "0.5"}, {true, "0"}, {true, "0.5"}, {true, "0"}, {true, "0.5"}, {true, "0"}, {true, "0.5"}}},
 };
 
@@ -2442,7 +2444,7 @@ inline const std::vector<LoadCase> k_archicad0094_c5 = {
     {"spelling is canonicalised", "roof_structure", "roof_structure=basic\012", "composite", 1, "basic", "shell_thickness", "0.001"},
 };
 inline const std::vector<UndoCase> k_archicad0094_c6 = {
-    {"history", "roof_structure", {{0, "composite"}, {0, "basic"}, {0, "basic"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "composite"}, {2, ""}, {3, ""}, {1, ""}, {0, ""}, {1, ""}, {1, ""}, {1, ""}}, {{true, "composite"}, {true, "basic"}, {true, "basic"}, {true, "composite"}, {true, "basic"}, {false, "basic"}, {true, "composite"}, {true, "basic"}, {false, "basic"}, {true, "composite"}, {true, "composite"}, {true, "basic"}, {true, "basic"}, {true, "composite"}, {false, "composite"}, {true, "basic"}, {false, "basic"}, {false, "basic"}}},
+    {"history", "roof_structure", {{0, "composite"}, {0, "basic"}, {0, "basic"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "profile"}, {2, ""}, {3, ""}, {1, ""}, {0, ""}, {1, ""}, {1, ""}, {1, ""}}, {{true, "composite"}, {true, "basic"}, {true, "basic"}, {true, "composite"}, {true, "basic"}, {false, "basic"}, {true, "composite"}, {true, "basic"}, {false, "basic"}, {true, "composite"}, {true, "profile"}, {false, "profile"}, {true, "basic"}, {true, "profile"}, {false, "profile"}, {true, "composite"}, {true, "basic"}, {false, "basic"}}},
     {"first steps", "roof_structure", {{0, ""}, {1, ""}, {2, ""}, {0, "basic"}, {1, ""}, {0, "composite"}, {3, ""}, {1, ""}, {2, ""}, {1, ""}, {1, ""}}, {{false, "basic"}, {false, "basic"}, {false, "basic"}, {true, "basic"}, {false, "basic"}, {true, "composite"}, {true, "basic"}, {true, "composite"}, {true, "basic"}, {true, "composite"}, {true, "basic"}}},
 };
 
@@ -2501,7 +2503,7 @@ inline const std::vector<LoadCase> k_archicad0099_c5 = {
     {"spelling is canonicalised", "shell_thickness", "shell_thickness=0.001\012", "0.001", 1, "0.001", "shell_contour_edge_angle", "90"},
 };
 inline const std::vector<UndoCase> k_archicad0099_c6 = {
-    {"history", "shell_thickness", {{0, "0.001"}, {0, "100"}, {0, "100"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "0.001"}, {2, ""}, {3, ""}, {1, ""}, {0, "0.000999"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "0.001"}, {true, "100"}, {true, "100"}, {true, "0.001"}, {true, "0.15"}, {false, "0.15"}, {true, "0.001"}, {true, "100"}, {false, "100"}, {true, "0.001"}, {true, "0.001"}, {true, "100"}, {true, "0.15"}, {true, "100"}, {false, "100"}, {true, "0.001"}, {true, "0.15"}, {false, "0.15"}}},
+    {"history", "shell_thickness", {{0, "0.001"}, {0, "100"}, {0, "100"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "50.0005"}, {2, ""}, {3, ""}, {1, ""}, {0, "0.000999"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "0.001"}, {true, "100"}, {true, "100"}, {true, "0.001"}, {true, "0.15"}, {false, "0.15"}, {true, "0.001"}, {true, "100"}, {false, "100"}, {true, "0.001"}, {true, "50.0005"}, {false, "50.0005"}, {true, "0.15"}, {true, "50.0005"}, {false, "50.0005"}, {true, "0.001"}, {true, "0.15"}, {false, "0.15"}}},
     {"first steps", "shell_thickness", {{0, "0.000999"}, {1, ""}, {2, ""}, {0, "0.15"}, {1, ""}, {0, "0.001"}, {3, ""}, {1, ""}, {2, ""}, {1, ""}, {1, ""}}, {{false, "0.15"}, {false, "0.15"}, {false, "0.15"}, {true, "0.15"}, {false, "0.15"}, {true, "0.001"}, {true, "0.15"}, {true, "0.001"}, {true, "0.15"}, {true, "0.001"}, {true, "0.15"}}},
 };
 
@@ -2562,7 +2564,7 @@ inline const std::vector<LoadCase> k_archicad0101_c5 = {
     {"spelling is canonicalised", "shell_contour_edge_angle", "shell_contour_edge_angle=0\012", "90", 1, "0", "display_tooltips", "false"},
 };
 inline const std::vector<UndoCase> k_archicad0101_c6 = {
-    {"history", "shell_contour_edge_angle", {{0, "90"}, {0, "0"}, {0, "0"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "90"}, {2, ""}, {3, ""}, {1, ""}, {0, "-0.000001"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "90"}, {true, "0"}, {true, "0"}, {true, "90"}, {true, "0"}, {false, "0"}, {true, "90"}, {true, "0"}, {false, "0"}, {true, "90"}, {true, "90"}, {true, "0"}, {true, "0"}, {true, "90"}, {false, "90"}, {true, "0"}, {false, "0"}, {false, "0"}}},
+    {"history", "shell_contour_edge_angle", {{0, "90"}, {0, "0"}, {0, "0"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "45.0"}, {2, ""}, {3, ""}, {1, ""}, {0, "-0.000001"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "90"}, {true, "0"}, {true, "0"}, {true, "90"}, {true, "0"}, {false, "0"}, {true, "90"}, {true, "0"}, {false, "0"}, {true, "90"}, {true, "45"}, {false, "45"}, {true, "0"}, {true, "45"}, {false, "45"}, {true, "90"}, {true, "0"}, {false, "0"}}},
     {"first steps", "shell_contour_edge_angle", {{0, "-0.000001"}, {1, ""}, {2, ""}, {0, "0"}, {1, ""}, {0, "90"}, {3, ""}, {1, ""}, {2, ""}, {1, ""}, {1, ""}}, {{false, "0"}, {false, "0"}, {false, "0"}, {true, "0"}, {false, "0"}, {true, "90"}, {true, "0"}, {true, "90"}, {true, "0"}, {true, "90"}, {true, "0"}}},
 };
 
@@ -2740,7 +2742,7 @@ inline const std::vector<LoadCase> k_blender1071_c5 = {
     {"spelling is canonicalised", "language", "language=english\012", "french", 1, "english", "temporary_windows", "window"},
 };
 inline const std::vector<UndoCase> k_blender1071_c6 = {
-    {"history", "language", {{0, "french"}, {0, "english"}, {0, "english"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "french"}, {2, ""}, {3, ""}, {1, ""}, {0, ""}, {1, ""}, {1, ""}, {1, ""}}, {{true, "french"}, {true, "english"}, {true, "english"}, {true, "french"}, {true, "english"}, {false, "english"}, {true, "french"}, {true, "english"}, {false, "english"}, {true, "french"}, {true, "french"}, {true, "english"}, {true, "english"}, {true, "french"}, {false, "french"}, {true, "english"}, {false, "english"}, {false, "english"}}},
+    {"history", "language", {{0, "french"}, {0, "english"}, {0, "english"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "german"}, {2, ""}, {3, ""}, {1, ""}, {0, ""}, {1, ""}, {1, ""}, {1, ""}}, {{true, "french"}, {true, "english"}, {true, "english"}, {true, "french"}, {true, "english"}, {false, "english"}, {true, "french"}, {true, "english"}, {false, "english"}, {true, "french"}, {true, "german"}, {false, "german"}, {true, "english"}, {true, "german"}, {false, "german"}, {true, "french"}, {true, "english"}, {false, "english"}}},
     {"first steps", "language", {{0, ""}, {1, ""}, {2, ""}, {0, "english"}, {1, ""}, {0, "french"}, {3, ""}, {1, ""}, {2, ""}, {1, ""}, {1, ""}}, {{false, "english"}, {false, "english"}, {false, "english"}, {true, "english"}, {false, "english"}, {true, "french"}, {true, "english"}, {true, "french"}, {true, "english"}, {true, "french"}, {true, "english"}}},
 };
 
@@ -2828,7 +2830,7 @@ inline const std::vector<LoadCase> k_blender1078_c5 = {
     {"spelling is canonicalised", "header_menu_collapse", "header_menu_collapse=never\012", "always", 1, "never", "mini_axis_size", "10"},
 };
 inline const std::vector<UndoCase> k_blender1078_c6 = {
-    {"history", "header_menu_collapse", {{0, "always"}, {0, "never"}, {0, "never"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "always"}, {2, ""}, {3, ""}, {1, ""}, {0, ""}, {1, ""}, {1, ""}, {1, ""}}, {{true, "always"}, {true, "never"}, {true, "never"}, {true, "always"}, {true, "never"}, {false, "never"}, {true, "always"}, {true, "never"}, {false, "never"}, {true, "always"}, {true, "always"}, {true, "never"}, {true, "never"}, {true, "always"}, {false, "always"}, {true, "never"}, {false, "never"}, {false, "never"}}},
+    {"history", "header_menu_collapse", {{0, "always"}, {0, "never"}, {0, "never"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "automatic"}, {2, ""}, {3, ""}, {1, ""}, {0, ""}, {1, ""}, {1, ""}, {1, ""}}, {{true, "always"}, {true, "never"}, {true, "never"}, {true, "always"}, {true, "never"}, {false, "never"}, {true, "always"}, {true, "never"}, {false, "never"}, {true, "always"}, {true, "automatic"}, {false, "automatic"}, {true, "never"}, {true, "automatic"}, {false, "automatic"}, {true, "always"}, {true, "never"}, {false, "never"}}},
     {"first steps", "header_menu_collapse", {{0, ""}, {1, ""}, {2, ""}, {0, "never"}, {1, ""}, {0, "always"}, {3, ""}, {1, ""}, {2, ""}, {1, ""}, {1, ""}}, {{false, "never"}, {false, "never"}, {false, "never"}, {true, "never"}, {false, "never"}, {true, "always"}, {true, "never"}, {true, "always"}, {true, "never"}, {true, "always"}, {true, "never"}}},
 };
 
@@ -2882,7 +2884,7 @@ inline const std::vector<LoadCase> k_blender1082_c5 = {
     {"spelling is canonicalised", "mini_axis_size", "mini_axis_size=10\012", "10", 1, "10", "resolution_scale", "0.25"},
 };
 inline const std::vector<UndoCase> k_blender1082_c6 = {
-    {"history", "mini_axis_size", {{0, "10"}, {0, "64"}, {0, "64"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "10"}, {2, ""}, {3, ""}, {1, ""}, {0, "9"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "10"}, {true, "64"}, {true, "64"}, {true, "10"}, {true, "25"}, {false, "25"}, {true, "10"}, {true, "64"}, {false, "64"}, {true, "10"}, {true, "10"}, {true, "64"}, {true, "25"}, {true, "64"}, {false, "64"}, {true, "10"}, {true, "25"}, {false, "25"}}},
+    {"history", "mini_axis_size", {{0, "10"}, {0, "64"}, {0, "64"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "37"}, {2, ""}, {3, ""}, {1, ""}, {0, "9"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "10"}, {true, "64"}, {true, "64"}, {true, "10"}, {true, "25"}, {false, "25"}, {true, "10"}, {true, "64"}, {false, "64"}, {true, "10"}, {true, "37"}, {false, "37"}, {true, "25"}, {true, "37"}, {false, "37"}, {true, "10"}, {true, "25"}, {false, "25"}}},
     {"first steps", "mini_axis_size", {{0, "9"}, {1, ""}, {2, ""}, {0, "25"}, {1, ""}, {0, "10"}, {3, ""}, {1, ""}, {2, ""}, {1, ""}, {1, ""}}, {{false, "25"}, {false, "25"}, {false, "25"}, {true, "25"}, {false, "25"}, {true, "10"}, {true, "25"}, {true, "10"}, {true, "25"}, {true, "10"}, {true, "25"}}},
 };
 
@@ -2941,7 +2943,7 @@ inline const std::vector<LoadCase> k_blender1063_c5 = {
     {"spelling is canonicalised", "resolution_scale", "resolution_scale=0.25\012", "0.25", 1, "0.25", "viewport_gizmo_size", "10"},
 };
 inline const std::vector<UndoCase> k_blender1063_c6 = {
-    {"history", "resolution_scale", {{0, "0.25"}, {0, "4"}, {0, "4"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "0.25"}, {2, ""}, {3, ""}, {1, ""}, {0, "0.249999"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "0.25"}, {true, "4"}, {true, "4"}, {true, "0.25"}, {true, "1"}, {false, "1"}, {true, "0.25"}, {true, "4"}, {false, "4"}, {true, "0.25"}, {true, "0.25"}, {true, "4"}, {true, "1"}, {true, "4"}, {false, "4"}, {true, "0.25"}, {true, "1"}, {false, "1"}}},
+    {"history", "resolution_scale", {{0, "0.25"}, {0, "4"}, {0, "4"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "2.125"}, {2, ""}, {3, ""}, {1, ""}, {0, "0.249999"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "0.25"}, {true, "4"}, {true, "4"}, {true, "0.25"}, {true, "1"}, {false, "1"}, {true, "0.25"}, {true, "4"}, {false, "4"}, {true, "0.25"}, {true, "2.125"}, {false, "2.125"}, {true, "1"}, {true, "2.125"}, {false, "2.125"}, {true, "0.25"}, {true, "1"}, {false, "1"}}},
     {"first steps", "resolution_scale", {{0, "0.249999"}, {1, ""}, {2, ""}, {0, "1"}, {1, ""}, {0, "0.25"}, {3, ""}, {1, ""}, {2, ""}, {1, ""}, {1, ""}}, {{false, "1"}, {false, "1"}, {false, "1"}, {true, "1"}, {false, "1"}, {true, "0.25"}, {true, "1"}, {true, "0.25"}, {true, "1"}, {true, "0.25"}, {true, "1"}}},
 };
 
@@ -2995,7 +2997,7 @@ inline const std::vector<LoadCase> k_blender1092_c5 = {
     {"spelling is canonicalised", "viewport_gizmo_size", "viewport_gizmo_size=10\012", "10", 1, "10", "undo_steps", "0"},
 };
 inline const std::vector<UndoCase> k_blender1092_c6 = {
-    {"history", "viewport_gizmo_size", {{0, "10"}, {0, "200"}, {0, "200"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "10"}, {2, ""}, {3, ""}, {1, ""}, {0, "9"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "10"}, {true, "200"}, {true, "200"}, {true, "10"}, {true, "75"}, {false, "75"}, {true, "10"}, {true, "200"}, {false, "200"}, {true, "10"}, {true, "10"}, {true, "200"}, {true, "75"}, {true, "200"}, {false, "200"}, {true, "10"}, {true, "75"}, {false, "75"}}},
+    {"history", "viewport_gizmo_size", {{0, "10"}, {0, "200"}, {0, "200"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "105"}, {2, ""}, {3, ""}, {1, ""}, {0, "9"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "10"}, {true, "200"}, {true, "200"}, {true, "10"}, {true, "75"}, {false, "75"}, {true, "10"}, {true, "200"}, {false, "200"}, {true, "10"}, {true, "105"}, {false, "105"}, {true, "75"}, {true, "105"}, {false, "105"}, {true, "10"}, {true, "75"}, {false, "75"}}},
     {"first steps", "viewport_gizmo_size", {{0, "9"}, {1, ""}, {2, ""}, {0, "75"}, {1, ""}, {0, "10"}, {3, ""}, {1, ""}, {2, ""}, {1, ""}, {1, ""}}, {{false, "75"}, {false, "75"}, {false, "75"}, {true, "75"}, {false, "75"}, {true, "10"}, {true, "75"}, {true, "10"}, {true, "75"}, {true, "10"}, {true, "75"}}},
 };
 
@@ -3049,7 +3051,7 @@ inline const std::vector<LoadCase> k_blender1096_c5 = {
     {"spelling is canonicalised", "undo_steps", "undo_steps=0\012", "0", 1, "0", "vertex_merge_distance", "0"},
 };
 inline const std::vector<UndoCase> k_blender1096_c6 = {
-    {"history", "undo_steps", {{0, "0"}, {0, "256"}, {0, "256"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "0"}, {2, ""}, {3, ""}, {1, ""}, {0, "-1"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "0"}, {true, "256"}, {true, "256"}, {true, "0"}, {true, "32"}, {false, "32"}, {true, "0"}, {true, "256"}, {false, "256"}, {true, "0"}, {true, "0"}, {true, "256"}, {true, "32"}, {true, "256"}, {false, "256"}, {true, "0"}, {true, "32"}, {false, "32"}}},
+    {"history", "undo_steps", {{0, "0"}, {0, "256"}, {0, "256"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "128"}, {2, ""}, {3, ""}, {1, ""}, {0, "-1"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "0"}, {true, "256"}, {true, "256"}, {true, "0"}, {true, "32"}, {false, "32"}, {true, "0"}, {true, "256"}, {false, "256"}, {true, "0"}, {true, "128"}, {false, "128"}, {true, "32"}, {true, "128"}, {false, "128"}, {true, "0"}, {true, "32"}, {false, "32"}}},
     {"first steps", "undo_steps", {{0, "-1"}, {1, ""}, {2, ""}, {0, "32"}, {1, ""}, {0, "0"}, {3, ""}, {1, ""}, {2, ""}, {1, ""}, {1, ""}}, {{false, "32"}, {false, "32"}, {false, "32"}, {true, "32"}, {false, "32"}, {true, "0"}, {true, "32"}, {true, "0"}, {true, "32"}, {true, "0"}, {true, "32"}}},
 };
 
@@ -3110,7 +3112,7 @@ inline const std::vector<LoadCase> k_blender1100_c5 = {
     {"spelling is canonicalised", "vertex_merge_distance", "vertex_merge_distance=0\012", "0", 1, "0", "drag_threshold", "3"},
 };
 inline const std::vector<UndoCase> k_blender1100_c6 = {
-    {"history", "vertex_merge_distance", {{0, "0"}, {0, "1"}, {0, "1"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "0"}, {2, ""}, {3, ""}, {1, ""}, {0, "-0.000001"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "0"}, {true, "1"}, {true, "1"}, {true, "0"}, {true, "0.0001"}, {false, "0.0001"}, {true, "0"}, {true, "1"}, {false, "1"}, {true, "0"}, {true, "0"}, {true, "1"}, {true, "0.0001"}, {true, "1"}, {false, "1"}, {true, "0"}, {true, "0.0001"}, {false, "0.0001"}}},
+    {"history", "vertex_merge_distance", {{0, "0"}, {0, "1"}, {0, "1"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "0.5"}, {2, ""}, {3, ""}, {1, ""}, {0, "-0.000001"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "0"}, {true, "1"}, {true, "1"}, {true, "0"}, {true, "0.0001"}, {false, "0.0001"}, {true, "0"}, {true, "1"}, {false, "1"}, {true, "0"}, {true, "0.5"}, {false, "0.5"}, {true, "0.0001"}, {true, "0.5"}, {false, "0.5"}, {true, "0"}, {true, "0.0001"}, {false, "0.0001"}}},
     {"first steps", "vertex_merge_distance", {{0, "-0.000001"}, {1, ""}, {2, ""}, {0, "0.0001"}, {1, ""}, {0, "0"}, {3, ""}, {1, ""}, {2, ""}, {1, ""}, {1, ""}}, {{false, "0.0001"}, {false, "0.0001"}, {false, "0.0001"}, {true, "0.0001"}, {false, "0.0001"}, {true, "0"}, {true, "0.0001"}, {true, "0"}, {true, "0.0001"}, {true, "0"}, {true, "0.0001"}}},
 };
 
@@ -3164,7 +3166,7 @@ inline const std::vector<LoadCase> k_blender1103_c5 = {
     {"spelling is canonicalised", "drag_threshold", "drag_threshold=3\012", "3", 1, "3", "AUTOCOMPLETEDELAY", "0"},
 };
 inline const std::vector<UndoCase> k_blender1103_c6 = {
-    {"history", "drag_threshold", {{0, "3"}, {0, "1024"}, {0, "1024"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "3"}, {2, ""}, {3, ""}, {1, ""}, {0, "2"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "3"}, {true, "1024"}, {true, "1024"}, {true, "3"}, {true, "5"}, {false, "5"}, {true, "3"}, {true, "1024"}, {false, "1024"}, {true, "3"}, {true, "3"}, {true, "1024"}, {true, "5"}, {true, "1024"}, {false, "1024"}, {true, "3"}, {true, "5"}, {false, "5"}}},
+    {"history", "drag_threshold", {{0, "3"}, {0, "1024"}, {0, "1024"}, {1, ""}, {1, ""}, {1, ""}, {2, ""}, {2, ""}, {2, ""}, {1, ""}, {0, "513"}, {2, ""}, {3, ""}, {1, ""}, {0, "2"}, {1, ""}, {1, ""}, {1, ""}}, {{true, "3"}, {true, "1024"}, {true, "1024"}, {true, "3"}, {true, "5"}, {false, "5"}, {true, "3"}, {true, "1024"}, {false, "1024"}, {true, "3"}, {true, "513"}, {false, "513"}, {true, "5"}, {true, "513"}, {false, "513"}, {true, "3"}, {true, "5"}, {false, "5"}}},
     {"first steps", "drag_threshold", {{0, "2"}, {1, ""}, {2, ""}, {0, "5"}, {1, ""}, {0, "3"}, {3, ""}, {1, ""}, {2, ""}, {1, ""}, {1, ""}}, {{false, "5"}, {false, "5"}, {false, "5"}, {true, "5"}, {false, "5"}, {true, "3"}, {true, "5"}, {true, "3"}, {true, "5"}, {true, "3"}, {true, "5"}}},
 };
 

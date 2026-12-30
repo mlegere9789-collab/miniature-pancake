@@ -146,6 +146,7 @@ def canon(s, text):
                     v = math.fmod(v, 360.0)
                     if v < 0:
                         v += 360.0
+                    v = math.floor(v * 1e9 + 0.5) / 1e9
                     if v >= 360.0:
                         v = 0.0
                 if v == 0:
@@ -207,7 +208,7 @@ def probes(s):
                    ("sixteen fraction digits", "%s.%s" % (str(int(mid)), "0" * 16)), ("sixteen integer digits", "0" * (16 - len(str(int(mid)))) + str(int(mid)))]
         else:
             acc = [("zero", "0"), ("ninety", "90"), ("a full turn", "360"), ("a full turn and a bit", "450.5"), ("two turns", "720"), ("minus ninety", "-90"), ("minus a full turn", "-360"),
-                   ("minus a quarter and a bit", "-0.25"), ("just below a full turn", "359.999999999999"), ("lowest", "-1000000"), ("highest", "1000000"),
+                   ("minus a quarter and a bit", "-0.25"), ("just below a full turn", "359.9999999994"), ("rounds up to a full turn, so to zero", "359.9999999996"), ("digits beyond nine places are rounded", "1.2345678906"), ("lowest", "-1000000"), ("highest", "1000000"),
                    ("minus zero", "-0"), ("tiny negative", "-0.000000000000001"), ("tiny positive", "0.000000000000001"), ("middle", midt), ("default", de)]
             rej = [("below lowest", "-1000000.5"), ("above highest", "1000001"), ("empty", ""), ("word", "abc"), ("exponent", "1e3"), ("plus sign", "+5"), ("no integer digits", ".5"),
                    ("no fraction digits", "5."), ("leading blank", " 5"), ("trailing blank", "5 "), ("sixteen integer digits", "0" * 16)]
@@ -302,7 +303,7 @@ KIND_TEXT = {
     B: "a yes or no setting (true, false, 1 or 0) with the default %s",
     I: "a whole number from %s to %s (at most 15 digits) with the default %s",
     R: "a plain decimal number from %s to %s (at most 15 digits before and after the point) with the default %s",
-    A: "an angle in degrees, a plain decimal number from %s to %s with the default %s, stored turned into the range from 0 up to below 360",
+    A: "an angle in degrees, a plain decimal number from %s to %s with the default %s, stored turned into the range from 0 up to below 360 and rounded to nine places",
     E: "one of the names %s with the default %s",
     T: "a text of 1 to %s characters without control characters with the default %s",
 }
@@ -422,7 +423,7 @@ def emit():
         pool = vals + [x for x in vals]
         a1 = nondef[0]
         a2 = [v for v in vals if canon(s, v)[1] != canon(s, a1)[1]][0]
-        a3 = [v for v in vals if canon(s, v)[1] != canon(s, a2)[1]][0]
+        a3 = ([v for v in vals if canon(s, v)[1] not in (canon(s, a1)[1], canon(s, a2)[1])] or [v for v in vals if canon(s, v)[1] != canon(s, a2)[1]])[0]
         badtext = rej[0][1]
         ops = [("set", a1), ("set", a2), ("set", a2), ("undo", ""), ("undo", ""), ("undo", ""), ("redo", ""), ("redo", ""), ("redo", ""), ("undo", ""), ("set", a3), ("redo", ""),
                ("reset", ""), ("undo", ""), ("set", badtext), ("undo", ""), ("undo", ""), ("undo", "")]
