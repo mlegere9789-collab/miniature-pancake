@@ -2,54 +2,42 @@
  {
   "file": "dino8-kernel/include/dino8/kernel/corenode_library.h",
   "line": 155,
-  "mutant": "sort comparator < -> <=",
-  "label": "equivalent: two items that compare equal are the same value (same number, or same bytes), so exchanging them changes nothing observable; the mutant was also run under AddressSanitizer and UndefinedBehaviorSanitizer with the whole family test and passed (no out-of-range access)"
+  "mutant": "sort comparator < -> <= on the string branch",
+  "label": "equivalent: two strings that compare equal are the same byte sequence, so exchanging them changes nothing observable (the Value of a string holds only its text); the mutant was run under AddressSanitizer and UndefinedBehaviorSanitizer with the whole family test and passed with 0 failures. The same relaxation on the number branch is killed by the signed-zero cases (0.0 and -0.0 compare equal but differ in sign), as is replacing stable_sort by sort (checked by hand: the 40-item case fails)"
  },
  {
   "file": "dino8-kernel/include/dino8/kernel/corenode_library.h",
-  "line": 155,
-  "mutant": "sort comparator < -> <= (second operand of the conditional)",
-  "label": "equivalent: same proof, for the string branch"
- },
- {
-  "file": "dino8-kernel/include/dino8/kernel/corenode_library.h",
-  "line": 185,
-  "mutant": "power of ten made negative",
-  "label": "equivalent: x*(-p) = -(x*p) exactly, round() is odd and division by -p negates the quotient exactly, so round(x*(-p))/(-p) = round(x*p)/p in IEEE arithmetic"
- },
- {
-  "file": "dino8-kernel/include/dino8/kernel/corenode_library.h",
-  "line": 301,
-  "mutant": "DropItems |k| for k<=0 and the k<0 test",
+  "line": 310,
+  "mutant": "DropItems 0 -> 1 in k<0",
   "label": "equivalent: for k=0 both -k and k are 0, so the dropped count is the same"
  },
  {
   "file": "dino8-kernel/include/dino8/kernel/corenode_library.h",
-  "line": 301,
-  "mutant": "DropItems 0 -> 1 in k<0",
-  "label": "equivalent: for k=0 the count is 0 either way"
+  "line": 310,
+  "mutant": "DropItems k<0 -> k<=0",
+  "label": "equivalent: for k=0 -k is 0, the same count as k"
  },
  {
   "file": "dino8-kernel/include/dino8/kernel/corenode_library.h",
-  "line": 302,
+  "line": 311,
   "mutant": "DropItems k>=0 -> k>0",
   "label": "equivalent: for k=0 the other branch drops 0 items from the end, which leaves the whole list, as the first branch does"
  },
  {
   "file": "dino8-kernel/include/dino8/kernel/corenode_library.h",
-  "line": 302,
+  "line": 311,
   "mutant": "DropItems 0 -> 1 in k>=0",
   "label": "equivalent: same proof, k=0 takes the other branch with the same result"
  },
  {
   "file": "dino8-kernel/include/dino8/kernel/corenode_library.h",
-  "line": 439,
+  "line": 448,
   "mutant": "FindSpec return nullptr -> return {}",
   "label": "equivalent: a value-initialised pointer is nullptr"
  },
  {
   "file": "dino8-kernel/include/dino8/kernel/corenode_library.h",
-  "line": 483,
+  "line": 492,
   "mutant": "LaceTuples return out -> return {} on an empty list",
   "label": "equivalent: out is still empty at that point, so returning it or an empty vector is the same"
  }

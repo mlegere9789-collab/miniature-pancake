@@ -1,12 +1,12 @@
 {
  "file": "two header files corenode_library.h and corenode_values.h, see the groups",
- "note": "every mutant of the listed lines, --max-per-line 100 --max 5000 (above the candidate counts, nothing sampled out), the whole family test filter FamCensusThirtyTwo, at the branch tip with seed 53; the test reader builds expected values by fields so they do not pass through the constructors under test",
+ "note": "every mutant of the listed lines, --max-per-line 100 --max 5000 (above the candidate counts, nothing sampled out), the whole family test filter FamCensusThirtyTwo, at the branch tip with seed 71, code commit 5863026ca (later commits add only gate and manifest files); the test reader builds expected values by fields so they do not pass through the constructors under test",
  "tests_run": "all 60 tests of the family against every group",
  "groups": [
   {
    "gate": "parity/qc/w0_p2_census32_gate/helpers.json",
    "file": "dino8-kernel/include/dino8/kernel/corenode_library.h",
-   "lines": "1-258",
+   "lines": "1-267",
    "what": "the shared helpers of the node table: Good, Bad, IsWhole, TypeAccepts, Numbers, Has, Flatten, NumberList, Finite, Shifted, Unique, Sliced, Chopped, Sorted, Extreme, RangeOf, Rounded, Replaced, Split, Joined, SetOp and the table row builder E",
    "excluded": "nothing inside the listed lines",
    "rows": [
@@ -75,7 +75,7 @@
   {
    "gate": "parity/qc/w0_p2_census32_gate/listnodes.json",
    "file": "dino8-kernel/include/dino8/kernel/corenode_library.h",
-   "lines": "259-368",
+   "lines": "268-377",
    "what": "the table rows of the list nodes (Create to Slice) with their ports and closures",
    "excluded": "nothing",
    "rows": [
@@ -144,7 +144,7 @@
   {
    "gate": "parity/qc/w0_p2_census32_gate/mathtext.json",
    "file": "dino8-kernel/include/dino8/kernel/corenode_library.h",
-   "lines": "369-620",
+   "lines": "378-629",
    "what": "the table rows of the math and text nodes, FindSpec, PortFor, Describe, Evaluate, LaceTuples and EvaluateLaced",
    "excluded": "nothing",
    "rows": [
@@ -213,9 +213,9 @@
   {
    "gate": "parity/qc/w0_p2_census32_gate/values.json",
    "file": "dino8-kernel/include/dino8/kernel/corenode_values.h",
-   "lines": "1-120",
-   "what": "the value constructors MakeNull, MakeBool, MakeNumber, MakeString, MakeList, MakeDictionary, KindName and DeepEqual",
-   "excluded": "nothing",
+   "lines": "1-55,77-120",
+   "what": "the value constructors MakeNull, MakeBool, MakeNumber, MakeString, MakeList and DeepEqual",
+   "excluded": "MakeDictionary (lines 56-62) and KindName (lines 64-75) are not part of the claim: the family tests never execute them (the test reader builds values by fields), so no row relies on them",
    "rows": [
     "D8-REVIT-CENSUS-1379",
     "D8-REVIT-CENSUS-1380",
