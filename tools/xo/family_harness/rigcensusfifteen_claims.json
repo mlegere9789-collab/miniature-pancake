@@ -1,0 +1,56 @@
+{
+ "file": "three source files, see the groups",
+ "note": "Claimed code: the whole new rig solver file (rigsolve_fifteen.cpp), the weight storage and read functions of vertex_weights.cpp, and the functions of the rig mathematics model (rigmath_sq31.cpp) that the five alias rows and the push-from-rest row run. Each group is gated with every mutant the tool generates for the listed lines (--max-per-line 100, --max 3000, both above the candidate count, so nothing is sampled out), at the branch tip. Only lines executed by the tests get a mutant.",
+ "tests_run": "the tests of the rows of the group",
+ "groups": [
+  {
+   "gate": "parity/qc/w0_p2_census15_gate/solve.json",
+   "file": "dino8-kernel/src/rigsolve_fifteen.cpp",
+   "lines": "1-215",
+   "what": "SolveTwoBoneIk, IkChain, EvaluateChain with its matrix helpers, BendyBonePoints, EnvelopeWeight, ScaleEnvelopeRadii, ScaleEnvelopeFalloff, SkinPoint, MaskedVertices and the vector helpers",
+   "excluded": "nothing: the whole file is in range",
+   "rows": [
+    "D8-BLENDER-CENSUS-2009",
+    "D8-BLENDER-CENSUS-2011",
+    "D8-BLENDER-CENSUS-2010",
+    "D8-BLENDER-CENSUS-2012",
+    "D8-BLENDER-CENSUS-2013",
+    "D8-BLENDER-CENSUS-2005",
+    "D8-BLENDER-CENSUS-2006",
+    "D8-BLENDER-CENSUS-2007",
+    "D8-BLENDER-CENSUS-2008",
+    "D8-BLENDER-CENSUS-2004",
+    "D8-BLENDER-CENSUS-0555",
+    "D8-BLENDER-CENSUS-0556",
+    "D8-BLENDER-CENSUS-2016",
+    "D8-BLENDER-CENSUS-1649"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_census15_gate/weights.json",
+   "file": "dino8-kernel/src/vertex_weights.cpp",
+   "lines": "50-57,67,69",
+   "what": "VertexGroupSet::Weight (the read of a stored weight and of membership) and the weight range check and the store of AssignToGroup",
+   "excluded": "lines 66 and 68 of AssignToGroup (group and vertex index checks; the rows do not claim index refusal) and the other functions of the file",
+   "rows": [
+    "D8-BLENDER-CENSUS-1327",
+    "D8-BLENDER-CENSUS-1649"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_census15_gate/rigmath.json",
+   "file": "dino8-kernel/src/rigmath_sq31.cpp",
+   "lines": "17-549",
+   "what": "the whole rig mathematics file as executed by the six tests of the group: CalculateRoll, BoneFrame, ConvertRotation with its Euler and axis-angle helpers, SymmetrizeBone, ConnectChild, BlendWithRest, PushPose with Reference, Mix and Slerp",
+   "excluded": "nothing in the claimed functions; lines of other functions of the file that the six tests never execute get no mutant",
+   "rows": [
+    "D8-BLENDER-CENSUS-0008",
+    "D8-BLENDER-CENSUS-0007",
+    "D8-BLENDER-CENSUS-0009",
+    "D8-BLENDER-CENSUS-2021",
+    "D8-BLENDER-CENSUS-2018",
+    "D8-BLENDER-CENSUS-2014"
+   ]
+  }
+ ]
+}
