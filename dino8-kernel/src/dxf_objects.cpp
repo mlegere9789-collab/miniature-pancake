@@ -591,7 +591,7 @@ constexpr double kUnixEpochJulian = 2440587.5;
 bool JulianDateOf(int year, int month, int day, int hour, int minute, double second, double& jd) {
   if (year < 1 || year > 9999 || month < 1 || month > 12 || day < 1) return false;
   const long long first = DaysFromCivil(year, month, 1);
-  const long long next = month == 12 ? DaysFromCivil(year + 1, 1, 1) : DaysFromCivil(year, month + 1, 1);
+  const long long next = DaysFromCivil(year, month + 1, 1);  // month 13 counts as the January that follows, the year starting in March
   if (day > next - first) return false;  // the month does not have that day
   if (hour < 0 || hour > 23 || minute < 0 || minute > 59 || !(second >= 0.0 && second < 60.0)) return false;
   const double seconds_of_day = hour * 3600.0 + minute * 60.0 + second;

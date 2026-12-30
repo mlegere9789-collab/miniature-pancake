@@ -573,6 +573,17 @@ def build_header():
     add(key, "$EXTMIN with two coordinates", 2, ["build", "9=$EXTMIN", "10=0", "20=0"], refuse=True)
     add(key, "$EXTMIN with a leading blank in a number", 2, ["build", "9=$EXTMIN", "10= 1", "20=0", "30=0"], refuse=True)
 
+    key = "dwg0104"
+    ranges = [(0, 9, "string"), (10, 59, "double"), (60, 79, "int16"), (90, 99, "int32"), (100, 102, "string"), (105, 105, "string"), (110, 149, "double"), (160, 169, "int64"),
+              (170, 179, "int16"), (210, 239, "double"), (270, 289, "int16"), (290, 299, "bool"), (300, 309, "string"), (310, 319, "chunk"), (320, 369, "string"), (370, 389, "int16"),
+              (390, 399, "string"), (400, 409, "int16"), (410, 419, "string"), (420, 429, "int32"), (430, 439, "string"), (440, 459, "int32"), (460, 469, "double"), (470, 481, "string"),
+              (999, 999, "string"), (1000, 1009, "string"), (1010, 1059, "double"), (1060, 1070, "int16"), (1071, 1071, "int32")]
+    for code in range(-2, 1076):
+        want = "undefined"
+        for lo, hi, kind in ranges:
+            if lo <= code <= hi:
+                want = kind
+        add(key, "value type of group code %d" % code, 1, ["kind", str(code)], [want])
     key = "dwg0029"
     G = "{1A2B3C4D-5E6F-7081-92a3-B4C5D6E7F801}"
     for name in ("$FINGERPRINTGUID", "$VERSIONGUID"):
@@ -589,6 +600,10 @@ def build_header():
         else:
             bad = G[:i] + "G" + G[i + 1:]
         add(key, "GUID with position %d broken is refused" % i, 2, ["build", "9=$FINGERPRINTGUID", "2=" + bad], refuse=True)
+    for lab, val in (("lower-case f and a", "{ffffffff-aaaa-ffff-aaaa-ffffffffaaaa}"), ("upper-case F and A", "{FFFFFFFF-AAAA-FFFF-AAAA-FFFFFFFFAAAA}"), ("digits 0 and 9", "{00000000-9999-0000-9999-000000009999}")):
+        add(key, "GUID with " + lab, 1, ["build", "9=$VERSIONGUID", "2=" + val], ["9=$VERSIONGUID", "2=" + val])
+    for lab, ch in (("g", "g"), ("G", "G"), ("slash (before 0)", "/"), ("colon (after 9)", ":"), ("at sign (before A)", "@"), ("backtick (before a)", "`"), ("left brace", "{")):
+        add(key, "GUID with %s in a digit place is refused" % lab, 2, ["build", "9=$VERSIONGUID", "2={0000000" + ch + "-0000-0000-0000-000000000000}"], refuse=True)
     add(key, "GUID one character short", 2, ["build", "9=$VERSIONGUID", "2=" + G[:-2] + "}"], refuse=True)
     add(key, "GUID one character long", 2, ["build", "9=$VERSIONGUID", "2=" + G[:-1] + "0}"], refuse=True)
     add(key, "GUID without braces", 2, ["build", "9=$VERSIONGUID", "2=" + G[1:-1]], refuse=True)
@@ -607,7 +622,7 @@ def build_header():
     assert abs(jd(2000, 1, 1, 12, 0, 0) - 2451545.0) < 1e-9 and abs(jd(1858, 11, 17, 0, 0, 0) - 2400000.5) < 1e-9 and abs(jd(1, 1, 1, 0, 0, 0) - 1721425.5) < 1e-9
     for lab, a in (("year 0", (0, 1, 1, 0, 0, 0.0)), ("year 10000", (10000, 1, 1, 0, 0, 0.0)), ("month 0", (2000, 0, 1, 0, 0, 0.0)), ("month 13", (2000, 13, 1, 0, 0, 0.0)),
                    ("day 0", (2000, 1, 0, 0, 0, 0.0)), ("day 32", (2000, 1, 32, 0, 0, 0.0)), ("Feb 29 1900", (1900, 2, 29, 0, 0, 0.0)), ("Feb 29 2100", (2100, 2, 29, 0, 0, 0.0)),
-                   ("Feb 30 2000", (2000, 2, 30, 0, 0, 0.0)), ("Apr 31", (2001, 4, 31, 0, 0, 0.0)), ("hour 24", (2000, 1, 1, 24, 0, 0.0)), ("hour -1", (2000, 1, 1, -1, 0, 0.0)),
+                   ("Feb 30 2000", (2000, 2, 30, 0, 0, 0.0)), ("Apr 31", (2001, 4, 31, 0, 0, 0.0)), ("Dec 32", (2000, 12, 32, 0, 0, 0.0)), ("Nov 31", (2000, 11, 31, 0, 0, 0.0)), ("Jan 32", (2000, 1, 32, 0, 0, 0.0)), ("hour 24", (2000, 1, 1, 24, 0, 0.0)), ("hour -1", (2000, 1, 1, -1, 0, 0.0)),
                    ("minute 60", (2000, 1, 1, 0, 60, 0.0)), ("minute -1", (2000, 1, 1, 0, -1, 0.0)), ("second 60", (2000, 1, 1, 0, 0, 60.0)), ("second -0.5", (2000, 1, 1, 0, 0, -0.5)),
                    ("second nan", (2000, 1, 1, 0, 0, float("nan")))):
         add(key, "Julian date refuses " + lab, 2, ["julian"] + [str(a[0]), str(a[1]), str(a[2]), str(a[3]), str(a[4]), "nan" if a[5] != a[5] else repr(a[5])], refuse=True)
@@ -638,6 +653,7 @@ def build_header():
     add(key, "Julian date accepts Feb 29 2000", 1, ["julian", "2000", "2", "29", "0", "0", "0"], [fmt(jd(2000, 2, 29, 0, 0, 0))], tol=1e-12)
     add(key, "Julian date accepts Dec 31 and 31 days in Jan", 1, ["julian", "2001", "1", "31", "23", "59", "0"], [fmt(jd(2001, 1, 31, 23, 59, 0))], tol=1e-12)
     add(key, "Julian date accepts Apr 30", 1, ["julian", "2001", "4", "30", "0", "0", "0"], [fmt(jd(2001, 4, 30, 0, 0, 0))], tol=1e-12)
+    add(key, "Julian date accepts Nov 30", 1, ["julian", "2001", "11", "30", "0", "0", "0"], [fmt(jd(2001, 11, 30, 0, 0, 0))], tol=1e-12)
     add(key, "Julian date accepts Dec 31", 1, ["julian", "2001", "12", "31", "0", "0", "0"], [fmt(jd(2001, 12, 31, 0, 0, 0))], tol=1e-12)
     # calendar of a Julian date (whole seconds, nearest, half up)
     def cal(x):
@@ -1170,8 +1186,8 @@ def define_rows():
         "the meaning of each proxy flag bit, the instance counts agreeing with the file's content and the default class values of the reference application")
     hdr = "dxf::BuildHeaderSection, ParseHeaderSection and HeaderVariableCodes"
     row("D8-AUTOCAD-DWGFID-0104", "dwg0104", "FamDxfSpecDwg0104", hdr,
-        "The HEADER section, modelled by %s: each variable is a group 9 holding its name (starting with $) followed by its value groups, in the order given and without repeats; twenty named variables ($ACADVER, $HANDSEED, $INSUNITS, $MEASUREMENT, $LTSCALE, $DIMSTYLE, $CLAYER, $EXTMIN, $EXTMAX, $LIMMIN, $LIMMAX, $UCSORG, $TDCREATE, $TDUCREATE, $TDUPDATE, $TDUUPDATE, $TDINDWG, $TDUSRTIMER, $FINGERPRINTGUID, $VERSIONGUID) have exactly the group codes the table lists (and $ACADVER holds a known release code, $HANDSEED a non-zero hexadecimal handle), any other variable keeps its groups when each value fits the type of its code; building and parsing both give the same groups and a variable with a wrong code, a wrong count of groups, no value, a name without $, a repeat or a value that does not fit is refused." % hdr,
-        "table cases generated by tools/xo/family_harness/gen_dxfspec.py in pure Python: each of the twenty variables valid, with its first code shifted, with a group more, with a group less and with its groups swapped; the whole header in order and reversed; unknown variables; every release code; handle seeds of 16 and 17 digits; numeric boundaries",
+        "The HEADER section, modelled by %s: each variable is a group 9 holding its name (starting with $) followed by its value groups, in the order given and without repeats; twenty named variables ($ACADVER, $HANDSEED, $INSUNITS, $MEASUREMENT, $LTSCALE, $DIMSTYLE, $CLAYER, $EXTMIN, $EXTMAX, $LIMMIN, $LIMMAX, $UCSORG, $TDCREATE, $TDUCREATE, $TDUPDATE, $TDUUPDATE, $TDINDWG, $TDUSRTIMER, $FINGERPRINTGUID, $VERSIONGUID) have exactly the group codes the table lists (and $ACADVER holds a known release code, $HANDSEED a non-zero hexadecimal handle), any other variable keeps its groups when each value fits the type of its code; building and parsing both give the same groups and a variable with a wrong code, a wrong count of groups, no value, a name without $, a repeat or a value that does not fit is refused; the value type of every group code from -2 to 1075 (dxf::KindOfGroupCode) is the public table of ranges (strings, reals, 16-, 32- and 64-bit integers, flags, binary chunks, undefined elsewhere)." % hdr,
+        "table cases generated by tools/xo/family_harness/gen_dxfspec.py in pure Python: each of the twenty variables valid, with its first code shifted, with a group more, with a group less and with its groups swapped; the whole header in order and reversed; unknown variables; every release code; handle seeds of 16 and 17 digits; numeric boundaries; the value type of each of the 1078 group codes from -2 to 1075",
         "which variables a writer saves for a given drawing (only the ones persisted), the legacy per-viewport variables and their override by *ACTIVE viewport entries, the other 200 or so header variables and their ranges, and the value semantics of each variable")
     row("D8-AUTOCAD-DWGFID-0029", "dwg0029", "FamDxfSpecDwg0029", "dxf::BuildHeaderSection, ParseHeaderSection, JulianDateOf, CalendarOfJulianDate and DaysOfSeconds",
         "Header GUIDs and times, modelled by dxf::BuildHeaderSection, ParseHeaderSection, JulianDateOf, CalendarOfJulianDate and DaysOfSeconds: $FINGERPRINTGUID and $VERSIONGUID are kept exactly as written when they have the form of braces around 8-4-4-4-12 hexadecimal digits (any case) and are refused when any one of the 38 characters is wrong; the Julian date of a calendar time (proleptic Gregorian, UTC, years 1 to 9999, with the leap-year rule, seconds from 0 up to but excluding 60) is the day count from the Unix epoch plus 2440587.5 plus the seconds of the day over 86400, its inverse gives the calendar time to the nearest whole second (half up, rolling over midnight), and an elapsed time in seconds is that number over 86400 days.",

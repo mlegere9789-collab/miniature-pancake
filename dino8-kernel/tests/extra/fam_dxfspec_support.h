@@ -169,6 +169,10 @@ inline Texts RunHeader(const Case& c) {
     Need(dx::CalendarOfJulianDate(ToDouble(in.at(1)), y, mo, d, h, mi, s), "Julian date refused");
     return {std::to_string(y), std::to_string(mo), std::to_string(d), std::to_string(h), std::to_string(mi), std::to_string(s)};
   }
+  if (op == "kind") {
+    static const char* const kNames[] = {"undefined", "string", "double", "int16", "int32", "int64", "bool", "chunk"};
+    return {kNames[static_cast<int>(dx::KindOfGroupCode(std::atoi(in.at(1).c_str())))]};
+  }
   if (op == "days") return {Num(dx::DaysOfSeconds(ToDouble(in.at(1))))};
   std::vector<dx::Group> groups;
   if (op != "build_raw" && op != "parse_as") groups = Groups(in, 1);
