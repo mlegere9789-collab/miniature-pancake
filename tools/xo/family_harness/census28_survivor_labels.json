@@ -21,15 +21,6 @@
   "gate": "align",
   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_edit.h",
   "line": 39,
-  "operator": "literal-int",
-  "mutation": "3 -> 4",
-  "label": "UB: killed under AddressSanitizer (abort)",
-  "reason": "the mutant indexes an array one past its end (for (int i = 0; i < 4; ++i)); the test binary rebuilt with the mutant and -fsanitize=address aborts on the first run of the family"
- },
- {
-  "gate": "align",
-  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_edit.h",
-  "line": 39,
   "operator": "relational",
   "mutation": "< -> <=",
   "label": "UB: killed under AddressSanitizer (abort)",
@@ -38,11 +29,11 @@
  {
   "gate": "align",
   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_edit.h",
-  "line": 40,
-  "operator": "relational",
-  "mutation": "< -> <=",
+  "line": 39,
+  "operator": "literal-int",
+  "mutation": "3 -> 4",
   "label": "UB: killed under AddressSanitizer (abort)",
-  "reason": "the mutant indexes an array one past its end (for (int j = 0; j <= 3; ++j) o.m[i][j] = a.m[i][0] * b.m[0][j] + a.m[i][1] * b.m); the test binary rebuilt with the mutant and -fsanitize=address aborts on the first run of the family"
+  "reason": "the mutant indexes an array one past its end (for (int i = 0; i < 4; ++i)); the test binary rebuilt with the mutant and -fsanitize=address aborts on the first run of the family"
  },
  {
   "gate": "align",
@@ -84,8 +75,8 @@
   "gate": "align",
   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_edit.h",
   "line": 60,
-  "operator": "literal-int",
-  "mutation": "0 -> 1",
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 1",
   "label": "outside the claim",
   "reason": "for two pairs the turn about the edge (the roll) is not part of the claim: any half turn about an axis perpendicular to the edge puts the edge on the destination edge, and the mutant picks another such axis; with three pairs the roll is fixed afterwards (cases of clause c4 pass)"
  },
@@ -102,8 +93,8 @@
   "gate": "align",
   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_edit.h",
   "line": 60,
-  "operator": "unary-minus",
-  "mutation": "insert unary minus before 1",
+  "operator": "literal-int",
+  "mutation": "1 -> 2",
   "label": "outside the claim",
   "reason": "for two pairs the turn about the edge (the roll) is not part of the claim: any half turn about an axis perpendicular to the edge puts the edge on the destination edge, and the mutant picks another such axis; with three pairs the roll is fixed afterwards (cases of clause c4 pass)"
  },
@@ -113,6 +104,15 @@
   "line": 60,
   "operator": "literal-int",
   "mutation": "1 -> 2",
+  "label": "outside the claim",
+  "reason": "for two pairs the turn about the edge (the roll) is not part of the claim: any half turn about an axis perpendicular to the edge puts the edge on the destination edge, and the mutant picks another such axis; with three pairs the roll is fixed afterwards (cases of clause c4 pass)"
+ },
+ {
+  "gate": "align",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_edit.h",
+  "line": 60,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 1",
   "label": "outside the claim",
   "reason": "for two pairs the turn about the edge (the roll) is not part of the claim: any half turn about an axis perpendicular to the edge puts the edge on the destination edge, and the mutant picks another such axis; with three pairs the roll is fixed afterwards (cases of clause c4 pass)"
  },
@@ -139,16 +139,7 @@
   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_edit.h",
   "line": 60,
   "operator": "literal-int",
-  "mutation": "1 -> 2",
-  "label": "outside the claim",
-  "reason": "for two pairs the turn about the edge (the roll) is not part of the claim: any half turn about an axis perpendicular to the edge puts the edge on the destination edge, and the mutant picks another such axis; with three pairs the roll is fixed afterwards (cases of clause c4 pass)"
- },
- {
-  "gate": "align",
-  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_edit.h",
-  "line": 60,
-  "operator": "unary-minus",
-  "mutation": "insert unary minus before 1",
+  "mutation": "0 -> 1",
   "label": "outside the claim",
   "reason": "for two pairs the turn about the edge (the roll) is not part of the claim: any half turn about an axis perpendicular to the edge puts the edge on the destination edge, and the mutant picks another such axis; with three pairs the roll is fixed afterwards (cases of clause c4 pass)"
  },
@@ -246,15 +237,6 @@
   "gate": "mass",
   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_mass.h",
   "line": 53,
-  "operator": "literal-int",
-  "mutation": "1 -> 2",
-  "label": "equivalent",
-  "reason": "dp is a dead store: the Newton loop that follows always runs at least once and assigns it before any use"
- },
- {
-  "gate": "mass",
-  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_mass.h",
-  "line": 53,
   "operator": "unary-minus",
   "mutation": "insert unary minus before 1",
   "label": "equivalent",
@@ -272,11 +254,11 @@
  {
   "gate": "mass",
   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_mass.h",
-  "line": 54,
+  "line": 53,
   "operator": "literal-int",
-  "mutation": "100 -> 101",
+  "mutation": "1 -> 2",
   "label": "equivalent",
-  "reason": "the Newton iteration leaves through its break after at most 5 passes for all 24 nodes (checked), far below every changed bound"
+  "reason": "dp is a dead store: the Newton loop that follows always runs at least once and assigns it before any use"
  },
  {
   "gate": "mass",
@@ -284,15 +266,6 @@
   "line": 54,
   "operator": "loop-bound",
   "mutation": "loop bound: last iteration dropped (i + 1 < n)",
-  "label": "equivalent",
-  "reason": "the Newton iteration leaves through its break after at most 5 passes for all 24 nodes (checked), far below every changed bound"
- },
- {
-  "gate": "mass",
-  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_mass.h",
-  "line": 54,
-  "operator": "literal-int",
-  "mutation": "0 -> 1",
   "label": "equivalent",
   "reason": "the Newton iteration leaves through its break after at most 5 passes for all 24 nodes (checked), far below every changed bound"
  },
@@ -317,6 +290,24 @@
  {
   "gate": "mass",
   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_mass.h",
+  "line": 54,
+  "operator": "literal-int",
+  "mutation": "100 -> 101",
+  "label": "equivalent",
+  "reason": "the Newton iteration leaves through its break after at most 5 passes for all 24 nodes (checked), far below every changed bound"
+ },
+ {
+  "gate": "mass",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_mass.h",
+  "line": 54,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "label": "equivalent",
+  "reason": "the Newton iteration leaves through its break after at most 5 passes for all 24 nodes (checked), far below every changed bound"
+ },
+ {
+  "gate": "mass",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_mass.h",
   "line": 56,
   "operator": "literal-int",
   "mutation": "2 -> 1",
@@ -327,8 +318,8 @@
   "gate": "mass",
   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_mass.h",
   "line": 64,
-  "operator": "break-continue",
-  "mutation": "break -> continue",
+  "operator": "literal-tolerance",
+  "mutation": "1e-16 -> 1e-13",
   "label": "outside the claim",
   "reason": "stopping tolerance of the Newton iteration: the nodes are the same to far better than the 1e-14 of the claim (Newton converges quadratically, an error below 1e-13 becomes below 1e-26)"
  },
@@ -336,8 +327,8 @@
   "gate": "mass",
   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_mass.h",
   "line": 64,
-  "operator": "literal-tolerance",
-  "mutation": "1e-16 -> 1e-13",
+  "operator": "break-continue",
+  "mutation": "break -> continue",
   "label": "outside the claim",
   "reason": "stopping tolerance of the Newton iteration: the nodes are the same to far better than the 1e-14 of the claim (Newton converges quadratically, an error below 1e-13 becomes below 1e-26)"
  },
@@ -498,6 +489,15 @@
   "gate": "bulge",
   "file": "dino8-kernel/include/dino8/kernel/cad2d_geom.h",
   "line": 363,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 360.0",
+  "label": "equivalent",
+  "reason": "the angles reach NormDeg from atan2 (-180 to 180 degrees), where fmod by 720 changes nothing, and fmod ignores the sign of its divisor"
+ },
+ {
+  "gate": "bulge",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_geom.h",
+  "line": 363,
   "operator": "literal-float",
   "mutation": "360.0 -> 720.0",
   "label": "equivalent",
@@ -507,10 +507,10 @@
   "gate": "bulge",
   "file": "dino8-kernel/include/dino8/kernel/cad2d_geom.h",
   "line": 363,
-  "operator": "unary-minus",
-  "mutation": "insert unary minus before 360.0",
+  "operator": "relational",
+  "mutation": "< -> <=",
   "label": "equivalent",
-  "reason": "the angles reach NormDeg from atan2 (-180 to 180 degrees), where fmod by 720 changes nothing, and fmod ignores the sign of its divisor"
+  "reason": "'d <= 0' differs from 'd < 0' only at d == 0, where the mutant adds 360 and the fold 'd >= 360 gives 0' on the same line returns 0 again, the same result"
  },
  {
   "gate": "bulge",
@@ -606,8 +606,8 @@
   "gate": "units",
   "file": "dino8-kernel/include/dino8/kernel/cad2d_units_calc.h",
   "line": 122,
-  "operator": "literal-int",
-  "mutation": "4 -> 3",
+  "operator": "relational",
+  "mutation": "<= -> <",
   "label": "equivalent",
   "reason": "the precision is limited to 8 by SetAuprec, so prec - 4 is at most 4 and the caps 5, 6 and 7 never apply; at precision 4 both 'prec <= 4' and 'prec <= 3' or 'prec < 4' give 0 decimals because prec - 4 is 0"
  },
@@ -616,7 +616,7 @@
   "file": "dino8-kernel/include/dino8/kernel/cad2d_units_calc.h",
   "line": 122,
   "operator": "literal-int",
-  "mutation": "6 -> 5",
+  "mutation": "4 -> 3",
   "label": "equivalent",
   "reason": "the precision is limited to 8 by SetAuprec, so prec - 4 is at most 4 and the caps 5, 6 and 7 never apply; at precision 4 both 'prec <= 4' and 'prec <= 3' or 'prec < 4' give 0 decimals because prec - 4 is 0"
  },
@@ -633,8 +633,8 @@
   "gate": "units",
   "file": "dino8-kernel/include/dino8/kernel/cad2d_units_calc.h",
   "line": 122,
-  "operator": "relational",
-  "mutation": "<= -> <",
+  "operator": "literal-int",
+  "mutation": "6 -> 5",
   "label": "equivalent",
   "reason": "the precision is limited to 8 by SetAuprec, so prec - 4 is at most 4 and the caps 5, 6 and 7 never apply; at precision 4 both 'prec <= 4' and 'prec <= 3' or 'prec < 4' give 0 decimals because prec - 4 is 0"
  },

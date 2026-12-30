@@ -18,8 +18,8 @@
  "files": [
   "dino8-kernel/include/dino8/kernel/cad2d_units_calc.h"
  ],
- "commit": "caf912e7fc018a698d320ab31b891c8000992162",
- "seed": "777",
+ "commit": "887a62ef95f0d274d5fe4bca5a4f07eb5d81cc24",
+ "seed": "9091",
  "executed_line_count": 1,
  "candidate_mutants": 2,
  "baseline": {
@@ -45,13 +45,13 @@
   },
   "extra::FamCensus28MeasureGeom": {
    "seconds": 0.02,
-   "checks_ok": 97,
+   "checks_ok": 98,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensus28MeasureGeom"
    ],
-   "ok_hash": "20d7d6a6200a15ce"
+   "ok_hash": "cc4ff744b10ec030"
   },
   "extra::FamCensus28MobileMeasure": {
    "seconds": 0.02,
@@ -65,13 +65,13 @@
   },
   "extra::FamCensus28WebUnitsArch": {
    "seconds": 0.02,
-   "checks_ok": 37,
+   "checks_ok": 45,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensus28WebUnitsArch"
    ],
-   "ok_hash": "d76e7e26b44e5a8d"
+   "ok_hash": "258be482fc8ae790"
   },
   "extra::FamCensus28SnapUnits": {
    "seconds": 0.02,
@@ -105,13 +105,13 @@
   },
   "extra::FamCensus28PolylineBulge": {
    "seconds": 0.02,
-   "checks_ok": 101,
+   "checks_ok": 115,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensus28PolylineBulge"
    ],
-   "ok_hash": "6510690f6212b1cd"
+   "ok_hash": "e8712247e8d218a1"
   }
  },
  "mutants_tried": 2,
@@ -128,11 +128,11 @@
    "line": 34,
    "function": "dino8::kernel::cad2d::Dist(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
    "original": "inline double Dist(P2 a, P2 b) { return std::hypot(a.x - b.x, a.y - b.y); }",
-   "mutated": "inline double Dist(P2 a, P2 b) { return std::hypot(a.x - b.x, a.y + b.y); }",
+   "mutated": "inline double Dist(P2 a, P2 b) { return std::hypot(a.x + b.x, a.y - b.y); }",
    "operator": "arith",
    "desc": "- -> +",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-DRAW-0009 [inscribed hexagon R10 at (0,30): side equals the radius] largest deviation of a vertex distance from the circumradius: got 58.842069147733554, want 0, tolerance 1e-08",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DRAW-0009 [inscribed hexagon R10 at (0,30): side equals the radius] largest deviation of a side from the regular side: got 9.9999999999999911, want 0, tolerance 1e-08",
    "killed_by": "extra::FamCensus28PolygonCentre"
   },
   {
@@ -140,11 +140,11 @@
    "line": 34,
    "function": "dino8::kernel::cad2d::Dist(dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2)",
    "original": "inline double Dist(P2 a, P2 b) { return std::hypot(a.x - b.x, a.y - b.y); }",
-   "mutated": "inline double Dist(P2 a, P2 b) { return std::hypot(a.x + b.x, a.y - b.y); }",
+   "mutated": "inline double Dist(P2 a, P2 b) { return std::hypot(a.x - b.x, a.y + b.y); }",
    "operator": "arith",
    "desc": "- -> +",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-DRAW-0009 [inscribed hexagon R10 at (0,30): side equals the radius] largest deviation of a side from the regular side: got 9.9999999999999911, want 0, tolerance 1e-08",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DRAW-0009 [inscribed hexagon R10 at (0,30): side equals the radius] largest deviation of a vertex distance from the circumradius: got 58.842069147733554, want 0, tolerance 1e-08",
    "killed_by": "extra::FamCensus28PolygonCentre"
   }
  ],
@@ -164,15 +164,15 @@
   }
  },
  "seconds": {
-  "wall_total": 1.5,
-  "per_mutant_wall": 0.75,
+  "wall_total": 83.6,
+  "per_mutant_wall": 41.81,
   "per_mutant_worker_mean": 0.02,
   "build_mean": null,
   "test_mean": 0.02,
   "baseline_tests": 0.2,
   "jobs": 2,
-  "schemata_build_total": 1.1,
-  "end_to_end": 10.2
+  "schemata_build_total": 83.2,
+  "end_to_end": 85.5
  },
  "jobs": 2,
  "max": 2000,
@@ -199,13 +199,13 @@
    "operator": "arith",
    "desc": "- -> +",
    "original": "inline double Dist(P2 a, P2 b) { return std::hypot(a.x - b.x, a.y - b.y); }",
-   "mutated": "inline double Dist(P2 a, P2 b) { return std::hypot(a.x - b.x, a.y + b.y); }",
+   "mutated": "inline double Dist(P2 a, P2 b) { return std::hypot(a.x + b.x, a.y - b.y); }",
    "mutant_id": 1,
    "path": "schemata",
    "killed_by": "extra::FamCensus28PolygonCentre",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-DRAW-0009 [inscribed hexagon R10 at (0,30): side equals the radius] largest deviation of a vertex distance from the circumradius: got 58.842069147733554, want 0, tolerance 1e-08",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DRAW-0009 [inscribed hexagon R10 at (0,30): side equals the radius] largest deviation of a side from the regular side: got 9.9999999999999911, want 0, tolerance 1e-08",
    "test_seconds": 0.02,
    "seconds": 0.02,
    "confirmed_alone": true
@@ -217,13 +217,13 @@
    "operator": "arith",
    "desc": "- -> +",
    "original": "inline double Dist(P2 a, P2 b) { return std::hypot(a.x - b.x, a.y - b.y); }",
-   "mutated": "inline double Dist(P2 a, P2 b) { return std::hypot(a.x + b.x, a.y - b.y); }",
+   "mutated": "inline double Dist(P2 a, P2 b) { return std::hypot(a.x - b.x, a.y + b.y); }",
    "mutant_id": 2,
    "path": "schemata",
    "killed_by": "extra::FamCensus28PolygonCentre",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-DRAW-0009 [inscribed hexagon R10 at (0,30): side equals the radius] largest deviation of a side from the regular side: got 9.9999999999999911, want 0, tolerance 1e-08",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DRAW-0009 [inscribed hexagon R10 at (0,30): side equals the radius] largest deviation of a vertex distance from the circumradius: got 58.842069147733554, want 0, tolerance 1e-08",
    "test_seconds": 0.02,
    "seconds": 0.02,
    "confirmed_alone": true
