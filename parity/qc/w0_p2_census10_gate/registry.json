@@ -1,0 +1,478 @@
+{
+ "tool": "mutgate2 2.0",
+ "tests": [
+  "extra::FamCensusTenAbs",
+  "extra::FamCensusTenSine",
+  "extra::FamCensusTenCosine",
+  "extra::FamCensusTenTangent",
+  "extra::FamCensusTenSqrt",
+  "extra::FamCensusTenRadians",
+  "extra::FamCensusTenMax",
+  "extra::FamCensusTenMin",
+  "extra::FamCensusTenModulus",
+  "extra::FamCensusTenPower",
+  "extra::FamCensusTenFactorial",
+  "extra::FamCensusTenSeries",
+  "extra::FamCensusTenMassAddition",
+  "extra::FamCensusTenCross",
+  "extra::FamCensusTenDot",
+  "extra::FamCensusTenUnitVector",
+  "extra::FamCensusTenVectorReverse",
+  "extra::FamCensusTenVectorAdd",
+  "extra::FamCensusTenConstructPoint",
+  "extra::FamCensusTenPointX",
+  "extra::FamCensusTenPointY",
+  "extra::FamCensusTenPointZ"
+ ],
+ "control": null,
+ "lines": [
+  "dino8-app/src/flow/FlowGraph.cpp:43-44,47"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowGraph.cpp"
+ ],
+ "commit": "cc20ee8aea0dc7fd750787f610210bd103cd4f0d",
+ "seed": "37",
+ "executed_line_count": 3,
+ "candidate_mutants": 5,
+ "baseline": {
+  "extra::FamCensusTenAbs": {
+   "seconds": 0.03,
+   "checks_ok": 59,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenAbs"
+   ],
+   "ok_hash": "a278db1e30443592"
+  },
+  "extra::FamCensusTenSine": {
+   "seconds": 0.04,
+   "checks_ok": 131,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenSine"
+   ],
+   "ok_hash": "7d70e4bbea30f3be"
+  },
+  "extra::FamCensusTenCosine": {
+   "seconds": 0.02,
+   "checks_ok": 131,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenCosine"
+   ],
+   "ok_hash": "e504a34c9a6d0017"
+  },
+  "extra::FamCensusTenTangent": {
+   "seconds": 0.03,
+   "checks_ok": 123,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenTangent"
+   ],
+   "ok_hash": "4a2c28a7d04f2f1f"
+  },
+  "extra::FamCensusTenSqrt": {
+   "seconds": 0.03,
+   "checks_ok": 75,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenSqrt"
+   ],
+   "ok_hash": "bf179af4793d1891"
+  },
+  "extra::FamCensusTenRadians": {
+   "seconds": 0.04,
+   "checks_ok": 67,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenRadians"
+   ],
+   "ok_hash": "c299a1fa7741303e"
+  },
+  "extra::FamCensusTenMax": {
+   "seconds": 0.04,
+   "checks_ok": 76,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenMax"
+   ],
+   "ok_hash": "8b4b8454a7d7ef43"
+  },
+  "extra::FamCensusTenMin": {
+   "seconds": 0.03,
+   "checks_ok": 76,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenMin"
+   ],
+   "ok_hash": "26856251b6d030cd"
+  },
+  "extra::FamCensusTenModulus": {
+   "seconds": 0.03,
+   "checks_ok": 102,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenModulus"
+   ],
+   "ok_hash": "99d6dd78fea01cbf"
+  },
+  "extra::FamCensusTenPower": {
+   "seconds": 0.03,
+   "checks_ok": 93,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenPower"
+   ],
+   "ok_hash": "b8f7a0741856cffb"
+  },
+  "extra::FamCensusTenFactorial": {
+   "seconds": 0.03,
+   "checks_ok": 180,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenFactorial"
+   ],
+   "ok_hash": "3724347be35b71a3"
+  },
+  "extra::FamCensusTenSeries": {
+   "seconds": 0.51,
+   "checks_ok": 134,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenSeries"
+   ],
+   "ok_hash": "8a52709b5116fd24"
+  },
+  "extra::FamCensusTenMassAddition": {
+   "seconds": 0.04,
+   "checks_ok": 134,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenMassAddition"
+   ],
+   "ok_hash": "b71274ed9fe20fd6"
+  },
+  "extra::FamCensusTenCross": {
+   "seconds": 0.02,
+   "checks_ok": 258,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenCross"
+   ],
+   "ok_hash": "92d8e81bdeddeda6"
+  },
+  "extra::FamCensusTenDot": {
+   "seconds": 0.03,
+   "checks_ok": 95,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenDot"
+   ],
+   "ok_hash": "6e43700642792d47"
+  },
+  "extra::FamCensusTenUnitVector": {
+   "seconds": 0.03,
+   "checks_ok": 98,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenUnitVector"
+   ],
+   "ok_hash": "fe991ff0f717a1a2"
+  },
+  "extra::FamCensusTenVectorReverse": {
+   "seconds": 0.03,
+   "checks_ok": 52,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenVectorReverse"
+   ],
+   "ok_hash": "90a487df9bafa7aa"
+  },
+  "extra::FamCensusTenVectorAdd": {
+   "seconds": 0.03,
+   "checks_ok": 60,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenVectorAdd"
+   ],
+   "ok_hash": "4f6cd2da9c983efa"
+  },
+  "extra::FamCensusTenConstructPoint": {
+   "seconds": 0.02,
+   "checks_ok": 45,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenConstructPoint"
+   ],
+   "ok_hash": "6a93439cb0052ed5"
+  },
+  "extra::FamCensusTenPointX": {
+   "seconds": 0.02,
+   "checks_ok": 43,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenPointX"
+   ],
+   "ok_hash": "bbbdcb856cf77c7e"
+  },
+  "extra::FamCensusTenPointY": {
+   "seconds": 0.04,
+   "checks_ok": 43,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenPointY"
+   ],
+   "ok_hash": "2f72df7ab5e7064a"
+  },
+  "extra::FamCensusTenPointZ": {
+   "seconds": 0.03,
+   "checks_ok": 43,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenPointZ"
+   ],
+   "ok_hash": "9f4ec7fc207a2ad3"
+  }
+ },
+ "mutants_tried": 5,
+ "killed": 5,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 2,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 43,
+   "function": "dino8::flow::Registry::Add(dino8::flow::NodeDef)",
+   "original": "  for (NodeDef& d : defs_) if (d.name == def.name) { d = std::move(def); return; }",
+   "mutated": "  for (NodeDef& d : defs_) if (d.name != def.name) { d = std::move(def); return; }",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1437 [negative integer] the component can be added to a graph",
+   "killed_by": "extra::FamCensusTenAbs"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 43,
+   "function": "dino8::flow::Registry::Add(dino8::flow::NodeDef)",
+   "original": "  for (NodeDef& d : defs_) if (d.name == def.name) { d = std::move(def); return; }",
+   "mutated": "  for (NodeDef& d : defs_) if (!(d.name == def.name)) { d = std::move(def); return; }",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1437 [negative integer] the component can be added to a graph",
+   "killed_by": "extra::FamCensusTenAbs"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 44,
+   "function": "dino8::flow::Registry::Add(dino8::flow::NodeDef)",
+   "original": "  defs_.push_back(std::move(def));",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1437 [negative integer] the component can be added to a graph",
+   "killed_by": "extra::FamCensusTenAbs"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 47,
+   "function": "dino8::flow::Registry::Find(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "original": "  for (const NodeDef& d : defs_) if (d.name == name) return &d;",
+   "mutated": "  for (const NodeDef& d : defs_) if (d.name != name) return &d;",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::FamCensusTenAbs"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 47,
+   "function": "dino8::flow::Registry::Find(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "original": "  for (const NodeDef& d : defs_) if (d.name == name) return &d;",
+   "mutated": "  for (const NodeDef& d : defs_) if (!(d.name == name)) return &d;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::FamCensusTenAbs"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "relational": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowGraph.cpp :: dino8::flow::Registry::Add(dino8::flow::NodeDef)": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowGraph.cpp :: dino8::flow::Registry::Find(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 11.1,
+  "per_mutant_wall": 2.22,
+  "per_mutant_worker_mean": 0.03,
+  "build_mean": null,
+  "test_mean": 0.03,
+  "baseline_tests": 1.1,
+  "jobs": 2,
+  "schemata_build_total": 8.5,
+  "end_to_end": 21.0
+ },
+ "jobs": 2,
+ "max": 3000,
+ "paths": {
+  "schemata": 5,
+  "fallback_rebuild": 0,
+  "syntax_check_compile_failed": 0,
+  "fallback_compile_failed": 0,
+  "fallback_reasons": {}
+ },
+ "schemata": {
+  "enabled": true,
+  "generations": 1,
+  "builds": 1,
+  "planned_in_pool": 5,
+  "rejected_in_pool": 0
+ },
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 43,
+   "function": "dino8::flow::Registry::Add(dino8::flow::NodeDef)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  for (NodeDef& d : defs_) if (d.name == def.name) { d = std::move(def); return; }",
+   "mutated": "  for (NodeDef& d : defs_) if (d.name != def.name) { d = std::move(def); return; }",
+   "mutant_id": 3,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenAbs",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1437 [negative integer] the component can be added to a graph",
+   "test_seconds": 0.04,
+   "seconds": 0.04,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 43,
+   "function": "dino8::flow::Registry::Add(dino8::flow::NodeDef)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  for (NodeDef& d : defs_) if (d.name == def.name) { d = std::move(def); return; }",
+   "mutated": "  for (NodeDef& d : defs_) if (!(d.name == def.name)) { d = std::move(def); return; }",
+   "mutant_id": 5,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenAbs",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1437 [negative integer] the component can be added to a graph",
+   "test_seconds": 0.02,
+   "seconds": 0.02,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 44,
+   "function": "dino8::flow::Registry::Add(dino8::flow::NodeDef)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  defs_.push_back(std::move(def));",
+   "mutated": "  ;",
+   "mutant_id": 2,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenAbs",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1437 [negative integer] the component can be added to a graph",
+   "test_seconds": 0.02,
+   "seconds": 0.02,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 47,
+   "function": "dino8::flow::Registry::Find(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  for (const NodeDef& d : defs_) if (d.name == name) return &d;",
+   "mutated": "  for (const NodeDef& d : defs_) if (d.name != name) return &d;",
+   "mutant_id": 1,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenAbs",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.03,
+   "seconds": 0.03
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 47,
+   "function": "dino8::flow::Registry::Find(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  for (const NodeDef& d : defs_) if (d.name == name) return &d;",
+   "mutated": "  for (const NodeDef& d : defs_) if (!(d.name == name)) return &d;",
+   "mutant_id": 4,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenAbs",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.03,
+   "seconds": 0.03
+  }
+ ]
+}

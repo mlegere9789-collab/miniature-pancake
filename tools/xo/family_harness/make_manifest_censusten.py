@@ -5,8 +5,8 @@
         [--claims claims.json] [--justify TEXT ...] [--scope TEXT]
 
 Every --gate is NAME=PATH of one mutgate2 output (one claim group). The gate JSONs are copied unchanged to
-parity/qc/w0_p2_censusten_gate/<NAME>.json. Outputs: tools/xo/batch_censusten.json (manifest for tools/xo/presubmit.sh, with the claim
-map and the remainder rows) and parity/qc/w0_p2_censusten_mutants.jsonl (one line per row).
+parity/qc/w0_p2_census10_gate/<NAME>.json. Outputs: tools/xo/batch_census10.json (manifest for tools/xo/presubmit.sh, with the claim
+map and the remainder rows) and parity/qc/w0_p2_census10_mutants.jsonl (one line per row).
 """
 import argparse
 import json
@@ -27,13 +27,13 @@ a = ap.parse_args()
 rows = json.load(open(a.rows, encoding="utf-8"))
 claims = json.load(open(a.claims, encoding="utf-8")) if os.path.exists(a.claims) else {}
 gates = []
-os.makedirs(os.path.join(ROOT, "parity", "qc", "w0_p2_censusten_gate"), exist_ok=True)
+os.makedirs(os.path.join(ROOT, "parity", "qc", "w0_p2_census10_gate"), exist_ok=True)
 valid = killed = survived = 0
 files = set()
 for spec in a.gate:
     name, path = spec.split("=", 1)
     g = json.load(open(path, encoding="utf-8"))
-    rel = "parity/qc/w0_p2_censusten_gate/%s.json" % name
+    rel = "parity/qc/w0_p2_census10_gate/%s.json" % name
     shutil.copyfile(path, os.path.join(ROOT, rel))
     gates.append(rel)
     valid += g["mutants_tried"] - g.get("compile_failed", 0)
@@ -45,7 +45,7 @@ own = {}
 for spec in a.own_mutants:
     rid, path = spec.split("=", 1)
     recs = json.load(open(path, encoding="utf-8"))
-    dest = "parity/qc/w0_p2_censusten_gate/own_mutants_%s.json" % rid.split("-")[-1]
+    dest = "parity/qc/w0_p2_census10_gate/own_mutants_%s.json" % rid.split("-")[-1]
     shutil.copyfile(path, os.path.join(ROOT, dest))
     own[rid] = (len(recs), sum(1 for r in recs if r["status"].startswith("killed")))
 gate_data = {}
@@ -75,6 +75,6 @@ for r in rows:
     lines.append(json.dumps({"row": r["id"], "tests": [r["test"]], "files": rfiles, "gate_files": rg,
                              "gate_kill_rate": round(rr, 4), "gate_mutants": rv, "gate_group": "census10_family", "gate_scope": a.scope,
                              "survivors_justified": a.justify, "own_mutants": own.get(r["id"], (0, 0))[0], "own_killed": own.get(r["id"], (0, 0))[1]}, sort_keys=False))
-json.dump(manifest, open(os.path.join(ROOT, "tools", "xo", "batch_censusten.json"), "w"), indent=1)
-open(os.path.join(ROOT, "parity", "qc", "w0_p2_censusten_mutants.jsonl"), "w").write("\n".join(lines) + "\n")
+json.dump(manifest, open(os.path.join(ROOT, "tools", "xo", "batch_census10.json"), "w"), indent=1)
+open(os.path.join(ROOT, "parity", "qc", "w0_p2_census10_mutants.jsonl"), "w").write("\n".join(lines) + "\n")
 print("rows %d, gate files %d, valid %d, killed %d, survived %d, rate %.3f" % (len(rows), len(gates), valid, killed, survived, rate))

@@ -1,0 +1,718 @@
+{
+ "tool": "mutgate2 2.0",
+ "tests": [
+  "extra::FamCensusTenAbs",
+  "extra::FamCensusTenSine",
+  "extra::FamCensusTenCosine",
+  "extra::FamCensusTenTangent",
+  "extra::FamCensusTenSqrt",
+  "extra::FamCensusTenRadians",
+  "extra::FamCensusTenMax",
+  "extra::FamCensusTenMin",
+  "extra::FamCensusTenModulus",
+  "extra::FamCensusTenPower",
+  "extra::FamCensusTenFactorial",
+  "extra::FamCensusTenSeries",
+  "extra::FamCensusTenMassAddition",
+  "extra::FamCensusTenCross",
+  "extra::FamCensusTenDot",
+  "extra::FamCensusTenUnitVector",
+  "extra::FamCensusTenVectorReverse",
+  "extra::FamCensusTenVectorAdd",
+  "extra::FamCensusTenConstructPoint",
+  "extra::FamCensusTenPointX",
+  "extra::FamCensusTenPointY",
+  "extra::FamCensusTenPointZ"
+ ],
+ "control": null,
+ "lines": [
+  "dino8-app/src/flow/FlowNodesRows3.cpp:57-60"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesRows3.cpp"
+ ],
+ "commit": "cc20ee8aea0dc7fd750787f610210bd103cd4f0d",
+ "seed": "37",
+ "executed_line_count": 4,
+ "candidate_mutants": 13,
+ "baseline": {
+  "extra::FamCensusTenAbs": {
+   "seconds": 0.02,
+   "checks_ok": 59,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenAbs"
+   ],
+   "ok_hash": "a278db1e30443592"
+  },
+  "extra::FamCensusTenSine": {
+   "seconds": 0.03,
+   "checks_ok": 131,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenSine"
+   ],
+   "ok_hash": "7d70e4bbea30f3be"
+  },
+  "extra::FamCensusTenCosine": {
+   "seconds": 0.04,
+   "checks_ok": 131,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenCosine"
+   ],
+   "ok_hash": "e504a34c9a6d0017"
+  },
+  "extra::FamCensusTenTangent": {
+   "seconds": 0.04,
+   "checks_ok": 123,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenTangent"
+   ],
+   "ok_hash": "4a2c28a7d04f2f1f"
+  },
+  "extra::FamCensusTenSqrt": {
+   "seconds": 0.03,
+   "checks_ok": 75,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenSqrt"
+   ],
+   "ok_hash": "bf179af4793d1891"
+  },
+  "extra::FamCensusTenRadians": {
+   "seconds": 0.03,
+   "checks_ok": 67,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenRadians"
+   ],
+   "ok_hash": "c299a1fa7741303e"
+  },
+  "extra::FamCensusTenMax": {
+   "seconds": 0.03,
+   "checks_ok": 76,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenMax"
+   ],
+   "ok_hash": "8b4b8454a7d7ef43"
+  },
+  "extra::FamCensusTenMin": {
+   "seconds": 0.03,
+   "checks_ok": 76,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenMin"
+   ],
+   "ok_hash": "26856251b6d030cd"
+  },
+  "extra::FamCensusTenModulus": {
+   "seconds": 0.04,
+   "checks_ok": 102,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenModulus"
+   ],
+   "ok_hash": "99d6dd78fea01cbf"
+  },
+  "extra::FamCensusTenPower": {
+   "seconds": 0.02,
+   "checks_ok": 93,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenPower"
+   ],
+   "ok_hash": "b8f7a0741856cffb"
+  },
+  "extra::FamCensusTenFactorial": {
+   "seconds": 0.02,
+   "checks_ok": 180,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenFactorial"
+   ],
+   "ok_hash": "3724347be35b71a3"
+  },
+  "extra::FamCensusTenSeries": {
+   "seconds": 0.89,
+   "checks_ok": 134,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenSeries"
+   ],
+   "ok_hash": "8a52709b5116fd24"
+  },
+  "extra::FamCensusTenMassAddition": {
+   "seconds": 0.03,
+   "checks_ok": 134,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenMassAddition"
+   ],
+   "ok_hash": "b71274ed9fe20fd6"
+  },
+  "extra::FamCensusTenCross": {
+   "seconds": 0.03,
+   "checks_ok": 258,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenCross"
+   ],
+   "ok_hash": "92d8e81bdeddeda6"
+  },
+  "extra::FamCensusTenDot": {
+   "seconds": 0.04,
+   "checks_ok": 95,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenDot"
+   ],
+   "ok_hash": "6e43700642792d47"
+  },
+  "extra::FamCensusTenUnitVector": {
+   "seconds": 0.02,
+   "checks_ok": 98,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenUnitVector"
+   ],
+   "ok_hash": "fe991ff0f717a1a2"
+  },
+  "extra::FamCensusTenVectorReverse": {
+   "seconds": 0.01,
+   "checks_ok": 52,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenVectorReverse"
+   ],
+   "ok_hash": "90a487df9bafa7aa"
+  },
+  "extra::FamCensusTenVectorAdd": {
+   "seconds": 0.03,
+   "checks_ok": 60,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenVectorAdd"
+   ],
+   "ok_hash": "4f6cd2da9c983efa"
+  },
+  "extra::FamCensusTenConstructPoint": {
+   "seconds": 0.04,
+   "checks_ok": 45,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenConstructPoint"
+   ],
+   "ok_hash": "6a93439cb0052ed5"
+  },
+  "extra::FamCensusTenPointX": {
+   "seconds": 0.02,
+   "checks_ok": 43,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenPointX"
+   ],
+   "ok_hash": "bbbdcb856cf77c7e"
+  },
+  "extra::FamCensusTenPointY": {
+   "seconds": 0.03,
+   "checks_ok": 43,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenPointY"
+   ],
+   "ok_hash": "2f72df7ab5e7064a"
+  },
+  "extra::FamCensusTenPointZ": {
+   "seconds": 0.02,
+   "checks_ok": 43,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenPointZ"
+   ],
+   "ok_hash": "9f4ec7fc207a2ad3"
+  }
+ },
+ "mutants_tried": 13,
+ "killed": 13,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 2,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 57,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()",
+   "original": "    d.inputs = {In(\"Vector\", Kind::Vector, Access::Item, Value::Vector(Vector3d(0, 0, 1)))};",
+   "mutated": "    d.inputs = {In(\"Vector\", Kind::Vector, Access::Item, Value::Vector(Vector3d(0, 0, 2)))};",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1678 [nothing connected: the default input is the z axis [solved]] got (-0, -0, -2), want (0, 0, -1), tolerance 9.9999999999999998e-13",
+   "killed_by": "extra::FamCensusTenVectorReverse"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 57,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()",
+   "original": "    d.inputs = {In(\"Vector\", Kind::Vector, Access::Item, Value::Vector(Vector3d(0, 0, 1)))};",
+   "mutated": "    d.inputs = {In(\"Vector\", Kind::Vector, Access::Item, Value::Vector(Vector3d(0, 0, -1)))};",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1678 [nothing connected: the default input is the z axis [solved]] got (-0, -0, 1), want (0, 0, -1), tolerance 9.9999999999999998e-13",
+   "killed_by": "extra::FamCensusTenVectorReverse"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 57,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()",
+   "original": "    d.inputs = {In(\"Vector\", Kind::Vector, Access::Item, Value::Vector(Vector3d(0, 0, 1)))};",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::FamCensusTenVectorReverse"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 57,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()",
+   "original": "    d.inputs = {In(\"Vector\", Kind::Vector, Access::Item, Value::Vector(Vector3d(0, 0, 1)))};",
+   "mutated": "    d.inputs = {In(\"Vector\", Kind::Vector, Access::Item, Value::Vector(Vector3d(1, 0, 1)))};",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1678 [nothing connected: the default input is the z axis [solved]] got (-1, -0, -1), want (0, 0, -1), tolerance 9.9999999999999998e-13",
+   "killed_by": "extra::FamCensusTenVectorReverse"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 57,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()",
+   "original": "    d.inputs = {In(\"Vector\", Kind::Vector, Access::Item, Value::Vector(Vector3d(0, 0, 1)))};",
+   "mutated": "    d.inputs = {In(\"Vector\", Kind::Vector, Access::Item, Value::Vector(Vector3d(0, 0, 0)))};",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1678 [nothing connected: the default input is the z axis [solved]] got (-0, -0, -0), want (0, 0, -1), tolerance 9.9999999999999998e-13",
+   "killed_by": "extra::FamCensusTenVectorReverse"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 57,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()",
+   "original": "    d.inputs = {In(\"Vector\", Kind::Vector, Access::Item, Value::Vector(Vector3d(0, 0, 1)))};",
+   "mutated": "    d.inputs = {In(\"Vector\", Kind::Vector, Access::Item, Value::Vector(Vector3d(0, 1, 1)))};",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1678 [nothing connected: the default input is the z axis [solved]] got (-0, -1, -1), want (0, 0, -1), tolerance 9.9999999999999998e-13",
+   "killed_by": "extra::FamCensusTenVectorReverse"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 58,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()",
+   "original": "    d.outputs = {Out(\"Reversed\", Kind::Vector)};",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::FamCensusTenVectorReverse"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 59,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "original": "    d.eval = [](EvalContext& c) { const Vector3d v = c.Vec(0); c.Out(0, Value::Vector(Vector3d(-v.x, -v.y, -v.z))); };",
+   "mutated": "    d.eval = [](EvalContext& c) { const Vector3d v = c.Vec(0); c.Out(0, Value::Vector(Vector3d(-v.x, v.y, -v.z))); };",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1678 [positive components [solved]] got (-1, 2, -3), want (-1, -2, -3), tolerance 9.9999999999999998e-13",
+   "killed_by": "extra::FamCensusTenVectorReverse"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 59,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "original": "    d.eval = [](EvalContext& c) { const Vector3d v = c.Vec(0); c.Out(0, Value::Vector(Vector3d(-v.x, -v.y, -v.z))); };",
+   "mutated": "    d.eval = [](EvalContext& c) { const Vector3d v = c.Vec(1); c.Out(0, Value::Vector(Vector3d(-v.x, -v.y, -v.z))); };",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1678 [positive components [solved]] got (-0, -0, -1), want (-1, -2, -3), tolerance 9.9999999999999998e-13",
+   "killed_by": "extra::FamCensusTenVectorReverse"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 59,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "original": "    d.eval = [](EvalContext& c) { const Vector3d v = c.Vec(0); c.Out(0, Value::Vector(Vector3d(-v.x, -v.y, -v.z))); };",
+   "mutated": "    d.eval = [](EvalContext& c) { const Vector3d v = c.Vec(0); c.Out(0, Value::Vector(Vector3d(v.x, -v.y, -v.z))); };",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1678 [positive components [solved]] got (1, -2, -3), want (-1, -2, -3), tolerance 9.9999999999999998e-13",
+   "killed_by": "extra::FamCensusTenVectorReverse"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 59,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "original": "    d.eval = [](EvalContext& c) { const Vector3d v = c.Vec(0); c.Out(0, Value::Vector(Vector3d(-v.x, -v.y, -v.z))); };",
+   "mutated": "    d.eval = [](EvalContext& c) { const Vector3d v = c.Vec(0); c.Out(0, Value::Vector(Vector3d(-v.x, -v.y, v.z))); };",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1678 [positive components [solved]] got (-1, -2, 3), want (-1, -2, -3), tolerance 9.9999999999999998e-13",
+   "killed_by": "extra::FamCensusTenVectorReverse"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 59,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "original": "    d.eval = [](EvalContext& c) { const Vector3d v = c.Vec(0); c.Out(0, Value::Vector(Vector3d(-v.x, -v.y, -v.z))); };",
+   "mutated": "    d.eval = [](EvalContext& c) { const Vector3d v = c.Vec(0); c.Out(1, Value::Vector(Vector3d(-v.x, -v.y, -v.z))); };",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1678 [positive components [solved]] exactly one vector comes out",
+   "killed_by": "extra::FamCensusTenVectorReverse"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 60,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()",
+   "original": "    r.Add(d);",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1678 [positive components] the component can be added to a graph",
+   "killed_by": "extra::FamCensusTenVectorReverse"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-int": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesRows3.cpp :: dino8::flow::(anonymous namespace)::AddVectors3()": {
+   "killed": 8,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowNodesRows3.cpp :: dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 28.7,
+  "per_mutant_wall": 2.21,
+  "per_mutant_worker_mean": 1.06,
+  "build_mean": null,
+  "test_mean": 1.06,
+  "baseline_tests": 1.5,
+  "jobs": 2,
+  "schemata_build_total": 6.4,
+  "end_to_end": 38.7
+ },
+ "jobs": 2,
+ "max": 3000,
+ "paths": {
+  "schemata": 13,
+  "fallback_rebuild": 0,
+  "syntax_check_compile_failed": 0,
+  "fallback_compile_failed": 0,
+  "fallback_reasons": {}
+ },
+ "schemata": {
+  "enabled": true,
+  "generations": 1,
+  "builds": 1,
+  "planned_in_pool": 13,
+  "rejected_in_pool": 0
+ },
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 57,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "    d.inputs = {In(\"Vector\", Kind::Vector, Access::Item, Value::Vector(Vector3d(0, 0, 1)))};",
+   "mutated": "    d.inputs = {In(\"Vector\", Kind::Vector, Access::Item, Value::Vector(Vector3d(0, 0, 2)))};",
+   "mutant_id": 4,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenVectorReverse",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1678 [nothing connected: the default input is the z axis [solved]] got (-0, -0, -2), want (0, 0, -1), tolerance 9.9999999999999998e-13",
+   "test_seconds": 1.1,
+   "seconds": 1.1,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 57,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "    d.inputs = {In(\"Vector\", Kind::Vector, Access::Item, Value::Vector(Vector3d(0, 0, 1)))};",
+   "mutated": "    d.inputs = {In(\"Vector\", Kind::Vector, Access::Item, Value::Vector(Vector3d(0, 0, -1)))};",
+   "mutant_id": 6,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenVectorReverse",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1678 [nothing connected: the default input is the z axis [solved]] got (-0, -0, 1), want (0, 0, -1), tolerance 9.9999999999999998e-13",
+   "test_seconds": 1.22,
+   "seconds": 1.22,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 57,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    d.inputs = {In(\"Vector\", Kind::Vector, Access::Item, Value::Vector(Vector3d(0, 0, 1)))};",
+   "mutated": "    ;",
+   "mutant_id": 8,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenVectorReverse",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 1.27,
+   "seconds": 1.28
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 57,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    d.inputs = {In(\"Vector\", Kind::Vector, Access::Item, Value::Vector(Vector3d(0, 0, 1)))};",
+   "mutated": "    d.inputs = {In(\"Vector\", Kind::Vector, Access::Item, Value::Vector(Vector3d(1, 0, 1)))};",
+   "mutant_id": 10,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenVectorReverse",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1678 [nothing connected: the default input is the z axis [solved]] got (-1, -0, -1), want (0, 0, -1), tolerance 9.9999999999999998e-13",
+   "test_seconds": 0.84,
+   "seconds": 0.84,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 57,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "    d.inputs = {In(\"Vector\", Kind::Vector, Access::Item, Value::Vector(Vector3d(0, 0, 1)))};",
+   "mutated": "    d.inputs = {In(\"Vector\", Kind::Vector, Access::Item, Value::Vector(Vector3d(0, 0, 0)))};",
+   "mutant_id": 12,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenVectorReverse",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1678 [nothing connected: the default input is the z axis [solved]] got (-0, -0, -0), want (0, 0, -1), tolerance 9.9999999999999998e-13",
+   "test_seconds": 0.74,
+   "seconds": 0.75,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 57,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    d.inputs = {In(\"Vector\", Kind::Vector, Access::Item, Value::Vector(Vector3d(0, 0, 1)))};",
+   "mutated": "    d.inputs = {In(\"Vector\", Kind::Vector, Access::Item, Value::Vector(Vector3d(0, 1, 1)))};",
+   "mutant_id": 13,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenVectorReverse",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1678 [nothing connected: the default input is the z axis [solved]] got (-0, -1, -1), want (0, 0, -1), tolerance 9.9999999999999998e-13",
+   "test_seconds": 1.09,
+   "seconds": 1.1,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 58,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    d.outputs = {Out(\"Reversed\", Kind::Vector)};",
+   "mutated": "    ;",
+   "mutant_id": 3,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenVectorReverse",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 1.38,
+   "seconds": 1.38
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 59,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "original": "    d.eval = [](EvalContext& c) { const Vector3d v = c.Vec(0); c.Out(0, Value::Vector(Vector3d(-v.x, -v.y, -v.z))); };",
+   "mutated": "    d.eval = [](EvalContext& c) { const Vector3d v = c.Vec(0); c.Out(0, Value::Vector(Vector3d(-v.x, v.y, -v.z))); };",
+   "mutant_id": 1,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenVectorReverse",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1678 [positive components [solved]] got (-1, 2, -3), want (-1, -2, -3), tolerance 9.9999999999999998e-13",
+   "test_seconds": 1.1,
+   "seconds": 1.11,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 59,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    d.eval = [](EvalContext& c) { const Vector3d v = c.Vec(0); c.Out(0, Value::Vector(Vector3d(-v.x, -v.y, -v.z))); };",
+   "mutated": "    d.eval = [](EvalContext& c) { const Vector3d v = c.Vec(1); c.Out(0, Value::Vector(Vector3d(-v.x, -v.y, -v.z))); };",
+   "mutant_id": 5,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenVectorReverse",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1678 [positive components [solved]] got (-0, -0, -1), want (-1, -2, -3), tolerance 9.9999999999999998e-13",
+   "test_seconds": 1.13,
+   "seconds": 1.13,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 59,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "original": "    d.eval = [](EvalContext& c) { const Vector3d v = c.Vec(0); c.Out(0, Value::Vector(Vector3d(-v.x, -v.y, -v.z))); };",
+   "mutated": "    d.eval = [](EvalContext& c) { const Vector3d v = c.Vec(0); c.Out(0, Value::Vector(Vector3d(v.x, -v.y, -v.z))); };",
+   "mutant_id": 7,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenVectorReverse",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1678 [positive components [solved]] got (1, -2, -3), want (-1, -2, -3), tolerance 9.9999999999999998e-13",
+   "test_seconds": 0.99,
+   "seconds": 0.99,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 59,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "original": "    d.eval = [](EvalContext& c) { const Vector3d v = c.Vec(0); c.Out(0, Value::Vector(Vector3d(-v.x, -v.y, -v.z))); };",
+   "mutated": "    d.eval = [](EvalContext& c) { const Vector3d v = c.Vec(0); c.Out(0, Value::Vector(Vector3d(-v.x, -v.y, v.z))); };",
+   "mutant_id": 9,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenVectorReverse",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1678 [positive components [solved]] got (-1, -2, 3), want (-1, -2, -3), tolerance 9.9999999999999998e-13",
+   "test_seconds": 0.98,
+   "seconds": 0.98,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 59,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    d.eval = [](EvalContext& c) { const Vector3d v = c.Vec(0); c.Out(0, Value::Vector(Vector3d(-v.x, -v.y, -v.z))); };",
+   "mutated": "    d.eval = [](EvalContext& c) { const Vector3d v = c.Vec(0); c.Out(1, Value::Vector(Vector3d(-v.x, -v.y, -v.z))); };",
+   "mutant_id": 11,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenVectorReverse",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1678 [positive components [solved]] exactly one vector comes out",
+   "test_seconds": 0.91,
+   "seconds": 0.91,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 60,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    r.Add(d);",
+   "mutated": "    ;",
+   "mutant_id": 2,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenVectorReverse",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1678 [positive components] the component can be added to a graph",
+   "test_seconds": 1.04,
+   "seconds": 1.04,
+   "confirmed_alone": true
+  }
+ ]
+}

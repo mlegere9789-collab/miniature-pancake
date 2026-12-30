@@ -1,0 +1,1436 @@
+{
+ "tool": "mutgate2 2.0",
+ "tests": [
+  "extra::FamCensusTenAbs",
+  "extra::FamCensusTenSine",
+  "extra::FamCensusTenCosine",
+  "extra::FamCensusTenTangent",
+  "extra::FamCensusTenSqrt",
+  "extra::FamCensusTenRadians",
+  "extra::FamCensusTenMax",
+  "extra::FamCensusTenMin",
+  "extra::FamCensusTenModulus",
+  "extra::FamCensusTenPower",
+  "extra::FamCensusTenFactorial",
+  "extra::FamCensusTenSeries",
+  "extra::FamCensusTenMassAddition",
+  "extra::FamCensusTenCross",
+  "extra::FamCensusTenDot",
+  "extra::FamCensusTenUnitVector",
+  "extra::FamCensusTenVectorReverse",
+  "extra::FamCensusTenVectorAdd",
+  "extra::FamCensusTenConstructPoint",
+  "extra::FamCensusTenPointX",
+  "extra::FamCensusTenPointY",
+  "extra::FamCensusTenPointZ"
+ ],
+ "control": null,
+ "lines": [
+  "dino8-app/src/flow/FlowNodesRows2.cpp:30-38,63,113-117,152,154,156,170,180,188"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesRows2.cpp"
+ ],
+ "commit": "cc20ee8aea0dc7fd750787f610210bd103cd4f0d",
+ "seed": "37",
+ "executed_line_count": 20,
+ "candidate_mutants": 35,
+ "baseline": {
+  "extra::FamCensusTenAbs": {
+   "seconds": 0.02,
+   "checks_ok": 59,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenAbs"
+   ],
+   "ok_hash": "a278db1e30443592"
+  },
+  "extra::FamCensusTenSine": {
+   "seconds": 0.03,
+   "checks_ok": 131,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenSine"
+   ],
+   "ok_hash": "7d70e4bbea30f3be"
+  },
+  "extra::FamCensusTenCosine": {
+   "seconds": 0.03,
+   "checks_ok": 131,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenCosine"
+   ],
+   "ok_hash": "e504a34c9a6d0017"
+  },
+  "extra::FamCensusTenTangent": {
+   "seconds": 0.02,
+   "checks_ok": 123,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenTangent"
+   ],
+   "ok_hash": "4a2c28a7d04f2f1f"
+  },
+  "extra::FamCensusTenSqrt": {
+   "seconds": 0.02,
+   "checks_ok": 75,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenSqrt"
+   ],
+   "ok_hash": "bf179af4793d1891"
+  },
+  "extra::FamCensusTenRadians": {
+   "seconds": 0.01,
+   "checks_ok": 67,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenRadians"
+   ],
+   "ok_hash": "c299a1fa7741303e"
+  },
+  "extra::FamCensusTenMax": {
+   "seconds": 0.03,
+   "checks_ok": 76,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenMax"
+   ],
+   "ok_hash": "8b4b8454a7d7ef43"
+  },
+  "extra::FamCensusTenMin": {
+   "seconds": 0.01,
+   "checks_ok": 76,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenMin"
+   ],
+   "ok_hash": "26856251b6d030cd"
+  },
+  "extra::FamCensusTenModulus": {
+   "seconds": 0.02,
+   "checks_ok": 102,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenModulus"
+   ],
+   "ok_hash": "99d6dd78fea01cbf"
+  },
+  "extra::FamCensusTenPower": {
+   "seconds": 0.02,
+   "checks_ok": 93,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenPower"
+   ],
+   "ok_hash": "b8f7a0741856cffb"
+  },
+  "extra::FamCensusTenFactorial": {
+   "seconds": 0.03,
+   "checks_ok": 180,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenFactorial"
+   ],
+   "ok_hash": "3724347be35b71a3"
+  },
+  "extra::FamCensusTenSeries": {
+   "seconds": 0.5,
+   "checks_ok": 134,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenSeries"
+   ],
+   "ok_hash": "8a52709b5116fd24"
+  },
+  "extra::FamCensusTenMassAddition": {
+   "seconds": 0.03,
+   "checks_ok": 134,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenMassAddition"
+   ],
+   "ok_hash": "b71274ed9fe20fd6"
+  },
+  "extra::FamCensusTenCross": {
+   "seconds": 0.03,
+   "checks_ok": 258,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenCross"
+   ],
+   "ok_hash": "92d8e81bdeddeda6"
+  },
+  "extra::FamCensusTenDot": {
+   "seconds": 0.02,
+   "checks_ok": 95,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenDot"
+   ],
+   "ok_hash": "6e43700642792d47"
+  },
+  "extra::FamCensusTenUnitVector": {
+   "seconds": 0.02,
+   "checks_ok": 98,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenUnitVector"
+   ],
+   "ok_hash": "fe991ff0f717a1a2"
+  },
+  "extra::FamCensusTenVectorReverse": {
+   "seconds": 0.02,
+   "checks_ok": 52,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenVectorReverse"
+   ],
+   "ok_hash": "90a487df9bafa7aa"
+  },
+  "extra::FamCensusTenVectorAdd": {
+   "seconds": 0.03,
+   "checks_ok": 60,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenVectorAdd"
+   ],
+   "ok_hash": "4f6cd2da9c983efa"
+  },
+  "extra::FamCensusTenConstructPoint": {
+   "seconds": 0.02,
+   "checks_ok": 45,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenConstructPoint"
+   ],
+   "ok_hash": "6a93439cb0052ed5"
+  },
+  "extra::FamCensusTenPointX": {
+   "seconds": 0.02,
+   "checks_ok": 43,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenPointX"
+   ],
+   "ok_hash": "bbbdcb856cf77c7e"
+  },
+  "extra::FamCensusTenPointY": {
+   "seconds": 0.01,
+   "checks_ok": 43,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenPointY"
+   ],
+   "ok_hash": "2f72df7ab5e7064a"
+  },
+  "extra::FamCensusTenPointZ": {
+   "seconds": 0.01,
+   "checks_ok": 43,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenPointZ"
+   ],
+   "ok_hash": "9f4ec7fc207a2ad3"
+  }
+ },
+ "mutants_tried": 35,
+ "killed": 34,
+ "survived": 1,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 5,
+ "kill_rate": 0.9714,
+ "survivors": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 35,
+   "function": "dino8::flow::(anonymous namespace)::AddUnary(char const*, char const*, char const*, char const*, char const*, char const*, char const*, dino8::flow::Value, bool (*)(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&))::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "    std::string why; double out = 0;",
+   "mutated": "    std::string why; double out = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 32,
+   "function": "dino8::flow::(anonymous namespace)::AddUnary(char const*, char const*, char const*, char const*, char const*, char const*, char const*, dino8::flow::Value, bool (*)(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&))",
+   "original": "  d.inputs = {In(in_name, Kind::Number, Access::Item, std::move(def))};",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::FamCensusTenAbs"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 33,
+   "function": "dino8::flow::(anonymous namespace)::AddUnary(char const*, char const*, char const*, char const*, char const*, char const*, char const*, dino8::flow::Value, bool (*)(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&))",
+   "original": "  d.outputs = {Out(out_name, Kind::Number)};",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::FamCensusTenAbs"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 36,
+   "function": "dino8::flow::(anonymous namespace)::AddUnary(char const*, char const*, char const*, char const*, char const*, char const*, char const*, dino8::flow::Value, bool (*)(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&))::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "    if (!f(c.Num(0), why, out)) { c.Fail(why); return; }",
+   "mutated": "    if (f(c.Num(0), why, out)) { c.Fail(why); return; }",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1437 [negative integer [solved]] exactly one number comes out",
+   "killed_by": "extra::FamCensusTenAbs"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 36,
+   "function": "dino8::flow::(anonymous namespace)::AddUnary(char const*, char const*, char const*, char const*, char const*, char const*, char const*, dino8::flow::Value, bool (*)(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&))::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "    if (!f(c.Num(0), why, out)) { c.Fail(why); return; }",
+   "mutated": "    if (!f(c.Num(1), why, out)) { c.Fail(why); return; }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1437 [negative integer [solved]] got 0, want 3, tolerance 0",
+   "killed_by": "extra::FamCensusTenAbs"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 37,
+   "function": "dino8::flow::(anonymous namespace)::AddUnary(char const*, char const*, char const*, char const*, char const*, char const*, char const*, dino8::flow::Value, bool (*)(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&))::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "    c.Out(0, Value::Number(out));",
+   "mutated": "    c.Out(1, Value::Number(out));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1437 [negative integer [solved]] exactly one number comes out",
+   "killed_by": "extra::FamCensusTenAbs"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 37,
+   "function": "dino8::flow::(anonymous namespace)::AddUnary(char const*, char const*, char const*, char const*, char const*, char const*, char const*, dino8::flow::Value, bool (*)(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&))::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "    c.Out(0, Value::Number(out));",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1437 [negative integer [solved]] exactly one number comes out",
+   "killed_by": "extra::FamCensusTenAbs"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 63,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&)#1}::operator()(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&) const",
+   "original": "           [](double x, std::string&, double& o) { o = std::fabs(x); return true; });",
+   "mutated": "           [](double x, std::string&, double& o) { o = std::fabs(x); return false; });",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1437 [negative integer [solved]] exactly one number comes out",
+   "killed_by": "extra::FamCensusTenAbs"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 114,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const long long a = c.Int(0), b = c.Int(1);",
+   "mutated": "      const long long a = c.Int(1), b = c.Int(1);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1453 [7 by 3 [solved]] got 0, want 1, tolerance 0",
+   "killed_by": "extra::FamCensusTenModulus"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 114,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const long long a = c.Int(0), b = c.Int(1);",
+   "mutated": "      const long long a = c.Int(0), b = c.Int(-1);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1453 [7 by 3 [solved]] the node reports no error",
+   "killed_by": "extra::FamCensusTenModulus"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 114,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const long long a = c.Int(0), b = c.Int(1);",
+   "mutated": "      const long long a = c.Int(0), b = c.Int(0);",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1453 [7 by 3 [solved]] got 0, want 1, tolerance 0",
+   "killed_by": "extra::FamCensusTenModulus"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 114,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const long long a = c.Int(0), b = c.Int(1);",
+   "mutated": "      const long long a = c.Int(0), b = c.Int(2);",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1453 [7 by 3 [solved]] the node reports no error",
+   "killed_by": "extra::FamCensusTenModulus"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 115,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (b == 0) { c.Fail(\"Modulus by zero\"); return; }",
+   "mutated": "      if (!(b == 0)) { c.Fail(\"Modulus by zero\"); return; }",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 8: FAILED: D8-REVIT-CENSUS-1453 [7 by 3 [solved]] the node reports no error",
+   "killed_by": "extra::FamCensusTenModulus"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 115,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (b == 0) { c.Fail(\"Modulus by zero\"); return; }",
+   "mutated": "      if (b != 0) { c.Fail(\"Modulus by zero\"); return; }",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 8: FAILED: D8-REVIT-CENSUS-1453 [7 by 3 [solved]] the node reports no error",
+   "killed_by": "extra::FamCensusTenModulus"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 115,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (b == 0) { c.Fail(\"Modulus by zero\"); return; }",
+   "mutated": "      if (b == 1) { c.Fail(\"Modulus by zero\"); return; }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 8",
+   "killed_by": "extra::FamCensusTenModulus"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 116,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Integer(a % b));",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1453 [7 by 3 [solved]] exactly one number comes out",
+   "killed_by": "extra::FamCensusTenModulus"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 116,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Integer(a % b));",
+   "mutated": "      c.Out(1, Value::Integer(a % b));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1453 [7 by 3 [solved]] exactly one number comes out",
+   "killed_by": "extra::FamCensusTenModulus"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 152,
+   "function": "dino8::flow::(anonymous namespace)::AddTrig()::{lambda(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&)#1}::operator()(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&) const",
+   "original": "           [](double x, std::string&, double& o) { o = std::sin(x); return true; });",
+   "mutated": "           [](double x, std::string&, double& o) { o = std::sin(x); return false; });",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1460 [zero [solved]] exactly one number comes out",
+   "killed_by": "extra::FamCensusTenSine"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 154,
+   "function": "dino8::flow::(anonymous namespace)::AddTrig()::{lambda(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&)#2}::operator()(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&) const",
+   "original": "           [](double x, std::string&, double& o) { o = std::cos(x); return true; });",
+   "mutated": "           [](double x, std::string&, double& o) { o = std::cos(x); return false; });",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1444 [zero [solved]] exactly one number comes out",
+   "killed_by": "extra::FamCensusTenCosine"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 156,
+   "function": "dino8::flow::(anonymous namespace)::AddTrig()::{lambda(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&)#3}::operator()(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&) const",
+   "original": "           [](double x, std::string&, double& o) { o = std::tan(x); return true; });",
+   "mutated": "           [](double x, std::string&, double& o) { o = std::tan(x); return false; });",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1463 [zero [solved]] exactly one number comes out",
+   "killed_by": "extra::FamCensusTenTangent"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 170,
+   "function": "dino8::flow::(anonymous namespace)::AddTrig()::{lambda(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&)#8}::operator()(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&) const",
+   "original": "           [](double x, std::string&, double& o) { o = x * (kPi / 180.0); return true; });",
+   "mutated": "           [](double x, std::string&, double& o) { o = x * (kPi / -180.0); return true; });",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 180.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1445 [180 degrees is pi [solved]] got -3.1415926535897931, want 3.1415926535897931, tolerance 1e-13",
+   "killed_by": "extra::FamCensusTenRadians"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 170,
+   "function": "dino8::flow::(anonymous namespace)::AddTrig()::{lambda(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&)#8}::operator()(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&) const",
+   "original": "           [](double x, std::string&, double& o) { o = x * (kPi / 180.0); return true; });",
+   "mutated": "           [](double x, std::string&, double& o) { o = x * (kPi / 360.0); return true; });",
+   "operator": "literal-float",
+   "desc": "180.0 -> 360.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1445 [180 degrees is pi [solved]] got 1.5707963267948966, want 3.1415926535897931, tolerance 1e-13",
+   "killed_by": "extra::FamCensusTenRadians"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 170,
+   "function": "dino8::flow::(anonymous namespace)::AddTrig()::{lambda(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&)#8}::operator()(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&) const",
+   "original": "           [](double x, std::string&, double& o) { o = x * (kPi / 180.0); return true; });",
+   "mutated": "           [](double x, std::string&, double& o) { o = x / (kPi / 180.0); return true; });",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1445 [180 degrees is pi [solved]] got 10313.240312354817, want 3.1415926535897931, tolerance 1e-13",
+   "killed_by": "extra::FamCensusTenRadians"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 170,
+   "function": "dino8::flow::(anonymous namespace)::AddTrig()::{lambda(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&)#8}::operator()(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&) const",
+   "original": "           [](double x, std::string&, double& o) { o = x * (kPi / 180.0); return true; });",
+   "mutated": "           [](double x, std::string&, double& o) { o = x * (kPi / 180.0); return false; });",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1445 [zero [solved]] exactly one number comes out",
+   "killed_by": "extra::FamCensusTenRadians"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 170,
+   "function": "dino8::flow::(anonymous namespace)::AddTrig()::{lambda(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&)#8}::operator()(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&) const",
+   "original": "           [](double x, std::string&, double& o) { o = x * (kPi / 180.0); return true; });",
+   "mutated": "           [](double x, std::string&, double& o) { o = x * (kPi * 180.0); return true; });",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1445 [180 degrees is pi [solved]] got 101787.60197630931, want 3.1415926535897931, tolerance 1e-13",
+   "killed_by": "extra::FamCensusTenRadians"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 180,
+   "function": "dino8::flow::(anonymous namespace)::AddTrig()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "    d.eval = [](EvalContext& c) { c.Out(0, Value::Number(std::fmax(c.Num(0), c.Num(1)))); };",
+   "mutated": "    d.eval = [](EvalContext& c) { c.Out(1, Value::Number(std::fmax(c.Num(0), c.Num(1)))); };",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1451 [a below b [solved]] exactly one number comes out",
+   "killed_by": "extra::FamCensusTenMax"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 180,
+   "function": "dino8::flow::(anonymous namespace)::AddTrig()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "    d.eval = [](EvalContext& c) { c.Out(0, Value::Number(std::fmax(c.Num(0), c.Num(1)))); };",
+   "mutated": "    d.eval = [](EvalContext& c) { c.Out(0, Value::Number(std::fmax(c.Num(0), c.Num(-1)))); };",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1451 [a below b [solved]] got 1, want 2, tolerance 0",
+   "killed_by": "extra::FamCensusTenMax"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 180,
+   "function": "dino8::flow::(anonymous namespace)::AddTrig()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "    d.eval = [](EvalContext& c) { c.Out(0, Value::Number(std::fmax(c.Num(0), c.Num(1)))); };",
+   "mutated": "    d.eval = [](EvalContext& c) { c.Out(0, Value::Number(std::fmax(c.Num(1), c.Num(1)))); };",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1451 [a above b [solved]] got 1, want 2, tolerance 0",
+   "killed_by": "extra::FamCensusTenMax"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 180,
+   "function": "dino8::flow::(anonymous namespace)::AddTrig()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "    d.eval = [](EvalContext& c) { c.Out(0, Value::Number(std::fmax(c.Num(0), c.Num(1)))); };",
+   "mutated": "    d.eval = [](EvalContext& c) { c.Out(0, Value::Number(std::fmax(c.Num(0), c.Num(2)))); };",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1451 [a below b [solved]] got 1, want 2, tolerance 0",
+   "killed_by": "extra::FamCensusTenMax"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 180,
+   "function": "dino8::flow::(anonymous namespace)::AddTrig()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "    d.eval = [](EvalContext& c) { c.Out(0, Value::Number(std::fmax(c.Num(0), c.Num(1)))); };",
+   "mutated": "    d.eval = [](EvalContext& c) { c.Out(0, Value::Number(std::fmax(c.Num(0), c.Num(0)))); };",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1451 [a below b [solved]] got 1, want 2, tolerance 0",
+   "killed_by": "extra::FamCensusTenMax"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 188,
+   "function": "dino8::flow::(anonymous namespace)::AddTrig()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "    d.eval = [](EvalContext& c) { c.Out(0, Value::Number(std::fmin(c.Num(0), c.Num(1)))); };",
+   "mutated": "    d.eval = [](EvalContext& c) { c.Out(0, Value::Number(std::fmin(c.Num(0), c.Num(-1)))); };",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1452 [a below b [solved]] got 0, want 1, tolerance 0",
+   "killed_by": "extra::FamCensusTenMin"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 188,
+   "function": "dino8::flow::(anonymous namespace)::AddTrig()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "    d.eval = [](EvalContext& c) { c.Out(0, Value::Number(std::fmin(c.Num(0), c.Num(1)))); };",
+   "mutated": "    d.eval = [](EvalContext& c) { c.Out(0, Value::Number(std::fmin(c.Num(0), c.Num(0)))); };",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1452 [a above b [solved]] got 2, want 1, tolerance 0",
+   "killed_by": "extra::FamCensusTenMin"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 188,
+   "function": "dino8::flow::(anonymous namespace)::AddTrig()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "    d.eval = [](EvalContext& c) { c.Out(0, Value::Number(std::fmin(c.Num(0), c.Num(1)))); };",
+   "mutated": "    d.eval = [](EvalContext& c) { c.Out(0, Value::Number(std::fmin(c.Num(0), c.Num(2)))); };",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1452 [a below b [solved]] got 0, want 1, tolerance 0",
+   "killed_by": "extra::FamCensusTenMin"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 188,
+   "function": "dino8::flow::(anonymous namespace)::AddTrig()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "    d.eval = [](EvalContext& c) { c.Out(0, Value::Number(std::fmin(c.Num(0), c.Num(1)))); };",
+   "mutated": "    d.eval = [](EvalContext& c) { c.Out(1, Value::Number(std::fmin(c.Num(0), c.Num(1)))); };",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1452 [a below b [solved]] exactly one number comes out",
+   "killed_by": "extra::FamCensusTenMin"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 188,
+   "function": "dino8::flow::(anonymous namespace)::AddTrig()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "    d.eval = [](EvalContext& c) { c.Out(0, Value::Number(std::fmin(c.Num(0), c.Num(1)))); };",
+   "mutated": "    d.eval = [](EvalContext& c) { c.Out(0, Value::Number(std::fmin(c.Num(1), c.Num(1)))); };",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1452 [a below b [solved]] got 2, want 1, tolerance 0",
+   "killed_by": "extra::FamCensusTenMin"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "delete-statement": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 15,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesRows2.cpp :: dino8::flow::(anonymous namespace)::AddUnary(char const*, char const*, char const*, char const*, char const*, char const*, char const*, dino8::flow::Value, bool (*)(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&))": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowNodesRows2.cpp :: dino8::flow::(anonymous namespace)::AddUnary(char const*, char const*, char const*, char const*, char const*, char const*, char const*, dino8::flow::Value, bool (*)(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&))::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 4,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowNodesRows2.cpp :: dino8::flow::(anonymous namespace)::AddMaths()::{lambda(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&)#1}::operator()(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&) const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowNodesRows2.cpp :: dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 9,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowNodesRows2.cpp :: dino8::flow::(anonymous namespace)::AddTrig()::{lambda(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&)#1}::operator()(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&) const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowNodesRows2.cpp :: dino8::flow::(anonymous namespace)::AddTrig()::{lambda(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&)#2}::operator()(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&) const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowNodesRows2.cpp :: dino8::flow::(anonymous namespace)::AddTrig()::{lambda(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&)#3}::operator()(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&) const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowNodesRows2.cpp :: dino8::flow::(anonymous namespace)::AddTrig()::{lambda(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&)#8}::operator()(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&) const": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowNodesRows2.cpp :: dino8::flow::(anonymous namespace)::AddTrig()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowNodesRows2.cpp :: dino8::flow::(anonymous namespace)::AddTrig()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 14.3,
+  "per_mutant_wall": 0.41,
+  "per_mutant_worker_mean": 0.16,
+  "build_mean": null,
+  "test_mean": 0.16,
+  "baseline_tests": 0.9,
+  "jobs": 2,
+  "schemata_build_total": 5.3,
+  "end_to_end": 22.2
+ },
+ "jobs": 2,
+ "max": 3000,
+ "paths": {
+  "schemata": 35,
+  "fallback_rebuild": 0,
+  "syntax_check_compile_failed": 0,
+  "fallback_compile_failed": 0,
+  "fallback_reasons": {}
+ },
+ "schemata": {
+  "enabled": true,
+  "generations": 1,
+  "builds": 1,
+  "planned_in_pool": 35,
+  "rejected_in_pool": 0
+ },
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 32,
+   "function": "dino8::flow::(anonymous namespace)::AddUnary(char const*, char const*, char const*, char const*, char const*, char const*, char const*, dino8::flow::Value, bool (*)(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&))",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  d.inputs = {In(in_name, Kind::Number, Access::Item, std::move(def))};",
+   "mutated": "  ;",
+   "mutant_id": 3,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenAbs",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.02,
+   "seconds": 0.03
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 33,
+   "function": "dino8::flow::(anonymous namespace)::AddUnary(char const*, char const*, char const*, char const*, char const*, char const*, char const*, dino8::flow::Value, bool (*)(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&))",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  d.outputs = {Out(out_name, Kind::Number)};",
+   "mutated": "  ;",
+   "mutant_id": 12,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenAbs",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 0.01
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 35,
+   "function": "dino8::flow::(anonymous namespace)::AddUnary(char const*, char const*, char const*, char const*, char const*, char const*, char const*, dino8::flow::Value, bool (*)(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&))::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    std::string why; double out = 0;",
+   "mutated": "    std::string why; double out = 1;",
+   "mutant_id": 14,
+   "path": "schemata",
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 1.21,
+   "seconds": 1.21
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 36,
+   "function": "dino8::flow::(anonymous namespace)::AddUnary(char const*, char const*, char const*, char const*, char const*, char const*, char const*, dino8::flow::Value, bool (*)(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&))::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "    if (!f(c.Num(0), why, out)) { c.Fail(why); return; }",
+   "mutated": "    if (f(c.Num(0), why, out)) { c.Fail(why); return; }",
+   "mutant_id": 1,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenAbs",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1437 [negative integer [solved]] exactly one number comes out",
+   "test_seconds": 0.02,
+   "seconds": 0.02,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 36,
+   "function": "dino8::flow::(anonymous namespace)::AddUnary(char const*, char const*, char const*, char const*, char const*, char const*, char const*, dino8::flow::Value, bool (*)(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&))::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    if (!f(c.Num(0), why, out)) { c.Fail(why); return; }",
+   "mutated": "    if (!f(c.Num(1), why, out)) { c.Fail(why); return; }",
+   "mutant_id": 16,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenAbs",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1437 [negative integer [solved]] got 0, want 3, tolerance 0",
+   "test_seconds": 0.02,
+   "seconds": 0.02,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 37,
+   "function": "dino8::flow::(anonymous namespace)::AddUnary(char const*, char const*, char const*, char const*, char const*, char const*, char const*, dino8::flow::Value, bool (*)(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&))::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    c.Out(0, Value::Number(out));",
+   "mutated": "    c.Out(1, Value::Number(out));",
+   "mutant_id": 11,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenAbs",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1437 [negative integer [solved]] exactly one number comes out",
+   "test_seconds": 0.02,
+   "seconds": 0.02,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 37,
+   "function": "dino8::flow::(anonymous namespace)::AddUnary(char const*, char const*, char const*, char const*, char const*, char const*, char const*, dino8::flow::Value, bool (*)(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&))::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    c.Out(0, Value::Number(out));",
+   "mutated": "    ;",
+   "mutant_id": 21,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenAbs",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1437 [negative integer [solved]] exactly one number comes out",
+   "test_seconds": 0.02,
+   "seconds": 0.02,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 63,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&)#1}::operator()(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&) const",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "           [](double x, std::string&, double& o) { o = std::fabs(x); return true; });",
+   "mutated": "           [](double x, std::string&, double& o) { o = std::fabs(x); return false; });",
+   "mutant_id": 10,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenAbs",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1437 [negative integer [solved]] exactly one number comes out",
+   "test_seconds": 0.02,
+   "seconds": 0.02,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 114,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      const long long a = c.Int(0), b = c.Int(1);",
+   "mutated": "      const long long a = c.Int(1), b = c.Int(1);",
+   "mutant_id": 15,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenModulus",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1453 [7 by 3 [solved]] got 0, want 1, tolerance 0",
+   "test_seconds": 0.18,
+   "seconds": 0.18,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 114,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      const long long a = c.Int(0), b = c.Int(1);",
+   "mutated": "      const long long a = c.Int(0), b = c.Int(-1);",
+   "mutant_id": 23,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenModulus",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1453 [7 by 3 [solved]] the node reports no error",
+   "test_seconds": 0.21,
+   "seconds": 0.21,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 114,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      const long long a = c.Int(0), b = c.Int(1);",
+   "mutated": "      const long long a = c.Int(0), b = c.Int(0);",
+   "mutant_id": 28,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenModulus",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1453 [7 by 3 [solved]] got 0, want 1, tolerance 0",
+   "test_seconds": 0.2,
+   "seconds": 0.2,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 114,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      const long long a = c.Int(0), b = c.Int(1);",
+   "mutated": "      const long long a = c.Int(0), b = c.Int(2);",
+   "mutant_id": 32,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenModulus",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1453 [7 by 3 [solved]] the node reports no error",
+   "test_seconds": 0.22,
+   "seconds": 0.22,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 115,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (b == 0) { c.Fail(\"Modulus by zero\"); return; }",
+   "mutated": "      if (!(b == 0)) { c.Fail(\"Modulus by zero\"); return; }",
+   "mutant_id": 13,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenModulus",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 8: FAILED: D8-REVIT-CENSUS-1453 [7 by 3 [solved]] the node reports no error",
+   "test_seconds": 0.24,
+   "seconds": 0.24
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 115,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "      if (b == 0) { c.Fail(\"Modulus by zero\"); return; }",
+   "mutated": "      if (b != 0) { c.Fail(\"Modulus by zero\"); return; }",
+   "mutant_id": 22,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenModulus",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 8: FAILED: D8-REVIT-CENSUS-1453 [7 by 3 [solved]] the node reports no error",
+   "test_seconds": 0.22,
+   "seconds": 0.22
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 115,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      if (b == 0) { c.Fail(\"Modulus by zero\"); return; }",
+   "mutated": "      if (b == 1) { c.Fail(\"Modulus by zero\"); return; }",
+   "mutant_id": 27,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenModulus",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 8",
+   "test_seconds": 0.27,
+   "seconds": 0.27
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 116,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      c.Out(0, Value::Integer(a % b));",
+   "mutated": "      ;",
+   "mutant_id": 9,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenModulus",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1453 [7 by 3 [solved]] exactly one number comes out",
+   "test_seconds": 0.22,
+   "seconds": 0.22,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 116,
+   "function": "dino8::flow::(anonymous namespace)::AddMaths()::{lambda(dino8::flow::EvalContext&)#3}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      c.Out(0, Value::Integer(a % b));",
+   "mutated": "      c.Out(1, Value::Integer(a % b));",
+   "mutant_id": 20,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenModulus",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1453 [7 by 3 [solved]] exactly one number comes out",
+   "test_seconds": 0.23,
+   "seconds": 0.23,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 152,
+   "function": "dino8::flow::(anonymous namespace)::AddTrig()::{lambda(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&)#1}::operator()(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&) const",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "           [](double x, std::string&, double& o) { o = std::sin(x); return true; });",
+   "mutated": "           [](double x, std::string&, double& o) { o = std::sin(x); return false; });",
+   "mutant_id": 8,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenSine",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1460 [zero [solved]] exactly one number comes out",
+   "test_seconds": 0.07,
+   "seconds": 0.07,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 154,
+   "function": "dino8::flow::(anonymous namespace)::AddTrig()::{lambda(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&)#2}::operator()(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&) const",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "           [](double x, std::string&, double& o) { o = std::cos(x); return true; });",
+   "mutated": "           [](double x, std::string&, double& o) { o = std::cos(x); return false; });",
+   "mutant_id": 7,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenCosine",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1444 [zero [solved]] exactly one number comes out",
+   "test_seconds": 0.06,
+   "seconds": 0.06,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 156,
+   "function": "dino8::flow::(anonymous namespace)::AddTrig()::{lambda(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&)#3}::operator()(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&) const",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "           [](double x, std::string&, double& o) { o = std::tan(x); return true; });",
+   "mutated": "           [](double x, std::string&, double& o) { o = std::tan(x); return false; });",
+   "mutant_id": 5,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenTangent",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1463 [zero [solved]] exactly one number comes out",
+   "test_seconds": 0.07,
+   "seconds": 0.07,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 170,
+   "function": "dino8::flow::(anonymous namespace)::AddTrig()::{lambda(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&)#8}::operator()(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 180.0",
+   "original": "           [](double x, std::string&, double& o) { o = x * (kPi / 180.0); return true; });",
+   "mutated": "           [](double x, std::string&, double& o) { o = x * (kPi / -180.0); return true; });",
+   "mutant_id": 4,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenRadians",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1445 [180 degrees is pi [solved]] got -3.1415926535897931, want 3.1415926535897931, tolerance 1e-13",
+   "test_seconds": 0.14,
+   "seconds": 0.14,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 170,
+   "function": "dino8::flow::(anonymous namespace)::AddTrig()::{lambda(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&)#8}::operator()(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&) const",
+   "operator": "literal-float",
+   "desc": "180.0 -> 360.0",
+   "original": "           [](double x, std::string&, double& o) { o = x * (kPi / 180.0); return true; });",
+   "mutated": "           [](double x, std::string&, double& o) { o = x * (kPi / 360.0); return true; });",
+   "mutant_id": 18,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenRadians",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1445 [180 degrees is pi [solved]] got 1.5707963267948966, want 3.1415926535897931, tolerance 1e-13",
+   "test_seconds": 0.13,
+   "seconds": 0.14,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 170,
+   "function": "dino8::flow::(anonymous namespace)::AddTrig()::{lambda(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&)#8}::operator()(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&) const",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "           [](double x, std::string&, double& o) { o = x * (kPi / 180.0); return true; });",
+   "mutated": "           [](double x, std::string&, double& o) { o = x / (kPi / 180.0); return true; });",
+   "mutant_id": 25,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenRadians",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1445 [180 degrees is pi [solved]] got 10313.240312354817, want 3.1415926535897931, tolerance 1e-13",
+   "test_seconds": 0.13,
+   "seconds": 0.13,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 170,
+   "function": "dino8::flow::(anonymous namespace)::AddTrig()::{lambda(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&)#8}::operator()(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&) const",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "           [](double x, std::string&, double& o) { o = x * (kPi / 180.0); return true; });",
+   "mutated": "           [](double x, std::string&, double& o) { o = x * (kPi / 180.0); return false; });",
+   "mutant_id": 30,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenRadians",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1445 [zero [solved]] exactly one number comes out",
+   "test_seconds": 0.14,
+   "seconds": 0.14,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 170,
+   "function": "dino8::flow::(anonymous namespace)::AddTrig()::{lambda(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&)#8}::operator()(double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, double&) const",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "           [](double x, std::string&, double& o) { o = x * (kPi / 180.0); return true; });",
+   "mutated": "           [](double x, std::string&, double& o) { o = x * (kPi * 180.0); return true; });",
+   "mutant_id": 34,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenRadians",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1445 [180 degrees is pi [solved]] got 101787.60197630931, want 3.1415926535897931, tolerance 1e-13",
+   "test_seconds": 0.11,
+   "seconds": 0.11,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 180,
+   "function": "dino8::flow::(anonymous namespace)::AddTrig()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    d.eval = [](EvalContext& c) { c.Out(0, Value::Number(std::fmax(c.Num(0), c.Num(1)))); };",
+   "mutated": "    d.eval = [](EvalContext& c) { c.Out(1, Value::Number(std::fmax(c.Num(0), c.Num(1)))); };",
+   "mutant_id": 6,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenMax",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1451 [a below b [solved]] exactly one number comes out",
+   "test_seconds": 0.12,
+   "seconds": 0.12,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 180,
+   "function": "dino8::flow::(anonymous namespace)::AddTrig()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "    d.eval = [](EvalContext& c) { c.Out(0, Value::Number(std::fmax(c.Num(0), c.Num(1)))); };",
+   "mutated": "    d.eval = [](EvalContext& c) { c.Out(0, Value::Number(std::fmax(c.Num(0), c.Num(-1)))); };",
+   "mutant_id": 19,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenMax",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1451 [a below b [solved]] got 1, want 2, tolerance 0",
+   "test_seconds": 0.14,
+   "seconds": 0.14,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 180,
+   "function": "dino8::flow::(anonymous namespace)::AddTrig()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    d.eval = [](EvalContext& c) { c.Out(0, Value::Number(std::fmax(c.Num(0), c.Num(1)))); };",
+   "mutated": "    d.eval = [](EvalContext& c) { c.Out(0, Value::Number(std::fmax(c.Num(1), c.Num(1)))); };",
+   "mutant_id": 26,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenMax",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1451 [a above b [solved]] got 1, want 2, tolerance 0",
+   "test_seconds": 0.14,
+   "seconds": 0.14,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 180,
+   "function": "dino8::flow::(anonymous namespace)::AddTrig()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "    d.eval = [](EvalContext& c) { c.Out(0, Value::Number(std::fmax(c.Num(0), c.Num(1)))); };",
+   "mutated": "    d.eval = [](EvalContext& c) { c.Out(0, Value::Number(std::fmax(c.Num(0), c.Num(2)))); };",
+   "mutant_id": 31,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenMax",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1451 [a below b [solved]] got 1, want 2, tolerance 0",
+   "test_seconds": 0.15,
+   "seconds": 0.15,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 180,
+   "function": "dino8::flow::(anonymous namespace)::AddTrig()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "    d.eval = [](EvalContext& c) { c.Out(0, Value::Number(std::fmax(c.Num(0), c.Num(1)))); };",
+   "mutated": "    d.eval = [](EvalContext& c) { c.Out(0, Value::Number(std::fmax(c.Num(0), c.Num(0)))); };",
+   "mutant_id": 35,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenMax",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1451 [a below b [solved]] got 1, want 2, tolerance 0",
+   "test_seconds": 0.13,
+   "seconds": 0.13,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 188,
+   "function": "dino8::flow::(anonymous namespace)::AddTrig()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "    d.eval = [](EvalContext& c) { c.Out(0, Value::Number(std::fmin(c.Num(0), c.Num(1)))); };",
+   "mutated": "    d.eval = [](EvalContext& c) { c.Out(0, Value::Number(std::fmin(c.Num(0), c.Num(-1)))); };",
+   "mutant_id": 2,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenMin",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1452 [a below b [solved]] got 0, want 1, tolerance 0",
+   "test_seconds": 0.15,
+   "seconds": 0.15,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 188,
+   "function": "dino8::flow::(anonymous namespace)::AddTrig()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "    d.eval = [](EvalContext& c) { c.Out(0, Value::Number(std::fmin(c.Num(0), c.Num(1)))); };",
+   "mutated": "    d.eval = [](EvalContext& c) { c.Out(0, Value::Number(std::fmin(c.Num(0), c.Num(0)))); };",
+   "mutant_id": 17,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenMin",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1452 [a above b [solved]] got 2, want 1, tolerance 0",
+   "test_seconds": 0.19,
+   "seconds": 0.19,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 188,
+   "function": "dino8::flow::(anonymous namespace)::AddTrig()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "    d.eval = [](EvalContext& c) { c.Out(0, Value::Number(std::fmin(c.Num(0), c.Num(1)))); };",
+   "mutated": "    d.eval = [](EvalContext& c) { c.Out(0, Value::Number(std::fmin(c.Num(0), c.Num(2)))); };",
+   "mutant_id": 24,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenMin",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1452 [a below b [solved]] got 0, want 1, tolerance 0",
+   "test_seconds": 0.19,
+   "seconds": 0.19,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 188,
+   "function": "dino8::flow::(anonymous namespace)::AddTrig()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    d.eval = [](EvalContext& c) { c.Out(0, Value::Number(std::fmin(c.Num(0), c.Num(1)))); };",
+   "mutated": "    d.eval = [](EvalContext& c) { c.Out(1, Value::Number(std::fmin(c.Num(0), c.Num(1)))); };",
+   "mutant_id": 29,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenMin",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1452 [a below b [solved]] exactly one number comes out",
+   "test_seconds": 0.13,
+   "seconds": 0.13,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "line": 188,
+   "function": "dino8::flow::(anonymous namespace)::AddTrig()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    d.eval = [](EvalContext& c) { c.Out(0, Value::Number(std::fmin(c.Num(0), c.Num(1)))); };",
+   "mutated": "    d.eval = [](EvalContext& c) { c.Out(0, Value::Number(std::fmin(c.Num(1), c.Num(1)))); };",
+   "mutant_id": 33,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenMin",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1452 [a below b [solved]] got 2, want 1, tolerance 0",
+   "test_seconds": 0.18,
+   "seconds": 0.19,
+   "confirmed_alone": true
+  }
+ ]
+}

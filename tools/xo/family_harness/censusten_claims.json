@@ -1,0 +1,136 @@
+{
+ "file": "six files, see the groups",
+ "note": "Claimed code: the Flow component definitions named in each group, each gated with every mutant the tool generates for the listed lines (--max-per-line 100, --max 3000, both above the candidate count; every run ends with 'candidate pool exhausted' and tried equal to the candidates, so nothing is sampled out), at the branch tip, seed 37. Only lines executed by the tests get a mutant, so definitions that another registration replaces get none. The accessors of EvalContext in FlowGraph.h (Num, Int, Bool, Vec, Pt) are relied on by every row but are NOT gated: the header is included by 92 translation units, a run at seed 23 was abandoned after 9 of its 20 mutants (5 killed, 4 survived) because the other 11 each need a full rebuild of those units. They are covered only indirectly, by the killed mutants of the components that read through them; this is a stated gap, not a claim.",
+ "tests_run": "all 22 tests of the family against every group",
+ "groups": [
+  {
+   "gate": "parity/qc/w0_p2_census10_gate/rows2.json",
+   "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+   "lines": "30-38,63,113-117,152,154,156,170,180,188",
+   "what": "the unary-component helper AddUnary and the lambdas of Absolute, Sine, Cosine, Tangent and Radians, the eval of Modulus (whole-number remainder) and of Maximum and Minimum",
+   "excluded": "the default input values and descriptions of these components (lines 62, 109-112, 151-155, 169, 176-179, 184-187), the other components of the file; the constant kPi (line 24) is constexpr and gets no mutant, the Radians and Sine tables test it to 1e-13",
+   "rows": [
+    "D8-REVIT-CENSUS-1437",
+    "D8-REVIT-CENSUS-1460",
+    "D8-REVIT-CENSUS-1444",
+    "D8-REVIT-CENSUS-1463",
+    "D8-REVIT-CENSUS-1445",
+    "D8-REVIT-CENSUS-1451",
+    "D8-REVIT-CENSUS-1452",
+    "D8-REVIT-CENSUS-1453"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_census10_gate/core.json",
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "lines": "54-59,85-86,88-91,96,101-102,104-107,113,140-147",
+   "what": "Construct Point, the binary-component helper with the Power component, the unary-component helper with Sqrt, and Series (outputs and eval, with the 100000 limit)",
+   "excluded": "default input values of the helpers and of Series (lines 87, 103, 138-139), the components Addition, Subtraction, Multiplication, Division, Modulus, Minimum, Maximum, Negate, Sine, Cosine, Tangent, Absolute, Radians and Degrees of this file (lines 92-95, 97-99, 108-112, 114-115), which another definition of the same name replaces at start-up or which no row claims",
+   "rows": [
+    "D8-REVIT-CENSUS-1461",
+    "D8-REVIT-CENSUS-1454",
+    "D8-REVIT-CENSUS-1472",
+    "D8-REVIT-CENSUS-1543"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_census10_gate/rows.json",
+   "file": "dino8-app/src/flow/FlowNodesRows.cpp",
+   "lines": "25-27,55-56,58,60-62,72-76",
+   "what": "the helper Numbers, the Factorial evaluation (negative and over-170 refusals, the product loop and the output) and the Mass Addition evaluation",
+   "excluded": "the default input value of Factorial (line 52) and its warning above 20 (line 59), which the rows do not claim",
+   "rows": [
+    "D8-REVIT-CENSUS-1447",
+    "D8-REVIT-CENSUS-1462"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_census10_gate/vector.json",
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "lines": "38-40,63-68,73-75,88-99,104-106",
+   "what": "Deconstruct Point, Unit Vector, Vector Addition, Cross Product (inputs with the Unitize default, eval) and Dot Product",
+   "excluded": "nothing of these components other than their descriptions",
+   "rows": [
+    "D8-REVIT-CENSUS-1675",
+    "D8-REVIT-CENSUS-1676",
+    "D8-REVIT-CENSUS-1673",
+    "D8-REVIT-CENSUS-1671",
+    "D8-REVIT-CENSUS-1548",
+    "D8-REVIT-CENSUS-1549",
+    "D8-REVIT-CENSUS-1550"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_census10_gate/rows3.json",
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "lines": "57-60",
+   "what": "Vector Reverse (input with its default, output, eval and registration)",
+   "excluded": "nothing",
+   "rows": [
+    "D8-REVIT-CENSUS-1678"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_census10_gate/data.json",
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "lines": "128-130,155-156,172-175",
+   "what": "the value conversions the components read their inputs with: AsNumber for number and integer values, AsPoint for point and vector values, AsVector through AsPoint",
+   "excluded": "the text, plane, curve and other-kind branches of the conversions (the rows feed numbers, vectors and points only)",
+   "rows": [
+    "D8-REVIT-CENSUS-1437",
+    "D8-REVIT-CENSUS-1460",
+    "D8-REVIT-CENSUS-1444",
+    "D8-REVIT-CENSUS-1463",
+    "D8-REVIT-CENSUS-1461",
+    "D8-REVIT-CENSUS-1445",
+    "D8-REVIT-CENSUS-1451",
+    "D8-REVIT-CENSUS-1452",
+    "D8-REVIT-CENSUS-1453",
+    "D8-REVIT-CENSUS-1454",
+    "D8-REVIT-CENSUS-1447",
+    "D8-REVIT-CENSUS-1472",
+    "D8-REVIT-CENSUS-1462",
+    "D8-REVIT-CENSUS-1675",
+    "D8-REVIT-CENSUS-1676",
+    "D8-REVIT-CENSUS-1673",
+    "D8-REVIT-CENSUS-1678",
+    "D8-REVIT-CENSUS-1671",
+    "D8-REVIT-CENSUS-1543",
+    "D8-REVIT-CENSUS-1548",
+    "D8-REVIT-CENSUS-1549",
+    "D8-REVIT-CENSUS-1550"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_census10_gate/registry.json",
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "lines": "43-44,47",
+   "what": "Registry::Add (a later definition of a name replaces the earlier one, which is how the live definition of each component is chosen) and Registry::Find",
+   "excluded": "the other registry functions",
+   "rows": [
+    "D8-REVIT-CENSUS-1437",
+    "D8-REVIT-CENSUS-1460",
+    "D8-REVIT-CENSUS-1444",
+    "D8-REVIT-CENSUS-1463",
+    "D8-REVIT-CENSUS-1461",
+    "D8-REVIT-CENSUS-1445",
+    "D8-REVIT-CENSUS-1451",
+    "D8-REVIT-CENSUS-1452",
+    "D8-REVIT-CENSUS-1453",
+    "D8-REVIT-CENSUS-1454",
+    "D8-REVIT-CENSUS-1447",
+    "D8-REVIT-CENSUS-1472",
+    "D8-REVIT-CENSUS-1462",
+    "D8-REVIT-CENSUS-1675",
+    "D8-REVIT-CENSUS-1676",
+    "D8-REVIT-CENSUS-1673",
+    "D8-REVIT-CENSUS-1678",
+    "D8-REVIT-CENSUS-1671",
+    "D8-REVIT-CENSUS-1543",
+    "D8-REVIT-CENSUS-1548",
+    "D8-REVIT-CENSUS-1549",
+    "D8-REVIT-CENSUS-1550"
+   ]
+  }
+ ]
+}

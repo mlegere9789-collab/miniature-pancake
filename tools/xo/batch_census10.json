@@ -1,0 +1,875 @@
+{
+ "batch_id": "p2-census10",
+ "branch": "w0-p2-census10",
+ "scope_note": "These credits cover 22 Revit census rows (Dynamo-style maths, vector and point components) whose feature the Dino Flow engine has as a small headless component, each rewritten into a measurable clause set and pinned by tables from an independent Python oracle (math module, exact integer arithmetic); none claims equality with the reference application output.",
+ "claim_map": {
+  "file": "six files, see the groups",
+  "note": "Claimed code: the Flow component definitions named in each group, each gated with every mutant the tool generates for the listed lines (--max-per-line 100, --max 3000, both above the candidate count; every run ends with 'candidate pool exhausted' and tried equal to the candidates, so nothing is sampled out), at the branch tip, seed 37. Only lines executed by the tests get a mutant, so definitions that another registration replaces get none. The accessors of EvalContext in FlowGraph.h (Num, Int, Bool, Vec, Pt) are relied on by every row but are NOT gated: the header is included by 92 translation units, a run at seed 23 was abandoned after 9 of its 20 mutants (5 killed, 4 survived) because the other 11 each need a full rebuild of those units. They are covered only indirectly, by the killed mutants of the components that read through them; this is a stated gap, not a claim.",
+  "tests_run": "all 22 tests of the family against every group",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census10_gate/rows2.json",
+    "file": "dino8-app/src/flow/FlowNodesRows2.cpp",
+    "lines": "30-38,63,113-117,152,154,156,170,180,188",
+    "what": "the unary-component helper AddUnary and the lambdas of Absolute, Sine, Cosine, Tangent and Radians, the eval of Modulus (whole-number remainder) and of Maximum and Minimum",
+    "excluded": "the default input values and descriptions of these components (lines 62, 109-112, 151-155, 169, 176-179, 184-187), the other components of the file; the constant kPi (line 24) is constexpr and gets no mutant, the Radians and Sine tables test it to 1e-13",
+    "rows": [
+     "D8-REVIT-CENSUS-1437",
+     "D8-REVIT-CENSUS-1460",
+     "D8-REVIT-CENSUS-1444",
+     "D8-REVIT-CENSUS-1463",
+     "D8-REVIT-CENSUS-1445",
+     "D8-REVIT-CENSUS-1451",
+     "D8-REVIT-CENSUS-1452",
+     "D8-REVIT-CENSUS-1453"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census10_gate/core.json",
+    "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+    "lines": "54-59,85-86,88-91,96,101-102,104-107,113,140-147",
+    "what": "Construct Point, the binary-component helper with the Power component, the unary-component helper with Sqrt, and Series (outputs and eval, with the 100000 limit)",
+    "excluded": "default input values of the helpers and of Series (lines 87, 103, 138-139), the components Addition, Subtraction, Multiplication, Division, Modulus, Minimum, Maximum, Negate, Sine, Cosine, Tangent, Absolute, Radians and Degrees of this file (lines 92-95, 97-99, 108-112, 114-115), which another definition of the same name replaces at start-up or which no row claims",
+    "rows": [
+     "D8-REVIT-CENSUS-1461",
+     "D8-REVIT-CENSUS-1454",
+     "D8-REVIT-CENSUS-1472",
+     "D8-REVIT-CENSUS-1543"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census10_gate/rows.json",
+    "file": "dino8-app/src/flow/FlowNodesRows.cpp",
+    "lines": "25-27,55-56,58,60-62,72-76",
+    "what": "the helper Numbers, the Factorial evaluation (negative and over-170 refusals, the product loop and the output) and the Mass Addition evaluation",
+    "excluded": "the default input value of Factorial (line 52) and its warning above 20 (line 59), which the rows do not claim",
+    "rows": [
+     "D8-REVIT-CENSUS-1447",
+     "D8-REVIT-CENSUS-1462"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census10_gate/vector.json",
+    "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+    "lines": "38-40,63-68,73-75,88-99,104-106",
+    "what": "Deconstruct Point, Unit Vector, Vector Addition, Cross Product (inputs with the Unitize default, eval) and Dot Product",
+    "excluded": "nothing of these components other than their descriptions",
+    "rows": [
+     "D8-REVIT-CENSUS-1675",
+     "D8-REVIT-CENSUS-1676",
+     "D8-REVIT-CENSUS-1673",
+     "D8-REVIT-CENSUS-1671",
+     "D8-REVIT-CENSUS-1548",
+     "D8-REVIT-CENSUS-1549",
+     "D8-REVIT-CENSUS-1550"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census10_gate/rows3.json",
+    "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+    "lines": "57-60",
+    "what": "Vector Reverse (input with its default, output, eval and registration)",
+    "excluded": "nothing",
+    "rows": [
+     "D8-REVIT-CENSUS-1678"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census10_gate/data.json",
+    "file": "dino8-app/src/flow/FlowData.cpp",
+    "lines": "128-130,155-156,172-175",
+    "what": "the value conversions the components read their inputs with: AsNumber for number and integer values, AsPoint for point and vector values, AsVector through AsPoint",
+    "excluded": "the text, plane, curve and other-kind branches of the conversions (the rows feed numbers, vectors and points only)",
+    "rows": [
+     "D8-REVIT-CENSUS-1437",
+     "D8-REVIT-CENSUS-1460",
+     "D8-REVIT-CENSUS-1444",
+     "D8-REVIT-CENSUS-1463",
+     "D8-REVIT-CENSUS-1461",
+     "D8-REVIT-CENSUS-1445",
+     "D8-REVIT-CENSUS-1451",
+     "D8-REVIT-CENSUS-1452",
+     "D8-REVIT-CENSUS-1453",
+     "D8-REVIT-CENSUS-1454",
+     "D8-REVIT-CENSUS-1447",
+     "D8-REVIT-CENSUS-1472",
+     "D8-REVIT-CENSUS-1462",
+     "D8-REVIT-CENSUS-1675",
+     "D8-REVIT-CENSUS-1676",
+     "D8-REVIT-CENSUS-1673",
+     "D8-REVIT-CENSUS-1678",
+     "D8-REVIT-CENSUS-1671",
+     "D8-REVIT-CENSUS-1543",
+     "D8-REVIT-CENSUS-1548",
+     "D8-REVIT-CENSUS-1549",
+     "D8-REVIT-CENSUS-1550"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census10_gate/registry.json",
+    "file": "dino8-app/src/flow/FlowGraph.cpp",
+    "lines": "43-44,47",
+    "what": "Registry::Add (a later definition of a name replaces the earlier one, which is how the live definition of each component is chosen) and Registry::Find",
+    "excluded": "the other registry functions",
+    "rows": [
+     "D8-REVIT-CENSUS-1437",
+     "D8-REVIT-CENSUS-1460",
+     "D8-REVIT-CENSUS-1444",
+     "D8-REVIT-CENSUS-1463",
+     "D8-REVIT-CENSUS-1461",
+     "D8-REVIT-CENSUS-1445",
+     "D8-REVIT-CENSUS-1451",
+     "D8-REVIT-CENSUS-1452",
+     "D8-REVIT-CENSUS-1453",
+     "D8-REVIT-CENSUS-1454",
+     "D8-REVIT-CENSUS-1447",
+     "D8-REVIT-CENSUS-1472",
+     "D8-REVIT-CENSUS-1462",
+     "D8-REVIT-CENSUS-1675",
+     "D8-REVIT-CENSUS-1676",
+     "D8-REVIT-CENSUS-1673",
+     "D8-REVIT-CENSUS-1678",
+     "D8-REVIT-CENSUS-1671",
+     "D8-REVIT-CENSUS-1543",
+     "D8-REVIT-CENSUS-1548",
+     "D8-REVIT-CENSUS-1549",
+     "D8-REVIT-CENSUS-1550"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-REVIT-CENSUS-1437",
+   "tests": [
+    "extra::FamCensusTenAbs"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "negative inputs give the same magnitude with the sign dropped (integers, fractions, 1e-300 and 1e300)"
+    },
+    {
+     "id": "c2",
+     "text": "positive inputs are returned unchanged"
+    },
+    {
+     "id": "c3",
+     "text": "zero gives zero"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census10_gate/rows2.json",
+    "parity/qc/w0_p2_census10_gate/data.json",
+    "parity/qc/w0_p2_census10_gate/registry.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6001"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1460",
+   "tests": [
+    "extra::FamCensusTenSine"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the sine of 0 and of 30, 45, 60, 90 (where defined), 120, 135, 180 and 270 degrees, given in radians"
+    },
+    {
+     "id": "c2",
+     "text": "negative angles and angles beyond one turn"
+    },
+    {
+     "id": "c3",
+     "text": "the input is in radians: 1, 30 and 90 are read as radians"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census10_gate/rows2.json",
+    "parity/qc/w0_p2_census10_gate/data.json",
+    "parity/qc/w0_p2_census10_gate/registry.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6002"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1444",
+   "tests": [
+    "extra::FamCensusTenCosine"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the cosine of 0 and of 30, 45, 60, 90 (where defined), 120, 135, 180 and 270 degrees, given in radians"
+    },
+    {
+     "id": "c2",
+     "text": "negative angles and angles beyond one turn"
+    },
+    {
+     "id": "c3",
+     "text": "the input is in radians: 1, 30 and 90 are read as radians"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census10_gate/rows2.json",
+    "parity/qc/w0_p2_census10_gate/data.json",
+    "parity/qc/w0_p2_census10_gate/registry.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6003"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1463",
+   "tests": [
+    "extra::FamCensusTenTangent"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the tangent of 0 and of 30, 45, 60, 90 (where defined), 120, 135, 180 and 270 degrees, given in radians"
+    },
+    {
+     "id": "c2",
+     "text": "negative angles and angles beyond one turn"
+    },
+    {
+     "id": "c3",
+     "text": "the input is in radians: 1, 30 and 90 are read as radians"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census10_gate/rows2.json",
+    "parity/qc/w0_p2_census10_gate/data.json",
+    "parity/qc/w0_p2_census10_gate/registry.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6004"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1461",
+   "tests": [
+    "extra::FamCensusTenSqrt"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "perfect squares (0, 1, 4, 0.25) give exact roots"
+    },
+    {
+     "id": "c2",
+     "text": "2, 3 and one millionth give the rounded square root"
+    },
+    {
+     "id": "c3",
+     "text": "a large square (1e12) and a large non-square"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census10_gate/core.json",
+    "parity/qc/w0_p2_census10_gate/data.json",
+    "parity/qc/w0_p2_census10_gate/registry.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6005"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1445",
+   "tests": [
+    "extra::FamCensusTenRadians"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "0, 90, 180, 360 and 1 degree"
+    },
+    {
+     "id": "c2",
+     "text": "negative angles and 720 degrees (no reduction)"
+    },
+    {
+     "id": "c3",
+     "text": "a fractional angle (37.5)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census10_gate/rows2.json",
+    "parity/qc/w0_p2_census10_gate/data.json",
+    "parity/qc/w0_p2_census10_gate/registry.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6006"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1451",
+   "tests": [
+    "extra::FamCensusTenMax"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a below b and a above b give b and a"
+    },
+    {
+     "id": "c2",
+     "text": "two negative numbers"
+    },
+    {
+     "id": "c3",
+     "text": "equal numbers and zero against a negative"
+    },
+    {
+     "id": "c4",
+     "text": "very different magnitudes and mixed signs"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census10_gate/rows2.json",
+    "parity/qc/w0_p2_census10_gate/data.json",
+    "parity/qc/w0_p2_census10_gate/registry.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6007"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1452",
+   "tests": [
+    "extra::FamCensusTenMin"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a below b and a above b give a and b"
+    },
+    {
+     "id": "c2",
+     "text": "two negative numbers"
+    },
+    {
+     "id": "c3",
+     "text": "equal numbers and zero against a negative"
+    },
+    {
+     "id": "c4",
+     "text": "very different magnitudes and mixed signs"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census10_gate/rows2.json",
+    "parity/qc/w0_p2_census10_gate/data.json",
+    "parity/qc/w0_p2_census10_gate/registry.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6008"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1453",
+   "tests": [
+    "extra::FamCensusTenModulus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "positive whole numbers: exact multiples, a dividend smaller than the divisor and large operands"
+    },
+    {
+     "id": "c2",
+     "text": "a negative dividend keeps its sign"
+    },
+    {
+     "id": "c3",
+     "text": "a negative divisor does not change the result"
+    },
+    {
+     "id": "c4",
+     "text": "a zero divisor (also with a zero or negative dividend) is refused with an error and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census10_gate/rows2.json",
+    "parity/qc/w0_p2_census10_gate/data.json",
+    "parity/qc/w0_p2_census10_gate/registry.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6009"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1454",
+   "tests": [
+    "extra::FamCensusTenPower"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "positive integer powers (2^10, 3^2, 5^3)"
+    },
+    {
+     "id": "c2",
+     "text": "a negative exponent and the exponent one half"
+    },
+    {
+     "id": "c3",
+     "text": "exponent 0 and a zero base"
+    },
+    {
+     "id": "c4",
+     "text": "a negative base with an odd and an even integer exponent"
+    },
+    {
+     "id": "c5",
+     "text": "fractional base and exponent"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census10_gate/core.json",
+    "parity/qc/w0_p2_census10_gate/data.json",
+    "parity/qc/w0_p2_census10_gate/registry.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6010"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1447",
+   "tests": [
+    "extra::FamCensusTenFactorial"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "0 to 10 factorial exactly"
+    },
+    {
+     "id": "c2",
+     "text": "12, 15 and 20 factorial exactly"
+    },
+    {
+     "id": "c3",
+     "text": "21, 25, 50, 100 and 170 factorial to 1e-13 relative"
+    },
+    {
+     "id": "c4",
+     "text": "-1, -5, 171 and 1000 are refused with an error and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census10_gate/rows.json",
+    "parity/qc/w0_p2_census10_gate/data.json",
+    "parity/qc/w0_p2_census10_gate/registry.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6011"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1472",
+   "tests": [
+    "extra::FamCensusTenSeries"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "five items from 0 step 1 and a negative step"
+    },
+    {
+     "id": "c2",
+     "text": "a zero step and a single item"
+    },
+    {
+     "id": "c3",
+     "text": "fractional start and step"
+    },
+    {
+     "id": "c4",
+     "text": "count 0 and count -3 give an empty list"
+    },
+    {
+     "id": "c5",
+     "text": "ten tenths and a large start with a tiny step agree with Start + Step x i to 1e-9"
+    },
+    {
+     "id": "c6",
+     "text": "counts of 100000, 100001 and a million give 100000 numbers, the first being Start and the last Start + Step x 99999"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census10_gate/core.json",
+    "parity/qc/w0_p2_census10_gate/data.json",
+    "parity/qc/w0_p2_census10_gate/registry.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6012"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1462",
+   "tests": [
+    "extra::FamCensusTenMassAddition"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the sum and running sums of short integer lists and a single item"
+    },
+    {
+     "id": "c2",
+     "text": "negative items and fractions"
+    },
+    {
+     "id": "c3",
+     "text": "the running sums follow the order of the list"
+    },
+    {
+     "id": "c4",
+     "text": "ten tenths and a large and small mix agree with sequential addition to 1e-9"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census10_gate/rows.json",
+    "parity/qc/w0_p2_census10_gate/data.json",
+    "parity/qc/w0_p2_census10_gate/registry.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6013"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1675",
+   "tests": [
+    "extra::FamCensusTenCross"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the unit axes in both orders"
+    },
+    {
+     "id": "c2",
+     "text": "general integer and fractional vectors (and the length output)"
+    },
+    {
+     "id": "c3",
+     "text": "parallel, antiparallel and zero vectors"
+    },
+    {
+     "id": "c4",
+     "text": "with Unitize off the result is the plain cross product"
+    },
+    {
+     "id": "c5",
+     "text": "with Unitize on the result has length 1 (also for a result as short as 1e-10) and the length output is the length before unitizing"
+    },
+    {
+     "id": "c6",
+     "text": "Unitize on with parallel vectors stays zero, and a result no longer than 1e-12 (exactly 1e-12, 9e-13) stays as it is"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census10_gate/vector.json",
+    "parity/qc/w0_p2_census10_gate/data.json",
+    "parity/qc/w0_p2_census10_gate/registry.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6014"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1676",
+   "tests": [
+    "extra::FamCensusTenDot"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "integer and fractional vectors"
+    },
+    {
+     "id": "c2",
+     "text": "perpendicular vectors give 0"
+    },
+    {
+     "id": "c3",
+     "text": "opposite directions give a negative result"
+    },
+    {
+     "id": "c4",
+     "text": "each of the three components contributes (axis vector against 7, 11, 13)"
+    },
+    {
+     "id": "c5",
+     "text": "the order of the two vectors does not matter"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census10_gate/vector.json",
+    "parity/qc/w0_p2_census10_gate/data.json",
+    "parity/qc/w0_p2_census10_gate/registry.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6015"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1673",
+   "tests": [
+    "extra::FamCensusTenUnitVector"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "(3, 4, 0), (0, 0, -5), the space diagonal and a mixed-sign vector give the unit vector"
+    },
+    {
+     "id": "c2",
+     "text": "a unit vector stays itself"
+    },
+    {
+     "id": "c3",
+     "text": "very small (1e-6, 1.1e-12) and large vectors are scaled"
+    },
+    {
+     "id": "c4",
+     "text": "the zero vector and vectors no longer than 1e-12 (exactly 1e-12 included) are refused with an error and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census10_gate/vector.json",
+    "parity/qc/w0_p2_census10_gate/data.json",
+    "parity/qc/w0_p2_census10_gate/registry.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6016"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1678",
+   "tests": [
+    "extra::FamCensusTenVectorReverse"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "positive and mixed-sign vectors"
+    },
+    {
+     "id": "c2",
+     "text": "the zero vector and a single axis"
+    },
+    {
+     "id": "c3",
+     "text": "a vector that is already negative becomes positive"
+    },
+    {
+     "id": "c4",
+     "text": "with nothing connected the input is the vector (0, 0, 1), so the result is (0, 0, -1)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census10_gate/rows3.json",
+    "parity/qc/w0_p2_census10_gate/data.json",
+    "parity/qc/w0_p2_census10_gate/registry.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6017"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1671",
+   "tests": [
+    "extra::FamCensusTenVectorAdd"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "integer and mixed-sign vectors"
+    },
+    {
+     "id": "c2",
+     "text": "opposite vectors give the zero vector"
+    },
+    {
+     "id": "c3",
+     "text": "each axis separately"
+    },
+    {
+     "id": "c4",
+     "text": "fractional components"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census10_gate/vector.json",
+    "parity/qc/w0_p2_census10_gate/data.json",
+    "parity/qc/w0_p2_census10_gate/registry.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6018"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1543",
+   "tests": [
+    "extra::FamCensusTenConstructPoint"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "(1, 2, 3) and a point with a negative, a fractional and a large coordinate"
+    },
+    {
+     "id": "c2",
+     "text": "each coordinate lands in its own axis (7, 11, 13)"
+    },
+    {
+     "id": "c3",
+     "text": "coordinates that are not given are 0 (only x, x and y)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census10_gate/core.json",
+    "parity/qc/w0_p2_census10_gate/data.json",
+    "parity/qc/w0_p2_census10_gate/registry.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6019"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1548",
+   "tests": [
+    "extra::FamCensusTenPointX"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "ordinary and negative, fractional, large coordinates"
+    },
+    {
+     "id": "c2",
+     "text": "distinct components (7, 11, 13) and a zero component land in the right output"
+    },
+    {
+     "id": "c3",
+     "text": "values 1e9, -1e-9 and 3.5 are returned exactly"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census10_gate/vector.json",
+    "parity/qc/w0_p2_census10_gate/data.json",
+    "parity/qc/w0_p2_census10_gate/registry.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6020"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1549",
+   "tests": [
+    "extra::FamCensusTenPointY"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "ordinary and negative, fractional, large coordinates"
+    },
+    {
+     "id": "c2",
+     "text": "distinct components (7, 11, 13) and a zero component land in the right output"
+    },
+    {
+     "id": "c3",
+     "text": "values 1e9, -1e-9 and 3.5 are returned exactly"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census10_gate/vector.json",
+    "parity/qc/w0_p2_census10_gate/data.json",
+    "parity/qc/w0_p2_census10_gate/registry.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6021"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1550",
+   "tests": [
+    "extra::FamCensusTenPointZ"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "ordinary and negative, fractional, large coordinates"
+    },
+    {
+     "id": "c2",
+     "text": "distinct components (7, 11, 13) and a zero component land in the right output"
+    },
+    {
+     "id": "c3",
+     "text": "values 1e9, -1e-9 and 3.5 are returned exactly"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census10_gate/vector.json",
+    "parity/qc/w0_p2_census10_gate/data.json",
+    "parity/qc/w0_p2_census10_gate/registry.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6022"
+   ]
+  }
+ ]
+}
