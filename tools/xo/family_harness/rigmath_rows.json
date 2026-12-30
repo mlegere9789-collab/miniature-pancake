@@ -1,0 +1,642 @@
+[
+ {
+  "id": "D8-BLENDER-ANIM-0056",
+  "split_id": "D8-BLENDER-SPLITB-6801",
+  "rest": "the reference application's own tie-breaks and Euler compatibility with the previous value, the axis-angle sign convention at a half turn, keyed channels and the undo behaviour",
+  "op": "ConvertRotation, RotationToQuat, EulerToQuat, QuatToEuler, CanonicalQuat",
+  "test": "extra::FamRigmathConvertRotationMode",
+  "statement": "In the kernel's own rig mathematics model (rigmath31): converting a rotation between modes: a rotation given as a quaternion (w, x, y, z; normalised on input), as Euler angles in one of the six axis orders (the first named axis is rotated about first) or as axis-angle (angle, then axis; a zero axis means no rotation) is converted through the unit quaternion with w not negative (a w of exactly zero keeps its sign) into the requested mode; Euler output has the middle angle within plus or minus a quarter turn and, when its sine is within 1e-9 of plus or minus one, the third angle is set to zero and the first takes the whole rotation; axis-angle output has an angle from 0 to a half turn and, when the vector part is at most 1e-12 long, is the angle 0 about the y axis; a mode outside 0 to 7, a zero quaternion or a value that is not finite is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Converting a rotation between modes: a rotation given as a quaternion (w, x, y, z; normalised on input), as Euler angles in one of the six axis orders (the first named axis is rotated about first) or as axis-angle (angle, then axis; a zero axis means no rotation) is converted through the unit quaternion with w not negative (a w of exactly zero keeps its sign) into the requested mode; Euler output has the middle angle within plus or minus a quarter turn and, when its sine is within 1e-9 of plus or minus one, the third angle is set to zero and the first takes the whole rotation; axis-angle output has an angle from 0 to a half turn and, when the vector part is at most 1e-12 long, is the angle 0 about the y axis; a mode outside 0 to 7, a zero quaternion or a value that is not finite is refused"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+   },
+   {
+    "id": "c3",
+    "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+   }
+  ],
+  "corpus": "49 table cases (21 main, 19 edge, 9 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigmath.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-6, only where the input is within 1e-9 of a rule boundary); integers and flags exact; names exact"
+  },
+  "notes": "P2 rigmath 2026-12-30: table-driven family test (tests/extra/fam_rigmath_tests.cpp, data from tools/xo/family_harness/gen_rigmath.py) of the kernel function ConvertRotation in the rig mathematics model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6801."
+ },
+ {
+  "id": "D8-BLENDER-ARMATURE-0005",
+  "split_id": "D8-BLENDER-SPLITB-6802",
+  "rest": "the reference application's axis-mode choices (global, active bone, cursor, view), the flip option and the treatment of several selected bones",
+  "op": "CalculateRoll, BoneFrame",
+  "test": "extra::FamRigmathCalculateRoll",
+  "statement": "In the kernel's own rig mathematics model (rigmath31): recalculating a bone's roll: the roll-0 frame of a bone is the shortest turn taking the y axis to the bone direction (a half turn about z when the direction points straight down, taken when its x and z parts have squared length under 1e-12 and y is negative), the roll turns that frame about the bone direction, and the roll that makes the frame's z axis point along the part of a target vector perpendicular to the bone is returned in radians in the range minus pi to pi; a bone shorter than 1e-9, a target with perpendicular part shorter than 1e-9 or a value that is not finite is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Recalculating a bone's roll: the roll-0 frame of a bone is the shortest turn taking the y axis to the bone direction (a half turn about z when the direction points straight down, taken when its x and z parts have squared length under 1e-12 and y is negative), the roll turns that frame about the bone direction, and the roll that makes the frame's z axis point along the part of a target vector perpendicular to the bone is returned in radians in the range minus pi to pi; a bone shorter than 1e-9, a target with perpendicular part shorter than 1e-9 or a value that is not finite is refused"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+   },
+   {
+    "id": "c3",
+    "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+   }
+  ],
+  "corpus": "28 table cases (12 main, 9 edge, 7 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigmath.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-6, only where the input is within 1e-9 of a rule boundary); integers and flags exact; names exact"
+  },
+  "notes": "P2 rigmath 2026-12-30: table-driven family test (tests/extra/fam_rigmath_tests.cpp, data from tools/xo/family_harness/gen_rigmath.py) of the kernel function CalculateRoll in the rig mathematics model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6802."
+ },
+ {
+  "id": "D8-BLENDER-ARMATURE-0035",
+  "split_id": "D8-BLENDER-SPLITB-6803",
+  "rest": "the choice of the roll about the world axes in the reference application, the handling of the bone's children and its undo behaviour",
+  "op": "ClearRoll",
+  "test": "extra::FamRigmathClearRoll",
+  "statement": "In the kernel's own rig mathematics model (rigmath31): clearing bone roll: every selected bone's roll is set to the given angle brought into the range minus pi (excluded) to pi (included), all heads, tails and unselected bones are unchanged; an angle that is not finite is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Clearing bone roll: every selected bone's roll is set to the given angle brought into the range minus pi (excluded) to pi (included), all heads, tails and unselected bones are unchanged; an angle that is not finite is refused"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+   },
+   {
+    "id": "c3",
+    "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+   }
+  ],
+  "corpus": "14 table cases (5 main, 7 edge, 2 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigmath.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-6, only where the input is within 1e-9 of a rule boundary); integers and flags exact; names exact"
+  },
+  "notes": "P2 rigmath 2026-12-30: table-driven family test (tests/extra/fam_rigmath_tests.cpp, data from tools/xo/family_harness/gen_rigmath.py) of the kernel function ClearRoll in the rig mathematics model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6803."
+ },
+ {
+  "id": "D8-BLENDER-ARMATURE-0047",
+  "split_id": "D8-BLENDER-SPLITB-6804",
+  "rest": "the number of cuts taken from the operator property, children and parent links of the new bones, bone properties other than roll and the undo behaviour",
+  "op": "SubdivideBone",
+  "test": "extra::FamRigmathSubdivideBone",
+  "statement": "In the kernel's own rig mathematics model (rigmath31): subdividing a bone: a bone cut n times becomes n + 1 bones of equal length lying end to end between the original head and tail, in order from head to tail, each keeping the original roll and selection; fewer than one cut or a value that is not finite is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Subdividing a bone: a bone cut n times becomes n + 1 bones of equal length lying end to end between the original head and tail, in order from head to tail, each keeping the original roll and selection; fewer than one cut or a value that is not finite is refused"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+   },
+   {
+    "id": "c3",
+    "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+   }
+  ],
+  "corpus": "10 table cases (4 main, 2 edge, 4 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigmath.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-6, only where the input is within 1e-9 of a rule boundary); integers and flags exact; names exact"
+  },
+  "notes": "P2 rigmath 2026-12-30: table-driven family test (tests/extra/fam_rigmath_tests.cpp, data from tools/xo/family_harness/gen_rigmath.py) of the kernel function SubdivideBone in the rig mathematics model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6804."
+ },
+ {
+  "id": "D8-BLENDER-ARMATURE-0048",
+  "split_id": "D8-BLENDER-SPLITB-6805",
+  "rest": "bone connections and parent links, the other bones of the chain and the undo behaviour of the reference application",
+  "op": "SwitchDirection, CalculateRoll, BoneFrame",
+  "test": "extra::FamRigmathSwitchDirection",
+  "statement": "In the kernel's own rig mathematics model (rigmath31): switching a bone's direction: head and tail exchange places and the roll becomes the roll that makes the new frame's x axis equal the old frame's x axis (so the new z axis is the old one reversed), the selection is kept; a bone shorter than 1e-9 or a value that is not finite is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Switching a bone's direction: head and tail exchange places and the roll becomes the roll that makes the new frame's x axis equal the old frame's x axis (so the new z axis is the old one reversed), the selection is kept; a bone shorter than 1e-9 or a value that is not finite is refused"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+   },
+   {
+    "id": "c3",
+    "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+   }
+  ],
+  "corpus": "9 table cases (5 main, 2 edge, 2 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigmath.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-6, only where the input is within 1e-9 of a rule boundary); integers and flags exact; names exact"
+  },
+  "notes": "P2 rigmath 2026-12-30: table-driven family test (tests/extra/fam_rigmath_tests.cpp, data from tools/xo/family_harness/gen_rigmath.py) of the kernel function SwitchDirection in the rig mathematics model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6805."
+ },
+ {
+  "id": "D8-BLENDER-ARMATURE-0049",
+  "split_id": "D8-BLENDER-SPLITB-6806",
+  "rest": "naming of the mirrored bones, the choice of axis and direction, merging with existing bones, constraints and the undo behaviour of the reference application",
+  "op": "SymmetrizeBone, CalculateRoll, BoneFrame",
+  "test": "extra::FamRigmathSymmetrizeBone",
+  "statement": "In the kernel's own rig mathematics model (rigmath31): symmetrizing a bone across the plane x = 0: the head and tail keep y and z and change the sign of x, and the roll becomes the roll that makes the new frame's z axis the mirror image (x sign changed) of the old frame's z axis; the selection is kept; a bone shorter than 1e-9 or a value that is not finite is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Symmetrizing a bone across the plane x = 0: the head and tail keep y and z and change the sign of x, and the roll becomes the roll that makes the new frame's z axis the mirror image (x sign changed) of the old frame's z axis; the selection is kept; a bone shorter than 1e-9 or a value that is not finite is refused"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+   },
+   {
+    "id": "c3",
+    "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+   }
+  ],
+  "corpus": "9 table cases (5 main, 2 edge, 2 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigmath.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-6, only where the input is within 1e-9 of a rule boundary); integers and flags exact; names exact"
+  },
+  "notes": "P2 rigmath 2026-12-30: table-driven family test (tests/extra/fam_rigmath_tests.cpp, data from tools/xo/family_harness/gen_rigmath.py) of the kernel function SymmetrizeBone in the rig mathematics model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6806."
+ },
+ {
+  "id": "D8-BLENDER-ARMATURE-0003",
+  "split_id": "D8-BLENDER-SPLITB-6807",
+  "rest": "the choice of axis, the other side words and number groups the reference application understands, names that would collide and its undo behaviour",
+  "op": "AutoSideName",
+  "test": "extra::FamRigmathAutoSideNamesArmature",
+  "statement": "In the kernel's own rig mathematics model (rigmath31): naming bones by side in armature editing: a bone whose head x is more than 1e-6 gets the suffix .L, one whose head x is less than minus 1e-6 gets .R (a name already ending in .L or .R, with at least one more character before it, loses that ending first), and a bone within 1e-6 of the centre keeps its name unchanged; an empty name or a position that is not finite is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Naming bones by side in armature editing: a bone whose head x is more than 1e-6 gets the suffix .L, one whose head x is less than minus 1e-6 gets .R (a name already ending in .L or .R, with at least one more character before it, loses that ending first), and a bone within 1e-6 of the centre keeps its name unchanged; an empty name or a position that is not finite is refused"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+   },
+   {
+    "id": "c3",
+    "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+   }
+  ],
+  "corpus": "19 table cases (6 main, 10 edge, 3 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigmath.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-6, only where the input is within 1e-9 of a rule boundary); integers and flags exact; names exact"
+  },
+  "notes": "P2 rigmath 2026-12-30: table-driven family test (tests/extra/fam_rigmath_tests.cpp, data from tools/xo/family_harness/gen_rigmath.py) of the kernel function AutoSideName in the rig mathematics model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6807."
+ },
+ {
+  "id": "D8-BLENDER-POSE-0002",
+  "split_id": "D8-BLENDER-SPLITB-6808",
+  "rest": "the choice of axis, the other side words and number groups the reference application understands, renaming of animation channels and its undo behaviour",
+  "op": "AutoSideName",
+  "test": "extra::FamRigmathAutoSideNamesPose",
+  "statement": "In the kernel's own rig mathematics model (rigmath31): naming pose bones by side: a bone whose head x is more than 1e-6 gets the suffix .L, one whose head x is less than minus 1e-6 gets .R (a name already ending in .L or .R, with at least one more character before it, loses that ending first), and a bone within 1e-6 of the centre keeps its name unchanged; an empty name or a position that is not finite is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Naming pose bones by side: a bone whose head x is more than 1e-6 gets the suffix .L, one whose head x is less than minus 1e-6 gets .R (a name already ending in .L or .R, with at least one more character before it, loses that ending first), and a bone within 1e-6 of the centre keeps its name unchanged; an empty name or a position that is not finite is refused"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+   },
+   {
+    "id": "c3",
+    "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+   }
+  ],
+  "corpus": "19 table cases (6 main, 10 edge, 3 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigmath.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-6, only where the input is within 1e-9 of a rule boundary); integers and flags exact; names exact"
+  },
+  "notes": "P2 rigmath 2026-12-30: table-driven family test (tests/extra/fam_rigmath_tests.cpp, data from tools/xo/family_harness/gen_rigmath.py) of the kernel function AutoSideName in the rig mathematics model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6808."
+ },
+ {
+  "id": "D8-BLENDER-ARMATURE-0033",
+  "split_id": "D8-BLENDER-SPLITB-6809",
+  "rest": "the parent link itself, the keep-offset variants, the effect on the child's children and the undo behaviour of the reference application",
+  "op": "ConnectChild",
+  "test": "extra::FamRigmathParentSetConnect",
+  "statement": "In the kernel's own rig mathematics model (rigmath31): making a parent with the connected option: the child's head moves to the parent's tail while its tail, roll and selection stay, and without the option the child is unchanged; a connection that would leave the child shorter than 1e-9 or a value that is not finite is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Making a parent with the connected option: the child's head moves to the parent's tail while its tail, roll and selection stay, and without the option the child is unchanged; a connection that would leave the child shorter than 1e-9 or a value that is not finite is refused"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+   },
+   {
+    "id": "c3",
+    "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+   }
+  ],
+  "corpus": "9 table cases (3 main, 2 edge, 4 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigmath.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-6, only where the input is within 1e-9 of a rule boundary); integers and flags exact; names exact"
+  },
+  "notes": "P2 rigmath 2026-12-30: table-driven family test (tests/extra/fam_rigmath_tests.cpp, data from tools/xo/family_harness/gen_rigmath.py) of the kernel function ConnectChild in the rig mathematics model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6809."
+ },
+ {
+  "id": "D8-BLENDER-ARMATURE-0028",
+  "split_id": "D8-BLENDER-SPLITB-6810",
+  "rest": "the choice of the two joints from the selection, the parent of the new bone and the undo behaviour of the reference application",
+  "op": "FillBetween",
+  "test": "extra::FamRigmathFillBetweenJoints",
+  "statement": "In the kernel's own rig mathematics model (rigmath31): filling between two joints: a new selected bone with roll 0 runs from the first joint (head) to the second (tail); joints closer than 1e-9 or not finite are refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Filling between two joints: a new selected bone with roll 0 runs from the first joint (head) to the second (tail); joints closer than 1e-9 or not finite are refused"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+   },
+   {
+    "id": "c3",
+    "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+   }
+  ],
+  "corpus": "7 table cases (3 main, 1 edge, 3 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigmath.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-6, only where the input is within 1e-9 of a rule boundary); integers and flags exact; names exact"
+  },
+  "notes": "P2 rigmath 2026-12-30: table-driven family test (tests/extra/fam_rigmath_tests.cpp, data from tools/xo/family_harness/gen_rigmath.py) of the kernel function FillBetween in the rig mathematics model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6810."
+ },
+ {
+  "id": "D8-BLENDER-POSE-0049",
+  "split_id": "D8-BLENDER-SPLITB-6811",
+  "rest": "euler and axis-angle rotation channels, locked channels, custom properties and the undo behaviour of the reference application",
+  "op": "ClearPoseTransforms",
+  "test": "extra::FamRigmathClearPoseTransforms",
+  "statement": "In the kernel's own rig mathematics model (rigmath31): clearing pose transforms: every selected pose bone returns to location (0,0,0), quaternion (1,0,0,0) and scale (1,1,1) and unselected bones keep all their values and the order of bones.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Clearing pose transforms: every selected pose bone returns to location (0,0,0), quaternion (1,0,0,0) and scale (1,1,1) and unselected bones keep all their values and the order of bones"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+   }
+  ],
+  "corpus": "5 table cases (3 main, 2 edge) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigmath.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-6, only where the input is within 1e-9 of a rule boundary); integers and flags exact; names exact"
+  },
+  "notes": "P2 rigmath 2026-12-30: table-driven family test (tests/extra/fam_rigmath_tests.cpp, data from tools/xo/family_harness/gen_rigmath.py) of the kernel function ClearPoseTransforms in the rig mathematics model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6811."
+ },
+ {
+  "id": "D8-BLENDER-POSE-0005",
+  "split_id": "D8-BLENDER-SPLITB-6812",
+  "rest": "the pose bones and frames the reference application chooses neighbours from, euler rotation modes, locked channels and its undo behaviour",
+  "op": "PoseBreakdown, Mix, Slerp, CleanChannels, Unit01",
+  "test": "extra::FamRigmathPoseBreakdownBlend",
+  "statement": "In the kernel's own rig mathematics model (rigmath31): breaking down a pose between two poses at a factor from 0 to 1: location and scale are interpolated linearly and the rotation quaternion (normalised first) along the shorter great-circle arc, factor 0 giving the first pose and 1 the second; a factor outside 0 to 1, a zero quaternion or a value that is not finite is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Breaking down a pose between two poses at a factor from 0 to 1: location and scale are interpolated linearly and the rotation quaternion (normalised first) along the shorter great-circle arc, factor 0 giving the first pose and 1 the second; a factor outside 0 to 1, a zero quaternion or a value that is not finite is refused"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+   },
+   {
+    "id": "c3",
+    "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+   }
+  ],
+  "corpus": "16 table cases (5 main, 5 edge, 6 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigmath.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-6, only where the input is within 1e-9 of a rule boundary); integers and flags exact; names exact"
+  },
+  "notes": "P2 rigmath 2026-12-30: table-driven family test (tests/extra/fam_rigmath_tests.cpp, data from tools/xo/family_harness/gen_rigmath.py) of the kernel function PoseBreakdown in the rig mathematics model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6812."
+ },
+ {
+  "id": "D8-BLENDER-POSE-0004",
+  "split_id": "D8-BLENDER-SPLITB-6813",
+  "rest": "the choice of bones, euler rotation modes, keyed values and the undo behaviour of the reference application",
+  "op": "BlendWithRest, Mix, Slerp",
+  "test": "extra::FamRigmathBlendWithRestPose",
+  "statement": "In the kernel's own rig mathematics model (rigmath31): blending a pose toward the rest pose at a factor from 0 to 1: location moves linearly to (0,0,0), scale to (1,1,1) and the rotation (normalised first) along the shorter arc to the identity quaternion, factor 0 leaving the pose and 1 giving the rest pose; a factor outside 0 to 1 or an unusable channel value is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Blending a pose toward the rest pose at a factor from 0 to 1: location moves linearly to (0,0,0), scale to (1,1,1) and the rotation (normalised first) along the shorter arc to the identity quaternion, factor 0 leaving the pose and 1 giving the rest pose; a factor outside 0 to 1 or an unusable channel value is refused"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+   },
+   {
+    "id": "c3",
+    "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+   }
+  ],
+  "corpus": "10 table cases (3 main, 4 edge, 3 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigmath.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-6, only where the input is within 1e-9 of a rule boundary); integers and flags exact; names exact"
+  },
+  "notes": "P2 rigmath 2026-12-30: table-driven family test (tests/extra/fam_rigmath_tests.cpp, data from tools/xo/family_harness/gen_rigmath.py) of the kernel function BlendWithRest in the rig mathematics model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6813."
+ },
+ {
+  "id": "D8-BLENDER-POSE-0003",
+  "split_id": "D8-BLENDER-SPLITB-6814",
+  "rest": "finding the neighbouring poses from keys, the choice of bones, euler rotation modes and the undo behaviour of the reference application",
+  "op": "BlendToNeighbor, Mix, Slerp, CleanChannels",
+  "test": "extra::FamRigmathBlendToNeighborPose",
+  "statement": "In the kernel's own rig mathematics model (rigmath31): blending a pose toward a neighbouring pose with a factor from minus 1 to 1: a negative factor blends toward the previous pose by its size, a positive one toward the next pose, zero leaves the pose; location and scale are interpolated linearly and the rotation (normalised first) along the shorter arc; a factor outside minus 1 to 1 or an unusable channel value is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Blending a pose toward a neighbouring pose with a factor from minus 1 to 1: a negative factor blends toward the previous pose by its size, a positive one toward the next pose, zero leaves the pose; location and scale are interpolated linearly and the rotation (normalised first) along the shorter arc; a factor outside minus 1 to 1 or an unusable channel value is refused"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+   },
+   {
+    "id": "c3",
+    "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+   }
+  ],
+  "corpus": "13 table cases (4 main, 4 edge, 5 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigmath.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-6, only where the input is within 1e-9 of a rule boundary); integers and flags exact; names exact"
+  },
+  "notes": "P2 rigmath 2026-12-30: table-driven family test (tests/extra/fam_rigmath_tests.cpp, data from tools/xo/family_harness/gen_rigmath.py) of the kernel function BlendToNeighbor in the rig mathematics model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6814."
+ },
+ {
+  "id": "D8-BLENDER-POSE-0022",
+  "split_id": "D8-BLENDER-SPLITB-6815",
+  "rest": "the choice of neighbouring keys, euler rotation modes, locked channels and the undo behaviour of the reference application",
+  "op": "PushPose, Reference, Mix, Slerp, Unit01",
+  "test": "extra::FamRigmathPushPoseFromBreakdown",
+  "statement": "In the kernel's own rig mathematics model (rigmath31): pushing a pose away from the breakdown of its neighbours: the breakdown is the interpolation of the previous and next poses at the fraction (current frame - previous frame) / (next frame - previous frame), and the result moves from it through the current pose and on by the factor (0 to 1): location and scale are breakdown + (current - breakdown) * (1 + factor), the rotation continues along the great circle from the breakdown through the current rotation by the same ratio; the current frame must lie from the previous to the next frame inclusive, the previous before the next, and the factor within 0 to 1.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Pushing a pose away from the breakdown of its neighbours: the breakdown is the interpolation of the previous and next poses at the fraction (current frame - previous frame) / (next frame - previous frame), and the result moves from it through the current pose and on by the factor (0 to 1): location and scale are breakdown + (current - breakdown) * (1 + factor), the rotation continues along the great circle from the breakdown through the current rotation by the same ratio; the current frame must lie from the previous to the next frame inclusive, the previous before the next, and the factor within 0 to 1"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+   },
+   {
+    "id": "c3",
+    "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+   }
+  ],
+  "corpus": "15 table cases (4 main, 4 edge, 7 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigmath.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-6, only where the input is within 1e-9 of a rule boundary); integers and flags exact; names exact"
+  },
+  "notes": "P2 rigmath 2026-12-30: table-driven family test (tests/extra/fam_rigmath_tests.cpp, data from tools/xo/family_harness/gen_rigmath.py) of the kernel function PushPose in the rig mathematics model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6815."
+ },
+ {
+  "id": "D8-BLENDER-POSE-0024",
+  "split_id": "D8-BLENDER-SPLITB-6816",
+  "rest": "the choice of neighbouring keys, euler rotation modes, locked channels and the undo behaviour of the reference application",
+  "op": "RelaxPose, Reference, Mix, Slerp, Unit01",
+  "test": "extra::FamRigmathRelaxPoseToBreakdown",
+  "statement": "In the kernel's own rig mathematics model (rigmath31): relaxing a pose toward the breakdown of its neighbours: the breakdown is the interpolation of the previous and next poses at the fraction (current frame - previous frame) / (next frame - previous frame), and the result is the interpolation from the current pose to it by the factor (0 to 1) (linear for location and scale, the shorter arc for the rotation); the current frame must lie from the previous to the next frame inclusive, the previous before the next, and the factor within 0 to 1.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Relaxing a pose toward the breakdown of its neighbours: the breakdown is the interpolation of the previous and next poses at the fraction (current frame - previous frame) / (next frame - previous frame), and the result is the interpolation from the current pose to it by the factor (0 to 1) (linear for location and scale, the shorter arc for the rotation); the current frame must lie from the previous to the next frame inclusive, the previous before the next, and the factor within 0 to 1"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+   },
+   {
+    "id": "c3",
+    "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+   }
+  ],
+  "corpus": "15 table cases (4 main, 3 edge, 8 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigmath.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-6, only where the input is within 1e-9 of a rule boundary); integers and flags exact; names exact"
+  },
+  "notes": "P2 rigmath 2026-12-30: table-driven family test (tests/extra/fam_rigmath_tests.cpp, data from tools/xo/family_harness/gen_rigmath.py) of the kernel function RelaxPose in the rig mathematics model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6816."
+ },
+ {
+  "id": "D8-BLENDER-POSE-0051",
+  "split_id": "D8-BLENDER-SPLITB-6817",
+  "rest": "constraints and driven channels that make the visual transform differ from the channels, euler and axis-angle rotation modes, locked channels and the undo behaviour of the reference application",
+  "op": "ApplyVisualTransform, PoseMatrix, ChainBase, CheckChain, RestMatrix, LocalMatrix, InvertAffine, Mul4, BoneFrame, CanonicalQuat",
+  "test": "extra::FamRigmathApplyVisualTransform",
+  "statement": "In the kernel's own rig mathematics model (rigmath31): chain evaluation and applying a visual transform: a bone's rest matrix has the bone frame (see D8-BLENDER-ARMATURE-0005) as rotation and the head as translation, its local pose matrix is translation * rotation * scale from its channels, and the pose matrix is parent pose matrix * inverse(parent rest) * rest * local (no parent: rest * local); applying a desired pose matrix returns the location, normalised w-not-negative quaternion and scale channels whose pose matrix is the desired one given the parent's channels; parents must come before children and the index must exist; a desired matrix whose axes are of length under 1e-12, not perpendicular within 1e-6 (as cosines), that mirrors, or that is not finite is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Chain evaluation and applying a visual transform: a bone's rest matrix has the bone frame (see D8-BLENDER-ARMATURE-0005) as rotation and the head as translation, its local pose matrix is translation * rotation * scale from its channels, and the pose matrix is parent pose matrix * inverse(parent rest) * rest * local (no parent: rest * local); applying a desired pose matrix returns the location, normalised w-not-negative quaternion and scale channels whose pose matrix is the desired one given the parent's channels; parents must come before children and the index must exist; a desired matrix whose axes are of length under 1e-12, not perpendicular within 1e-6 (as cosines), that mirrors, or that is not finite is refused"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+   },
+   {
+    "id": "c3",
+    "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+   }
+  ],
+  "corpus": "32 table cases (8 main, 10 edge, 14 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigmath.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-6, only where the input is within 1e-9 of a rule boundary); integers and flags exact; names exact"
+  },
+  "notes": "P2 rigmath 2026-12-30: table-driven family test (tests/extra/fam_rigmath_tests.cpp, data from tools/xo/family_harness/gen_rigmath.py) of the kernel function ApplyVisualTransform in the rig mathematics model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6817."
+ },
+ {
+  "id": "D8-BLENDER-GRAPH-0060",
+  "split_id": "D8-BLENDER-SPLITB-6818",
+  "rest": "handle recalculation, the filter widths and passes of the reference application and its undo behaviour",
+  "op": "SmoothKeys, CheckKeys, Unit01",
+  "test": "extra::FamRigmathSmoothKeys",
+  "statement": "In the kernel's own rig mathematics model (rigmath31): smoothing keys: with a factor f from 0 to 1 each selected key that has a neighbour on both sides takes the value y + f * ((previous + 2 * y + next) / 4 - y), computed from the original values; the first and last key, unselected keys and all frames are unchanged; a factor outside 0 to 1, key frames that are not strictly increasing or a value that is not finite is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Smoothing keys: with a factor f from 0 to 1 each selected key that has a neighbour on both sides takes the value y + f * ((previous + 2 * y + next) / 4 - y), computed from the original values; the first and last key, unselected keys and all frames are unchanged; a factor outside 0 to 1, key frames that are not strictly increasing or a value that is not finite is refused"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+   },
+   {
+    "id": "c3",
+    "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+   }
+  ],
+  "corpus": "15 table cases (4 main, 5 edge, 6 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigmath.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-6, only where the input is within 1e-9 of a rule boundary); integers and flags exact; names exact"
+  },
+  "notes": "P2 rigmath 2026-12-30: table-driven family test (tests/extra/fam_rigmath_tests.cpp, data from tools/xo/family_harness/gen_rigmath.py) of the kernel function SmoothKeys in the rig mathematics model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6818."
+ },
+ {
+  "id": "D8-BLENDER-GRAPH-0005",
+  "split_id": "D8-BLENDER-SPLITB-6819",
+  "rest": "handle recalculation, the way the reference application finds its reference keys across curves and its undo behaviour",
+  "op": "BlendKeysToNeighbor, CheckKeys",
+  "test": "extra::FamRigmathBlendKeysToNeighbor",
+  "statement": "In the kernel's own rig mathematics model (rigmath31): blending keys toward a neighbour with a factor from minus 1 to 1: with a negative factor each selected key moves toward the value of the nearest unselected key before it (by the size of the factor), with a positive factor toward the nearest unselected key after it, a key with no such neighbour and every unselected key stay, factor 0 changes nothing, and all frames are unchanged; a factor outside minus 1 to 1, key frames not strictly increasing or a value that is not finite is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Blending keys toward a neighbour with a factor from minus 1 to 1: with a negative factor each selected key moves toward the value of the nearest unselected key before it (by the size of the factor), with a positive factor toward the nearest unselected key after it, a key with no such neighbour and every unselected key stay, factor 0 changes nothing, and all frames are unchanged; a factor outside minus 1 to 1, key frames not strictly increasing or a value that is not finite is refused"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+   },
+   {
+    "id": "c3",
+    "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+   }
+  ],
+  "corpus": "16 table cases (5 main, 6 edge, 5 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigmath.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-6, only where the input is within 1e-9 of a rule boundary); integers and flags exact; names exact"
+  },
+  "notes": "P2 rigmath 2026-12-30: table-driven family test (tests/extra/fam_rigmath_tests.cpp, data from tools/xo/family_harness/gen_rigmath.py) of the kernel function BlendKeysToNeighbor in the rig mathematics model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6819."
+ },
+ {
+  "id": "D8-BLENDER-GRAPH-0001",
+  "split_id": "D8-BLENDER-SPLITB-6820",
+  "rest": "curves that use bezier or easing interpolation, handle types, extrapolation modes, the reference application's options (only selected keys, channel selection, replacing keys) and its undo behaviour",
+  "op": "BakeKeys, CheckKeys",
+  "test": "extra::FamRigmathBakeKeysGraph",
+  "statement": "In the kernel's own rig mathematics model (rigmath31): baking a curve to keys from the graph editor: the curve is the straight lines through the given keys, holding the first value before the first key and the last value after the last key; one selected key is created at start, start + step, start + 2 * step and so on up to and including the last frame not beyond end, with the value of the curve there; a step that is not above zero, an end before the start, no keys, key frames not strictly increasing or a value that is not finite is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Baking a curve to keys from the graph editor: the curve is the straight lines through the given keys, holding the first value before the first key and the last value after the last key; one selected key is created at start, start + step, start + 2 * step and so on up to and including the last frame not beyond end, with the value of the curve there; a step that is not above zero, an end before the start, no keys, key frames not strictly increasing or a value that is not finite is refused"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+   },
+   {
+    "id": "c3",
+    "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+   }
+  ],
+  "corpus": "19 table cases (4 main, 7 edge, 8 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigmath.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-6, only where the input is within 1e-9 of a rule boundary); integers and flags exact; names exact"
+  },
+  "notes": "P2 rigmath 2026-12-30: table-driven family test (tests/extra/fam_rigmath_tests.cpp, data from tools/xo/family_harness/gen_rigmath.py) of the kernel function BakeKeys in the rig mathematics model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6820."
+ },
+ {
+  "id": "D8-BLENDER-ACTION-0001",
+  "split_id": "D8-BLENDER-SPLITB-6821",
+  "rest": "curves that use bezier or easing interpolation, handle types, extrapolation modes, the reference application's options (only selected keys, channel selection, replacing keys) and its undo behaviour",
+  "op": "BakeKeys, CheckKeys",
+  "test": "extra::FamRigmathBakeKeysAction",
+  "statement": "In the kernel's own rig mathematics model (rigmath31): baking a curve to keys from the action editor: the curve is the straight lines through the given keys, holding the first value before the first key and the last value after the last key; one selected key is created at start, start + step, start + 2 * step and so on up to and including the last frame not beyond end, with the value of the curve there; a step that is not above zero, an end before the start, no keys, key frames not strictly increasing or a value that is not finite is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Baking a curve to keys from the action editor: the curve is the straight lines through the given keys, holding the first value before the first key and the last value after the last key; one selected key is created at start, start + step, start + 2 * step and so on up to and including the last frame not beyond end, with the value of the curve there; a step that is not above zero, an end before the start, no keys, key frames not strictly increasing or a value that is not finite is refused"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+   },
+   {
+    "id": "c3",
+    "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+   }
+  ],
+  "corpus": "19 table cases (4 main, 7 edge, 8 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigmath.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-6, only where the input is within 1e-9 of a rule boundary); integers and flags exact; names exact"
+  },
+  "notes": "P2 rigmath 2026-12-30: table-driven family test (tests/extra/fam_rigmath_tests.cpp, data from tools/xo/family_harness/gen_rigmath.py) of the kernel function BakeKeys in the rig mathematics model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6821."
+ },
+ {
+  "id": "D8-BLENDER-NLA-0004",
+  "split_id": "D8-BLENDER-SPLITB-6822",
+  "rest": "the track the reference application prefers, strip naming, extrapolation and blend settings, slot assignment and its undo behaviour",
+  "op": "PlaceActionStrip",
+  "test": "extra::FamRigmathPlaceActionStrip",
+  "statement": "In the kernel's own rig mathematics model (rigmath31): adding an action strip at a frame: the strip starts at the frame and ends at frame + (action end - action start) (scale and repeat 1), and goes on the first track (counting from 0) that has no strip overlapping its span (strips that only touch do not overlap), or on a new track after the last when every track clashes; an action with no length or a value that is not finite is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Adding an action strip at a frame: the strip starts at the frame and ends at frame + (action end - action start) (scale and repeat 1), and goes on the first track (counting from 0) that has no strip overlapping its span (strips that only touch do not overlap), or on a new track after the last when every track clashes; an action with no length or a value that is not finite is refused"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+   },
+   {
+    "id": "c3",
+    "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+   }
+  ],
+  "corpus": "17 table cases (5 main, 8 edge, 4 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigmath.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-6, only where the input is within 1e-9 of a rule boundary); integers and flags exact; names exact"
+  },
+  "notes": "P2 rigmath 2026-12-30: table-driven family test (tests/extra/fam_rigmath_tests.cpp, data from tools/xo/family_harness/gen_rigmath.py) of the kernel function PlaceActionStrip in the rig mathematics model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6822."
+ },
+ {
+  "id": "D8-BLENDER-NLA-0034",
+  "split_id": "D8-BLENDER-SPLITB-6823",
+  "rest": "the choice of strip pairs from the selection, the properties of the new strip, reordering of tracks and the undo behaviour of the reference application",
+  "op": "TransitionBetween",
+  "test": "extra::FamRigmathTransitionBetween",
+  "statement": "In the kernel's own rig mathematics model (rigmath31): adding a transition between two strips: the transition runs from the end of the first strip to the start of the second; strips with no length, strips that touch or overlap (the first ending at or after the second's start) or values that are not finite are refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Adding a transition between two strips: the transition runs from the end of the first strip to the start of the second; strips with no length, strips that touch or overlap (the first ending at or after the second's start) or values that are not finite are refused"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+   },
+   {
+    "id": "c3",
+    "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+   }
+  ],
+  "corpus": "12 table cases (3 main, 2 edge, 7 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigmath.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-6, only where the input is within 1e-9 of a rule boundary); integers and flags exact; names exact"
+  },
+  "notes": "P2 rigmath 2026-12-30: table-driven family test (tests/extra/fam_rigmath_tests.cpp, data from tools/xo/family_harness/gen_rigmath.py) of the kernel function TransitionBetween in the rig mathematics model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6823."
+ }
+]
