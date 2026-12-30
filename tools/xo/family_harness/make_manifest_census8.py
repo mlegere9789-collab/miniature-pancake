@@ -71,7 +71,7 @@ def own_stats(rid):
             valid += 1
             if m["status"] == "killed":
                 killed += 1
-                if m.get("killed_by") == "extra::" + own_test:
+                if m.get("killed_by") == own_test:
                     by_own += 1
             else:
                 for r in asan_kills.get(item["gate"], []):

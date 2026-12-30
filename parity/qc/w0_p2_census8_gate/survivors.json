@@ -1,45 +1,45 @@
 {
- "note": "Survivors of the three mutgate2 runs at the branch tip (seed 23). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
+ "note": "Survivors of the three mutgate2 runs at the branch tip (seed 59). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
  "gate_groups": {
   "A1": {
-   "tried": 660,
-   "killed": 597,
-   "survived": 52,
-   "compile_failed": 11,
-   "kill_rate": 0.9199,
-   "seed": "23"
+   "tried": 620,
+   "killed": 582,
+   "survived": 34,
+   "compile_failed": 4,
+   "kill_rate": 0.9448,
+   "seed": "59"
   },
   "A2": {
-   "tried": 147,
-   "killed": 142,
-   "survived": 5,
-   "compile_failed": 0,
-   "kill_rate": 0.966,
-   "seed": "23"
+   "tried": 162,
+   "killed": 154,
+   "survived": 6,
+   "compile_failed": 2,
+   "kill_rate": 0.9625,
+   "seed": "59"
   },
   "B1": {
    "tried": 106,
-   "killed": 95,
-   "survived": 9,
+   "killed": 96,
+   "survived": 8,
    "compile_failed": 2,
-   "kill_rate": 0.9135,
-   "seed": "23"
+   "kill_rate": 0.9231,
+   "seed": "59"
   },
   "B2": {
    "tried": 118,
-   "killed": 101,
-   "survived": 14,
+   "killed": 102,
+   "survived": 13,
    "compile_failed": 3,
-   "kill_rate": 0.8783,
-   "seed": "23"
+   "kill_rate": 0.887,
+   "seed": "59"
   },
   "C1": {
-   "tried": 258,
-   "killed": 254,
+   "tried": 309,
+   "killed": 305,
    "survived": 1,
    "compile_failed": 3,
-   "kill_rate": 0.9961,
-   "seed": "23"
+   "kill_rate": 0.9967,
+   "seed": "59"
   },
   "C2": {
    "tried": 207,
@@ -47,7 +47,7 @@
    "survived": 13,
    "compile_failed": 1,
    "kill_rate": 0.9369,
-   "seed": "23"
+   "seed": "59"
   }
  },
  "sanitizer_runs": [
@@ -57,9 +57,20 @@
    "original": "  for (int i = 0; i < r.m_V.Count(); ++i) s.p.emplace_back(r.m_V[i].x, r.m_V[i].y, r.m_V[i].z);",
    "mutated": "  for (int i = 0; i <= r.m_V.Count(); ++i) s.p.emplace_back(r.m_V[i].x, r.m_V[i].y, r.m_V[i].z);",
    "operator": "relational",
+   "group": "A1",
    "status": "killed (address sanitizer / libstdc++ bounds assertion)",
    "asan": "mid redzone:       f2   Stack right redzone:     f3   Stack after return:      f5   Stack use after scope:   f8   Global redzone:          f9   Global init order:       f6   Poisoned by user:        f7   Container overflow:      fc   Array cookie:            ac   Intra object redzone:    bb   ASan i",
-   "group": "A1",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 391,
+   "original": "    if (v >= 0 && v < static_cast<int>(s.p.size())) active[static_cast<size_t>(v)] = 1;",
+   "mutated": "    if (v >= 0 && v <= static_cast<int>(s.p.size())) active[static_cast<size_t>(v)] = 1;",
+   "operator": "relational",
+   "group": "B1",
+   "status": "killed (address sanitizer / libstdc++ bounds assertion)",
+   "asan": "/usr/include/c++/13/bits/stl_vector.h:1128: std::vector<_Tp, _Alloc>::reference std::vector<_Tp, _Alloc>::operator[](size_type) [with _Tp = char; _Alloc = std::allocator<char>; reference = char&; size_type = long unsigned int]: Assertion '__n < this->size()' failed.",
    "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
   },
   {
@@ -68,9 +79,9 @@
    "original": "  for (size_t i = 0; i < seen.size(); ++i)",
    "mutated": "  for (size_t i = 0; i <= seen.size(); ++i)",
    "operator": "relational",
+   "group": "B2",
    "status": "killed (address sanitizer / libstdc++ bounds assertion)",
    "asan": "/usr/include/c++/13/bits/stl_vector.h:1128: std::vector<_Tp, _Alloc>::reference std::vector<_Tp, _Alloc>::operator[](size_type) [with _Tp = char; _Alloc = std::allocator<char>; reference = char&; size_type = long unsigned int]: Assertion '__n < this->size()' failed.",
-   "group": "B2",
    "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
   },
   {
@@ -79,9 +90,9 @@
    "original": "    for (int v = 0; v < nv; ++v) {",
    "mutated": "    for (int v = 0; v <= nv; ++v) {",
    "operator": "relational",
+   "group": "B2",
    "status": "killed (address sanitizer / libstdc++ bounds assertion)",
    "asan": "/usr/include/c++/13/bits/stl_vector.h:1128: std::vector<_Tp, _Alloc>::reference std::vector<_Tp, _Alloc>::operator[](size_type) [with _Tp = int; _Alloc = std::allocator<int>; reference = int&; size_type = long unsigned int]: Assertion '__n < this->size()' failed.",
-   "group": "B2",
    "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
   },
   {
@@ -90,9 +101,9 @@
    "original": "  for (int v = 0; v < nv; ++v) {",
    "mutated": "  for (int v = 0; v <= nv; ++v) {",
    "operator": "relational",
+   "group": "B2",
    "status": "killed (address sanitizer / libstdc++ bounds assertion)",
    "asan": "/usr/include/c++/13/bits/stl_vector.h:1128: std::vector<_Tp, _Alloc>::reference std::vector<_Tp, _Alloc>::operator[](size_type) [with _Tp = ON_3dVector; _Alloc = std::allocator<ON_3dVector>; reference = ON_3dVector&; size_type = long unsigned int]: Assertion '__n < this->size()' failed.",
-   "group": "B2",
    "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
   },
   {
@@ -101,9 +112,9 @@
    "original": "  for (int v = 0; v < nv; ++v) {",
    "mutated": "  for (int v = 0; v <= nv; ++v) {",
    "operator": "relational",
+   "group": "C2",
    "status": "killed (address sanitizer / libstdc++ bounds assertion)",
    "asan": "/usr/include/c++/13/bits/stl_vector.h:1128: std::vector<_Tp, _Alloc>::reference std::vector<_Tp, _Alloc>::operator[](size_type) [with _Tp = int; _Alloc = std::allocator<int>; reference = int&; size_type = long unsigned int]: Assertion '__n < this->size()' failed.",
-   "group": "C2",
    "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
   },
   {
@@ -112,21 +123,10 @@
    "original": "    for (int i = 1; i + 1 < k; ++i) n += ON_CrossProduct(ON_3dPoint(raw.m_V[face.vi[i]]) - p0, ON_3dPoint(raw.m_V[face.vi[i + 1]]) - p0);",
    "mutated": "    for (int i = -1; i + 1 < k; ++i) n += ON_CrossProduct(ON_3dPoint(raw.m_V[face.vi[i]]) - p0, ON_3dPoint(raw.m_V[face.vi[i + 1]]) - p0);",
    "operator": "unary-minus",
+   "group": "C2",
    "status": "killed (address sanitizer / libstdc++ bounds assertion)",
    "asan": "mid redzone:       f2   Stack right redzone:     f3   Stack after return:      f5   Stack use after scope:   f8   Global redzone:          f9   Global init order:       f6   Poisoned by user:        f7   Container overflow:      fc   Array cookie:            ac   Intra object redzone:    bb   ASan i",
-   "group": "C2",
    "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
-  },
-  {
-   "file": "dino8-kernel/src/mesh_sq17.cpp",
-   "line": 288,
-   "original": "    for (int i = 1; i + 1 < k; ++i) n += ON_CrossProduct(ON_3dPoint(raw.m_V[face.vi[i]]) - p0, ON_3dPoint(raw.m_V[face.vi[i + 1]]) - p0);",
-   "mutated": "    for (int i = 1; i + 1 < k; ++i) n += ON_CrossProduct(ON_3dPoint(raw.m_V[face.vi[i]]) - p0, ON_3dPoint(raw.m_V[face.vi[i + 1]]) + p0);",
-   "operator": "arith",
-   "status": "killed (a test failed)",
-   "asan": "ted 0.842106878757 FAILED: D8-BLENDER-CENSUS-0010 [bent quad sheet, gain 1.5] mask of vertex 5: got 0.270695149899, expected 0.148872837424 FAILED: D8-BLENDER-CENSUS-0010 [bent quad sheet, gain 1.5] mask of vertex 6: got 0.36927446723, expected 0.523114383221 FAILED: D8-BLENDER-CENSUS-0010 [bent qua",
-   "group": "C2",
-   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests (abort = kill)"
   }
  ],
  "equivalent": [
@@ -162,9 +162,9 @@
   },
   {
    "file": "mesh_edit.cpp",
-   "line": 104,
-   "mutants": 2,
-   "reason": "the branches for 3 and for 4 corners come first, so only polygons with more than 4 corners reach this test; 'k > 3' and 'k >= 4' give the same decision there"
+   "line": 130,
+   "mutants": 1,
+   "reason": "the deleted statement is the path compression of Find (p[x] = p[p[x]]); the loop then still walks x = p[x] to the root, so the root found is the same and only the speed of later calls differs"
   },
   {
    "file": "mesh_edit.cpp",
@@ -177,6 +177,12 @@
    "line": 389,
    "mutants": 2,
    "reason": "the value is only tested for being non-zero, and both 2 and -1 are non-zero"
+  },
+  {
+   "file": "mesh_edit.cpp",
+   "line": 391,
+   "mutants": 2,
+   "reason": "the mutants that store 2 or -1 into the flag are equivalent because the flag is only tested for being non-zero; the mutants '||' and '<=' are undefined behaviour for a listed index outside the mesh (-1 and the vertex count are in the table) and were killed in the sanitizer runs"
   },
   {
    "file": "mesh_edit.cpp",
@@ -307,7 +313,7 @@
   {
    "file": "mesh_sq17.cpp",
    "line": 288,
-   "mutants": 1,
+   "mutants": 2,
    "reason": "starting the fan at i = 0 adds the cross product of the zero vector (the first corner minus itself) and so nothing (the other two mutants of this line, i = -1 and the sum in the second operand, were killed in the sanitizer runs)"
   }
  ],
@@ -320,36 +326,6 @@
   },
   {
    "file": "mesh_edit.cpp",
-   "line": 68,
-   "mutants": 12,
-   "reason": "the two-dimensional basis of the ear clipping of a polygon with more than four corners (only the caps of the n-gon cylinder, n of 5 or more, reach it): the rows pin the number of cap triangles, the area, the volume and the closedness, which hold for every triangulation of a convex cap; which diagonals the ear clipping picks and the basis it works in are not claimed"
-  },
-  {
-   "file": "mesh_edit.cpp",
-   "line": 69,
-   "mutants": 2,
-   "reason": "the two-dimensional basis of the ear clipping of a polygon with more than four corners (only the caps of the n-gon cylinder, n of 5 or more, reach it): the rows pin the number of cap triangles, the area, the volume and the closedness, which hold for every triangulation of a convex cap; which diagonals the ear clipping picks and the basis it works in are not claimed"
-  },
-  {
-   "file": "mesh_edit.cpp",
-   "line": 70,
-   "mutants": 1,
-   "reason": "the two-dimensional basis of the ear clipping of a polygon with more than four corners (only the caps of the n-gon cylinder, n of 5 or more, reach it): the rows pin the number of cap triangles, the area, the volume and the closedness, which hold for every triangulation of a convex cap; which diagonals the ear clipping picks and the basis it works in are not claimed"
-  },
-  {
-   "file": "mesh_edit.cpp",
-   "line": 74,
-   "mutants": 1,
-   "reason": "the two-dimensional basis of the ear clipping of a polygon with more than four corners (only the caps of the n-gon cylinder, n of 5 or more, reach it): the rows pin the number of cap triangles, the area, the volume and the closedness, which hold for every triangulation of a convex cap; which diagonals the ear clipping picks and the basis it works in are not claimed"
-  },
-  {
-   "file": "mesh_edit.cpp",
-   "line": 391,
-   "mutants": 4,
-   "reason": "the mutants that store 2 or -1 are equivalent (the flag is only tested for non-zero); the mutants '||' and '<=' differ only for a listed vertex index outside the mesh, which the statement leaves out (listed vertices are taken inside the mesh); with in-range lists they behave like the original, also in an address-sanitizer run"
-  },
-  {
-   "file": "mesh_edit.cpp",
    "line": 906,
    "mutants": 1,
    "reason": "argument checks of FlatLinkedFaces for direct calls; the rows claim InitFaceSets, which passes only face indices of the mesh and validates the angle itself before the call"
@@ -359,12 +335,6 @@
    "line": 907,
    "mutants": 1,
    "reason": "argument checks of FlatLinkedFaces for direct calls; the rows claim InitFaceSets, which passes only face indices of the mesh and validates the angle itself before the call"
-  },
-  {
-   "file": "mesh_edit.cpp",
-   "line": 929,
-   "mutants": 1,
-   "reason": "the lower clamp of the cosine only matters when rounding puts the dot product of two unit normals just below -1 (faces folded flat onto each other), where the unclamped value gives not-a-number; the face-set rows do not claim joining such faces in the flat-regions mode (the same clamp is pinned for sharp edges, line 158)"
   },
   {
    "file": "mesh_edit.cpp",
