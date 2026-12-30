@@ -147,7 +147,7 @@
    "extra::FamRhinogeomCurve0105"
   ],
   "src": "dp",
-  "statement": "Reduce polyline vertices with the Douglas-Peucker algorithm within a tolerance, modelled for planar (x, y) vertex lists: the first and last vertex are always kept; between two kept vertices the vertex farthest from the segment joining them (measured to the nearest point of the segment, ends included; the earlier one on equal distances) is kept when that distance is strictly greater than the tolerance, and the rule is applied to both halves; the result is the list of kept vertex indices in order.",
+  "statement": "Reduce polyline vertices with the Douglas-Peucker algorithm within a tolerance, modelled for planar (x, y) vertex lists and a tolerance of 0 or more: the first and last vertex are always kept; between two kept vertices the vertex farthest from the segment joining them (measured to the nearest point of the segment, ends included; the earlier one on equal distances) is kept when that distance is strictly greater than the tolerance, and the rule is applied to both halves; the result is the list of kept vertex indices in order.",
   "clauses": [
    [
     "c1",
