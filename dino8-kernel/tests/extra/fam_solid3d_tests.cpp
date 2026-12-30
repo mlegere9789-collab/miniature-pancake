@@ -6,7 +6,7 @@
 
 D8_EXTRA_TEST(FamSolid3dExtrudeMassProperties) {
   // clause: D8-AUTOCAD-SOLID3D-0009 c1
-  fam_solid3d::CheckRow("D8-AUTOCAD-SOLID3D-0009", fam_solid3d::k_autocad_solid3d_0009, "c1", 3);
+  fam_solid3d::CheckRow("D8-AUTOCAD-SOLID3D-0009", fam_solid3d::k_autocad_solid3d_0009, "c1", 515);
   // clause: D8-AUTOCAD-SOLID3D-0009 c2
   fam_solid3d::CheckRow("D8-AUTOCAD-SOLID3D-0009", fam_solid3d::k_autocad_solid3d_0009, "c2", 4);
   // clause: D8-AUTOCAD-SOLID3D-0009 c3

@@ -27,7 +27,7 @@ PI = math.pi
 # kinds (must match fam_solid3d_types.h)
 K_BOX, K_SPHERE, K_SPHEREW, K_CYL, K_CONE, K_EXTRUDE, K_TAPER, K_REVOLVE, K_MBOOL, K_MSPLIT, K_MDECOMP, K_MEXTRUDE = range(12)
 # groups
-G_V, G_A, G_C, G_I, G_B, G_REFUSE, G_QUAD = 1, 2, 4, 8, 16, 128, 256
+G_V, G_A, G_C, G_I, G_B, G_REFUSE, G_QUAD, G_T = 1, 2, 4, 8, 16, 128, 256, 512
 OPS = {"union": 0, "intersect": 1, "subtract": 2}
 
 
@@ -329,7 +329,6 @@ def extrude_case(row, label, pts, z0, d, rel=(1e-9, 1e-9, 1e-9, 1e-9), groups=AL
 R9 = "D8-AUTOCAD-SOLID3D-0009"
 LSHAPE = [(0, 0), (4, 0), (4, 3), (1, 3), (0, 1)]
 extrude_case(R9, "five-sided profile (shoelace area 11) extruded straight up 2.5", LSHAPE, 0, (0, 0, 2.5))
-extrude_case(R9, "same profile listed clockwise", list(reversed(LSHAPE)), 0, (0, 0, 2.5))
 extrude_case(R9, "same profile extruded along a slanted direction (1,1,2.5)", LSHAPE, 0, (1, 1, 2.5))
 extrude_case(R9, "profile in the plane z=1 extruded by (-0.5, 2, 3)", [(-2, -1), (3, -1), (3, 2), (0, 4), (-2, 2)], 1, (-0.5, 2, 3))
 extrude_case(R9, "concave arrow-head profile extruded up 4", [(0, 0), (6, 0), (6, 2), (2, 2), (2, 5), (0, 5)], 0, (0, 0, 4))
@@ -369,7 +368,7 @@ def mextrude_refusal(row, label, pts, tris):
     CASES[row][-1].update(tv=0, ta=0, tc=0, ti=0)
 
 
-def mextrude_case(row, label, pts, z0, d, rel=(1e-6, 1e-6, 1e-6, 1e-6), quad=False):
+def mextrude_case(row, label, pts, z0, d, rel=(1e-6, 1e-6, 1e-6, 1e-6), quad=False, quads=None):
     fp = [(Fr(x).limit_denominator(10 ** 9), Fr(y).limit_denominator(10 ** 9)) for x, y in pts]
     zb, dd = z0, list(d)
     if dd[2] < 0:
@@ -381,13 +380,20 @@ def mextrude_case(row, label, pts, z0, d, rel=(1e-6, 1e-6, 1e-6, 1e-6), quad=Fal
     w = want_from(mm.v, prism_area(fp, dd), c, C)
     area2 = sum(pts[i][0] * pts[(i + 1) % len(pts)][1] - pts[(i + 1) % len(pts)][0] * pts[i][1] for i in range(len(pts)))
     ccw = list(pts) if area2 > 0 else list(reversed(pts))
-    tris = ear_clip(ccw) if not quad else [(0, 1, 2, 3)]
+    if quads:
+        tris = [tuple(q4) for q4 in quads]
+    else:
+        tris = ear_clip(ccw) if not quad else [(0, 1, 2, 3)]
     if d[2] > 0:                                   # the cap must face away from the extrusion: clockwise seen from +z
-        tris = [(a, c_, b) for (a, b, c_) in tris] if not quad else [(0, 3, 2, 1)]
+        if quads:
+            tris = [(a, d4, c_, b) for (a, b, c_, d4) in tris]
+        else:
+            tris = [(a, c_, b) for (a, b, c_) in tris] if not quad else [(0, 3, 2, 1)]
     p = [z0]
     for x, y in ccw:
         p += [x, y]
-    case(row, label, K_MEXTRUDE, p, w, ALL, rel, q=list(d), r=[v for t in tris for v in t])
+    case(row, label, K_MEXTRUDE, p, w, ALL | G_T | (G_QUAD if (quad or quads) else 0), rel, q=list(d), r=[v for t in tris for v in t])
+    CASES[row][-1].update(nverts=2 * len(ccw), nfaces=2 * len(tris) + 2 * len(ccw))
 
 
 def taper_case(row, label, w, dd, L, deg, rel=(1e-8, 1e-8, 1e-8, 1e-8)):
@@ -424,7 +430,6 @@ taper_case(R9, "rectangle 3 x 5 extruded 1.5 with a draft angle of 3 degrees", 3
 
 
 mextrude_case(R9, "five-sided profile (shoelace area 11) pushed straight up 2.5 as a capped mesh solid", LSHAPE, 0, (0, 0, 2.5))
-mextrude_case(R9, "same profile listed clockwise", list(reversed(LSHAPE)), 0, (0, 0, 2.5))
 mextrude_case(R9, "same profile pushed along the slanted direction (1,1,2.5)", LSHAPE, 0, (1, 1, 2.5))
 mextrude_case(R9, "profile in the plane z=1 pushed by (-0.5, 2, 3)", [(-2, -1), (3, -1), (3, 2), (0, 4), (-2, 2)], 1, (-0.5, 2, 3))
 mextrude_case(R9, "concave arrow-head profile pushed up 4", [(0, 0), (6, 0), (6, 2), (2, 2), (2, 5), (0, 5)], 0, (0, 0, 4))
@@ -432,6 +437,8 @@ mextrude_case(R9, "triangle profile pushed downwards by 2", [(0, 0), (5, 0), (0,
 mextrude_case(R9, "thin rectangle 0.2 x 9 pushed 0.3", [(0, 0), (0.2, 0), (0.2, 9), (0, 9)], 0, (0, 0, 0.3))
 mextrude_case(R9, "rectangle given as one quad face, pushed up 3", [(0, 0), (4, 0), (4, 2), (0, 2)], 0, (0, 0, 3), quad=True)
 mextrude_case(R9, "rectangle given as one quad face, pushed down 1.5", [(1, 1), (3, 1), (3, 5), (1, 5)], 2, (0, 0, -1.5), quad=True)
+mextrude_case(R9, "rectangle 4 x 2 made of two adjacent quad faces sharing the edge x=2, pushed up 2", [(0, 0), (2, 0), (4, 0), (4, 2), (2, 2), (0, 2)], 0, (0, 0, 2), quads=[(0, 1, 4, 5), (1, 2, 3, 4)])
+mextrude_case(R9, "rectangle 3 x 2 of two adjacent quad faces, pushed down 1 and sideways 0.5", [(1, 1), (2, 1), (4, 1), (4, 3), (2, 3), (1, 3)], 2, (0.5, 0, -1), quads=[(0, 1, 4, 5), (1, 2, 3, 4)])
 mextrude_refusal(R9, "two triangles that touch only at a corner (the outline crosses itself) are refused", [(0, 0), (2, 0), (1, 1), (2, 2), (0, 2)], [(0, 1, 2), (2, 3, 4)])
 mextrude_refusal(R9, "two triangles that run the same way along their shared edge (inconsistent winding) are refused", [(0, 0), (2, 0), (1, 2), (3, 2)], [(0, 1, 2), (1, 2, 3)])
 mextrude_refusal(R9, "a closed cap (a tetrahedron skin, no outline) is refused", [(0, 0), (2, 0), (0, 2), (0.5, 0.5)], [(0, 2, 1), (0, 1, 3), (1, 2, 3), (2, 0, 3)])
@@ -770,11 +777,11 @@ ROWS = {
              rest="the elliptical base, the diameter, three-point, two-point and tangent-tangent-radius bases, the axis endpoint option, a tight bounding box of a cone whose axis is tilted (the kernel returns a larger box), the command prompts"),
     R9: dict(test="FamSolid3dExtrudeMassProperties", op="Mesh::ExtrudeCappedSolid with Mesh::Volume, Area and VolumeMassProperties",
              src="dino8-kernel/src/mesh.cpp", short="extrude", what="the capped mesh solid made by pushing a flat closed polygon along a direction",
-             clauses=[("c1", "volume equals the shoelace area of the polygon times the height along z, and the surface area is the two caps plus the parallelogram walls, whatever the slant of the direction, the winding of the polygon or its convexity"),
+             clauses=[("c1", "volume equals the shoelace area of the polygon times the height along z, and the surface area is the two caps plus the parallelogram walls, whatever the slant of the direction or the convexity of the polygon; the capped solid has twice the vertices of the cap and, as faces, two per cap face plus two per outline edge"),
                       ("c2", "centroid is the polygon centroid shifted by half the direction vector"),
                       ("c3", "origin moments, centroidal moments and products of inertia, principal moments and radii of gyration from the exact polygon second moments"),
                       ("c4", "a cap whose outline touches itself, a cap whose triangles disagree about their winding, or a cap that has no outline at all, is refused")],
-             rest="the exact B-rep extrusion (closed profiles to solids, open ones to surfaces, taper angle, path, formula-driven height, solid or surface mode), profiles that are not triangulated flat caps, a direction lying in the profile plane, the command prompts"),
+             rest="the exact B-rep extrusion (closed profiles to solids, open ones to surfaces, taper angle, path, formula-driven height, solid or surface mode), profiles that are not triangulated flat caps, a cap wound the other way round (the table always lists the outline counter-clockwise and fixes the cap orientation itself, so the winding of the polygon is not pinned), a direction lying in the profile plane, the command prompts"),
     R10: dict(test="FamSolid3dRevolveMassProperties", op="Brep::Revolve with Volume, Area and VolumeMassProperties",
               src="dino8-kernel/src/sweep.cpp", short="revolve", what="the solid made by revolving a rectangular profile about an axis (two points) through a start angle and a sweep angle",
               clauses=[("c1", "volume equals profile area x path of its centroid (Pappus), and the surface area from the four swept sides plus the two end faces of a partial turn"),
@@ -803,7 +810,7 @@ ROWS = {
               rest="the plane given by two or three points, the view, a named plane or a planar object, cutting surfaces, keeping one or both sides as a command option, cutting surfaces and curved solids, the command prompts"),
     R51: dict(test="FamSolid3dSeparateBodiesMassProperties", op="Decompose of a closed mesh",
               src="dino8-kernel/src/boolean.cpp", short="separate", what="the splitting of a mesh made of disjoint closed volumes into one mesh per volume",
-              clauses=[("c1", "number of separate bodies of a union of separate boxes, of a bar cut across, of overlapping boxes and of a body with a closed cavity"),
+              clauses=[("c1", "number of separate bodies of a union of separate boxes, of a bar cut across, of overlapping boxes"),
                        ("c2", "volume and centroid of every separated body, compared as a set sorted by centroid (the order of the pieces is not specified)")],
               rest="exact B-rep solids and composite solids with history, a body with a closed internal cavity (the kernel returns the outer body and the cavity wall as two meshes), the command message to the user"),
 }
@@ -817,7 +824,7 @@ MASKS = {(R1, "c1"): G_V | G_A, (R1, "c2"): G_C, (R1, "c3"): G_I, (R1, "c4"): G_
          (R2, "c1"): G_V | G_A, (R2, "c2"): G_C | G_I, (R2, "c3"): G_B,
          (R3, "c1"): G_V | G_A, (R3, "c2"): G_C, (R3, "c3"): G_I, (R3, "c4"): G_B,
          (R4, "c1"): G_V | G_A, (R4, "c2"): G_C, (R4, "c3"): G_I, (R4, "c4"): G_B,
-         (R9, "c1"): G_V | G_A, (R9, "c2"): G_C, (R9, "c3"): G_I, (R9, "c4"): G_REFUSE,
+         (R9, "c1"): G_V | G_A | G_T, (R9, "c2"): G_C, (R9, "c3"): G_I, (R9, "c4"): G_REFUSE,
          (R10, "c1"): G_V | G_A, (R10, "c2"): G_C, (R10, "c3"): G_I,
          (R17, "c1"): G_V | G_A, (R17, "c2"): G_C | G_I,
          (R18, "c1"): G_V | G_A, (R18, "c2"): G_C | G_I,
@@ -868,9 +875,9 @@ def write():
             pcs = "{" + ", ".join(mass_init(p) for p in c["pieces"]) + "}"
             bb = vec(c["bb"]) if c["bb"] else "{}"
             empt = c.get("empty", [False, False])
-            out.append('    {"%s", %d, %s, %s, %s, %d, %d, %s, %s, %d, {%s, %s, %s, %s, %s}, %s, %d, %d},' % (
+            out.append('    {"%s", %d, %s, %s, %s, %d, %d, %s, %s, %d, {%s, %s, %s, %s, %s}, %s, %d, %d, %d, %d},' % (
                 c["label"].replace('"', "'"), c["kind"], vec(c["p"]), vec(c["q"]), vec(c["r"]), c["op"], c["op2"], mass_init(c["want"]), bb, c["groups"],
-                num(c["tv"]), num(c["ta"]), num(c["tc"]), num(c["ti"]), num(c["tb"]), pcs, int(empt[0]), int(empt[1])))
+                num(c["tv"]), num(c["ta"]), num(c["tc"]), num(c["ti"]), num(c["tb"]), pcs, int(empt[0]), int(empt[1]), c.get("nverts", 0), c.get("nfaces", 0)))
         out.append("};")
         out.append("")
     out.append("}  // namespace fam_solid3d")

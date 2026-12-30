@@ -31,6 +31,7 @@ struct Got {
   dino8::kernel::MassProperties props{};
   dino8::kernel::MassProperties second_props{};
   int faces = 0;
+  int verts = 0;  // vertex count of a capped extrusion
   Mass second{};  // second side of a split
   bool second_has_mass = false;
   int second_faces = 0;
@@ -97,10 +98,12 @@ inline Got Run(const Case& c) {
         Mesh cap;
         const size_t n = (p.size() - 1) / 2;
         for (size_t i = 0; i < n; ++i) cap.raw().m_V.Append(ON_3fPoint(static_cast<float>(p[1 + 2 * i]), static_cast<float>(p[2 + 2 * i]), static_cast<float>(p[0])));
-        if (c.r.size() == 4) {  // one quad face
-          ON_MeshFace f;
-          for (int i = 0; i < 4; ++i) f.vi[i] = static_cast<int>(c.r[static_cast<size_t>(i)]);
-          cap.raw().m_F.Append(f);
+        if (quad) {  // quad faces, four indices each
+          for (size_t i = 0; i + 3 < c.r.size(); i += 4) {
+            ON_MeshFace f;
+            for (size_t k = 0; k < 4; ++k) f.vi[k] = static_cast<int>(c.r[i + k]);
+            cap.raw().m_F.Append(f);
+          }
         } else {
           for (size_t i = 0; i + 2 < c.r.size(); i += 3) {
             ON_MeshFace f;
@@ -111,7 +114,9 @@ inline Got Run(const Case& c) {
             cap.raw().m_F.Append(f);
           }
         }
-        MeshMass(Mesh::ExtrudeCappedSolid(cap, Vector3d(c.q[0], c.q[1], c.q[2])), g.m, g.has_mass, g.faces, &g.props);
+        Mesh solid = Mesh::ExtrudeCappedSolid(cap, Vector3d(c.q[0], c.q[1], c.q[2]));
+        g.verts = solid.raw().m_V.Count();
+        MeshMass(solid, g.m, g.has_mass, g.faces, &g.props);
         break;
       }
       case kMeshBool: {
@@ -228,6 +233,10 @@ inline void CheckRow(const char* row, const std::vector<Case>& cases, const char
     const Got g = Run(c);
     d8test::Check(g.ok, famh::Where(row, c.label, ("built without error " + g.error).c_str()).c_str());
     if (!g.ok) continue;
+    if ((m & gTopo) && c.kind == kMeshExtrude) {
+      famh::CheckNumber(row, c.label, "vertex count of the capped solid", g.verts, c.nverts, 0);
+      famh::CheckNumber(row, c.label, "face count of the capped solid", g.faces, c.nfaces, 0);
+    }
     if (c.kind == kMeshDecompose) {
       if (mask & gCount) famh::CheckNumber(row, c.label, "number of separate bodies", static_cast<double>(g.pieces.size()), static_cast<double>(c.pieces.size()), 0);
       if ((mask & gPieces) && g.pieces.size() == c.pieces.size()) {
