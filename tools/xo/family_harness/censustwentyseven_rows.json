@@ -586,7 +586,7 @@
   "program": "blender",
   "op": "the Collapse Channels function of census27_sq31.h",
   "statement": "In the kernel's channel model (census27_sq31.h: a channel has an id, a kind (curve channel or group), the id of its group, a name and the flags selected, expanded, visible, locked and muted; every operation is a pure function of a flat channel list), the channel-list \"Collapse Channels\" operation clears the expanded flag of the group channels (scope 0 the selected groups, scope 1 every group) and leaves curve channels and every other flag alone; a scope outside 0 to 1 is refused with an invalid-argument error",
-  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 8 cases in 3 clause groups (c1 3, c2 3, c3 2 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
+  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 9 cases in 3 clause groups (c1 4, c2 3, c3 2 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
   "tolerance": {
    "class": "EXACT",
    "threshold": "selection flags, flags, ids, groups and names equal exactly; keys' frames and values unchanged bit for bit; refusals equal exactly"
@@ -615,7 +615,7 @@
   "program": "blender",
   "op": "the Expand Channels function of census27_sq31.h",
   "statement": "In the kernel's channel model (census27_sq31.h: a channel has an id, a kind (curve channel or group), the id of its group, a name and the flags selected, expanded, visible, locked and muted; every operation is a pure function of a flat channel list), the channel-list \"Expand Channels\" operation sets the expanded flag of the group channels (scope 0 the selected groups, scope 1 every group) and leaves curve channels and every other flag alone; a scope outside 0 to 1 is refused with an invalid-argument error",
-  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 8 cases in 3 clause groups (c1 3, c2 3, c3 2 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
+  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 9 cases in 3 clause groups (c1 4, c2 3, c3 2 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
   "tolerance": {
    "class": "EXACT",
    "threshold": "selection flags, flags, ids, groups and names equal exactly; keys' frames and values unchanged bit for bit; refusals equal exactly"

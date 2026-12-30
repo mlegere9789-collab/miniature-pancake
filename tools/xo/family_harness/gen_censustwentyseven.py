@@ -442,6 +442,7 @@ add(QC, "cbox", "empty list refused", "c3", [], [0, 0, 0])
 for nm, ex in (("cexpand", 1), ("ccollapse", 0)):
     add(QC, nm, "selected groups only", "c1", C_SEL, [ex, 0])
     add(QC, nm, "every group", "c1", C_SEL, [ex, 1])
+    add(QC, nm, "every group including unselected ones", "c1", C_BASE, [ex, 1])
     add(QC, nm, "no selected group changes nothing", "c1", C_BASE, [ex, 0])
     add(QC, nm, "every group of a list with one group", "c2", C_GRPSEL, [ex, 1])
     add(QC, nm, "a selected curve channel is not expanded", "c2", C_ALL, [ex, 0])

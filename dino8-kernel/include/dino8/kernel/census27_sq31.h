@@ -32,8 +32,8 @@ inline void Need(bool ok) {
   if (!ok) throw std::invalid_argument("census27: invalid argument");
 }
 
+// mode must already have been checked to lie in 0 to 2.
 inline bool Combine(bool before, bool hit, int mode) {
-  Need(mode >= 0 && mode <= 2);
   if (mode == 0) return hit;
   if (mode == 1) return before || hit;
   return before && !hit;
@@ -95,7 +95,7 @@ inline std::vector<Curve> CircleSelectKeys(const std::vector<Curve>& curves, int
 // y greater than py and the edge crosses the horizontal line through the point to the right of px; a point is inside when an odd number of edges count.
 inline std::vector<Curve> LassoSelectKeys(const std::vector<Curve>& curves, int space, const std::vector<double>& xy, int mode) {
   detail::Need(space == 0 || space == 1);
-  detail::Need(xy.size() >= 6 && xy.size() % 2 == 0);
+  detail::Need(xy.size() % 2 == 0 && xy.size() / 2 >= 3);
   for (double v : xy) detail::Need(std::isfinite(v));
   const std::size_t n = xy.size() / 2;
   return detail::Apply(curves, mode, [&](std::size_t c, std::size_t k) {
@@ -198,7 +198,11 @@ inline std::vector<Chan> BoxSelectChans(const std::vector<Chan>& chans, int firs
   detail::Need(first >= 0 && first <= last && static_cast<std::size_t>(last) < chans.size());
   detail::Need(mode >= 0 && mode <= 2);
   std::vector<Chan> out = chans;
-  for (std::size_t i = 0; i < out.size(); ++i) out[i].selected = detail::Combine(chans[i].selected, static_cast<int>(i) >= first && static_cast<int>(i) <= last, mode);
+  int index = 0;
+  for (Chan& c : out) {
+    c.selected = detail::Combine(c.selected, index >= first && index <= last, mode);
+    ++index;
+  }
   return out;
 }
 
