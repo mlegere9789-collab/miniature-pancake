@@ -66,7 +66,25 @@ inline void CheckDefaults(const char* row) {
   for (char& c : lower) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
   Ck(Shown(imperial, s) == s.default_imperial && sv::Find(lower) == d, row, "case", "the name is found in lower case");
   sv::Store probe(false);
-  Ck(probe.SetText(std::string(s.name) + "_NOSUCH37", "1") == sv::Res::Unknown, row, "unknown", "a name that is not a setting is reported as unknown");
+  const std::string ghost = std::string(s.name) + "_NOSUCH37";
+  Ck(probe.SetText(ghost, "1") == sv::Res::Unknown, row, "unknown text", "a name that is not a setting is reported as unknown by the text setter");
+  Ck(probe.SetNumber(ghost, 1) == sv::Res::Unknown, row, "unknown number", "a name that is not a setting is reported as unknown by the number setter");
+  Ck(probe.SetInternal(ghost, "1") == sv::Res::Unknown, row, "unknown internal", "a name that is not a setting is reported as unknown by the application's update");
+  double dv = -5;
+  std::string tv = "keep";
+  Ck(!probe.GetNumber(ghost, dv) && dv == -5, row, "ghost number", "reading a number of an unknown name fails and leaves the output alone");
+  Ck(!probe.GetText(ghost, tv) && tv == "keep", row, "ghost text", "reading a text of an unknown name fails and leaves the output alone");
+  Ck(probe.Num(ghost) == 0 && probe.Str(ghost).empty(), row, "ghost short", "the short readers give 0 and empty for an unknown name");
+  const bool number_kind = s.kind != 2;
+  dv = -5;
+  tv = "keep";
+  const bool got_number = probe.GetNumber(s.name, dv), got_text = probe.GetText(s.name, tv);
+  Ck(got_number == number_kind, row, "number read", "a number is read exactly from the settings of a number type");
+  Ck(got_text == !number_kind, row, "text read", "a text is read exactly from the settings of the text type");
+  if (!got_number) Ck(dv == -5, row, "number kept", "a refused number read leaves the output alone");
+  if (!got_text) Ck(tv == "keep", row, "text kept", "a refused text read leaves the output alone");
+  if (number_kind) Ck(probe.Str(s.name).empty(), row, "str of number", "the short text reader gives empty for a number setting");
+  else Ck(probe.Num(s.name) == 0, row, "num of text", "the short number reader gives 0 for a text setting");
 }
 
 // The text rules called on their own: an accepted text is written to the output argument whatever it held before, and a refused one is reported by the return value.
@@ -126,6 +144,21 @@ inline void CheckPersistence(const char* row) {
   sv::Store fresh(false);
   fresh.LoadDrawing(text);
   Ck(Shown(fresh, s) == s.reload_fresh, row, "fresh", "a fresh store shows " + Shown(fresh, s) + " after loading, expected " + s.reload_fresh);
+  // The loader counts the lines it applies: a line without an equals sign, an unknown name, a session setting, a read-only setting and a refused value are skipped.
+  {
+    sv::Store loader(false);
+    std::string refused;
+    for (const SetCase& c : s.sets)
+      if (refused.empty() && std::string(c.group) == "c3" && c.via == 0 && c.result != 0) refused = c.input;
+    const bool applies = s.saved && !s.ro;
+    std::string load_text = "junk without an equals sign\nNOSUCHSETTING37=1\n";
+    if (!s.ro) load_text += std::string(s.name) + "=" + s.seed_after + "\n";
+    else if (s.saved) load_text += std::string(s.save_line) + "\n";
+    if (!s.ro && !refused.empty() && s.saved) load_text += std::string(s.name) + "=" + refused + "\n";
+    const int applied = loader.LoadDrawing(load_text);
+    Ck(applied == (applies ? 1 : 0), row, "applied", "the loader applied " + std::to_string(applied) + " lines, expected " + (applies ? "1" : "0"));
+    Ck(Shown(loader, s) == (applies ? s.seed_after : s.default_imperial), row, "loaded", "after the load the value is " + Shown(loader, s));
+  }
   sv::Store kept(false);
   Seed(kept, s);
   kept.LoadDrawing("");
