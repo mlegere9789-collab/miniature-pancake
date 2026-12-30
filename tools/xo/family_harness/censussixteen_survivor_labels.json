@@ -345,15 +345,6 @@
   "gate": "grid",
   "file": "dino8-kernel/src/sq15_bim_layout.cpp",
   "line": 15,
-  "operator": "literal-float",
-  "mutation": "1.0 -> 0.0",
-  "label": "equivalent",
-  "reason": "Snap: for q below 1 the result n = ceil(...) is 1 or 0 panels either way (no interior line); the exact-equality case |q - r| = 1e-9 max(1, |q|) is a single double"
- },
- {
-  "gate": "grid",
-  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
-  "line": 15,
   "operator": "unary-minus",
   "mutation": "insert unary minus before 1.0",
   "label": "equivalent",
@@ -367,6 +358,15 @@
   "mutation": "<= -> <",
   "label": "outside the claim",
   "reason": "needs |q - r| equal to 1e-9 times max(1, q) exactly, a single double"
+ },
+ {
+  "gate": "grid",
+  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+  "line": 15,
+  "operator": "literal-float",
+  "mutation": "1.0 -> 0.0",
+  "label": "equivalent",
+  "reason": "Snap: for q below 1 the result n = ceil(...) is 1 or 0 panels either way (no interior line); the exact-equality case |q - r| = 1e-9 max(1, |q|) is a single double"
  },
  {
   "gate": "grid",
@@ -390,6 +390,15 @@
   "gate": "grid",
   "file": "dino8-kernel/src/sq15_bim_layout.cpp",
   "line": 43,
+  "operator": "literal-int",
+  "mutation": "1 -> 0",
+  "label": "equivalent",
+  "reason": "CurtainGridLines: the integer range of the loop is a superset of the needed k (k0 - 1 and kmax + 1 give positions outside (0, length)); changing these by one or the sign of the added term only widens or narrows the part that is outside (0, length) and filtered out by the next line"
+ },
+ {
+  "gate": "grid",
+  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+  "line": 43,
   "operator": "arith",
   "mutation": "- -> +",
   "label": "equivalent",
@@ -401,15 +410,6 @@
   "line": 43,
   "operator": "literal-int",
   "mutation": "1 -> 2",
-  "label": "equivalent",
-  "reason": "CurtainGridLines: the integer range of the loop is a superset of the needed k (k0 - 1 and kmax + 1 give positions outside (0, length)); changing these by one or the sign of the added term only widens or narrows the part that is outside (0, length) and filtered out by the next line"
- },
- {
-  "gate": "grid",
-  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
-  "line": 43,
-  "operator": "literal-int",
-  "mutation": "1 -> 0",
   "label": "equivalent",
   "reason": "CurtainGridLines: the integer range of the loop is a superset of the needed k (k0 - 1 and kmax + 1 give positions outside (0, length)); changing these by one or the sign of the added term only widens or narrows the part that is outside (0, length) and filtered out by the next line"
  },
@@ -448,95 +448,5 @@
   "mutation": "loop bound: last iteration dropped (i + 1 <= n)",
   "label": "equivalent",
   "reason": "CurtainGridLines: the last iteration k = kmax = floor((length - ref) / d) + 1 lies beyond the length and is filtered out by the position test"
- },
- {
-  "gate": "minspace",
-  "file": "dino8-kernel/include/dino8/kernel/sq28_bim_modify.h",
-  "line": 242,
-  "operator": "relational",
-  "mutation": "> -> >=",
-  "label": "equivalent",
-  "reason": "CurtainGridMinSpacing: a spacing of exactly 0 gives an infinite quotient, which CurtainGridLines then refuses as well"
- },
- {
-  "gate": "minspace",
-  "file": "dino8-kernel/include/dino8/kernel/sq28_bim_modify.h",
-  "line": 249,
-  "operator": "literal-float",
-  "mutation": "1.0 -> 0.0",
-  "label": "equivalent",
-  "reason": "CurtainGridMinSpacing: the snap tolerance is only meaningful for q above 1; for q at most 1 the panel count is 1 whether or not q is snapped (n = max(1, floor(q)))"
- },
- {
-  "gate": "minspace",
-  "file": "dino8-kernel/include/dino8/kernel/sq28_bim_modify.h",
-  "line": 249,
-  "operator": "unary-minus",
-  "mutation": "insert unary minus before 1.0",
-  "label": "equivalent",
-  "reason": "CurtainGridMinSpacing: the snap tolerance is only meaningful for q above 1; for q at most 1 the panel count is 1 whether or not q is snapped (n = max(1, floor(q)))"
- },
- {
-  "gate": "minspace",
-  "file": "dino8-kernel/include/dino8/kernel/sq28_bim_modify.h",
-  "line": 249,
-  "operator": "literal-float",
-  "mutation": "1.0 -> 2.0",
-  "label": "equivalent",
-  "reason": "CurtainGridMinSpacing: the snap tolerance is only meaningful for q above 1; for q at most 1 the panel count is 1 whether or not q is snapped (n = max(1, floor(q)))"
- },
- {
-  "gate": "minspace",
-  "file": "dino8-kernel/include/dino8/kernel/sq28_bim_modify.h",
-  "line": 249,
-  "operator": "literal-float",
-  "mutation": "1.0 -> 2.0",
-  "label": "equivalent",
-  "reason": "CurtainGridMinSpacing: the snap tolerance is only meaningful for q above 1; for q at most 1 the panel count is 1 whether or not q is snapped (n = max(1, floor(q)))"
- },
- {
-  "gate": "minspace",
-  "file": "dino8-kernel/include/dino8/kernel/sq28_bim_modify.h",
-  "line": 249,
-  "operator": "unary-minus",
-  "mutation": "insert unary minus before 1.0",
-  "label": "equivalent",
-  "reason": "CurtainGridMinSpacing: the snap tolerance is only meaningful for q above 1; for q at most 1 the panel count is 1 whether or not q is snapped (n = max(1, floor(q)))"
- },
- {
-  "gate": "minspace",
-  "file": "dino8-kernel/include/dino8/kernel/sq28_bim_modify.h",
-  "line": 249,
-  "operator": "relational",
-  "mutation": "> -> >=",
-  "label": "equivalent",
-  "reason": "CurtainGridMinSpacing: the snap tolerance is only meaningful for q above 1; for q at most 1 the panel count is 1 whether or not q is snapped (n = max(1, floor(q)))"
- },
- {
-  "gate": "minspace",
-  "file": "dino8-kernel/include/dino8/kernel/sq28_bim_modify.h",
-  "line": 249,
-  "operator": "relational",
-  "mutation": "<= -> <",
-  "label": "outside the claim",
-  "reason": "needs |q - round(q)| equal to 1e-9 times max(1, q) exactly, a single double"
- },
- {
-  "gate": "minspace",
-  "file": "dino8-kernel/include/dino8/kernel/sq28_bim_modify.h",
-  "line": 251,
-  "operator": "relational",
-  "mutation": "< -> <=",
-  "label": "equivalent",
-  "reason": "CurtainGridMinSpacing: n < 2 and n <= 1 and n < 1 all give the value 1.0 for n = 1 and for n = 0, the same panel count"
- },
- {
-  "gate": "minspace",
-  "file": "dino8-kernel/include/dino8/kernel/sq28_bim_modify.h",
-  "line": 251,
-  "operator": "literal-float",
-  "mutation": "1.0 -> 2.0",
-  "label": "equivalent",
-  "reason": "CurtainGridMinSpacing: n < 2 and n <= 1 and n < 1 all give the value 1.0 for n = 1 and for n = 0, the same panel count"
  }
 ]
