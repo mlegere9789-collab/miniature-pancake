@@ -1,0 +1,650 @@
+[
+ {
+  "id": "D8-AUTOCAD-CENSUS-0644",
+  "split_id": "D8-AUTOCAD-SPLITB-9001",
+  "test": "extra::FamCensusThirtySixCddr",
+  "program": "autocad",
+  "op": "the cddr function",
+  "statement": "Dino 8's script runtime provides the cddr function over its list values: it returns the list after its first two items for any list (the empty list and a missing item give nil, nested lists are returned whole), refuses an argument that is not a list with a bad-argument-type message and refuses a wrong number of arguments with a too-few or too-many message.",
+  "corpus": "fam_censusthirtysix_tests.cpp: lists of 0 to 6 items, nil, atoms and argument counts through the script runtime",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "texts, whole numbers, truth values and messages compared exactly; real values within 1e-9 relative (a 0.1 percent error in a formula term fails)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "returns the item or sublist defined by the car/cdr path for lists of 0 to 6 items with number, text and nested-list items"
+   },
+   {
+    "id": "c2",
+    "text": "gives nil when the path runs past the end of a list (and for nil itself)"
+   },
+   {
+    "id": "c3",
+    "text": "an argument that is a number, text or symbol, or whose path meets a non-list, is refused with a bad argument type message"
+   },
+   {
+    "id": "c4",
+    "text": "no argument and more than one argument are refused with a too few or too many message; a five-item list of lists still works"
+   }
+  ],
+  "rest": "the exact printed form of dotted pairs, performance on long lists and the vendor program's own results",
+  "notes": "P2 census36 2026-12-30: test extra::FamCensusThirtySixCddr in dino8-kernel/tests/extra/fam_censusthirtysix_tests.cpp, script tables from tools/xo/family_harness/gen_censusthirtysix.py (oracle: that generator alone, closed-form mathematics and plain definitions); clauses c1, c2, c3, c4 all asserted; narrowed as in the statement, remainder in open row D8-AUTOCAD-SPLITB-9001"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0645",
+  "split_id": "D8-AUTOCAD-SPLITB-9002",
+  "test": "extra::FamCensusThirtySixCaar",
+  "program": "autocad",
+  "op": "the caar function",
+  "statement": "Dino 8's script runtime provides the caar function over its list values: it returns the first item of the first item for any list (the empty list and a missing item give nil, nested lists are returned whole), refuses an argument that is not a list with a bad-argument-type message and refuses a wrong number of arguments with a too-few or too-many message.",
+  "corpus": "fam_censusthirtysix_tests.cpp: lists of 0 to 6 items, nil, atoms and argument counts through the script runtime",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "texts, whole numbers, truth values and messages compared exactly; real values within 1e-9 relative (a 0.1 percent error in a formula term fails)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "returns the item or sublist defined by the car/cdr path for lists of 0 to 6 items with number, text and nested-list items"
+   },
+   {
+    "id": "c2",
+    "text": "gives nil when the path runs past the end of a list (and for nil itself)"
+   },
+   {
+    "id": "c3",
+    "text": "an argument that is a number, text or symbol, or whose path meets a non-list, is refused with a bad argument type message"
+   },
+   {
+    "id": "c4",
+    "text": "no argument and more than one argument are refused with a too few or too many message; a five-item list of lists still works"
+   }
+  ],
+  "rest": "the exact printed form of dotted pairs, performance on long lists and the vendor program's own results",
+  "notes": "P2 census36 2026-12-30: test extra::FamCensusThirtySixCaar in dino8-kernel/tests/extra/fam_censusthirtysix_tests.cpp, script tables from tools/xo/family_harness/gen_censusthirtysix.py (oracle: that generator alone, closed-form mathematics and plain definitions); clauses c1, c2, c3, c4 all asserted; narrowed as in the statement, remainder in open row D8-AUTOCAD-SPLITB-9002"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0646",
+  "split_id": "D8-AUTOCAD-SPLITB-9003",
+  "test": "extra::FamCensusThirtySixCdar",
+  "program": "autocad",
+  "op": "the cdar function",
+  "statement": "Dino 8's script runtime provides the cdar function over its list values: it returns the rest of the first item for any list (the empty list and a missing item give nil, nested lists are returned whole), refuses an argument that is not a list with a bad-argument-type message and refuses a wrong number of arguments with a too-few or too-many message.",
+  "corpus": "fam_censusthirtysix_tests.cpp: lists of 0 to 6 items, nil, atoms and argument counts through the script runtime",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "texts, whole numbers, truth values and messages compared exactly; real values within 1e-9 relative (a 0.1 percent error in a formula term fails)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "returns the item or sublist defined by the car/cdr path for lists of 0 to 6 items with number, text and nested-list items"
+   },
+   {
+    "id": "c2",
+    "text": "gives nil when the path runs past the end of a list (and for nil itself)"
+   },
+   {
+    "id": "c3",
+    "text": "an argument that is a number, text or symbol, or whose path meets a non-list, is refused with a bad argument type message"
+   },
+   {
+    "id": "c4",
+    "text": "no argument and more than one argument are refused with a too few or too many message; a five-item list of lists still works"
+   }
+  ],
+  "rest": "the exact printed form of dotted pairs, performance on long lists and the vendor program's own results",
+  "notes": "P2 census36 2026-12-30: test extra::FamCensusThirtySixCdar in dino8-kernel/tests/extra/fam_censusthirtysix_tests.cpp, script tables from tools/xo/family_harness/gen_censusthirtysix.py (oracle: that generator alone, closed-form mathematics and plain definitions); clauses c1, c2, c3, c4 all asserted; narrowed as in the statement, remainder in open row D8-AUTOCAD-SPLITB-9003"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0647",
+  "split_id": "D8-AUTOCAD-SPLITB-9004",
+  "test": "extra::FamCensusThirtySixCadar",
+  "program": "autocad",
+  "op": "the cadar function",
+  "statement": "Dino 8's script runtime provides the cadar function over its list values: it returns the second item of the first item for any list (the empty list and a missing item give nil, nested lists are returned whole), refuses an argument that is not a list with a bad-argument-type message and refuses a wrong number of arguments with a too-few or too-many message.",
+  "corpus": "fam_censusthirtysix_tests.cpp: lists of 0 to 6 items, nil, atoms and argument counts through the script runtime",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "texts, whole numbers, truth values and messages compared exactly; real values within 1e-9 relative (a 0.1 percent error in a formula term fails)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "returns the item or sublist defined by the car/cdr path for lists of 0 to 6 items with number, text and nested-list items"
+   },
+   {
+    "id": "c2",
+    "text": "gives nil when the path runs past the end of a list (and for nil itself)"
+   },
+   {
+    "id": "c3",
+    "text": "an argument that is a number, text or symbol, or whose path meets a non-list, is refused with a bad argument type message"
+   },
+   {
+    "id": "c4",
+    "text": "no argument and more than one argument are refused with a too few or too many message; a five-item list of lists still works"
+   }
+  ],
+  "rest": "the exact printed form of dotted pairs, performance on long lists and the vendor program's own results",
+  "notes": "P2 census36 2026-12-30: test extra::FamCensusThirtySixCadar in dino8-kernel/tests/extra/fam_censusthirtysix_tests.cpp, script tables from tools/xo/family_harness/gen_censusthirtysix.py (oracle: that generator alone, closed-form mathematics and plain definitions); clauses c1, c2, c3, c4 all asserted; narrowed as in the statement, remainder in open row D8-AUTOCAD-SPLITB-9004"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0648",
+  "split_id": "D8-AUTOCAD-SPLITB-9005",
+  "test": "extra::FamCensusThirtySixCadddr",
+  "program": "autocad",
+  "op": "the cadddr function",
+  "statement": "Dino 8's script runtime provides the cadddr function over its list values: it returns the fourth item of the list for any list (the empty list and a missing item give nil, nested lists are returned whole), refuses an argument that is not a list with a bad-argument-type message and refuses a wrong number of arguments with a too-few or too-many message.",
+  "corpus": "fam_censusthirtysix_tests.cpp: lists of 0 to 6 items, nil, atoms and argument counts through the script runtime",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "texts, whole numbers, truth values and messages compared exactly; real values within 1e-9 relative (a 0.1 percent error in a formula term fails)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "returns the item or sublist defined by the car/cdr path for lists of 0 to 6 items with number, text and nested-list items"
+   },
+   {
+    "id": "c2",
+    "text": "gives nil when the path runs past the end of a list (and for nil itself)"
+   },
+   {
+    "id": "c3",
+    "text": "an argument that is a number, text or symbol, or whose path meets a non-list, is refused with a bad argument type message"
+   },
+   {
+    "id": "c4",
+    "text": "no argument and more than one argument are refused with a too few or too many message; a five-item list of lists still works"
+   }
+  ],
+  "rest": "the exact printed form of dotted pairs, performance on long lists and the vendor program's own results",
+  "notes": "P2 census36 2026-12-30: test extra::FamCensusThirtySixCadddr in dino8-kernel/tests/extra/fam_censusthirtysix_tests.cpp, script tables from tools/xo/family_harness/gen_censusthirtysix.py (oracle: that generator alone, closed-form mathematics and plain definitions); clauses c1, c2, c3, c4 all asserted; narrowed as in the statement, remainder in open row D8-AUTOCAD-SPLITB-9005"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0643",
+  "split_id": "D8-AUTOCAD-SPLITB-9006",
+  "test": "extra::FamCensusThirtySixPlusp",
+  "program": "autocad",
+  "op": "the plusp function",
+  "statement": "Dino 8's script runtime provides the plusp function: it returns T for a whole or real number greater than zero and nil for zero (either sign) and every negative number, refuses a value that is not a number (text, list, symbol, nil) with a bad-argument-type message and refuses a wrong number of arguments.",
+  "corpus": "fam_censusthirtysix_tests.cpp: 11 positive numbers, 10 non-positive numbers, 5 refused values, 3 argument counts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts, whole numbers, truth values and messages compared exactly; real values within 1e-9 relative (a 0.1 percent error in a formula term fails)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "T exactly for numbers above zero (integers and reals, very small values on both sides of zero), nil for 0, 0.0, -0.0 and negatives"
+   },
+   {
+    "id": "c2",
+    "text": "text, a list, nil and symbols are refused with a bad argument type message"
+   },
+   {
+    "id": "c3",
+    "text": "no argument and two arguments are refused with a too few or too many message"
+   }
+  ],
+  "rest": "the vendor program's behaviour for this name, which is not part of its documented function set",
+  "notes": "P2 census36 2026-12-30: test extra::FamCensusThirtySixPlusp in dino8-kernel/tests/extra/fam_censusthirtysix_tests.cpp, script tables from tools/xo/family_harness/gen_censusthirtysix.py (oracle: that generator alone, closed-form mathematics and plain definitions); clauses c1, c2, c3 all asserted; narrowed as in the statement, remainder in open row D8-AUTOCAD-SPLITB-9006"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0684",
+  "split_id": "D8-AUTOCAD-SPLITB-9007",
+  "test": "extra::FamCensusThirtySixDieselStrlen",
+  "program": "autocad",
+  "op": "the DIESEL function strlen",
+  "statement": "Dino 8's status-line expression evaluator provides a strlen function: $(strlen,text) is the number of characters of its argument text (a quoted argument loses its quotes and keeps commas, blanks count), arguments are evaluated first, the name is read in any letter case, a wrong number of arguments gives the error text $? and marks the result as failed.",
+  "corpus": "fam_censusthirtysix_tests.cpp: 25 random texts, 5 fixed texts, quoted, nested, case and error forms",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts, whole numbers, truth values and messages compared exactly; real values within 1e-9 relative (a 0.1 percent error in a formula term fails)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the length in characters of random texts, blanks included, with quoted, empty, nested and surrounding text"
+   }
+  ],
+  "rest": "the status line's own error marker format, counting of non-ASCII characters and the vendor program's results",
+  "notes": "P2 census36 2026-12-30: test extra::FamCensusThirtySixDieselStrlen in dino8-kernel/tests/extra/fam_censusthirtysix_tests.cpp, script tables from tools/xo/family_harness/gen_censusthirtysix.py (oracle: that generator alone, closed-form mathematics and plain definitions); clauses c1 all asserted; narrowed as in the statement, remainder in open row D8-AUTOCAD-SPLITB-9007"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0685",
+  "split_id": "D8-AUTOCAD-SPLITB-9008",
+  "test": "extra::FamCensusThirtySixDieselUpper",
+  "program": "autocad",
+  "op": "the DIESEL function upper",
+  "statement": "Dino 8's status-line expression evaluator provides an upper function: $(upper,text) is its argument text with every ASCII letter in upper case and every other character unchanged, quoted text loses its quotes, arguments are evaluated first, the name is read in any letter case and a wrong number of arguments gives $?.",
+  "corpus": "fam_censusthirtysix_tests.cpp: 15 random texts, 7 fixed texts, quoted, nested, case and error forms",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts, whole numbers, truth values and messages compared exactly; real values within 1e-9 relative (a 0.1 percent error in a formula term fails)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "random mixed texts, digits, punctuation, quoted and nested forms, name case, and error forms"
+   }
+  ],
+  "rest": "upper-casing of non-ASCII letters and the vendor program's results",
+  "notes": "P2 census36 2026-12-30: test extra::FamCensusThirtySixDieselUpper in dino8-kernel/tests/extra/fam_censusthirtysix_tests.cpp, script tables from tools/xo/family_harness/gen_censusthirtysix.py (oracle: that generator alone, closed-form mathematics and plain definitions); clauses c1 all asserted; narrowed as in the statement, remainder in open row D8-AUTOCAD-SPLITB-9008"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0691",
+  "split_id": "D8-AUTOCAD-SPLITB-9009",
+  "test": "extra::FamCensusThirtySixDieselEq",
+  "program": "autocad",
+  "op": "the DIESEL function eq",
+  "statement": "Dino 8's status-line expression evaluator provides an eq function: $(eq,a,b) is 1 when the two argument texts (after evaluation and removal of enclosing quotes) are identical character for character, and 0 otherwise (letter case, blanks and number spelling matter); a wrong number of arguments gives $?.",
+  "corpus": "fam_censusthirtysix_tests.cpp: 13 text pairs and 10 quoted, nested, case and error forms",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts, whole numbers, truth values and messages compared exactly; real values within 1e-9 relative (a 0.1 percent error in a formula term fails)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "identical and different pairs: case, length, blanks, number spelling (1 and 1.0), empty texts, quoted, nested and error forms"
+   }
+  ],
+  "rest": "numeric comparison of differently spelled numbers and the vendor program's results",
+  "notes": "P2 census36 2026-12-30: test extra::FamCensusThirtySixDieselEq in dino8-kernel/tests/extra/fam_censusthirtysix_tests.cpp, script tables from tools/xo/family_harness/gen_censusthirtysix.py (oracle: that generator alone, closed-form mathematics and plain definitions); clauses c1 all asserted; narrowed as in the statement, remainder in open row D8-AUTOCAD-SPLITB-9009"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0689",
+  "split_id": "D8-AUTOCAD-SPLITB-9010",
+  "test": "extra::FamCensusThirtySixDieselXor",
+  "program": "autocad",
+  "op": "the DIESEL function xor",
+  "statement": "Dino 8's status-line expression evaluator provides an xor function: $(xor,a,b,...) with two to nine numeric arguments is the bitwise exclusive or of their whole parts (a real is cut towards zero), written as a plain whole number; one argument, ten arguments and a non-number give $?; the sibling functions and and or follow the same argument rules and are checked in the same table.",
+  "corpus": "fam_censusthirtysix_tests.cpp: 42 random calls, 8 pairs x 3 functions, 5 refusals per function",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts, whole numbers, truth values and messages compared exactly; real values within 1e-9 relative (a 0.1 percent error in a formula term fails)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "random 2 to 9 argument calls for xor, and, or against the Python bit operators, reals cut towards zero, negative numbers, and the argument-count and non-number refusals"
+   }
+  ],
+  "rest": "the vendor program's results",
+  "notes": "P2 census36 2026-12-30: test extra::FamCensusThirtySixDieselXor in dino8-kernel/tests/extra/fam_censusthirtysix_tests.cpp, script tables from tools/xo/family_harness/gen_censusthirtysix.py (oracle: that generator alone, closed-form mathematics and plain definitions); clauses c1 all asserted; narrowed as in the statement, remainder in open row D8-AUTOCAD-SPLITB-9010"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0690",
+  "split_id": "D8-AUTOCAD-SPLITB-9011",
+  "test": "extra::FamCensusThirtySixDieselFix",
+  "program": "autocad",
+  "op": "the DIESEL function fix",
+  "statement": "Dino 8's status-line expression evaluator provides a fix function: $(fix,x) is the whole part of the number x (cut towards zero, so -2.7 gives -2 and -0.5 gives 0), written as a plain whole number; quoted numbers are read, a non-number, an empty argument and a wrong number of arguments give $?.",
+  "corpus": "fam_censusthirtysix_tests.cpp: 18 random reals, 14 fixed values, quoted, nested and refusal forms",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts, whole numbers, truth values and messages compared exactly; real values within 1e-9 relative (a 0.1 percent error in a formula term fails)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "random reals between -1000 and 1000, fixed edge values, quoted and nested forms and refusals"
+   }
+  ],
+  "rest": "numbers beyond 1e15 and the vendor program's results",
+  "notes": "P2 census36 2026-12-30: test extra::FamCensusThirtySixDieselFix in dino8-kernel/tests/extra/fam_censusthirtysix_tests.cpp, script tables from tools/xo/family_harness/gen_censusthirtysix.py (oracle: that generator alone, closed-form mathematics and plain definitions); clauses c1 all asserted; narrowed as in the statement, remainder in open row D8-AUTOCAD-SPLITB-9011"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0683",
+  "split_id": "D8-AUTOCAD-SPLITB-9012",
+  "test": "extra::FamCensusThirtySixDieselEval",
+  "program": "autocad",
+  "op": "the DIESEL function eval",
+  "statement": "Dino 8's status-line expression evaluator provides an eval function: $(eval,text) evaluates its argument and then evaluates the resulting text again as an expression (so a variable holding the text $(*,6,7) gives 42 where the plain variable gives the text itself), plain text evaluates to itself, and a wrong number of arguments or a failing argument gives $?.",
+  "corpus": "fam_censusthirtysix_tests.cpp: 12 evaluation forms",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts, whole numbers, truth values and messages compared exactly; real values within 1e-9 relative (a 0.1 percent error in a formula term fails)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "second evaluation of a variable that holds an expression, plain text, quoted expression, surrounding text, name case and refusals"
+   }
+  ],
+  "rest": "the vendor program's results and the nesting depth limit",
+  "notes": "P2 census36 2026-12-30: test extra::FamCensusThirtySixDieselEval in dino8-kernel/tests/extra/fam_censusthirtysix_tests.cpp, script tables from tools/xo/family_harness/gen_censusthirtysix.py (oracle: that generator alone, closed-form mathematics and plain definitions); clauses c1 all asserted; narrowed as in the statement, remainder in open row D8-AUTOCAD-SPLITB-9012"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0692",
+  "split_id": "D8-AUTOCAD-SPLITB-9013",
+  "test": "extra::FamCensusThirtySixApiApplication",
+  "program": "autocad",
+  "op": "the application automation object",
+  "statement": "Dino 8's automation layer (the vla- functions) provides an application object: vlax-get-acad-object returns an object value whose Name is Dino 8 and whose ActiveDocument is the same document object every time; the name can be read with get-property in any letter case, an unknown property, a write to Name or ActiveDocument, a non-object argument and wrong argument counts are refused with a message.",
+  "corpus": "fam_censusthirtysix_tests.cpp: 7 steps for existence and 11 refusals",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "texts, whole numbers, truth values and messages compared exactly; real values within 1e-9 relative (a 0.1 percent error in a formula term fails)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the object exists, has the name and the active document"
+   },
+   {
+    "id": "c2",
+    "text": "unknown properties, writes, methods and wrong argument counts are refused with a message"
+   }
+  ],
+  "rest": "the application's other properties and methods (preferences, menus, window state, version, save and quit) and the vendor program's results",
+  "notes": "P2 census36 2026-12-30: test extra::FamCensusThirtySixApiApplication in dino8-kernel/tests/extra/fam_censusthirtysix_tests.cpp, script tables from tools/xo/family_harness/gen_censusthirtysix.py (oracle: that generator alone, closed-form mathematics and plain definitions); clauses c1, c2 all asserted; narrowed as in the statement, remainder in open row D8-AUTOCAD-SPLITB-9013"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0694",
+  "split_id": "D8-AUTOCAD-SPLITB-9014",
+  "test": "extra::FamCensusThirtySixApiDocument",
+  "program": "autocad",
+  "op": "the document automation object",
+  "statement": "Dino 8's automation layer (the vla- functions) provides a document object: it is reached as the application's ActiveDocument, gives its ModelSpace collection (the same one on each call) and the Application it belongs to, counts the objects of the model space, and refuses an unknown property, a write to ModelSpace, any method (it has none yet) and a non-object argument with a message.",
+  "corpus": "fam_censusthirtysix_tests.cpp: 12 steps",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "texts, whole numbers, truth values and messages compared exactly; real values within 1e-9 relative (a 0.1 percent error in a formula term fails)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the document gives its model space and application"
+   }
+  ],
+  "rest": "the document's other members (name, path, save, layers, blocks, selection sets, undo) and the vendor program's results",
+  "notes": "P2 census36 2026-12-30: test extra::FamCensusThirtySixApiDocument in dino8-kernel/tests/extra/fam_censusthirtysix_tests.cpp, script tables from tools/xo/family_harness/gen_censusthirtysix.py (oracle: that generator alone, closed-form mathematics and plain definitions); clauses c1 all asserted; narrowed as in the statement, remainder in open row D8-AUTOCAD-SPLITB-9014"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0695",
+  "split_id": "D8-AUTOCAD-SPLITB-9015",
+  "test": "extra::FamCensusThirtySixApiModelSpace",
+  "program": "autocad",
+  "op": "the model space collection object",
+  "statement": "Dino 8's automation layer (the vla- functions) provides a model-space collection: Count is the number of objects added and not deleted, Item(i) gives the i-th object in creation order and refuses a negative, too large, non-whole or non-number index with an invalid-index message, deleting an object lowers Count and shifts the later items, Name is *Model_Space, Count and Name cannot be written, the Add methods refuse a wrong number of arguments and leave Count unchanged, and unknown methods and properties are refused.",
+  "corpus": "fam_censusthirtysix_tests.cpp: 9 additions, 8 invalid indexes, 3 deletions, 9 argument-count refusals",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "texts, whole numbers, truth values and messages compared exactly; real values within 1e-9 relative (a 0.1 percent error in a formula term fails)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "Count and Item after 9 mixed additions"
+   },
+   {
+    "id": "c2",
+    "text": "invalid indexes and read-only properties are refused with a message"
+   },
+   {
+    "id": "c3",
+    "text": "deleting objects lowers the count and shifts the items"
+   },
+   {
+    "id": "c4",
+    "text": "wrong argument counts of the Add methods and unknown methods are refused; every Add method works"
+   }
+  ],
+  "rest": "paper space, layouts, block insertion, enumeration by name and the vendor program's results",
+  "notes": "P2 census36 2026-12-30: test extra::FamCensusThirtySixApiModelSpace in dino8-kernel/tests/extra/fam_censusthirtysix_tests.cpp, script tables from tools/xo/family_harness/gen_censusthirtysix.py (oracle: that generator alone, closed-form mathematics and plain definitions); clauses c1, c2, c3, c4 all asserted; narrowed as in the statement, remainder in open row D8-AUTOCAD-SPLITB-9015"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0788",
+  "split_id": "D8-AUTOCAD-SPLITB-9016",
+  "test": "extra::FamCensusThirtySixApiLine",
+  "program": "autocad",
+  "op": "the line automation object",
+  "statement": "Dino 8's automation layer (the vla- functions) provides a line object made by AddLine: StartPoint and EndPoint read back what was given, Length is the 3D distance, Angle the direction of the XY difference in radians in the range 0 up to 2 pi, Delta the coordinate difference, StartPoint and EndPoint can be written (a two-number point gets z 0) and update the derived values, Length, Angle and Delta are read-only, points that are not two or three numbers are refused, unrelated properties and methods are refused.",
+  "corpus": "fam_censusthirtysix_tests.cpp: 19 lines, 5 put sequences, 22 refusals",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "texts, whole numbers, truth values and messages compared exactly; real values within 1e-9 relative (a 0.1 percent error in a formula term fails)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "geometry of 19 lines (all quadrants, axes, zero length)"
+   },
+   {
+    "id": "c2",
+    "text": "writing the end points updates length, angle and delta"
+   },
+   {
+    "id": "c3",
+    "text": "read-only properties, bad points and unknown members are refused and change nothing"
+   }
+  ],
+  "rest": "line thickness, linetype, normal, intersections and offsets, and the vendor program's results",
+  "notes": "P2 census36 2026-12-30: test extra::FamCensusThirtySixApiLine in dino8-kernel/tests/extra/fam_censusthirtysix_tests.cpp, script tables from tools/xo/family_harness/gen_censusthirtysix.py (oracle: that generator alone, closed-form mathematics and plain definitions); clauses c1, c2, c3 all asserted; narrowed as in the statement, remainder in open row D8-AUTOCAD-SPLITB-9016"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0771",
+  "split_id": "D8-AUTOCAD-SPLITB-9017",
+  "test": "extra::FamCensusThirtySixApiCircle",
+  "program": "autocad",
+  "op": "the circle automation object",
+  "statement": "Dino 8's automation layer (the vla- functions) provides a circle object made by AddCircle: Center, Radius, Diameter (twice the radius), Circumference (2 pi r) and Area (pi r squared) agree for 15 circles, Radius, Diameter and Center can be written (Diameter sets the radius to half) and update the derived values, Area and Circumference are read-only, a non-number radius or diameter and bad points are refused, arc-only and line-only properties are refused.",
+  "corpus": "fam_censusthirtysix_tests.cpp: 15 circles, 6 put sequences, 28 refusals",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "texts, whole numbers, truth values and messages compared exactly; real values within 1e-9 relative (a 0.1 percent error in a formula term fails)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "values of 15 circles"
+   },
+   {
+    "id": "c2",
+    "text": "writing radius, diameter and centre updates the derived values"
+   },
+   {
+    "id": "c3",
+    "text": "read-only, wrong-type and unknown members are refused and change nothing"
+   }
+  ],
+  "rest": "negative or zero radius handling, normal, thickness, offsets and the vendor program's results",
+  "notes": "P2 census36 2026-12-30: test extra::FamCensusThirtySixApiCircle in dino8-kernel/tests/extra/fam_censusthirtysix_tests.cpp, script tables from tools/xo/family_harness/gen_censusthirtysix.py (oracle: that generator alone, closed-form mathematics and plain definitions); clauses c1, c2, c3 all asserted; narrowed as in the statement, remainder in open row D8-AUTOCAD-SPLITB-9017"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0767",
+  "split_id": "D8-AUTOCAD-SPLITB-9018",
+  "test": "extra::FamCensusThirtySixApiArc",
+  "program": "autocad",
+  "op": "the arc automation object",
+  "statement": "Dino 8's automation layer (the vla- functions) provides an arc object made by AddArc with a start angle below its end angle (a sweep of at most 2 pi): Center, Radius, Diameter, StartAngle, EndAngle, TotalAngle (end minus start), ArcLength (r times the sweep), Area (r squared times the sweep over 2) and the StartPoint and EndPoint on the circle agree for 14 arcs, the angles, radius and centre can be written and update the derived values, the end points and derived values are read-only, a non-number angle and bad points are refused.",
+  "corpus": "fam_censusthirtysix_tests.cpp: 14 arcs, 6 put sequences, 28 refusals",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "texts, whole numbers, truth values and messages compared exactly; real values within 1e-9 relative (a 0.1 percent error in a formula term fails)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "values of 14 arcs"
+   },
+   {
+    "id": "c2",
+    "text": "writing angles, radius, diameter and centre updates the derived values"
+   },
+   {
+    "id": "c3",
+    "text": "read-only, wrong-type and unknown members are refused and change nothing"
+   }
+  ],
+  "rest": "arcs whose end angle is below the start angle, angle normalisation, chord and sagitta members and the vendor program's results",
+  "notes": "P2 census36 2026-12-30: test extra::FamCensusThirtySixApiArc in dino8-kernel/tests/extra/fam_censusthirtysix_tests.cpp, script tables from tools/xo/family_harness/gen_censusthirtysix.py (oracle: that generator alone, closed-form mathematics and plain definitions); clauses c1, c2, c3 all asserted; narrowed as in the statement, remainder in open row D8-AUTOCAD-SPLITB-9018"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0798",
+  "split_id": "D8-AUTOCAD-SPLITB-9019",
+  "test": "extra::FamCensusThirtySixApiPoint",
+  "program": "autocad",
+  "op": "the point automation object",
+  "statement": "Dino 8's automation layer (the vla- functions) provides a point object made by AddPoint: Coordinates reads back the three numbers (a two-number point gets z 0) and can be written, points that are not two or three numbers are refused on creation and on writing, and unrelated properties are refused.",
+  "corpus": "fam_censusthirtysix_tests.cpp: 12 points, 16 refusals",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "texts, whole numbers, truth values and messages compared exactly; real values within 1e-9 relative (a 0.1 percent error in a formula term fails)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "coordinates of 12 points, written and read back"
+   },
+   {
+    "id": "c2",
+    "text": "bad points and unknown members are refused and change nothing"
+   }
+  ],
+  "rest": "point display size and style and the vendor program's results",
+  "notes": "P2 census36 2026-12-30: test extra::FamCensusThirtySixApiPoint in dino8-kernel/tests/extra/fam_censusthirtysix_tests.cpp, script tables from tools/xo/family_harness/gen_censusthirtysix.py (oracle: that generator alone, closed-form mathematics and plain definitions); clauses c1, c2 all asserted; narrowed as in the statement, remainder in open row D8-AUTOCAD-SPLITB-9019"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0789",
+  "split_id": "D8-AUTOCAD-SPLITB-9020",
+  "test": "extra::FamCensusThirtySixApiLwPolyline",
+  "program": "autocad",
+  "op": "the lightweight polyline automation object",
+  "statement": "Dino 8's automation layer (the vla- functions) provides a lightweight polyline object made by AddLightWeightPolyline from a flat list of x y values with at least three vertices: Coordinates reads back the list, Closed starts as nil and can be written, Length is the sum of the segments (plus the closing segment when Closed), Area is the shoelace area of the vertex list, Coordinates can be replaced, and a list with fewer than three vertices, an odd number of numbers or a non-number is refused on creation and on replacing.",
+  "corpus": "fam_censusthirtysix_tests.cpp: 12 polygons, 4 replacements, 21 refusals",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "texts, whole numbers, truth values and messages compared exactly; real values within 1e-9 relative (a 0.1 percent error in a formula term fails)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "geometry of 12 polygons, open and closed"
+   },
+   {
+    "id": "c2",
+    "text": "replacing coordinates and the closed flag"
+   },
+   {
+    "id": "c3",
+    "text": "bad lists and read-only members are refused and change nothing"
+   }
+  ],
+  "rest": "bulge arcs, widths, elevation, vertex insertion and removal and the vendor program's results",
+  "notes": "P2 census36 2026-12-30: test extra::FamCensusThirtySixApiLwPolyline in dino8-kernel/tests/extra/fam_censusthirtysix_tests.cpp, script tables from tools/xo/family_harness/gen_censusthirtysix.py (oracle: that generator alone, closed-form mathematics and plain definitions); clauses c1, c2, c3 all asserted; narrowed as in the statement, remainder in open row D8-AUTOCAD-SPLITB-9020"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0781",
+  "split_id": "D8-AUTOCAD-SPLITB-9021",
+  "test": "extra::FamCensusThirtySixApiEllipse",
+  "program": "autocad",
+  "op": "the ellipse automation object",
+  "statement": "Dino 8's automation layer (the vla- functions) provides an ellipse object made by AddEllipse from a centre, a major axis vector and a radius ratio: Center, MajorAxis, MajorRadius (the vector length), MinorRadius (major times ratio), RadiusRatio, Area (pi times the two radii) and the full-ellipse angles 0 and 2 pi are given for 11 ellipses, only Layer and Color can be written and every geometry write is refused with a cannot-be-changed message, bad points and a non-number ratio are refused.",
+  "corpus": "fam_censusthirtysix_tests.cpp: 11 ellipses, 17 refusals",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "texts, whole numbers, truth values and messages compared exactly; real values within 1e-9 relative (a 0.1 percent error in a formula term fails)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "values of 11 ellipses"
+   },
+   {
+    "id": "c2",
+    "text": "layer and colour writes work, geometry writes and unknown members are refused"
+   }
+  ],
+  "rest": "partial ellipses, rotation of the axes by writing and the vendor program's results",
+  "notes": "P2 census36 2026-12-30: test extra::FamCensusThirtySixApiEllipse in dino8-kernel/tests/extra/fam_censusthirtysix_tests.cpp, script tables from tools/xo/family_harness/gen_censusthirtysix.py (oracle: that generator alone, closed-form mathematics and plain definitions); clauses c1, c2 all asserted; narrowed as in the statement, remainder in open row D8-AUTOCAD-SPLITB-9021"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0806",
+  "split_id": "D8-AUTOCAD-SPLITB-9022",
+  "test": "extra::FamCensusThirtySixApiSpline",
+  "program": "autocad",
+  "op": "the spline automation object",
+  "statement": "Dino 8's automation layer (the vla- functions) gives a spline object (reached from an entity name) with Degree, NumberOfControlPoints and ControlPoints read from its data for three splines; only Layer and Color can be written and writes of the degree or the control points are refused with a cannot-be-changed message, and radius or length properties are refused.",
+  "corpus": "fam_censusthirtysix_tests.cpp: 3 splines and 8 steps",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "texts, whole numbers, truth values and messages compared exactly; real values within 1e-9 relative (a 0.1 percent error in a formula term fails)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "degree, count and control points of three splines"
+   },
+   {
+    "id": "c2",
+    "text": "layer write works, geometry writes and unknown members are refused"
+   }
+  ],
+  "rest": "creating splines through the automation layer, fit points, knots, weights and the vendor program's results",
+  "notes": "P2 census36 2026-12-30: test extra::FamCensusThirtySixApiSpline in dino8-kernel/tests/extra/fam_censusthirtysix_tests.cpp, script tables from tools/xo/family_harness/gen_censusthirtysix.py (oracle: that generator alone, closed-form mathematics and plain definitions); clauses c1, c2 all asserted; narrowed as in the statement, remainder in open row D8-AUTOCAD-SPLITB-9022"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0752",
+  "split_id": "D8-AUTOCAD-SPLITB-9023",
+  "test": "extra::FamCensusThirtySixApiObject",
+  "program": "autocad",
+  "op": "the database object base of the automation layer",
+  "statement": "Dino 8's automation layer (the vla- functions) gives every drawing object an ObjectID (a whole number equal to its entity name and distinct for distinct objects), a Handle (read-only text from the drawing data), an identity that survives the round trip object to entity name and back, and Delete or Erase that removes it from the model space; any later use of a deleted object, including deleting it again, is refused with an erased message.",
+  "corpus": "fam_censusthirtysix_tests.cpp: 6 objects and 10 uses of an erased object",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "texts, whole numbers, truth values and messages compared exactly; real values within 1e-9 relative (a 0.1 percent error in a formula term fails)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "ids, handles and round trips of 6 objects of different kinds"
+   },
+   {
+    "id": "c2",
+    "text": "deleted objects refuse every further use"
+   }
+  ],
+  "rest": "object names (class names), extension dictionaries, owner ids and the vendor program's results",
+  "notes": "P2 census36 2026-12-30: test extra::FamCensusThirtySixApiObject in dino8-kernel/tests/extra/fam_censusthirtysix_tests.cpp, script tables from tools/xo/family_harness/gen_censusthirtysix.py (oracle: that generator alone, closed-form mathematics and plain definitions); clauses c1, c2 all asserted; narrowed as in the statement, remainder in open row D8-AUTOCAD-SPLITB-9023"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0753",
+  "split_id": "D8-AUTOCAD-SPLITB-9024",
+  "test": "extra::FamCensusThirtySixApiEntity",
+  "program": "autocad",
+  "op": "the graphical object base of the automation layer",
+  "statement": "Dino 8's automation layer (the vla- functions) gives every graphical object a Layer (text, can be empty), a Color (a whole number, 256 until set) and the methods Copy (a new object with the same data and its own id, the original untouched), Move (translation by the vector between two points), Rotate (turn about a base point in the XY plane, arcs also add the angle) and ScaleEntity (scale about a base point by a positive factor, radii multiply, arc lengths follow); wrong types, a scale factor of zero or less, bad points, wrong argument counts and objects the methods do not support (ellipse, spline) are refused with a message and change nothing.",
+  "corpus": "fam_censusthirtysix_tests.cpp: 6 kinds, copy cases, 5 transform sequences over 5 kinds, 21 refusals",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "texts, whole numbers, truth values and messages compared exactly; real values within 1e-9 relative (a 0.1 percent error in a formula term fails)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "layer and colour of 6 object kinds: default colour, write, read back, wrong types refused"
+   },
+   {
+    "id": "c2",
+    "text": "copy gives an independent object with the same data"
+   },
+   {
+    "id": "c3",
+    "text": "move, rotate and scale of lines, circles, arcs, points and polylines against closed-form coordinates"
+   },
+   {
+    "id": "c4",
+    "text": "unsupported objects, bad factors, bad points and argument counts are refused and change nothing"
+   }
+  ],
+  "rest": "colour by true colour or colour book, linetype scale, lineweight, visibility, mirror, array and offset methods and the vendor program's results",
+  "notes": "P2 census36 2026-12-30: test extra::FamCensusThirtySixApiEntity in dino8-kernel/tests/extra/fam_censusthirtysix_tests.cpp, script tables from tools/xo/family_harness/gen_censusthirtysix.py (oracle: that generator alone, closed-form mathematics and plain definitions); clauses c1, c2, c3, c4 all asserted; narrowed as in the statement, remainder in open row D8-AUTOCAD-SPLITB-9024"
+ }
+]

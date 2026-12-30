@@ -2203,6 +2203,7 @@ struct Builtins {
       return Real(acc);
     };
     t["zerop"] = [](Interp&, List& a) { NeedArgs("zerop", a, 1, 1); return Bool(NeedNum("zerop", a[0]) == 0); };
+    t["plusp"] = [](Interp&, List& a) { NeedArgs("plusp", a, 1, 1); return Bool(NeedNum("plusp", a[0]) > 0); };
     t["minusp"] = [](Interp&, List& a) { NeedArgs("minusp", a, 1, 1); return Bool(NeedNum("minusp", a[0]) < 0); };
     t["numberp"] = [](Interp&, List& a) { NeedArgs("numberp", a, 1, 1); return Bool(IsNum(a[0])); };
     t["null"] = [](Interp&, List& a) { NeedArgs("null", a, 1, 1); return Bool(IsNil(a[0])); };
@@ -2246,6 +2247,8 @@ struct Builtins {
     t["caddr"] = [](Interp&, List& a) { return Cxr("caddr", "add", a); };
     t["cadddr"] = [](Interp&, List& a) { return Cxr("cadddr", "addd", a); };
     t["caar"] = [](Interp&, List& a) { return Cxr("caar", "aa", a); };
+    t["cdar"] = [](Interp&, List& a) { return Cxr("cdar", "da", a); };
+    t["cadar"] = [](Interp&, List& a) { return Cxr("cadar", "ada", a); };
     t["append"] = [](Interp&, List& a) { List l; for (const Value& v : a) for (const Value& x : NeedList("append", v)) l.push_back(x); return MakeList(l); };
     t["reverse"] = [](Interp&, List& a) { NeedArgs("reverse", a, 1, 1); List l = NeedList("reverse", a[0]); std::reverse(l.begin(), l.end()); return MakeList(l); };
     t["length"] = [](Interp&, List& a) { NeedArgs("length", a, 1, 1); return Int(static_cast<long long>(NeedList("length", a[0]).size())); };
