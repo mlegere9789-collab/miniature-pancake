@@ -39,6 +39,7 @@ R = {
     ("cad2d_sq23_mass.h", 147, None): (EQ, "m is the default MassProps at that point, equal to the '{}' that the mutant returns"),
     ("cad2d_sq23_mass.h", 156, None): (EQ, "m is the default MassProps at that point, equal to the '{}' that the mutant returns"),
     ("cad2d_geom.h", 363, None): (EQ, "the angles reach NormDeg from atan2 (-180 to 180 degrees), where fmod by 720 changes nothing, and fmod ignores the sign of its divisor"),
+    ("cad2d_geom.h", 363, "relational"): (EQ, "'d <= 0' differs from 'd < 0' only at d == 0, where the mutant adds 360 and the fold 'd >= 360 gives 0' on the same line returns 0 again, the same result"),
     ("cad2d_geom.h", 370, None): (EQ, "the included angle is only used through std::fabs"),
     ("cad2d_geom.h", 377, None): (OUT, "a bulge of exactly 0 is a straight segment, which the arc function is not asked for (the claim covers non-zero bulges); with 0 both branches give NaN angles"),
     ("cad2d_units_calc.h", 57, None): (EQ, "Gcd is called with a positive remainder and a power of two, so the result is at least 1 and the sign branch never takes the negative side"),
