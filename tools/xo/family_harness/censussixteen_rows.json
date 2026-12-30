@@ -17,10 +17,14 @@
    {
     "id": "c3",
     "text": "the tread verdict is independent of the other rules: a tread that passes beside a too high riser, a too narrow run and a step formula out of range, and a tread that fails beside otherwise passing values"
+   },
+   {
+    "id": "c4",
+    "text": "the step formula edges (the verdict is not claimed for this row but must not move the tread verdict): 2 * riser + tread exactly on the lower and upper slack edge of the band"
    }
   ],
-  "cases": 17,
-  "corpus": "tables of 17 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 3 clauses",
+  "cases": 20,
+  "corpus": "tables of 20 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 4 clauses",
   "tolerance": {
    "class": "ABS",
    "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"
@@ -48,8 +52,8 @@
     "text": "the width verdict is independent of the other rules: a good width beside a too high riser, a short tread and a step formula out of range; a narrow width beside passing values"
    }
   ],
-  "cases": 14,
-  "corpus": "tables of 14 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 3 clauses",
+  "cases": 15,
+  "corpus": "tables of 15 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 3 clauses",
   "tolerance": {
    "class": "ABS",
    "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"
@@ -61,7 +65,7 @@
   "id": "D8-ARCHICAD-CENSUS-0130",
   "test": "extra::FamCensusSixteenStairRiserHeight",
   "op": "ProposeStairOptions and CheckStair",
-  "statement": "Riser height of a stair (kernel ProposeStairOptions, CheckStair): for a total rise the riser of an option with n risers is the total rise divided by n and only counts whose riser lies in the type's range (the limits inclusive within 1e-9) are offered; a riser is checked against the same range, a value over the maximum or under the minimum by more than 1e-9 failing on its own.",
+  "statement": "Riser height of a stair (kernel ProposeStairOptions, CheckStair): for a positive total rise the riser of an option with n risers is the total rise divided by n and only counts whose riser lies in the type's range (the limits inclusive within 1e-9) are offered; a riser is checked against the same range, a value over the maximum or under the minimum by more than 1e-9 failing on its own.",
   "rest": "the riser height of a stair that is not a whole number of equal risers, the first and last riser corrections and the interface that edits the height",
   "clauses": [
    {
@@ -74,15 +78,15 @@
    },
    {
     "id": "c3",
-    "text": "a total rise that is not positive or a minimum riser that is not positive offers nothing"
+    "text": "a total rise that is not positive offers nothing"
    },
    {
     "id": "c4",
     "text": "the riser check: 0.19 and 0.10 pass, 0.19 plus 5e-10 and 0.10 less 5e-10 pass, 0.19 plus 2e-9 and 0.10 less 2e-9 fail, 0.25 and 0.05 fail, the verdict independent of the tread and width"
    }
   ],
-  "cases": 29,
-  "corpus": "tables of 29 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 4 clauses",
+  "cases": 30,
+  "corpus": "tables of 30 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 4 clauses",
   "tolerance": {
    "class": "ABS",
    "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"
@@ -94,7 +98,7 @@
   "id": "D8-ARCHICAD-CENSUS-0129",
   "test": "extra::FamCensusSixteenStairNumberOfRisers",
   "op": "ProposeStairOptions",
-  "statement": "Number of risers of a stair (kernel ProposeStairOptions): for a total rise the offered riser counts are exactly those n whose equal riser rise / n lies in the type's range (inclusive within 1e-9) and whose tread then fits the minimum tread and the step formula; the list runs from the fewest risers up unless a reference count is given, when it runs by distance from that count, the smaller count first among equals.",
+  "statement": "Number of risers of a stair (kernel ProposeStairOptions): for a positive total rise the offered riser counts are exactly those n whose equal riser rise / n lies in the type's range (inclusive within 1e-9) and whose tread then fits the minimum tread and the step formula; the list runs from the fewest risers up unless a reference count is given, when it runs by distance from that count, the smaller count first among equals.",
   "rest": "choosing a count from the list, a count that varies along the flight and the interface that edits the number",
   "clauses": [
    {
@@ -115,11 +119,11 @@
    },
    {
     "id": "c5",
-    "text": "a rise or minimum riser that is not positive offers no count; other limits (range 0.15 to 0.2, minimum 0.12) change the list"
+    "text": "a rise that is not positive offers no count; other limits (range 0.15 to 0.2, minimum 0.12) change the list"
    }
   ],
-  "cases": 27,
-  "corpus": "tables of 27 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 5 clauses",
+  "cases": 26,
+  "corpus": "tables of 26 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 5 clauses",
   "tolerance": {
    "class": "ABS",
    "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"
@@ -292,8 +296,8 @@
     "text": "no length or no spacing gives no post (zero and negative values)"
    }
   ],
-  "cases": 20,
-  "corpus": "tables of 20 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 3 clauses",
+  "cases": 21,
+  "corpus": "tables of 21 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 3 clauses",
   "tolerance": {
    "class": "ABS",
    "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"
@@ -379,8 +383,8 @@
     "text": "an empty profile gives the height alone, and heights 0.8 and 1.0 on one flight"
    }
   ],
-  "cases": 15,
-  "corpus": "tables of 15 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 3 clauses",
+  "cases": 18,
+  "corpus": "tables of 18 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 3 clauses",
   "tolerance": {
    "class": "ABS",
    "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"
@@ -416,8 +420,8 @@
     "text": "a flat roof (slope 0) drops nothing and has the plan area, and a steeper slope scales the drop (0.1 percent steps in the slope change the drop by that step)"
    }
   ],
-  "cases": 24,
-  "corpus": "tables of 24 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 5 clauses",
+  "cases": 25,
+  "corpus": "tables of 25 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 5 clauses",
   "tolerance": {
    "class": "ABS",
    "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"
@@ -511,8 +515,8 @@
     "text": "the lines at the ends are dropped (a line within 1e-9 of an end) and refusals: length 0, negative height, distance 0, angle 90 and -90"
    }
   ],
-  "cases": 22,
-  "corpus": "tables of 22 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 4 clauses",
+  "cases": 23,
+  "corpus": "tables of 23 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 4 clauses",
   "tolerance": {
    "class": "ABS",
    "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"

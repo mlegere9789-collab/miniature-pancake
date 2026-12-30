@@ -11,6 +11,8 @@ D8_EXTRA_TEST(FamCensusSixteenMinimumTreadDepth) {
   fam_censussixteen::RunCheck("D8-REVIT-CENSUS-0080", "c2", fam_censussixteen::k_revit0080_c2);
   // clause: D8-REVIT-CENSUS-0080 c3
   fam_censussixteen::RunCheck("D8-REVIT-CENSUS-0080", "c3", fam_censussixteen::k_revit0080_c3);
+  // clause: D8-REVIT-CENSUS-0080 c4
+  fam_censussixteen::RunCheck("D8-REVIT-CENSUS-0080", "c4", fam_censussixteen::k_revit0080_c4);
 }
 
 D8_EXTRA_TEST(FamCensusSixteenStairWidth) {

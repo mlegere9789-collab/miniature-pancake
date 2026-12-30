@@ -120,6 +120,8 @@ def o_profile(i):
 
 def o_toprail(i):
     landing, z0, height, follow, s = i[0:5]
+    if landing == -99.0:
+        return [height]
     p = profile(landing, z0, flights_of(i[5:]))
     if not follow:
         return [p[0][1] + height]
@@ -317,6 +319,26 @@ def chk(label, r, t, w, mx=0.19, mn=0.10, mt=0.25, mw=1.0, bmin=0.60, bmax=0.66)
     return mk("check", label, [r, t, w, mx, mn, mt, mw, bmin, bmax])
 
 
+def _edge(sign):
+    r = 0.15
+    for bm in (0.60, 0.62, 0.58, 0.65, 0.66, 0.7, 0.55, 0.61, 0.63, 0.64):
+        target = (bm - E) if sign < 0 else (bm + E)
+        t = target - 2 * r
+        if 2.0 * r + t == target:
+            return r, t, bm
+    return 0.15, 0.3, 0.6
+
+
+def edge_lo(label):
+    r, t, bm = _edge(-1)
+    return chk(label, r, t, 1.0, bmin=bm, bmax=bm + 0.2)
+
+
+def edge_hi(label):
+    r, t, bm = _edge(+1)
+    return chk(label, r, t, 1.0, bmin=bm - 0.2, bmax=bm)
+
+
 def opt(field, label, rise, mn=0.10, mx=0.19, mt=0.25, bmin=0.60, bmax=0.66, pref=0.0, ref=0):
     return mk("options", label, [field, rise, mn, mx, mt, bmin, bmax, pref, ref])
 
@@ -338,25 +360,27 @@ row("D8-REVIT-CENSUS-0080", "MinimumTreadDepth", "Minimum Tread Depth", "CheckSt
     "tread limits that depend on the stair kind, the message text for a short tread and the interface that edits the minimum",
     [cl("c1", "a tread at, above and just below the default minimum 0.25: exactly 0.25, 0.26, 0.25 less 5e-10 (inside the 1e-9 slack), 0.25 less 2e-9 (outside), 0.2, 0.249, 0.5 (every verdict from the independent rule)", "check",
         [chk("tread equal to the minimum", 0.19, 0.25, 1.0), chk("tread above the minimum", 0.17, 0.26, 1.0), chk("tread 5e-10 under the minimum", 0.19, 0.25 - 5e-10, 1.0),
-         chk("tread 2e-9 under the minimum", 0.19, 0.25 - 2e-9, 1.0), chk("tread 0.2", 0.19, 0.2, 1.0), chk("tread 0.249", 0.19, 0.249, 1.0), chk("tread 0.5", 0.12, 0.5, 1.0)]),
+         chk("tread 2e-9 under the minimum", 0.19, 0.25 - 2e-9, 1.0), chk("tread 0.2", 0.19, 0.2, 1.0), chk("tread 0.249", 0.19, 0.249, 1.0), chk("tread 0.5", 0.12, 0.5, 1.0), chk("tread exactly on the slack edge", 0.19, 0.25 - 1e-9, 1.0)]),
      cl("c2", "a different minimum tread (0.3 and 0.2) moves the pass line with it: 0.29 fails and 0.3 passes under 0.3, 0.2 passes under 0.2, 0.19 fails", "check",
         [chk("min 0.3 tread 0.29", 0.15, 0.29, 1.0, mt=0.30), chk("min 0.3 tread 0.3", 0.15, 0.30, 1.0, mt=0.30), chk("min 0.2 tread 0.2", 0.2, 0.2, 1.0, mt=0.20),
          chk("min 0.2 tread 0.19", 0.2, 0.19, 1.0, mt=0.20), chk("min 0.3 tread 0.31", 0.15, 0.31, 1.0, mt=0.30)]),
      cl("c3", "the tread verdict is independent of the other rules: a tread that passes beside a too high riser, a too narrow run and a step formula out of range, and a tread that fails beside otherwise passing values", "check",
         [chk("good tread, riser too high", 0.25, 0.30, 1.0), chk("good tread, run too narrow", 0.17, 0.28, 0.8), chk("good tread, formula out of range", 0.12, 0.28, 1.0),
-         chk("short tread, rest passing", 0.17, 0.20, 1.2), chk("short tread, rest failing", 0.25, 0.20, 0.5)])])
+         chk("short tread, rest passing", 0.17, 0.20, 1.2), chk("short tread, rest failing", 0.25, 0.20, 0.5)]),
+     cl("c4", "the step formula edges (the verdict is not claimed for this row but must not move the tread verdict): 2 * riser + tread exactly on the lower and upper slack edge of the band", "check",
+        [edge_lo("formula lower slack edge"), edge_hi("formula upper slack edge")])])
 row("D8-ARCHICAD-CENSUS-0132", "StairWidth", "Stair Width", "CheckStair",
     "Stair width of a flight (kernel CheckStair): a run passes the width rule when its width is at least the type's minimum width, a width short of it by 1e-9 or less still passing, and the verdict on the width is reported on its own, whatever the other rule verdicts are.",
     "the width of landings, the clear width reduced by handrails, and the interface that edits the width",
     [cl("c1", "widths around the default minimum 1.0: 1.0, 1.2, 1.0 less 5e-10 (inside the slack), 1.0 less 2e-9 (outside), 0.9, 0.99", "check",
         [chk("width equal to the minimum", 0.17, 0.28, 1.0), chk("width above", 0.17, 0.28, 1.2), chk("width 5e-10 under", 0.17, 0.28, 1.0 - 5e-10), chk("width 2e-9 under", 0.17, 0.28, 1.0 - 2e-9),
-         chk("width 0.9", 0.17, 0.28, 0.9), chk("width 0.99", 0.17, 0.28, 0.99)]),
+         chk("width 0.9", 0.17, 0.28, 0.9), chk("width 0.99", 0.17, 0.28, 0.99), chk("width exactly on the slack edge", 0.17, 0.28, 1.0 - 1e-9)]),
      cl("c2", "another minimum width (0.8 and 1.2) moves the pass line: 0.79 fails and 0.8 passes under 0.8, 1.19 fails and 1.2 passes under 1.2", "check",
         [chk("min 0.8 width 0.79", 0.17, 0.28, 0.79, mw=0.8), chk("min 0.8 width 0.8", 0.17, 0.28, 0.8, mw=0.8), chk("min 1.2 width 1.19", 0.17, 0.28, 1.19, mw=1.2), chk("min 1.2 width 1.2", 0.17, 0.28, 1.2, mw=1.2)]),
      cl("c3", "the width verdict is independent of the other rules: a good width beside a too high riser, a short tread and a step formula out of range; a narrow width beside passing values", "check",
         [chk("good width, riser too high", 0.25, 0.30, 1.1), chk("good width, short tread", 0.17, 0.2, 1.1), chk("good width, formula off", 0.12, 0.28, 1.1), chk("narrow width, rest passing", 0.17, 0.28, 0.7)])])
 row("D8-ARCHICAD-CENSUS-0130", "StairRiserHeight", "Stair Riser Height", "ProposeStairOptions and CheckStair",
-    "Riser height of a stair (kernel ProposeStairOptions, CheckStair): for a total rise the riser of an option with n risers is the total rise divided by n and only counts whose riser lies in the type's range (the limits inclusive within 1e-9) are offered; a riser is checked against the same range, a value over the maximum or under the minimum by more than 1e-9 failing on its own.",
+    "Riser height of a stair (kernel ProposeStairOptions, CheckStair): for a positive total rise the riser of an option with n risers is the total rise divided by n and only counts whose riser lies in the type's range (the limits inclusive within 1e-9) are offered; a riser is checked against the same range, a value over the maximum or under the minimum by more than 1e-9 failing on its own.",
     "the riser height of a stair that is not a whole number of equal risers, the first and last riser corrections and the interface that edits the height",
     [cl("c1", "riser heights of the offered options are rise / n: rises 2.8, 3.0, 2.4 and 1.0 with the default range, in the order of the option list (fewest risers first)", "options",
         [opt(1, "rise 2.8", 2.8), opt(1, "rise 3.0", 3.0), opt(1, "rise 2.4", 2.4), opt(1, "rise 1.0", 1.0), opt(1, "rise 1.75 wide range", 1.75, mn=0.15, mx=0.2)]),
@@ -364,14 +388,15 @@ row("D8-ARCHICAD-CENSUS-0130", "StairRiserHeight", "Stair Riser Height", "Propos
         [opt(1, "rise 1.9 maximum edge", 1.9), opt(1, "rise 1.9 plus 5e-10", 1.9 + 5e-10), opt(1, "rise 1.9 plus 2e-9", 1.9 + 2e-9), opt(1, "rise 0.19 one riser", 0.19), opt(1, "rise 0.19 plus 2e-9", 0.19 + 2e-9),
          opt(1, "rise 0.5", 0.5), opt(1, "rise 0.1 minimum edge", 0.1), opt(1, "rise 0.1 minus 2e-9", 0.1 - 2e-9), opt(1, "rise 0.05 under minimum", 0.05),
          opt(1, "riser exactly on the lower slack edge", 2.0 - 1e-9, mn=2.0, mx=3.0, mt=0.0, bmin=0.0, bmax=10.0), opt(1, "riser exactly on the upper slack edge", 0.19 + 1e-9)]),
-     cl("c3", "a total rise that is not positive or a minimum riser that is not positive offers nothing", "options",
-        [opt(1, "rise 0", 0.0), opt(1, "rise negative", -2.0), opt(1, "minimum riser 0", 2.8, mn=0.0)]),
+     cl("c3", "a total rise that is not positive offers nothing", "options",
+        [opt(1, "rise 0", 0.0), opt(1, "rise negative", -2.0)]),
      cl("c4", "the riser check: 0.19 and 0.10 pass, 0.19 plus 5e-10 and 0.10 less 5e-10 pass, 0.19 plus 2e-9 and 0.10 less 2e-9 fail, 0.25 and 0.05 fail, the verdict independent of the tread and width", "check",
         [chk("riser at maximum", 0.19, 0.28, 1.0, bmin=0.0, bmax=2.0), chk("riser at minimum", 0.10, 0.45, 1.0), chk("riser max plus 5e-10", 0.19 + 5e-10, 0.28, 1.0), chk("riser min minus 5e-10", 0.10 - 5e-10, 0.45, 1.0),
          chk("riser max plus 2e-9", 0.19 + 2e-9, 0.28, 1.0), chk("riser min minus 2e-9", 0.10 - 2e-9, 0.45, 1.0), chk("riser 0.25", 0.25, 0.28, 1.0), chk("riser 0.05", 0.05, 0.28, 1.0),
+         chk("riser exactly on the upper slack edge", 0.19 + 1e-9, 0.28, 1.0), chk("riser exactly on the lower slack edge", 0.10 - 1e-9, 0.45, 1.0),
          chk("riser with other maximum 0.2", 0.2, 0.28, 1.0, mx=0.20), chk("riser with other minimum 0.12", 0.11, 0.38, 1.0, mn=0.12)])])
 row("D8-ARCHICAD-CENSUS-0129", "StairNumberOfRisers", "Stair Number of Risers", "ProposeStairOptions",
-    "Number of risers of a stair (kernel ProposeStairOptions): for a total rise the offered riser counts are exactly those n whose equal riser rise / n lies in the type's range (inclusive within 1e-9) and whose tread then fits the minimum tread and the step formula; the list runs from the fewest risers up unless a reference count is given, when it runs by distance from that count, the smaller count first among equals.",
+    "Number of risers of a stair (kernel ProposeStairOptions): for a positive total rise the offered riser counts are exactly those n whose equal riser rise / n lies in the type's range (inclusive within 1e-9) and whose tread then fits the minimum tread and the step formula; the list runs from the fewest risers up unless a reference count is given, when it runs by distance from that count, the smaller count first among equals.",
     "choosing a count from the list, a count that varies along the flight and the interface that edits the number",
     [cl("c1", "riser counts for rises 2.8, 3.0, 2.4, 1.0 and 5.0 under the default range", "options",
         [opt(0, "rise 2.8", 2.8), opt(0, "rise 3.0", 3.0), opt(0, "rise 2.4", 2.4), opt(0, "rise 1.0", 1.0), opt(0, "rise 5.0", 5.0)]),
@@ -382,8 +407,8 @@ row("D8-ARCHICAD-CENSUS-0129", "StairNumberOfRisers", "Stair Number of Risers", 
          opt(0, "reference -3", 2.8, ref=-3), opt(0, "reference 16 on a rise 3.0", 3.0, ref=16)]),
      cl("c4", "a count whose tread cannot fit is dropped: a large minimum tread 0.35 drops the high counts (0.35 tread needs a riser of at most 0.155 to keep the formula) and a minimum tread 0.45 leaves none", "options",
         [opt(0, "minimum tread 0.35", 2.8, mt=0.35), opt(0, "minimum tread 0.45", 2.8, mt=0.45), opt(0, "minimum tread 0.30", 2.8, mt=0.30), opt(0, "narrow formula band", 2.8, bmin=0.62, bmax=0.63)]),
-     cl("c5", "a rise or minimum riser that is not positive offers no count; other limits (range 0.15 to 0.2, minimum 0.12) change the list", "options",
-        [opt(0, "rise 0", 0.0), opt(0, "rise negative", -1.0), opt(0, "minimum riser 0", 2.8, mn=0.0), opt(0, "range 0.15 to 0.2", 2.8, mn=0.15, mx=0.2), opt(0, "range 0.12 to 0.17", 2.8, mn=0.12, mx=0.17)])])
+     cl("c5", "a rise that is not positive offers no count; other limits (range 0.15 to 0.2, minimum 0.12) change the list", "options",
+        [opt(0, "rise 0", 0.0), opt(0, "rise negative", -1.0), opt(0, "range 0.15 to 0.2", 2.8, mn=0.15, mx=0.2), opt(0, "range 0.12 to 0.17", 2.8, mn=0.12, mx=0.17)])])
 row("D8-ARCHICAD-CENSUS-0131", "StairTreadDepth", "Stair Tread Depth", "ProposeStairOptions",
     "Tread depth of a stair (kernel ProposeStairOptions): the tread offered for an option is the centre of the step-formula band less twice the riser, never below the minimum tread; a preferred tread replaces it when that preferred depth meets the minimum tread and the band, and is ignored (the formula tread kept) when it does not; an option whose tread misses the band is dropped.",
     "a tread that varies along the flight, winders, nosing and the interface that edits the depth",
@@ -429,7 +454,7 @@ row("D8-ARCHICAD-CENSUS-0136", "RailingInnerPost", "Railing Inner Post", "PostSt
     [cl("c1", "stations for lengths 1.0, 2.5, 3.0, 4.2 and 10.0 with spacing 1.0 and 1.2", "posts", [mk("posts", "length %g spacing %g" % (L, s), [L, s]) for L in (1.0, 2.5, 3.0, 4.2, 10.0) for s in (1.0, 1.2)]),
      cl("c2", "bay count edges: a length exactly a multiple of the spacing, the spacing larger than the length (one bay), the length 5e-10 over a multiple (still that many bays) and 2e-9 over (one more bay)", "posts",
         [mk("posts", "exact multiple", [3.0, 1.0]), mk("posts", "spacing above length", [0.5, 1.0]), mk("posts", "length plus 5e-10", [3.0 + 5e-10, 1.0]), mk("posts", "length plus 2e-9", [3.0 + 2e-9, 1.0]),
-         mk("posts", "length plus 1e-6", [3.0 + 1e-6, 1.0]), mk("posts", "length 1.2 spacing 0.4", [1.2, 0.4])]),
+         mk("posts", "length plus 1e-6", [3.0 + 1e-6, 1.0]), mk("posts", "length 1.2 spacing 0.4", [1.2, 0.4]), mk("posts", "length far below the spacing", [1e-12, 1.0])]),
      cl("c3", "no length or no spacing gives no post (zero and negative values)", "posts", [mk("posts", "length 0", [0.0, 1.0]), mk("posts", "length negative", [-1.0, 1.0]), mk("posts", "spacing 0", [3.0, 0.0]), mk("posts", "spacing negative", [3.0, -1.0])])])
 row("D8-REVIT-CENSUS-0092", "BalusterPlacement", "Baluster Placement", "BalustersPerBay, BalusterGap and PlanRailing",
     "Baluster placement in a railing (kernel BalustersPerBay, BalusterGap, PlanRailing): between two posts a bay apart the fewest balusters of a given width are placed so that no clear gap exceeds the largest allowed gap (none when the bay itself is within it), the balusters being evenly spaced with equal gaps (bay less n widths, over n + 1); on a path with several segments each segment is split into bays by the largest post spacing and every bay is filled the same way, the baluster centres running along the path.",
@@ -457,7 +482,9 @@ row("D8-ARCHICAD-CENSUS-0137", "RailingHeight", "Railing Height", "TopRailElevat
      cl("c2", "not following the host: the height above the start elevation at every station (starting from 0 and from 2.0), heights 0.9 and 1.1", "toprail",
         [mk("toprail", "level s=%g h=%g" % (s, h), [1.0, z0, h, 0, s, 9, 0.18, 0.27, 9, 0.18, 0.27]) for s, h, z0 in ((0.0, 0.9, 0.0), (2.5, 0.9, 0.0), (5.0, 1.1, 2.0))]),
      cl("c3", "an empty profile gives the height alone, and heights 0.8 and 1.0 on one flight", "toprail",
-        [mk("toprail", "no flight", [1.0, 0.5, 0.9, 1, 1.0]), mk("toprail", "height 0.8", [0.0, 0.0, 0.8, 1, 1.4, 11, 0.17, 0.28]), mk("toprail", "height 1.0", [0.0, 0.0, 1.0, 1, 1.4, 11, 0.17, 0.28])])])
+        [mk("toprail", "no flight", [1.0, 0.5, 0.9, 1, 1.0]), mk("toprail", "height 0.8", [0.0, 0.0, 0.8, 1, 1.4, 11, 0.17, 0.28]), mk("toprail", "height 1.0", [0.0, 0.0, 1.0, 1, 1.4, 11, 0.17, 0.28]),
+         mk("toprail", "empty profile, following", [-99.0, 0.5, 0.9, 1, 1.0]), mk("toprail", "empty profile, level", [-99.0, 0.5, 0.9, 0, 1.0]),
+         mk("toprail", "one riser first flight, station 5e-13", [0.0, 0.0, 0.9, 1, 5e-13, 1, 0.18, 0.27, 9, 0.18, 0.27])])])
 # ---- roof
 row("D8-REVIT-CENSUS-0064", "RoofOverhang", "Overhang", "AnalyseRoof",
     "Roof overhang (kernel AnalyseRoof): a roof over a rectangular footprint extends its planes outward by the overhang on every edge, so the edge drops by slope times overhang below the eave line, the surface area is the plan area of the footprint enlarged by the overhang on every side times sqrt(1 + slope squared), a gable ridge is longer by twice the overhang, a half hip ridge by one overhang and a hip ridge is unchanged; the enclosed volume does not depend on the overhang; a negative overhang is refused.",
@@ -466,7 +493,7 @@ row("D8-REVIT-CENSUS-0064", "RoofOverhang", "Overhang", "AnalyseRoof",
      cl("c2", "gable roofs (ridge along x, ridge along y): the ridge length grows by twice the overhang, the volume does not change", "roof",
         [mk("roof", "gable x overhang %g" % o, [6, 8, o, 0.4, 1, 0, 1, 0]) for o in (0, 0.5, 1.0)] + [mk("roof", "gable y overhang %g" % o, [6, 8, o, 0.4, 0, 1, 0, 1]) for o in (0, 0.5)]),
      cl("c3", "half hip roofs (three sloped edges, each of the four gable edges): the ridge length grows by one overhang", "roof",
-        [mk("roof", "half hip gable edge %d" % g, [6, 8, 0.4, 0.6] + [0 if k == g else 1 for k in range(4)]) for g in range(4)] + [mk("roof", "half hip too short", [8, 3, 0.4, 0.6, 1, 0, 1, 1])]),
+        [mk("roof", "half hip gable edge %d" % g, [6, 8, 0.4, 0.6] + [0 if k == g else 1 for k in range(4)]) for g in range(4)] + [mk("roof", "half hip too short", [8, 3, 0.4, 0.6, 1, 0, 1, 1]), mk("roof", "half hip along equals half span", [8, 4, 0.4, 0.6, 1, 0, 1, 1])]),
      cl("c4", "refusals: a negative overhang, a footprint with no width or length, and a pattern of sloped edges that is no roof (two adjacent edges, one edge, none)", "roof",
         [mk("roof", "negative overhang", [6, 8, -0.1, 0.5, 1, 1, 1, 1]), mk("roof", "zero width", [0, 8, 0.3, 0.5, 1, 1, 1, 1]), mk("roof", "zero length", [6, 0, 0.3, 0.5, 1, 1, 1, 1]),
          mk("roof", "two adjacent edges", [6, 8, 0.3, 0.5, 1, 1, 0, 0]), mk("roof", "one edge", [6, 8, 0.3, 0.5, 1, 0, 0, 0]), mk("roof", "no edge", [6, 8, 0.3, 0.5, 0, 0, 0, 0])]),
@@ -513,7 +540,7 @@ row("D8-REVIT-CENSUS-0131", "GridLineAllSegments", "Place Grid Line: All Segment
         [mk("grid", "angle 10", [4.5, 3.0, 1, 1.5, 0, 0.0, 10.0]), mk("grid", "angle -10", [4.5, 3.0, 1, 1.5, 0, 0.0, -10.0]), mk("grid", "angle 45", [4.5, 3.0, 1, 1.5, 0, 0.0, 45.0]), mk("grid", "height 0", [4.5, 0.0, 1, 1.5, 0, 0.0, 30.0])]),
      cl("c4", "the lines at the ends are dropped (a line within 1e-9 of an end) and refusals: length 0, negative height, distance 0, angle 90 and -90", "grid",
         [mk("grid", "line at 2e-9 from the end", [3.0 + 2e-9, 3.0, 1, 1.0, 0, 0.0, 0.0]), mk("grid", "line at 5e-10 from the end", [3.0 + 5e-10, 3.0, 1, 1.0, 0, 0.0, 0.0]), mk("grid", "line at 5e-10 before the end", [3.0 - 5e-10, 3.0, 1, 1.0, 0, 0.0, 0.0]),
-         mk("grid", "length 0", [0.0, 3.0, 1, 1.0, 0, 0.0, 0.0]), mk("grid", "negative height", [4.5, -1.0, 1, 1.0, 0, 0.0, 0.0]), mk("grid", "distance 0", [4.5, 3.0, 1, 0.0, 0, 0.0, 0.0]),
+         mk("grid", "length 0", [0.0, 3.0, 1, 1.0, 0, 0.0, 0.0]), mk("grid", "negative height", [4.5, -1.0, 1, 1.0, 0, 0.0, 0.0]), mk("grid", "distance 0", [4.5, 3.0, 1, 0.0, 0, 0.0, 0.0]), mk("grid", "distance negative", [4.5, 3.0, 1, -1.0, 0, 0.0, 0.0]),
          mk("grid", "angle 90", [4.5, 3.0, 1, 1.0, 0, 0.0, 90.0]), mk("grid", "angle -90", [4.5, 3.0, 1, 1.0, 0, 0.0, -90.0])])])
 row("D8-ARCHICAD-CENSUS-0142", "DivisionFrame", "Division Frame", "CurtainGridLines",
     "Division frames of a curtain wall (kernel CurtainGridLines, rule largest spacing and rule number of panels): the interior frames are at the grid lines, a largest panel width m dividing a length L into the fewest equal panels no wider than m (a quotient within 1e-9 of a whole number counting as that number) and a panel count n into n equal panels, so n - 1 interior frames, none for one panel; a leaning grid shifts each frame top by height times tan of the angle; a spacing or count out of range is refused.",

@@ -120,7 +120,9 @@ inline std::vector<b3::StairFlight> FlightsOf(const std::vector<double>& in, std
 inline void RunProfile(const char* row, const char* clause, const std::vector<Case>& cases) {
   for (const Case& c : cases) {
     std::vector<double> got;
-    for (const b3::P2& p : b3::StairNosingProfile(FlightsOf(c.in, 2), c.in[0], c.in[1])) {
+    // a start elevation of zero is passed by leaving the argument out, which tests the default
+    const std::vector<b3::P2> prof = c.in[1] == 0.0 ? b3::StairNosingProfile(FlightsOf(c.in, 2), c.in[0]) : b3::StairNosingProfile(FlightsOf(c.in, 2), c.in[0], c.in[1]);
+    for (const b3::P2& p : prof) {
       got.push_back(p.x);
       got.push_back(p.y);
     }
@@ -131,7 +133,7 @@ inline void RunProfile(const char* row, const char* clause, const std::vector<Ca
 // in = landing length, start elevation, railing height, follows host (0/1), station, then (risers, riser, tread) per flight; out = top rail elevation
 inline void RunToprail(const char* row, const char* clause, const std::vector<Case>& cases) {
   for (const Case& c : cases) {
-    const std::vector<b3::P2> prof = b3::StairNosingProfile(FlightsOf(c.in, 5), c.in[0], c.in[1]);
+    const std::vector<b3::P2> prof = c.in[0] == -99.0 ? std::vector<b3::P2>() : b3::StairNosingProfile(FlightsOf(c.in, 5), c.in[0], c.in[1]);
     Compare(row, clause, c, {b3::TopRailElevation(prof, c.in[4], c.in[2], c.in[3] != 0.0)});
   }
 }
@@ -218,13 +220,19 @@ inline void RunGrid(const char* row, const char* clause, const std::vector<Case>
     spec.justify = j == 0 ? s15::GridJustify::Beginning : j == 1 ? s15::GridJustify::Center : s15::GridJustify::End;
     spec.offset = c.in[5];
     spec.angle_deg = c.in[6];
-    Compare(row, clause, c, GridValues(s15::CurtainGridLines(c.in[0], c.in[1], spec)));
+    const s15::GridResult g = s15::CurtainGridLines(c.in[0], c.in[1], spec);
+    d8test::Check(g.error.empty() == g.ok, famh::Where(row, c.label, Key(clause, "a refusal carries a message and an acceptance none").c_str()).c_str());
+    Compare(row, clause, c, GridValues(g));
   }
 }
 
 // in = length, height, minimum spacing, angle; out as RunGrid
 inline void RunMinspace(const char* row, const char* clause, const std::vector<Case>& cases) {
-  for (const Case& c : cases) Compare(row, clause, c, GridValues(k::bim_modify2d::CurtainGridMinSpacing(c.in[0], c.in[1], c.in[2], c.in[3])));
+  for (const Case& c : cases) {
+    const s15::GridResult g = k::bim_modify2d::CurtainGridMinSpacing(c.in[0], c.in[1], c.in[2], c.in[3]);
+    d8test::Check(g.error.empty() == g.ok, famh::Where(row, c.label, Key(clause, "a refusal carries a message and an acceptance none").c_str()).c_str());
+    Compare(row, clause, c, GridValues(g));
+  }
 }
 
 // in = base elevation, shift of the top, then (thickness, variable 0/1) per layer bottom to top; out = total, bottom of each layer, top of each layer
@@ -233,6 +241,8 @@ inline void RunStack(const char* row, const char* clause, const std::vector<Case
     std::vector<b3::Layer> layers;
     for (std::size_t i = 2; i + 1 < c.in.size(); i += 2) layers.push_back(b3::Layer{"layer", c.in[i], c.in[i + 1] != 0.0});
     const b3::LayerStack s = b3::StackAtPoint(layers, c.in[0], c.in[1]);
+    d8test::Check(s.error.empty() == s.valid, famh::Where(row, c.label, Key(clause, "a refusal carries a message and an acceptance none").c_str()).c_str());
+    if (!s.valid) d8test::Check(s.bottom.empty() && s.top.empty(), famh::Where(row, c.label, Key(clause, "a refusal carries no elevations").c_str()).c_str());
     std::vector<double> got;
     if (s.valid) {
       got.push_back(s.total);
