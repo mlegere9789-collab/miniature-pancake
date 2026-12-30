@@ -1,7 +1,7 @@
 {
  "batch_id": "p2-bimarch3",
  "branch": "w0-p2-bimarch3",
- "scope_note": "exhaustive over every valid mutant of the claimed ranges, seed 103 (max-per-line 99, max 3000), run on the worktree at the branch content (commit 50c212ee): group dxf = dino8-kernel/src/dxf_doc.cpp lines 20-24, 38-51, 118-165, 167-206, 208-250, 387-433, 523-524, 539-559, 565-581, 661-756, 758-763, 776, 789-795 and 801-906 (1155 valid of 1193 candidates, 1085 killed, 70 survived, 93.9 percent; claim map: value-type table, trim and number parsing, group writer, release ids, header and section filtering of Write, thumbnail section, symbol tables, block sections); excluded from the claim and from the gate: Write lines 525-538 (duplicate and empty section names, OBJECTS ordering) and 560-564 (the pre-write file check), the NUL-in-string refusal at line 207, the table count comparison at line 757 and the block name rules at lines 796-800; group units = dino8-kernel/include/dino8/kernel/cad2d_sysvars.h lines 558-592 (UnitMetres and InsertionScale), seed 104: 29 valid, 29 killed. Survivor labels: tools/xo/family_harness/bimarch3_survivor_labels.json (63 equivalent with the reason per mutant, 2 undefined-behaviour mutants killed under address and undefined-behaviour sanitizers by tools/xo/family_harness/asan_mut_bimarch3.py, 5 outside the claim).",
+ "scope_note": "exhaustive over every valid mutant of the claimed ranges, seed 211 (max-per-line 99, max 3000), run on the worktree at the branch content (commit 3b4b99ed): group dxf = dino8-kernel/src/dxf_doc.cpp lines 20-24, 33-51, 118-165, 167-206, 208-250, 387-433, 523-524, 539-559, 565-581, 646-653, 661-756, 758-763, 776, 789-795 and 801-906 (1162 valid of 1200 candidates, 1092 killed, 70 survived, 94.0 percent; claim map: value-type table, Fail (33-36), trim and number parsing, group writer, release ids, header and section filtering of Write, thumbnail section, SplitRecords (646-653), symbol tables, block sections); excluded from the claim and from the gate: Write lines 525-538 (duplicate and empty section names, OBJECTS ordering) and 560-564 (the pre-write file check), the NUL-in-string refusal at line 207, the table count comparison at line 757, the block name rules at lines 796-800, and EncodeText (lines 435-465, the escaping of text values in the write path), whose text escapes no row claims; group units = dino8-kernel/include/dino8/kernel/cad2d_sysvars.h lines 558-592 (UnitMetres and InsertionScale), seed 212: 29 valid, 29 killed. Survivor labels: tools/xo/family_harness/bimarch3_survivor_labels.json (63 equivalent with the reason per mutant, 2 undefined-behaviour mutants killed under address and undefined-behaviour sanitizers by tools/xo/family_harness/asan_mut_bimarch3.py, 5 outside the claim).",
  "legacy": false,
  "rows": [
   {
@@ -540,7 +540,7 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "the factor for every pair of unit codes equals content metres over drawing metres, and 1 when either side is unspecified or out of range"
+     "text": "the factor for every pair of unit codes equals content metres over drawing metres, and 1 when the content code is outside 1 to 20 or the drawing code is unspecified (the drawing side cannot be set outside 0 to 20)"
     }
    ],
    "gate_files": [
