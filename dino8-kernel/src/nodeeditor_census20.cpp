@@ -16,8 +16,9 @@ bool SameLink(const EditorLink& a, const EditorLink& b) {
   return a.from_node == b.from_node && a.from_socket == b.from_socket && a.to_node == b.to_node && a.to_socket == b.to_socket;
 }
 bool SameDoc(const EditorDoc& a, const EditorDoc& b) {
-  // Links are only ever appended or removed (never edited in place), so a changed link list always has a different length.
-  if (a.active != b.active || a.next_id != b.next_id || a.nodes.size() != b.nodes.size() || a.links.size() != b.links.size()) return false;
+  // Links are only ever appended or removed (never edited in place), so a changed link list always has a different length; the id counter only
+  // grows when nodes are added, so a changed counter always comes with a changed node list.
+  if (a.active != b.active || a.nodes.size() != b.nodes.size() || a.links.size() != b.links.size()) return false;
   for (std::size_t i = 0; i < a.nodes.size(); ++i)
     if (!SameNode(a.nodes[i], b.nodes[i])) return false;
   return true;
