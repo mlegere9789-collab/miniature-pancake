@@ -1,0 +1,3247 @@
+{
+ "batch_id": "p2-dxfspec",
+ "branch": "w0-p2-dxfspec",
+ "scope_note": "These 30 credits cover pure-data models of DXF interchange rules (the group layout of 14 OBJECTS record types, CLASS records and the CLASSES section, typed HEADER variables, GUIDs and Julian dates) and of external-reference rules (saved path forms and search order, nesting and circular chains, dependent-name binding, image and underlay adjustment ranges and dimming), pinned by Python models of the public layouts and arithmetic; none claims equality with files or behaviour of the reference application, which stay in the open remainder rows.",
+ "rows": [
+  {
+   "id": "D8-AUTOCAD-DWGFID-0191",
+   "tests": [
+    "extra::FamDxfSpecDwg0191"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give exactly the result of the stated model (texts equal, numbers within the stated tolerance)"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, unrelated or repeated parts, boundary values on both sides) give the stated result, and each refusal case (a single change to a valid input, wrong order, missing or extra parts, a value out of range) is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_dxfspec_gate/dxf_objects.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_xref.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_doc_helpers.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_handles_helper.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-7105"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/dxf_objects.cpp",
+    "functions": {
+     "BuildClassRecord": [
+      [
+       364,
+       378
+      ]
+     ],
+     "BuildClassesSection": [
+      [
+       403,
+       416
+      ]
+     ],
+     "BuildHeaderSection": [
+      [
+       518,
+       530
+      ]
+     ],
+     "BuildObjectRecord": [
+      [
+       308,
+       329
+      ]
+     ],
+     "CalendarOfJulianDate": [
+      [
+       602,
+       620
+      ]
+     ],
+     "HeaderVariableCodes": [
+      [
+       511,
+       516
+      ]
+     ],
+     "JulianDateOf": [
+      [
+       591,
+       600
+      ]
+     ],
+     "ParseClassRecord": [
+      [
+       380,
+       401
+      ]
+     ],
+     "ParseClassesSection": [
+      [
+       418,
+       431
+      ]
+     ],
+     "ParseHeaderSection": [
+      [
+       532,
+       552
+      ]
+     ],
+     "ParseObjectRecord": [
+      [
+       331,
+       361
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      17,
+      304
+     ],
+     [
+      434,
+      509
+     ],
+     [
+      555,
+      589
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0192",
+   "tests": [
+    "extra::FamDxfSpecDwg0192"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give exactly the result of the stated model (texts equal, numbers within the stated tolerance)"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, unrelated or repeated parts, boundary values on both sides) give the stated result, and each refusal case (a single change to a valid input, wrong order, missing or extra parts, a value out of range) is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_dxfspec_gate/dxf_objects.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_xref.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_doc_helpers.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_handles_helper.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-7106"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/dxf_objects.cpp",
+    "functions": {
+     "BuildClassRecord": [
+      [
+       364,
+       378
+      ]
+     ],
+     "BuildClassesSection": [
+      [
+       403,
+       416
+      ]
+     ],
+     "BuildHeaderSection": [
+      [
+       518,
+       530
+      ]
+     ],
+     "BuildObjectRecord": [
+      [
+       308,
+       329
+      ]
+     ],
+     "CalendarOfJulianDate": [
+      [
+       602,
+       620
+      ]
+     ],
+     "HeaderVariableCodes": [
+      [
+       511,
+       516
+      ]
+     ],
+     "JulianDateOf": [
+      [
+       591,
+       600
+      ]
+     ],
+     "ParseClassRecord": [
+      [
+       380,
+       401
+      ]
+     ],
+     "ParseClassesSection": [
+      [
+       418,
+       431
+      ]
+     ],
+     "ParseHeaderSection": [
+      [
+       532,
+       552
+      ]
+     ],
+     "ParseObjectRecord": [
+      [
+       331,
+       361
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      17,
+      304
+     ],
+     [
+      434,
+      509
+     ],
+     [
+      555,
+      589
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0193",
+   "tests": [
+    "extra::FamDxfSpecDwg0193"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give exactly the result of the stated model (texts equal, numbers within the stated tolerance)"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, unrelated or repeated parts, boundary values on both sides) give the stated result, and each refusal case (a single change to a valid input, wrong order, missing or extra parts, a value out of range) is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_dxfspec_gate/dxf_objects.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_xref.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_doc_helpers.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_handles_helper.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-7107"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/dxf_objects.cpp",
+    "functions": {
+     "BuildClassRecord": [
+      [
+       364,
+       378
+      ]
+     ],
+     "BuildClassesSection": [
+      [
+       403,
+       416
+      ]
+     ],
+     "BuildHeaderSection": [
+      [
+       518,
+       530
+      ]
+     ],
+     "BuildObjectRecord": [
+      [
+       308,
+       329
+      ]
+     ],
+     "CalendarOfJulianDate": [
+      [
+       602,
+       620
+      ]
+     ],
+     "HeaderVariableCodes": [
+      [
+       511,
+       516
+      ]
+     ],
+     "JulianDateOf": [
+      [
+       591,
+       600
+      ]
+     ],
+     "ParseClassRecord": [
+      [
+       380,
+       401
+      ]
+     ],
+     "ParseClassesSection": [
+      [
+       418,
+       431
+      ]
+     ],
+     "ParseHeaderSection": [
+      [
+       532,
+       552
+      ]
+     ],
+     "ParseObjectRecord": [
+      [
+       331,
+       361
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      17,
+      304
+     ],
+     [
+      434,
+      509
+     ],
+     [
+      555,
+      589
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0194",
+   "tests": [
+    "extra::FamDxfSpecDwg0194"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give exactly the result of the stated model (texts equal, numbers within the stated tolerance)"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, unrelated or repeated parts, boundary values on both sides) give the stated result, and each refusal case (a single change to a valid input, wrong order, missing or extra parts, a value out of range) is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_dxfspec_gate/dxf_objects.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_xref.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_doc_helpers.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_handles_helper.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-7108"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/dxf_objects.cpp",
+    "functions": {
+     "BuildClassRecord": [
+      [
+       364,
+       378
+      ]
+     ],
+     "BuildClassesSection": [
+      [
+       403,
+       416
+      ]
+     ],
+     "BuildHeaderSection": [
+      [
+       518,
+       530
+      ]
+     ],
+     "BuildObjectRecord": [
+      [
+       308,
+       329
+      ]
+     ],
+     "CalendarOfJulianDate": [
+      [
+       602,
+       620
+      ]
+     ],
+     "HeaderVariableCodes": [
+      [
+       511,
+       516
+      ]
+     ],
+     "JulianDateOf": [
+      [
+       591,
+       600
+      ]
+     ],
+     "ParseClassRecord": [
+      [
+       380,
+       401
+      ]
+     ],
+     "ParseClassesSection": [
+      [
+       418,
+       431
+      ]
+     ],
+     "ParseHeaderSection": [
+      [
+       532,
+       552
+      ]
+     ],
+     "ParseObjectRecord": [
+      [
+       331,
+       361
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      17,
+      304
+     ],
+     [
+      434,
+      509
+     ],
+     [
+      555,
+      589
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0195",
+   "tests": [
+    "extra::FamDxfSpecDwg0195"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give exactly the result of the stated model (texts equal, numbers within the stated tolerance)"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, unrelated or repeated parts, boundary values on both sides) give the stated result, and each refusal case (a single change to a valid input, wrong order, missing or extra parts, a value out of range) is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_dxfspec_gate/dxf_objects.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_xref.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_doc_helpers.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_handles_helper.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-7109"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/dxf_objects.cpp",
+    "functions": {
+     "BuildClassRecord": [
+      [
+       364,
+       378
+      ]
+     ],
+     "BuildClassesSection": [
+      [
+       403,
+       416
+      ]
+     ],
+     "BuildHeaderSection": [
+      [
+       518,
+       530
+      ]
+     ],
+     "BuildObjectRecord": [
+      [
+       308,
+       329
+      ]
+     ],
+     "CalendarOfJulianDate": [
+      [
+       602,
+       620
+      ]
+     ],
+     "HeaderVariableCodes": [
+      [
+       511,
+       516
+      ]
+     ],
+     "JulianDateOf": [
+      [
+       591,
+       600
+      ]
+     ],
+     "ParseClassRecord": [
+      [
+       380,
+       401
+      ]
+     ],
+     "ParseClassesSection": [
+      [
+       418,
+       431
+      ]
+     ],
+     "ParseHeaderSection": [
+      [
+       532,
+       552
+      ]
+     ],
+     "ParseObjectRecord": [
+      [
+       331,
+       361
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      17,
+      304
+     ],
+     [
+      434,
+      509
+     ],
+     [
+      555,
+      589
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0196",
+   "tests": [
+    "extra::FamDxfSpecDwg0196"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give exactly the result of the stated model (texts equal, numbers within the stated tolerance)"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, unrelated or repeated parts, boundary values on both sides) give the stated result, and each refusal case (a single change to a valid input, wrong order, missing or extra parts, a value out of range) is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_dxfspec_gate/dxf_objects.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_xref.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_doc_helpers.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_handles_helper.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-7110"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/dxf_objects.cpp",
+    "functions": {
+     "BuildClassRecord": [
+      [
+       364,
+       378
+      ]
+     ],
+     "BuildClassesSection": [
+      [
+       403,
+       416
+      ]
+     ],
+     "BuildHeaderSection": [
+      [
+       518,
+       530
+      ]
+     ],
+     "BuildObjectRecord": [
+      [
+       308,
+       329
+      ]
+     ],
+     "CalendarOfJulianDate": [
+      [
+       602,
+       620
+      ]
+     ],
+     "HeaderVariableCodes": [
+      [
+       511,
+       516
+      ]
+     ],
+     "JulianDateOf": [
+      [
+       591,
+       600
+      ]
+     ],
+     "ParseClassRecord": [
+      [
+       380,
+       401
+      ]
+     ],
+     "ParseClassesSection": [
+      [
+       418,
+       431
+      ]
+     ],
+     "ParseHeaderSection": [
+      [
+       532,
+       552
+      ]
+     ],
+     "ParseObjectRecord": [
+      [
+       331,
+       361
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      17,
+      304
+     ],
+     [
+      434,
+      509
+     ],
+     [
+      555,
+      589
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0197",
+   "tests": [
+    "extra::FamDxfSpecDwg0197"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give exactly the result of the stated model (texts equal, numbers within the stated tolerance)"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, unrelated or repeated parts, boundary values on both sides) give the stated result, and each refusal case (a single change to a valid input, wrong order, missing or extra parts, a value out of range) is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_dxfspec_gate/dxf_objects.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_xref.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_doc_helpers.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_handles_helper.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-7111"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/dxf_objects.cpp",
+    "functions": {
+     "BuildClassRecord": [
+      [
+       364,
+       378
+      ]
+     ],
+     "BuildClassesSection": [
+      [
+       403,
+       416
+      ]
+     ],
+     "BuildHeaderSection": [
+      [
+       518,
+       530
+      ]
+     ],
+     "BuildObjectRecord": [
+      [
+       308,
+       329
+      ]
+     ],
+     "CalendarOfJulianDate": [
+      [
+       602,
+       620
+      ]
+     ],
+     "HeaderVariableCodes": [
+      [
+       511,
+       516
+      ]
+     ],
+     "JulianDateOf": [
+      [
+       591,
+       600
+      ]
+     ],
+     "ParseClassRecord": [
+      [
+       380,
+       401
+      ]
+     ],
+     "ParseClassesSection": [
+      [
+       418,
+       431
+      ]
+     ],
+     "ParseHeaderSection": [
+      [
+       532,
+       552
+      ]
+     ],
+     "ParseObjectRecord": [
+      [
+       331,
+       361
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      17,
+      304
+     ],
+     [
+      434,
+      509
+     ],
+     [
+      555,
+      589
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0201",
+   "tests": [
+    "extra::FamDxfSpecDwg0201"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give exactly the result of the stated model (texts equal, numbers within the stated tolerance)"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, unrelated or repeated parts, boundary values on both sides) give the stated result, and each refusal case (a single change to a valid input, wrong order, missing or extra parts, a value out of range) is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_dxfspec_gate/dxf_objects.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_xref.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_doc_helpers.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_handles_helper.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-7112"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/dxf_objects.cpp",
+    "functions": {
+     "BuildClassRecord": [
+      [
+       364,
+       378
+      ]
+     ],
+     "BuildClassesSection": [
+      [
+       403,
+       416
+      ]
+     ],
+     "BuildHeaderSection": [
+      [
+       518,
+       530
+      ]
+     ],
+     "BuildObjectRecord": [
+      [
+       308,
+       329
+      ]
+     ],
+     "CalendarOfJulianDate": [
+      [
+       602,
+       620
+      ]
+     ],
+     "HeaderVariableCodes": [
+      [
+       511,
+       516
+      ]
+     ],
+     "JulianDateOf": [
+      [
+       591,
+       600
+      ]
+     ],
+     "ParseClassRecord": [
+      [
+       380,
+       401
+      ]
+     ],
+     "ParseClassesSection": [
+      [
+       418,
+       431
+      ]
+     ],
+     "ParseHeaderSection": [
+      [
+       532,
+       552
+      ]
+     ],
+     "ParseObjectRecord": [
+      [
+       331,
+       361
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      17,
+      304
+     ],
+     [
+      434,
+      509
+     ],
+     [
+      555,
+      589
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0209",
+   "tests": [
+    "extra::FamDxfSpecDwg0209"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give exactly the result of the stated model (texts equal, numbers within the stated tolerance)"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, unrelated or repeated parts, boundary values on both sides) give the stated result, and each refusal case (a single change to a valid input, wrong order, missing or extra parts, a value out of range) is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_dxfspec_gate/dxf_objects.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_xref.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_doc_helpers.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_handles_helper.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-7113"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/dxf_objects.cpp",
+    "functions": {
+     "BuildClassRecord": [
+      [
+       364,
+       378
+      ]
+     ],
+     "BuildClassesSection": [
+      [
+       403,
+       416
+      ]
+     ],
+     "BuildHeaderSection": [
+      [
+       518,
+       530
+      ]
+     ],
+     "BuildObjectRecord": [
+      [
+       308,
+       329
+      ]
+     ],
+     "CalendarOfJulianDate": [
+      [
+       602,
+       620
+      ]
+     ],
+     "HeaderVariableCodes": [
+      [
+       511,
+       516
+      ]
+     ],
+     "JulianDateOf": [
+      [
+       591,
+       600
+      ]
+     ],
+     "ParseClassRecord": [
+      [
+       380,
+       401
+      ]
+     ],
+     "ParseClassesSection": [
+      [
+       418,
+       431
+      ]
+     ],
+     "ParseHeaderSection": [
+      [
+       532,
+       552
+      ]
+     ],
+     "ParseObjectRecord": [
+      [
+       331,
+       361
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      17,
+      304
+     ],
+     [
+      434,
+      509
+     ],
+     [
+      555,
+      589
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0213",
+   "tests": [
+    "extra::FamDxfSpecDwg0213"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give exactly the result of the stated model (texts equal, numbers within the stated tolerance)"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, unrelated or repeated parts, boundary values on both sides) give the stated result, and each refusal case (a single change to a valid input, wrong order, missing or extra parts, a value out of range) is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_dxfspec_gate/dxf_objects.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_xref.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_doc_helpers.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_handles_helper.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-7114"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/dxf_objects.cpp",
+    "functions": {
+     "BuildClassRecord": [
+      [
+       364,
+       378
+      ]
+     ],
+     "BuildClassesSection": [
+      [
+       403,
+       416
+      ]
+     ],
+     "BuildHeaderSection": [
+      [
+       518,
+       530
+      ]
+     ],
+     "BuildObjectRecord": [
+      [
+       308,
+       329
+      ]
+     ],
+     "CalendarOfJulianDate": [
+      [
+       602,
+       620
+      ]
+     ],
+     "HeaderVariableCodes": [
+      [
+       511,
+       516
+      ]
+     ],
+     "JulianDateOf": [
+      [
+       591,
+       600
+      ]
+     ],
+     "ParseClassRecord": [
+      [
+       380,
+       401
+      ]
+     ],
+     "ParseClassesSection": [
+      [
+       418,
+       431
+      ]
+     ],
+     "ParseHeaderSection": [
+      [
+       532,
+       552
+      ]
+     ],
+     "ParseObjectRecord": [
+      [
+       331,
+       361
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      17,
+      304
+     ],
+     [
+      434,
+      509
+     ],
+     [
+      555,
+      589
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0218",
+   "tests": [
+    "extra::FamDxfSpecDwg0218"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give exactly the result of the stated model (texts equal, numbers within the stated tolerance)"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, unrelated or repeated parts, boundary values on both sides) give the stated result, and each refusal case (a single change to a valid input, wrong order, missing or extra parts, a value out of range) is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_dxfspec_gate/dxf_objects.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_xref.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_doc_helpers.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_handles_helper.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-7115"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/dxf_objects.cpp",
+    "functions": {
+     "BuildClassRecord": [
+      [
+       364,
+       378
+      ]
+     ],
+     "BuildClassesSection": [
+      [
+       403,
+       416
+      ]
+     ],
+     "BuildHeaderSection": [
+      [
+       518,
+       530
+      ]
+     ],
+     "BuildObjectRecord": [
+      [
+       308,
+       329
+      ]
+     ],
+     "CalendarOfJulianDate": [
+      [
+       602,
+       620
+      ]
+     ],
+     "HeaderVariableCodes": [
+      [
+       511,
+       516
+      ]
+     ],
+     "JulianDateOf": [
+      [
+       591,
+       600
+      ]
+     ],
+     "ParseClassRecord": [
+      [
+       380,
+       401
+      ]
+     ],
+     "ParseClassesSection": [
+      [
+       418,
+       431
+      ]
+     ],
+     "ParseHeaderSection": [
+      [
+       532,
+       552
+      ]
+     ],
+     "ParseObjectRecord": [
+      [
+       331,
+       361
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      17,
+      304
+     ],
+     [
+      434,
+      509
+     ],
+     [
+      555,
+      589
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0219",
+   "tests": [
+    "extra::FamDxfSpecDwg0219"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give exactly the result of the stated model (texts equal, numbers within the stated tolerance)"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, unrelated or repeated parts, boundary values on both sides) give the stated result, and each refusal case (a single change to a valid input, wrong order, missing or extra parts, a value out of range) is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_dxfspec_gate/dxf_objects.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_xref.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_doc_helpers.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_handles_helper.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-7116"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/dxf_objects.cpp",
+    "functions": {
+     "BuildClassRecord": [
+      [
+       364,
+       378
+      ]
+     ],
+     "BuildClassesSection": [
+      [
+       403,
+       416
+      ]
+     ],
+     "BuildHeaderSection": [
+      [
+       518,
+       530
+      ]
+     ],
+     "BuildObjectRecord": [
+      [
+       308,
+       329
+      ]
+     ],
+     "CalendarOfJulianDate": [
+      [
+       602,
+       620
+      ]
+     ],
+     "HeaderVariableCodes": [
+      [
+       511,
+       516
+      ]
+     ],
+     "JulianDateOf": [
+      [
+       591,
+       600
+      ]
+     ],
+     "ParseClassRecord": [
+      [
+       380,
+       401
+      ]
+     ],
+     "ParseClassesSection": [
+      [
+       418,
+       431
+      ]
+     ],
+     "ParseHeaderSection": [
+      [
+       532,
+       552
+      ]
+     ],
+     "ParseObjectRecord": [
+      [
+       331,
+       361
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      17,
+      304
+     ],
+     [
+      434,
+      509
+     ],
+     [
+      555,
+      589
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0221",
+   "tests": [
+    "extra::FamDxfSpecDwg0221"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give exactly the result of the stated model (texts equal, numbers within the stated tolerance)"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, unrelated or repeated parts, boundary values on both sides) give the stated result, and each refusal case (a single change to a valid input, wrong order, missing or extra parts, a value out of range) is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_dxfspec_gate/dxf_objects.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_xref.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_doc_helpers.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_handles_helper.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-7117"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/dxf_objects.cpp",
+    "functions": {
+     "BuildClassRecord": [
+      [
+       364,
+       378
+      ]
+     ],
+     "BuildClassesSection": [
+      [
+       403,
+       416
+      ]
+     ],
+     "BuildHeaderSection": [
+      [
+       518,
+       530
+      ]
+     ],
+     "BuildObjectRecord": [
+      [
+       308,
+       329
+      ]
+     ],
+     "CalendarOfJulianDate": [
+      [
+       602,
+       620
+      ]
+     ],
+     "HeaderVariableCodes": [
+      [
+       511,
+       516
+      ]
+     ],
+     "JulianDateOf": [
+      [
+       591,
+       600
+      ]
+     ],
+     "ParseClassRecord": [
+      [
+       380,
+       401
+      ]
+     ],
+     "ParseClassesSection": [
+      [
+       418,
+       431
+      ]
+     ],
+     "ParseHeaderSection": [
+      [
+       532,
+       552
+      ]
+     ],
+     "ParseObjectRecord": [
+      [
+       331,
+       361
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      17,
+      304
+     ],
+     [
+      434,
+      509
+     ],
+     [
+      555,
+      589
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0222",
+   "tests": [
+    "extra::FamDxfSpecDwg0222"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give exactly the result of the stated model (texts equal, numbers within the stated tolerance)"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, unrelated or repeated parts, boundary values on both sides) give the stated result, and each refusal case (a single change to a valid input, wrong order, missing or extra parts, a value out of range) is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_dxfspec_gate/dxf_objects.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_xref.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_doc_helpers.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_handles_helper.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-7118"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/dxf_objects.cpp",
+    "functions": {
+     "BuildClassRecord": [
+      [
+       364,
+       378
+      ]
+     ],
+     "BuildClassesSection": [
+      [
+       403,
+       416
+      ]
+     ],
+     "BuildHeaderSection": [
+      [
+       518,
+       530
+      ]
+     ],
+     "BuildObjectRecord": [
+      [
+       308,
+       329
+      ]
+     ],
+     "CalendarOfJulianDate": [
+      [
+       602,
+       620
+      ]
+     ],
+     "HeaderVariableCodes": [
+      [
+       511,
+       516
+      ]
+     ],
+     "JulianDateOf": [
+      [
+       591,
+       600
+      ]
+     ],
+     "ParseClassRecord": [
+      [
+       380,
+       401
+      ]
+     ],
+     "ParseClassesSection": [
+      [
+       418,
+       431
+      ]
+     ],
+     "ParseHeaderSection": [
+      [
+       532,
+       552
+      ]
+     ],
+     "ParseObjectRecord": [
+      [
+       331,
+       361
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      17,
+      304
+     ],
+     [
+      434,
+      509
+     ],
+     [
+      555,
+      589
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0106",
+   "tests": [
+    "extra::FamDxfSpecDwg0106"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give exactly the result of the stated model (texts equal, numbers within the stated tolerance)"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, unrelated or repeated parts, boundary values on both sides) give the stated result, and each refusal case (a single change to a valid input, wrong order, missing or extra parts, a value out of range) is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_dxfspec_gate/dxf_objects.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_xref.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_doc_helpers.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_handles_helper.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-7103"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/dxf_objects.cpp",
+    "functions": {
+     "BuildClassRecord": [
+      [
+       364,
+       378
+      ]
+     ],
+     "BuildClassesSection": [
+      [
+       403,
+       416
+      ]
+     ],
+     "BuildHeaderSection": [
+      [
+       518,
+       530
+      ]
+     ],
+     "BuildObjectRecord": [
+      [
+       308,
+       329
+      ]
+     ],
+     "CalendarOfJulianDate": [
+      [
+       602,
+       620
+      ]
+     ],
+     "HeaderVariableCodes": [
+      [
+       511,
+       516
+      ]
+     ],
+     "JulianDateOf": [
+      [
+       591,
+       600
+      ]
+     ],
+     "ParseClassRecord": [
+      [
+       380,
+       401
+      ]
+     ],
+     "ParseClassesSection": [
+      [
+       418,
+       431
+      ]
+     ],
+     "ParseHeaderSection": [
+      [
+       532,
+       552
+      ]
+     ],
+     "ParseObjectRecord": [
+      [
+       331,
+       361
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      17,
+      304
+     ],
+     [
+      434,
+      509
+     ],
+     [
+      555,
+      589
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0107",
+   "tests": [
+    "extra::FamDxfSpecDwg0107"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give exactly the result of the stated model (texts equal, numbers within the stated tolerance)"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, unrelated or repeated parts, boundary values on both sides) give the stated result, and each refusal case (a single change to a valid input, wrong order, missing or extra parts, a value out of range) is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_dxfspec_gate/dxf_objects.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_xref.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_doc_helpers.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_handles_helper.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-7104"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/dxf_objects.cpp",
+    "functions": {
+     "BuildClassRecord": [
+      [
+       364,
+       378
+      ]
+     ],
+     "BuildClassesSection": [
+      [
+       403,
+       416
+      ]
+     ],
+     "BuildHeaderSection": [
+      [
+       518,
+       530
+      ]
+     ],
+     "BuildObjectRecord": [
+      [
+       308,
+       329
+      ]
+     ],
+     "CalendarOfJulianDate": [
+      [
+       602,
+       620
+      ]
+     ],
+     "HeaderVariableCodes": [
+      [
+       511,
+       516
+      ]
+     ],
+     "JulianDateOf": [
+      [
+       591,
+       600
+      ]
+     ],
+     "ParseClassRecord": [
+      [
+       380,
+       401
+      ]
+     ],
+     "ParseClassesSection": [
+      [
+       418,
+       431
+      ]
+     ],
+     "ParseHeaderSection": [
+      [
+       532,
+       552
+      ]
+     ],
+     "ParseObjectRecord": [
+      [
+       331,
+       361
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      17,
+      304
+     ],
+     [
+      434,
+      509
+     ],
+     [
+      555,
+      589
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0104",
+   "tests": [
+    "extra::FamDxfSpecDwg0104"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give exactly the result of the stated model (texts equal, numbers within the stated tolerance)"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, unrelated or repeated parts, boundary values on both sides) give the stated result, and each refusal case (a single change to a valid input, wrong order, missing or extra parts, a value out of range) is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_dxfspec_gate/dxf_objects.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_xref.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_doc_helpers.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_handles_helper.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-7102"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/dxf_objects.cpp",
+    "functions": {
+     "BuildClassRecord": [
+      [
+       364,
+       378
+      ]
+     ],
+     "BuildClassesSection": [
+      [
+       403,
+       416
+      ]
+     ],
+     "BuildHeaderSection": [
+      [
+       518,
+       530
+      ]
+     ],
+     "BuildObjectRecord": [
+      [
+       308,
+       329
+      ]
+     ],
+     "CalendarOfJulianDate": [
+      [
+       602,
+       620
+      ]
+     ],
+     "HeaderVariableCodes": [
+      [
+       511,
+       516
+      ]
+     ],
+     "JulianDateOf": [
+      [
+       591,
+       600
+      ]
+     ],
+     "ParseClassRecord": [
+      [
+       380,
+       401
+      ]
+     ],
+     "ParseClassesSection": [
+      [
+       418,
+       431
+      ]
+     ],
+     "ParseHeaderSection": [
+      [
+       532,
+       552
+      ]
+     ],
+     "ParseObjectRecord": [
+      [
+       331,
+       361
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      17,
+      304
+     ],
+     [
+      434,
+      509
+     ],
+     [
+      555,
+      589
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0029",
+   "tests": [
+    "extra::FamDxfSpecDwg0029"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give exactly the result of the stated model (texts equal, numbers within the stated tolerance)"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, unrelated or repeated parts, boundary values on both sides) give the stated result, and each refusal case (a single change to a valid input, wrong order, missing or extra parts, a value out of range) is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_dxfspec_gate/dxf_objects.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_xref.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_doc_helpers.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_handles_helper.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-7101"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/dxf_objects.cpp",
+    "functions": {
+     "BuildClassRecord": [
+      [
+       364,
+       378
+      ]
+     ],
+     "BuildClassesSection": [
+      [
+       403,
+       416
+      ]
+     ],
+     "BuildHeaderSection": [
+      [
+       518,
+       530
+      ]
+     ],
+     "BuildObjectRecord": [
+      [
+       308,
+       329
+      ]
+     ],
+     "CalendarOfJulianDate": [
+      [
+       602,
+       620
+      ]
+     ],
+     "HeaderVariableCodes": [
+      [
+       511,
+       516
+      ]
+     ],
+     "JulianDateOf": [
+      [
+       591,
+       600
+      ]
+     ],
+     "ParseClassRecord": [
+      [
+       380,
+       401
+      ]
+     ],
+     "ParseClassesSection": [
+      [
+       418,
+       431
+      ]
+     ],
+     "ParseHeaderSection": [
+      [
+       532,
+       552
+      ]
+     ],
+     "ParseObjectRecord": [
+      [
+       331,
+       361
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      17,
+      304
+     ],
+     [
+      434,
+      509
+     ],
+     [
+      555,
+      589
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-AUTOCAD-XREF-0003",
+   "tests": [
+    "extra::FamDxfSpecXref0003"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give exactly the result of the stated model (texts equal, numbers within the stated tolerance)"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, unrelated or repeated parts, boundary values on both sides) give the stated result, and each refusal case (a single change to a valid input, wrong order, missing or extra parts, a value out of range) is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_dxfspec_gate/dxf_objects.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_xref.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_doc_helpers.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_handles_helper.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-7119"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/dxf_xref.cpp",
+    "functions": {
+     "AdjustMedia": [
+      [
+       245,
+       276
+      ]
+     ],
+     "BindSymbols": [
+      [
+       179,
+       200
+      ]
+     ],
+     "DimFromSetting": [
+      [
+       286,
+       292
+      ]
+     ],
+     "FadeBlend": [
+      [
+       278,
+       282
+      ]
+     ],
+     "LoadReferenceTree": [
+      [
+       222,
+       227
+      ]
+     ],
+     "MakeDependentName": [
+      [
+       164,
+       168
+      ]
+     ],
+     "NormalizePath": [
+      [
+       85,
+       91
+      ]
+     ],
+     "SavedPathFor": [
+      [
+       93,
+       123
+      ]
+     ],
+     "SplitDependentName": [
+      [
+       170,
+       177
+      ]
+     ],
+     "WouldCloseChain": [
+      [
+       229,
+       243
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      12,
+      83
+     ],
+     [
+      202,
+      220
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-AUTOCAD-XREF-0079",
+   "tests": [
+    "extra::FamDxfSpecXref0079"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give exactly the result of the stated model (texts equal, numbers within the stated tolerance)"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, unrelated or repeated parts, boundary values on both sides) give the stated result, and each refusal case (a single change to a valid input, wrong order, missing or extra parts, a value out of range) is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_dxfspec_gate/dxf_objects.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_xref.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_doc_helpers.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_handles_helper.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-7130"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/dxf_xref.cpp",
+    "functions": {
+     "AdjustMedia": [
+      [
+       245,
+       276
+      ]
+     ],
+     "BindSymbols": [
+      [
+       179,
+       200
+      ]
+     ],
+     "DimFromSetting": [
+      [
+       286,
+       292
+      ]
+     ],
+     "FadeBlend": [
+      [
+       278,
+       282
+      ]
+     ],
+     "LoadReferenceTree": [
+      [
+       222,
+       227
+      ]
+     ],
+     "MakeDependentName": [
+      [
+       164,
+       168
+      ]
+     ],
+     "NormalizePath": [
+      [
+       85,
+       91
+      ]
+     ],
+     "SavedPathFor": [
+      [
+       93,
+       123
+      ]
+     ],
+     "SplitDependentName": [
+      [
+       170,
+       177
+      ]
+     ],
+     "WouldCloseChain": [
+      [
+       229,
+       243
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      12,
+      83
+     ],
+     [
+      202,
+      220
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-AUTOCAD-XREF-0016",
+   "tests": [
+    "extra::FamDxfSpecXref0016"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give exactly the result of the stated model (texts equal, numbers within the stated tolerance)"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, unrelated or repeated parts, boundary values on both sides) give the stated result, and each refusal case (a single change to a valid input, wrong order, missing or extra parts, a value out of range) is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_dxfspec_gate/dxf_objects.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_xref.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_doc_helpers.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_handles_helper.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-7120"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/dxf_xref.cpp",
+    "functions": {
+     "AdjustMedia": [
+      [
+       245,
+       276
+      ]
+     ],
+     "BindSymbols": [
+      [
+       179,
+       200
+      ]
+     ],
+     "DimFromSetting": [
+      [
+       286,
+       292
+      ]
+     ],
+     "FadeBlend": [
+      [
+       278,
+       282
+      ]
+     ],
+     "LoadReferenceTree": [
+      [
+       222,
+       227
+      ]
+     ],
+     "MakeDependentName": [
+      [
+       164,
+       168
+      ]
+     ],
+     "NormalizePath": [
+      [
+       85,
+       91
+      ]
+     ],
+     "SavedPathFor": [
+      [
+       93,
+       123
+      ]
+     ],
+     "SplitDependentName": [
+      [
+       170,
+       177
+      ]
+     ],
+     "WouldCloseChain": [
+      [
+       229,
+       243
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      12,
+      83
+     ],
+     [
+      202,
+      220
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-AUTOCAD-XREF-0017",
+   "tests": [
+    "extra::FamDxfSpecXref0017"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give exactly the result of the stated model (texts equal, numbers within the stated tolerance)"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, unrelated or repeated parts, boundary values on both sides) give the stated result, and each refusal case (a single change to a valid input, wrong order, missing or extra parts, a value out of range) is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_dxfspec_gate/dxf_objects.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_xref.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_doc_helpers.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_handles_helper.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-7121"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/dxf_xref.cpp",
+    "functions": {
+     "AdjustMedia": [
+      [
+       245,
+       276
+      ]
+     ],
+     "BindSymbols": [
+      [
+       179,
+       200
+      ]
+     ],
+     "DimFromSetting": [
+      [
+       286,
+       292
+      ]
+     ],
+     "FadeBlend": [
+      [
+       278,
+       282
+      ]
+     ],
+     "LoadReferenceTree": [
+      [
+       222,
+       227
+      ]
+     ],
+     "MakeDependentName": [
+      [
+       164,
+       168
+      ]
+     ],
+     "NormalizePath": [
+      [
+       85,
+       91
+      ]
+     ],
+     "SavedPathFor": [
+      [
+       93,
+       123
+      ]
+     ],
+     "SplitDependentName": [
+      [
+       170,
+       177
+      ]
+     ],
+     "WouldCloseChain": [
+      [
+       229,
+       243
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      12,
+      83
+     ],
+     [
+      202,
+      220
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-AUTOCAD-XREF-0018",
+   "tests": [
+    "extra::FamDxfSpecXref0018"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give exactly the result of the stated model (texts equal, numbers within the stated tolerance)"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, unrelated or repeated parts, boundary values on both sides) give the stated result, and each refusal case (a single change to a valid input, wrong order, missing or extra parts, a value out of range) is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_dxfspec_gate/dxf_objects.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_xref.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_doc_helpers.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_handles_helper.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-7122"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/dxf_xref.cpp",
+    "functions": {
+     "AdjustMedia": [
+      [
+       245,
+       276
+      ]
+     ],
+     "BindSymbols": [
+      [
+       179,
+       200
+      ]
+     ],
+     "DimFromSetting": [
+      [
+       286,
+       292
+      ]
+     ],
+     "FadeBlend": [
+      [
+       278,
+       282
+      ]
+     ],
+     "LoadReferenceTree": [
+      [
+       222,
+       227
+      ]
+     ],
+     "MakeDependentName": [
+      [
+       164,
+       168
+      ]
+     ],
+     "NormalizePath": [
+      [
+       85,
+       91
+      ]
+     ],
+     "SavedPathFor": [
+      [
+       93,
+       123
+      ]
+     ],
+     "SplitDependentName": [
+      [
+       170,
+       177
+      ]
+     ],
+     "WouldCloseChain": [
+      [
+       229,
+       243
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      12,
+      83
+     ],
+     [
+      202,
+      220
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-AUTOCAD-XREF-0059",
+   "tests": [
+    "extra::FamDxfSpecXref0059"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give exactly the result of the stated model (texts equal, numbers within the stated tolerance)"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, unrelated or repeated parts, boundary values on both sides) give the stated result, and each refusal case (a single change to a valid input, wrong order, missing or extra parts, a value out of range) is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_dxfspec_gate/dxf_objects.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_xref.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_doc_helpers.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_handles_helper.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-7128"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/dxf_xref.cpp",
+    "functions": {
+     "AdjustMedia": [
+      [
+       245,
+       276
+      ]
+     ],
+     "BindSymbols": [
+      [
+       179,
+       200
+      ]
+     ],
+     "DimFromSetting": [
+      [
+       286,
+       292
+      ]
+     ],
+     "FadeBlend": [
+      [
+       278,
+       282
+      ]
+     ],
+     "LoadReferenceTree": [
+      [
+       222,
+       227
+      ]
+     ],
+     "MakeDependentName": [
+      [
+       164,
+       168
+      ]
+     ],
+     "NormalizePath": [
+      [
+       85,
+       91
+      ]
+     ],
+     "SavedPathFor": [
+      [
+       93,
+       123
+      ]
+     ],
+     "SplitDependentName": [
+      [
+       170,
+       177
+      ]
+     ],
+     "WouldCloseChain": [
+      [
+       229,
+       243
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      12,
+      83
+     ],
+     [
+      202,
+      220
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-AUTOCAD-XREF-0029",
+   "tests": [
+    "extra::FamDxfSpecXref0029"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give exactly the result of the stated model (texts equal, numbers within the stated tolerance)"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, unrelated or repeated parts, boundary values on both sides) give the stated result, and each refusal case (a single change to a valid input, wrong order, missing or extra parts, a value out of range) is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_dxfspec_gate/dxf_objects.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_xref.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_doc_helpers.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_handles_helper.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-7125"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/dxf_xref.cpp",
+    "functions": {
+     "AdjustMedia": [
+      [
+       245,
+       276
+      ]
+     ],
+     "BindSymbols": [
+      [
+       179,
+       200
+      ]
+     ],
+     "DimFromSetting": [
+      [
+       286,
+       292
+      ]
+     ],
+     "FadeBlend": [
+      [
+       278,
+       282
+      ]
+     ],
+     "LoadReferenceTree": [
+      [
+       222,
+       227
+      ]
+     ],
+     "MakeDependentName": [
+      [
+       164,
+       168
+      ]
+     ],
+     "NormalizePath": [
+      [
+       85,
+       91
+      ]
+     ],
+     "SavedPathFor": [
+      [
+       93,
+       123
+      ]
+     ],
+     "SplitDependentName": [
+      [
+       170,
+       177
+      ]
+     ],
+     "WouldCloseChain": [
+      [
+       229,
+       243
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      12,
+      83
+     ],
+     [
+      202,
+      220
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-AUTOCAD-XREF-0070",
+   "tests": [
+    "extra::FamDxfSpecXref0070"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give exactly the result of the stated model (texts equal, numbers within the stated tolerance)"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, unrelated or repeated parts, boundary values on both sides) give the stated result, and each refusal case (a single change to a valid input, wrong order, missing or extra parts, a value out of range) is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_dxfspec_gate/dxf_objects.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_xref.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_doc_helpers.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_handles_helper.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-7129"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/dxf_xref.cpp",
+    "functions": {
+     "AdjustMedia": [
+      [
+       245,
+       276
+      ]
+     ],
+     "BindSymbols": [
+      [
+       179,
+       200
+      ]
+     ],
+     "DimFromSetting": [
+      [
+       286,
+       292
+      ]
+     ],
+     "FadeBlend": [
+      [
+       278,
+       282
+      ]
+     ],
+     "LoadReferenceTree": [
+      [
+       222,
+       227
+      ]
+     ],
+     "MakeDependentName": [
+      [
+       164,
+       168
+      ]
+     ],
+     "NormalizePath": [
+      [
+       85,
+       91
+      ]
+     ],
+     "SavedPathFor": [
+      [
+       93,
+       123
+      ]
+     ],
+     "SplitDependentName": [
+      [
+       170,
+       177
+      ]
+     ],
+     "WouldCloseChain": [
+      [
+       229,
+       243
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      12,
+      83
+     ],
+     [
+      202,
+      220
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-AUTOCAD-XREF-0041",
+   "tests": [
+    "extra::FamDxfSpecXref0041"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give exactly the result of the stated model (texts equal, numbers within the stated tolerance)"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, unrelated or repeated parts, boundary values on both sides) give the stated result, and each refusal case (a single change to a valid input, wrong order, missing or extra parts, a value out of range) is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_dxfspec_gate/dxf_objects.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_xref.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_doc_helpers.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_handles_helper.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-7126"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/dxf_xref.cpp",
+    "functions": {
+     "AdjustMedia": [
+      [
+       245,
+       276
+      ]
+     ],
+     "BindSymbols": [
+      [
+       179,
+       200
+      ]
+     ],
+     "DimFromSetting": [
+      [
+       286,
+       292
+      ]
+     ],
+     "FadeBlend": [
+      [
+       278,
+       282
+      ]
+     ],
+     "LoadReferenceTree": [
+      [
+       222,
+       227
+      ]
+     ],
+     "MakeDependentName": [
+      [
+       164,
+       168
+      ]
+     ],
+     "NormalizePath": [
+      [
+       85,
+       91
+      ]
+     ],
+     "SavedPathFor": [
+      [
+       93,
+       123
+      ]
+     ],
+     "SplitDependentName": [
+      [
+       170,
+       177
+      ]
+     ],
+     "WouldCloseChain": [
+      [
+       229,
+       243
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      12,
+      83
+     ],
+     [
+      202,
+      220
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-AUTOCAD-XREF-0046",
+   "tests": [
+    "extra::FamDxfSpecXref0046"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give exactly the result of the stated model (texts equal, numbers within the stated tolerance)"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, unrelated or repeated parts, boundary values on both sides) give the stated result, and each refusal case (a single change to a valid input, wrong order, missing or extra parts, a value out of range) is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_dxfspec_gate/dxf_objects.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_xref.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_doc_helpers.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_handles_helper.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-7127"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/dxf_xref.cpp",
+    "functions": {
+     "AdjustMedia": [
+      [
+       245,
+       276
+      ]
+     ],
+     "BindSymbols": [
+      [
+       179,
+       200
+      ]
+     ],
+     "DimFromSetting": [
+      [
+       286,
+       292
+      ]
+     ],
+     "FadeBlend": [
+      [
+       278,
+       282
+      ]
+     ],
+     "LoadReferenceTree": [
+      [
+       222,
+       227
+      ]
+     ],
+     "MakeDependentName": [
+      [
+       164,
+       168
+      ]
+     ],
+     "NormalizePath": [
+      [
+       85,
+       91
+      ]
+     ],
+     "SavedPathFor": [
+      [
+       93,
+       123
+      ]
+     ],
+     "SplitDependentName": [
+      [
+       170,
+       177
+      ]
+     ],
+     "WouldCloseChain": [
+      [
+       229,
+       243
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      12,
+      83
+     ],
+     [
+      202,
+      220
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-AUTOCAD-XREF-0020",
+   "tests": [
+    "extra::FamDxfSpecXref0020"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give exactly the result of the stated model (texts equal, numbers within the stated tolerance)"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, unrelated or repeated parts, boundary values on both sides) give the stated result, and each refusal case (a single change to a valid input, wrong order, missing or extra parts, a value out of range) is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_dxfspec_gate/dxf_objects.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_xref.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_doc_helpers.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_handles_helper.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-7124"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/dxf_xref.cpp",
+    "functions": {
+     "AdjustMedia": [
+      [
+       245,
+       276
+      ]
+     ],
+     "BindSymbols": [
+      [
+       179,
+       200
+      ]
+     ],
+     "DimFromSetting": [
+      [
+       286,
+       292
+      ]
+     ],
+     "FadeBlend": [
+      [
+       278,
+       282
+      ]
+     ],
+     "LoadReferenceTree": [
+      [
+       222,
+       227
+      ]
+     ],
+     "MakeDependentName": [
+      [
+       164,
+       168
+      ]
+     ],
+     "NormalizePath": [
+      [
+       85,
+       91
+      ]
+     ],
+     "SavedPathFor": [
+      [
+       93,
+       123
+      ]
+     ],
+     "SplitDependentName": [
+      [
+       170,
+       177
+      ]
+     ],
+     "WouldCloseChain": [
+      [
+       229,
+       243
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      12,
+      83
+     ],
+     [
+      202,
+      220
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-AUTOCAD-XREF-0019",
+   "tests": [
+    "extra::FamDxfSpecXref0019"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give exactly the result of the stated model (texts equal, numbers within the stated tolerance)"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, unrelated or repeated parts, boundary values on both sides) give the stated result, and each refusal case (a single change to a valid input, wrong order, missing or extra parts, a value out of range) is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_dxfspec_gate/dxf_objects.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_xref.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_doc_helpers.json",
+    "parity/qc/w0_p2_dxfspec_gate/dxf_handles_helper.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-7123"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/dxf_xref.cpp",
+    "functions": {
+     "AdjustMedia": [
+      [
+       245,
+       276
+      ]
+     ],
+     "BindSymbols": [
+      [
+       179,
+       200
+      ]
+     ],
+     "DimFromSetting": [
+      [
+       286,
+       292
+      ]
+     ],
+     "FadeBlend": [
+      [
+       278,
+       282
+      ]
+     ],
+     "LoadReferenceTree": [
+      [
+       222,
+       227
+      ]
+     ],
+     "MakeDependentName": [
+      [
+       164,
+       168
+      ]
+     ],
+     "NormalizePath": [
+      [
+       85,
+       91
+      ]
+     ],
+     "SavedPathFor": [
+      [
+       93,
+       123
+      ]
+     ],
+     "SplitDependentName": [
+      [
+       170,
+       177
+      ]
+     ],
+     "WouldCloseChain": [
+      [
+       229,
+       243
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      12,
+      83
+     ],
+     [
+      202,
+      220
+     ]
+    ]
+   }
+  }
+ ]
+}
