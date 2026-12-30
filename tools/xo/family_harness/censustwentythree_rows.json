@@ -1,0 +1,236 @@
+[
+ {
+  "id": "D8-REVIT-SPLIT-0028",
+  "test": "extra::FamCensusTwentyThreeRoofSlopeArrowBySlope",
+  "op": "SlopeFromArrowSlope, SlopeFromArrow, PolygonSurfaceArea",
+  "statement": "Roof slope arrow given by a slope value (kernel sq17::SlopeFromArrowSlope, with the head-height form sq17::SlopeFromArrow and PolygonSurfaceArea): an arrow from a tail to a head in plan with the roof height at the tail and a slope (rise over run along the arrow, negative falling, zero flat) defines the plane z = a x + b y + c whose height at any plan point is the tail height plus the slope times the distance of that point's projection along the arrow, whatever the arrow's direction (along an axis or oblique) and length; its steepest gradient is the absolute slope, its angle the arctangent of it in degrees and its surface-to-plan area factor the square root of one plus the square of the slope; giving the head height instead of the slope gives the same plane when the slope equals the height difference over the arrow length; the surface area of a footprint polygon on it is the plan area times that factor; an arrow of zero length is refused by both forms",
+  "rest": "that the arrow lies within the footprint, picking and drawing the arrow, the roof element made from the plane, and the reference application's own results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "height, plane coefficients, gradient, angle and area factor from a slope on arrows along both axes in both senses and oblique, for rising, falling, flat and steep slopes"
+   },
+   {
+    "id": "c2",
+    "text": "the head-height form gives the plane of the same slope: head height equal to the tail height plus slope times arrow length (ten arrows)"
+   },
+   {
+    "id": "c3",
+    "text": "the surface area of a footprint polygon on the plane is the plan area times sqrt(1 + slope^2): rectangle, L shape, triangle and a clockwise listing at four slopes"
+   },
+   {
+    "id": "c4",
+    "text": "an arrow of zero length is refused by the slope form"
+   },
+   {
+    "id": "c5",
+    "text": "the head-height form refuses a zero-length arrow as well, and accepts an arrow 1e-3 long (heights 3 and 3.001)"
+   }
+  ],
+  "cases": 60,
+  "corpus": "tables of 60 cases in tools/xo/family_harness/gen_censustwentythree.py (independent oracle), grouped into 5 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-8 on coordinates and knots (1e-9 on closed forms, 1e-11 on the near-degenerate offsets); counts, flags and refusals exact"
+  },
+  "split_id": "D8-REVIT-SPLITB-8401",
+  "notes": "P2 census23 2026-12-30: residual SPLIT row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censustwentythree_tests.cpp, data from tools/xo/family_harness/gen_censustwentythree.py) of the kernel function(s) SlopeFromArrowSlope, SlopeFromArrow, PolygonSurfaceArea; statement narrowed to what the table pins, the rest lives in open row D8-REVIT-SPLITB-8401."
+ },
+ {
+  "id": "D8-REVIT-SPLIT-0005",
+  "test": "extra::FamCensusTwentyThreeFloorSlopePlanes",
+  "op": "SlopeFromVertexHeights, SlopeFromAxisPitch, SlopeFromEdgeAngle",
+  "statement": "Floor sloped planes over a boundary sketch (kernel sq17::SlopeFromVertexHeights, SlopeFromAxisPitch and SlopeFromEdgeAngle): heights given at the vertices of a boundary give the plane through them (found here by the cross product of two edge vectors from the first three vertices that are not collinear in plan) and every vertex height reads back, a vertex more than the stated tolerance off the plane refusing the whole plane (a deviation just inside the tolerance accepted), fewer than three vertices or all vertices collinear in plan refused; a plane through an axis line at a given height rising by the tangent of a pitch per unit of perpendicular distance, on the left of the axis direction, falling for a negative pitch and refused for a pitch of 90 degrees or more or an axis of zero length; and the same plane taken from a boundary edge with the interior on either side of the edge, refused when the interior point lies on the edge line",
+  "rest": "applying the plane to a floor element and its sketch, per-edge Defines Slope flags, shape-edited sub-elements and the reference application's own results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the plane through the heights at the vertices of a boundary, with every vertex height read back from it (rectangle, five-vertex polygon, tilted in one direction, a triangle, a plane with a collinear third vertex, vertices in all quadrants)"
+   },
+   {
+    "id": "c2",
+    "text": "a vertex off the plane by 0.0009 passes a tolerance of 0.001 and one off by 0.0011 (above or below) refuses the plane; the fourth vertex is checked as well as the first three"
+   },
+   {
+    "id": "c3",
+    "text": "fewer than three vertices or vertices all collinear in plan are refused; a bend of 2e-12 (determinant above 1e-12) is accepted and 5e-13 refused"
+   },
+   {
+    "id": "c4",
+    "text": "axis pitch plane: height on the axis, rise per perpendicular distance tan(pitch) on the left of the axis, for axes along both directions of both axes and oblique, rising, falling, flat and steep"
+   },
+   {
+    "id": "c5",
+    "text": "axis pitch refusals: a pitch of 90, -90 or more, and an axis of zero length (89.9 is accepted in the previous clause)"
+   },
+   {
+    "id": "c6",
+    "text": "edge angle plane: the plane through the edge at its height rising at the angle toward the interior point's side, whichever way the edge is listed"
+   },
+   {
+    "id": "c7",
+    "text": "an interior point on the edge line is refused (also when the point lies beyond the edge's ends), a zero-length edge is refused, a 90 degree angle is refused"
+   }
+  ],
+  "cases": 53,
+  "corpus": "tables of 53 cases in tools/xo/family_harness/gen_censustwentythree.py (independent oracle), grouped into 7 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-8 on coordinates and knots (1e-9 on closed forms, 1e-11 on the near-degenerate offsets); counts, flags and refusals exact"
+  },
+  "split_id": "D8-REVIT-SPLITB-8402",
+  "notes": "P2 census23 2026-12-30: residual SPLIT row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censustwentythree_tests.cpp, data from tools/xo/family_harness/gen_censustwentythree.py) of the kernel function(s) SlopeFromVertexHeights, SlopeFromAxisPitch, SlopeFromEdgeAngle; statement narrowed to what the table pins, the rest lives in open row D8-REVIT-SPLITB-8402."
+ },
+ {
+  "id": "D8-REVIT-SPLIT-0064",
+  "test": "extra::FamCensusTwentyThreeFoundationBoundaryOffset",
+  "op": "OffsetPolygonInward",
+  "statement": "Foundation slab boundary offset by mitre on non-rectangular boundaries (kernel bim4::OffsetPolygonInward): each edge of a counter-clockwise polygon moves inward by its own distance (outward for a negative one) and neighbouring offset lines meet at a mitre vertex, including at a concave (reflex) corner and on boundaries of three or more than four edges; the offset triangle is similar to the original with the inradius reduced by the distance; a uniform distance leaves parallel edges the distance apart; distances differing per edge give the intersection of the individually offset lines; a boundary with fewer than three vertices, a distance list of another length, an edge shorter than 1e-12 or two neighbouring edges that are parallel (turn sine under 1e-12) is refused",
+  "rest": "concave corners resolved by trimming instead of a mitre, boundaries that offset into themselves, arcs, the instance property that holds the offset and the reference application's own results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "L-shaped boundary (one reflex corner) offset inward and outward by 0.25 and 0.5 and by a different distance on each edge"
+   },
+   {
+    "id": "c2",
+    "text": "T-shaped boundary (two reflex corners) and a pentagon offset uniformly and per edge"
+   },
+   {
+    "id": "c3",
+    "text": "the 3-4-5 triangle offset inward by d is similar to it with inradius 1 - d: vertex values for d = 0.25, 0.5 and an outward -0.5; and a rectangle offset uniformly stays a rectangle of the reduced size"
+   },
+   {
+    "id": "c4",
+    "text": "refusals: two vertices, a distance list shorter or longer than the vertex list, an edge of length 5e-13 (and 5e-12 accepted), neighbouring edges parallel (collinear vertex, a bend of 5e-13 refused and 2e-12 accepted)"
+   }
+  ],
+  "cases": 29,
+  "corpus": "tables of 29 cases in tools/xo/family_harness/gen_censustwentythree.py (independent oracle), grouped into 4 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-8 on coordinates and knots (1e-9 on closed forms, 1e-11 on the near-degenerate offsets); counts, flags and refusals exact"
+  },
+  "split_id": "D8-REVIT-SPLITB-8403",
+  "notes": "P2 census23 2026-12-30: residual SPLIT row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censustwentythree_tests.cpp, data from tools/xo/family_harness/gen_censustwentythree.py) of the kernel function(s) OffsetPolygonInward; statement narrowed to what the table pins, the rest lives in open row D8-REVIT-SPLITB-8403."
+ },
+ {
+  "id": "D8-REVIT-SPLIT-0066",
+  "test": "extra::FamCensusTwentyThreeStaticRegainSizing",
+  "op": "StaticRegainDownstreamVelocity, StaticRegain, DiameterForVelocity",
+  "statement": "Static-regain duct sizing (kernel bim4::StaticRegainDownstreamVelocity, StaticRegain and bim3::DiameterForVelocity): after a branch a duct section is sized so that the static pressure regained by the velocity drop, R times half the air density times the difference of the squared velocities, pays for the friction loss of the next section, so the downstream velocity is sqrt(V1^2 - 2 dp / (R rho)) and the regain equals the loss; the round duct for a given flow at that velocity has diameter sqrt(4 Q / (pi V2)); no loss keeps the velocity; a loss that the regain cannot pay (velocity squared not positive, including exactly zero), a regain factor of zero or below or above one (one itself accepted) and a density of zero or below give no velocity (reported as -1)",
+  "rest": "choosing the next larger stock size, the fixed-size constraint lock, equal-friction and velocity methods, tables of regain factors, and the reference application's own sizing results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "downstream velocity, the regain between the velocities (equal to the friction loss paid) and the round duct diameter for the flow, eight combinations including R = 1 and a loss of zero"
+   },
+   {
+    "id": "c2",
+    "text": "losses the regain cannot pay: 50 Pa at R 0.75 (negative velocity squared), a loss that makes the velocity squared exactly zero (refused: V 4, density 2, R 0.5, 8 Pa) against 7.5 Pa (velocity 1, accepted) and 44.9 Pa at R 0.75 (accepted)"
+   },
+   {
+    "id": "c3",
+    "text": "regain factor and density limits: R = 0 (with a loss of 5 Pa, a negative loss of -5 Pa and no loss), 1.0000001 and -0.5 and a density of 0 and -1 give no velocity; R = 1, R = 1e-6 and R = 0.01 with no loss or a negative loss are accepted, and R = 1e-6 with 5 Pa is refused because the regain cannot pay that loss"
+   }
+  ],
+  "cases": 31,
+  "corpus": "tables of 31 cases in tools/xo/family_harness/gen_censustwentythree.py (independent oracle), grouped into 3 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-8 on coordinates and knots (1e-9 on closed forms, 1e-11 on the near-degenerate offsets); counts, flags and refusals exact"
+  },
+  "split_id": "D8-REVIT-SPLITB-8404",
+  "notes": "P2 census23 2026-12-30: residual SPLIT row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censustwentythree_tests.cpp, data from tools/xo/family_harness/gen_censustwentythree.py) of the kernel function(s) StaticRegainDownstreamVelocity, StaticRegain, DiameterForVelocity; statement narrowed to what the table pins, the rest lives in open row D8-REVIT-SPLITB-8404."
+ },
+ {
+  "id": "D8-RHINO-SPLIT-0002",
+  "test": "extra::FamCensusTwentyThreeBlendCurves",
+  "op": "BlendCurves",
+  "statement": "Blend curves between lines and Bezier curves of other degrees, at interior parameters and with every flag combination (kernel NurbsCurve::BlendCurves): the blend is the Bezier curve of degree 2g + 1 (g the continuity 1 to 4: cubic for G1, degree 9 for G4) from the point of the first curve at its parameter to the point of the second at its parameter whose derivatives of order 1 to g at the start equal the first curve's own derivatives there and at the end equal the second curve's, an odd-order derivative negated when that curve's reverse flag is set; the host curves are lines (two control points) and Bezier curves of degree 2 to 5, taken at their ends and at interior parameters; the call fails when the two points coincide, and throws an invalid-argument error for a continuity outside 1 to 4 or a parameter outside the curve's domain",
+  "rest": "arcs and other rational curves, closed and periodic hosts, hosts whose domain is not 0..1, the bulge handles of the command and the reference application's own results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "two lines, continuity 1 to 4, from the end of the first (parameter 1) to the start of the second (parameter 0), with the sense flags clear; the blend of degree 3, 5, 7 and 9, that is 2g + 1"
+   },
+   {
+    "id": "c2",
+    "text": "lines and quadratic Bezier curves at their ends: line to quadratic, quadratic to line and quadratic to quadratic at continuity 1, 2 and 3"
+   },
+   {
+    "id": "c3",
+    "text": "quartic and quintic Bezier hosts against cubic and line hosts at continuity 1 to 4"
+   },
+   {
+    "id": "c4",
+    "text": "the sense flags: reverse on the first, on the second and on both change only the odd-order derivatives (lines, a cubic pair and a quartic against a quintic at continuity 1 to 4)"
+   },
+   {
+    "id": "c5",
+    "text": "interior parameters of a host: a cubic at 0.4 and 0.75, a quartic at 0.5, a quintic at 0.3 and 0.9, against another host at its end, continuity 1 to 4"
+   },
+   {
+    "id": "c6",
+    "text": "refusals: coincident end points fail without throwing (any continuity, a coincidence of 1e-10 on points of scale 10, a gap of exactly 1e-9 at scale 1 refused and 1.001e-9 accepted); continuity 0 and 5 throw; a parameter outside [0, 1] on either host throws"
+   }
+  ],
+  "cases": 61,
+  "corpus": "tables of 61 cases in tools/xo/family_harness/gen_censustwentythree.py (independent oracle), grouped into 6 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-8 on coordinates and knots (1e-9 on closed forms, 1e-11 on the near-degenerate offsets); counts, flags and refusals exact"
+  },
+  "split_id": "D8-RHINO-SPLITB-8401",
+  "notes": "P2 census23 2026-12-30: residual SPLIT row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censustwentythree_tests.cpp, data from tools/xo/family_harness/gen_censustwentythree.py) of the kernel function(s) BlendCurves; statement narrowed to what the table pins, the rest lives in open row D8-RHINO-SPLITB-8401."
+ },
+ {
+  "id": "D8-REVIT-SPLIT-0014",
+  "test": "extra::FamCensusTwentyThreeRampRailing",
+  "op": "PlanRailing, TopRailElevation",
+  "statement": "Railing on a ramp host (kernel bim3::PlanRailing and TopRailElevation, with the host given as its profile of horizontal distance against elevation): along a ramp's sloped run the railing length is the true length of the run, posts stand at both ends and at every vertex with equal bays no longer than the maximum post spacing (the fewest bays that satisfy it), each bay holds the fewest balusters of the given width that leave every clear gap within the limit, evenly spaced between the posts; the top rail of a railing that follows its host is the profile elevation at the station (linear between profile vertices, a station within 1e-12 beyond a vertex counting as at that vertex, a segment shorter than 1e-12 taking its start elevation, the first elevation before the start and the last one beyond the end) plus the rail height, and with the follow flag off it is the starting elevation plus the height, so a host profile with another slope gives the new elevations at the same stations; an empty or single-vertex path has no posts",
+  "rest": "railings created on an existing ramp element, their automatic update when the ramp is edited in a model, ramp landings as separate elements, profile-based rail geometry and the reference application's own results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "one ramp run: the length is the true hypotenuse, equal bays no longer than the spacing and balusters in each bay (spacings 1.2, 1.5, 2 and 5, widths 0.02 and 0.04, clear limits 0.1 and 0.11)"
+   },
+   {
+    "id": "c2",
+    "text": "a ramp with a level landing (three runs, a post at each vertex shared by the neighbouring runs)"
+   },
+   {
+    "id": "c3",
+    "text": "nothing to plan: an empty path or one vertex has length 0 and no posts; a spacing of 0 or below gives no posts (the length is still the path length); a zero-length segment adds none"
+   },
+   {
+    "id": "c4",
+    "text": "top rail following the host: stations before the start, at the start, inside runs, at vertices, in the middle of the profile and beyond its end (three profiles, rail height 1.0)"
+   },
+   {
+    "id": "c5",
+    "text": "the vertex tolerance: a station within 1e-12 beyond a vertex still belongs to the segment before it (and 5e-10 beyond does not); a profile segment shorter than 1e-12 is a step taking its start elevation, one of exactly 1e-12 or of 5e-10 is interpolated"
+   },
+   {
+    "id": "c6",
+    "text": "a railing that does not follow its host stays at the starting elevation plus the height at every station"
+   },
+   {
+    "id": "c7",
+    "text": "editing the host's slope moves the rail with it: heights at the same stations for slopes 0.05, 1/12, 0.125 and a falling -0.04"
+   },
+   {
+    "id": "c8",
+    "text": "an empty host profile gives the rail height alone"
+   }
+  ],
+  "cases": 71,
+  "corpus": "tables of 71 cases in tools/xo/family_harness/gen_censustwentythree.py (independent oracle), grouped into 8 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-8 on coordinates and knots (1e-9 on closed forms, 1e-11 on the near-degenerate offsets); counts, flags and refusals exact"
+  },
+  "split_id": "D8-REVIT-SPLITB-8405",
+  "notes": "P2 census23 2026-12-30: residual SPLIT row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censustwentythree_tests.cpp, data from tools/xo/family_harness/gen_censustwentythree.py) of the kernel function(s) PlanRailing, TopRailElevation; statement narrowed to what the table pins, the rest lives in open row D8-REVIT-SPLITB-8405."
+ }
+]
