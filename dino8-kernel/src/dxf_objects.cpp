@@ -36,6 +36,9 @@ bool IntFits(const std::string& text, long long lo, long long hi) {
 bool DoubleFits(const std::string& text) {
   const char first = text[0];
   if (!(first == '-' || first == '+' || first == '.' || (first >= '0' && first <= '9'))) return false;
+  for (char c : text) {  // decimal text only: no hexadecimal floats, no inf or nan words
+    if (!((c >= '0' && c <= '9') || c == '+' || c == '-' || c == '.' || c == 'e' || c == 'E')) return false;
+  }
   char* end = nullptr;
   const double v = std::strtod(text.c_str(), &end);
   return end == text.c_str() + text.size() && std::isfinite(v);

@@ -18,6 +18,7 @@ DATA = os.path.join(ROOT, "dino8-kernel", "tests", "extra", "data", "fam_dxfspec
 TESTS = os.path.join(ROOT, "dino8-kernel", "tests", "extra", "fam_dxfspec_tests.cpp")
 ROWS = os.path.join(ROOT, "tools", "xo", "family_harness", "dxfspec_rows.json")
 
+NUM_EXACT = 1e-300  # any positive tolerance below one unit in the last place makes the comparison numeric and exact
 CASES = {}   # row key -> list of (label, group, tol, in, want, refuse)
 
 
@@ -206,7 +207,7 @@ def refusals(key, t, handle, owner, reactors, fields, extra=()):
     for i, (c, v) in enumerate(fields):
         k = spec_kinds.get(c, free_kind(c) if t == "XRECORD" else "any")
         bad = {"flag": ["2", "-1", ""], "handle": ["0", "XY", ""], "text": ["", "a\nb", "a\rb"], "int16": ["32768", "x", " 5", "5 ", ""], "int32": ["2147483648", "x", " 5", "5 ", "99999999999999999999"],
-               "dbl": ["x", "1e999", "", " 1", "1 "], "int64": ["9223372036854775808", "x", " 5"], "clone": ["6", "-1"], "chunk": ["ABC", "GG"], "any": ["a\nb", "a\rb"]}[k]
+               "dbl": ["x", "1e999", "", " 1", "1 ", "0x10", "0x1p3", "0X1", "-0x1.8"], "int64": ["9223372036854775808", "x", " 5"], "clone": ["6", "-1"], "chunk": ["ABC", "GG"], "any": ["a\nb", "a\rb"]}[k]
         if t == "XRECORD" and 290 <= c <= 299:
             bad = ["2", "-1", ""]
         if t == "XRECORD" and 160 <= c <= 169:
@@ -414,6 +415,9 @@ def build_objects():
     obj_case(k, "chunk data", "XRECORD", "D0", "3", [], [(280, "1"), (310, "00FF"), (310, "")])
     obj_case(k, "numbers with signs and the largest 64-bit values", "XRECORD", "D0", "3", [], [(280, "0"), (70, "+7"), (70, "9"), (70, "0"), (160, "9223372036854775807"), (160, "-9223372036854775808"), (290, "0"), (290, "1"), (319, "0A"), (320, "2A")])
     refusals(k, "XRECORD", "D0", "3", ["9"], [(280, "1"), (1, "text"), (40, "1.5"), (70, "3"), (90, "5"), (160, "7"), (290, "1"), (310, "00FF"), (319, "0A"), (320, "2A"), (330, "1F"), (369, "B")])
+    for code in (10, 40, 110, 210, 460):
+        for hv in ("0x10", "0x1p3", "0X1"):
+            obj_refuse_build(k, "XRECORD: real group %d with the text %s is refused" % (code, hv), "XRECORD", "D0", "3", [], [(280, "1"), (code, hv)])
     obj_refuse_build(k, "XRECORD: 64-bit data past the largest value", "XRECORD", "D0", "3", [], [(280, "1"), (160, "9223372036854775808")])
     add(k, "XRECORD: 64-bit data at the lowest value, after an overflow", 2, ["build", "XRECORD", "D0", "3", "", "280=1", "160=-9223372036854775808"],
         ["0=XRECORD", "5=D0", "330=3", "100=AcDbXrecord", "280=1", "160=-9223372036854775808"])
@@ -572,6 +576,11 @@ def build_header():
     add(key, "$EXTMIN with a non-finite coordinate", 2, ["build", "9=$EXTMIN", "10=1", "20=1e999", "30=0"], refuse=True)
     add(key, "$LIMMIN with three coordinates", 2, ["build", "9=$LIMMIN", "10=0", "20=0", "30=0"], refuse=True)
     add(key, "$EXTMIN with two coordinates", 2, ["build", "9=$EXTMIN", "10=0", "20=0"], refuse=True)
+    for hv in ("0x10", "0x1p3", "0X1", "+0x1", "1p3"):
+        add(key, "$LTSCALE with the text %s is refused" % hv, 2, ["build", "9=$LTSCALE", "40=" + hv], refuse=True)
+        add(key, "$TDCREATE with the text %s is refused (parse)" % hv, 2, ["parse", "9=$TDCREATE", "40=" + hv], refuse=True)
+        add(key, "$EXTMIN with the text %s in x is refused" % hv, 2, ["build", "9=$EXTMIN", "10=" + hv, "20=0", "30=0"], refuse=True)
+        add(key, "unknown variable with the double text %s is refused" % hv, 2, ["build", "9=$MYVAR", "40=" + hv], refuse=True)
     add(key, "$EXTMIN with a leading blank in a number", 2, ["build", "9=$EXTMIN", "10= 1", "20=0", "30=0"], refuse=True)
 
     key = "dwg0104"
@@ -619,7 +628,7 @@ def build_header():
     for (y, mo, d, h, mi, s) in ((2000, 1, 1, 12, 0, 0), (1970, 1, 1, 0, 0, 0), (1858, 11, 17, 0, 0, 0), (1, 1, 1, 0, 0, 0), (9999, 12, 31, 23, 59, 59),
                                  (2024, 2, 29, 18, 30, 15), (1900, 3, 1, 0, 0, 0), (2000, 2, 29, 0, 0, 0), (2100, 3, 1, 6, 0, 0), (1999, 12, 31, 23, 59, 59.5),
                                  (2026, 12, 30, 0, 0, 0), (1582, 10, 15, 12, 0, 0), (1600, 2, 29, 0, 0, 0), (1700, 2, 28, 24 - 24, 0, 0)):
-        add(key, "Julian date of %04d-%02d-%02d %02d:%02d:%g" % (y, mo, d, h, mi, s), 1, ["julian", str(y), str(mo), str(d), str(h), str(mi), repr(float(s))], [fmt(jd(y, mo, d, h, mi, s))], tol=1e-12)
+        add(key, "Julian date of %04d-%02d-%02d %02d:%02d:%g" % (y, mo, d, h, mi, s), 1, ["julian", str(y), str(mo), str(d), str(h), str(mi), repr(float(s))], [fmt(jd(y, mo, d, h, mi, s))], tol=NUM_EXACT)
     assert abs(jd(2000, 1, 1, 12, 0, 0) - 2451545.0) < 1e-9 and abs(jd(1858, 11, 17, 0, 0, 0) - 2400000.5) < 1e-9 and abs(jd(1, 1, 1, 0, 0, 0) - 1721425.5) < 1e-9
     for lab, a in (("year 0", (0, 1, 1, 0, 0, 0.0)), ("year 10000", (10000, 1, 1, 0, 0, 0.0)), ("month 0", (2000, 0, 1, 0, 0, 0.0)), ("month 13", (2000, 13, 1, 0, 0, 0.0)),
                    ("day 0", (2000, 1, 0, 0, 0, 0.0)), ("day 32", (2000, 1, 32, 0, 0, 0.0)), ("Feb 29 1900", (1900, 2, 29, 0, 0, 0.0)), ("Feb 29 2100", (2100, 2, 29, 0, 0, 0.0)),
@@ -640,7 +649,7 @@ def build_header():
         sod = (seed >> 4) % 86400
         h, mi, sc = sod // 3600, sod % 3600 // 60, sod % 60
         x = jd(y, mo, d, h, mi, sc)
-        add(key, "pseudo-random date %d: %04d-%02d-%02d %02d:%02d:%02d" % (i, y, mo, d, h, mi, sc), 1, ["julian", str(y), str(mo), str(d), str(h), str(mi), repr(float(sc))], [fmt(x)], tol=1e-12)
+        add(key, "pseudo-random date %d: %04d-%02d-%02d %02d:%02d:%02d" % (i, y, mo, d, h, mi, sc), 1, ["julian", str(y), str(mo), str(d), str(h), str(mi), repr(float(sc))], [fmt(x)], tol=NUM_EXACT)
         add(key, "pseudo-random date %d back to the calendar" % i, 1, ["calendar", repr(float(x))], [str(y), str(mo), str(d), str(h), str(mi), str(sc)])
     for y in (4, 100, 400, 1600, 1700, 1800, 1900, 2000, 2024, 2100, 9996):
         for mo, d in ((1, 1), (1, 31), (2, 28), (2, 29), (3, 1), (12, 31)):
@@ -648,14 +657,15 @@ def build_header():
             if mo == 2 and d == 29 and not leap:
                 continue
             x = jd(y, mo, d, 12, 0, 0)
-            add(key, "boundary date %04d-%02d-%02d" % (y, mo, d), 1, ["julian", str(y), str(mo), str(d), "12", "0", "0.0"], [fmt(x)], tol=1e-12)
+            add(key, "boundary date %04d-%02d-%02d" % (y, mo, d), 1, ["julian", str(y), str(mo), str(d), "12", "0", "0.0"], [fmt(x)], tol=NUM_EXACT)
             add(key, "boundary date %04d-%02d-%02d back to the calendar" % (y, mo, d), 1, ["calendar", repr(float(x))], [str(y), str(mo), str(d), "12", "0", "0"])
-    add(key, "Julian date accepts second 59.999", 1, ["julian", "2000", "1", "1", "0", "0", "59.999"], [fmt(jd(2000, 1, 1, 0, 0, 59.999))], tol=1e-12)
-    add(key, "Julian date accepts Feb 29 2000", 1, ["julian", "2000", "2", "29", "0", "0", "0"], [fmt(jd(2000, 2, 29, 0, 0, 0))], tol=1e-12)
-    add(key, "Julian date accepts Dec 31 and 31 days in Jan", 1, ["julian", "2001", "1", "31", "23", "59", "0"], [fmt(jd(2001, 1, 31, 23, 59, 0))], tol=1e-12)
-    add(key, "Julian date accepts Apr 30", 1, ["julian", "2001", "4", "30", "0", "0", "0"], [fmt(jd(2001, 4, 30, 0, 0, 0))], tol=1e-12)
-    add(key, "Julian date accepts Nov 30", 1, ["julian", "2001", "11", "30", "0", "0", "0"], [fmt(jd(2001, 11, 30, 0, 0, 0))], tol=1e-12)
-    add(key, "Julian date accepts Dec 31", 1, ["julian", "2001", "12", "31", "0", "0", "0"], [fmt(jd(2001, 12, 31, 0, 0, 0))], tol=1e-12)
+    add(key, "Julian date accepts second 59.999", 1, ["julian", "2000", "1", "1", "0", "0", "59.999"], [fmt(jd(2000, 1, 1, 0, 0, 59.999))], tol=NUM_EXACT)
+    add(key, "Julian date late in the day (a 0.1% error in the seconds term moves the result)", 1, ["julian", "2024", "6", "15", "23", "59", "59.75"], [fmt(jd(2024, 6, 15, 23, 59, 59.75))], tol=NUM_EXACT)
+    add(key, "Julian date accepts Feb 29 2000", 1, ["julian", "2000", "2", "29", "0", "0", "0"], [fmt(jd(2000, 2, 29, 0, 0, 0))], tol=NUM_EXACT)
+    add(key, "Julian date accepts Dec 31 and 31 days in Jan", 1, ["julian", "2001", "1", "31", "23", "59", "0"], [fmt(jd(2001, 1, 31, 23, 59, 0))], tol=NUM_EXACT)
+    add(key, "Julian date accepts Apr 30", 1, ["julian", "2001", "4", "30", "0", "0", "0"], [fmt(jd(2001, 4, 30, 0, 0, 0))], tol=NUM_EXACT)
+    add(key, "Julian date accepts Nov 30", 1, ["julian", "2001", "11", "30", "0", "0", "0"], [fmt(jd(2001, 11, 30, 0, 0, 0))], tol=NUM_EXACT)
+    add(key, "Julian date accepts Dec 31", 1, ["julian", "2001", "12", "31", "0", "0", "0"], [fmt(jd(2001, 12, 31, 0, 0, 0))], tol=NUM_EXACT)
     # calendar of a Julian date (whole seconds, nearest, half up)
     def cal(x):
         t = x - 2440587.5
@@ -677,7 +687,7 @@ def build_header():
     for lab, x in (("before year 1", "1721424.0"), ("after year 9999", "5373484.5"), ("not finite", "inf"), ("not a number", "nan")):
         add(key, "calendar of Julian date refuses " + lab, 2, ["calendar", x], refuse=True)
     for lab, s in (("one day", 86400.0), ("one hour", 3600.0), ("zero", 0.0), ("90 minutes", 5400.0), ("one second", 1.0), ("two days and a half", 216000.0), ("negative hour", -3600.0)):
-        add(key, "elapsed time as a day fraction: " + lab, 1, ["days", repr(s)], [repr(s / 86400.0)], tol=1e-12)
+        add(key, "elapsed time as a day fraction: " + lab, 1, ["days", repr(s)], [repr(s / 86400.0)], tol=NUM_EXACT)
 
 
 # ----------------------------------------------------------------------------------------------------------------------- XREF model
@@ -1316,7 +1326,7 @@ def emit():
                   "  // clause: %s c1" % rid, '  fam_dxfspec::CheckGroup("%s", cases, fam_dxfspec::%s, 1);' % (rid, runner),
                   "  // clause: %s c2" % rid, '  fam_dxfspec::CheckGroup("%s", cases, fam_dxfspec::%s, 2);' % (rid, runner), "}", ""]
         tolr = {"class": "EXACT", "threshold": "every compared text equal"} if not any(c[2] for c in cases) else \
-            {"class": "ABSOLUTE", "threshold": "texts equal; numbers compared to 1e-12 of max(1, |expected|) where a tolerance is stated in the table"}
+            {"class": "ABSOLUTE", "threshold": "texts equal; numbers equal as doubles (Julian dates, day fractions) or within 1e-12 of max(1, |expected|) (adjustment ranges), as stated per case in the table"}
         rows_json.append({"id": rid, "test": "extra::" + r["name"], "op": r["op"], "name": r["name"], "statement": r["statement"],
                           "corpus": "%d value cases and %d refusal cases; %s" % (v, rf, r["corpus_extra"]), "tolerance": tolr, "rest": r["rest"],
                           "clauses": [{"id": "c1", "text": "the value cases of the table give exactly the result of the stated model (texts equal, numbers within the stated tolerance)"},
