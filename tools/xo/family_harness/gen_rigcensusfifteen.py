@@ -56,23 +56,32 @@ def dcross(a, b): return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], 
 
 
 def ik(root, l1, l2, target, pole, ang):
-    r, t, p = [[D(x) for x in v] for v in (root, target, pole)]
+    r, tg, p = [[D(x) for x in v] for v in (root, target, pole)]
     L1, L2 = D(l1), D(l2)
-    to = dsub(t, r)
+    to = dsub(tg, r)
     d = dnorm(to)
     dr = dscale(to, 1 / d)
-    lo, hi = abs(L1 - L2), L1 + L2
-    reached = lo <= d <= hi
-    dd = min(max(d, lo), hi)
+    # the regime (extended, folded or in between) is decided on the double-precision lengths, as the specification of the reach interval is inclusive
+    tf = [target[i] - root[i] for i in range(3)]
+    d_f = math.sqrt(tf[0] * tf[0] + tf[1] * tf[1] + tf[2] * tf[2])
+    hi_f, lo_f = l1 + l2, abs(l1 - l2)
+    reached = lo_f <= d_f <= hi_f
     up = dsub(p, r)
     side = dsub(up, dscale(dr, ddot(up, dr)))
     u0 = dscale(side, 1 / dnorm(side))
     c, s = D(math.cos(ang)), D(math.sin(ang))
     u = [u0[i] * c + dcross(dr, u0)[i] * s for i in range(3)]
-    cosA = (L1 * L1 + dd * dd - L2 * L2) / (2 * L1 * dd)
-    cosA = max(D(-1), min(D(1), cosA))
-    sinA = (1 - cosA * cosA).sqrt()
-    mid = [r[i] + L1 * (dr[i] * cosA + u[i] * sinA) for i in range(3)]
+    if d_f >= hi_f:
+        dd = D(hi_f)
+        mid = [r[i] + dr[i] * L1 for i in range(3)]
+    elif d_f <= lo_f:
+        dd = D(lo_f)
+        mid = [r[i] + dr[i] * (L1 if l1 > l2 else -L1) for i in range(3)]
+    else:
+        dd = d
+        cosA = (L1 * L1 + dd * dd - L2 * L2) / (2 * L1 * dd)
+        sinA = (1 - cosA * cosA).sqrt()
+        mid = [r[i] + L1 * (dr[i] * cosA + u[i] * sinA) for i in range(3)]
     end = [r[i] + dr[i] * dd for i in range(3)]
     return [float(x) for x in mid] + [float(x) for x in end] + [1.0 if reached else 0.0]
 
@@ -107,7 +116,19 @@ def build_ik_reach():
     ik_case(t, "just inside the full extension (0.001 short)", "c2", O, 3.0, 4.0, (0.0, 0.0, 6.999), (0.0, 1.0, 0.0), tol=1e-11)
     ik_case(t, "equal bones, target very close but not refused (distance 2e-9)", "c2", O, 1.0, 1.0, (2e-9, 0.0, 0.0), (0.0, 1.0, 0.0), tol=1e-9)
     ik_case(t, "the reached flag is false just past the extension", "c2", O, 3.0, 4.0, (0.0, 0.0, 7.5), (0.0, 1.0, 0.0))
+    hi_ = 4.798 + 2.141
+    ik_case(t, "exactly at the sum of two lengths that are not exact in binary: the middle joint is on the line", "c2", O, 4.798, 2.141, (0.0, 0.0, hi_), (0.0, 1.0, 0.0))
+    lo_ = abs(2.5 - 2.4)
+    ik_case(t, "exactly at the difference of two lengths that are not exact in binary: folded onto the line", "c2", O, 2.5, 2.4, (0.0, 0.0, lo_), (0.0, 1.0, 0.0))
+    ik_case(t, "a target at exactly 1e-9 from the root is accepted", "c2", O, 1.0, 1.0, (1e-9, 0.0, 0.0), (0.0, 1.0, 0.0), tol=1e-9)
     ik_refuse(t, "target on the root", O, 3.0, 4.0, O, (0.0, 1.0, 0.0))
+    ik_refuse(t, "second bone length zero", O, 3.0, 0.0, (1.0, 0.0, 0.0), (0.0, 1.0, 0.0))
+    ik_refuse(t, "first bone length infinite", O, INF, 4.0, (1.0, 0.0, 0.0), (0.0, 1.0, 0.0))
+    ik_refuse(t, "second bone length infinite", O, 3.0, INF, (1.0, 0.0, 0.0), (0.0, 1.0, 0.0))
+    ik_refuse(t, "second bone length not a number", O, 3.0, NAN, (1.0, 0.0, 0.0), (0.0, 1.0, 0.0))
+    ik_refuse(t, "target y not a number", O, 3.0, 4.0, (1.0, NAN, 0.0), (0.0, 1.0, 0.0))
+    ik_refuse(t, "target z infinite", O, 3.0, 4.0, (1.0, 0.0, INF), (0.0, 1.0, 0.0))
+    ik_refuse(t, "root z not a number", (0.0, 0.0, NAN), 3.0, 4.0, (1.0, 0.0, 0.0), (0.0, 1.0, 0.0))
     ik_refuse(t, "target closer than 1e-9", O, 3.0, 4.0, (5e-10, 0.0, 0.0), (0.0, 1.0, 0.0))
     ik_refuse(t, "first bone length zero", O, 0.0, 4.0, (1.0, 0.0, 0.0), (0.0, 1.0, 0.0))
     ik_refuse(t, "second bone length negative", O, 3.0, -4.0, (1.0, 0.0, 0.0), (0.0, 1.0, 0.0))
@@ -135,7 +156,10 @@ def build_ik_pole():
     ik_case(t, "pole angle 40 degrees", "c2", O, 3.0, 4.0, a, (0.0, 1.0, 0.0), math.radians(40))
     ik_case(t, "pole angle with an oblique line", "c2", (0.5, 0.5, 0.5), 3.0, 3.5, (2.0, 3.0, 4.0), (0.0, 0.0, 5.0), math.radians(-70))
     ik_case(t, "extended chain: the pole angle changes nothing", "c2", O, 3.0, 4.0, (0.0, 0.0, 9.0), (1.0, 0.0, 0.0), 1.0)
+    ik_case(t, "pole exactly 1e-9 off the line is accepted", "c2", O, 3.0, 4.0, a, (2.0, 1e-9, 0.0))
+    ik_case(t, "pole 1e-7 off the line is accepted", "c2", O, 3.0, 4.0, a, (2.0, 1e-7, 0.0))
     ik_refuse(t, "pole on the root-target line", O, 3.0, 4.0, a, (10.0, 0.0, 0.0))
+    ik_refuse(t, "pole z infinite", O, 3.0, 4.0, a, (0.0, 1.0, INF))
     ik_refuse(t, "pole behind the root on the line", O, 3.0, 4.0, a, (-2.0, 0.0, 0.0))
     ik_refuse(t, "pole at the root", O, 3.0, 4.0, a, O)
     ik_refuse(t, "pole off the line by less than 1e-9", O, 3.0, 4.0, a, (2.0, 5e-10, 0.0))
@@ -174,6 +198,8 @@ def build_chain_idx():
     t.add("negative length", "c3", [4, -1] + line, [], True)
     t.add("a parent index not before its child", "c3", [1, 2, -1, 2, 0], [], True)
     t.add("a parent index below -1", "c3", [1, 1, -1, -2], [], True)
+    t.add("the first bone is its own parent", "c3", [0, 1, 0], [], True)
+    t.add("a bone is its own parent", "c3", [0, 1, -1, 1], [], True)
     return t
 
 
@@ -247,6 +273,10 @@ def build_inherit_rot():
                [B(-1, (0, 0, 0), 1, X, q(90)), B(0, (0, 1, 0), 1, irot=False)])
     chain_case(t, "a root bone has nothing to inherit: its flag is ignored", "c2", [B(-1, (0, 0, 0), 2, Z, q(45), irot=False)])
     chain_case(t, "quaternions that are not of unit length are normalised", "c1", [B(-1, (0, 0, 0), 2, Z, q(90), qmult=2.0), B(0, (0, 2, 0), 1, X, q(20), qmult=0.5)])
+    chain_case(t, "quaternions of length 3 about y and about an oblique axis are normalised", "c1", [B(-1, (0, 0, 0), 2, (0, 1, 0), q(80), qmult=3.0), B(0, (0, 2, 0), 1, (2, -1, 3), q(65), qmult=0.25)])
+    chain_case(t, "a head offset with all three parts through a turned parent", "c1", [B(-1, (0, 0, 0), 2, (1, 2, 3), q(55)), B(0, (1.5, 2, 2.5), 1, X, q(20)), B(1, (-1, 0.5, 3), 1)])
+    t.add("a parent index of -2", "c3", [-2.0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 1], [], True)
+    t.add("an offset with z not a number", "c3", [-1.0, 0, 0, NAN, 1, 1, 0, 0, 0, 1, 1, 1], [], True)
     t.add("a parent index not before its child", "c3", [1.0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 1], [], True)
     t.add("a zero rotation quaternion", "c3", [-1.0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 1], [], True)
     t.add("a length that is not a number", "c3", [-1.0, 0, 0, 0, NAN, 1, 0, 0, 0, 1, 1, 1], [], True)
@@ -315,6 +345,9 @@ def build_bb_curve():
     bb_case(t, "two segments, odd handles", "c2", H, Tl, (2.0, 1.0, 0.0), (0.0, 2.0, 1.0), 1.0, 1.0, 2)
     bb_case(t, "head equal to tail: a closed loop through the handles", "c2", (1.0, 1.0, 1.0), (1.0, 1.0, 1.0), (2.0, 0.0, 0.0), (0.0, 2.0, 0.0), 1.0, 1.0, 4)
     bb_refuse(t, "head not finite", (NAN, 0.0, 0.0), Tl, Z, Z, 1.0, 1.0, 4)
+    bb_refuse(t, "head y not finite", (0.0, NAN, 0.0), Tl, Z, Z, 1.0, 1.0, 4)
+    bb_refuse(t, "head z not finite", (0.0, 0.0, INF), Tl, Z, Z, 1.0, 1.0, 4)
+    bb_refuse(t, "tail not finite", H, (0.0, 4.0, NAN), Z, Z, 1.0, 1.0, 4)
     bb_refuse(t, "outgoing handle not finite", H, Tl, (INF, 0.0, 0.0), Z, 1.0, 1.0, 4)
     bb_refuse(t, "incoming handle not finite", H, Tl, Z, (0.0, NAN, 0.0), 1.0, 1.0, 4)
     return t
@@ -422,6 +455,11 @@ def build_envelope():
     env_case(t, "falloff 0: outside is 0", "c2", H, Tl, 1.0, 1.0, 0.0, (1.5, 2.0, 0.0))
     env_case(t, "radius 0 and falloff 0: only the bone itself is inside", "c2", H, Tl, 0.0, 0.0, 0.0, (0.0, 2.0, 0.0))
     env_case(t, "a bone of zero length is a sphere of the head radius", "c2", (1.0, 1.0, 1.0), (1.0, 1.0, 1.0), 1.0, 5.0, 1.0, (1.0, 2.5, 1.0))
+    env_case(t, "a short bone (length 0.5): the nearest point along it", "c1", H, (0.0, 0.5, 0.0), 0.2, 0.4, 0.5, (0.3, 0.25, 0.0))
+    env_refuse(t, "head radius infinite", H, Tl, INF, 1.0, 1.0, (0.0, 0.0, 0.0))
+    env_refuse(t, "tail radius infinite", H, Tl, 1.0, INF, 1.0, (0.0, 0.0, 0.0))
+    env_refuse(t, "tail radius not a number", H, Tl, 1.0, NAN, 1.0, (0.0, 0.0, 0.0))
+    env_refuse(t, "falloff not a number", H, Tl, 1.0, 1.0, NAN, (0.0, 0.0, 0.0))
     env_refuse(t, "negative head radius", H, Tl, -1.0, 1.0, 1.0, (0.0, 0.0, 0.0))
     env_refuse(t, "negative tail radius", H, Tl, 1.0, -1e-9, 1.0, (0.0, 0.0, 0.0))
     env_refuse(t, "negative falloff", H, Tl, 1.0, 1.0, -0.5, (0.0, 0.0, 0.0))
@@ -499,6 +537,8 @@ def build_skin():
     case("two deforming bones, weights 0.25 and 0.75", "c1", [(SHIFT, True, 0.25), (ROTZ, True, 0.75)])
     case("weights that do not add up to 1 are scaled", "c1", [(SHIFT, True, 0.2), (SCALE2, True, 0.2)])
     case("three bones with unequal weights", "c1", [(SHIFT, True, 1.0), (ROTZ, True, 2.0), (SCALE2, True, 3.0)])
+    DENSE = [1.5, -2, 0.5, 4, 3, 0.25, -1, -2.5, 2, 1, -0.75, 6]
+    case("a bone with a full matrix and a point with three different parts", "c1", [(DENSE, True, 0.5), (SHIFT, True, 0.5)], (0.7, -1.3, 2.9))
     case("a bone without the deform flag is dropped, the others scaled", "c2", [(SHIFT, False, 0.5), (ROTZ, True, 0.25), (SCALE2, True, 0.25)])
     case("a dropped bone with the largest weight", "c2", [(SHIFT, False, 10.0), (ROTZ, True, 0.1)])
     case("no bone deforms: the point stays", "c2", [(SHIFT, False, 1.0), (ROTZ, False, 1.0)])
@@ -512,6 +552,8 @@ def build_skin():
     t.add("one weight too few for the bones", "c3", skin_in(P, [(SHIFT, True, 1.0), (ROTZ, True, 1.0)], True), [], True)
     t.add("a matrix with an infinite entry on a deforming bone", "c3", skin_in(P, [([INF] + IDENT[1:], True, 1.0)]), [], True)
     t.add("a point that is not finite", "c3", skin_in((NAN, 0.0, 0.0), [(SHIFT, True, 1.0)]), [], True)
+    t.add("a point y that is not finite", "c3", skin_in((0.0, INF, 0.0), [(SHIFT, True, 1.0)]), [], True)
+    t.add("a point z that is not finite", "c3", skin_in((0.0, 0.0, NAN), [(SHIFT, True, 1.0)]), [], True)
     return t
 
 
@@ -558,7 +600,7 @@ def build_weight():
     t = T("weight")
 
     def case(label, clause, prev, new):
-        t.add(label, clause, [prev, new], [f32(new), 1.0, 0.0])
+        t.add(label, clause, [prev, new], [f32(new), 1.0, 0.0, 0.0, 0.0])
 
     case("a weight of 0.25 is stored", "c1", -1.0, 0.25)
     case("a weight of 0.1 is stored as a 32-bit float", "c1", -1.0, 0.1)
@@ -718,10 +760,10 @@ R("D8-BLENDER-CENSUS-1649", "extra::FamRigCensusFifteenBoneMask", ["mask"],
   "weight 0 members, a weight below the 32-bit range (counts as 0), no selection, an empty mesh and ungrouped vertices are right and the order of the selection does not matter",
   "a group index past the last or negative, also next to a valid one, is refused", "CheckMask")
 R("D8-BLENDER-CENSUS-1327", "extra::FamRigCensusFifteenVertexWeight", ["weight"],
-  "In the kernel's vertex group set (vertex_weights.h): assigning a weight to the vertices of a group, AssignToGroup, and reading it, Weight: a weight from 0 to 1 inclusive is stored as a 32-bit float and makes the vertex a member of the group (a replaced weight is overwritten, other vertices are not touched), and a weight below 0, above 1 or not a number is refused.",
+  "In the kernel's vertex group set (vertex_weights.h): assigning a weight to the vertices of a group, AssignToGroup, and reading it, Weight: a weight from 0 to 1 inclusive is stored as a 32-bit float and makes the vertex a member of the group (a replaced weight is overwritten, other vertices are not touched, and a vertex number below 0 or past the last is reported as not a member), and a weight below 0, above 1 or not a number is refused.",
   "AssignToGroup", "the data-API object of the reference application, name lookup by group and the undo behaviour",
   "weights 0.25, 0.1 (rounded to 32 bits) and a replacement are stored and read back",
-  "0, 1, just under 1, a tiny positive weight and another vertex that is not a member are right",
+  "0, 1, just under 1, a tiny positive weight, another vertex that is not a member and vertex numbers -1 and past the last (not members) are right",
   "weights just below 0 and just above 1, far outside, not a number and infinite are refused", "CheckAssignWeight")
 R("D8-BLENDER-CENSUS-0008", "extra::FamRigCensusFifteenPushRest", ["push_rest"],
   "In the kernel's own rig model (rigmath31 PushPose with the rest pose as both neighbours): pushing a pose away from the rest pose by a factor from 0 to 1: location is multiplied by 1 + factor, scale becomes 1 + (scale - 1) (1 + factor), and the rotation continues along the great circle from the identity through the current rotation by the ratio 1 + factor of its angle; a factor outside 0 to 1, a zero rotation quaternion or a non-finite value is refused.",

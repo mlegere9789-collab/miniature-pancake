@@ -186,7 +186,7 @@ inline int CheckMask(const char* row, const std::vector<Case>& cases, const char
   });
 }
 
-// AssignToGroup then Weight: in = previous weight (or -1 for none), new weight; want = the stored weight (a float), and 1 when the vertex is a member.
+// AssignToGroup then Weight: in = previous weight (or -1 for none), new weight; want = the stored weight (a float), 1 when the vertex is a member, 1 when the other vertex, a vertex number -1 and a vertex number past the last are members (all 0).
 inline int CheckAssignWeight(const char* row, const std::vector<Case>& cases, const char* clause) {
   return Run(row, cases, clause, [](const Case& c) {
     dino8::kernel::VertexGroupSet set(2);
@@ -196,7 +196,9 @@ inline int CheckAssignWeight(const char* row, const std::vector<Case>& cases, co
     float w = -5.0f, other = -5.0f;
     const bool member = set.Weight(0, 0, w);
     const bool other_member = set.Weight(1, 0, other);
-    return std::vector<double>{static_cast<double>(w), member ? 1.0 : 0.0, other_member ? 1.0 : 0.0};
+    const bool below = set.Weight(-1, 0, other);
+    const bool past = set.Weight(2, 0, other);
+    return std::vector<double>{static_cast<double>(w), member ? 1.0 : 0.0, other_member ? 1.0 : 0.0, below ? 1.0 : 0.0, past ? 1.0 : 0.0};
   });
 }
 

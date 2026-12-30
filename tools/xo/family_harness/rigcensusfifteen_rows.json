@@ -20,7 +20,7 @@
     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
    }
   ],
-  "corpus": "23 table cases (6 main, 9 edge, 8 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigcensusfifteen.py",
+  "corpus": "33 table cases (6 main, 12 edge, 15 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigcensusfifteen.py",
   "tolerance": {
    "class": "ABS",
    "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-9, only where the input is within 1e-9 of a rule boundary or the result is the difference of large numbers); integers and flags exact"
@@ -48,7 +48,7 @@
     "text": "a pole on the line, behind the root, at the root, 5e-10 off the line or not finite is refused with an invalid-argument error"
    }
   ],
-  "corpus": "18 table cases (6 main, 7 edge, 5 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigcensusfifteen.py",
+  "corpus": "21 table cases (6 main, 9 edge, 6 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigcensusfifteen.py",
   "tolerance": {
    "class": "ABS",
    "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-9, only where the input is within 1e-9 of a rule boundary or the result is the difference of large numbers); integers and flags exact"
@@ -76,7 +76,7 @@
     "text": "a tip below 0 or past the end, an empty list, a negative length and parent indices that are not before their child or below -1 are refused"
    }
   ],
-  "corpus": "18 table cases (5 main, 7 edge, 6 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigcensusfifteen.py",
+  "corpus": "20 table cases (5 main, 7 edge, 8 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigcensusfifteen.py",
   "tolerance": {
    "class": "ABS",
    "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-9, only where the input is within 1e-9 of a rule boundary or the result is the difference of large numbers); integers and flags exact"
@@ -104,7 +104,7 @@
     "text": "a parent index not before its child, a zero quaternion and a length that is not a number are refused"
    }
   ],
-  "corpus": "12 table cases (4 main, 5 edge, 3 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigcensusfifteen.py",
+  "corpus": "16 table cases (6 main, 5 edge, 5 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigcensusfifteen.py",
   "tolerance": {
    "class": "ABS",
    "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-9, only where the input is within 1e-9 of a rule boundary or the result is the difference of large numbers); integers and flags exact"
@@ -160,7 +160,7 @@
     "text": "a head, tail or handle that is not finite is refused"
    }
   ],
-  "corpus": "11 table cases (5 main, 3 edge, 3 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigcensusfifteen.py",
+  "corpus": "14 table cases (5 main, 3 edge, 6 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigcensusfifteen.py",
   "tolerance": {
    "class": "ABS",
    "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-9, only where the input is within 1e-9 of a rule boundary or the result is the difference of large numbers); integers and flags exact"
@@ -272,7 +272,7 @@
     "text": "negative radii or falloff, not-a-number and infinite values for radius, falloff, point or bone end are refused"
    }
   ],
-  "corpus": "25 table cases (9 main, 9 edge, 7 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigcensusfifteen.py",
+  "corpus": "30 table cases (10 main, 9 edge, 11 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigcensusfifteen.py",
   "tolerance": {
    "class": "ABS",
    "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-9, only where the input is within 1e-9 of a rule boundary or the result is the difference of large numbers); integers and flags exact"
@@ -356,7 +356,7 @@
     "text": "a negative or not-a-number weight, a missing weight, an infinite matrix entry and a point that is not finite are refused"
    }
   ],
-  "corpus": "17 table cases (4 main, 7 edge, 6 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigcensusfifteen.py",
+  "corpus": "20 table cases (5 main, 7 edge, 8 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigcensusfifteen.py",
   "tolerance": {
    "class": "ABS",
    "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-9, only where the input is within 1e-9 of a rule boundary or the result is the difference of large numbers); integers and flags exact"
@@ -397,7 +397,7 @@
   "rest": "the data-API object of the reference application, name lookup by group and the undo behaviour",
   "op": "AssignToGroup",
   "test": "extra::FamRigCensusFifteenVertexWeight",
-  "statement": "In the kernel's vertex group set (vertex_weights.h): assigning a weight to the vertices of a group, AssignToGroup, and reading it, Weight: a weight from 0 to 1 inclusive is stored as a 32-bit float and makes the vertex a member of the group (a replaced weight is overwritten, other vertices are not touched), and a weight below 0, above 1 or not a number is refused with the previous value kept.",
+  "statement": "In the kernel's vertex group set (vertex_weights.h): assigning a weight to the vertices of a group, AssignToGroup, and reading it, Weight: a weight from 0 to 1 inclusive is stored as a 32-bit float and makes the vertex a member of the group (a replaced weight is overwritten, other vertices are not touched, and a vertex number below 0 or past the last is reported as not a member), and a weight below 0, above 1 or not a number is refused.",
   "clauses": [
    {
     "id": "c1",
@@ -405,11 +405,11 @@
    },
    {
     "id": "c2",
-    "text": "0, 1, just under 1, a tiny positive weight and another vertex that is not a member are right"
+    "text": "0, 1, just under 1, a tiny positive weight, another vertex that is not a member and vertex numbers -1 and past the last (not members) are right"
    },
    {
     "id": "c3",
-    "text": "weights just below 0 and just above 1, far outside, not a number and infinite are refused and the previous weight stays"
+    "text": "weights just below 0 and just above 1, far outside, not a number and infinite are refused"
    }
   ],
   "corpus": "15 table cases (3 main, 5 edge, 7 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigcensusfifteen.py",

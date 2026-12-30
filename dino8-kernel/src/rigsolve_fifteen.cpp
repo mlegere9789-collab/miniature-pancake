@@ -23,27 +23,28 @@ double Norm(const V3& a) { return std::sqrt(Dot(a, a)); }
 }  // namespace
 
 IkResult SolveTwoBoneIk(const V3& root, double l1, double l2, const V3& target, const V3& pole, double pole_angle) {
-  if (!Finite3(root) || !Finite3(target) || !Finite3(pole) || !std::isfinite(l1) || !std::isfinite(l2) || !std::isfinite(pole_angle)) Refuse("input not finite");
+  if (!std::isfinite(l1) || !std::isfinite(l2) || !std::isfinite(pole_angle)) Refuse("input not finite");
   if (!(l1 > 0.0) || !(l2 > 0.0)) Refuse("bone length not positive");
   const V3 to = Sub(target, root);
-  const double dist = Norm(to);
-  if (!(dist >= 1e-9)) Refuse("target on the root");
+  const double dist = Norm(to);  // not a number or infinite when the root or the target is not finite
+  if (!(dist >= 1e-9) || !std::isfinite(dist)) Refuse("target on the root or not finite");
   const V3 dir = Mul(to, 1.0 / dist);
   const V3 up = Sub(pole, root);
   const V3 side = Sub(up, Mul(dir, Dot(up, dir)));
-  const double side_len = Norm(side);
-  if (!(side_len >= 1e-9)) Refuse("pole on the root-target line");
+  const double side_len = Norm(side);  // not a number or infinite when the pole is not finite
+  if (!(side_len >= 1e-9) || !std::isfinite(side_len)) Refuse("pole on the root-target line or not finite");
   const V3 u0 = Mul(side, 1.0 / side_len);
   const V3 u = Add(Mul(u0, std::cos(pole_angle)), Mul(Cross(dir, u0), std::sin(pole_angle)));
   IkResult r;
   const double lo = std::fabs(l1 - l2), hi = l1 + l2;
   r.reached = dist >= lo && dist <= hi;
   const double d = std::min(std::max(dist, lo), hi);
-  double a = 0.0, h = 0.0;  // fully extended or fully folded: the middle joint is on the line
+  double a;
+  double h = 0.0;  // fully extended or fully folded: the middle joint is on the line
   if (d >= hi) {
     a = l1;
   } else if (d <= lo) {
-    a = l1 > l2 ? l1 : -l1;
+    a = std::copysign(l1, l1 - l2);
   } else {
     a = (d * d + l1 * l1 - l2 * l2) / (2.0 * d);
     h = std::sqrt(std::max(0.0, l1 * l1 - a * a));
@@ -73,21 +74,21 @@ std::vector<int> IkChain(const std::vector<int>& parents, int tip, int length) {
 namespace {
 
 std::array<double, 9> QuatMatrix(const Quat& q0) {
-  const double n = std::sqrt(q0[0] * q0[0] + q0[1] * q0[1] + q0[2] * q0[2] + q0[3] * q0[3]);
+  const double n = std::sqrt(q0.at(0) * q0.at(0) + q0.at(1) * q0.at(1) + q0.at(2) * q0.at(2) + q0.at(3) * q0.at(3));
   if (!std::isfinite(n) || !(n > 0.0)) Refuse("rotation unusable");
-  const double w = q0[0] / n, x = q0[1] / n, y = q0[2] / n, z = q0[3] / n;
+  const double w = q0.at(0) / n, x = q0.at(1) / n, y = q0.at(2) / n, z = q0.at(3) / n;
   return {{1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w), 2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w),
            2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)}};
 }
 std::array<double, 9> MatMul(const std::array<double, 9>& a, const std::array<double, 9>& b) {
   std::array<double, 9> r{};
   for (std::size_t i = 0; i < 3; ++i) {
-    for (std::size_t j = 0; j < 3; ++j) r[3 * i + j] = a[3 * i] * b[j] + a[3 * i + 1] * b[3 + j] + a[3 * i + 2] * b[6 + j];
+    for (std::size_t j = 0; j < 3; ++j) r.at(3 * i + j) = a.at(3 * i) * b.at(j) + a.at(3 * i + 1) * b.at(3 + j) + a.at(3 * i + 2) * b.at(6 + j);
   }
   return r;
 }
 V3 MatVec(const std::array<double, 9>& m, const V3& v) {
-  return V3{{m[0] * v[0] + m[1] * v[1] + m[2] * v[2], m[3] * v[0] + m[4] * v[1] + m[5] * v[2], m[6] * v[0] + m[7] * v[1] + m[8] * v[2]}};
+  return V3{{m.at(0) * v.at(0) + m.at(1) * v.at(1) + m.at(2) * v.at(2), m.at(3) * v.at(0) + m.at(4) * v.at(1) + m.at(5) * v.at(2), m.at(6) * v.at(0) + m.at(7) * v.at(1) + m.at(8) * v.at(2)}};
 }
 
 }  // namespace
@@ -186,8 +187,8 @@ V3 SkinPoint(const V3& point, const std::vector<SkinBone>& bones, const std::vec
     for (double v : m) {
       if (!std::isfinite(v)) Refuse("matrix not finite");
     }
-    const V3 moved{{m[0] * point[0] + m[1] * point[1] + m[2] * point[2] + m[3], m[4] * point[0] + m[5] * point[1] + m[6] * point[2] + m[7],
-                    m[8] * point[0] + m[9] * point[1] + m[10] * point[2] + m[11]}};
+    const V3 moved{{m.at(0) * point.at(0) + m.at(1) * point.at(1) + m.at(2) * point.at(2) + m.at(3), m.at(4) * point.at(0) + m.at(5) * point.at(1) + m.at(6) * point.at(2) + m.at(7),
+                    m.at(8) * point.at(0) + m.at(9) * point.at(1) + m.at(10) * point.at(2) + m.at(11)}};
     acc = Add(acc, Mul(moved, weights[i]));
     total += weights[i];
   }
