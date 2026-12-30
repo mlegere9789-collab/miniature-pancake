@@ -1,0 +1,2606 @@
+[
+ {
+  "id": "D8-ENSCAPE-CENSUS-0005",
+  "test": "extra::FamCensusFortyTwoEnscape0005",
+  "key": "mouse_sensitivity",
+  "what": "how far the view turns for a given mouse movement",
+  "kind": "real",
+  "statement": "Dino 8 holds the setting mouse_sensitivity (how far the view turns for a given mouse movement) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0.1 to 10 (at most 15 digits before and after the point) with the default 1; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats; the view turns by movement * sensitivity / 10 degrees, reversed in sign when the vertical look is inverted (third number: 1 inverted, 0 not). What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the mouse_sensitivity setting does to the rest of the program (how far the view turns for a given mouse movement), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting mouse_sensitivity is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "10 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   },
+   {
+    "id": "c7",
+    "text": "the view turns by movement * sensitivity / 10 degrees, reversed in sign when the vertical look is inverted (third number: 1 inverted, 0 not)"
+   }
+  ],
+  "cases": 56,
+  "corpus": "tables of 56 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 7 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-ENSCAPE-SPLITB-9601",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-ENSCAPE-SPLITB-9601; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-ENSCAPE-CENSUS-0006",
+  "test": "extra::FamCensusFortyTwoEnscape0006",
+  "key": "invert_vertical_look",
+  "what": "whether up and down mouse looking is reversed",
+  "kind": "bool",
+  "statement": "Dino 8 holds the setting invert_vertical_look (whether up and down mouse looking is reversed) in its typed settings model (kernel census42_models.h): declared as a yes or no setting (true, false, 1 or 0) with the default false; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the invert_vertical_look setting does to the rest of the program (whether up and down mouse looking is reversed), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting invert_vertical_look is declared with its kind, default and two values"
+   },
+   {
+    "id": "c2",
+    "text": "4 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "9 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 3 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 30,
+  "corpus": "tables of 30 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-ENSCAPE-SPLITB-9602",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-ENSCAPE-SPLITB-9602; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-ENSCAPE-CENSUS-0007",
+  "test": "extra::FamCensusFortyTwoEnscape0007",
+  "key": "controls_overlay_visible",
+  "what": "whether the list of navigation controls is drawn over the scene",
+  "kind": "bool",
+  "statement": "Dino 8 holds the setting controls_overlay_visible (whether the list of navigation controls is drawn over the scene) in its typed settings model (kernel census42_models.h): declared as a yes or no setting (true, false, 1 or 0) with the default false; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the controls_overlay_visible setting does to the rest of the program (whether the list of navigation controls is drawn over the scene), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting controls_overlay_visible is declared with its kind, default and two values"
+   },
+   {
+    "id": "c2",
+    "text": "4 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "9 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 3 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 30,
+  "corpus": "tables of 30 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-ENSCAPE-SPLITB-9603",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-ENSCAPE-SPLITB-9603; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-ENSCAPE-CENSUS-0008",
+  "test": "extra::FamCensusFortyTwoEnscape0008",
+  "key": "hide_screen_controls",
+  "what": "whether the on-screen controls of the render window are hidden",
+  "kind": "bool",
+  "statement": "Dino 8 holds the setting hide_screen_controls (whether the on-screen controls of the render window are hidden) in its typed settings model (kernel census42_models.h): declared as a yes or no setting (true, false, 1 or 0) with the default false; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the hide_screen_controls setting does to the rest of the program (whether the on-screen controls of the render window are hidden), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting hide_screen_controls is declared with its kind, default and two values"
+   },
+   {
+    "id": "c2",
+    "text": "4 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "9 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 3 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 30,
+  "corpus": "tables of 30 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-ENSCAPE-SPLITB-9604",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-ENSCAPE-SPLITB-9604; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-ENSCAPE-CENSUS-0009",
+  "test": "extra::FamCensusFortyTwoEnscape0009",
+  "key": "interface_language",
+  "what": "language of the render window interface",
+  "kind": "enum",
+  "statement": "Dino 8 holds the setting interface_language (language of the render window interface) in its typed settings model (kernel census42_models.h): declared as one of the names english, french, german, spanish, italian, japanese with the default english; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the interface_language setting does to the rest of the program (language of the render window interface), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting interface_language is declared with its kind, default and names"
+   },
+   {
+    "id": "c2",
+    "text": "6 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "10 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 34,
+  "corpus": "tables of 34 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-ENSCAPE-SPLITB-9605",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-ENSCAPE-SPLITB-9605; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-ENSCAPE-CENSUS-0012",
+  "test": "extra::FamCensusFortyTwoEnscape0012",
+  "key": "material_type",
+  "what": "shading model of a material",
+  "kind": "enum",
+  "statement": "Dino 8 holds the setting material_type (shading model of a material) in its typed settings model (kernel census42_models.h): declared as one of the names standard, glass, water, foliage, emissive with the default standard; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the material_type setting does to the rest of the program (shading model of a material), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting material_type is declared with its kind, default and names"
+   },
+   {
+    "id": "c2",
+    "text": "5 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "10 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 33,
+  "corpus": "tables of 33 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-ENSCAPE-SPLITB-9606",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-ENSCAPE-SPLITB-9606; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-ENSCAPE-CENSUS-0013",
+  "test": "extra::FamCensusFortyTwoEnscape0013",
+  "key": "transparency_amount",
+  "what": "fraction by which a standard material is see-through",
+  "kind": "real",
+  "statement": "Dino 8 holds the setting transparency_amount (fraction by which a standard material is see-through) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0 to 1 (at most 15 digits before and after the point) with the default 0; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats; the opacity of a surface is one minus the transparency amount. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the transparency_amount setting does to the rest of the program (fraction by which a standard material is see-through), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting transparency_amount is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "12 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   },
+   {
+    "id": "c7",
+    "text": "the opacity of a surface is one minus the transparency amount"
+   }
+  ],
+  "cases": 56,
+  "corpus": "tables of 56 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 7 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-ENSCAPE-SPLITB-9607",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-ENSCAPE-SPLITB-9607; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-ENSCAPE-CENSUS-0014",
+  "test": "extra::FamCensusFortyTwoEnscape0014",
+  "key": "texture_offset_u",
+  "what": "slide of a texture along its first axis",
+  "kind": "real",
+  "statement": "Dino 8 holds the setting texture_offset_u (slide of a texture along its first axis) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from -100 to 100 (at most 15 digits before and after the point) with the default 0; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats; a texture coordinate moved by the offset is wrapped back into the range from 0 up to below 1. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the texture_offset_u setting does to the rest of the program (slide of a texture along its first axis), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting texture_offset_u is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "12 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   },
+   {
+    "id": "c7",
+    "text": "a texture coordinate moved by the offset is wrapped back into the range from 0 up to below 1"
+   }
+  ],
+  "cases": 59,
+  "corpus": "tables of 59 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 7 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-ENSCAPE-SPLITB-9608",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-ENSCAPE-SPLITB-9608; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-FORMA-CENSUS-0005",
+  "test": "extra::FamCensusFortyTwoForma0005",
+  "key": "default_member_role",
+  "what": "role given to a new project member",
+  "kind": "enum",
+  "statement": "Dino 8 holds the setting default_member_role (role given to a new project member) in its typed settings model (kernel census42_models.h): declared as one of the names viewer, commenter, editor, administrator with the default viewer; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the default_member_role setting does to the rest of the program (role given to a new project member), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting default_member_role is declared with its kind, default and names"
+   },
+   {
+    "id": "c2",
+    "text": "4 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "10 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 32,
+  "corpus": "tables of 32 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-FORMA-SPLITB-9609",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-FORMA-SPLITB-9609; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-FORMA-CENSUS-0008",
+  "test": "extra::FamCensusFortyTwoForma0008",
+  "key": "layer_terrain_visible",
+  "what": "whether the terrain layer of a proposal is shown",
+  "kind": "bool",
+  "statement": "Dino 8 holds the setting layer_terrain_visible (whether the terrain layer of a proposal is shown) in its typed settings model (kernel census42_models.h): declared as a yes or no setting (true, false, 1 or 0) with the default true; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the layer_terrain_visible setting does to the rest of the program (whether the terrain layer of a proposal is shown), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting layer_terrain_visible is declared with its kind, default and two values"
+   },
+   {
+    "id": "c2",
+    "text": "4 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "9 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 3 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 30,
+  "corpus": "tables of 30 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-FORMA-SPLITB-9610",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-FORMA-SPLITB-9610; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-FORMA-CENSUS-0009",
+  "test": "extra::FamCensusFortyTwoForma0009",
+  "key": "tint_buildings_by_function",
+  "what": "whether buildings take the colour of their function",
+  "kind": "bool",
+  "statement": "Dino 8 holds the setting tint_buildings_by_function (whether buildings take the colour of their function) in its typed settings model (kernel census42_models.h): declared as a yes or no setting (true, false, 1 or 0) with the default true; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the tint_buildings_by_function setting does to the rest of the program (whether buildings take the colour of their function), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting tint_buildings_by_function is declared with its kind, default and two values"
+   },
+   {
+    "id": "c2",
+    "text": "4 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "9 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 3 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 30,
+  "corpus": "tables of 30 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-FORMA-SPLITB-9611",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-FORMA-SPLITB-9611; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-FORMA-CENSUS-0022",
+  "test": "extra::FamCensusFortyTwoForma0022",
+  "key": "snap_distance_pixels",
+  "what": "how close the cursor must be for snapping to pull it",
+  "kind": "real",
+  "statement": "Dino 8 holds the setting snap_distance_pixels (how close the cursor must be for snapping to pull it) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 1 to 50 (at most 15 digits before and after the point) with the default 10; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats; a cursor at a distance from a snap target is pulled onto it exactly when the distance does not exceed the limit (1 snaps, 0 does not). What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the snap_distance_pixels setting does to the rest of the program (how close the cursor must be for snapping to pull it), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting snap_distance_pixels is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "10 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   },
+   {
+    "id": "c7",
+    "text": "a cursor at a distance from a snap target is pulled onto it exactly when the distance does not exceed the limit (1 snaps, 0 does not)"
+   }
+  ],
+  "cases": 56,
+  "corpus": "tables of 56 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 7 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-FORMA-SPLITB-9612",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-FORMA-SPLITB-9612; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-FORMA-CENSUS-0041",
+  "test": "extra::FamCensusFortyTwoForma0041",
+  "key": "section_plane_offset",
+  "what": "distance of a section plane from its origin",
+  "kind": "real",
+  "statement": "Dino 8 holds the setting section_plane_offset (distance of a section plane from its origin) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from -10000 to 10000 (at most 15 digits before and after the point) with the default 0; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the section_plane_offset setting does to the rest of the program (distance of a section plane from its origin), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting section_plane_offset is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "12 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 48,
+  "corpus": "tables of 48 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-FORMA-SPLITB-9613",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-FORMA-SPLITB-9613; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-FORMA-CENSUS-0042",
+  "test": "extra::FamCensusFortyTwoForma0042",
+  "key": "explode_amount",
+  "what": "how far model parts are spread apart",
+  "kind": "real",
+  "statement": "Dino 8 holds the setting explode_amount (how far model parts are spread apart) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0 to 10 (at most 15 digits before and after the point) with the default 0; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats; a coordinate of a part moves away from the centre of the model to centre + (part - centre) * (1 + amount). What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the explode_amount setting does to the rest of the program (how far model parts are spread apart), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting explode_amount is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "12 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   },
+   {
+    "id": "c7",
+    "text": "a coordinate of a part moves away from the centre of the model to centre + (part - centre) * (1 + amount)"
+   }
+  ],
+  "cases": 57,
+  "corpus": "tables of 57 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 7 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-FORMA-SPLITB-9614",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-FORMA-SPLITB-9614; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-FORMA-CENSUS-0046",
+  "test": "extra::FamCensusFortyTwoForma0046",
+  "key": "notification_channel",
+  "what": "where event notifications are delivered",
+  "kind": "enum",
+  "statement": "Dino 8 holds the setting notification_channel (where event notifications are delivered) in its typed settings model (kernel census42_models.h): declared as one of the names none, in_app, email, in_app_and_email with the default in_app; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the notification_channel setting does to the rest of the program (where event notifications are delivered), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting notification_channel is declared with its kind, default and names"
+   },
+   {
+    "id": "c2",
+    "text": "4 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "10 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 32,
+  "corpus": "tables of 32 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-FORMA-SPLITB-9615",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-FORMA-SPLITB-9615; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-FORMA-CENSUS-0054",
+  "test": "extra::FamCensusFortyTwoForma0054",
+  "key": "invitation_role",
+  "what": "role given to a person invited by email",
+  "kind": "enum",
+  "statement": "Dino 8 holds the setting invitation_role (role given to a person invited by email) in its typed settings model (kernel census42_models.h): declared as one of the names viewer, editor, administrator with the default viewer; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the invitation_role setting does to the rest of the program (role given to a person invited by email), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting invitation_role is declared with its kind, default and names"
+   },
+   {
+    "id": "c2",
+    "text": "3 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "10 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 31,
+  "corpus": "tables of 31 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-FORMA-SPLITB-9616",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-FORMA-SPLITB-9616; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0296",
+  "test": "extra::FamCensusFortyTwoBlender0296",
+  "key": "wind_force_strength",
+  "what": "strength of a wind force field",
+  "kind": "real",
+  "statement": "Dino 8 holds the setting wind_force_strength (strength of a wind force field) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from -1000 to 1000 (at most 15 digits before and after the point) with the default 1; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the wind_force_strength setting does to the rest of the program (strength of a wind force field), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting wind_force_strength is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "12 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 48,
+  "corpus": "tables of 48 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-BLENDER-SPLITB-9617",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-9617; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0297",
+  "test": "extra::FamCensusFortyTwoBlender0297",
+  "key": "vortex_force_strength",
+  "what": "strength of a force field that spins around an axis",
+  "kind": "real",
+  "statement": "Dino 8 holds the setting vortex_force_strength (strength of a force field that spins around an axis) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from -1000 to 1000 (at most 15 digits before and after the point) with the default 1; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the vortex_force_strength setting does to the rest of the program (strength of a force field that spins around an axis), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting vortex_force_strength is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "12 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 48,
+  "corpus": "tables of 48 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-BLENDER-SPLITB-9618",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-9618; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0299",
+  "test": "extra::FamCensusFortyTwoBlender0299",
+  "key": "harmonic_force_stiffness",
+  "what": "pull of a spring-like force field toward its origin",
+  "kind": "real",
+  "statement": "Dino 8 holds the setting harmonic_force_stiffness (pull of a spring-like force field toward its origin) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0 to 1000 (at most 15 digits before and after the point) with the default 1; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the harmonic_force_stiffness setting does to the rest of the program (pull of a spring-like force field toward its origin), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting harmonic_force_stiffness is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "12 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 48,
+  "corpus": "tables of 48 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-BLENDER-SPLITB-9619",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-9619; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0300",
+  "test": "extra::FamCensusFortyTwoBlender0300",
+  "key": "charge_force_strength",
+  "what": "strength of a force field acting on charged particles",
+  "kind": "real",
+  "statement": "Dino 8 holds the setting charge_force_strength (strength of a force field acting on charged particles) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from -1000 to 1000 (at most 15 digits before and after the point) with the default 1; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the charge_force_strength setting does to the rest of the program (strength of a force field acting on charged particles), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting charge_force_strength is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "12 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 48,
+  "corpus": "tables of 48 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-BLENDER-SPLITB-9620",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-9620; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0305",
+  "test": "extra::FamCensusFortyTwoBlender0305",
+  "key": "turbulence_noise_size",
+  "what": "size of the noise of a turbulence force field",
+  "kind": "real",
+  "statement": "Dino 8 holds the setting turbulence_noise_size (size of the noise of a turbulence force field) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0.01 to 100 (at most 15 digits before and after the point) with the default 1; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the turbulence_noise_size setting does to the rest of the program (size of the noise of a turbulence force field), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting turbulence_noise_size is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "10 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 46,
+  "corpus": "tables of 46 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-BLENDER-SPLITB-9621",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-9621; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0306",
+  "test": "extra::FamCensusFortyTwoBlender0306",
+  "key": "drag_linear_coefficient",
+  "what": "share of the speed a drag force field removes",
+  "kind": "real",
+  "statement": "Dino 8 holds the setting drag_linear_coefficient (share of the speed a drag force field removes) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0 to 1 (at most 15 digits before and after the point) with the default 0.1; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the drag_linear_coefficient setting does to the rest of the program (share of the speed a drag force field removes), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting drag_linear_coefficient is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "12 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 48,
+  "corpus": "tables of 48 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-BLENDER-SPLITB-9622",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-9622; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0308",
+  "test": "extra::FamCensusFortyTwoBlender0308",
+  "key": "collision_damping",
+  "what": "share of the speed lost in a collision",
+  "kind": "real",
+  "statement": "Dino 8 holds the setting collision_damping (share of the speed lost in a collision) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0 to 1 (at most 15 digits before and after the point) with the default 0.1; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the collision_damping setting does to the rest of the program (share of the speed lost in a collision), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting collision_damping is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "12 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 48,
+  "corpus": "tables of 48 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-BLENDER-SPLITB-9623",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-9623; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0309",
+  "test": "extra::FamCensusFortyTwoBlender0309",
+  "key": "cloth_quality_steps",
+  "what": "solver steps of a cloth per frame",
+  "kind": "int",
+  "statement": "Dino 8 holds the setting cloth_quality_steps (solver steps of a cloth per frame) in its typed settings model (kernel census42_models.h): declared as a whole number from 1 to 80 (at most 15 digits) with the default 5; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the cloth_quality_steps setting does to the rest of the program (solver steps of a cloth per frame), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting cloth_quality_steps is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "7 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "15 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 40,
+  "corpus": "tables of 40 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-BLENDER-SPLITB-9624",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-9624; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0310",
+  "test": "extra::FamCensusFortyTwoBlender0310",
+  "key": "cloth_pin_stiffness",
+  "what": "stiffness of the pinning of cloth vertices",
+  "kind": "real",
+  "statement": "Dino 8 holds the setting cloth_pin_stiffness (stiffness of the pinning of cloth vertices) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0 to 50 (at most 15 digits before and after the point) with the default 1; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the cloth_pin_stiffness setting does to the rest of the program (stiffness of the pinning of cloth vertices), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting cloth_pin_stiffness is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "12 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 48,
+  "corpus": "tables of 48 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-BLENDER-SPLITB-9625",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-9625; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0313",
+  "test": "extra::FamCensusFortyTwoBlender0313",
+  "key": "cloth_pressure",
+  "what": "inflation of a closed cloth",
+  "kind": "real",
+  "statement": "Dino 8 holds the setting cloth_pressure (inflation of a closed cloth) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from -1000 to 1000 (at most 15 digits before and after the point) with the default 0; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the cloth_pressure setting does to the rest of the program (inflation of a closed cloth), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting cloth_pressure is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "12 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 48,
+  "corpus": "tables of 48 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-BLENDER-SPLITB-9626",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-9626; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0314",
+  "test": "extra::FamCensusFortyTwoBlender0314",
+  "key": "cloth_self_collision_distance",
+  "what": "distance at which parts of a cloth collide with each other",
+  "kind": "real",
+  "statement": "Dino 8 holds the setting cloth_self_collision_distance (distance at which parts of a cloth collide with each other) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0.001 to 0.1 (at most 15 digits before and after the point) with the default 0.015; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the cloth_self_collision_distance setting does to the rest of the program (distance at which parts of a cloth collide with each other), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting cloth_self_collision_distance is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "9 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 45,
+  "corpus": "tables of 45 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-BLENDER-SPLITB-9627",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-9627; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0316",
+  "test": "extra::FamCensusFortyTwoBlender0316",
+  "key": "soft_body_goal_strength",
+  "what": "pull of a soft body toward its original shape",
+  "kind": "real",
+  "statement": "Dino 8 holds the setting soft_body_goal_strength (pull of a soft body toward its original shape) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0 to 1 (at most 15 digits before and after the point) with the default 0.7; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the soft_body_goal_strength setting does to the rest of the program (pull of a soft body toward its original shape), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting soft_body_goal_strength is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "12 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 48,
+  "corpus": "tables of 48 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-BLENDER-SPLITB-9628",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-9628; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0317",
+  "test": "extra::FamCensusFortyTwoBlender0317",
+  "key": "soft_body_edge_stiffness",
+  "what": "stiffness of the edge springs of a soft body",
+  "kind": "real",
+  "statement": "Dino 8 holds the setting soft_body_edge_stiffness (stiffness of the edge springs of a soft body) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0 to 1 (at most 15 digits before and after the point) with the default 0.5; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the soft_body_edge_stiffness setting does to the rest of the program (stiffness of the edge springs of a soft body), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting soft_body_edge_stiffness is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "12 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 48,
+  "corpus": "tables of 48 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-BLENDER-SPLITB-9629",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-9629; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0319",
+  "test": "extra::FamCensusFortyTwoBlender0319",
+  "key": "fluid_domain_resolution",
+  "what": "cells along the longest side of a fluid domain",
+  "kind": "int",
+  "statement": "Dino 8 holds the setting fluid_domain_resolution (cells along the longest side of a fluid domain) in its typed settings model (kernel census42_models.h): declared as a whole number from 8 to 1024 (at most 15 digits) with the default 64; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the fluid_domain_resolution setting does to the rest of the program (cells along the longest side of a fluid domain), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting fluid_domain_resolution is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "7 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "15 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 40,
+  "corpus": "tables of 40 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-BLENDER-SPLITB-9630",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-9630; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0322",
+  "test": "extra::FamCensusFortyTwoBlender0322",
+  "key": "fluid_domain_type",
+  "what": "kind of fluid a domain simulates",
+  "kind": "enum",
+  "statement": "Dino 8 holds the setting fluid_domain_type (kind of fluid a domain simulates) in its typed settings model (kernel census42_models.h): declared as one of the names gas, liquid with the default gas; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the fluid_domain_type setting does to the rest of the program (kind of fluid a domain simulates), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting fluid_domain_type is declared with its kind, default and names"
+   },
+   {
+    "id": "c2",
+    "text": "2 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "10 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 3 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 29,
+  "corpus": "tables of 29 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-BLENDER-SPLITB-9631",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-9631; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0325",
+  "test": "extra::FamCensusFortyTwoBlender0325",
+  "key": "fluid_viscosity",
+  "what": "thickness of a fluid",
+  "kind": "real",
+  "statement": "Dino 8 holds the setting fluid_viscosity (thickness of a fluid) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0 to 1000 (at most 15 digits before and after the point) with the default 0.05; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the fluid_viscosity setting does to the rest of the program (thickness of a fluid), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting fluid_viscosity is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "12 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 48,
+  "corpus": "tables of 48 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-BLENDER-SPLITB-9632",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-9632; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0328",
+  "test": "extra::FamCensusFortyTwoBlender0328",
+  "key": "fluid_noise_scale",
+  "what": "scale factor of the added detail of a gas",
+  "kind": "int",
+  "statement": "Dino 8 holds the setting fluid_noise_scale (scale factor of the added detail of a gas) in its typed settings model (kernel census42_models.h): declared as a whole number from 1 to 10 (at most 15 digits) with the default 2; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the fluid_noise_scale setting does to the rest of the program (scale factor of the added detail of a gas), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting fluid_noise_scale is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "7 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "15 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 40,
+  "corpus": "tables of 40 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-BLENDER-SPLITB-9633",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-9633; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0332",
+  "test": "extra::FamCensusFortyTwoBlender0332",
+  "key": "fluid_border_collision",
+  "what": "behaviour of the walls of a fluid domain",
+  "kind": "enum",
+  "statement": "Dino 8 holds the setting fluid_border_collision (behaviour of the walls of a fluid domain) in its typed settings model (kernel census42_models.h): declared as one of the names closed, open, vertical_open, horizontal_open with the default closed; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the fluid_border_collision setting does to the rest of the program (behaviour of the walls of a fluid domain), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting fluid_border_collision is declared with its kind, default and names"
+   },
+   {
+    "id": "c2",
+    "text": "4 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "10 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 32,
+  "corpus": "tables of 32 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-BLENDER-SPLITB-9634",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-9634; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0333",
+  "test": "extra::FamCensusFortyTwoBlender0333",
+  "key": "fluid_surface_tension",
+  "what": "surface tension of a liquid",
+  "kind": "real",
+  "statement": "Dino 8 holds the setting fluid_surface_tension (surface tension of a liquid) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0 to 100 (at most 15 digits before and after the point) with the default 0; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the fluid_surface_tension setting does to the rest of the program (surface tension of a liquid), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting fluid_surface_tension is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "12 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 48,
+  "corpus": "tables of 48 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-BLENDER-SPLITB-9635",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-9635; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0334",
+  "test": "extra::FamCensusFortyTwoBlender0334",
+  "key": "rigid_body_world_substeps",
+  "what": "simulation steps per frame of the rigid body world",
+  "kind": "int",
+  "statement": "Dino 8 holds the setting rigid_body_world_substeps (simulation steps per frame of the rigid body world) in its typed settings model (kernel census42_models.h): declared as a whole number from 1 to 1000 (at most 15 digits) with the default 10; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the rigid_body_world_substeps setting does to the rest of the program (simulation steps per frame of the rigid body world), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting rigid_body_world_substeps is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "7 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "15 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 40,
+  "corpus": "tables of 40 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-BLENDER-SPLITB-9636",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-9636; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0335",
+  "test": "extra::FamCensusFortyTwoBlender0335",
+  "key": "rigid_body_enabled",
+  "what": "whether an object takes part in the rigid body simulation",
+  "kind": "bool",
+  "statement": "Dino 8 holds the setting rigid_body_enabled (whether an object takes part in the rigid body simulation) in its typed settings model (kernel census42_models.h): declared as a yes or no setting (true, false, 1 or 0) with the default true; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the rigid_body_enabled setting does to the rest of the program (whether an object takes part in the rigid body simulation), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting rigid_body_enabled is declared with its kind, default and two values"
+   },
+   {
+    "id": "c2",
+    "text": "4 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "9 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 3 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 30,
+  "corpus": "tables of 30 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-BLENDER-SPLITB-9637",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-9637; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0336",
+  "test": "extra::FamCensusFortyTwoBlender0336",
+  "key": "rigid_body_type",
+  "what": "whether a rigid body moves or stays fixed",
+  "kind": "enum",
+  "statement": "Dino 8 holds the setting rigid_body_type (whether a rigid body moves or stays fixed) in its typed settings model (kernel census42_models.h): declared as one of the names active, passive with the default active; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the rigid_body_type setting does to the rest of the program (whether a rigid body moves or stays fixed), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting rigid_body_type is declared with its kind, default and names"
+   },
+   {
+    "id": "c2",
+    "text": "2 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "10 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 3 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 29,
+  "corpus": "tables of 29 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-BLENDER-SPLITB-9638",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-9638; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0338",
+  "test": "extra::FamCensusFortyTwoBlender0338",
+  "key": "rigid_body_mass",
+  "what": "mass of a rigid body",
+  "kind": "real",
+  "statement": "Dino 8 holds the setting rigid_body_mass (mass of a rigid body) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0.001 to 10000 (at most 15 digits before and after the point) with the default 1; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the rigid_body_mass setting does to the rest of the program (mass of a rigid body), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting rigid_body_mass is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "10 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 46,
+  "corpus": "tables of 46 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-BLENDER-SPLITB-9639",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-9639; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0339",
+  "test": "extra::FamCensusFortyTwoBlender0339",
+  "key": "rigid_body_friction",
+  "what": "friction of a rigid body",
+  "kind": "real",
+  "statement": "Dino 8 holds the setting rigid_body_friction (friction of a rigid body) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0 to 1 (at most 15 digits before and after the point) with the default 0.5; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the rigid_body_friction setting does to the rest of the program (friction of a rigid body), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting rigid_body_friction is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "12 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 48,
+  "corpus": "tables of 48 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-BLENDER-SPLITB-9640",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-9640; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0340",
+  "test": "extra::FamCensusFortyTwoBlender0340",
+  "key": "rigid_body_bounciness",
+  "what": "share of the speed a rigid body keeps in a bounce",
+  "kind": "real",
+  "statement": "Dino 8 holds the setting rigid_body_bounciness (share of the speed a rigid body keeps in a bounce) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0 to 1 (at most 15 digits before and after the point) with the default 0; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the rigid_body_bounciness setting does to the rest of the program (share of the speed a rigid body keeps in a bounce), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting rigid_body_bounciness is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "12 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 48,
+  "corpus": "tables of 48 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-BLENDER-SPLITB-9641",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-9641; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0341",
+  "test": "extra::FamCensusFortyTwoBlender0341",
+  "key": "rigid_body_collision_shape",
+  "what": "shape used for rigid body collisions",
+  "kind": "enum",
+  "statement": "Dino 8 holds the setting rigid_body_collision_shape (shape used for rigid body collisions) in its typed settings model (kernel census42_models.h): declared as one of the names box, sphere, capsule, cylinder, cone, convex_hull, mesh with the default convex_hull; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the rigid_body_collision_shape setting does to the rest of the program (shape used for rigid body collisions), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting rigid_body_collision_shape is declared with its kind, default and names"
+   },
+   {
+    "id": "c2",
+    "text": "7 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "10 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 35,
+  "corpus": "tables of 35 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-BLENDER-SPLITB-9642",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-9642; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0342",
+  "test": "extra::FamCensusFortyTwoBlender0342",
+  "key": "rigid_body_margin",
+  "what": "margin of the collision shape",
+  "kind": "real",
+  "statement": "Dino 8 holds the setting rigid_body_margin (margin of the collision shape) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0 to 1 (at most 15 digits before and after the point) with the default 0.04; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the rigid_body_margin setting does to the rest of the program (margin of the collision shape), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting rigid_body_margin is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "12 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 48,
+  "corpus": "tables of 48 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-BLENDER-SPLITB-9643",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-9643; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0343",
+  "test": "extra::FamCensusFortyTwoBlender0343",
+  "key": "rigid_body_linear_damping",
+  "what": "share of the translation speed a rigid body loses each second",
+  "kind": "real",
+  "statement": "Dino 8 holds the setting rigid_body_linear_damping (share of the translation speed a rigid body loses each second) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0 to 1 (at most 15 digits before and after the point) with the default 0.04; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats; the speed left after some seconds is the speed times (1 - damping) to the power of the seconds. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the rigid_body_linear_damping setting does to the rest of the program (share of the translation speed a rigid body loses each second), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting rigid_body_linear_damping is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "12 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   },
+   {
+    "id": "c7",
+    "text": "the speed left after some seconds is the speed times (1 - damping) to the power of the seconds"
+   }
+  ],
+  "cases": 57,
+  "corpus": "tables of 57 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 7 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-BLENDER-SPLITB-9644",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-9644; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0344",
+  "test": "extra::FamCensusFortyTwoBlender0344",
+  "key": "rigid_body_deactivation",
+  "what": "whether resting bodies go to sleep",
+  "kind": "bool",
+  "statement": "Dino 8 holds the setting rigid_body_deactivation (whether resting bodies go to sleep) in its typed settings model (kernel census42_models.h): declared as a yes or no setting (true, false, 1 or 0) with the default false; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the rigid_body_deactivation setting does to the rest of the program (whether resting bodies go to sleep), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting rigid_body_deactivation is declared with its kind, default and two values"
+   },
+   {
+    "id": "c2",
+    "text": "4 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "9 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 3 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 30,
+  "corpus": "tables of 30 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-BLENDER-SPLITB-9645",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-9645; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0348",
+  "test": "extra::FamCensusFortyTwoBlender0348",
+  "key": "hinge_limit_angle",
+  "what": "limit of the turn of a hinge joint",
+  "kind": "angle",
+  "statement": "Dino 8 holds the setting hinge_limit_angle (limit of the turn of a hinge joint) in its typed settings model (kernel census42_models.h): declared as an angle in degrees, a plain decimal number from -1e+06 to 1e+06 with the default 0, stored turned into the range from 0 up to below 360 and rounded to nine places; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the hinge_limit_angle setting does to the rest of the program (limit of the turn of a hinge joint), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting hinge_limit_angle is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "20 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "11 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 49,
+  "corpus": "tables of 49 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-BLENDER-SPLITB-9646",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-9646; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0353",
+  "test": "extra::FamCensusFortyTwoBlender0353",
+  "key": "motor_target_velocity",
+  "what": "speed a motor joint drives",
+  "kind": "real",
+  "statement": "Dino 8 holds the setting motor_target_velocity (speed a motor joint drives) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from -1000 to 1000 (at most 15 digits before and after the point) with the default 1; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the motor_target_velocity setting does to the rest of the program (speed a motor joint drives), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting motor_target_velocity is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "12 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 48,
+  "corpus": "tables of 48 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-BLENDER-SPLITB-9647",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-9647; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0358",
+  "test": "extra::FamCensusFortyTwoBlender0358",
+  "key": "particle_count",
+  "what": "number of particles an emitter makes",
+  "kind": "int",
+  "statement": "Dino 8 holds the setting particle_count (number of particles an emitter makes) in its typed settings model (kernel census42_models.h): declared as a whole number from 1 to 1e+07 (at most 15 digits) with the default 1000; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the particle_count setting does to the rest of the program (number of particles an emitter makes), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting particle_count is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "7 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "15 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 40,
+  "corpus": "tables of 40 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-BLENDER-SPLITB-9648",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-9648; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0361",
+  "test": "extra::FamCensusFortyTwoBlender0361",
+  "key": "particle_initial_speed",
+  "what": "speed with which particles start",
+  "kind": "real",
+  "statement": "Dino 8 holds the setting particle_initial_speed (speed with which particles start) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0 to 1000 (at most 15 digits before and after the point) with the default 1; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the particle_initial_speed setting does to the rest of the program (speed with which particles start), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting particle_initial_speed is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "12 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 48,
+  "corpus": "tables of 48 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-BLENDER-SPLITB-9649",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-9649; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0364",
+  "test": "extra::FamCensusFortyTwoBlender0364",
+  "key": "particle_gravity_factor",
+  "what": "weight of gravity on newtonian particles",
+  "kind": "real",
+  "statement": "Dino 8 holds the setting particle_gravity_factor (weight of gravity on newtonian particles) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from -100 to 100 (at most 15 digits before and after the point) with the default 1; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the particle_gravity_factor setting does to the rest of the program (weight of gravity on newtonian particles), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting particle_gravity_factor is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "12 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 48,
+  "corpus": "tables of 48 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-BLENDER-SPLITB-9650",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-9650; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0368",
+  "test": "extra::FamCensusFortyTwoBlender0368",
+  "key": "particle_render_as",
+  "what": "how particles are drawn",
+  "kind": "enum",
+  "statement": "Dino 8 holds the setting particle_render_as (how particles are drawn) in its typed settings model (kernel census42_models.h): declared as one of the names none, halo, line, path, object, collection, billboard with the default halo; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the particle_render_as setting does to the rest of the program (how particles are drawn), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting particle_render_as is declared with its kind, default and names"
+   },
+   {
+    "id": "c2",
+    "text": "7 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "10 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 35,
+  "corpus": "tables of 35 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-BLENDER-SPLITB-9651",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-9651; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0374",
+  "test": "extra::FamCensusFortyTwoBlender0374",
+  "key": "particle_child_count",
+  "what": "number of simple children per particle",
+  "kind": "int",
+  "statement": "Dino 8 holds the setting particle_child_count (number of simple children per particle) in its typed settings model (kernel census42_models.h): declared as a whole number from 0 to 100000 (at most 15 digits) with the default 10; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the particle_child_count setting does to the rest of the program (number of simple children per particle), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting particle_child_count is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "8 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "14 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 40,
+  "corpus": "tables of 40 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-BLENDER-SPLITB-9652",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-9652; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0382",
+  "test": "extra::FamCensusFortyTwoBlender0382",
+  "key": "point_cache_frame_start",
+  "what": "first frame of a simulation cache",
+  "kind": "int",
+  "statement": "Dino 8 holds the setting point_cache_frame_start (first frame of a simulation cache) in its typed settings model (kernel census42_models.h): declared as a whole number from 0 to 1e+06 (at most 15 digits) with the default 1; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the point_cache_frame_start setting does to the rest of the program (first frame of a simulation cache), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting point_cache_frame_start is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "8 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "14 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 40,
+  "corpus": "tables of 40 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-BLENDER-SPLITB-9653",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-9653; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1174",
+  "test": "extra::FamCensusFortyTwoBlender1174",
+  "key": "undo_memory_limit_mb",
+  "what": "memory the undo steps may use, 0 meaning no limit",
+  "kind": "int",
+  "statement": "Dino 8 holds the setting undo_memory_limit_mb (memory the undo steps may use, 0 meaning no limit) in its typed settings model (kernel census42_models.h): declared as a whole number from 0 to 65536 (at most 15 digits) with the default 0; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the undo_memory_limit_mb setting does to the rest of the program (memory the undo steps may use, 0 meaning no limit), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting undo_memory_limit_mb is declared with its kind, default and range"
+   },
+   {
+    "id": "c2",
+    "text": "8 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "14 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 40,
+  "corpus": "tables of 40 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-BLENDER-SPLITB-9654",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-9654; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1175",
+  "test": "extra::FamCensusFortyTwoBlender1175",
+  "key": "sequencer_disk_cache",
+  "what": "whether sequencer frames are cached on disk",
+  "kind": "bool",
+  "statement": "Dino 8 holds the setting sequencer_disk_cache (whether sequencer frames are cached on disk) in its typed settings model (kernel census42_models.h): declared as a yes or no setting (true, false, 1 or 0) with the default false; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the sequencer_disk_cache setting does to the rest of the program (whether sequencer frames are cached on disk), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting sequencer_disk_cache is declared with its kind, default and two values"
+   },
+   {
+    "id": "c2",
+    "text": "4 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "9 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 3 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 30,
+  "corpus": "tables of 30 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-BLENDER-SPLITB-9655",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-9655; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1178",
+  "test": "extra::FamCensusFortyTwoBlender1178",
+  "key": "audio_sample_rate",
+  "what": "sample rate of the audio output",
+  "kind": "enum",
+  "statement": "Dino 8 holds the setting audio_sample_rate (sample rate of the audio output) in its typed settings model (kernel census42_models.h): declared as one of the names 44100, 48000, 96000, 192000 with the default 48000; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the audio_sample_rate setting does to the rest of the program (sample rate of the audio output), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting audio_sample_rate is declared with its kind, default and names"
+   },
+   {
+    "id": "c2",
+    "text": "4 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "8 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 30,
+  "corpus": "tables of 30 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-BLENDER-SPLITB-9656",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-9656; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1180",
+  "test": "extra::FamCensusFortyTwoBlender1180",
+  "key": "graphics_backend",
+  "what": "graphics interface used to draw",
+  "kind": "enum",
+  "statement": "Dino 8 holds the setting graphics_backend (graphics interface used to draw) in its typed settings model (kernel census42_models.h): declared as one of the names opengl, vulkan with the default opengl; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the graphics_backend setting does to the rest of the program (graphics interface used to draw), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting graphics_backend is declared with its kind, default and names"
+   },
+   {
+    "id": "c2",
+    "text": "2 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "10 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 3 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 29,
+  "corpus": "tables of 29 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-BLENDER-SPLITB-9657",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-9657; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1181",
+  "test": "extra::FamCensusFortyTwoBlender1181",
+  "key": "viewport_antialiasing",
+  "what": "smoothing of edges in the viewport",
+  "kind": "enum",
+  "statement": "Dino 8 holds the setting viewport_antialiasing (smoothing of edges in the viewport) in its typed settings model (kernel census42_models.h): declared as one of the names off, fxaa, 2x, 4x, 8x with the default fxaa; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the viewport_antialiasing setting does to the rest of the program (smoothing of edges in the viewport), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting viewport_antialiasing is declared with its kind, default and names"
+   },
+   {
+    "id": "c2",
+    "text": "5 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "10 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 33,
+  "corpus": "tables of 33 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-BLENDER-SPLITB-9658",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-9658; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1182",
+  "test": "extra::FamCensusFortyTwoBlender1182",
+  "key": "anisotropic_filtering",
+  "what": "texture filtering level",
+  "kind": "enum",
+  "statement": "Dino 8 holds the setting anisotropic_filtering (texture filtering level) in its typed settings model (kernel census42_models.h): declared as one of the names off, 2x, 4x, 8x, 16x with the default 2x; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the anisotropic_filtering setting does to the rest of the program (texture filtering level), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting anisotropic_filtering is declared with its kind, default and names"
+   },
+   {
+    "id": "c2",
+    "text": "5 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "10 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 33,
+  "corpus": "tables of 33 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-BLENDER-SPLITB-9659",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-9659; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1186",
+  "test": "extra::FamCensusFortyTwoBlender1186",
+  "key": "allow_online_access",
+  "what": "whether the program may reach the network",
+  "kind": "bool",
+  "statement": "Dino 8 holds the setting allow_online_access (whether the program may reach the network) in its typed settings model (kernel census42_models.h): declared as a yes or no setting (true, false, 1 or 0) with the default false; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "rest": "what the allow_online_access setting does to the rest of the program (whether the program may reach the network), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting allow_online_access is declared with its kind, default and two values"
+   },
+   {
+    "id": "c2",
+    "text": "4 accepted spellings give the canonical value, change only this setting and show in the saved text"
+   },
+   {
+    "id": "c3",
+    "text": "9 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "after 3 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+   },
+   {
+    "id": "c5",
+    "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+   },
+   {
+    "id": "c6",
+    "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+   }
+  ],
+  "cases": 30,
+  "corpus": "tables of 30 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
+  },
+  "split_id": "D8-BLENDER-SPLITB-9660",
+  "notes": "P2 census42 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortytwo_tests.cpp, data from tools/xo/family_harness/gen_censusfortytwo.py) of the typed settings model in kernel census42_models.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-9660; comparison with the reference application's own results is not claimed."
+ }
+]
