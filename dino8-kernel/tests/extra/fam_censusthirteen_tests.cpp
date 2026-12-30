@@ -105,6 +105,9 @@ D8_EXTRA_TEST(FamCensusThirteenSunToolPosition) {
   fam_censusthirteen::CheckSunPosition("D8-ARCHICAD-CENSUS-0057", fam_censusthirteen::k_sun, "c2");
   // clause: D8-ARCHICAD-CENSUS-0057 c3
   fam_censusthirteen::CheckSunPosition("D8-ARCHICAD-CENSUS-0057", fam_censusthirteen::k_sun, "c3");
+  // clause: D8-ARCHICAD-CENSUS-0057 c6
+  fam_censusthirteen::CheckSunPosition("D8-ARCHICAD-CENSUS-0057", fam_censusthirteen::k_sun, "c6");
+  fam_censusthirteen::CheckSunPole("D8-ARCHICAD-CENSUS-0057", fam_censusthirteen::k_sun, "c6");
 }
 
 D8_EXTRA_TEST(FamCensusThirteenGlobalNorthDirection) {
@@ -112,6 +115,8 @@ D8_EXTRA_TEST(FamCensusThirteenGlobalNorthDirection) {
   fam_censusthirteen::CheckSunDirection("D8-ARCHICAD-CENSUS-0463", fam_censusthirteen::k_sun, "c4");
   // clause: D8-ARCHICAD-CENSUS-0463 c5
   fam_censusthirteen::CheckSunDirection("D8-ARCHICAD-CENSUS-0463", fam_censusthirteen::k_sun, "c5");
+  // clause: D8-ARCHICAD-CENSUS-0463 c6
+  fam_censusthirteen::CheckSunDirection("D8-ARCHICAD-CENSUS-0463", fam_censusthirteen::k_sun, "c6");
 }
 
 D8_EXTRA_TEST(FamCensusThirteenWallInclination) {
