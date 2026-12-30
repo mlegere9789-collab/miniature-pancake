@@ -53,7 +53,7 @@ for r in rows:
     lines.append(json.dumps({"row": r["id"], "tests": [r["test"]], "files": sum((s.get("files", []) for _, s in groups), []), "gate_files": rel, "gate_kill_rate": round(k / float(k + sv), 4),
                              "gate_mutants": sum(s["mutants_tried"] - s.get("compile_failed", 0) for _, s in groups), "gate_group": label, "gate_scope": a.scope,
                              "survivors_justified": a.justify, "own_mutants": 0, "own_killed": 0}))
-man = {"batch_id": "p2-bimattribute", "branch": "w0-p2-bimattrib", "scope_note": a.scope, "legacy": False, "split_rows": [r["remainder"] for r in rows], "rows": man_rows}
+man = {"batch_id": "p2-bimattribute", "branch": "w0-p2-bimattrib", "scope_note": a.scope, "legacy": False, "rows": man_rows}
 json.dump(man, open(os.path.join(ROOT, "tools", "xo", "batch_bimattribute.json"), "w"), indent=1)
 open(os.path.join(ROOT, "parity", "qc", "w0_p2_bimattribute_mutants.jsonl"), "w").write("\n".join(lines) + "\n")
 print("rows %d" % len(rows))
