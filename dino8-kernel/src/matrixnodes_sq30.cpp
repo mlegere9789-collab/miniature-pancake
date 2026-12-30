@@ -1,0 +1,187 @@
+#include "dino8/kernel/matrixnodes_sq30.h"
+
+#include <cmath>
+#include <cstddef>
+#include <stdexcept>
+
+namespace dino8::kernel::matrixnodes {
+namespace {
+
+constexpr double kRotationSlack = 1e-9;  // largest deviation of R * R^T from the identity that still counts as a rotation
+
+void CheckFinite(double v) {
+  if (!std::isfinite(v)) throw std::invalid_argument("number is not finite");
+}
+void CheckMat(const Mat4& m) {
+  for (double v : m) CheckFinite(v);
+}
+void CheckVec(V3 p) {
+  CheckFinite(p.x);
+  CheckFinite(p.y);
+  CheckFinite(p.z);
+}
+
+// The six 2x2 minors of rows 0 and 1 (s) and of rows 2 and 3 (c); det = s0 c5 - s1 c4 + s2 c3 + s3 c2 - s4 c1 + s5 c0.
+struct Minors {
+  double s[6], c[6];
+};
+Minors MinorsOf(const Mat4& m) {
+  Minors k;
+  k.s[0] = m[0] * m[5] - m[4] * m[1];
+  k.s[1] = m[0] * m[6] - m[4] * m[2];
+  k.s[2] = m[0] * m[7] - m[4] * m[3];
+  k.s[3] = m[1] * m[6] - m[5] * m[2];
+  k.s[4] = m[1] * m[7] - m[5] * m[3];
+  k.s[5] = m[2] * m[7] - m[6] * m[3];
+  k.c[0] = m[8] * m[13] - m[12] * m[9];
+  k.c[1] = m[8] * m[14] - m[12] * m[10];
+  k.c[2] = m[8] * m[15] - m[12] * m[11];
+  k.c[3] = m[9] * m[14] - m[13] * m[10];
+  k.c[4] = m[9] * m[15] - m[13] * m[11];
+  k.c[5] = m[10] * m[15] - m[14] * m[11];
+  return k;
+}
+double DetOf(const Minors& k) {
+  return k.s[0] * k.c[5] - k.s[1] * k.c[4] + k.s[2] * k.c[3] + k.s[3] * k.c[2] - k.s[4] * k.c[1] + k.s[5] * k.c[0];
+}
+
+}  // namespace
+
+Mat4 CombineMatrix(const Mat4& listed_by_column) {
+  CheckMat(listed_by_column);
+  Mat4 r{};
+  for (std::size_t col = 0; col < 4; ++col)
+    for (std::size_t row = 0; row < 4; ++row) r[row * 4 + col] = listed_by_column[col * 4 + row];
+  return r;
+}
+
+Mat4 SeparateMatrix(const Mat4& m) {
+  CheckMat(m);
+  Mat4 r{};
+  for (std::size_t col = 0; col < 4; ++col)
+    for (std::size_t row = 0; row < 4; ++row) r[col * 4 + row] = m[row * 4 + col];
+  return r;
+}
+
+Mat4 TransposeMatrix(const Mat4& m) {
+  CheckMat(m);
+  Mat4 r{};
+  for (std::size_t row = 0; row < 4; ++row)
+    for (std::size_t col = 0; col < 4; ++col) r[col * 4 + row] = m[row * 4 + col];
+  return r;
+}
+
+double MatrixDeterminant(const Mat4& m) {
+  CheckMat(m);
+  const double d = DetOf(MinorsOf(m));
+  CheckFinite(d);
+  return d;
+}
+
+Inverse InvertMatrix(const Mat4& m) {
+  CheckMat(m);
+  const Minors k = MinorsOf(m);
+  const double det = DetOf(k);
+  CheckFinite(det);
+  Inverse out;
+  if (det == 0.0) {
+    out.m = {1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1};
+    return out;
+  }
+  const double f = 1.0 / det;
+  const double* s = k.s;
+  const double* c = k.c;
+  out.m[0] = (m[5] * c[5] - m[6] * c[4] + m[7] * c[3]) * f;
+  out.m[1] = (-m[1] * c[5] + m[2] * c[4] - m[3] * c[3]) * f;
+  out.m[2] = (m[13] * s[5] - m[14] * s[4] + m[15] * s[3]) * f;
+  out.m[3] = (-m[9] * s[5] + m[10] * s[4] - m[11] * s[3]) * f;
+  out.m[4] = (-m[4] * c[5] + m[6] * c[2] - m[7] * c[1]) * f;
+  out.m[5] = (m[0] * c[5] - m[2] * c[2] + m[3] * c[1]) * f;
+  out.m[6] = (-m[12] * s[5] + m[14] * s[2] - m[15] * s[1]) * f;
+  out.m[7] = (m[8] * s[5] - m[10] * s[2] + m[11] * s[1]) * f;
+  out.m[8] = (m[4] * c[4] - m[5] * c[2] + m[7] * c[0]) * f;
+  out.m[9] = (-m[0] * c[4] + m[1] * c[2] - m[3] * c[0]) * f;
+  out.m[10] = (m[12] * s[4] - m[13] * s[2] + m[15] * s[0]) * f;
+  out.m[11] = (-m[8] * s[4] + m[9] * s[2] - m[11] * s[0]) * f;
+  out.m[12] = (-m[4] * c[3] + m[5] * c[1] - m[6] * c[0]) * f;
+  out.m[13] = (m[0] * c[3] - m[1] * c[1] + m[2] * c[0]) * f;
+  out.m[14] = (-m[12] * s[3] + m[13] * s[1] - m[14] * s[0]) * f;
+  out.m[15] = (m[8] * s[3] - m[9] * s[1] + m[10] * s[0]) * f;
+  out.invertible = true;
+  return out;
+}
+
+V3 TransformPoint(const Mat4& m, V3 p) {
+  CheckMat(m);
+  CheckVec(p);
+  return {m[0] * p.x + m[1] * p.y + m[2] * p.z + m[3], m[4] * p.x + m[5] * p.y + m[6] * p.z + m[7], m[8] * p.x + m[9] * p.y + m[10] * p.z + m[11]};
+}
+
+V3 TransformDirection(const Mat4& m, V3 d) {
+  CheckMat(m);
+  CheckVec(d);
+  return {m[0] * d.x + m[1] * d.y + m[2] * d.z, m[4] * d.x + m[5] * d.y + m[6] * d.z, m[8] * d.x + m[9] * d.y + m[10] * d.z};
+}
+
+V3 ProjectPoint(const Mat4& m, V3 p) {
+  CheckMat(m);
+  CheckVec(p);
+  const double w = m[12] * p.x + m[13] * p.y + m[14] * p.z + m[15];
+  if (w == 0.0) throw std::invalid_argument("projected point has w == 0");
+  return {(m[0] * p.x + m[1] * p.y + m[2] * p.z + m[3]) / w, (m[4] * p.x + m[5] * p.y + m[6] * p.z + m[7]) / w,
+          (m[8] * p.x + m[9] * p.y + m[10] * p.z + m[11]) / w};
+}
+
+Mat4 CombineTransform(V3 translation, Quat rotation, V3 scale) {
+  CheckVec(translation);
+  CheckVec(scale);
+  CheckFinite(rotation.w);
+  CheckFinite(rotation.x);
+  CheckFinite(rotation.y);
+  CheckFinite(rotation.z);
+  const double len = std::sqrt(rotation.w * rotation.w + rotation.x * rotation.x + rotation.y * rotation.y + rotation.z * rotation.z);
+  if (len == 0.0) throw std::invalid_argument("quaternion of length 0");
+  const double w = rotation.w / len, x = rotation.x / len, y = rotation.y / len, z = rotation.z / len;
+  const double r[9] = {1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w),
+                       2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w),
+                       2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)};
+  const double sc[3] = {scale.x, scale.y, scale.z};
+  const double tr[3] = {translation.x, translation.y, translation.z};
+  Mat4 m{};
+  for (std::size_t row = 0; row < 3; ++row) {
+    for (std::size_t col = 0; col < 3; ++col) m[row * 4 + col] = r[row * 3 + col] * sc[col];
+    m[row * 4 + 3] = tr[row];
+  }
+  m[15] = 1.0;
+  return m;
+}
+
+Quat RotationToQuaternion(const std::array<double, 9>& r) {
+  for (double v : r) CheckFinite(v);
+  for (std::size_t i = 0; i < 3; ++i)
+    for (std::size_t j = 0; j < 3; ++j) {
+      const double dot = r[i * 3] * r[j * 3] + r[i * 3 + 1] * r[j * 3 + 1] + r[i * 3 + 2] * r[j * 3 + 2];
+      if (std::fabs(dot - (i == j ? 1.0 : 0.0)) > kRotationSlack) throw std::invalid_argument("matrix is not a rotation");
+    }
+  const double det = r[0] * (r[4] * r[8] - r[5] * r[7]) - r[1] * (r[3] * r[8] - r[5] * r[6]) + r[2] * (r[3] * r[7] - r[4] * r[6]);
+  if (det < 0.0) throw std::invalid_argument("matrix is a reflection");
+  Quat q;
+  const double trace = r[0] + r[4] + r[8];
+  if (trace >= r[0] && trace >= r[4] && trace >= r[8]) {
+    const double s = 2.0 * std::sqrt(1.0 + trace);
+    q = {0.25 * s, (r[7] - r[5]) / s, (r[2] - r[6]) / s, (r[3] - r[1]) / s};
+  } else if (r[0] >= r[4] && r[0] >= r[8]) {
+    const double s = 2.0 * std::sqrt(1.0 + r[0] - r[4] - r[8]);
+    q = {(r[7] - r[5]) / s, 0.25 * s, (r[1] + r[3]) / s, (r[2] + r[6]) / s};
+  } else if (r[4] >= r[8]) {
+    const double s = 2.0 * std::sqrt(1.0 + r[4] - r[0] - r[8]);
+    q = {(r[2] - r[6]) / s, (r[1] + r[3]) / s, 0.25 * s, (r[5] + r[7]) / s};
+  } else {
+    const double s = 2.0 * std::sqrt(1.0 + r[8] - r[0] - r[4]);
+    q = {(r[3] - r[1]) / s, (r[2] + r[6]) / s, (r[5] + r[7]) / s, 0.25 * s};
+  }
+  if (q.w < 0.0) q = {-q.w, -q.x, -q.y, -q.z};
+  return q;
+}
+
+}  // namespace dino8::kernel::matrixnodes
