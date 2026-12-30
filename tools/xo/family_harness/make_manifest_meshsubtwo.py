@@ -6,7 +6,7 @@
 
 Every --gate is NAME=PATH of one mutgate2 output (one claim group). The gate JSONs are copied unchanged to
 parity/qc/w0_p2_meshsubtwo_gate/<NAME>.json. Outputs: tools/xo/batch_meshsubtwo.json (manifest for tools/xo/presubmit.sh, with the claim
-map and the remainder rows) and parity/qc/w0_p2_meshsubtwo_mutants.jsonl (one line per row).
+map and the remainder rows) and parity/qc/w0_p2_meshsub2_mutants.jsonl (one line per row).
 """
 import argparse
 import json
@@ -62,5 +62,5 @@ for r in rows:
                              "gate_kill_rate": round(rate, 4), "gate_mutants": valid, "gate_group": "meshsubtwo_family", "gate_scope": a.scope,
                              "survivors_justified": a.justify, "own_mutants": 0, "own_killed": 0}, sort_keys=False))
 json.dump(manifest, open(os.path.join(ROOT, "tools", "xo", "batch_meshsubtwo.json"), "w"), indent=1)
-open(os.path.join(ROOT, "parity", "qc", "w0_p2_meshsubtwo_mutants.jsonl"), "w").write("\n".join(lines) + "\n")
+open(os.path.join(ROOT, "parity", "qc", "w0_p2_meshsub2_mutants.jsonl"), "w").write("\n".join(lines) + "\n")
 print("rows %d, gate files %d, valid %d, killed %d, survived %d, rate %.3f" % (len(rows), len(gates), valid, killed, survived, rate))

@@ -8,7 +8,7 @@
    "dino8-kernel/src/mesh_edit_sq13.cpp",
    "dino8-kernel/src/mesh_edit_sq13b.cpp"
   ],
-  "note": "Claimed code: the functions named below and the helpers they rely on, in six gated ranges. Each range was gated with every mutant the tool generates for it (--max-per-line 30 and --max 3000, both above the candidate counts, so nothing is sampled out), seed 47, at the branch tip, with all nineteen FamMeshSubTwo tests. Not claimed and so outside every range: mesh_edit.cpp TriangulatePolygon (lines 64-78) and the more-than-four-corners branch of FromSoup (lines 104-108), which only outlines of five or more corners reach (named in the remainder rows), and every other function of the three files (SplitOffFaces, DissolveFaces, DeleteEdgeLoop, FlatLinkedFaces, StepFaceSelection and so on). One kernel fix is part of this branch: SimilarFaces compared corner counts with the numeric slack although its header says the threshold plays no part; the Sides case now compares counts exactly.",
+  "note": "Claimed code: the functions named below and the helpers they rely on, in six gated ranges. Each range was gated with every mutant the tool generates for it (--max-per-line 30 and --max 3000, both above the candidate counts, so nothing is sampled out), seed 91, at the branch tip, with all nineteen FamMeshSubTwo tests. Not claimed and so outside every range: mesh_edit.cpp TriangulatePolygon (lines 64-78) and the more-than-four-corners branch of FromSoup (lines 104-108), which only outlines of five or more corners reach (named in the remainder rows), and every other function of the three files (SplitOffFaces, DissolveFaces, DeleteEdgeLoop, FlatLinkedFaces, StepFaceSelection and so on). One kernel fix is part of this branch: SimilarFaces compared corner counts with the numeric slack although its header says the threshold plays no part; the Sides case now compares counts exactly.",
   "tests_run": "all nineteen FamMeshSubTwo tests against every range",
   "groups": [
    {
@@ -70,8 +70,8 @@
     "name": "linked_sq13",
     "gate": "parity/qc/w0_p2_meshsubtwo_gate/linked_sq13.json",
     "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
-    "lines": "21-57,121-149",
-    "what": "FaceRings, CheckVertices, Sorted, Find, LinkedVerticesOf, LinkedFacesOf",
+    "lines": "17-57,121-149",
+    "what": "FaceRings, Bad, CheckVertices, Sorted, Find, LinkedVerticesOf, LinkedFacesOf",
     "rows": [
      "D8-BLENDER-UV-0037"
     ]
@@ -377,7 +377,7 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "the sharp edge list equals the independently computed dihedral test for every case, including angles just under and just over the fold and exactly at it"
+     "text": "the sharp edge list equals the independently computed dihedral test for every case, including angles just under and just over the fold and exactly at it, a limit 2e-8 degrees under a fold (not marked, inside the slack) and 2e-7 and 2e-6 degrees under it (marked), and a three-face edge whose first two faces meet at 90 degrees (never marked)"
     },
     {
      "id": "c2",
@@ -406,7 +406,7 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "the non-manifold edge list equals the independently computed list for every combination of the three kinds on every mesh of the table"
+     "text": "the non-manifold edge list equals the independently computed list for every combination of the three kinds on every mesh of the table, including an edge of three faces whose first two uses run the same way (listed by the three-or-more kind only, never by the same-direction kind)"
     },
     {
      "id": "c2",
