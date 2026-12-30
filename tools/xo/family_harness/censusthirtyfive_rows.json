@@ -1,0 +1,2140 @@
+[
+ {
+  "id": "D8-AUTOCAD-CENSUS-0013",
+  "split_id": "D8-AUTOCAD-SPLITB-8901",
+  "test": "extra::FamCensusThirtyFiveAliasAr",
+  "program": "autocad",
+  "op": "the shipped alias AR for ARRAY",
+  "statement": "Dino 8 ships the command alias AR as a shortcut for ARRAY: the alias file text resolves it to that command in any letter case, a word that is not an alias is not defined, a definition with a bad part is refused, the alias file text saved and read back keeps it, no other shipped alias is replaced by it and the saved list stays alphabetical.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: the shipped alias text loaded; AR resolved in three spellings, two unknown words, 11 refused definitions, saved and read back, 10 file texts, no shadowing, listing position",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved command text equal to the command written in the row statement; every pair, case, refusal and position compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the alias resolves to its command, in any letter case (upper, lower, alternating)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias is not defined, resolves to itself in upper case and cannot be removed; a definition with an empty part, a blank, comma, semicolon or star in a part is refused and changes nothing"
+   },
+   {
+    "id": "c3",
+    "text": "the alias file text saved and read back gives the same table and the same text; a line with blanks, odd case and a trailing comment reads cleanly, malformed lines are counted, a later definition replaces an earlier one"
+   },
+   {
+    "id": "c4",
+    "text": "no earlier shipped alias has this name and every new alias adds an entry (none replaces another)"
+   },
+   {
+    "id": "c5",
+    "text": "the saved list is in strictly ascending alphabetical order and the alias holds its place among the thirty new ones"
+   }
+  ],
+  "rest": "running ARRAY when AR is typed at the command line, per-profile rebinding of the alias and showing the target command in suggestions",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveAliasAr in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: the alias/command pair written in the Register statement and a Python model of the plain alias file layout); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the shipped alias AR for ARRAY, remainder in open row D8-AUTOCAD-SPLITB-8901"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0014",
+  "split_id": "D8-AUTOCAD-SPLITB-8902",
+  "test": "extra::FamCensusThirtyFiveAliasAtt",
+  "program": "autocad",
+  "op": "the shipped alias ATT for ATTDEF",
+  "statement": "Dino 8 ships the command alias ATT as a shortcut for ATTDEF: the alias file text resolves it to that command in any letter case, a word that is not an alias is not defined, a definition with a bad part is refused, the alias file text saved and read back keeps it, no other shipped alias is replaced by it and the saved list stays alphabetical.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: the shipped alias text loaded; ATT resolved in three spellings, two unknown words, 11 refused definitions, saved and read back, 10 file texts, no shadowing, listing position",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved command text equal to the command written in the row statement; every pair, case, refusal and position compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the alias resolves to its command, in any letter case (upper, lower, alternating)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias is not defined, resolves to itself in upper case and cannot be removed; a definition with an empty part, a blank, comma, semicolon or star in a part is refused and changes nothing"
+   },
+   {
+    "id": "c3",
+    "text": "the alias file text saved and read back gives the same table and the same text; a line with blanks, odd case and a trailing comment reads cleanly, malformed lines are counted, a later definition replaces an earlier one"
+   },
+   {
+    "id": "c4",
+    "text": "no earlier shipped alias has this name and every new alias adds an entry (none replaces another)"
+   },
+   {
+    "id": "c5",
+    "text": "the saved list is in strictly ascending alphabetical order and the alias holds its place among the thirty new ones"
+   }
+  ],
+  "rest": "running ATTDEF when ATT is typed at the command line, per-profile rebinding of the alias and showing the target command in suggestions",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveAliasAtt in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: the alias/command pair written in the Register statement and a Python model of the plain alias file layout); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the shipped alias ATT for ATTDEF, remainder in open row D8-AUTOCAD-SPLITB-8902"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0015",
+  "split_id": "D8-AUTOCAD-SPLITB-8903",
+  "test": "extra::FamCensusThirtyFiveAliasAte",
+  "program": "autocad",
+  "op": "the shipped alias ATE for ATTEDIT",
+  "statement": "Dino 8 ships the command alias ATE as a shortcut for ATTEDIT: the alias file text resolves it to that command in any letter case, a word that is not an alias is not defined, a definition with a bad part is refused, the alias file text saved and read back keeps it, no other shipped alias is replaced by it and the saved list stays alphabetical.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: the shipped alias text loaded; ATE resolved in three spellings, two unknown words, 11 refused definitions, saved and read back, 10 file texts, no shadowing, listing position",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved command text equal to the command written in the row statement; every pair, case, refusal and position compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the alias resolves to its command, in any letter case (upper, lower, alternating)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias is not defined, resolves to itself in upper case and cannot be removed; a definition with an empty part, a blank, comma, semicolon or star in a part is refused and changes nothing"
+   },
+   {
+    "id": "c3",
+    "text": "the alias file text saved and read back gives the same table and the same text; a line with blanks, odd case and a trailing comment reads cleanly, malformed lines are counted, a later definition replaces an earlier one"
+   },
+   {
+    "id": "c4",
+    "text": "no earlier shipped alias has this name and every new alias adds an entry (none replaces another)"
+   },
+   {
+    "id": "c5",
+    "text": "the saved list is in strictly ascending alphabetical order and the alias holds its place among the thirty new ones"
+   }
+  ],
+  "rest": "running ATTEDIT when ATE is typed at the command line, per-profile rebinding of the alias and showing the target command in suggestions",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveAliasAte in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: the alias/command pair written in the Register statement and a Python model of the plain alias file layout); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the shipped alias ATE for ATTEDIT, remainder in open row D8-AUTOCAD-SPLITB-8903"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0017",
+  "split_id": "D8-AUTOCAD-SPLITB-8904",
+  "test": "extra::FamCensusThirtyFiveAliasBo",
+  "program": "autocad",
+  "op": "the shipped alias BO for BOUNDARY",
+  "statement": "Dino 8 ships the command alias BO as a shortcut for BOUNDARY: the alias file text resolves it to that command in any letter case, a word that is not an alias is not defined, a definition with a bad part is refused, the alias file text saved and read back keeps it, no other shipped alias is replaced by it and the saved list stays alphabetical.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: the shipped alias text loaded; BO resolved in three spellings, two unknown words, 11 refused definitions, saved and read back, 10 file texts, no shadowing, listing position",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved command text equal to the command written in the row statement; every pair, case, refusal and position compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the alias resolves to its command, in any letter case (upper, lower, alternating)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias is not defined, resolves to itself in upper case and cannot be removed; a definition with an empty part, a blank, comma, semicolon or star in a part is refused and changes nothing"
+   },
+   {
+    "id": "c3",
+    "text": "the alias file text saved and read back gives the same table and the same text; a line with blanks, odd case and a trailing comment reads cleanly, malformed lines are counted, a later definition replaces an earlier one"
+   },
+   {
+    "id": "c4",
+    "text": "no earlier shipped alias has this name and every new alias adds an entry (none replaces another)"
+   },
+   {
+    "id": "c5",
+    "text": "the saved list is in strictly ascending alphabetical order and the alias holds its place among the thirty new ones"
+   }
+  ],
+  "rest": "running BOUNDARY when BO is typed at the command line, per-profile rebinding of the alias and showing the target command in suggestions",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveAliasBo in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: the alias/command pair written in the Register statement and a Python model of the plain alias file layout); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the shipped alias BO for BOUNDARY, remainder in open row D8-AUTOCAD-SPLITB-8904"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0019",
+  "split_id": "D8-AUTOCAD-SPLITB-8905",
+  "test": "extra::FamCensusThirtyFiveAliasCh",
+  "program": "autocad",
+  "op": "the shipped alias CH for PROPERTIES",
+  "statement": "Dino 8 ships the command alias CH as a shortcut for PROPERTIES: the alias file text resolves it to that command in any letter case, a word that is not an alias is not defined, a definition with a bad part is refused, the alias file text saved and read back keeps it, no other shipped alias is replaced by it and the saved list stays alphabetical.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: the shipped alias text loaded; CH resolved in three spellings, two unknown words, 11 refused definitions, saved and read back, 10 file texts, no shadowing, listing position",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved command text equal to the command written in the row statement; every pair, case, refusal and position compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the alias resolves to its command, in any letter case (upper, lower, alternating)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias is not defined, resolves to itself in upper case and cannot be removed; a definition with an empty part, a blank, comma, semicolon or star in a part is refused and changes nothing"
+   },
+   {
+    "id": "c3",
+    "text": "the alias file text saved and read back gives the same table and the same text; a line with blanks, odd case and a trailing comment reads cleanly, malformed lines are counted, a later definition replaces an earlier one"
+   },
+   {
+    "id": "c4",
+    "text": "no earlier shipped alias has this name and every new alias adds an entry (none replaces another)"
+   },
+   {
+    "id": "c5",
+    "text": "the saved list is in strictly ascending alphabetical order and the alias holds its place among the thirty new ones"
+   }
+  ],
+  "rest": "running PROPERTIES when CH is typed at the command line, per-profile rebinding of the alias and showing the target command in suggestions",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveAliasCh in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: the alias/command pair written in the Register statement and a Python model of the plain alias file layout); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the shipped alias CH for PROPERTIES, remainder in open row D8-AUTOCAD-SPLITB-8905"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0021",
+  "split_id": "D8-AUTOCAD-SPLITB-8906",
+  "test": "extra::FamCensusThirtyFiveAliasCo",
+  "program": "autocad",
+  "op": "the shipped alias CO for COPY",
+  "statement": "Dino 8 ships the command alias CO as a shortcut for COPY: the alias file text resolves it to that command in any letter case, a word that is not an alias is not defined, a definition with a bad part is refused, the alias file text saved and read back keeps it, no other shipped alias is replaced by it and the saved list stays alphabetical.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: the shipped alias text loaded; CO resolved in three spellings, two unknown words, 11 refused definitions, saved and read back, 10 file texts, no shadowing, listing position",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved command text equal to the command written in the row statement; every pair, case, refusal and position compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the alias resolves to its command, in any letter case (upper, lower, alternating)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias is not defined, resolves to itself in upper case and cannot be removed; a definition with an empty part, a blank, comma, semicolon or star in a part is refused and changes nothing"
+   },
+   {
+    "id": "c3",
+    "text": "the alias file text saved and read back gives the same table and the same text; a line with blanks, odd case and a trailing comment reads cleanly, malformed lines are counted, a later definition replaces an earlier one"
+   },
+   {
+    "id": "c4",
+    "text": "no earlier shipped alias has this name and every new alias adds an entry (none replaces another)"
+   },
+   {
+    "id": "c5",
+    "text": "the saved list is in strictly ascending alphabetical order and the alias holds its place among the thirty new ones"
+   }
+  ],
+  "rest": "running COPY when CO is typed at the command line, per-profile rebinding of the alias and showing the target command in suggestions",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveAliasCo in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: the alias/command pair written in the Register statement and a Python model of the plain alias file layout); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the shipped alias CO for COPY, remainder in open row D8-AUTOCAD-SPLITB-8906"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0024",
+  "split_id": "D8-AUTOCAD-SPLITB-8907",
+  "test": "extra::FamCensusThirtyFiveAliasDal",
+  "program": "autocad",
+  "op": "the shipped alias DAL for DIMALIGNED",
+  "statement": "Dino 8 ships the command alias DAL as a shortcut for DIMALIGNED: the alias file text resolves it to that command in any letter case, a word that is not an alias is not defined, a definition with a bad part is refused, the alias file text saved and read back keeps it, no other shipped alias is replaced by it and the saved list stays alphabetical.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: the shipped alias text loaded; DAL resolved in three spellings, two unknown words, 11 refused definitions, saved and read back, 10 file texts, no shadowing, listing position",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved command text equal to the command written in the row statement; every pair, case, refusal and position compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the alias resolves to its command, in any letter case (upper, lower, alternating)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias is not defined, resolves to itself in upper case and cannot be removed; a definition with an empty part, a blank, comma, semicolon or star in a part is refused and changes nothing"
+   },
+   {
+    "id": "c3",
+    "text": "the alias file text saved and read back gives the same table and the same text; a line with blanks, odd case and a trailing comment reads cleanly, malformed lines are counted, a later definition replaces an earlier one"
+   },
+   {
+    "id": "c4",
+    "text": "no earlier shipped alias has this name and every new alias adds an entry (none replaces another)"
+   },
+   {
+    "id": "c5",
+    "text": "the saved list is in strictly ascending alphabetical order and the alias holds its place among the thirty new ones"
+   }
+  ],
+  "rest": "running DIMALIGNED when DAL is typed at the command line, per-profile rebinding of the alias and showing the target command in suggestions",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveAliasDal in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: the alias/command pair written in the Register statement and a Python model of the plain alias file layout); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the shipped alias DAL for DIMALIGNED, remainder in open row D8-AUTOCAD-SPLITB-8907"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0031",
+  "split_id": "D8-AUTOCAD-SPLITB-8908",
+  "test": "extra::FamCensusThirtyFiveAliasDi",
+  "program": "autocad",
+  "op": "the shipped alias DI for DIST",
+  "statement": "Dino 8 ships the command alias DI as a shortcut for DIST: the alias file text resolves it to that command in any letter case, a word that is not an alias is not defined, a definition with a bad part is refused, the alias file text saved and read back keeps it, no other shipped alias is replaced by it and the saved list stays alphabetical.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: the shipped alias text loaded; DI resolved in three spellings, two unknown words, 11 refused definitions, saved and read back, 10 file texts, no shadowing, listing position",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved command text equal to the command written in the row statement; every pair, case, refusal and position compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the alias resolves to its command, in any letter case (upper, lower, alternating)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias is not defined, resolves to itself in upper case and cannot be removed; a definition with an empty part, a blank, comma, semicolon or star in a part is refused and changes nothing"
+   },
+   {
+    "id": "c3",
+    "text": "the alias file text saved and read back gives the same table and the same text; a line with blanks, odd case and a trailing comment reads cleanly, malformed lines are counted, a later definition replaces an earlier one"
+   },
+   {
+    "id": "c4",
+    "text": "no earlier shipped alias has this name and every new alias adds an entry (none replaces another)"
+   },
+   {
+    "id": "c5",
+    "text": "the saved list is in strictly ascending alphabetical order and the alias holds its place among the thirty new ones"
+   }
+  ],
+  "rest": "running DIST when DI is typed at the command line, per-profile rebinding of the alias and showing the target command in suggestions",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveAliasDi in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: the alias/command pair written in the Register statement and a Python model of the plain alias file layout); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the shipped alias DI for DIST, remainder in open row D8-AUTOCAD-SPLITB-8908"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0032",
+  "split_id": "D8-AUTOCAD-SPLITB-8909",
+  "test": "extra::FamCensusThirtyFiveAliasDiv",
+  "program": "autocad",
+  "op": "the shipped alias DIV for DIVIDE",
+  "statement": "Dino 8 ships the command alias DIV as a shortcut for DIVIDE: the alias file text resolves it to that command in any letter case, a word that is not an alias is not defined, a definition with a bad part is refused, the alias file text saved and read back keeps it, no other shipped alias is replaced by it and the saved list stays alphabetical.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: the shipped alias text loaded; DIV resolved in three spellings, two unknown words, 11 refused definitions, saved and read back, 10 file texts, no shadowing, listing position",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved command text equal to the command written in the row statement; every pair, case, refusal and position compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the alias resolves to its command, in any letter case (upper, lower, alternating)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias is not defined, resolves to itself in upper case and cannot be removed; a definition with an empty part, a blank, comma, semicolon or star in a part is refused and changes nothing"
+   },
+   {
+    "id": "c3",
+    "text": "the alias file text saved and read back gives the same table and the same text; a line with blanks, odd case and a trailing comment reads cleanly, malformed lines are counted, a later definition replaces an earlier one"
+   },
+   {
+    "id": "c4",
+    "text": "no earlier shipped alias has this name and every new alias adds an entry (none replaces another)"
+   },
+   {
+    "id": "c5",
+    "text": "the saved list is in strictly ascending alphabetical order and the alias holds its place among the thirty new ones"
+   }
+  ],
+  "rest": "running DIVIDE when DIV is typed at the command line, per-profile rebinding of the alias and showing the target command in suggestions",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveAliasDiv in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: the alias/command pair written in the Register statement and a Python model of the plain alias file layout); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the shipped alias DIV for DIVIDE, remainder in open row D8-AUTOCAD-SPLITB-8909"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0034",
+  "split_id": "D8-AUTOCAD-SPLITB-8910",
+  "test": "extra::FamCensusThirtyFiveAliasDo",
+  "program": "autocad",
+  "op": "the shipped alias DO for DONUT",
+  "statement": "Dino 8 ships the command alias DO as a shortcut for DONUT: the alias file text resolves it to that command in any letter case, a word that is not an alias is not defined, a definition with a bad part is refused, the alias file text saved and read back keeps it, no other shipped alias is replaced by it and the saved list stays alphabetical.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: the shipped alias text loaded; DO resolved in three spellings, two unknown words, 11 refused definitions, saved and read back, 10 file texts, no shadowing, listing position",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved command text equal to the command written in the row statement; every pair, case, refusal and position compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the alias resolves to its command, in any letter case (upper, lower, alternating)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias is not defined, resolves to itself in upper case and cannot be removed; a definition with an empty part, a blank, comma, semicolon or star in a part is refused and changes nothing"
+   },
+   {
+    "id": "c3",
+    "text": "the alias file text saved and read back gives the same table and the same text; a line with blanks, odd case and a trailing comment reads cleanly, malformed lines are counted, a later definition replaces an earlier one"
+   },
+   {
+    "id": "c4",
+    "text": "no earlier shipped alias has this name and every new alias adds an entry (none replaces another)"
+   },
+   {
+    "id": "c5",
+    "text": "the saved list is in strictly ascending alphabetical order and the alias holds its place among the thirty new ones"
+   }
+  ],
+  "rest": "running DONUT when DO is typed at the command line, per-profile rebinding of the alias and showing the target command in suggestions",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveAliasDo in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: the alias/command pair written in the Register statement and a Python model of the plain alias file layout); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the shipped alias DO for DONUT, remainder in open row D8-AUTOCAD-SPLITB-8910"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0037",
+  "split_id": "D8-AUTOCAD-SPLITB-8911",
+  "test": "extra::FamCensusThirtyFiveAliasDr",
+  "program": "autocad",
+  "op": "the shipped alias DR for DRAWORDER",
+  "statement": "Dino 8 ships the command alias DR as a shortcut for DRAWORDER: the alias file text resolves it to that command in any letter case, a word that is not an alias is not defined, a definition with a bad part is refused, the alias file text saved and read back keeps it, no other shipped alias is replaced by it and the saved list stays alphabetical.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: the shipped alias text loaded; DR resolved in three spellings, two unknown words, 11 refused definitions, saved and read back, 10 file texts, no shadowing, listing position",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved command text equal to the command written in the row statement; every pair, case, refusal and position compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the alias resolves to its command, in any letter case (upper, lower, alternating)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias is not defined, resolves to itself in upper case and cannot be removed; a definition with an empty part, a blank, comma, semicolon or star in a part is refused and changes nothing"
+   },
+   {
+    "id": "c3",
+    "text": "the alias file text saved and read back gives the same table and the same text; a line with blanks, odd case and a trailing comment reads cleanly, malformed lines are counted, a later definition replaces an earlier one"
+   },
+   {
+    "id": "c4",
+    "text": "no earlier shipped alias has this name and every new alias adds an entry (none replaces another)"
+   },
+   {
+    "id": "c5",
+    "text": "the saved list is in strictly ascending alphabetical order and the alias holds its place among the thirty new ones"
+   }
+  ],
+  "rest": "running DRAWORDER when DR is typed at the command line, per-profile rebinding of the alias and showing the target command in suggestions",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveAliasDr in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: the alias/command pair written in the Register statement and a Python model of the plain alias file layout); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the shipped alias DR for DRAWORDER, remainder in open row D8-AUTOCAD-SPLITB-8911"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0038",
+  "split_id": "D8-AUTOCAD-SPLITB-8912",
+  "test": "extra::FamCensusThirtyFiveAliasDra",
+  "program": "autocad",
+  "op": "the shipped alias DRA for DIMRADIUS",
+  "statement": "Dino 8 ships the command alias DRA as a shortcut for DIMRADIUS: the alias file text resolves it to that command in any letter case, a word that is not an alias is not defined, a definition with a bad part is refused, the alias file text saved and read back keeps it, no other shipped alias is replaced by it and the saved list stays alphabetical.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: the shipped alias text loaded; DRA resolved in three spellings, two unknown words, 11 refused definitions, saved and read back, 10 file texts, no shadowing, listing position",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved command text equal to the command written in the row statement; every pair, case, refusal and position compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the alias resolves to its command, in any letter case (upper, lower, alternating)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias is not defined, resolves to itself in upper case and cannot be removed; a definition with an empty part, a blank, comma, semicolon or star in a part is refused and changes nothing"
+   },
+   {
+    "id": "c3",
+    "text": "the alias file text saved and read back gives the same table and the same text; a line with blanks, odd case and a trailing comment reads cleanly, malformed lines are counted, a later definition replaces an earlier one"
+   },
+   {
+    "id": "c4",
+    "text": "no earlier shipped alias has this name and every new alias adds an entry (none replaces another)"
+   },
+   {
+    "id": "c5",
+    "text": "the saved list is in strictly ascending alphabetical order and the alias holds its place among the thirty new ones"
+   }
+  ],
+  "rest": "running DIMRADIUS when DRA is typed at the command line, per-profile rebinding of the alias and showing the target command in suggestions",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveAliasDra in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: the alias/command pair written in the Register statement and a Python model of the plain alias file layout); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the shipped alias DRA for DIMRADIUS, remainder in open row D8-AUTOCAD-SPLITB-8912"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0040",
+  "split_id": "D8-AUTOCAD-SPLITB-8913",
+  "test": "extra::FamCensusThirtyFiveAliasDt",
+  "program": "autocad",
+  "op": "the shipped alias DT for TEXT",
+  "statement": "Dino 8 ships the command alias DT as a shortcut for TEXT: the alias file text resolves it to that command in any letter case, a word that is not an alias is not defined, a definition with a bad part is refused, the alias file text saved and read back keeps it, no other shipped alias is replaced by it and the saved list stays alphabetical.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: the shipped alias text loaded; DT resolved in three spellings, two unknown words, 11 refused definitions, saved and read back, 10 file texts, no shadowing, listing position",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved command text equal to the command written in the row statement; every pair, case, refusal and position compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the alias resolves to its command, in any letter case (upper, lower, alternating)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias is not defined, resolves to itself in upper case and cannot be removed; a definition with an empty part, a blank, comma, semicolon or star in a part is refused and changes nothing"
+   },
+   {
+    "id": "c3",
+    "text": "the alias file text saved and read back gives the same table and the same text; a line with blanks, odd case and a trailing comment reads cleanly, malformed lines are counted, a later definition replaces an earlier one"
+   },
+   {
+    "id": "c4",
+    "text": "no earlier shipped alias has this name and every new alias adds an entry (none replaces another)"
+   },
+   {
+    "id": "c5",
+    "text": "the saved list is in strictly ascending alphabetical order and the alias holds its place among the thirty new ones"
+   }
+  ],
+  "rest": "running TEXT when DT is typed at the command line, per-profile rebinding of the alias and showing the target command in suggestions",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveAliasDt in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: the alias/command pair written in the Register statement and a Python model of the plain alias file layout); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the shipped alias DT for TEXT, remainder in open row D8-AUTOCAD-SPLITB-8913"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0042",
+  "split_id": "D8-AUTOCAD-SPLITB-8914",
+  "test": "extra::FamCensusThirtyFiveAliasEl",
+  "program": "autocad",
+  "op": "the shipped alias EL for ELLIPSE",
+  "statement": "Dino 8 ships the command alias EL as a shortcut for ELLIPSE: the alias file text resolves it to that command in any letter case, a word that is not an alias is not defined, a definition with a bad part is refused, the alias file text saved and read back keeps it, no other shipped alias is replaced by it and the saved list stays alphabetical.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: the shipped alias text loaded; EL resolved in three spellings, two unknown words, 11 refused definitions, saved and read back, 10 file texts, no shadowing, listing position",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved command text equal to the command written in the row statement; every pair, case, refusal and position compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the alias resolves to its command, in any letter case (upper, lower, alternating)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias is not defined, resolves to itself in upper case and cannot be removed; a definition with an empty part, a blank, comma, semicolon or star in a part is refused and changes nothing"
+   },
+   {
+    "id": "c3",
+    "text": "the alias file text saved and read back gives the same table and the same text; a line with blanks, odd case and a trailing comment reads cleanly, malformed lines are counted, a later definition replaces an earlier one"
+   },
+   {
+    "id": "c4",
+    "text": "no earlier shipped alias has this name and every new alias adds an entry (none replaces another)"
+   },
+   {
+    "id": "c5",
+    "text": "the saved list is in strictly ascending alphabetical order and the alias holds its place among the thirty new ones"
+   }
+  ],
+  "rest": "running ELLIPSE when EL is typed at the command line, per-profile rebinding of the alias and showing the target command in suggestions",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveAliasEl in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: the alias/command pair written in the Register statement and a Python model of the plain alias file layout); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the shipped alias EL for ELLIPSE, remainder in open row D8-AUTOCAD-SPLITB-8914"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0044",
+  "split_id": "D8-AUTOCAD-SPLITB-8915",
+  "test": "extra::FamCensusThirtyFiveAliasExt",
+  "program": "autocad",
+  "op": "the shipped alias EXT for EXTRUDE",
+  "statement": "Dino 8 ships the command alias EXT as a shortcut for EXTRUDE: the alias file text resolves it to that command in any letter case, a word that is not an alias is not defined, a definition with a bad part is refused, the alias file text saved and read back keeps it, no other shipped alias is replaced by it and the saved list stays alphabetical.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: the shipped alias text loaded; EXT resolved in three spellings, two unknown words, 11 refused definitions, saved and read back, 10 file texts, no shadowing, listing position",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved command text equal to the command written in the row statement; every pair, case, refusal and position compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the alias resolves to its command, in any letter case (upper, lower, alternating)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias is not defined, resolves to itself in upper case and cannot be removed; a definition with an empty part, a blank, comma, semicolon or star in a part is refused and changes nothing"
+   },
+   {
+    "id": "c3",
+    "text": "the alias file text saved and read back gives the same table and the same text; a line with blanks, odd case and a trailing comment reads cleanly, malformed lines are counted, a later definition replaces an earlier one"
+   },
+   {
+    "id": "c4",
+    "text": "no earlier shipped alias has this name and every new alias adds an entry (none replaces another)"
+   },
+   {
+    "id": "c5",
+    "text": "the saved list is in strictly ascending alphabetical order and the alias holds its place among the thirty new ones"
+   }
+  ],
+  "rest": "running EXTRUDE when EXT is typed at the command line, per-profile rebinding of the alias and showing the target command in suggestions",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveAliasExt in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: the alias/command pair written in the Register statement and a Python model of the plain alias file layout); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the shipped alias EXT for EXTRUDE, remainder in open row D8-AUTOCAD-SPLITB-8915"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0048",
+  "split_id": "D8-AUTOCAD-SPLITB-8916",
+  "test": "extra::FamCensusThirtyFiveAliasGr",
+  "program": "autocad",
+  "op": "the shipped alias GR for DDGRIPS",
+  "statement": "Dino 8 ships the command alias GR as a shortcut for DDGRIPS: the alias file text resolves it to that command in any letter case, a word that is not an alias is not defined, a definition with a bad part is refused, the alias file text saved and read back keeps it, no other shipped alias is replaced by it and the saved list stays alphabetical.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: the shipped alias text loaded; GR resolved in three spellings, two unknown words, 11 refused definitions, saved and read back, 10 file texts, no shadowing, listing position",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved command text equal to the command written in the row statement; every pair, case, refusal and position compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the alias resolves to its command, in any letter case (upper, lower, alternating)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias is not defined, resolves to itself in upper case and cannot be removed; a definition with an empty part, a blank, comma, semicolon or star in a part is refused and changes nothing"
+   },
+   {
+    "id": "c3",
+    "text": "the alias file text saved and read back gives the same table and the same text; a line with blanks, odd case and a trailing comment reads cleanly, malformed lines are counted, a later definition replaces an earlier one"
+   },
+   {
+    "id": "c4",
+    "text": "no earlier shipped alias has this name and every new alias adds an entry (none replaces another)"
+   },
+   {
+    "id": "c5",
+    "text": "the saved list is in strictly ascending alphabetical order and the alias holds its place among the thirty new ones"
+   }
+  ],
+  "rest": "running DDGRIPS when GR is typed at the command line, per-profile rebinding of the alias and showing the target command in suggestions",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveAliasGr in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: the alias/command pair written in the Register statement and a Python model of the plain alias file layout); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the shipped alias GR for DDGRIPS, remainder in open row D8-AUTOCAD-SPLITB-8916"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0050",
+  "split_id": "D8-AUTOCAD-SPLITB-8917",
+  "test": "extra::FamCensusThirtyFiveAliasHe",
+  "program": "autocad",
+  "op": "the shipped alias HE for HATCHEDIT",
+  "statement": "Dino 8 ships the command alias HE as a shortcut for HATCHEDIT: the alias file text resolves it to that command in any letter case, a word that is not an alias is not defined, a definition with a bad part is refused, the alias file text saved and read back keeps it, no other shipped alias is replaced by it and the saved list stays alphabetical.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: the shipped alias text loaded; HE resolved in three spellings, two unknown words, 11 refused definitions, saved and read back, 10 file texts, no shadowing, listing position",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved command text equal to the command written in the row statement; every pair, case, refusal and position compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the alias resolves to its command, in any letter case (upper, lower, alternating)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias is not defined, resolves to itself in upper case and cannot be removed; a definition with an empty part, a blank, comma, semicolon or star in a part is refused and changes nothing"
+   },
+   {
+    "id": "c3",
+    "text": "the alias file text saved and read back gives the same table and the same text; a line with blanks, odd case and a trailing comment reads cleanly, malformed lines are counted, a later definition replaces an earlier one"
+   },
+   {
+    "id": "c4",
+    "text": "no earlier shipped alias has this name and every new alias adds an entry (none replaces another)"
+   },
+   {
+    "id": "c5",
+    "text": "the saved list is in strictly ascending alphabetical order and the alias holds its place among the thirty new ones"
+   }
+  ],
+  "rest": "running HATCHEDIT when HE is typed at the command line, per-profile rebinding of the alias and showing the target command in suggestions",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveAliasHe in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: the alias/command pair written in the Register statement and a Python model of the plain alias file layout); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the shipped alias HE for HATCHEDIT, remainder in open row D8-AUTOCAD-SPLITB-8917"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0051",
+  "split_id": "D8-AUTOCAD-SPLITB-8918",
+  "test": "extra::FamCensusThirtyFiveAliasHi",
+  "program": "autocad",
+  "op": "the shipped alias HI for HIDE",
+  "statement": "Dino 8 ships the command alias HI as a shortcut for HIDE: the alias file text resolves it to that command in any letter case, a word that is not an alias is not defined, a definition with a bad part is refused, the alias file text saved and read back keeps it, no other shipped alias is replaced by it and the saved list stays alphabetical.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: the shipped alias text loaded; HI resolved in three spellings, two unknown words, 11 refused definitions, saved and read back, 10 file texts, no shadowing, listing position",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved command text equal to the command written in the row statement; every pair, case, refusal and position compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the alias resolves to its command, in any letter case (upper, lower, alternating)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias is not defined, resolves to itself in upper case and cannot be removed; a definition with an empty part, a blank, comma, semicolon or star in a part is refused and changes nothing"
+   },
+   {
+    "id": "c3",
+    "text": "the alias file text saved and read back gives the same table and the same text; a line with blanks, odd case and a trailing comment reads cleanly, malformed lines are counted, a later definition replaces an earlier one"
+   },
+   {
+    "id": "c4",
+    "text": "no earlier shipped alias has this name and every new alias adds an entry (none replaces another)"
+   },
+   {
+    "id": "c5",
+    "text": "the saved list is in strictly ascending alphabetical order and the alias holds its place among the thirty new ones"
+   }
+  ],
+  "rest": "running HIDE when HI is typed at the command line, per-profile rebinding of the alias and showing the target command in suggestions",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveAliasHi in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: the alias/command pair written in the Register statement and a Python model of the plain alias file layout); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the shipped alias HI for HIDE, remainder in open row D8-AUTOCAD-SPLITB-8918"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0054",
+  "split_id": "D8-AUTOCAD-SPLITB-8919",
+  "test": "extra::FamCensusThirtyFiveAliasIat",
+  "program": "autocad",
+  "op": "the shipped alias IAT for IMAGEATTACH",
+  "statement": "Dino 8 ships the command alias IAT as a shortcut for IMAGEATTACH: the alias file text resolves it to that command in any letter case, a word that is not an alias is not defined, a definition with a bad part is refused, the alias file text saved and read back keeps it, no other shipped alias is replaced by it and the saved list stays alphabetical.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: the shipped alias text loaded; IAT resolved in three spellings, two unknown words, 11 refused definitions, saved and read back, 10 file texts, no shadowing, listing position",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved command text equal to the command written in the row statement; every pair, case, refusal and position compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the alias resolves to its command, in any letter case (upper, lower, alternating)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias is not defined, resolves to itself in upper case and cannot be removed; a definition with an empty part, a blank, comma, semicolon or star in a part is refused and changes nothing"
+   },
+   {
+    "id": "c3",
+    "text": "the alias file text saved and read back gives the same table and the same text; a line with blanks, odd case and a trailing comment reads cleanly, malformed lines are counted, a later definition replaces an earlier one"
+   },
+   {
+    "id": "c4",
+    "text": "no earlier shipped alias has this name and every new alias adds an entry (none replaces another)"
+   },
+   {
+    "id": "c5",
+    "text": "the saved list is in strictly ascending alphabetical order and the alias holds its place among the thirty new ones"
+   }
+  ],
+  "rest": "running IMAGEATTACH when IAT is typed at the command line, per-profile rebinding of the alias and showing the target command in suggestions",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveAliasIat in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: the alias/command pair written in the Register statement and a Python model of the plain alias file layout); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the shipped alias IAT for IMAGEATTACH, remainder in open row D8-AUTOCAD-SPLITB-8919"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0055",
+  "split_id": "D8-AUTOCAD-SPLITB-8920",
+  "test": "extra::FamCensusThirtyFiveAliasIcl",
+  "program": "autocad",
+  "op": "the shipped alias ICL for IMAGECLIP",
+  "statement": "Dino 8 ships the command alias ICL as a shortcut for IMAGECLIP: the alias file text resolves it to that command in any letter case, a word that is not an alias is not defined, a definition with a bad part is refused, the alias file text saved and read back keeps it, no other shipped alias is replaced by it and the saved list stays alphabetical.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: the shipped alias text loaded; ICL resolved in three spellings, two unknown words, 11 refused definitions, saved and read back, 10 file texts, no shadowing, listing position",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved command text equal to the command written in the row statement; every pair, case, refusal and position compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the alias resolves to its command, in any letter case (upper, lower, alternating)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias is not defined, resolves to itself in upper case and cannot be removed; a definition with an empty part, a blank, comma, semicolon or star in a part is refused and changes nothing"
+   },
+   {
+    "id": "c3",
+    "text": "the alias file text saved and read back gives the same table and the same text; a line with blanks, odd case and a trailing comment reads cleanly, malformed lines are counted, a later definition replaces an earlier one"
+   },
+   {
+    "id": "c4",
+    "text": "no earlier shipped alias has this name and every new alias adds an entry (none replaces another)"
+   },
+   {
+    "id": "c5",
+    "text": "the saved list is in strictly ascending alphabetical order and the alias holds its place among the thirty new ones"
+   }
+  ],
+  "rest": "running IMAGECLIP when ICL is typed at the command line, per-profile rebinding of the alias and showing the target command in suggestions",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveAliasIcl in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: the alias/command pair written in the Register statement and a Python model of the plain alias file layout); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the shipped alias ICL for IMAGECLIP, remainder in open row D8-AUTOCAD-SPLITB-8920"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0056",
+  "split_id": "D8-AUTOCAD-SPLITB-8921",
+  "test": "extra::FamCensusThirtyFiveAliasIm",
+  "program": "autocad",
+  "op": "the shipped alias IM for IMAGE",
+  "statement": "Dino 8 ships the command alias IM as a shortcut for IMAGE: the alias file text resolves it to that command in any letter case, a word that is not an alias is not defined, a definition with a bad part is refused, the alias file text saved and read back keeps it, no other shipped alias is replaced by it and the saved list stays alphabetical.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: the shipped alias text loaded; IM resolved in three spellings, two unknown words, 11 refused definitions, saved and read back, 10 file texts, no shadowing, listing position",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved command text equal to the command written in the row statement; every pair, case, refusal and position compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the alias resolves to its command, in any letter case (upper, lower, alternating)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias is not defined, resolves to itself in upper case and cannot be removed; a definition with an empty part, a blank, comma, semicolon or star in a part is refused and changes nothing"
+   },
+   {
+    "id": "c3",
+    "text": "the alias file text saved and read back gives the same table and the same text; a line with blanks, odd case and a trailing comment reads cleanly, malformed lines are counted, a later definition replaces an earlier one"
+   },
+   {
+    "id": "c4",
+    "text": "no earlier shipped alias has this name and every new alias adds an entry (none replaces another)"
+   },
+   {
+    "id": "c5",
+    "text": "the saved list is in strictly ascending alphabetical order and the alias holds its place among the thirty new ones"
+   }
+  ],
+  "rest": "running IMAGE when IM is typed at the command line, per-profile rebinding of the alias and showing the target command in suggestions",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveAliasIm in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: the alias/command pair written in the Register statement and a Python model of the plain alias file layout); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the shipped alias IM for IMAGE, remainder in open row D8-AUTOCAD-SPLITB-8921"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0058",
+  "split_id": "D8-AUTOCAD-SPLITB-8922",
+  "test": "extra::FamCensusThirtyFiveAliasInf",
+  "program": "autocad",
+  "op": "the shipped alias INF for INTERFERE",
+  "statement": "Dino 8 ships the command alias INF as a shortcut for INTERFERE: the alias file text resolves it to that command in any letter case, a word that is not an alias is not defined, a definition with a bad part is refused, the alias file text saved and read back keeps it, no other shipped alias is replaced by it and the saved list stays alphabetical.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: the shipped alias text loaded; INF resolved in three spellings, two unknown words, 11 refused definitions, saved and read back, 10 file texts, no shadowing, listing position",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved command text equal to the command written in the row statement; every pair, case, refusal and position compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the alias resolves to its command, in any letter case (upper, lower, alternating)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias is not defined, resolves to itself in upper case and cannot be removed; a definition with an empty part, a blank, comma, semicolon or star in a part is refused and changes nothing"
+   },
+   {
+    "id": "c3",
+    "text": "the alias file text saved and read back gives the same table and the same text; a line with blanks, odd case and a trailing comment reads cleanly, malformed lines are counted, a later definition replaces an earlier one"
+   },
+   {
+    "id": "c4",
+    "text": "no earlier shipped alias has this name and every new alias adds an entry (none replaces another)"
+   },
+   {
+    "id": "c5",
+    "text": "the saved list is in strictly ascending alphabetical order and the alias holds its place among the thirty new ones"
+   }
+  ],
+  "rest": "running INTERFERE when INF is typed at the command line, per-profile rebinding of the alias and showing the target command in suggestions",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveAliasInf in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: the alias/command pair written in the Register statement and a Python model of the plain alias file layout); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the shipped alias INF for INTERFERE, remainder in open row D8-AUTOCAD-SPLITB-8922"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0059",
+  "split_id": "D8-AUTOCAD-SPLITB-8923",
+  "test": "extra::FamCensusThirtyFiveAliasIo",
+  "program": "autocad",
+  "op": "the shipped alias IO for INSERTOBJ",
+  "statement": "Dino 8 ships the command alias IO as a shortcut for INSERTOBJ: the alias file text resolves it to that command in any letter case, a word that is not an alias is not defined, a definition with a bad part is refused, the alias file text saved and read back keeps it, no other shipped alias is replaced by it and the saved list stays alphabetical.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: the shipped alias text loaded; IO resolved in three spellings, two unknown words, 11 refused definitions, saved and read back, 10 file texts, no shadowing, listing position",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved command text equal to the command written in the row statement; every pair, case, refusal and position compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the alias resolves to its command, in any letter case (upper, lower, alternating)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias is not defined, resolves to itself in upper case and cannot be removed; a definition with an empty part, a blank, comma, semicolon or star in a part is refused and changes nothing"
+   },
+   {
+    "id": "c3",
+    "text": "the alias file text saved and read back gives the same table and the same text; a line with blanks, odd case and a trailing comment reads cleanly, malformed lines are counted, a later definition replaces an earlier one"
+   },
+   {
+    "id": "c4",
+    "text": "no earlier shipped alias has this name and every new alias adds an entry (none replaces another)"
+   },
+   {
+    "id": "c5",
+    "text": "the saved list is in strictly ascending alphabetical order and the alias holds its place among the thirty new ones"
+   }
+  ],
+  "rest": "running INSERTOBJ when IO is typed at the command line, per-profile rebinding of the alias and showing the target command in suggestions",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveAliasIo in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: the alias/command pair written in the Register statement and a Python model of the plain alias file layout); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the shipped alias IO for INSERTOBJ, remainder in open row D8-AUTOCAD-SPLITB-8923"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0061",
+  "split_id": "D8-AUTOCAD-SPLITB-8924",
+  "test": "extra::FamCensusThirtyFiveAliasLa",
+  "program": "autocad",
+  "op": "the shipped alias LA for LAYER",
+  "statement": "Dino 8 ships the command alias LA as a shortcut for LAYER: the alias file text resolves it to that command in any letter case, a word that is not an alias is not defined, a definition with a bad part is refused, the alias file text saved and read back keeps it, no other shipped alias is replaced by it and the saved list stays alphabetical.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: the shipped alias text loaded; LA resolved in three spellings, two unknown words, 11 refused definitions, saved and read back, 10 file texts, no shadowing, listing position",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved command text equal to the command written in the row statement; every pair, case, refusal and position compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the alias resolves to its command, in any letter case (upper, lower, alternating)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias is not defined, resolves to itself in upper case and cannot be removed; a definition with an empty part, a blank, comma, semicolon or star in a part is refused and changes nothing"
+   },
+   {
+    "id": "c3",
+    "text": "the alias file text saved and read back gives the same table and the same text; a line with blanks, odd case and a trailing comment reads cleanly, malformed lines are counted, a later definition replaces an earlier one"
+   },
+   {
+    "id": "c4",
+    "text": "no earlier shipped alias has this name and every new alias adds an entry (none replaces another)"
+   },
+   {
+    "id": "c5",
+    "text": "the saved list is in strictly ascending alphabetical order and the alias holds its place among the thirty new ones"
+   }
+  ],
+  "rest": "running LAYER when LA is typed at the command line, per-profile rebinding of the alias and showing the target command in suggestions",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveAliasLa in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: the alias/command pair written in the Register statement and a Python model of the plain alias file layout); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the shipped alias LA for LAYER, remainder in open row D8-AUTOCAD-SPLITB-8924"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0065",
+  "split_id": "D8-AUTOCAD-SPLITB-8925",
+  "test": "extra::FamCensusThirtyFiveAliasLt",
+  "program": "autocad",
+  "op": "the shipped alias LT for LINETYPE",
+  "statement": "Dino 8 ships the command alias LT as a shortcut for LINETYPE: the alias file text resolves it to that command in any letter case, a word that is not an alias is not defined, a definition with a bad part is refused, the alias file text saved and read back keeps it, no other shipped alias is replaced by it and the saved list stays alphabetical.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: the shipped alias text loaded; LT resolved in three spellings, two unknown words, 11 refused definitions, saved and read back, 10 file texts, no shadowing, listing position",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved command text equal to the command written in the row statement; every pair, case, refusal and position compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the alias resolves to its command, in any letter case (upper, lower, alternating)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias is not defined, resolves to itself in upper case and cannot be removed; a definition with an empty part, a blank, comma, semicolon or star in a part is refused and changes nothing"
+   },
+   {
+    "id": "c3",
+    "text": "the alias file text saved and read back gives the same table and the same text; a line with blanks, odd case and a trailing comment reads cleanly, malformed lines are counted, a later definition replaces an earlier one"
+   },
+   {
+    "id": "c4",
+    "text": "no earlier shipped alias has this name and every new alias adds an entry (none replaces another)"
+   },
+   {
+    "id": "c5",
+    "text": "the saved list is in strictly ascending alphabetical order and the alias holds its place among the thirty new ones"
+   }
+  ],
+  "rest": "running LINETYPE when LT is typed at the command line, per-profile rebinding of the alias and showing the target command in suggestions",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveAliasLt in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: the alias/command pair written in the Register statement and a Python model of the plain alias file layout); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the shipped alias LT for LINETYPE, remainder in open row D8-AUTOCAD-SPLITB-8925"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0067",
+  "split_id": "D8-AUTOCAD-SPLITB-8926",
+  "test": "extra::FamCensusThirtyFiveAliasLw",
+  "program": "autocad",
+  "op": "the shipped alias LW for LWEIGHT",
+  "statement": "Dino 8 ships the command alias LW as a shortcut for LWEIGHT: the alias file text resolves it to that command in any letter case, a word that is not an alias is not defined, a definition with a bad part is refused, the alias file text saved and read back keeps it, no other shipped alias is replaced by it and the saved list stays alphabetical.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: the shipped alias text loaded; LW resolved in three spellings, two unknown words, 11 refused definitions, saved and read back, 10 file texts, no shadowing, listing position",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved command text equal to the command written in the row statement; every pair, case, refusal and position compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the alias resolves to its command, in any letter case (upper, lower, alternating)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias is not defined, resolves to itself in upper case and cannot be removed; a definition with an empty part, a blank, comma, semicolon or star in a part is refused and changes nothing"
+   },
+   {
+    "id": "c3",
+    "text": "the alias file text saved and read back gives the same table and the same text; a line with blanks, odd case and a trailing comment reads cleanly, malformed lines are counted, a later definition replaces an earlier one"
+   },
+   {
+    "id": "c4",
+    "text": "no earlier shipped alias has this name and every new alias adds an entry (none replaces another)"
+   },
+   {
+    "id": "c5",
+    "text": "the saved list is in strictly ascending alphabetical order and the alias holds its place among the thirty new ones"
+   }
+  ],
+  "rest": "running LWEIGHT when LW is typed at the command line, per-profile rebinding of the alias and showing the target command in suggestions",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveAliasLw in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: the alias/command pair written in the Register statement and a Python model of the plain alias file layout); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the shipped alias LW for LWEIGHT, remainder in open row D8-AUTOCAD-SPLITB-8926"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0068",
+  "split_id": "D8-AUTOCAD-SPLITB-8927",
+  "test": "extra::FamCensusThirtyFiveAliasMa",
+  "program": "autocad",
+  "op": "the shipped alias MA for MATCHPROP",
+  "statement": "Dino 8 ships the command alias MA as a shortcut for MATCHPROP: the alias file text resolves it to that command in any letter case, a word that is not an alias is not defined, a definition with a bad part is refused, the alias file text saved and read back keeps it, no other shipped alias is replaced by it and the saved list stays alphabetical.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: the shipped alias text loaded; MA resolved in three spellings, two unknown words, 11 refused definitions, saved and read back, 10 file texts, no shadowing, listing position",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved command text equal to the command written in the row statement; every pair, case, refusal and position compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the alias resolves to its command, in any letter case (upper, lower, alternating)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias is not defined, resolves to itself in upper case and cannot be removed; a definition with an empty part, a blank, comma, semicolon or star in a part is refused and changes nothing"
+   },
+   {
+    "id": "c3",
+    "text": "the alias file text saved and read back gives the same table and the same text; a line with blanks, odd case and a trailing comment reads cleanly, malformed lines are counted, a later definition replaces an earlier one"
+   },
+   {
+    "id": "c4",
+    "text": "no earlier shipped alias has this name and every new alias adds an entry (none replaces another)"
+   },
+   {
+    "id": "c5",
+    "text": "the saved list is in strictly ascending alphabetical order and the alias holds its place among the thirty new ones"
+   }
+  ],
+  "rest": "running MATCHPROP when MA is typed at the command line, per-profile rebinding of the alias and showing the target command in suggestions",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveAliasMa in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: the alias/command pair written in the Register statement and a Python model of the plain alias file layout); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the shipped alias MA for MATCHPROP, remainder in open row D8-AUTOCAD-SPLITB-8927"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0069",
+  "split_id": "D8-AUTOCAD-SPLITB-8928",
+  "test": "extra::FamCensusThirtyFiveAliasMe",
+  "program": "autocad",
+  "op": "the shipped alias ME for MEASURE",
+  "statement": "Dino 8 ships the command alias ME as a shortcut for MEASURE: the alias file text resolves it to that command in any letter case, a word that is not an alias is not defined, a definition with a bad part is refused, the alias file text saved and read back keeps it, no other shipped alias is replaced by it and the saved list stays alphabetical.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: the shipped alias text loaded; ME resolved in three spellings, two unknown words, 11 refused definitions, saved and read back, 10 file texts, no shadowing, listing position",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved command text equal to the command written in the row statement; every pair, case, refusal and position compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the alias resolves to its command, in any letter case (upper, lower, alternating)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias is not defined, resolves to itself in upper case and cannot be removed; a definition with an empty part, a blank, comma, semicolon or star in a part is refused and changes nothing"
+   },
+   {
+    "id": "c3",
+    "text": "the alias file text saved and read back gives the same table and the same text; a line with blanks, odd case and a trailing comment reads cleanly, malformed lines are counted, a later definition replaces an earlier one"
+   },
+   {
+    "id": "c4",
+    "text": "no earlier shipped alias has this name and every new alias adds an entry (none replaces another)"
+   },
+   {
+    "id": "c5",
+    "text": "the saved list is in strictly ascending alphabetical order and the alias holds its place among the thirty new ones"
+   }
+  ],
+  "rest": "running MEASURE when ME is typed at the command line, per-profile rebinding of the alias and showing the target command in suggestions",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveAliasMe in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: the alias/command pair written in the Register statement and a Python model of the plain alias file layout); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the shipped alias ME for MEASURE, remainder in open row D8-AUTOCAD-SPLITB-8928"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0070",
+  "split_id": "D8-AUTOCAD-SPLITB-8929",
+  "test": "extra::FamCensusThirtyFiveAliasMi",
+  "program": "autocad",
+  "op": "the shipped alias MI for MIRROR",
+  "statement": "Dino 8 ships the command alias MI as a shortcut for MIRROR: the alias file text resolves it to that command in any letter case, a word that is not an alias is not defined, a definition with a bad part is refused, the alias file text saved and read back keeps it, no other shipped alias is replaced by it and the saved list stays alphabetical.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: the shipped alias text loaded; MI resolved in three spellings, two unknown words, 11 refused definitions, saved and read back, 10 file texts, no shadowing, listing position",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved command text equal to the command written in the row statement; every pair, case, refusal and position compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the alias resolves to its command, in any letter case (upper, lower, alternating)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias is not defined, resolves to itself in upper case and cannot be removed; a definition with an empty part, a blank, comma, semicolon or star in a part is refused and changes nothing"
+   },
+   {
+    "id": "c3",
+    "text": "the alias file text saved and read back gives the same table and the same text; a line with blanks, odd case and a trailing comment reads cleanly, malformed lines are counted, a later definition replaces an earlier one"
+   },
+   {
+    "id": "c4",
+    "text": "no earlier shipped alias has this name and every new alias adds an entry (none replaces another)"
+   },
+   {
+    "id": "c5",
+    "text": "the saved list is in strictly ascending alphabetical order and the alias holds its place among the thirty new ones"
+   }
+  ],
+  "rest": "running MIRROR when MI is typed at the command line, per-profile rebinding of the alias and showing the target command in suggestions",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveAliasMi in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: the alias/command pair written in the Register statement and a Python model of the plain alias file layout); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the shipped alias MI for MIRROR, remainder in open row D8-AUTOCAD-SPLITB-8929"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0072",
+  "split_id": "D8-AUTOCAD-SPLITB-8930",
+  "test": "extra::FamCensusThirtyFiveAliasMo",
+  "program": "autocad",
+  "op": "the shipped alias MO for PROPERTIES",
+  "statement": "Dino 8 ships the command alias MO as a shortcut for PROPERTIES: the alias file text resolves it to that command in any letter case, a word that is not an alias is not defined, a definition with a bad part is refused, the alias file text saved and read back keeps it, no other shipped alias is replaced by it and the saved list stays alphabetical.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: the shipped alias text loaded; MO resolved in three spellings, two unknown words, 11 refused definitions, saved and read back, 10 file texts, no shadowing, listing position",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "resolved command text equal to the command written in the row statement; every pair, case, refusal and position compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the alias resolves to its command, in any letter case (upper, lower, alternating)"
+   },
+   {
+    "id": "c2",
+    "text": "a word that is not an alias is not defined, resolves to itself in upper case and cannot be removed; a definition with an empty part, a blank, comma, semicolon or star in a part is refused and changes nothing"
+   },
+   {
+    "id": "c3",
+    "text": "the alias file text saved and read back gives the same table and the same text; a line with blanks, odd case and a trailing comment reads cleanly, malformed lines are counted, a later definition replaces an earlier one"
+   },
+   {
+    "id": "c4",
+    "text": "no earlier shipped alias has this name and every new alias adds an entry (none replaces another)"
+   },
+   {
+    "id": "c5",
+    "text": "the saved list is in strictly ascending alphabetical order and the alias holds its place among the thirty new ones"
+   }
+  ],
+  "rest": "running PROPERTIES when MO is typed at the command line, per-profile rebinding of the alias and showing the target command in suggestions",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveAliasMo in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: the alias/command pair written in the Register statement and a Python model of the plain alias file layout); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the shipped alias MO for PROPERTIES, remainder in open row D8-AUTOCAD-SPLITB-8930"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0207",
+  "split_id": "D8-AUTOCAD-SPLITB-8931",
+  "test": "extra::FamCensusThirtyFiveVarAttdia",
+  "program": "autocad",
+  "op": "the ATTDIA system variable as an integer from 0 to 1, default 1",
+  "statement": "Dino 8 provides the ATTDIA system variable as an integer from 0 to 1, default 1, drawing-saved: set, get, save and reload under the declared rules, with the refusal status and unchanged value for anything else.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: ATTDIA offered the oracle's accepted, refused and numeric cases, default read in two drawing kinds, drawing text saved and reloaded",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "stored value compared exactly (equal as a double or as text); status of each offer compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the variable exists with its default (the same in imperial and metric drawings), is read as its own type only, and its name is found in any letter case but not as a longer or shorter name"
+   },
+   {
+    "id": "c2",
+    "text": "every offered value inside the declared type and range is accepted, in upper and lower case name, and stored exactly (a padded integer text is accepted)"
+   },
+   {
+    "id": "c3",
+    "text": "every value outside the range, of the wrong type or not a finite number is refused with the status OutOfRange or BadType and the stored value stays as it was"
+   },
+   {
+    "id": "c4",
+    "text": "setting it as a number follows the same rules (the same status, a non-whole number refused for an integer, a text variable refused with BadType)"
+   },
+   {
+    "id": "c5",
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default); a session variable is not written and is left alone by a reload"
+   }
+  ],
+  "rest": "what the variable controls in the application (dialog or command-line prompts for attribute entry), undo of a change and the reference application's own values and ranges",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveVarAttdia in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: a Python spec table typed from the clause texts (type, default, inclusive range, saved and read-only flags)); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the ATTDIA system variable as an integer from 0 to 1, default 1, remainder in open row D8-AUTOCAD-SPLITB-8931"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0208",
+  "split_id": "D8-AUTOCAD-SPLITB-8932",
+  "test": "extra::FamCensusThirtyFiveVarAttmulti",
+  "program": "autocad",
+  "op": "the ATTMULTI system variable as an integer from 0 to 1, default 1",
+  "statement": "Dino 8 provides the ATTMULTI system variable as an integer from 0 to 1, default 1, drawing-saved: set, get, save and reload under the declared rules, with the refusal status and unchanged value for anything else.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: ATTMULTI offered the oracle's accepted, refused and numeric cases, default read in two drawing kinds, drawing text saved and reloaded",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "stored value compared exactly (equal as a double or as text); status of each offer compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the variable exists with its default (the same in imperial and metric drawings), is read as its own type only, and its name is found in any letter case but not as a longer or shorter name"
+   },
+   {
+    "id": "c2",
+    "text": "every offered value inside the declared type and range is accepted, in upper and lower case name, and stored exactly (a padded integer text is accepted)"
+   },
+   {
+    "id": "c3",
+    "text": "every value outside the range, of the wrong type or not a finite number is refused with the status OutOfRange or BadType and the stored value stays as it was"
+   },
+   {
+    "id": "c4",
+    "text": "setting it as a number follows the same rules (the same status, a non-whole number refused for an integer, a text variable refused with BadType)"
+   },
+   {
+    "id": "c5",
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default); a session variable is not written and is left alone by a reload"
+   }
+  ],
+  "rest": "what the variable controls in the application (allows multiline attributes), undo of a change and the reference application's own values and ranges",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveVarAttmulti in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: a Python spec table typed from the clause texts (type, default, inclusive range, saved and read-only flags)); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the ATTMULTI system variable as an integer from 0 to 1, default 1, remainder in open row D8-AUTOCAD-SPLITB-8932"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0209",
+  "split_id": "D8-AUTOCAD-SPLITB-8933",
+  "test": "extra::FamCensusThirtyFiveVarAttreq",
+  "program": "autocad",
+  "op": "the ATTREQ system variable as an integer from 0 to 1, default 1",
+  "statement": "Dino 8 provides the ATTREQ system variable as an integer from 0 to 1, default 1, session-only: set, get, save and reload under the declared rules, with the refusal status and unchanged value for anything else.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: ATTREQ offered the oracle's accepted, refused and numeric cases, default read in two drawing kinds, drawing text saved and reloaded",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "stored value compared exactly (equal as a double or as text); status of each offer compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the variable exists with its default (the same in imperial and metric drawings), is read as its own type only, and its name is found in any letter case but not as a longer or shorter name"
+   },
+   {
+    "id": "c2",
+    "text": "every offered value inside the declared type and range is accepted, in upper and lower case name, and stored exactly (a padded integer text is accepted)"
+   },
+   {
+    "id": "c3",
+    "text": "every value outside the range, of the wrong type or not a finite number is refused with the status OutOfRange or BadType and the stored value stays as it was"
+   },
+   {
+    "id": "c4",
+    "text": "setting it as a number follows the same rules (the same status, a non-whole number refused for an integer, a text variable refused with BadType)"
+   },
+   {
+    "id": "c5",
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default); a session variable is not written and is left alone by a reload"
+   }
+  ],
+  "rest": "what the variable controls in the application (prompts for attribute values on insert), undo of a change and the reference application's own values and ranges",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveVarAttreq in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: a Python spec table typed from the clause texts (type, default, inclusive range, saved and read-only flags)); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the ATTREQ system variable as an integer from 0 to 1, default 1, remainder in open row D8-AUTOCAD-SPLITB-8933"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0218",
+  "split_id": "D8-AUTOCAD-SPLITB-8934",
+  "test": "extra::FamCensusThirtyFiveVarBlipmode",
+  "program": "autocad",
+  "op": "the BLIPMODE system variable as an integer from 0 to 1, default 0",
+  "statement": "Dino 8 provides the BLIPMODE system variable as an integer from 0 to 1, default 0, drawing-saved: set, get, save and reload under the declared rules, with the refusal status and unchanged value for anything else.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: BLIPMODE offered the oracle's accepted, refused and numeric cases, default read in two drawing kinds, drawing text saved and reloaded",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "stored value compared exactly (equal as a double or as text); status of each offer compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the variable exists with its default (the same in imperial and metric drawings), is read as its own type only, and its name is found in any letter case but not as a longer or shorter name"
+   },
+   {
+    "id": "c2",
+    "text": "every offered value inside the declared type and range is accepted, in upper and lower case name, and stored exactly (a padded integer text is accepted)"
+   },
+   {
+    "id": "c3",
+    "text": "every value outside the range, of the wrong type or not a finite number is refused with the status OutOfRange or BadType and the stored value stays as it was"
+   },
+   {
+    "id": "c4",
+    "text": "setting it as a number follows the same rules (the same status, a non-whole number refused for an integer, a text variable refused with BadType)"
+   },
+   {
+    "id": "c5",
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default); a session variable is not written and is left alone by a reload"
+   }
+  ],
+  "rest": "what the variable controls in the application (shows marker blips when points are picked), undo of a change and the reference application's own values and ranges",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveVarBlipmode in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: a Python spec table typed from the clause texts (type, default, inclusive range, saved and read-only flags)); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the BLIPMODE system variable as an integer from 0 to 1, default 0, remainder in open row D8-AUTOCAD-SPLITB-8934"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0226",
+  "split_id": "D8-AUTOCAD-SPLITB-8935",
+  "test": "extra::FamCensusThirtyFiveVarCalcinput",
+  "program": "autocad",
+  "op": "the CALCINPUT system variable as an integer from 0 to 1, default 1",
+  "statement": "Dino 8 provides the CALCINPUT system variable as an integer from 0 to 1, default 1, session-only: set, get, save and reload under the declared rules, with the refusal status and unchanged value for anything else.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: CALCINPUT offered the oracle's accepted, refused and numeric cases, default read in two drawing kinds, drawing text saved and reloaded",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "stored value compared exactly (equal as a double or as text); status of each offer compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the variable exists with its default (the same in imperial and metric drawings), is read as its own type only, and its name is found in any letter case but not as a longer or shorter name"
+   },
+   {
+    "id": "c2",
+    "text": "every offered value inside the declared type and range is accepted, in upper and lower case name, and stored exactly (a padded integer text is accepted)"
+   },
+   {
+    "id": "c3",
+    "text": "every value outside the range, of the wrong type or not a finite number is refused with the status OutOfRange or BadType and the stored value stays as it was"
+   },
+   {
+    "id": "c4",
+    "text": "setting it as a number follows the same rules (the same status, a non-whole number refused for an integer, a text variable refused with BadType)"
+   },
+   {
+    "id": "c5",
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default); a session variable is not written and is left alone by a reload"
+   }
+  ],
+  "rest": "what the variable controls in the application (evaluates formulas and global constants in text boxes), undo of a change and the reference application's own values and ranges",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveVarCalcinput in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: a Python spec table typed from the clause texts (type, default, inclusive range, saved and read-only flags)); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the CALCINPUT system variable as an integer from 0 to 1, default 1, remainder in open row D8-AUTOCAD-SPLITB-8935"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0227",
+  "split_id": "D8-AUTOCAD-SPLITB-8936",
+  "test": "extra::FamCensusThirtyFiveVarCameradisplay",
+  "program": "autocad",
+  "op": "the CAMERADISPLAY system variable as an integer from 0 to 1, default 0",
+  "statement": "Dino 8 provides the CAMERADISPLAY system variable as an integer from 0 to 1, default 0, drawing-saved: set, get, save and reload under the declared rules, with the refusal status and unchanged value for anything else.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: CAMERADISPLAY offered the oracle's accepted, refused and numeric cases, default read in two drawing kinds, drawing text saved and reloaded",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "stored value compared exactly (equal as a double or as text); status of each offer compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the variable exists with its default (the same in imperial and metric drawings), is read as its own type only, and its name is found in any letter case but not as a longer or shorter name"
+   },
+   {
+    "id": "c2",
+    "text": "every offered value inside the declared type and range is accepted, in upper and lower case name, and stored exactly (a padded integer text is accepted)"
+   },
+   {
+    "id": "c3",
+    "text": "every value outside the range, of the wrong type or not a finite number is refused with the status OutOfRange or BadType and the stored value stays as it was"
+   },
+   {
+    "id": "c4",
+    "text": "setting it as a number follows the same rules (the same status, a non-whole number refused for an integer, a text variable refused with BadType)"
+   },
+   {
+    "id": "c5",
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default); a session variable is not written and is left alone by a reload"
+   }
+  ],
+  "rest": "what the variable controls in the application (shows or hides camera objects), undo of a change and the reference application's own values and ranges",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveVarCameradisplay in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: a Python spec table typed from the clause texts (type, default, inclusive range, saved and read-only flags)); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the CAMERADISPLAY system variable as an integer from 0 to 1, default 0, remainder in open row D8-AUTOCAD-SPLITB-8936"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0228",
+  "split_id": "D8-AUTOCAD-SPLITB-8937",
+  "test": "extra::FamCensusThirtyFiveVarCameraheight",
+  "program": "autocad",
+  "op": "the CAMERAHEIGHT system variable as a real number of at least 0, default 0",
+  "statement": "Dino 8 provides the CAMERAHEIGHT system variable as a real number of at least 0, default 0, drawing-saved: set, get, save and reload under the declared rules, with the refusal status and unchanged value for anything else.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: CAMERAHEIGHT offered the oracle's accepted, refused and numeric cases, default read in two drawing kinds, drawing text saved and reloaded",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "stored value compared exactly (equal as a double or as text); status of each offer compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the variable exists with its default (the same in imperial and metric drawings), is read as its own type only, and its name is found in any letter case but not as a longer or shorter name"
+   },
+   {
+    "id": "c2",
+    "text": "every offered value inside the declared type and range is accepted, in upper and lower case name, and stored exactly (a padded integer text is accepted)"
+   },
+   {
+    "id": "c3",
+    "text": "every value outside the range, of the wrong type or not a finite number is refused with the status OutOfRange or BadType and the stored value stays as it was"
+   },
+   {
+    "id": "c4",
+    "text": "setting it as a number follows the same rules (the same status, a non-whole number refused for an integer, a text variable refused with BadType)"
+   },
+   {
+    "id": "c5",
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default); a session variable is not written and is left alone by a reload"
+   }
+  ],
+  "rest": "what the variable controls in the application (default camera height), undo of a change and the reference application's own values and ranges",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveVarCameraheight in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: a Python spec table typed from the clause texts (type, default, inclusive range, saved and read-only flags)); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the CAMERAHEIGHT system variable as a real number of at least 0, default 0, remainder in open row D8-AUTOCAD-SPLITB-8937"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0235",
+  "split_id": "D8-AUTOCAD-SPLITB-8938",
+  "test": "extra::FamCensusThirtyFiveVarCirclerad",
+  "program": "autocad",
+  "op": "the CIRCLERAD system variable as a real number of at least 0, default 0",
+  "statement": "Dino 8 provides the CIRCLERAD system variable as a real number of at least 0, default 0, session-only: set, get, save and reload under the declared rules, with the refusal status and unchanged value for anything else.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: CIRCLERAD offered the oracle's accepted, refused and numeric cases, default read in two drawing kinds, drawing text saved and reloaded",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "stored value compared exactly (equal as a double or as text); status of each offer compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the variable exists with its default (the same in imperial and metric drawings), is read as its own type only, and its name is found in any letter case but not as a longer or shorter name"
+   },
+   {
+    "id": "c2",
+    "text": "every offered value inside the declared type and range is accepted, in upper and lower case name, and stored exactly (a padded integer text is accepted)"
+   },
+   {
+    "id": "c3",
+    "text": "every value outside the range, of the wrong type or not a finite number is refused with the status OutOfRange or BadType and the stored value stays as it was"
+   },
+   {
+    "id": "c4",
+    "text": "setting it as a number follows the same rules (the same status, a non-whole number refused for an integer, a text variable refused with BadType)"
+   },
+   {
+    "id": "c5",
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default); a session variable is not written and is left alone by a reload"
+   }
+  ],
+  "rest": "what the variable controls in the application (default circle radius), undo of a change and the reference application's own values and ranges",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveVarCirclerad in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: a Python spec table typed from the clause texts (type, default, inclusive range, saved and read-only flags)); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the CIRCLERAD system variable as a real number of at least 0, default 0, remainder in open row D8-AUTOCAD-SPLITB-8938"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0247",
+  "split_id": "D8-AUTOCAD-SPLITB-8939",
+  "test": "extra::FamCensusThirtyFiveVarCmlstyle",
+  "program": "autocad",
+  "op": "the CMLSTYLE system variable as a style name (blanks around it removed, an empty name refused), default STANDARD",
+  "statement": "Dino 8 provides the CMLSTYLE system variable as a style name (blanks around it removed, an empty name refused), default STANDARD, drawing-saved: set, get, save and reload under the declared rules, with the refusal status and unchanged value for anything else.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: CMLSTYLE offered the oracle's accepted, refused and numeric cases, default read in two drawing kinds, drawing text saved and reloaded",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "stored value compared exactly (equal as a double or as text); status of each offer compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the variable exists with its default (the same in imperial and metric drawings), is read as its own type only, and its name is found in any letter case but not as a longer or shorter name"
+   },
+   {
+    "id": "c2",
+    "text": "every offered value inside the declared type and range is accepted, in upper and lower case name, and stored exactly (a padded integer text is accepted)"
+   },
+   {
+    "id": "c3",
+    "text": "every value outside the range, of the wrong type or not a finite number is refused with the status OutOfRange or BadType and the stored value stays as it was"
+   },
+   {
+    "id": "c4",
+    "text": "setting it as a number follows the same rules (the same status, a non-whole number refused for an integer, a text variable refused with BadType)"
+   },
+   {
+    "id": "c5",
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default); a session variable is not written and is left alone by a reload"
+   }
+  ],
+  "rest": "what the variable controls in the application (current multiline style), undo of a change and the reference application's own values and ranges",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveVarCmlstyle in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: a Python spec table typed from the clause texts (type, default, inclusive range, saved and read-only flags)); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the CMLSTYLE system variable as a style name (blanks around it removed, an empty name refused), default STANDARD, remainder in open row D8-AUTOCAD-SPLITB-8939"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0249",
+  "split_id": "D8-AUTOCAD-SPLITB-8940",
+  "test": "extra::FamCensusThirtyFiveVarCompass",
+  "program": "autocad",
+  "op": "the COMPASS system variable as an integer from 0 to 1, default 0",
+  "statement": "Dino 8 provides the COMPASS system variable as an integer from 0 to 1, default 0, drawing-saved: set, get, save and reload under the declared rules, with the refusal status and unchanged value for anything else.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: COMPASS offered the oracle's accepted, refused and numeric cases, default read in two drawing kinds, drawing text saved and reloaded",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "stored value compared exactly (equal as a double or as text); status of each offer compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the variable exists with its default (the same in imperial and metric drawings), is read as its own type only, and its name is found in any letter case but not as a longer or shorter name"
+   },
+   {
+    "id": "c2",
+    "text": "every offered value inside the declared type and range is accepted, in upper and lower case name, and stored exactly (a padded integer text is accepted)"
+   },
+   {
+    "id": "c3",
+    "text": "every value outside the range, of the wrong type or not a finite number is refused with the status OutOfRange or BadType and the stored value stays as it was"
+   },
+   {
+    "id": "c4",
+    "text": "setting it as a number follows the same rules (the same status, a non-whole number refused for an integer, a text variable refused with BadType)"
+   },
+   {
+    "id": "c5",
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default); a session variable is not written and is left alone by a reload"
+   }
+  ],
+  "rest": "what the variable controls in the application (shows or hides the 3D compass), undo of a change and the reference application's own values and ranges",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveVarCompass in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: a Python spec table typed from the clause texts (type, default, inclusive range, saved and read-only flags)); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the COMPASS system variable as an integer from 0 to 1, default 0, remainder in open row D8-AUTOCAD-SPLITB-8940"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0260",
+  "split_id": "D8-AUTOCAD-SPLITB-8941",
+  "test": "extra::FamCensusThirtyFiveVarCursorsize",
+  "program": "autocad",
+  "op": "the CURSORSIZE system variable as an integer from 1 to 100, default 10",
+  "statement": "Dino 8 provides the CURSORSIZE system variable as an integer from 1 to 100, default 10, session-only: set, get, save and reload under the declared rules, with the refusal status and unchanged value for anything else.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: CURSORSIZE offered the oracle's accepted, refused and numeric cases, default read in two drawing kinds, drawing text saved and reloaded",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "stored value compared exactly (equal as a double or as text); status of each offer compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the variable exists with its default (the same in imperial and metric drawings), is read as its own type only, and its name is found in any letter case but not as a longer or shorter name"
+   },
+   {
+    "id": "c2",
+    "text": "every offered value inside the declared type and range is accepted, in upper and lower case name, and stored exactly (a padded integer text is accepted)"
+   },
+   {
+    "id": "c3",
+    "text": "every value outside the range, of the wrong type or not a finite number is refused with the status OutOfRange or BadType and the stored value stays as it was"
+   },
+   {
+    "id": "c4",
+    "text": "setting it as a number follows the same rules (the same status, a non-whole number refused for an integer, a text variable refused with BadType)"
+   },
+   {
+    "id": "c5",
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default); a session variable is not written and is left alone by a reload"
+   }
+  ],
+  "rest": "what the variable controls in the application (crosshair size as percent of screen), undo of a change and the reference application's own values and ranges",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveVarCursorsize in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: a Python spec table typed from the clause texts (type, default, inclusive range, saved and read-only flags)); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the CURSORSIZE system variable as an integer from 1 to 100, default 10, remainder in open row D8-AUTOCAD-SPLITB-8941"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0263",
+  "split_id": "D8-AUTOCAD-SPLITB-8942",
+  "test": "extra::FamCensusThirtyFiveVarDefaultlighting",
+  "program": "autocad",
+  "op": "the DEFAULTLIGHTING system variable as an integer from 0 to 1, default 1",
+  "statement": "Dino 8 provides the DEFAULTLIGHTING system variable as an integer from 0 to 1, default 1, drawing-saved: set, get, save and reload under the declared rules, with the refusal status and unchanged value for anything else.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: DEFAULTLIGHTING offered the oracle's accepted, refused and numeric cases, default read in two drawing kinds, drawing text saved and reloaded",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "stored value compared exactly (equal as a double or as text); status of each offer compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the variable exists with its default (the same in imperial and metric drawings), is read as its own type only, and its name is found in any letter case but not as a longer or shorter name"
+   },
+   {
+    "id": "c2",
+    "text": "every offered value inside the declared type and range is accepted, in upper and lower case name, and stored exactly (a padded integer text is accepted)"
+   },
+   {
+    "id": "c3",
+    "text": "every value outside the range, of the wrong type or not a finite number is refused with the status OutOfRange or BadType and the stored value stays as it was"
+   },
+   {
+    "id": "c4",
+    "text": "setting it as a number follows the same rules (the same status, a non-whole number refused for an integer, a text variable refused with BadType)"
+   },
+   {
+    "id": "c5",
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default); a session variable is not written and is left alone by a reload"
+   }
+  ],
+  "rest": "what the variable controls in the application (enables default lighting), undo of a change and the reference application's own values and ranges",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveVarDefaultlighting in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: a Python spec table typed from the clause texts (type, default, inclusive range, saved and read-only flags)); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the DEFAULTLIGHTING system variable as an integer from 0 to 1, default 1, remainder in open row D8-AUTOCAD-SPLITB-8942"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0327",
+  "split_id": "D8-AUTOCAD-SPLITB-8943",
+  "test": "extra::FamCensusThirtyFiveVarDonutid",
+  "program": "autocad",
+  "op": "the DONUTID system variable as a real number of at least 0, default 0.5",
+  "statement": "Dino 8 provides the DONUTID system variable as a real number of at least 0, default 0.5, session-only: set, get, save and reload under the declared rules, with the refusal status and unchanged value for anything else.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: DONUTID offered the oracle's accepted, refused and numeric cases, default read in two drawing kinds, drawing text saved and reloaded",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "stored value compared exactly (equal as a double or as text); status of each offer compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the variable exists with its default (the same in imperial and metric drawings), is read as its own type only, and its name is found in any letter case but not as a longer or shorter name"
+   },
+   {
+    "id": "c2",
+    "text": "every offered value inside the declared type and range is accepted, in upper and lower case name, and stored exactly (a padded integer text is accepted)"
+   },
+   {
+    "id": "c3",
+    "text": "every value outside the range, of the wrong type or not a finite number is refused with the status OutOfRange or BadType and the stored value stays as it was"
+   },
+   {
+    "id": "c4",
+    "text": "setting it as a number follows the same rules (the same status, a non-whole number refused for an integer, a text variable refused with BadType)"
+   },
+   {
+    "id": "c5",
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default); a session variable is not written and is left alone by a reload"
+   }
+  ],
+  "rest": "what the variable controls in the application (inner diameter of donuts), undo of a change and the reference application's own values and ranges",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveVarDonutid in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: a Python spec table typed from the clause texts (type, default, inclusive range, saved and read-only flags)); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the DONUTID system variable as a real number of at least 0, default 0.5, remainder in open row D8-AUTOCAD-SPLITB-8943"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0328",
+  "split_id": "D8-AUTOCAD-SPLITB-8944",
+  "test": "extra::FamCensusThirtyFiveVarDonutod",
+  "program": "autocad",
+  "op": "the DONUTOD system variable as a real number above 0, default 1",
+  "statement": "Dino 8 provides the DONUTOD system variable as a real number above 0, default 1, session-only: set, get, save and reload under the declared rules, with the refusal status and unchanged value for anything else.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: DONUTOD offered the oracle's accepted, refused and numeric cases, default read in two drawing kinds, drawing text saved and reloaded",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "stored value compared exactly (equal as a double or as text); status of each offer compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the variable exists with its default (the same in imperial and metric drawings), is read as its own type only, and its name is found in any letter case but not as a longer or shorter name"
+   },
+   {
+    "id": "c2",
+    "text": "every offered value inside the declared type and range is accepted, in upper and lower case name, and stored exactly (a padded integer text is accepted)"
+   },
+   {
+    "id": "c3",
+    "text": "every value outside the range, of the wrong type or not a finite number is refused with the status OutOfRange or BadType and the stored value stays as it was"
+   },
+   {
+    "id": "c4",
+    "text": "setting it as a number follows the same rules (the same status, a non-whole number refused for an integer, a text variable refused with BadType)"
+   },
+   {
+    "id": "c5",
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default); a session variable is not written and is left alone by a reload"
+   }
+  ],
+  "rest": "what the variable controls in the application (outer diameter of donuts), undo of a change and the reference application's own values and ranges",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveVarDonutod in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: a Python spec table typed from the clause texts (type, default, inclusive range, saved and read-only flags)); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the DONUTOD system variable as a real number above 0, default 1, remainder in open row D8-AUTOCAD-SPLITB-8944"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0343",
+  "split_id": "D8-AUTOCAD-SPLITB-8945",
+  "test": "extra::FamCensusThirtyFiveVarExpert",
+  "program": "autocad",
+  "op": "the EXPERT system variable as an integer from 0 to 5, default 0",
+  "statement": "Dino 8 provides the EXPERT system variable as an integer from 0 to 5, default 0, session-only: set, get, save and reload under the declared rules, with the refusal status and unchanged value for anything else.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: EXPERT offered the oracle's accepted, refused and numeric cases, default read in two drawing kinds, drawing text saved and reloaded",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "stored value compared exactly (equal as a double or as text); status of each offer compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the variable exists with its default (the same in imperial and metric drawings), is read as its own type only, and its name is found in any letter case but not as a longer or shorter name"
+   },
+   {
+    "id": "c2",
+    "text": "every offered value inside the declared type and range is accepted, in upper and lower case name, and stored exactly (a padded integer text is accepted)"
+   },
+   {
+    "id": "c3",
+    "text": "every value outside the range, of the wrong type or not a finite number is refused with the status OutOfRange or BadType and the stored value stays as it was"
+   },
+   {
+    "id": "c4",
+    "text": "setting it as a number follows the same rules (the same status, a non-whole number refused for an integer, a text variable refused with BadType)"
+   },
+   {
+    "id": "c5",
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default); a session variable is not written and is left alone by a reload"
+   }
+  ],
+  "rest": "what the variable controls in the application (suppresses certain prompts), undo of a change and the reference application's own values and ranges",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveVarExpert in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: a Python spec table typed from the clause texts (type, default, inclusive range, saved and read-only flags)); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the EXPERT system variable as an integer from 0 to 5, default 0, remainder in open row D8-AUTOCAD-SPLITB-8945"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0375",
+  "split_id": "D8-AUTOCAD-SPLITB-8946",
+  "test": "extra::FamCensusThirtyFiveVarGridmajor",
+  "program": "autocad",
+  "op": "the GRIDMAJOR system variable as an integer from 1 to 100, default 4",
+  "statement": "Dino 8 provides the GRIDMAJOR system variable as an integer from 1 to 100, default 4, drawing-saved: set, get, save and reload under the declared rules, with the refusal status and unchanged value for anything else.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: GRIDMAJOR offered the oracle's accepted, refused and numeric cases, default read in two drawing kinds, drawing text saved and reloaded",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "stored value compared exactly (equal as a double or as text); status of each offer compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the variable exists with its default (the same in imperial and metric drawings), is read as its own type only, and its name is found in any letter case but not as a longer or shorter name"
+   },
+   {
+    "id": "c2",
+    "text": "every offered value inside the declared type and range is accepted, in upper and lower case name, and stored exactly (a padded integer text is accepted)"
+   },
+   {
+    "id": "c3",
+    "text": "every value outside the range, of the wrong type or not a finite number is refused with the status OutOfRange or BadType and the stored value stays as it was"
+   },
+   {
+    "id": "c4",
+    "text": "setting it as a number follows the same rules (the same status, a non-whole number refused for an integer, a text variable refused with BadType)"
+   },
+   {
+    "id": "c5",
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default); a session variable is not written and is left alone by a reload"
+   }
+  ],
+  "rest": "what the variable controls in the application (frequency of major grid lines), undo of a change and the reference application's own values and ranges",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveVarGridmajor in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: a Python spec table typed from the clause texts (type, default, inclusive range, saved and read-only flags)); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the GRIDMAJOR system variable as an integer from 1 to 100, default 4, remainder in open row D8-AUTOCAD-SPLITB-8946"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0383",
+  "split_id": "D8-AUTOCAD-SPLITB-8947",
+  "test": "extra::FamCensusThirtyFiveVarGripsize",
+  "program": "autocad",
+  "op": "the GRIPSIZE system variable as an integer from 1 to 255, default 6",
+  "statement": "Dino 8 provides the GRIPSIZE system variable as an integer from 1 to 255, default 6, session-only: set, get, save and reload under the declared rules, with the refusal status and unchanged value for anything else.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: GRIPSIZE offered the oracle's accepted, refused and numeric cases, default read in two drawing kinds, drawing text saved and reloaded",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "stored value compared exactly (equal as a double or as text); status of each offer compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the variable exists with its default (the same in imperial and metric drawings), is read as its own type only, and its name is found in any letter case but not as a longer or shorter name"
+   },
+   {
+    "id": "c2",
+    "text": "every offered value inside the declared type and range is accepted, in upper and lower case name, and stored exactly (a padded integer text is accepted)"
+   },
+   {
+    "id": "c3",
+    "text": "every value outside the range, of the wrong type or not a finite number is refused with the status OutOfRange or BadType and the stored value stays as it was"
+   },
+   {
+    "id": "c4",
+    "text": "setting it as a number follows the same rules (the same status, a non-whole number refused for an integer, a text variable refused with BadType)"
+   },
+   {
+    "id": "c5",
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default); a session variable is not written and is left alone by a reload"
+   }
+  ],
+  "rest": "what the variable controls in the application (size of grip boxes), undo of a change and the reference application's own values and ranges",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveVarGripsize in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: a Python spec table typed from the clause texts (type, default, inclusive range, saved and read-only flags)); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the GRIPSIZE system variable as an integer from 1 to 255, default 6, remainder in open row D8-AUTOCAD-SPLITB-8947"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0384",
+  "split_id": "D8-AUTOCAD-SPLITB-8948",
+  "test": "extra::FamCensusThirtyFiveVarGriptips",
+  "program": "autocad",
+  "op": "the GRIPTIPS system variable as an integer from 0 to 1, default 1",
+  "statement": "Dino 8 provides the GRIPTIPS system variable as an integer from 0 to 1, default 1, session-only: set, get, save and reload under the declared rules, with the refusal status and unchanged value for anything else.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: GRIPTIPS offered the oracle's accepted, refused and numeric cases, default read in two drawing kinds, drawing text saved and reloaded",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "stored value compared exactly (equal as a double or as text); status of each offer compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the variable exists with its default (the same in imperial and metric drawings), is read as its own type only, and its name is found in any letter case but not as a longer or shorter name"
+   },
+   {
+    "id": "c2",
+    "text": "every offered value inside the declared type and range is accepted, in upper and lower case name, and stored exactly (a padded integer text is accepted)"
+   },
+   {
+    "id": "c3",
+    "text": "every value outside the range, of the wrong type or not a finite number is refused with the status OutOfRange or BadType and the stored value stays as it was"
+   },
+   {
+    "id": "c4",
+    "text": "setting it as a number follows the same rules (the same status, a non-whole number refused for an integer, a text variable refused with BadType)"
+   },
+   {
+    "id": "c5",
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default); a session variable is not written and is left alone by a reload"
+   }
+  ],
+  "rest": "what the variable controls in the application (grip tooltips display), undo of a change and the reference application's own values and ranges",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveVarGriptips in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: a Python spec table typed from the clause texts (type, default, inclusive range, saved and read-only flags)); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the GRIPTIPS system variable as an integer from 0 to 1, default 1, remainder in open row D8-AUTOCAD-SPLITB-8948"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0388",
+  "split_id": "D8-AUTOCAD-SPLITB-8949",
+  "test": "extra::FamCensusThirtyFiveVarHalogap",
+  "program": "autocad",
+  "op": "the HALOGAP system variable as an integer from 0 to 100, default 1",
+  "statement": "Dino 8 provides the HALOGAP system variable as an integer from 0 to 100, default 1, drawing-saved: set, get, save and reload under the declared rules, with the refusal status and unchanged value for anything else.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: HALOGAP offered the oracle's accepted, refused and numeric cases, default read in two drawing kinds, drawing text saved and reloaded",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "stored value compared exactly (equal as a double or as text); status of each offer compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the variable exists with its default (the same in imperial and metric drawings), is read as its own type only, and its name is found in any letter case but not as a longer or shorter name"
+   },
+   {
+    "id": "c2",
+    "text": "every offered value inside the declared type and range is accepted, in upper and lower case name, and stored exactly (a padded integer text is accepted)"
+   },
+   {
+    "id": "c3",
+    "text": "every value outside the range, of the wrong type or not a finite number is refused with the status OutOfRange or BadType and the stored value stays as it was"
+   },
+   {
+    "id": "c4",
+    "text": "setting it as a number follows the same rules (the same status, a non-whole number refused for an integer, a text variable refused with BadType)"
+   },
+   {
+    "id": "c5",
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default); a session variable is not written and is left alone by a reload"
+   }
+  ],
+  "rest": "what the variable controls in the application (gap between hidden lines), undo of a change and the reference application's own values and ranges",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveVarHalogap in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: a Python spec table typed from the clause texts (type, default, inclusive range, saved and read-only flags)); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the HALOGAP system variable as an integer from 0 to 100, default 1, remainder in open row D8-AUTOCAD-SPLITB-8949"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0393",
+  "split_id": "D8-AUTOCAD-SPLITB-8950",
+  "test": "extra::FamCensusThirtyFiveVarHpdouble",
+  "program": "autocad",
+  "op": "the HPDOUBLE system variable as an integer from 0 to 1, default 0",
+  "statement": "Dino 8 provides the HPDOUBLE system variable as an integer from 0 to 1, default 0, session-only: set, get, save and reload under the declared rules, with the refusal status and unchanged value for anything else.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: HPDOUBLE offered the oracle's accepted, refused and numeric cases, default read in two drawing kinds, drawing text saved and reloaded",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "stored value compared exactly (equal as a double or as text); status of each offer compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the variable exists with its default (the same in imperial and metric drawings), is read as its own type only, and its name is found in any letter case but not as a longer or shorter name"
+   },
+   {
+    "id": "c2",
+    "text": "every offered value inside the declared type and range is accepted, in upper and lower case name, and stored exactly (a padded integer text is accepted)"
+   },
+   {
+    "id": "c3",
+    "text": "every value outside the range, of the wrong type or not a finite number is refused with the status OutOfRange or BadType and the stored value stays as it was"
+   },
+   {
+    "id": "c4",
+    "text": "setting it as a number follows the same rules (the same status, a non-whole number refused for an integer, a text variable refused with BadType)"
+   },
+   {
+    "id": "c5",
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default); a session variable is not written and is left alone by a reload"
+   }
+  ],
+  "rest": "what the variable controls in the application (doubles user-defined hatch pattern), undo of a change and the reference application's own values and ranges",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveVarHpdouble in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: a Python spec table typed from the clause texts (type, default, inclusive range, saved and read-only flags)); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the HPDOUBLE system variable as an integer from 0 to 1, default 0, remainder in open row D8-AUTOCAD-SPLITB-8950"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0400",
+  "split_id": "D8-AUTOCAD-SPLITB-8951",
+  "test": "extra::FamCensusThirtyFiveVarImagehlt",
+  "program": "autocad",
+  "op": "the IMAGEHLT system variable as an integer from 0 to 1, default 0",
+  "statement": "Dino 8 provides the IMAGEHLT system variable as an integer from 0 to 1, default 0, session-only: set, get, save and reload under the declared rules, with the refusal status and unchanged value for anything else.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: IMAGEHLT offered the oracle's accepted, refused and numeric cases, default read in two drawing kinds, drawing text saved and reloaded",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "stored value compared exactly (equal as a double or as text); status of each offer compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the variable exists with its default (the same in imperial and metric drawings), is read as its own type only, and its name is found in any letter case but not as a longer or shorter name"
+   },
+   {
+    "id": "c2",
+    "text": "every offered value inside the declared type and range is accepted, in upper and lower case name, and stored exactly (a padded integer text is accepted)"
+   },
+   {
+    "id": "c3",
+    "text": "every value outside the range, of the wrong type or not a finite number is refused with the status OutOfRange or BadType and the stored value stays as it was"
+   },
+   {
+    "id": "c4",
+    "text": "setting it as a number follows the same rules (the same status, a non-whole number refused for an integer, a text variable refused with BadType)"
+   },
+   {
+    "id": "c5",
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default); a session variable is not written and is left alone by a reload"
+   }
+  ],
+  "rest": "what the variable controls in the application (highlights entire image or its frame), undo of a change and the reference application's own values and ranges",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveVarImagehlt in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: a Python spec table typed from the clause texts (type, default, inclusive range, saved and read-only flags)); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the IMAGEHLT system variable as an integer from 0 to 1, default 0, remainder in open row D8-AUTOCAD-SPLITB-8951"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0419",
+  "split_id": "D8-AUTOCAD-SPLITB-8952",
+  "test": "extra::FamCensusThirtyFiveVarLenslength",
+  "program": "autocad",
+  "op": "the LENSLENGTH system variable as a real number from 1 to 1000, default 50",
+  "statement": "Dino 8 provides the LENSLENGTH system variable as a real number from 1 to 1000, default 50, drawing-saved: set, get, save and reload under the declared rules, with the refusal status and unchanged value for anything else.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: LENSLENGTH offered the oracle's accepted, refused and numeric cases, default read in two drawing kinds, drawing text saved and reloaded",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "stored value compared exactly (equal as a double or as text); status of each offer compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the variable exists with its default (the same in imperial and metric drawings), is read as its own type only, and its name is found in any letter case but not as a longer or shorter name"
+   },
+   {
+    "id": "c2",
+    "text": "every offered value inside the declared type and range is accepted, in upper and lower case name, and stored exactly (a padded integer text is accepted)"
+   },
+   {
+    "id": "c3",
+    "text": "every value outside the range, of the wrong type or not a finite number is refused with the status OutOfRange or BadType and the stored value stays as it was"
+   },
+   {
+    "id": "c4",
+    "text": "setting it as a number follows the same rules (the same status, a non-whole number refused for an integer, a text variable refused with BadType)"
+   },
+   {
+    "id": "c5",
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default); a session variable is not written and is left alone by a reload"
+   }
+  ],
+  "rest": "what the variable controls in the application (camera lens length in mm), undo of a change and the reference application's own values and ranges",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveVarLenslength in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: a Python spec table typed from the clause texts (type, default, inclusive range, saved and read-only flags)); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the LENSLENGTH system variable as a real number from 1 to 1000, default 50, remainder in open row D8-AUTOCAD-SPLITB-8952"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0439",
+  "split_id": "D8-AUTOCAD-SPLITB-8953",
+  "test": "extra::FamCensusThirtyFiveVarMenubar",
+  "program": "autocad",
+  "op": "the MENUBAR system variable as an integer from 0 to 1, default 0",
+  "statement": "Dino 8 provides the MENUBAR system variable as an integer from 0 to 1, default 0, session-only: set, get, save and reload under the declared rules, with the refusal status and unchanged value for anything else.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: MENUBAR offered the oracle's accepted, refused and numeric cases, default read in two drawing kinds, drawing text saved and reloaded",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "stored value compared exactly (equal as a double or as text); status of each offer compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the variable exists with its default (the same in imperial and metric drawings), is read as its own type only, and its name is found in any letter case but not as a longer or shorter name"
+   },
+   {
+    "id": "c2",
+    "text": "every offered value inside the declared type and range is accepted, in upper and lower case name, and stored exactly (a padded integer text is accepted)"
+   },
+   {
+    "id": "c3",
+    "text": "every value outside the range, of the wrong type or not a finite number is refused with the status OutOfRange or BadType and the stored value stays as it was"
+   },
+   {
+    "id": "c4",
+    "text": "setting it as a number follows the same rules (the same status, a non-whole number refused for an integer, a text variable refused with BadType)"
+   },
+   {
+    "id": "c5",
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default); a session variable is not written and is left alone by a reload"
+   }
+  ],
+  "rest": "what the variable controls in the application (display of the menu bar), undo of a change and the reference application's own values and ranges",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveVarMenubar in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: a Python spec table typed from the clause texts (type, default, inclusive range, saved and read-only flags)); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the MENUBAR system variable as an integer from 0 to 1, default 0, remainder in open row D8-AUTOCAD-SPLITB-8953"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0446",
+  "split_id": "D8-AUTOCAD-SPLITB-8954",
+  "test": "extra::FamCensusThirtyFiveVarMtexttoolbar",
+  "program": "autocad",
+  "op": "the MTEXTTOOLBAR system variable as an integer from 0 to 2, default 2",
+  "statement": "Dino 8 provides the MTEXTTOOLBAR system variable as an integer from 0 to 2, default 2, session-only: set, get, save and reload under the declared rules, with the refusal status and unchanged value for anything else.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: MTEXTTOOLBAR offered the oracle's accepted, refused and numeric cases, default read in two drawing kinds, drawing text saved and reloaded",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "stored value compared exactly (equal as a double or as text); status of each offer compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the variable exists with its default (the same in imperial and metric drawings), is read as its own type only, and its name is found in any letter case but not as a longer or shorter name"
+   },
+   {
+    "id": "c2",
+    "text": "every offered value inside the declared type and range is accepted, in upper and lower case name, and stored exactly (a padded integer text is accepted)"
+   },
+   {
+    "id": "c3",
+    "text": "every value outside the range, of the wrong type or not a finite number is refused with the status OutOfRange or BadType and the stored value stays as it was"
+   },
+   {
+    "id": "c4",
+    "text": "setting it as a number follows the same rules (the same status, a non-whole number refused for an integer, a text variable refused with BadType)"
+   },
+   {
+    "id": "c5",
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default); a session variable is not written and is left alone by a reload"
+   }
+  ],
+  "rest": "what the variable controls in the application (display of the text formatting toolbar), undo of a change and the reference application's own values and ranges",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveVarMtexttoolbar in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: a Python spec table typed from the clause texts (type, default, inclusive range, saved and read-only flags)); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the MTEXTTOOLBAR system variable as an integer from 0 to 2, default 2, remainder in open row D8-AUTOCAD-SPLITB-8954"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0465",
+  "split_id": "D8-AUTOCAD-SPLITB-8955",
+  "test": "extra::FamCensusThirtyFiveVarOlehide",
+  "program": "autocad",
+  "op": "the OLEHIDE system variable as an integer from 0 to 3, default 0",
+  "statement": "Dino 8 provides the OLEHIDE system variable as an integer from 0 to 3, default 0, session-only: set, get, save and reload under the declared rules, with the refusal status and unchanged value for anything else.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: OLEHIDE offered the oracle's accepted, refused and numeric cases, default read in two drawing kinds, drawing text saved and reloaded",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "stored value compared exactly (equal as a double or as text); status of each offer compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the variable exists with its default (the same in imperial and metric drawings), is read as its own type only, and its name is found in any letter case but not as a longer or shorter name"
+   },
+   {
+    "id": "c2",
+    "text": "every offered value inside the declared type and range is accepted, in upper and lower case name, and stored exactly (a padded integer text is accepted)"
+   },
+   {
+    "id": "c3",
+    "text": "every value outside the range, of the wrong type or not a finite number is refused with the status OutOfRange or BadType and the stored value stays as it was"
+   },
+   {
+    "id": "c4",
+    "text": "setting it as a number follows the same rules (the same status, a non-whole number refused for an integer, a text variable refused with BadType)"
+   },
+   {
+    "id": "c5",
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default); a session variable is not written and is left alone by a reload"
+   }
+  ],
+  "rest": "what the variable controls in the application (OLE object display in views), undo of a change and the reference application's own values and ranges",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveVarOlehide in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: a Python spec table typed from the clause texts (type, default, inclusive range, saved and read-only flags)); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the OLEHIDE system variable as an integer from 0 to 3, default 0, remainder in open row D8-AUTOCAD-SPLITB-8955"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0489",
+  "split_id": "D8-AUTOCAD-SPLITB-8956",
+  "test": "extra::FamCensusThirtyFiveVarProduct",
+  "program": "autocad",
+  "op": "the PRODUCT system variable as read-only text, always the product name",
+  "statement": "Dino 8 provides the PRODUCT system variable as read-only text, always the product name: set, get under the declared rules, with the refusal status and unchanged value for anything else.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: PRODUCT offered the oracle's accepted, refused and numeric cases, default read in two drawing kinds, drawing text saved and reloaded",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "stored value compared exactly (equal as a double or as text); status of each offer compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the variable exists with its default (the same in imperial and metric drawings), is read as its own type only, and its name is found in any letter case but not as a longer or shorter name"
+   },
+   {
+    "id": "c2",
+    "text": "every attempt to set it, as text or as a number, is refused with the status ReadOnly and the value stays the default"
+   },
+   {
+    "id": "c3",
+    "text": "it is not written into the drawing text"
+   }
+  ],
+  "rest": "what the variable reports in the application (product name), undo of a change and the reference application's own values and ranges",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveVarProduct in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: a Python spec table typed from the clause texts (type, default, inclusive range, saved and read-only flags)); clauses c1, c2, c3 all asserted; narrowed to the PRODUCT system variable as read-only text, always the product name, remainder in open row D8-AUTOCAD-SPLITB-8956"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0501",
+  "split_id": "D8-AUTOCAD-SPLITB-8957",
+  "test": "extra::FamCensusThirtyFiveVarQtextmode",
+  "program": "autocad",
+  "op": "the QTEXTMODE system variable as an integer from 0 to 1, default 0",
+  "statement": "Dino 8 provides the QTEXTMODE system variable as an integer from 0 to 1, default 0, drawing-saved: set, get, save and reload under the declared rules, with the refusal status and unchanged value for anything else.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: QTEXTMODE offered the oracle's accepted, refused and numeric cases, default read in two drawing kinds, drawing text saved and reloaded",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "stored value compared exactly (equal as a double or as text); status of each offer compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the variable exists with its default (the same in imperial and metric drawings), is read as its own type only, and its name is found in any letter case but not as a longer or shorter name"
+   },
+   {
+    "id": "c2",
+    "text": "every offered value inside the declared type and range is accepted, in upper and lower case name, and stored exactly (a padded integer text is accepted)"
+   },
+   {
+    "id": "c3",
+    "text": "every value outside the range, of the wrong type or not a finite number is refused with the status OutOfRange or BadType and the stored value stays as it was"
+   },
+   {
+    "id": "c4",
+    "text": "setting it as a number follows the same rules (the same status, a non-whole number refused for an integer, a text variable refused with BadType)"
+   },
+   {
+    "id": "c5",
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default); a session variable is not written and is left alone by a reload"
+   }
+  ],
+  "rest": "what the variable controls in the application (quick text mode), undo of a change and the reference application's own values and ranges",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveVarQtextmode in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: a Python spec table typed from the clause texts (type, default, inclusive range, saved and read-only flags)); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the QTEXTMODE system variable as an integer from 0 to 1, default 0, remainder in open row D8-AUTOCAD-SPLITB-8957"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0503",
+  "split_id": "D8-AUTOCAD-SPLITB-8958",
+  "test": "extra::FamCensusThirtyFiveVarRasterdpi",
+  "program": "autocad",
+  "op": "the RASTERDPI system variable as an integer from 100 to 32767, default 300",
+  "statement": "Dino 8 provides the RASTERDPI system variable as an integer from 100 to 32767, default 300, session-only: set, get, save and reload under the declared rules, with the refusal status and unchanged value for anything else.",
+  "corpus": "fam_censusthirtyfive_tests.cpp: RASTERDPI offered the oracle's accepted, refused and numeric cases, default read in two drawing kinds, drawing text saved and reloaded",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "stored value compared exactly (equal as a double or as text); status of each offer compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the variable exists with its default (the same in imperial and metric drawings), is read as its own type only, and its name is found in any letter case but not as a longer or shorter name"
+   },
+   {
+    "id": "c2",
+    "text": "every offered value inside the declared type and range is accepted, in upper and lower case name, and stored exactly (a padded integer text is accepted)"
+   },
+   {
+    "id": "c3",
+    "text": "every value outside the range, of the wrong type or not a finite number is refused with the status OutOfRange or BadType and the stored value stays as it was"
+   },
+   {
+    "id": "c4",
+    "text": "setting it as a number follows the same rules (the same status, a non-whole number refused for an integer, a text variable refused with BadType)"
+   },
+   {
+    "id": "c5",
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default); a session variable is not written and is left alone by a reload"
+   }
+  ],
+  "rest": "what the variable controls in the application (resolution used to convert units for raster export and plot), undo of a change and the reference application's own values and ranges",
+  "notes": "P2 census35 2026-12-30: test extra::FamCensusThirtyFiveVarRasterdpi in dino8-kernel/tests/extra/fam_censusthirtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtyfive.py (oracle: a Python spec table typed from the clause texts (type, default, inclusive range, saved and read-only flags)); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the RASTERDPI system variable as an integer from 100 to 32767, default 300, remainder in open row D8-AUTOCAD-SPLITB-8958"
+ }
+]

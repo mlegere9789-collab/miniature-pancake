@@ -151,8 +151,9 @@ inline bool ValidDimDsep(const std::string& in, std::string& out) {
 }
 
 // ---------------------------------------------------------------------------------------------------------------------------
+namespace censusthirtyfivevars { inline std::vector<Def> Append(std::vector<Def> base); }  // defined in cad2d_census35_vars.h
 inline const std::vector<Def>& Table() {
-  static const std::vector<Def> t = {
+  static const std::vector<Def> t = censusthirtyfivevars::Append({
       // Hatch defaults (D8-AUTOCAD-SYSVAR-0030).
       MkText("HPNAME", "ANSI31").MetricText("ANGLE"),
       MkReal("HPSCALE", 1),
@@ -307,7 +308,7 @@ inline const std::vector<Def>& Table() {
       // (0 single-byte, 1 UTF-8, 2 UTF-16 little endian, 3 UTF-16 big endian). Both belong to the user's settings, not to the drawing.
       MkInt("ERHIGHLIGHT", 1).Min(0).Max(1),
       MkInt("TEXTOUTPUTFILEFORMAT", 0).Min(0).Max(3),
-  };
+  });
   return t;
 }
 inline const Def* Find(const std::string& name) {
@@ -870,3 +871,5 @@ inline void RecordMeasurement(Store& s, MeasureCommand c, double distance, doubl
 }
 
 }  // namespace dino8::kernel::cad2d::sv
+
+#include "dino8/kernel/cad2d_census35_vars.h"
