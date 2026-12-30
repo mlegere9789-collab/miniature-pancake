@@ -1,0 +1,2194 @@
+[
+ {
+  "id": "D8-RHINO-CENSUS-0005",
+  "split_id": "D8-RHINO-SPLITB-9701",
+  "test": "extra::FamCensusFortyThreeLanguage",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the Language setting (choose the interface language) as the entry app.language of its settings model: one of the words en, de, fr, es, it, pt, ja, zh, ko, ru, default en; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for app.language 10 accepted and 8 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+   },
+   {
+    "id": "c3",
+    "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+   },
+   {
+    "id": "c5",
+    "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+   }
+  ],
+  "rest": "whether the reference application stores, names, ranges and defaults this setting the same way; its settings page, its effect in the running application, its command-line option and the exact message wording",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeLanguage in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9701."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0007",
+  "split_id": "D8-RHINO-SPLITB-9702",
+  "test": "extra::FamCensusFortyThreeBackgroundColor",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the Background color setting (colour behind the model in viewports) as the entry view.background of its settings model: three whole numbers from 0 to 255 written r,g,b, default 255,255,255; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for view.background 7 accepted and 14 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+   },
+   {
+    "id": "c3",
+    "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+   },
+   {
+    "id": "c5",
+    "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+   }
+  ],
+  "rest": "whether the reference application stores, names, ranges and defaults this setting the same way; its settings page, its effect in the running application, its command-line option and the exact message wording",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeBackgroundColor in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9702."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0009",
+  "split_id": "D8-RHINO-SPLITB-9703",
+  "test": "extra::FamCensusFortyThreeSelectionColor",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the Selected object color setting (highlight colour for selected objects) as the entry select.color of its settings model: three whole numbers from 0 to 255 written r,g,b, default 255,255,0; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for select.color 7 accepted and 14 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+   },
+   {
+    "id": "c3",
+    "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+   },
+   {
+    "id": "c5",
+    "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+   }
+  ],
+  "rest": "whether the reference application stores, names, ranges and defaults this setting the same way; its settings page, its effect in the running application, its command-line option and the exact message wording",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeSelectionColor in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9703."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0011",
+  "split_id": "D8-RHINO-SPLITB-9704",
+  "test": "extra::FamCensusFortyThreeCrosshairColor",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the Crosshair color setting (colour of crosshair cursor) as the entry view.crosshair.color of its settings model: three whole numbers from 0 to 255 written r,g,b, default 255,0,0; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for view.crosshair.color 7 accepted and 14 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+   },
+   {
+    "id": "c3",
+    "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+   },
+   {
+    "id": "c5",
+    "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+   }
+  ],
+  "rest": "whether the reference application stores, names, ranges and defaults this setting the same way; its settings page, its effect in the running application, its command-line option and the exact message wording",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeCrosshairColor in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9704."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0012",
+  "split_id": "D8-RHINO-SPLITB-9705",
+  "test": "extra::FamCensusFortyThreeDoubleClickAction",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the Double click action setting (choose action of double clicking an object) as the entry mouse.doubleclick of its settings model: one of the words properties, edit, select-similar, none, default properties; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for mouse.doubleclick 4 accepted and 8 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+   },
+   {
+    "id": "c3",
+    "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+   },
+   {
+    "id": "c5",
+    "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+   }
+  ],
+  "rest": "whether the reference application stores, names, ranges and defaults this setting the same way; its settings page, its effect in the running application, its command-line option and the exact message wording",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeDoubleClickAction in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9705."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0015",
+  "split_id": "D8-RHINO-SPLITB-9706",
+  "test": "extra::FamCensusFortyThreeSmartTrackTangentPerpendicular",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the SmartTrack tangent and perpendicular setting (track from tangent and perpendicular points) as the entry smarttrack.tangent-perp of its settings model: the word on or the word off, default on; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for smarttrack.tangent-perp 2 accepted and 9 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+   },
+   {
+    "id": "c3",
+    "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+   },
+   {
+    "id": "c5",
+    "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+   }
+  ],
+  "rest": "whether the reference application stores, names, ranges and defaults this setting the same way; its settings page, its effect in the running application, its command-line option and the exact message wording",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeSmartTrackTangentPerpendicular in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9706."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0018",
+  "split_id": "D8-RHINO-SPLITB-9707",
+  "test": "extra::FamCensusFortyThreeAutoPan",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the Auto-pan setting (pan view when cursor reaches viewport edge) as the entry view.autopan of its settings model: the word on or the word off, default off; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for view.autopan 2 accepted and 9 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+   },
+   {
+    "id": "c3",
+    "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+   },
+   {
+    "id": "c5",
+    "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+   }
+  ],
+  "rest": "whether the reference application stores, names, ranges and defaults this setting the same way; its settings page, its effect in the running application, its command-line option and the exact message wording",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeAutoPan in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9707."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0023",
+  "split_id": "D8-RHINO-SPLITB-9708",
+  "test": "extra::FamCensusFortyThreeSaveSmall",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the Save small by default setting (save without render meshes) as the entry file.save-small of its settings model: the word on or the word off, default off; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for file.save-small 2 accepted and 9 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+   },
+   {
+    "id": "c3",
+    "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+   },
+   {
+    "id": "c5",
+    "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+   }
+  ],
+  "rest": "whether the reference application stores, names, ranges and defaults this setting the same way; its settings page, its effect in the running application, its command-line option and the exact message wording",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeSaveSmall in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9708."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0033",
+  "split_id": "D8-RHINO-SPLITB-9709",
+  "test": "extra::FamCensusFortyThreeRelativeTolerance",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the Relative tolerance setting (tolerance relative to object size) as the entry tolerance.relative of its settings model: a decimal number above 0 to 1, default 0.0001; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo; closed form: the absolute tolerance is the setting times the object size.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for tolerance.relative 8 accepted and 17 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts; effect table tol",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+   },
+   {
+    "id": "c3",
+    "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+   },
+   {
+    "id": "c5",
+    "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+   },
+   {
+    "id": "c6",
+    "text": "for relative tolerances and object sizes of the table the absolute tolerance is the stored relative value times the size"
+   }
+  ],
+  "rest": "whether the reference application stores, names, ranges and defaults this setting the same way; its settings page, its effect in the running application, its command-line option and the exact message wording",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeRelativeTolerance in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9709."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0034",
+  "split_id": "D8-RHINO-SPLITB-9710",
+  "test": "extra::FamCensusFortyThreeDistanceDisplayMode",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the Distance display mode setting (decimal fractional or feet and inches display) as the entry distance.display of its settings model: one of the words decimal, fractional, feet-inches, default decimal; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo; the companion entry distance.precision (a whole number from 0 to 8, default 3) is held the same way; closed form: a length in inches is written by the display mode and precision settings: decimal with that many places, fractional to the nearest 1/2^precision inch with the fraction reduced, or feet and inches.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for distance.display, distance.precision 10 accepted and 21 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts; effect table dist",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+   },
+   {
+    "id": "c3",
+    "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+   },
+   {
+    "id": "c5",
+    "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+   },
+   {
+    "id": "c6",
+    "text": "a length in inches is written in the three display modes at precisions 0, 2, 4 and 8 (round half away from zero for fractions, carry into feet, sign only when the rounded value is not zero), and an unknown mode or a precision outside 0 to 8 gives no text"
+   }
+  ],
+  "rest": "whether the reference application stores, names, ranges and defaults this setting the same way; its settings page, its effect in the running application, its command-line option and the exact message wording",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeDistanceDisplayMode in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9710."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0036",
+  "split_id": "D8-RHINO-SPLITB-9711",
+  "test": "extra::FamCensusFortyThreeNorthDirection",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the Earth anchor north direction setting (north direction relative to model) as the entry site.north of its settings model: a decimal number from 0 and below 360, default 0; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo; closed form: the north direction vector is (sin a, cos a) for the angle a in degrees.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for site.north 10 accepted and 17 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts; effect table north",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+   },
+   {
+    "id": "c3",
+    "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+   },
+   {
+    "id": "c5",
+    "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+   },
+   {
+    "id": "c6",
+    "text": "the compass direction vector (sin a, cos a) of the stored angle for the angles of the table"
+   }
+  ],
+  "rest": "whether the reference application stores, names, ranges and defaults this setting the same way; its settings page, its effect in the running application, its command-line option and the exact message wording",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeNorthDirection in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9711."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0037",
+  "split_id": "D8-RHINO-SPLITB-9712",
+  "test": "extra::FamCensusFortyThreeModelLatitude",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the Model location latitude setting (latitude of model origin) as the entry site.latitude of its settings model: a decimal number from -90 to 90, default 0; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for site.latitude 11 accepted and 16 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+   },
+   {
+    "id": "c3",
+    "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+   },
+   {
+    "id": "c5",
+    "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+   }
+  ],
+  "rest": "whether the reference application stores, names, ranges and defaults this setting the same way; its settings page, its effect in the running application, its command-line option and the exact message wording",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeModelLatitude in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9712."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0038",
+  "split_id": "D8-RHINO-SPLITB-9713",
+  "test": "extra::FamCensusFortyThreeModelLongitude",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the Model location longitude setting (longitude of model origin) as the entry site.longitude of its settings model: a decimal number from -180 to 180, default 0; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for site.longitude 11 accepted and 16 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+   },
+   {
+    "id": "c3",
+    "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+   },
+   {
+    "id": "c5",
+    "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+   }
+  ],
+  "rest": "whether the reference application stores, names, ranges and defaults this setting the same way; its settings page, its effect in the running application, its command-line option and the exact message wording",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeModelLongitude in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9713."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0039",
+  "split_id": "D8-RHINO-SPLITB-9714",
+  "test": "extra::FamCensusFortyThreeModelElevation",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the Model elevation setting (elevation of model origin) as the entry site.elevation of its settings model: a decimal number from -12000 to 9000, default 0; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for site.elevation 11 accepted and 16 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+   },
+   {
+    "id": "c3",
+    "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+   },
+   {
+    "id": "c5",
+    "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+   }
+  ],
+  "rest": "whether the reference application stores, names, ranges and defaults this setting the same way; its settings page, its effect in the running application, its command-line option and the exact message wording",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeModelElevation in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9714."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0040",
+  "split_id": "D8-RHINO-SPLITB-9715",
+  "test": "extra::FamCensusFortyThreeMinorGridLines",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the Minor grid lines every setting (number of grid divisions between major lines) as the entry grid.minor of its settings model: a whole number from 1 to 100, default 5; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo; closed form: a span of c major cells has c times d plus 1 grid lines for d minor lines per major cell, and the lines whose index is a multiple of d are the major lines.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for grid.minor 6 accepted and 13 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts; effect table grid",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+   },
+   {
+    "id": "c3",
+    "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+   },
+   {
+    "id": "c5",
+    "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+   },
+   {
+    "id": "c6",
+    "text": "the line count and the major and minor lines of spans of 1, 3 and 6 major cells for 1, 4, 5 and 10 divisions"
+   }
+  ],
+  "rest": "whether the reference application stores, names, ranges and defaults this setting the same way; its settings page, its effect in the running application, its command-line option and the exact message wording",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeMinorGridLines in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9715."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0042",
+  "split_id": "D8-RHINO-SPLITB-9716",
+  "test": "extra::FamCensusFortyThreeGridAxes",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the Show grid axes setting (show X and Y axis lines) as the entry grid.axes of its settings model: the word on or the word off, default on; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for grid.axes 2 accepted and 9 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+   },
+   {
+    "id": "c3",
+    "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+   },
+   {
+    "id": "c5",
+    "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+   }
+  ],
+  "rest": "whether the reference application stores, names, ranges and defaults this setting the same way; its settings page, its effect in the running application, its command-line option and the exact message wording",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeGridAxes in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9716."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0046",
+  "split_id": "D8-RHINO-SPLITB-9717",
+  "test": "extra::FamCensusFortyThreeMeshMinimumEdge",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the Mesh minimum edge length setting (shortest allowed mesh edge) as the entry mesh.min-edge of its settings model: a decimal number from 0 to 1000, default 0.0001; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for mesh.min-edge 11 accepted and 16 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+   },
+   {
+    "id": "c3",
+    "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+   },
+   {
+    "id": "c5",
+    "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+   }
+  ],
+  "rest": "whether the reference application stores, names, ranges and defaults this setting the same way; its settings page, its effect in the running application, its command-line option and the exact message wording",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeMeshMinimumEdge in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9717."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0052",
+  "split_id": "D8-RHINO-SPLITB-9718",
+  "test": "extra::FamCensusFortyThreeDimTextHeight",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the Dimension text height setting (height of annotation text) as the entry dim.text-height of its settings model: a decimal number above 0 to 1000, default 1; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for dim.text-height 8 accepted and 17 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+   },
+   {
+    "id": "c3",
+    "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+   },
+   {
+    "id": "c5",
+    "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+   }
+  ],
+  "rest": "whether the reference application stores, names, ranges and defaults this setting the same way; its settings page, its effect in the running application, its command-line option and the exact message wording",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeDimTextHeight in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9718."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0053",
+  "split_id": "D8-RHINO-SPLITB-9719",
+  "test": "extra::FamCensusFortyThreeDimArrowSize",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the Dimension arrow size setting (size of dimension arrow heads) as the entry dim.arrow-size of its settings model: a decimal number above 0 to 1000, default 1; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for dim.arrow-size 8 accepted and 17 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+   },
+   {
+    "id": "c3",
+    "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+   },
+   {
+    "id": "c5",
+    "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+   }
+  ],
+  "rest": "whether the reference application stores, names, ranges and defaults this setting the same way; its settings page, its effect in the running application, its command-line option and the exact message wording",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeDimArrowSize in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9719."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0055",
+  "split_id": "D8-RHINO-SPLITB-9720",
+  "test": "extra::FamCensusFortyThreeDimExtensionLength",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the Dimension extension line extension setting (how far witness lines pass the dimension line) as the entry dim.ext-extension of its settings model: a decimal number from 0 to 1000, default 0.125; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for dim.ext-extension 11 accepted and 16 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+   },
+   {
+    "id": "c3",
+    "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+   },
+   {
+    "id": "c5",
+    "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+   }
+  ],
+  "rest": "whether the reference application stores, names, ranges and defaults this setting the same way; its settings page, its effect in the running application, its command-line option and the exact message wording",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeDimExtensionLength in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9720."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0056",
+  "split_id": "D8-RHINO-SPLITB-9721",
+  "test": "extra::FamCensusFortyThreeDimExtensionOffset",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the Dimension extension line offset setting (gap between object and witness line) as the entry dim.ext-offset of its settings model: a decimal number from 0 to 1000, default 0.0625; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for dim.ext-offset 11 accepted and 16 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+   },
+   {
+    "id": "c3",
+    "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+   },
+   {
+    "id": "c5",
+    "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+   }
+  ],
+  "rest": "whether the reference application stores, names, ranges and defaults this setting the same way; its settings page, its effect in the running application, its command-line option and the exact message wording",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeDimExtensionOffset in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9721."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0057",
+  "split_id": "D8-RHINO-SPLITB-9722",
+  "test": "extra::FamCensusFortyThreeDimBaselineSpacing",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the Dimension baseline spacing setting (spacing between stacked baseline dimensions) as the entry dim.baseline-spacing of its settings model: a decimal number above 0 to 1000, default 3; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for dim.baseline-spacing 8 accepted and 17 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+   },
+   {
+    "id": "c3",
+    "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+   },
+   {
+    "id": "c5",
+    "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+   }
+  ],
+  "rest": "whether the reference application stores, names, ranges and defaults this setting the same way; its settings page, its effect in the running application, its command-line option and the exact message wording",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeDimBaselineSpacing in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9722."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0058",
+  "split_id": "D8-RHINO-SPLITB-9723",
+  "test": "extra::FamCensusFortyThreeDimTextAlignment",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the Dimension text alignment setting (text above in line or horizontal) as the entry dim.text-align of its settings model: one of the words above-line, in-line, horizontal, default above-line; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for dim.text-align 3 accepted and 8 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+   },
+   {
+    "id": "c3",
+    "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+   },
+   {
+    "id": "c5",
+    "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+   }
+  ],
+  "rest": "whether the reference application stores, names, ranges and defaults this setting the same way; its settings page, its effect in the running application, its command-line option and the exact message wording",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeDimTextAlignment in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9723."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0063",
+  "split_id": "D8-RHINO-SPLITB-9724",
+  "test": "extra::FamCensusFortyThreeDimTolerance",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the Dimension tolerance setting (plus minus tolerance display) as the entry dim.tolerance of its settings model: one of the words none, symmetric, deviation, limits, default none; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for dim.tolerance 4 accepted and 8 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+   },
+   {
+    "id": "c3",
+    "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+   },
+   {
+    "id": "c5",
+    "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+   }
+  ],
+  "rest": "whether the reference application stores, names, ranges and defaults this setting the same way; its settings page, its effect in the running application, its command-line option and the exact message wording",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeDimTolerance in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9724."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0065",
+  "split_id": "D8-RHINO-SPLITB-9725",
+  "test": "extra::FamCensusFortyThreeDimTextMask",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the Dimension text mask setting (background rectangle behind text) as the entry dim.mask of its settings model: the word on or the word off, default off; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for dim.mask 2 accepted and 9 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+   },
+   {
+    "id": "c3",
+    "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+   },
+   {
+    "id": "c5",
+    "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+   }
+  ],
+  "rest": "whether the reference application stores, names, ranges and defaults this setting the same way; its settings page, its effect in the running application, its command-line option and the exact message wording",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeDimTextMask in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9725."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0066",
+  "split_id": "D8-RHINO-SPLITB-9726",
+  "test": "extra::FamCensusFortyThreeDimFont",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the Dimension font setting (font of dimension text) as the entry dim.font of its settings model: 1 to 64 printable ASCII characters, default Sans; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for dim.font 7 accepted and 8 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+   },
+   {
+    "id": "c3",
+    "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+   },
+   {
+    "id": "c5",
+    "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+   }
+  ],
+  "rest": "whether the reference application stores, names, ranges and defaults this setting the same way; its settings page, its effect in the running application, its command-line option and the exact message wording",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeDimFont in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9726."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0067",
+  "split_id": "D8-RHINO-SPLITB-9727",
+  "test": "extra::FamCensusFortyThreeDimTextColor",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the Dimension text color setting (colour of text) as the entry dim.text-color of its settings model: three whole numbers from 0 to 255 written r,g,b, default 0,0,0; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for dim.text-color 7 accepted and 14 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+   },
+   {
+    "id": "c3",
+    "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+   },
+   {
+    "id": "c5",
+    "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+   }
+  ],
+  "rest": "whether the reference application stores, names, ranges and defaults this setting the same way; its settings page, its effect in the running application, its command-line option and the exact message wording",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeDimTextColor in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9727."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0070",
+  "split_id": "D8-RHINO-SPLITB-9728",
+  "test": "extra::FamCensusFortyThreeDimMaskOffset",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the Text mask offset setting (border around text mask) as the entry dim.mask-offset of its settings model: a decimal number from 0 to 1000, default 0.25; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for dim.mask-offset 11 accepted and 16 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+   },
+   {
+    "id": "c3",
+    "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+   },
+   {
+    "id": "c5",
+    "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+   }
+  ],
+  "rest": "whether the reference application stores, names, ranges and defaults this setting the same way; its settings page, its effect in the running application, its command-line option and the exact message wording",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeDimMaskOffset in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9728."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0071",
+  "split_id": "D8-RHINO-SPLITB-9729",
+  "test": "extra::FamCensusFortyThreeHatchRotation",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the Hatch rotation setting (angle of hatch pattern) as the entry hatch.rotation of its settings model: a decimal number from 0 and below 360, default 0; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo; closed form: the hatch direction is (cos a, sin a) for the angle a in degrees.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for hatch.rotation 10 accepted and 17 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts; effect table hatchrot",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+   },
+   {
+    "id": "c3",
+    "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+   },
+   {
+    "id": "c5",
+    "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+   },
+   {
+    "id": "c6",
+    "text": "the direction vector (cos a, sin a) of the stored angle for the angles of the table"
+   }
+  ],
+  "rest": "whether the reference application stores, names, ranges and defaults this setting the same way; its settings page, its effect in the running application, its command-line option and the exact message wording",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeHatchRotation in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9729."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0072",
+  "split_id": "D8-RHINO-SPLITB-9730",
+  "test": "extra::FamCensusFortyThreeLinetypeSegments",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the Linetype segments setting (dash and gap lengths) as the entry linetype.segments of its settings model: an even count of 2 to 16 lengths, each above 0 to 1000000, default 4,2; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo; closed form: the length of one pattern repeat is the sum of its segments.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for linetype.segments 8 accepted and 13 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts; effect table pattern",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+   },
+   {
+    "id": "c3",
+    "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+   },
+   {
+    "id": "c5",
+    "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+   },
+   {
+    "id": "c6",
+    "text": "the repeat length of six dash lists, summed exactly"
+   }
+  ],
+  "rest": "whether the reference application stores, names, ranges and defaults this setting the same way; its settings page, its effect in the running application, its command-line option and the exact message wording",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeLinetypeSegments in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9730."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0073",
+  "split_id": "D8-RHINO-SPLITB-9731",
+  "test": "extra::FamCensusFortyThreeRenderResolution",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the Render resolution setting (width and height of render) as the entry render.resolution of its settings model: two whole numbers written w,h, each from 1 to 16384, default 1920,1080; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo; closed form: the pixel count is width times height.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for render.resolution 7 accepted and 13 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts; effect table pixels",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+   },
+   {
+    "id": "c3",
+    "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+   },
+   {
+    "id": "c5",
+    "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+   },
+   {
+    "id": "c6",
+    "text": "the pixel count of six resolutions including both edges 1 and 16384"
+   }
+  ],
+  "rest": "whether the reference application stores, names, ranges and defaults this setting the same way; its settings page, its effect in the running application, its command-line option and the exact message wording",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeRenderResolution in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9731."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0076",
+  "split_id": "D8-RHINO-SPLITB-9732",
+  "test": "extra::FamCensusFortyThreeRenderExposure",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the Render exposure setting (image exposure) as the entry render.exposure of its settings model: a decimal number from -10 to 10, default 0; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo; closed form: the exposure scale is 2 to the power of the stops.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for render.exposure 11 accepted and 16 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts; effect table exposure",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+   },
+   {
+    "id": "c3",
+    "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+   },
+   {
+    "id": "c5",
+    "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+   },
+   {
+    "id": "c6",
+    "text": "the factor 2^stops for the stops of the table including both range edges"
+   }
+  ],
+  "rest": "whether the reference application stores, names, ranges and defaults this setting the same way; its settings page, its effect in the running application, its command-line option and the exact message wording",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeRenderExposure in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9732."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0077",
+  "split_id": "D8-RHINO-SPLITB-9733",
+  "test": "extra::FamCensusFortyThreeRenderGamma",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the Render gamma setting (gamma setting) as the entry render.gamma of its settings model: a decimal number above 0 to 10, default 2.2; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo; closed form: encoding a linear value v gives v to the power 1/gamma.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for render.gamma 8 accepted and 17 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts; effect table gamma",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+   },
+   {
+    "id": "c3",
+    "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+   },
+   {
+    "id": "c5",
+    "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+   },
+   {
+    "id": "c6",
+    "text": "v^(1/gamma) for the gammas and linear values of the table"
+   }
+  ],
+  "rest": "whether the reference application stores, names, ranges and defaults this setting the same way; its settings page, its effect in the running application, its command-line option and the exact message wording",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeRenderGamma in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9733."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0405",
+  "split_id": "D8-RHINO-SPLITB-9734",
+  "test": "extra::FamCensusFortyThreeBackfaceDisplay",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the Display attribute Backface display setting (how back faces are drawn) as the entry display.backface of its settings model: one of the words show, hide, wireframe, tinted, default show; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for display.backface 4 accepted and 8 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+   },
+   {
+    "id": "c3",
+    "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+   },
+   {
+    "id": "c5",
+    "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+   }
+  ],
+  "rest": "whether the reference application stores, names, ranges and defaults this setting the same way; its settings page, its effect in the running application, its command-line option and the exact message wording",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeBackfaceDisplay in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9734."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0421",
+  "split_id": "D8-RHINO-SPLITB-9735",
+  "test": "extra::FamCensusFortyThreeCameraLocation",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the Viewport Properties camera location setting (position of camera) as the entry camera.location of its settings model: three decimal numbers x,y,z, each from -1000000000 to 1000000000, default 0,0,10; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo; closed form: the viewing distance is the distance between the camera location and target points.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for camera.location 7 accepted and 10 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts; effect table camera",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+   },
+   {
+    "id": "c3",
+    "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+   },
+   {
+    "id": "c5",
+    "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+   },
+   {
+    "id": "c6",
+    "text": "the distance of five location and target pairs, including equal points and points 2e9 apart"
+   }
+  ],
+  "rest": "whether the reference application stores, names, ranges and defaults this setting the same way; its settings page, its effect in the running application, its command-line option and the exact message wording",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeCameraLocation in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9735."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0422",
+  "split_id": "D8-RHINO-SPLITB-9736",
+  "test": "extra::FamCensusFortyThreeCameraTarget",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the Viewport Properties target location setting (target point of camera) as the entry camera.target of its settings model: three decimal numbers x,y,z, each from -1000000000 to 1000000000, default 0,0,0; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo; closed form: the viewing distance is the distance between the camera location and target points.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for camera.target 7 accepted and 10 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts; effect table camera",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+   },
+   {
+    "id": "c3",
+    "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+   },
+   {
+    "id": "c5",
+    "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+   },
+   {
+    "id": "c6",
+    "text": "the distance of five location and target pairs, including equal points and points 2e9 apart"
+   }
+  ],
+  "rest": "whether the reference application stores, names, ranges and defaults this setting the same way; its settings page, its effect in the running application, its command-line option and the exact message wording",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeCameraTarget in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9736."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0442",
+  "split_id": "D8-RHINO-SPLITB-9737",
+  "test": "extra::FamCensusFortyThreeOffsetCornerStyle",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the Offset (corner style) setting (sharp round smooth or chamfer corners on offsets) as the entry offset.corner of its settings model: one of the words sharp, round, smooth, chamfer, default sharp; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for offset.corner 4 accepted and 8 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+   },
+   {
+    "id": "c3",
+    "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+   },
+   {
+    "id": "c5",
+    "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+   }
+  ],
+  "rest": "whether the reference application stores, names, ranges and defaults this setting the same way; its settings page, its effect in the running application, its command-line option and the exact message wording",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeOffsetCornerStyle in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9737."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0468",
+  "split_id": "D8-RHINO-SPLITB-9738",
+  "test": "extra::FamCensusFortyThreeExtrudeTaperAngle",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the Extrude (taper angle) setting (taper angle for extrusion) as the entry extrude.taper of its settings model: a decimal number above -90 and below 90, default 0; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo; closed form: the sideways offset of a taper over a height h is h times tan of the angle.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for extrude.taper 9 accepted and 18 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts; effect table taper",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+   },
+   {
+    "id": "c3",
+    "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+   },
+   {
+    "id": "c5",
+    "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+   },
+   {
+    "id": "c6",
+    "text": "h tan(angle) for the angles and heights of the table"
+   }
+  ],
+  "rest": "whether the reference application stores, names, ranges and defaults this setting the same way; its settings page, its effect in the running application, its command-line option and the exact message wording",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeExtrudeTaperAngle in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9738."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0550",
+  "split_id": "D8-RHINO-SPLITB-9739",
+  "test": "extra::FamCensusFortyThreeDistanceDecimal",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the word decimal as a declared value of its distance.display entry (show lengths as decimal numbers): the word is accepted from another start value and stored as given, the saved settings text holds the line distance.display=decimal and reloads to it, undo restores the start word and redo returns the word, and its near misses (other letter case, a space before or after, a shortened or extended spelling) are refused with a message that names the entry and leave the stored word unchanged; closed form: a length in inches is written by the display mode and precision settings: decimal with that many places, fractional to the nearest 1/2^precision inch with the fraction reduced, or feet and inches.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): the word decimal of distance.display, 7 near misses, a save and reload, an undo and redo script; the 65 distance cases of its mode",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry is declared with these words and default and the word is accepted from a different start word and stored as given"
+   },
+   {
+    "id": "c2",
+    "text": "the saved text holds the line key=word and reloading it gives the word and the same whole text"
+   },
+   {
+    "id": "c3",
+    "text": "undo restores the start word, redo returns the word, and then nothing is left to redo"
+   },
+   {
+    "id": "c4",
+    "text": "near misses of the word are refused with a message that starts with the entry name and change neither the value nor the history"
+   },
+   {
+    "id": "c5",
+    "text": "a length in inches is written in the three display modes at precisions 0, 2, 4 and 8 (round half away from zero for fractions, carry into feet, sign only when the rounded value is not zero), and an unknown mode or a precision outside 0 to 8 gives no text (only the cases of this mode)"
+   }
+  ],
+  "rest": "whether the reference application offers, names and draws this choice the same way (show lengths as decimal numbers); its effect in the running application, its dialog and its command-line form",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeDistanceDecimal in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9739."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0551",
+  "split_id": "D8-RHINO-SPLITB-9740",
+  "test": "extra::FamCensusFortyThreeDistanceFractional",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the word fractional as a declared value of its distance.display entry (show lengths as fractions): the word is accepted from another start value and stored as given, the saved settings text holds the line distance.display=fractional and reloads to it, undo restores the start word and redo returns the word, and its near misses (other letter case, a space before or after, a shortened or extended spelling) are refused with a message that names the entry and leave the stored word unchanged; closed form: a length in inches is written by the display mode and precision settings: decimal with that many places, fractional to the nearest 1/2^precision inch with the fraction reduced, or feet and inches.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): the word fractional of distance.display, 7 near misses, a save and reload, an undo and redo script; the 65 distance cases of its mode",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry is declared with these words and default and the word is accepted from a different start word and stored as given"
+   },
+   {
+    "id": "c2",
+    "text": "the saved text holds the line key=word and reloading it gives the word and the same whole text"
+   },
+   {
+    "id": "c3",
+    "text": "undo restores the start word, redo returns the word, and then nothing is left to redo"
+   },
+   {
+    "id": "c4",
+    "text": "near misses of the word are refused with a message that starts with the entry name and change neither the value nor the history"
+   },
+   {
+    "id": "c5",
+    "text": "a length in inches is written in the three display modes at precisions 0, 2, 4 and 8 (round half away from zero for fractions, carry into feet, sign only when the rounded value is not zero), and an unknown mode or a precision outside 0 to 8 gives no text (only the cases of this mode)"
+   }
+  ],
+  "rest": "whether the reference application offers, names and draws this choice the same way (show lengths as fractions); its effect in the running application, its dialog and its command-line form",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeDistanceFractional in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9740."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0552",
+  "split_id": "D8-RHINO-SPLITB-9741",
+  "test": "extra::FamCensusFortyThreeDistanceFeetInches",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the word feet-inches as a declared value of its distance.display entry (show lengths as feet plus inches): the word is accepted from another start value and stored as given, the saved settings text holds the line distance.display=feet-inches and reloads to it, undo restores the start word and redo returns the word, and its near misses (other letter case, a space before or after, a shortened or extended spelling) are refused with a message that names the entry and leave the stored word unchanged; closed form: a length in inches is written by the display mode and precision settings: decimal with that many places, fractional to the nearest 1/2^precision inch with the fraction reduced, or feet and inches.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): the word feet-inches of distance.display, 7 near misses, a save and reload, an undo and redo script; the 65 distance cases of its mode",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry is declared with these words and default and the word is accepted from a different start word and stored as given"
+   },
+   {
+    "id": "c2",
+    "text": "the saved text holds the line key=word and reloading it gives the word and the same whole text"
+   },
+   {
+    "id": "c3",
+    "text": "undo restores the start word, redo returns the word, and then nothing is left to redo"
+   },
+   {
+    "id": "c4",
+    "text": "near misses of the word are refused with a message that starts with the entry name and change neither the value nor the history"
+   },
+   {
+    "id": "c5",
+    "text": "a length in inches is written in the three display modes at precisions 0, 2, 4 and 8 (round half away from zero for fractions, carry into feet, sign only when the rounded value is not zero), and an unknown mode or a precision outside 0 to 8 gives no text (only the cases of this mode)"
+   }
+  ],
+  "rest": "whether the reference application offers, names and draws this choice the same way (show lengths as feet plus inches); its effect in the running application, its dialog and its command-line form",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeDistanceFeetInches in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9741."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0444",
+  "split_id": "D8-RHINO-SPLITB-9742",
+  "test": "extra::FamCensusFortyThreeLoftNormal",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the word normal as a declared value of its loft.style entry (loft with moderately smooth section transitions): the word is accepted from another start value and stored as given, the saved settings text holds the line loft.style=normal and reloads to it, undo restores the start word and redo returns the word, and its near misses (other letter case, a space before or after, a shortened or extended spelling) are refused with a message that names the entry and leave the stored word unchanged.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): the word normal of loft.style, 7 near misses, a save and reload, an undo and redo script",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry is declared with these words and default and the word is accepted from a different start word and stored as given"
+   },
+   {
+    "id": "c2",
+    "text": "the saved text holds the line key=word and reloading it gives the word and the same whole text"
+   },
+   {
+    "id": "c3",
+    "text": "undo restores the start word, redo returns the word, and then nothing is left to redo"
+   },
+   {
+    "id": "c4",
+    "text": "near misses of the word are refused with a message that starts with the entry name and change neither the value nor the history"
+   }
+  ],
+  "rest": "whether the reference application offers, names and draws this choice the same way (loft with moderately smooth section transitions); its effect in the running application, its dialog and its command-line form",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeLoftNormal in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9742."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0445",
+  "split_id": "D8-RHINO-SPLITB-9743",
+  "test": "extra::FamCensusFortyThreeLoftLoose",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the word loose as a declared value of its loft.style entry (loft with a loose control point surface): the word is accepted from another start value and stored as given, the saved settings text holds the line loft.style=loose and reloads to it, undo restores the start word and redo returns the word, and its near misses (other letter case, a space before or after, a shortened or extended spelling) are refused with a message that names the entry and leave the stored word unchanged.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): the word loose of loft.style, 7 near misses, a save and reload, an undo and redo script",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry is declared with these words and default and the word is accepted from a different start word and stored as given"
+   },
+   {
+    "id": "c2",
+    "text": "the saved text holds the line key=word and reloading it gives the word and the same whole text"
+   },
+   {
+    "id": "c3",
+    "text": "undo restores the start word, redo returns the word, and then nothing is left to redo"
+   },
+   {
+    "id": "c4",
+    "text": "near misses of the word are refused with a message that starts with the entry name and change neither the value nor the history"
+   }
+  ],
+  "rest": "whether the reference application offers, names and draws this choice the same way (loft with a loose control point surface); its effect in the running application, its dialog and its command-line form",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeLoftLoose in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9743."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0446",
+  "split_id": "D8-RHINO-SPLITB-9744",
+  "test": "extra::FamCensusFortyThreeLoftTight",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the word tight as a declared value of its loft.style entry (loft that tightly follows section curves): the word is accepted from another start value and stored as given, the saved settings text holds the line loft.style=tight and reloads to it, undo restores the start word and redo returns the word, and its near misses (other letter case, a space before or after, a shortened or extended spelling) are refused with a message that names the entry and leave the stored word unchanged.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): the word tight of loft.style, 7 near misses, a save and reload, an undo and redo script",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry is declared with these words and default and the word is accepted from a different start word and stored as given"
+   },
+   {
+    "id": "c2",
+    "text": "the saved text holds the line key=word and reloading it gives the word and the same whole text"
+   },
+   {
+    "id": "c3",
+    "text": "undo restores the start word, redo returns the word, and then nothing is left to redo"
+   },
+   {
+    "id": "c4",
+    "text": "near misses of the word are refused with a message that starts with the entry name and change neither the value nor the history"
+   }
+  ],
+  "rest": "whether the reference application offers, names and draws this choice the same way (loft that tightly follows section curves); its effect in the running application, its dialog and its command-line form",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeLoftTight in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9744."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0447",
+  "split_id": "D8-RHINO-SPLITB-9745",
+  "test": "extra::FamCensusFortyThreeLoftStraight",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the word straight as a declared value of its loft.style entry (loft with ruled segments between curves): the word is accepted from another start value and stored as given, the saved settings text holds the line loft.style=straight and reloads to it, undo restores the start word and redo returns the word, and its near misses (other letter case, a space before or after, a shortened or extended spelling) are refused with a message that names the entry and leave the stored word unchanged.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): the word straight of loft.style, 7 near misses, a save and reload, an undo and redo script",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry is declared with these words and default and the word is accepted from a different start word and stored as given"
+   },
+   {
+    "id": "c2",
+    "text": "the saved text holds the line key=word and reloading it gives the word and the same whole text"
+   },
+   {
+    "id": "c3",
+    "text": "undo restores the start word, redo returns the word, and then nothing is left to redo"
+   },
+   {
+    "id": "c4",
+    "text": "near misses of the word are refused with a message that starts with the entry name and change neither the value nor the history"
+   }
+  ],
+  "rest": "whether the reference application offers, names and draws this choice the same way (loft with ruled segments between curves); its effect in the running application, its dialog and its command-line form",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeLoftStraight in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9745."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0448",
+  "split_id": "D8-RHINO-SPLITB-9746",
+  "test": "extra::FamCensusFortyThreeLoftDevelopable",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the word developable as a declared value of its loft.style entry (loft that can be unrolled): the word is accepted from another start value and stored as given, the saved settings text holds the line loft.style=developable and reloads to it, undo restores the start word and redo returns the word, and its near misses (other letter case, a space before or after, a shortened or extended spelling) are refused with a message that names the entry and leave the stored word unchanged.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): the word developable of loft.style, 7 near misses, a save and reload, an undo and redo script",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry is declared with these words and default and the word is accepted from a different start word and stored as given"
+   },
+   {
+    "id": "c2",
+    "text": "the saved text holds the line key=word and reloading it gives the word and the same whole text"
+   },
+   {
+    "id": "c3",
+    "text": "undo restores the start word, redo returns the word, and then nothing is left to redo"
+   },
+   {
+    "id": "c4",
+    "text": "near misses of the word are refused with a message that starts with the entry name and change neither the value nor the history"
+   }
+  ],
+  "rest": "whether the reference application offers, names and draws this choice the same way (loft that can be unrolled); its effect in the running application, its dialog and its command-line form",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeLoftDevelopable in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9746."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0449",
+  "split_id": "D8-RHINO-SPLITB-9747",
+  "test": "extra::FamCensusFortyThreeLoftUniform",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the word uniform as a declared value of its loft.style entry (loft with uniform knots): the word is accepted from another start value and stored as given, the saved settings text holds the line loft.style=uniform and reloads to it, undo restores the start word and redo returns the word, and its near misses (other letter case, a space before or after, a shortened or extended spelling) are refused with a message that names the entry and leave the stored word unchanged.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): the word uniform of loft.style, 7 near misses, a save and reload, an undo and redo script",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry is declared with these words and default and the word is accepted from a different start word and stored as given"
+   },
+   {
+    "id": "c2",
+    "text": "the saved text holds the line key=word and reloading it gives the word and the same whole text"
+   },
+   {
+    "id": "c3",
+    "text": "undo restores the start word, redo returns the word, and then nothing is left to redo"
+   },
+   {
+    "id": "c4",
+    "text": "near misses of the word are refused with a message that starts with the entry name and change neither the value nor the history"
+   }
+  ],
+  "rest": "whether the reference application offers, names and draws this choice the same way (loft with uniform knots); its effect in the running application, its dialog and its command-line form",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeLoftUniform in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9747."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0553",
+  "split_id": "D8-RHINO-SPLITB-9748",
+  "test": "extra::FamCensusFortyThreeHatchSolid",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the word solid as a declared value of its hatch.pattern entry (fill hatch with a solid colour): the word is accepted from another start value and stored as given, the saved settings text holds the line hatch.pattern=solid and reloads to it, undo restores the start word and redo returns the word, and its near misses (other letter case, a space before or after, a shortened or extended spelling) are refused with a message that names the entry and leave the stored word unchanged.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): the word solid of hatch.pattern, 7 near misses, a save and reload, an undo and redo script",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry is declared with these words and default and the word is accepted from a different start word and stored as given"
+   },
+   {
+    "id": "c2",
+    "text": "the saved text holds the line key=word and reloading it gives the word and the same whole text"
+   },
+   {
+    "id": "c3",
+    "text": "undo restores the start word, redo returns the word, and then nothing is left to redo"
+   },
+   {
+    "id": "c4",
+    "text": "near misses of the word are refused with a message that starts with the entry name and change neither the value nor the history"
+   }
+  ],
+  "rest": "whether the reference application offers, names and draws this choice the same way (fill hatch with a solid colour); its effect in the running application, its dialog and its command-line form",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeHatchSolid in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9748."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0554",
+  "split_id": "D8-RHINO-SPLITB-9749",
+  "test": "extra::FamCensusFortyThreeHatchHatch1",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the word hatch1 as a declared value of its hatch.pattern entry (default line hatch pattern): the word is accepted from another start value and stored as given, the saved settings text holds the line hatch.pattern=hatch1 and reloads to it, undo restores the start word and redo returns the word, and its near misses (other letter case, a space before or after, a shortened or extended spelling) are refused with a message that names the entry and leave the stored word unchanged.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): the word hatch1 of hatch.pattern, 7 near misses, a save and reload, an undo and redo script",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry is declared with these words and default and the word is accepted from a different start word and stored as given"
+   },
+   {
+    "id": "c2",
+    "text": "the saved text holds the line key=word and reloading it gives the word and the same whole text"
+   },
+   {
+    "id": "c3",
+    "text": "undo restores the start word, redo returns the word, and then nothing is left to redo"
+   },
+   {
+    "id": "c4",
+    "text": "near misses of the word are refused with a message that starts with the entry name and change neither the value nor the history"
+   }
+  ],
+  "rest": "whether the reference application offers, names and draws this choice the same way (default line hatch pattern); its effect in the running application, its dialog and its command-line form",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeHatchHatch1 in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9749."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0555",
+  "split_id": "D8-RHINO-SPLITB-9750",
+  "test": "extra::FamCensusFortyThreeHatchHatch2",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the word hatch2 as a declared value of its hatch.pattern entry (default line hatch pattern with different spacing): the word is accepted from another start value and stored as given, the saved settings text holds the line hatch.pattern=hatch2 and reloads to it, undo restores the start word and redo returns the word, and its near misses (other letter case, a space before or after, a shortened or extended spelling) are refused with a message that names the entry and leave the stored word unchanged.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): the word hatch2 of hatch.pattern, 7 near misses, a save and reload, an undo and redo script",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry is declared with these words and default and the word is accepted from a different start word and stored as given"
+   },
+   {
+    "id": "c2",
+    "text": "the saved text holds the line key=word and reloading it gives the word and the same whole text"
+   },
+   {
+    "id": "c3",
+    "text": "undo restores the start word, redo returns the word, and then nothing is left to redo"
+   },
+   {
+    "id": "c4",
+    "text": "near misses of the word are refused with a message that starts with the entry name and change neither the value nor the history"
+   }
+  ],
+  "rest": "whether the reference application offers, names and draws this choice the same way (default line hatch pattern with different spacing); its effect in the running application, its dialog and its command-line form",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeHatchHatch2 in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9750."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0556",
+  "split_id": "D8-RHINO-SPLITB-9751",
+  "test": "extra::FamCensusFortyThreeHatchHatch3",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the word hatch3 as a declared value of its hatch.pattern entry (default line hatch pattern at another angle): the word is accepted from another start value and stored as given, the saved settings text holds the line hatch.pattern=hatch3 and reloads to it, undo restores the start word and redo returns the word, and its near misses (other letter case, a space before or after, a shortened or extended spelling) are refused with a message that names the entry and leave the stored word unchanged.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): the word hatch3 of hatch.pattern, 7 near misses, a save and reload, an undo and redo script",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry is declared with these words and default and the word is accepted from a different start word and stored as given"
+   },
+   {
+    "id": "c2",
+    "text": "the saved text holds the line key=word and reloading it gives the word and the same whole text"
+   },
+   {
+    "id": "c3",
+    "text": "undo restores the start word, redo returns the word, and then nothing is left to redo"
+   },
+   {
+    "id": "c4",
+    "text": "near misses of the word are refused with a message that starts with the entry name and change neither the value nor the history"
+   }
+  ],
+  "rest": "whether the reference application offers, names and draws this choice the same way (default line hatch pattern at another angle); its effect in the running application, its dialog and its command-line form",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeHatchHatch3 in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9751."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0557",
+  "split_id": "D8-RHINO-SPLITB-9752",
+  "test": "extra::FamCensusFortyThreeHatchDash",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the word dash as a declared value of its hatch.pattern entry (default dashed line hatch): the word is accepted from another start value and stored as given, the saved settings text holds the line hatch.pattern=dash and reloads to it, undo restores the start word and redo returns the word, and its near misses (other letter case, a space before or after, a shortened or extended spelling) are refused with a message that names the entry and leave the stored word unchanged.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): the word dash of hatch.pattern, 7 near misses, a save and reload, an undo and redo script",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry is declared with these words and default and the word is accepted from a different start word and stored as given"
+   },
+   {
+    "id": "c2",
+    "text": "the saved text holds the line key=word and reloading it gives the word and the same whole text"
+   },
+   {
+    "id": "c3",
+    "text": "undo restores the start word, redo returns the word, and then nothing is left to redo"
+   },
+   {
+    "id": "c4",
+    "text": "near misses of the word are refused with a message that starts with the entry name and change neither the value nor the history"
+   }
+  ],
+  "rest": "whether the reference application offers, names and draws this choice the same way (default dashed line hatch); its effect in the running application, its dialog and its command-line form",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeHatchDash in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9752."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0558",
+  "split_id": "D8-RHINO-SPLITB-9753",
+  "test": "extra::FamCensusFortyThreeHatchGrid",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the word grid as a declared value of its hatch.pattern entry (default square grid hatch): the word is accepted from another start value and stored as given, the saved settings text holds the line hatch.pattern=grid and reloads to it, undo restores the start word and redo returns the word, and its near misses (other letter case, a space before or after, a shortened or extended spelling) are refused with a message that names the entry and leave the stored word unchanged.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): the word grid of hatch.pattern, 7 near misses, a save and reload, an undo and redo script",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry is declared with these words and default and the word is accepted from a different start word and stored as given"
+   },
+   {
+    "id": "c2",
+    "text": "the saved text holds the line key=word and reloading it gives the word and the same whole text"
+   },
+   {
+    "id": "c3",
+    "text": "undo restores the start word, redo returns the word, and then nothing is left to redo"
+   },
+   {
+    "id": "c4",
+    "text": "near misses of the word are refused with a message that starts with the entry name and change neither the value nor the history"
+   }
+  ],
+  "rest": "whether the reference application offers, names and draws this choice the same way (default square grid hatch); its effect in the running application, its dialog and its command-line form",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeHatchGrid in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9753."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0559",
+  "split_id": "D8-RHINO-SPLITB-9754",
+  "test": "extra::FamCensusFortyThreeHatchGrid60",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the word grid60 as a declared value of its hatch.pattern entry (default grid hatch at sixty degrees): the word is accepted from another start value and stored as given, the saved settings text holds the line hatch.pattern=grid60 and reloads to it, undo restores the start word and redo returns the word, and its near misses (other letter case, a space before or after, a shortened or extended spelling) are refused with a message that names the entry and leave the stored word unchanged.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): the word grid60 of hatch.pattern, 7 near misses, a save and reload, an undo and redo script",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry is declared with these words and default and the word is accepted from a different start word and stored as given"
+   },
+   {
+    "id": "c2",
+    "text": "the saved text holds the line key=word and reloading it gives the word and the same whole text"
+   },
+   {
+    "id": "c3",
+    "text": "undo restores the start word, redo returns the word, and then nothing is left to redo"
+   },
+   {
+    "id": "c4",
+    "text": "near misses of the word are refused with a message that starts with the entry name and change neither the value nor the history"
+   }
+  ],
+  "rest": "whether the reference application offers, names and draws this choice the same way (default grid hatch at sixty degrees); its effect in the running application, its dialog and its command-line form",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeHatchGrid60 in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9754."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0560",
+  "split_id": "D8-RHINO-SPLITB-9755",
+  "test": "extra::FamCensusFortyThreeHatchPlus",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the word plus as a declared value of its hatch.pattern entry (default plus sign hatch): the word is accepted from another start value and stored as given, the saved settings text holds the line hatch.pattern=plus and reloads to it, undo restores the start word and redo returns the word, and its near misses (other letter case, a space before or after, a shortened or extended spelling) are refused with a message that names the entry and leave the stored word unchanged.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): the word plus of hatch.pattern, 7 near misses, a save and reload, an undo and redo script",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry is declared with these words and default and the word is accepted from a different start word and stored as given"
+   },
+   {
+    "id": "c2",
+    "text": "the saved text holds the line key=word and reloading it gives the word and the same whole text"
+   },
+   {
+    "id": "c3",
+    "text": "undo restores the start word, redo returns the word, and then nothing is left to redo"
+   },
+   {
+    "id": "c4",
+    "text": "near misses of the word are refused with a message that starts with the entry name and change neither the value nor the history"
+   }
+  ],
+  "rest": "whether the reference application offers, names and draws this choice the same way (default plus sign hatch); its effect in the running application, its dialog and its command-line form",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeHatchPlus in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9755."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0561",
+  "split_id": "D8-RHINO-SPLITB-9756",
+  "test": "extra::FamCensusFortyThreeHatchSquares",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the word squares as a declared value of its hatch.pattern entry (default square cell hatch): the word is accepted from another start value and stored as given, the saved settings text holds the line hatch.pattern=squares and reloads to it, undo restores the start word and redo returns the word, and its near misses (other letter case, a space before or after, a shortened or extended spelling) are refused with a message that names the entry and leave the stored word unchanged.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): the word squares of hatch.pattern, 7 near misses, a save and reload, an undo and redo script",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry is declared with these words and default and the word is accepted from a different start word and stored as given"
+   },
+   {
+    "id": "c2",
+    "text": "the saved text holds the line key=word and reloading it gives the word and the same whole text"
+   },
+   {
+    "id": "c3",
+    "text": "undo restores the start word, redo returns the word, and then nothing is left to redo"
+   },
+   {
+    "id": "c4",
+    "text": "near misses of the word are refused with a message that starts with the entry name and change neither the value nor the history"
+   }
+  ],
+  "rest": "whether the reference application offers, names and draws this choice the same way (default square cell hatch); its effect in the running application, its dialog and its command-line form",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeHatchSquares in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9756."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0562",
+  "split_id": "D8-RHINO-SPLITB-9757",
+  "test": "extra::FamCensusFortyThreeArrowSolidTriangle",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the word solid-triangle as a declared value of its dim.arrowhead entry (dimension arrowhead style): the word is accepted from another start value and stored as given, the saved settings text holds the line dim.arrowhead=solid-triangle and reloads to it, undo restores the start word and redo returns the word, and its near misses (other letter case, a space before or after, a shortened or extended spelling) are refused with a message that names the entry and leave the stored word unchanged.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): the word solid-triangle of dim.arrowhead, 7 near misses, a save and reload, an undo and redo script",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry is declared with these words and default and the word is accepted from a different start word and stored as given"
+   },
+   {
+    "id": "c2",
+    "text": "the saved text holds the line key=word and reloading it gives the word and the same whole text"
+   },
+   {
+    "id": "c3",
+    "text": "undo restores the start word, redo returns the word, and then nothing is left to redo"
+   },
+   {
+    "id": "c4",
+    "text": "near misses of the word are refused with a message that starts with the entry name and change neither the value nor the history"
+   }
+  ],
+  "rest": "whether the reference application offers, names and draws this choice the same way (dimension arrowhead style); its effect in the running application, its dialog and its command-line form",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeArrowSolidTriangle in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9757."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0563",
+  "split_id": "D8-RHINO-SPLITB-9758",
+  "test": "extra::FamCensusFortyThreeArrowDot",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the word dot as a declared value of its dim.arrowhead entry (dimension arrowhead style): the word is accepted from another start value and stored as given, the saved settings text holds the line dim.arrowhead=dot and reloads to it, undo restores the start word and redo returns the word, and its near misses (other letter case, a space before or after, a shortened or extended spelling) are refused with a message that names the entry and leave the stored word unchanged.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): the word dot of dim.arrowhead, 7 near misses, a save and reload, an undo and redo script",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry is declared with these words and default and the word is accepted from a different start word and stored as given"
+   },
+   {
+    "id": "c2",
+    "text": "the saved text holds the line key=word and reloading it gives the word and the same whole text"
+   },
+   {
+    "id": "c3",
+    "text": "undo restores the start word, redo returns the word, and then nothing is left to redo"
+   },
+   {
+    "id": "c4",
+    "text": "near misses of the word are refused with a message that starts with the entry name and change neither the value nor the history"
+   }
+  ],
+  "rest": "whether the reference application offers, names and draws this choice the same way (dimension arrowhead style); its effect in the running application, its dialog and its command-line form",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeArrowDot in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9758."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0564",
+  "split_id": "D8-RHINO-SPLITB-9759",
+  "test": "extra::FamCensusFortyThreeArrowTick",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the word tick as a declared value of its dim.arrowhead entry (dimension arrowhead style): the word is accepted from another start value and stored as given, the saved settings text holds the line dim.arrowhead=tick and reloads to it, undo restores the start word and redo returns the word, and its near misses (other letter case, a space before or after, a shortened or extended spelling) are refused with a message that names the entry and leave the stored word unchanged.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): the word tick of dim.arrowhead, 7 near misses, a save and reload, an undo and redo script",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry is declared with these words and default and the word is accepted from a different start word and stored as given"
+   },
+   {
+    "id": "c2",
+    "text": "the saved text holds the line key=word and reloading it gives the word and the same whole text"
+   },
+   {
+    "id": "c3",
+    "text": "undo restores the start word, redo returns the word, and then nothing is left to redo"
+   },
+   {
+    "id": "c4",
+    "text": "near misses of the word are refused with a message that starts with the entry name and change neither the value nor the history"
+   }
+  ],
+  "rest": "whether the reference application offers, names and draws this choice the same way (dimension arrowhead style); its effect in the running application, its dialog and its command-line form",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeArrowTick in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9759."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0565",
+  "split_id": "D8-RHINO-SPLITB-9760",
+  "test": "extra::FamCensusFortyThreeArrowShortTriangle",
+  "program": "rhino",
+  "op": "the typed settings model of option_settings_census43.h",
+  "statement": "Dino 8 keeps the word short-triangle as a declared value of its dim.arrowhead entry (dimension arrowhead style): the word is accepted from another start value and stored as given, the saved settings text holds the line dim.arrowhead=short-triangle and reloads to it, undo restores the start word and redo returns the word, and its near misses (other letter case, a space before or after, a shortened or extended spelling) are refused with a message that names the entry and leave the stored word unchanged.",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): the word short-triangle of dim.arrowhead, 7 near misses, a save and reload, an undo and redo script",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the entry is declared with these words and default and the word is accepted from a different start word and stored as given"
+   },
+   {
+    "id": "c2",
+    "text": "the saved text holds the line key=word and reloading it gives the word and the same whole text"
+   },
+   {
+    "id": "c3",
+    "text": "undo restores the start word, redo returns the word, and then nothing is left to redo"
+   },
+   {
+    "id": "c4",
+    "text": "near misses of the word are refused with a message that starts with the entry name and change neither the value nor the history"
+   }
+  ],
+  "rest": "whether the reference application offers, names and draws this choice the same way (dimension arrowhead style); its effect in the running application, its dialog and its command-line form",
+  "notes": "P2 census43 2026-12-30: test extra::FamCensusFortyThreeArrowShortTriangle in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py (an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, equality with the reference application is the open remainder row D8-RHINO-SPLITB-9760."
+ }
+]
