@@ -1,0 +1,891 @@
+{
+ "batch_id": "p2-rigmath",
+ "branch": "w0-p2-rigmath",
+ "scope_note": "These credits cover closed-form rotation conversion, bone frame and roll, bone editing, pose-chain, pose sliding, key blending, baking and strip placement operations in the kernel's own rig mathematics model (rigmath31), pinned by Python-oracle tables; none claims equality with the reference application's result (that is in the open remainder rows D8-BLENDER-SPLITB-6801 to 6823).",
+ "claim_map": {
+  "source": "dino8-kernel/src/rigmath_sq31.cpp",
+  "functions": {
+   "Pi": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "17-17"
+   },
+   "MinLength": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "18-18"
+   },
+   "PoleLimit": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "19-19"
+   },
+   "GimbalLimit": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "20-20"
+   },
+   "AxisLimit": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "21-21"
+   },
+   "SideLimit": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "22-22"
+   },
+   "ShearLimit": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "23-23"
+   },
+   "AllFinite": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "25-30"
+   },
+   "Finite": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "31-31"
+   },
+   "FiniteArray": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "33-38"
+   },
+   "Finite3": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "39-39"
+   },
+   "FiniteQ": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "40-40"
+   },
+   "Dot": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "42-42"
+   },
+   "Sub": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "43-43"
+   },
+   "Norm": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "44-44"
+   },
+   "QuatMul": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "46-49"
+   },
+   "CanonicalQuat": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "52-58"
+   },
+   "QuatToMatrix": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "60-64"
+   },
+   "OrderAxes": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "67-77"
+   },
+   "AxisQuat": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "79-84"
+   },
+   "EulerToQuat": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "86-93"
+   },
+   "QuatToEuler": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "95-112"
+   },
+   "RotationToQuat": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "114-126"
+   },
+   "ConvertRotation": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "130-149"
+   },
+   "BoneFrame": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "153-179"
+   },
+   "CalculateRoll": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "181-189"
+   },
+   "ClearRoll": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "191-199"
+   },
+   "SubdivideBone": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "201-216"
+   },
+   "SwitchDirection": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "218-225"
+   },
+   "SymmetrizeBone": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "227-234"
+   },
+   "ConnectChild": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "236-244"
+   },
+   "FillBetween": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "246-254"
+   },
+   "AutoSideName": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "256-265"
+   },
+   "CleanChannels": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "271-278"
+   },
+   "Lerp3": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "280-280"
+   },
+   "Slerp": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "283-295"
+   },
+   "Mix": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "297-303"
+   },
+   "Unit01": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "305-308"
+   },
+   "Reference": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "310-314"
+   },
+   "Mul4": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "316-326"
+   },
+   "RestMatrix": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "328-331"
+   },
+   "LocalMatrix": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "333-338"
+   },
+   "InvertAffine": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "340-349"
+   },
+   "ChainBase": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "352-357"
+   },
+   "CheckChain": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "359-364"
+   },
+   "ClearPoseTransforms": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "368-374"
+   },
+   "PoseBreakdown": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "376-376"
+   },
+   "BlendWithRest": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "378-378"
+   },
+   "BlendToNeighbor": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "380-385"
+   },
+   "PushPose": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "387-396"
+   },
+   "RelaxPose": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "398-401"
+   },
+   "PoseMatrix": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "403-408"
+   },
+   "ApplyVisualTransform": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "410-450"
+   },
+   "CheckKeys": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "456-461"
+   },
+   "BlendKeysToNeighbor": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "465-491"
+   },
+   "SmoothKeys": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "493-503"
+   },
+   "BakeKeys": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "505-525"
+   },
+   "PlaceActionStrip": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "529-542"
+   },
+   "TransitionBetween": {
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "544-549"
+   }
+  },
+  "test_file": "dino8-kernel/tests/extra/fam_rigmath_tests.cpp",
+  "gate": "parity/qc/w0_p2_rigmath_gate/rigmath_family.json",
+  "gate_range": "17-549"
+ },
+ "rows": [
+  {
+   "id": "D8-BLENDER-ANIM-0056",
+   "tests": [
+    "extra::FamRigmathConvertRotationMode"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Converting a rotation between modes: a rotation given as a quaternion (w, x, y, z; normalised on input), as Euler angles in one of the six axis orders (the first named axis is rotated about first) or as axis-angle (angle, then axis; a zero axis means no rotation) is converted through the unit quaternion with w not negative (a w of exactly zero keeps its sign) into the requested mode; Euler output has the middle angle within plus or minus a quarter turn and, when its sine is within 1e-9 of plus or minus one, the third angle is set to zero and the first takes the whole rotation; axis-angle output has an angle from 0 to a half turn and, when the vector part is at most 1e-12 long, is the angle 0 about the y axis; a mode outside 0 to 7, a zero quaternion or a value that is not finite is refused"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_rigmath_gate/rigmath_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6801"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-ARMATURE-0005",
+   "tests": [
+    "extra::FamRigmathCalculateRoll"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Recalculating a bone's roll: the roll-0 frame of a bone is the shortest turn taking the y axis to the bone direction (a half turn about z when the direction points straight down, taken when its x and z parts have squared length under 1e-12 and y is negative), the roll turns that frame about the bone direction, and the roll that makes the frame's z axis point along the part of a target vector perpendicular to the bone is returned in radians in the range minus pi to pi; a bone shorter than 1e-9, a target with perpendicular part shorter than 1e-9 or a value that is not finite is refused"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_rigmath_gate/rigmath_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6802"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-ARMATURE-0035",
+   "tests": [
+    "extra::FamRigmathClearRoll"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Clearing bone roll: every selected bone's roll is set to the given angle brought into the range minus pi (excluded) to pi (included), all heads, tails and unselected bones are unchanged; an angle that is not finite is refused"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_rigmath_gate/rigmath_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6803"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-ARMATURE-0047",
+   "tests": [
+    "extra::FamRigmathSubdivideBone"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Subdividing a bone: a bone cut n times becomes n + 1 bones of equal length lying end to end between the original head and tail, in order from head to tail, each keeping the original roll and selection; fewer than one cut or a value that is not finite is refused"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_rigmath_gate/rigmath_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6804"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-ARMATURE-0048",
+   "tests": [
+    "extra::FamRigmathSwitchDirection"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Switching a bone's direction: head and tail exchange places and the roll becomes the roll that makes the new frame's x axis equal the old frame's x axis (so the new z axis is the old one reversed), the selection is kept; a bone shorter than 1e-9 or a value that is not finite is refused"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_rigmath_gate/rigmath_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6805"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-ARMATURE-0049",
+   "tests": [
+    "extra::FamRigmathSymmetrizeBone"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Symmetrizing a bone across the plane x = 0: the head and tail keep y and z and change the sign of x, and the roll becomes the roll that makes the new frame's z axis the mirror image (x sign changed) of the old frame's z axis; the selection is kept; a bone shorter than 1e-9 or a value that is not finite is refused"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_rigmath_gate/rigmath_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6806"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-ARMATURE-0003",
+   "tests": [
+    "extra::FamRigmathAutoSideNamesArmature"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Naming bones by side in armature editing: a bone whose head x is more than 1e-6 gets the suffix .L, one whose head x is less than minus 1e-6 gets .R (a name already ending in .L or .R, with at least one more character before it, loses that ending first), and a bone within 1e-6 of the centre keeps its name unchanged; an empty name or a position that is not finite is refused"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_rigmath_gate/rigmath_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6807"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-POSE-0002",
+   "tests": [
+    "extra::FamRigmathAutoSideNamesPose"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Naming pose bones by side: a bone whose head x is more than 1e-6 gets the suffix .L, one whose head x is less than minus 1e-6 gets .R (a name already ending in .L or .R, with at least one more character before it, loses that ending first), and a bone within 1e-6 of the centre keeps its name unchanged; an empty name or a position that is not finite is refused"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_rigmath_gate/rigmath_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6808"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-ARMATURE-0033",
+   "tests": [
+    "extra::FamRigmathParentSetConnect"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Making a parent with the connected option: the child's head moves to the parent's tail while its tail, roll and selection stay, and without the option the child is unchanged; a connection that would leave the child shorter than 1e-9 or a value that is not finite is refused"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_rigmath_gate/rigmath_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6809"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-ARMATURE-0028",
+   "tests": [
+    "extra::FamRigmathFillBetweenJoints"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Filling between two joints: a new selected bone with roll 0 runs from the first joint (head) to the second (tail); joints closer than 1e-9 or not finite are refused"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_rigmath_gate/rigmath_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6810"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-POSE-0049",
+   "tests": [
+    "extra::FamRigmathClearPoseTransforms"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Clearing pose transforms: every selected pose bone returns to location (0,0,0), quaternion (1,0,0,0) and scale (1,1,1) and unselected bones keep all their values and the order of bones"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_rigmath_gate/rigmath_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6811"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-POSE-0005",
+   "tests": [
+    "extra::FamRigmathPoseBreakdownBlend"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Breaking down a pose between two poses at a factor from 0 to 1: location and scale are interpolated linearly and the rotation quaternion (normalised first) along the shorter great-circle arc, factor 0 giving the first pose and 1 the second; a factor outside 0 to 1, a zero quaternion or a value that is not finite is refused"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_rigmath_gate/rigmath_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6812"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-POSE-0004",
+   "tests": [
+    "extra::FamRigmathBlendWithRestPose"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Blending a pose toward the rest pose at a factor from 0 to 1: location moves linearly to (0,0,0), scale to (1,1,1) and the rotation (normalised first) along the shorter arc to the identity quaternion, factor 0 leaving the pose and 1 giving the rest pose; a factor outside 0 to 1 or an unusable channel value is refused"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_rigmath_gate/rigmath_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6813"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-POSE-0003",
+   "tests": [
+    "extra::FamRigmathBlendToNeighborPose"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Blending a pose toward a neighbouring pose with a factor from minus 1 to 1: a negative factor blends toward the previous pose by its size, a positive one toward the next pose, zero leaves the pose; location and scale are interpolated linearly and the rotation (normalised first) along the shorter arc; a factor outside minus 1 to 1 or an unusable channel value is refused"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_rigmath_gate/rigmath_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6814"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-POSE-0022",
+   "tests": [
+    "extra::FamRigmathPushPoseFromBreakdown"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Pushing a pose away from the breakdown of its neighbours: the breakdown is the interpolation of the previous and next poses at the fraction (current frame - previous frame) / (next frame - previous frame), and the result moves from it through the current pose and on by the factor (0 to 1): location and scale are breakdown + (current - breakdown) * (1 + factor), the rotation continues along the great circle from the breakdown through the current rotation by the same ratio; the current frame must lie from the previous to the next frame inclusive, the previous before the next, and the factor within 0 to 1"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_rigmath_gate/rigmath_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6815"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-POSE-0024",
+   "tests": [
+    "extra::FamRigmathRelaxPoseToBreakdown"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Relaxing a pose toward the breakdown of its neighbours: the breakdown is the interpolation of the previous and next poses at the fraction (current frame - previous frame) / (next frame - previous frame), and the result is the interpolation from the current pose to it by the factor (0 to 1) (linear for location and scale, the shorter arc for the rotation); the current frame must lie from the previous to the next frame inclusive, the previous before the next, and the factor within 0 to 1"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_rigmath_gate/rigmath_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6816"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-POSE-0051",
+   "tests": [
+    "extra::FamRigmathApplyVisualTransform"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Chain evaluation and applying a visual transform: a bone's rest matrix has the bone frame (see D8-BLENDER-ARMATURE-0005) as rotation and the head as translation, its local pose matrix is translation * rotation * scale from its channels, and the pose matrix is parent pose matrix * inverse(parent rest) * rest * local (no parent: rest * local); applying a desired pose matrix returns the location, normalised w-not-negative quaternion (for a half turn about the x, y or z axis, the unit vector of that axis) and scale channels whose pose matrix is the desired one given the parent's channels; parents must come before children and the index must exist; a desired matrix whose axes are of length under 1e-12, not perpendicular within 1e-6 (as cosines), that mirrors, or that is not finite is refused"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_rigmath_gate/rigmath_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6817"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-GRAPH-0060",
+   "tests": [
+    "extra::FamRigmathSmoothKeys"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Smoothing keys: with a factor f from 0 to 1 each selected key that has a neighbour on both sides takes the value y + f * ((previous + 2 * y + next) / 4 - y), computed from the original values; the first and last key, unselected keys and all frames are unchanged; a factor outside 0 to 1, key frames that are not strictly increasing or a value that is not finite is refused"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_rigmath_gate/rigmath_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6818"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-GRAPH-0005",
+   "tests": [
+    "extra::FamRigmathBlendKeysToNeighbor"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Blending keys toward a neighbour with a factor from minus 1 to 1: with a negative factor each selected key moves toward the value of the nearest unselected key before it (by the size of the factor), with a positive factor toward the nearest unselected key after it, a key with no such neighbour and every unselected key stay, factor 0 changes nothing, and all frames are unchanged; a factor outside minus 1 to 1, key frames not strictly increasing or a value that is not finite is refused"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_rigmath_gate/rigmath_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6819"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-GRAPH-0001",
+   "tests": [
+    "extra::FamRigmathBakeKeysGraph"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Baking a curve to keys from the graph editor: the curve is the straight lines through the given keys, holding the first value before the first key and the last value after the last key; one selected key is created at start, start + step, start + 2 * step and so on up to and including the last frame not beyond end, with the value of the curve there; a step that is not above zero, an end before the start, no keys, key frames not strictly increasing or a value that is not finite is refused"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_rigmath_gate/rigmath_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6820"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-ACTION-0001",
+   "tests": [
+    "extra::FamRigmathBakeKeysAction"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Baking a curve to keys from the action editor: the curve is the straight lines through the given keys, holding the first value before the first key and the last value after the last key; one selected key is created at start, start + step, start + 2 * step and so on up to and including the last frame not beyond end, with the value of the curve there; a step that is not above zero, an end before the start, no keys, key frames not strictly increasing or a value that is not finite is refused"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_rigmath_gate/rigmath_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6821"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-NLA-0004",
+   "tests": [
+    "extra::FamRigmathPlaceActionStrip"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Adding an action strip at a frame: the strip starts at the frame and ends at frame + (action end - action start) (scale and repeat 1), and goes on the first track (counting from 0) that has no strip overlapping its span (strips that only touch do not overlap), or on a new track after the last when every track clashes; an action with no length or a value that is not finite is refused"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_rigmath_gate/rigmath_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6822"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-NLA-0034",
+   "tests": [
+    "extra::FamRigmathTransitionBetween"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Adding a transition between two strips: the transition runs from the end of the first strip to the start of the second; strips with no length, strips that touch or overlap (the first ending at or after the second's start) or values that are not finite are refused"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_rigmath_gate/rigmath_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6823"
+   ]
+  }
+ ]
+}
