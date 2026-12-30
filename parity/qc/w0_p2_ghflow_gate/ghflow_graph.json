@@ -1,0 +1,1200 @@
+{
+ "tool": "mutgate2 2.0",
+ "tests": [
+  "extra::FamGrasshopperFlowM0014",
+  "extra::FamGrasshopperFlowM0015",
+  "extra::FamGrasshopperFlowM0019",
+  "extra::FamGrasshopperFlowM0028",
+  "extra::FamGrasshopperFlowM0030",
+  "extra::FamGrasshopperFlowM0031",
+  "extra::FamGrasshopperFlowM0035",
+  "extra::FamGrasshopperFlowM0039",
+  "extra::FamGrasshopperFlowM0082",
+  "extra::FamGrasshopperFlowM0083",
+  "extra::FamGrasshopperFlowM0115",
+  "extra::FamGrasshopperFlowM0116",
+  "extra::FamGrasshopperFlowM0117",
+  "extra::FamGrasshopperFlowM0123",
+  "extra::FamGrasshopperFlowM0124",
+  "extra::FamGrasshopperFlowM0125",
+  "extra::FamGrasshopperFlowM0126",
+  "extra::FamGrasshopperFlowM0127",
+  "extra::FamGrasshopperFlowM0128",
+  "extra::FamGrasshopperFlowM0130",
+  "extra::FamGrasshopperFlowM0131",
+  "extra::FamGrasshopperFlowM0137",
+  "extra::FamGrasshopperFlowS0006",
+  "extra::FamGrasshopperFlowS0008",
+  "extra::FamGrasshopperFlowS0009",
+  "extra::FamGrasshopperFlowS0011",
+  "extra::FamGrasshopperFlowS0013",
+  "extra::FamGrasshopperFlowS0014",
+  "extra::FamGrasshopperFlowV0005"
+ ],
+ "control": null,
+ "lines": [
+  "dino8-app/src/flow/FlowGraph.cpp:24-29,32-33,42-49,64-67,70,72-77"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowGraph.cpp"
+ ],
+ "commit": "6aa7fd4f71dffeef18a46803ccdd63d4af087c7e",
+ "seed": "83",
+ "executed_line_count": 24,
+ "candidate_mutants": 26,
+ "baseline": {
+  "extra::FamGrasshopperFlowM0014": {
+   "seconds": 0.02,
+   "checks_ok": 32,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0014"
+   ],
+   "ok_hash": "f0d1e61bb5748c9e"
+  },
+  "extra::FamGrasshopperFlowM0015": {
+   "seconds": 0.02,
+   "checks_ok": 84,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0015"
+   ],
+   "ok_hash": "61ebb9d8fe99e02d"
+  },
+  "extra::FamGrasshopperFlowM0019": {
+   "seconds": 0.02,
+   "checks_ok": 50,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0019"
+   ],
+   "ok_hash": "96c8ddb891349ddf"
+  },
+  "extra::FamGrasshopperFlowM0028": {
+   "seconds": 0.02,
+   "checks_ok": 202,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0028"
+   ],
+   "ok_hash": "cb1951333cb3652b"
+  },
+  "extra::FamGrasshopperFlowM0030": {
+   "seconds": 0.02,
+   "checks_ok": 62,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0030"
+   ],
+   "ok_hash": "6f26dbb5e8f729ba"
+  },
+  "extra::FamGrasshopperFlowM0031": {
+   "seconds": 0.02,
+   "checks_ok": 94,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0031"
+   ],
+   "ok_hash": "ba930352047b5a82"
+  },
+  "extra::FamGrasshopperFlowM0035": {
+   "seconds": 0.02,
+   "checks_ok": 42,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0035"
+   ],
+   "ok_hash": "3ca817052a2f38f7"
+  },
+  "extra::FamGrasshopperFlowM0039": {
+   "seconds": 0.02,
+   "checks_ok": 22,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0039"
+   ],
+   "ok_hash": "0b5603110076d7e8"
+  },
+  "extra::FamGrasshopperFlowM0082": {
+   "seconds": 0.02,
+   "checks_ok": 32,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0082"
+   ],
+   "ok_hash": "9ab8c8d6ae0ef48a"
+  },
+  "extra::FamGrasshopperFlowM0083": {
+   "seconds": 0.02,
+   "checks_ok": 32,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0083"
+   ],
+   "ok_hash": "97a3fbb48aa7eb5f"
+  },
+  "extra::FamGrasshopperFlowM0115": {
+   "seconds": 0.02,
+   "checks_ok": 43,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0115"
+   ],
+   "ok_hash": "896ee37c6e4bd87f"
+  },
+  "extra::FamGrasshopperFlowM0116": {
+   "seconds": 0.02,
+   "checks_ok": 22,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0116"
+   ],
+   "ok_hash": "1a6200b365a92df4"
+  },
+  "extra::FamGrasshopperFlowM0117": {
+   "seconds": 0.01,
+   "checks_ok": 22,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0117"
+   ],
+   "ok_hash": "5b51bd278f2e1751"
+  },
+  "extra::FamGrasshopperFlowM0123": {
+   "seconds": 0.02,
+   "checks_ok": 32,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0123"
+   ],
+   "ok_hash": "80fa4ed1bc0b197d"
+  },
+  "extra::FamGrasshopperFlowM0124": {
+   "seconds": 0.02,
+   "checks_ok": 22,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0124"
+   ],
+   "ok_hash": "aa9101e8d518b19a"
+  },
+  "extra::FamGrasshopperFlowM0125": {
+   "seconds": 0.02,
+   "checks_ok": 32,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0125"
+   ],
+   "ok_hash": "21cdfc73332d1cd3"
+  },
+  "extra::FamGrasshopperFlowM0126": {
+   "seconds": 0.02,
+   "checks_ok": 32,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0126"
+   ],
+   "ok_hash": "4cccc5e685b4fff1"
+  },
+  "extra::FamGrasshopperFlowM0127": {
+   "seconds": 0.02,
+   "checks_ok": 32,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0127"
+   ],
+   "ok_hash": "02ee795c9596198a"
+  },
+  "extra::FamGrasshopperFlowM0128": {
+   "seconds": 0.01,
+   "checks_ok": 32,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0128"
+   ],
+   "ok_hash": "ffd4ca8e8043ce8a"
+  },
+  "extra::FamGrasshopperFlowM0130": {
+   "seconds": 0.02,
+   "checks_ok": 22,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0130"
+   ],
+   "ok_hash": "69ef7ef283696ab4"
+  },
+  "extra::FamGrasshopperFlowM0131": {
+   "seconds": 0.02,
+   "checks_ok": 22,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0131"
+   ],
+   "ok_hash": "63b39b49edbe9ce9"
+  },
+  "extra::FamGrasshopperFlowM0137": {
+   "seconds": 0.02,
+   "checks_ok": 22,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0137"
+   ],
+   "ok_hash": "efe3b0cf3b8be9f9"
+  },
+  "extra::FamGrasshopperFlowS0006": {
+   "seconds": 0.02,
+   "checks_ok": 78,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowS0006"
+   ],
+   "ok_hash": "25795efadd53f31a"
+  },
+  "extra::FamGrasshopperFlowS0008": {
+   "seconds": 0.02,
+   "checks_ok": 92,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowS0008"
+   ],
+   "ok_hash": "917f5433c3b0eebe"
+  },
+  "extra::FamGrasshopperFlowS0009": {
+   "seconds": 0.02,
+   "checks_ok": 42,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowS0009"
+   ],
+   "ok_hash": "513ca6cad1e82989"
+  },
+  "extra::FamGrasshopperFlowS0011": {
+   "seconds": 0.02,
+   "checks_ok": 56,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowS0011"
+   ],
+   "ok_hash": "b32e7f432a342d23"
+  },
+  "extra::FamGrasshopperFlowS0013": {
+   "seconds": 0.02,
+   "checks_ok": 82,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowS0013"
+   ],
+   "ok_hash": "2a76194fa92d7158"
+  },
+  "extra::FamGrasshopperFlowS0014": {
+   "seconds": 0.02,
+   "checks_ok": 92,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowS0014"
+   ],
+   "ok_hash": "19a66725e390ec96"
+  },
+  "extra::FamGrasshopperFlowV0005": {
+   "seconds": 0.02,
+   "checks_ok": 79,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowV0005"
+   ],
+   "ok_hash": "3f93890d10e3e0bc"
+  }
+ },
+ "mutants_tried": 26,
+ "killed": 23,
+ "survived": 3,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 8,
+ "kill_rate": 0.8846,
+ "survivors": [
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 66,
+   "function": "dino8::flow::Graph::Add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, float, float)",
+   "original": "  if (!def) return nullptr;",
+   "mutated": "  if (!def) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 75,
+   "function": "dino8::flow::Graph::Add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, float, float)",
+   "original": "  nodes_.push_back(std::move(n));",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 76,
+   "function": "dino8::flow::Graph::Add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, float, float)",
+   "original": "  SetModified();",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 25,
+   "function": "dino8::flow::EvalContext::Out(int, dino8::flow::Value const&)",
+   "original": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 1);",
+   "mutated": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 0);",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::FamGrasshopperFlowM0014"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 25,
+   "function": "dino8::flow::EvalContext::Out(int, dino8::flow::Value const&)",
+   "original": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 1);",
+   "mutated": "  if (i <= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 1);",
+   "operator": "relational",
+   "desc": ">= -> <=",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::FamGrasshopperFlowS0011"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 25,
+   "function": "dino8::flow::EvalContext::Out(int, dino8::flow::Value const&)",
+   "original": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 1);",
+   "mutated": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + -1);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::FamGrasshopperFlowM0014 threw an uncaught exception instead of completing (vector::_M_default_append)",
+   "killed_by": "extra::FamGrasshopperFlowM0014"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 25,
+   "function": "dino8::flow::EvalContext::Out(int, dino8::flow::Value const&)",
+   "original": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 1);",
+   "mutated": "  if (!(i >= static_cast<int>(outputs.size()))) outputs.resize(static_cast<size_t>(i) + 1);",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::FamGrasshopperFlowM0014"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 25,
+   "function": "dino8::flow::EvalContext::Out(int, dino8::flow::Value const&)",
+   "original": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 1);",
+   "mutated": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) - 1);",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::FamGrasshopperFlowM0014 threw an uncaught exception instead of completing (vector::_M_default_append)",
+   "killed_by": "extra::FamGrasshopperFlowM0014"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 25,
+   "function": "dino8::flow::EvalContext::Out(int, dino8::flow::Value const&)",
+   "original": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 1);",
+   "mutated": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 2);",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-SETS-0011 output collection: two ports hold values",
+   "killed_by": "extra::FamGrasshopperFlowS0011"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 25,
+   "function": "dino8::flow::EvalContext::Out(int, dino8::flow::Value const&)",
+   "original": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 1);",
+   "mutated": "  if (i > static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 1);",
+   "operator": "relational",
+   "desc": ">= -> >",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::FamGrasshopperFlowM0014"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 26,
+   "function": "dino8::flow::EvalContext::Out(int, dino8::flow::Value const&)",
+   "original": "  outputs[static_cast<size_t>(i)].push_back({path, v});",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-MATHS-0014 Absolute: numbers of both signs: output 0 has 0 items, expected 8",
+   "killed_by": "extra::FamGrasshopperFlowM0014"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 29,
+   "function": "dino8::flow::EvalContext::OutList(int, std::vector<dino8::flow::Value, std::allocator<dino8::flow::Value> > const&)",
+   "original": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 1);",
+   "mutated": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + -1);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::FamGrasshopperFlowS0006 threw an uncaught exception instead of completing (vector::_M_default_append)",
+   "killed_by": "extra::FamGrasshopperFlowS0006"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 29,
+   "function": "dino8::flow::EvalContext::OutList(int, std::vector<dino8::flow::Value, std::allocator<dino8::flow::Value> > const&)",
+   "original": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 1);",
+   "mutated": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 0);",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::FamGrasshopperFlowS0006"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 29,
+   "function": "dino8::flow::EvalContext::OutList(int, std::vector<dino8::flow::Value, std::allocator<dino8::flow::Value> > const&)",
+   "original": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 1);",
+   "mutated": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) - 1);",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::FamGrasshopperFlowS0006 threw an uncaught exception instead of completing (vector::_M_default_append)",
+   "killed_by": "extra::FamGrasshopperFlowS0006"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 29,
+   "function": "dino8::flow::EvalContext::OutList(int, std::vector<dino8::flow::Value, std::allocator<dino8::flow::Value> > const&)",
+   "original": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 1);",
+   "mutated": "  if (i > static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 1);",
+   "operator": "relational",
+   "desc": ">= -> >",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::FamGrasshopperFlowS0006"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 29,
+   "function": "dino8::flow::EvalContext::OutList(int, std::vector<dino8::flow::Value, std::allocator<dino8::flow::Value> > const&)",
+   "original": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 1);",
+   "mutated": "  if (!(i >= static_cast<int>(outputs.size()))) outputs.resize(static_cast<size_t>(i) + 1);",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::FamGrasshopperFlowS0006"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 29,
+   "function": "dino8::flow::EvalContext::OutList(int, std::vector<dino8::flow::Value, std::allocator<dino8::flow::Value> > const&)",
+   "original": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 1);",
+   "mutated": "  if (i <= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 1);",
+   "operator": "relational",
+   "desc": ">= -> <=",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: D8-GH-SETS-0011 output collection: two ports hold values",
+   "killed_by": "extra::FamGrasshopperFlowS0011"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 29,
+   "function": "dino8::flow::EvalContext::OutList(int, std::vector<dino8::flow::Value, std::allocator<dino8::flow::Value> > const&)",
+   "original": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 1);",
+   "mutated": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 2);",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-SETS-0011 output collection: a list written to port 1 first still leaves two ports",
+   "killed_by": "extra::FamGrasshopperFlowS0011"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 43,
+   "function": "dino8::flow::Registry::Add(dino8::flow::NodeDef)",
+   "original": "  for (NodeDef& d : defs_) if (d.name == def.name) { d = std::move(def); return; }",
+   "mutated": "  for (NodeDef& d : defs_) if (!(d.name == def.name)) { d = std::move(def); return; }",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-MATHS-0014 Absolute: numbers of both signs: the component exists in the palette",
+   "killed_by": "extra::FamGrasshopperFlowM0014"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 43,
+   "function": "dino8::flow::Registry::Add(dino8::flow::NodeDef)",
+   "original": "  for (NodeDef& d : defs_) if (d.name == def.name) { d = std::move(def); return; }",
+   "mutated": "  for (NodeDef& d : defs_) if (d.name != def.name) { d = std::move(def); return; }",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-MATHS-0014 Absolute: numbers of both signs: the component exists in the palette",
+   "killed_by": "extra::FamGrasshopperFlowM0014"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 44,
+   "function": "dino8::flow::Registry::Add(dino8::flow::NodeDef)",
+   "original": "  defs_.push_back(std::move(def));",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-MATHS-0014 Absolute: numbers of both signs: the component exists in the palette",
+   "killed_by": "extra::FamGrasshopperFlowM0014"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 47,
+   "function": "dino8::flow::Registry::Find(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "original": "  for (const NodeDef& d : defs_) if (d.name == name) return &d;",
+   "mutated": "  for (const NodeDef& d : defs_) if (d.name != name) return &d;",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-MATHS-0014 Absolute: numbers of both signs: the component has the expected number of inputs",
+   "killed_by": "extra::FamGrasshopperFlowM0014"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 47,
+   "function": "dino8::flow::Registry::Find(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "original": "  for (const NodeDef& d : defs_) if (d.name == name) return &d;",
+   "mutated": "  for (const NodeDef& d : defs_) if (!(d.name == name)) return &d;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-MATHS-0014 Absolute: numbers of both signs: the component has the expected number of inputs",
+   "killed_by": "extra::FamGrasshopperFlowM0014"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 66,
+   "function": "dino8::flow::Graph::Add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, float, float)",
+   "original": "  if (!def) return nullptr;",
+   "mutated": "  if (def) return nullptr;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-MATHS-0014 Absolute: numbers of both signs: the component exists in the palette",
+   "killed_by": "extra::FamGrasshopperFlowM0014"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 70,
+   "function": "dino8::flow::Graph::Add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, float, float)",
+   "original": "  n->def = def;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-MATHS-0014 Absolute: numbers of both signs: the component exists in the palette",
+   "killed_by": "extra::FamGrasshopperFlowM0014"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 77,
+   "function": "dino8::flow::Graph::Add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, float, float)",
+   "original": "  return raw;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-MATHS-0014 Absolute: numbers of both signs: the component exists in the palette",
+   "killed_by": "extra::FamGrasshopperFlowM0014"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-int": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 3,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowGraph.cpp :: dino8::flow::EvalContext::Out(int, dino8::flow::Value const&)": {
+   "killed": 8,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowGraph.cpp :: dino8::flow::EvalContext::OutList(int, std::vector<dino8::flow::Value, std::allocator<dino8::flow::Value> > const&)": {
+   "killed": 7,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowGraph.cpp :: dino8::flow::Registry::Add(dino8::flow::NodeDef)": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowGraph.cpp :: dino8::flow::Registry::Find(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowGraph.cpp :: dino8::flow::Graph::Add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, float, float)": {
+   "killed": 3,
+   "survived": 3,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 11.6,
+  "per_mutant_wall": 0.45,
+  "per_mutant_worker_mean": 0.19,
+  "build_mean": null,
+  "test_mean": 0.19,
+  "baseline_tests": 0.6,
+  "jobs": 2,
+  "schemata_build_total": 6.4,
+  "end_to_end": 15.9
+ },
+ "jobs": 2,
+ "max": 100000,
+ "paths": {
+  "schemata": 26,
+  "fallback_rebuild": 0,
+  "syntax_check_compile_failed": 0,
+  "fallback_compile_failed": 0,
+  "fallback_reasons": {}
+ },
+ "schemata": {
+  "enabled": true,
+  "generations": 1,
+  "builds": 1,
+  "planned_in_pool": 26,
+  "rejected_in_pool": 0
+ },
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 25,
+   "function": "dino8::flow::EvalContext::Out(int, dino8::flow::Value const&)",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 1);",
+   "mutated": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 0);",
+   "mutant_id": 1,
+   "path": "schemata",
+   "killed_by": "extra::FamGrasshopperFlowM0014",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 0.01
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 25,
+   "function": "dino8::flow::EvalContext::Out(int, dino8::flow::Value const&)",
+   "operator": "relational",
+   "desc": ">= -> <=",
+   "original": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 1);",
+   "mutated": "  if (i <= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 1);",
+   "mutant_id": 12,
+   "path": "schemata",
+   "killed_by": "extra::FamGrasshopperFlowS0011",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.39,
+   "seconds": 0.39
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 25,
+   "function": "dino8::flow::EvalContext::Out(int, dino8::flow::Value const&)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 1);",
+   "mutated": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + -1);",
+   "mutant_id": 17,
+   "path": "schemata",
+   "killed_by": "extra::FamGrasshopperFlowM0014",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::FamGrasshopperFlowM0014 threw an uncaught exception instead of completing (vector::_M_default_append)",
+   "test_seconds": 0.02,
+   "seconds": 0.02,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 25,
+   "function": "dino8::flow::EvalContext::Out(int, dino8::flow::Value const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 1);",
+   "mutated": "  if (!(i >= static_cast<int>(outputs.size()))) outputs.resize(static_cast<size_t>(i) + 1);",
+   "mutant_id": 19,
+   "path": "schemata",
+   "killed_by": "extra::FamGrasshopperFlowM0014",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 0.01
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 25,
+   "function": "dino8::flow::EvalContext::Out(int, dino8::flow::Value const&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 1);",
+   "mutated": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) - 1);",
+   "mutant_id": 21,
+   "path": "schemata",
+   "killed_by": "extra::FamGrasshopperFlowM0014",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::FamGrasshopperFlowM0014 threw an uncaught exception instead of completing (vector::_M_default_append)",
+   "test_seconds": 0.01,
+   "seconds": 0.01,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 25,
+   "function": "dino8::flow::EvalContext::Out(int, dino8::flow::Value const&)",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 1);",
+   "mutated": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 2);",
+   "mutant_id": 23,
+   "path": "schemata",
+   "killed_by": "extra::FamGrasshopperFlowS0011",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-SETS-0011 output collection: two ports hold values",
+   "test_seconds": 0.42,
+   "seconds": 0.42,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 25,
+   "function": "dino8::flow::EvalContext::Out(int, dino8::flow::Value const&)",
+   "operator": "relational",
+   "desc": ">= -> >",
+   "original": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 1);",
+   "mutated": "  if (i > static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 1);",
+   "mutant_id": 25,
+   "path": "schemata",
+   "killed_by": "extra::FamGrasshopperFlowM0014",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 0.01
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 26,
+   "function": "dino8::flow::EvalContext::Out(int, dino8::flow::Value const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  outputs[static_cast<size_t>(i)].push_back({path, v});",
+   "mutated": "  ;",
+   "mutant_id": 6,
+   "path": "schemata",
+   "killed_by": "extra::FamGrasshopperFlowM0014",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-MATHS-0014 Absolute: numbers of both signs: output 0 has 0 items, expected 8",
+   "test_seconds": 0.02,
+   "seconds": 0.02,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 29,
+   "function": "dino8::flow::EvalContext::OutList(int, std::vector<dino8::flow::Value, std::allocator<dino8::flow::Value> > const&)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 1);",
+   "mutated": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + -1);",
+   "mutant_id": 3,
+   "path": "schemata",
+   "killed_by": "extra::FamGrasshopperFlowS0006",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::FamGrasshopperFlowS0006 threw an uncaught exception instead of completing (vector::_M_default_append)",
+   "test_seconds": 0.4,
+   "seconds": 0.4,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 29,
+   "function": "dino8::flow::EvalContext::OutList(int, std::vector<dino8::flow::Value, std::allocator<dino8::flow::Value> > const&)",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 1);",
+   "mutated": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 0);",
+   "mutant_id": 14,
+   "path": "schemata",
+   "killed_by": "extra::FamGrasshopperFlowS0006",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.33,
+   "seconds": 0.33
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 29,
+   "function": "dino8::flow::EvalContext::OutList(int, std::vector<dino8::flow::Value, std::allocator<dino8::flow::Value> > const&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 1);",
+   "mutated": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) - 1);",
+   "mutant_id": 18,
+   "path": "schemata",
+   "killed_by": "extra::FamGrasshopperFlowS0006",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::FamGrasshopperFlowS0006 threw an uncaught exception instead of completing (vector::_M_default_append)",
+   "test_seconds": 0.41,
+   "seconds": 0.41,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 29,
+   "function": "dino8::flow::EvalContext::OutList(int, std::vector<dino8::flow::Value, std::allocator<dino8::flow::Value> > const&)",
+   "operator": "relational",
+   "desc": ">= -> >",
+   "original": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 1);",
+   "mutated": "  if (i > static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 1);",
+   "mutant_id": 20,
+   "path": "schemata",
+   "killed_by": "extra::FamGrasshopperFlowS0006",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.33,
+   "seconds": 0.33
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 29,
+   "function": "dino8::flow::EvalContext::OutList(int, std::vector<dino8::flow::Value, std::allocator<dino8::flow::Value> > const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 1);",
+   "mutated": "  if (!(i >= static_cast<int>(outputs.size()))) outputs.resize(static_cast<size_t>(i) + 1);",
+   "mutant_id": 22,
+   "path": "schemata",
+   "killed_by": "extra::FamGrasshopperFlowS0006",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.35,
+   "seconds": 0.35
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 29,
+   "function": "dino8::flow::EvalContext::OutList(int, std::vector<dino8::flow::Value, std::allocator<dino8::flow::Value> > const&)",
+   "operator": "relational",
+   "desc": ">= -> <=",
+   "original": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 1);",
+   "mutated": "  if (i <= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 1);",
+   "mutant_id": 24,
+   "path": "schemata",
+   "killed_by": "extra::FamGrasshopperFlowS0011",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: D8-GH-SETS-0011 output collection: two ports hold values",
+   "test_seconds": 0.39,
+   "seconds": 0.39
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 29,
+   "function": "dino8::flow::EvalContext::OutList(int, std::vector<dino8::flow::Value, std::allocator<dino8::flow::Value> > const&)",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 1);",
+   "mutated": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 2);",
+   "mutant_id": 26,
+   "path": "schemata",
+   "killed_by": "extra::FamGrasshopperFlowS0011",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-SETS-0011 output collection: a list written to port 1 first still leaves two ports",
+   "test_seconds": 0.42,
+   "seconds": 0.42,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 43,
+   "function": "dino8::flow::Registry::Add(dino8::flow::NodeDef)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  for (NodeDef& d : defs_) if (d.name == def.name) { d = std::move(def); return; }",
+   "mutated": "  for (NodeDef& d : defs_) if (!(d.name == def.name)) { d = std::move(def); return; }",
+   "mutant_id": 8,
+   "path": "schemata",
+   "killed_by": "extra::FamGrasshopperFlowM0014",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-MATHS-0014 Absolute: numbers of both signs: the component exists in the palette",
+   "test_seconds": 0.02,
+   "seconds": 0.02,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 43,
+   "function": "dino8::flow::Registry::Add(dino8::flow::NodeDef)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  for (NodeDef& d : defs_) if (d.name == def.name) { d = std::move(def); return; }",
+   "mutated": "  for (NodeDef& d : defs_) if (d.name != def.name) { d = std::move(def); return; }",
+   "mutant_id": 15,
+   "path": "schemata",
+   "killed_by": "extra::FamGrasshopperFlowM0014",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-MATHS-0014 Absolute: numbers of both signs: the component exists in the palette",
+   "test_seconds": 0.02,
+   "seconds": 0.02,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 44,
+   "function": "dino8::flow::Registry::Add(dino8::flow::NodeDef)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  defs_.push_back(std::move(def));",
+   "mutated": "  ;",
+   "mutant_id": 4,
+   "path": "schemata",
+   "killed_by": "extra::FamGrasshopperFlowM0014",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-MATHS-0014 Absolute: numbers of both signs: the component exists in the palette",
+   "test_seconds": 0.01,
+   "seconds": 0.01,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 47,
+   "function": "dino8::flow::Registry::Find(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  for (const NodeDef& d : defs_) if (d.name == name) return &d;",
+   "mutated": "  for (const NodeDef& d : defs_) if (d.name != name) return &d;",
+   "mutant_id": 5,
+   "path": "schemata",
+   "killed_by": "extra::FamGrasshopperFlowM0014",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-MATHS-0014 Absolute: numbers of both signs: the component has the expected number of inputs",
+   "test_seconds": 0.02,
+   "seconds": 0.02,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 47,
+   "function": "dino8::flow::Registry::Find(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  for (const NodeDef& d : defs_) if (d.name == name) return &d;",
+   "mutated": "  for (const NodeDef& d : defs_) if (!(d.name == name)) return &d;",
+   "mutant_id": 16,
+   "path": "schemata",
+   "killed_by": "extra::FamGrasshopperFlowM0014",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-MATHS-0014 Absolute: numbers of both signs: the component has the expected number of inputs",
+   "test_seconds": 0.02,
+   "seconds": 0.02,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 66,
+   "function": "dino8::flow::Graph::Add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, float, float)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!def) return nullptr;",
+   "mutated": "  if (def) return nullptr;",
+   "mutant_id": 10,
+   "path": "schemata",
+   "killed_by": "extra::FamGrasshopperFlowM0014",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-MATHS-0014 Absolute: numbers of both signs: the component exists in the palette",
+   "test_seconds": 0.02,
+   "seconds": 0.02,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 66,
+   "function": "dino8::flow::Graph::Add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, float, float)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (!def) return nullptr;",
+   "mutated": "  if (!def) return {};",
+   "mutant_id": 13,
+   "path": "schemata",
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.42,
+   "seconds": 0.42
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 70,
+   "function": "dino8::flow::Graph::Add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, float, float)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  n->def = def;",
+   "mutated": "  ;",
+   "mutant_id": 7,
+   "path": "schemata",
+   "killed_by": "extra::FamGrasshopperFlowM0014",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-MATHS-0014 Absolute: numbers of both signs: the component exists in the palette",
+   "test_seconds": 0.02,
+   "seconds": 0.02,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 75,
+   "function": "dino8::flow::Graph::Add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, float, float)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  nodes_.push_back(std::move(n));",
+   "mutated": "  ;",
+   "mutant_id": 11,
+   "path": "schemata",
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.43,
+   "seconds": 0.43
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 76,
+   "function": "dino8::flow::Graph::Add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, float, float)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  SetModified();",
+   "mutated": "  ;",
+   "mutant_id": 9,
+   "path": "schemata",
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.45,
+   "seconds": 0.45
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 77,
+   "function": "dino8::flow::Graph::Add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, float, float)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return raw;",
+   "mutated": "  return {};",
+   "mutant_id": 2,
+   "path": "schemata",
+   "killed_by": "extra::FamGrasshopperFlowM0014",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-MATHS-0014 Absolute: numbers of both signs: the component exists in the palette",
+   "test_seconds": 0.02,
+   "seconds": 0.02,
+   "confirmed_alone": true
+  }
+ ]
+}

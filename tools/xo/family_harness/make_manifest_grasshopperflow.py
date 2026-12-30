@@ -71,19 +71,20 @@ def node_range(name):
 
 def helper_ranges():
     src = LINES["R2"]
+
     def fn(prefix):
         n = next(i for i, ln in enumerate(src, 1) if ln.startswith(prefix))
-        e = n
-        while not src[e - 1].startswith("}") and not src[e - 1].rstrip().endswith("}") or e == n and not src[e - 1].rstrip().endswith("}"):
-            e += 1
-            if src[e - 1] == "}":
-                break
+        if src[n - 1].rstrip().endswith("}") and src[n - 1].count("{") == src[n - 1].count("}"):
+            return [n, n]
+        e = next(i for i in range(n + 1, len(src) + 1) if src[i - 1] == "}")
         return [n, e]
     return {"In": fn("PortDef In("), "Out": fn("PortDef Out("), "AddUnary": fn("void AddUnary("), "Resolve": fn("long long Resolve("), "Matched": fn("const Value& Matched(")}
 
 
-ENGINE = {"FlowGraph.cpp": {"EvalContext::Out and OutList": [24, 33], "Graph::GatherInput, MatchedItem and MatchedBranchPaths": [218, 275], "Graph::Evaluate (generic part) and Graph::Solve": [564, 638]},
-          "FlowData.cpp": {"Value::AsNumber and Value::AsBool": [127, 152], "Tree::BranchFor, Add and AllItems": [262, 275]}}
+ENGINE = {"FlowGraph.cpp": {"EvalContext::Out and OutList (without the list flag lines 30-31)": [[24, 29], [32, 33]], "Registry::Add and Registry::Find": [[42, 49]],
+                            "Graph::Add (without the id, type name and position lines 68, 69, 71)": [[64, 67], [70, 70], [72, 77]]},
+          "FlowData.cpp": {"Value::AsNumber (numeric kinds) and Value::AsBool (numeric part)": [[127, 129], [137, 139], [141, 141], [148, 152]]},
+          "FlowGraph.h": {"EvalContext::In, List, Num, Int, Bool and Vec": [[59, 60], [62, 62], [70, 76], [79, 79]]}}
 H = helper_ranges()
 lines = []
 for r in rows:
@@ -95,7 +96,7 @@ for r in rows:
     if any(n in ("Sort List", "Cull Pattern") for n in r["nodes"]):
         cm.setdefault(SRC["CO"], {})["helper In and Out"] = [[16, 22]]
     for f, d in ENGINE.items():
-        cm["dino8-app/src/flow/" + f] = {k: [v] for k, v in d.items()}
+        cm["dino8-app/src/flow/" + f] = {k: v for k, v in d.items()}
     manifest["rows"].append({"id": r["id"], "tests": [r["test"]], "clauses": r["clauses"], "gate_files": rels, "own_mutants": 0, "own_killed": 0, "split_rows": [r["split_id"]], "claim_map": cm})
     lines.append(json.dumps({"row": r["id"], "tests": [r["test"]], "files": sorted(cm), "gate_files": rels, "gate_kill_rate": round(rate, 4), "gate_mutants": valid,
                              "gate_group": "ghflow_family", "gate_scope": a.scope, "survivors_justified": a.justify, "own_mutants": 0, "own_killed": 0}))
