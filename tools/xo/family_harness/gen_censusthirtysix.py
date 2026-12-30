@@ -50,8 +50,10 @@ class Group:
     def __init__(self, name):
         self.name = name
         self.steps = []
+        self.raw = []
 
     def add(self, kind, expr, text="", n=0.0, tol=TOL, flag=0):
+        self.raw.append((kind, expr, text))
         self.steps.append("{'%s', %s, %s, %s, %s, %d}" % (kind, cq(expr), cq(text), repr(float(n)), repr(float(tol)), int(flag)))
 
     def x(self, e): self.add("x", e)
@@ -71,6 +73,23 @@ class Group:
 
 
 GROUPS = []
+
+
+def gset(*names):
+    return [g for g in GROUPS if g.name in names]
+
+
+def n_steps(*names):
+    """number of table steps of the named groups (the corpus text is computed from the tables, never typed)"""
+    return sum(len(g.raw) for g in gset(*names))
+
+
+def n_kind(kind, *names, text=None):
+    return sum(1 for g in gset(*names) for k, e, t in g.raw if k == kind and (text is None or text in t))
+
+
+def n_expr(prefix, *names):
+    return sum(1 for g in gset(*names) for k, e, t in g.raw if e.startswith(prefix))
 
 
 def grp(name):
@@ -278,9 +297,8 @@ dfix.d("$(fix,)", "$?", False)
 dfix.d("$(fix)", "$?", False)
 dfix.d("$(fix,1,2)", "$?", False)
 dfix.d("n=$(fix,4.8)!", "n=4!")
-for v in ["999999999999999", "999999999999999.9", "1000000000000000", "1500000000000000", "-1500000000000000", "123456789012345678", "-123456789012345678", "2000000000000000"]:
-    t = math.trunc(float(v))
-    dfix.d("$(fix,%s)" % v, str(int(t)) if abs(t) < 1e15 else "%.10g" % t)
+for v in ["999999999999999", "999999999999999.9", "-999999999999999", "-999999999999999.9", "100000000000000", "123456789012345"]:
+    dfix.d("$(fix,%s)" % v, str(math.trunc(float(v))))
 for v in [" 2.7", "2.7 ", "  -3.2  ", " 9 "]:
     dfix.d("$(fix,%s)" % v, str(math.trunc(float(v))))
 dfix.d("$(fix, )", "$?", False)
@@ -348,6 +366,11 @@ ga1.s("(vlax-get-property app \"NAME\")", "Dino 8")
 ga1.s("(vla-get-NAME app)", "Dino 8")
 ga1.t("(eq (type (vla-get-activedocument app)) 'vla-object)")
 ga1.t("(equal (vla-get-activedocument app) (vla-get-activedocument app))")
+ga1.n("(equal app (vla-get-activedocument app))")
+ga1.t("(equal app (vlax-get-acad-object))")
+ga1.n("(equal app 5)")
+ga1.n("(equal 5 app)")
+ga1.n("(equal app nil)")
 ga2.x("(setq app (vlax-get-acad-object))")
 ga2.e("(vla-get-nosuchthing app)", "no property")
 ga2.e("(vla-put-name app \"x\")", "Application object has no writable property")
@@ -367,6 +390,9 @@ ga3.t("(eq (type doc) 'vla-object)")
 ga3.t("(eq (type (vla-get-modelspace doc)) 'vla-object)")
 ga3.s("(vla-get-name (vla-get-application doc))", "Dino 8")
 ga3.t("(equal (vla-get-modelspace doc) (vla-get-modelspace doc))")
+ga3.n("(equal (vla-get-modelspace doc) doc)")
+ga3.t("(equal (vla-get-application doc) app)")
+ga3.n("(equal (vla-get-application doc) doc)")
 ga3.e("(vla-get-nosuchthing doc)", "no property")
 ga3.e("(vla-put-modelspace doc doc)", "Document object has no writable property")
 ga3.e("(vla-addline doc '(0 0 0) '(1 1 0))", "Document object has no method")
@@ -905,7 +931,11 @@ def sc(p, b, f):
 for _ in range(5):
     a, b = rpt(), rpt()
     f, t, base = rpt(), rpt(), rpt()
-    angle = round(rng.uniform(-3, 3), 3)
+    s0 = round(rng.uniform(0, 2), 3)
+    e0 = round(s0 + rng.uniform(0.5, 2.0), 3)
+    # the turn keeps both arc angles inside [0, 2 pi) so the table does not depend on how angles outside that range are normalised
+    angle = round(rng.uniform(max(-3.0, 0.01 - s0), min(3.0, TAU - e0 - 0.01)), 3)
+    assert 0.0 <= s0 + angle and e0 + angle < TAU
     fac = round(rng.uniform(0.25, 4), 3)
     en3.x("(setq o (vla-addline ms %s %s))" % (pt(a), pt(b)))
     en3.x("(vla-move o %s %s)" % (pt(f), pt(t)))
@@ -937,8 +967,6 @@ for _ in range(5):
     en3.r("(vla-get-radius q)", r * fac)
     en3.r("(vla-get-area q)", math.pi * (r * fac) ** 2)
     ac, ar_ = rpt(), round(rng.uniform(1, 9), 3)
-    s0 = round(rng.uniform(0, 2), 3)
-    e0 = round(s0 + rng.uniform(0.5, 2.0), 3)
     en3.x("(setq w (vla-addarc ms %s %s %s %s))" % (pt(ac), num(ar_), num(s0), num(e0)))
     en3.x("(vla-move w %s %s)" % (pt(f), pt(t)))
     en3.r("(vla-get-startangle w)", s0)
@@ -985,6 +1013,15 @@ for o in ("q", "s"):
     en4.e("(vla-move %s '(0 0 0) '(1 1 1))" % o, "not supported")
     en4.e("(vla-rotate %s '(0 0 0) 1.0)" % o, "not supported")
     en4.e("(vla-scaleentity %s '(0 0 0) 2.0)" % o, "not supported")
+# the refused calls change nothing: the ellipse and the spline keep every value they had
+en4.L("(vla-get-center q)", [0, 0, 0])
+en4.L("(vla-get-majoraxis q)", [2, 0, 0])
+en4.r("(vla-get-radiusratio q)", 0.5)
+en4.r("(vla-get-majorradius q)", 2.0)
+en4.r("(vla-get-minorradius q)", 1.0)
+en4.i("(vla-get-degree s)", 3)
+en4.i("(vla-get-numberofcontrolpoints s)", 4)
+en4.L("(vla-get-controlpoints s)", [0, 0, 0, 1, 2, 0, 3, 1, 0, 4, 4, 0])
 for fac in ("0", "0.0", "-1", "-2.5"):
     en4.e("(vla-scaleentity o '(0 0 0) %s)" % fac, "positive scale factor")
 en4.e("(vla-scaleentity o '(0 0 0) \"2\")", "bad argument type")
@@ -1018,7 +1055,32 @@ DL = "AutoLISP-style list function"
 rows = []
 
 
+def mk(group, fn):
+    return n_expr("(setq o (vla-%s " % fn, group)
+
+
+TOK = {
+    "@lines@": mk("line_geometry", "addline"), "@line_puts@": mk("line_put", "addline"), "@line_ref@": n_kind("e", "line_refused"),
+    "@circles@": mk("circle_geometry", "addcircle"), "@circle_puts@": mk("circle_put", "addcircle"), "@circle_ref@": n_kind("e", "circle_refused"),
+    "@arcs@": mk("arc_geometry", "addarc"), "@arc_puts@": mk("arc_put", "addarc"), "@arc_ref@": n_kind("e", "arc_refused"),
+    "@points@": mk("point_geometry", "addpoint"), "@point_ref@": n_kind("e", "point_refused"),
+    "@polys@": mk("lwpoly_geometry", "addlightweightpolyline"), "@poly_puts@": n_expr("(setq o (vla-addlightweightpolyline", "lwpoly_closed_put"), "@poly_ref@": n_kind("e", "lwpoly_refused"),
+    "@ellipses@": mk("ellipse_geometry", "addellipse") + n_expr("(entmake '((0 . \"ELLIPSE\"", "ellipse_geometry"), "@ellipse_ref@": n_kind("e", "ellipse_refused"),
+    "@splines@": n_expr("(entmake '((0 . \"SPLINE\"", "spline_properties"), "@spline_steps@": n_steps("spline_refused"),
+    "@app_exist@": n_steps("app_basic"), "@app_ref@": n_kind("e", "app_refused"), "@doc_steps@": n_steps("app_doc"),
+    "@ms_adds@": n_expr("(setq o", "ms_count_item"), "@ms_idx@": n_kind("e", "ms_index_refused", text="invalid index"), "@ms_del@": n_expr("(vla-delete", "ms_delete") + n_expr("(vla-erase", "ms_delete"),
+    "@ms_argc@": n_kind("e", "ms_index_refused", "ms_methods", text="wrong number of arguments"),
+    "@objs@": n_expr("(setq o", "object_identity"), "@erased_uses@": n_kind("e", "object_erased", text="erased"),
+    "@ent_ref@": n_kind("e", "entity_refused"), "@ent_lines@": mk("entity_transform", "addline"),
+    "@xor_steps@": n_steps("diesel_xor"), "@fix_steps@": n_steps("diesel_fix"), "@eval_steps@": n_steps("diesel_eval"), "@strlen_steps@": n_steps("diesel_strlen"),
+    "@upper_steps@": n_steps("diesel_upper"), "@eq_steps@": n_steps("diesel_eq"), "@marked_steps@": n_steps("diesel_marked"),
+}
+
+
 def row(rid, name, op, statement, clauses, rest, corpus):
+    for t, v in TOK.items():
+        statement, corpus = statement.replace(t, str(v)), corpus.replace(t, str(v))
+        clauses = [(c[0], c[1].replace(t, str(v)), c[2]) for c in clauses]
     rows.append({"id": rid, "name": name, "op": op, "statement": statement, "clauses": clauses, "rest": rest, "corpus": corpus})
 
 
@@ -1048,80 +1110,80 @@ dsl("D8-AUTOCAD-CENSUS-0684", "strlen", "strlen",
     "Dino 8's status-line expression evaluator provides a strlen function: $(strlen,text) is the number of characters of its argument text (a quoted argument loses its quotes and keeps commas, blanks count), arguments are evaluated first, the name is read in any letter case, a wrong number of arguments gives the error text $? and marks the result as failed; in the marked variant the failing call is replaced by $(name,??) (unknown function: $(name)??) and the rest of the text is kept.",
     [("c1", "the length in characters of random texts, blanks included, with quoted, empty, nested and surrounding text, dollar signs and brackets that do not start a call, plain text kept, unknown functions refused", "diesel_strlen"),
      ("c2", "in the marked variant of the evaluator a call with bad arguments becomes $(name,??) with the name as typed, an unknown function $(name)?? and a nameless call $?", "diesel_marked")],
-    "the status line's own error marker format, counting of non-ASCII characters and the vendor program's results", "fam_censusthirtysix_tests.cpp: 25 random texts, 5 fixed texts, quoted, nested, case and error forms")
+    "the status line's own error marker format, counting of non-ASCII characters and the vendor program's results", "fam_censusthirtysix_tests.cpp: @strlen_steps@ table calls of the plain evaluator and @marked_steps@ of the marked evaluator (random and fixed texts, quoted, nested, case and error forms)")
 dsl("D8-AUTOCAD-CENSUS-0685", "upper", "upper",
     "Dino 8's status-line expression evaluator provides an upper function: $(upper,text) is its argument text with every ASCII letter in upper case and every other character unchanged, quoted text loses its quotes, arguments are evaluated first, the name is read in any letter case and a wrong number of arguments gives $?.",
     [("c1", "random mixed texts, digits, punctuation, quoted and nested forms, name case, and error forms", "diesel_upper")],
-    "upper-casing of non-ASCII letters and the vendor program's results", "fam_censusthirtysix_tests.cpp: 15 random texts, 7 fixed texts, quoted, nested, case and error forms")
+    "upper-casing of non-ASCII letters and the vendor program's results", "fam_censusthirtysix_tests.cpp: @upper_steps@ table calls (random and fixed texts, quoted, nested, case and error forms, upper and lower)")
 dsl("D8-AUTOCAD-CENSUS-0691", "eq", "eq",
     "Dino 8's status-line expression evaluator provides an eq function: $(eq,a,b) is 1 when the two argument texts (after evaluation and removal of enclosing quotes) are identical character for character, and 0 otherwise (letter case, blanks and number spelling matter); a wrong number of arguments gives $?.",
     [("c1", "identical and different pairs: case, length, blanks, number spelling (1 and 1.0), empty texts, quoted, nested and error forms", "diesel_eq")],
-    "numeric comparison of differently spelled numbers and the vendor program's results", "fam_censusthirtysix_tests.cpp: 13 text pairs and 10 quoted, nested, case and error forms")
+    "numeric comparison of differently spelled numbers and the vendor program's results", "fam_censusthirtysix_tests.cpp: @eq_steps@ table calls (text pairs, quoted, nested, case and error forms)")
 dsl("D8-AUTOCAD-CENSUS-0689", "xor", "xor",
-    "Dino 8's status-line expression evaluator provides an xor function: $(xor,a,b,...) with two to nine numeric arguments is the bitwise exclusive or of their whole parts (a real is cut towards zero), written as a plain whole number; one argument, ten arguments and a non-number give $?; the sibling functions and and or follow the same argument rules and are checked in the same table.",
+    "Dino 8's status-line expression evaluator provides an xor function: $(xor,a,b,...) with two to nine numeric arguments is the bitwise exclusive or of their whole parts (a real is cut towards zero), written as a plain whole number; one argument, ten arguments and a non-number give $? (the limit of nine arguments is current Dino 8 behaviour, pinned as such, not a rule of the language); the sibling functions and and or follow the same argument rules and are checked in the same table.",
     [("c1", "random 2 to 9 argument calls for xor, and, or against the Python bit operators, reals cut towards zero, negative numbers, and the argument-count and non-number refusals", "diesel_xor")],
-    "the vendor program's results", "fam_censusthirtysix_tests.cpp: 42 random calls, 8 pairs x 3 functions, 5 refusals per function")
+    "the vendor program's results", "fam_censusthirtysix_tests.cpp: @xor_steps@ table calls for xor, and, or (random calls, fixed pairs, refusals)")
 dsl("D8-AUTOCAD-CENSUS-0690", "fix", "fix",
-    "Dino 8's status-line expression evaluator provides a fix function: $(fix,x) is the whole part of the number x (cut towards zero, so -2.7 gives -2 and -0.5 gives 0), written as a plain whole number; quoted numbers are read, a non-number, an empty argument and a wrong number of arguments give $?.",
+    "Dino 8's status-line expression evaluator provides a fix function: $(fix,x) is the whole part of the number x (cut towards zero, so -2.7 gives -2 and -0.5 gives 0), written as a plain whole number for numbers below 1e15 in magnitude (larger numbers are not claimed); quoted numbers are read, a non-number, an empty argument and a wrong number of arguments give $?.",
     [("c1", "random reals between -1000 and 1000, fixed edge values, quoted and nested forms and refusals", "diesel_fix")],
-    "numbers beyond 1e15 and the vendor program's results", "fam_censusthirtysix_tests.cpp: 18 random reals, 14 fixed values, quoted, nested and refusal forms")
+    "numbers of magnitude 1e15 and above (including where the written form changes) and the vendor program's results", "fam_censusthirtysix_tests.cpp: @fix_steps@ table calls (random reals, fixed values below 1e15 in magnitude, quoted, nested and refusal forms)")
 dsl("D8-AUTOCAD-CENSUS-0683", "eval", "eval",
     "Dino 8's status-line expression evaluator provides an eval function: $(eval,text) evaluates its argument and then evaluates the resulting text again as an expression (so a variable holding the text $(*,6,7) gives 42 where the plain variable gives the text itself), plain text evaluates to itself, and a wrong number of arguments or a failing argument gives $?.",
     [("c1", "second evaluation of a variable that holds an expression, plain text, quoted expression, surrounding text, name case and refusals", "diesel_eval")],
-    "the vendor program's results and the nesting depth limit", "fam_censusthirtysix_tests.cpp: 12 evaluation forms")
+    "the vendor program's results and the nesting depth limit", "fam_censusthirtysix_tests.cpp: @eval_steps@ evaluation forms")
 
 API = "Dino 8's automation layer (the vla- functions)"
 row("D8-AUTOCAD-CENSUS-0692", "ApiApplication", "the application automation object",
     API + " provides an application object: vlax-get-acad-object returns an object value whose Name is Dino 8 and whose ActiveDocument is the same document object every time; the name can be read with get-property in any letter case, an unknown property, a write to Name or ActiveDocument, a non-object argument and wrong argument counts are refused with a message.",
     [("c1", "the object exists, has the name and the active document", "app_basic"), ("c2", "unknown properties, writes, methods and wrong argument counts are refused with a message", "app_refused")],
-    "the application's other properties and methods (preferences, menus, window state, version, save and quit) and the vendor program's results", "fam_censusthirtysix_tests.cpp: 7 steps for existence and 11 refusals")
+    "the application's other properties and methods (preferences, menus, window state, version, save and quit) and the vendor program's results", "fam_censusthirtysix_tests.cpp: @app_exist@ steps for existence and @app_ref@ refused calls")
 row("D8-AUTOCAD-CENSUS-0694", "ApiDocument", "the document automation object",
     API + " provides a document object: it is reached as the application's ActiveDocument, gives its ModelSpace collection (the same one on each call) and the Application it belongs to, counts the objects of the model space, and refuses an unknown property, a write to ModelSpace, any method (it has none yet) and a non-object argument with a message.",
     [("c1", "the document gives its model space and application", "app_doc")],
-    "the document's other members (name, path, save, layers, blocks, selection sets, undo) and the vendor program's results", "fam_censusthirtysix_tests.cpp: 12 steps")
+    "the document's other members (name, path, save, layers, blocks, selection sets, undo) and the vendor program's results", "fam_censusthirtysix_tests.cpp: @doc_steps@ steps")
 row("D8-AUTOCAD-CENSUS-0695", "ApiModelSpace", "the model space collection object",
     API + " provides a model-space collection (without a drawing host Count is 0, Item is refused and the Add methods say the entity access is not available): Count is the number of objects added and not deleted, Item(i) gives the i-th object in creation order and refuses a negative, too large, non-whole or non-number index with an invalid-index message, deleting an object lowers Count and shifts the later items, Name is *Model_Space, Count and Name cannot be written, the Add methods refuse a wrong number of arguments and leave Count unchanged, and unknown methods and properties are refused.",
-    [("c1", "Count and Item after 9 mixed additions", "ms_count_item"), ("c2", "invalid indexes and read-only properties are refused with a message", "ms_index_refused"),
+    [("c1", "Count and Item after @ms_adds@ mixed additions", "ms_count_item"), ("c2", "invalid indexes and read-only properties are refused with a message", "ms_index_refused"),
      ("c3", "deleting objects lowers the count and shifts the items", "ms_delete"), ("c4", "wrong argument counts of the Add methods and unknown methods are refused; every Add method works", "ms_methods"),
      ("c5", "with no drawing host Count is 0, Item is refused and the Add methods say the entity access is not available", "ms_nohost")],
-    "paper space, layouts, block insertion, enumeration by name and the vendor program's results", "fam_censusthirtysix_tests.cpp: 9 additions, 8 invalid indexes, 3 deletions, 9 argument-count refusals")
+    "paper space, layouts, block insertion, enumeration by name and the vendor program's results", "fam_censusthirtysix_tests.cpp: @ms_adds@ additions, @ms_idx@ invalid-index refusals, @ms_del@ deletions, @ms_argc@ argument-count refusals")
 row("D8-AUTOCAD-CENSUS-0788", "ApiLine", "the line automation object",
     API + " provides a line object made by AddLine: StartPoint and EndPoint read back what was given, Length is the 3D distance, Angle the direction of the XY difference in radians in the range 0 up to 2 pi, Delta the coordinate difference, StartPoint and EndPoint can be written (a two-number point gets z 0) and update the derived values, Length, Angle and Delta are read-only, points that are not two or three numbers are refused, unrelated properties and methods are refused.",
-    [("c1", "geometry of 19 lines (all quadrants, axes, zero length)", "line_geometry"), ("c2", "writing the end points updates length, angle and delta", "line_put"), ("c3", "read-only properties, bad points and unknown members are refused and change nothing", "line_refused")],
-    "line thickness, linetype, normal, intersections and offsets, and the vendor program's results", "fam_censusthirtysix_tests.cpp: 19 lines, 5 put sequences, 22 refusals")
+    [("c1", "geometry of @lines@ lines (all quadrants, axes, zero length)", "line_geometry"), ("c2", "writing the end points updates length, angle and delta", "line_put"), ("c3", "read-only properties, bad points and unknown members are refused and change nothing", "line_refused")],
+    "line thickness, linetype, normal, intersections and offsets, and the vendor program's results", "fam_censusthirtysix_tests.cpp: @lines@ lines, @line_puts@ put sequences, @line_ref@ refused calls")
 row("D8-AUTOCAD-CENSUS-0771", "ApiCircle", "the circle automation object",
-    API + " provides a circle object made by AddCircle: Center, Radius, Diameter (twice the radius), Circumference (2 pi r) and Area (pi r squared) agree for 15 circles, Radius, Diameter and Center can be written (Diameter sets the radius to half) and update the derived values, Area and Circumference are read-only, a non-number radius or diameter and bad points are refused (the message names the value and the property), arc-only and line-only properties are refused, and a stored Normal is read and left alone by Move, Rotate and ScaleEntity.",
-    [("c1", "values of 15 circles", "circle_geometry"), ("c2", "writing radius, diameter and centre updates the derived values", "circle_put"), ("c3", "read-only, wrong-type and unknown members are refused and change nothing", "circle_refused")],
-    "negative or zero radius handling, normal, thickness, offsets and the vendor program's results", "fam_censusthirtysix_tests.cpp: 15 circles, 6 put sequences, 28 refusals")
+    API + " provides a circle object made by AddCircle: Center, Radius, Diameter (twice the radius), Circumference (2 pi r) and Area (pi r squared) agree for @circles@ circles, Radius, Diameter and Center can be written (Diameter sets the radius to half) and update the derived values, Area and Circumference are read-only, a non-number radius or diameter and bad points are refused (the message names the value and the property), arc-only and line-only properties are refused, and a stored Normal is read and left alone by Move, Rotate and ScaleEntity.",
+    [("c1", "values of @circles@ circles", "circle_geometry"), ("c2", "writing radius, diameter and centre updates the derived values", "circle_put"), ("c3", "read-only, wrong-type and unknown members are refused and change nothing", "circle_refused")],
+    "negative or zero radius handling, normal, thickness, offsets and the vendor program's results", "fam_censusthirtysix_tests.cpp: @circles@ circles, @circle_puts@ put sequences, @circle_ref@ refused calls")
 row("D8-AUTOCAD-CENSUS-0767", "ApiArc", "the arc automation object",
-    API + " provides an arc object made by AddArc with a start angle below its end angle (a sweep of at most 2 pi): Center, Radius, Diameter, StartAngle, EndAngle, TotalAngle (end minus start), ArcLength (r times the sweep), Area (r squared times the sweep over 2) and the StartPoint and EndPoint on the circle agree for 14 arcs (moving an arc leaves its angles and radius alone, scaling leaves its angles alone), the angles, radius and centre can be written and update the derived values, the end points and derived values are read-only, a non-number angle and bad points are refused.",
-    [("c1", "values of 14 arcs", "arc_geometry"), ("c2", "writing angles, radius, diameter and centre updates the derived values", "arc_put"), ("c3", "read-only, wrong-type and unknown members are refused and change nothing", "arc_refused")],
-    "arcs whose end angle is below the start angle, angle normalisation, chord and sagitta members and the vendor program's results", "fam_censusthirtysix_tests.cpp: 14 arcs, 6 put sequences, 28 refusals")
+    API + " provides an arc object made by AddArc with a start angle below its end angle (a sweep of at most 2 pi): Center, Radius, Diameter, StartAngle, EndAngle, TotalAngle (end minus start), ArcLength (r times the sweep), Area (r squared times the sweep over 2) and the StartPoint and EndPoint on the circle agree for @arcs@ arcs (moving an arc leaves its angles and radius alone, scaling leaves its angles alone), the angles, radius and centre can be written and update the derived values, the end points and derived values are read-only, a non-number angle and bad points are refused.",
+    [("c1", "values of @arcs@ arcs", "arc_geometry"), ("c2", "writing angles, radius, diameter and centre updates the derived values", "arc_put"), ("c3", "read-only, wrong-type and unknown members are refused and change nothing", "arc_refused")],
+    "arcs whose end angle is below the start angle, angle normalisation, chord and sagitta members and the vendor program's results", "fam_censusthirtysix_tests.cpp: @arcs@ arcs, @arc_puts@ put sequences, @arc_ref@ refused calls")
 row("D8-AUTOCAD-CENSUS-0798", "ApiPoint", "the point automation object",
     API + " provides a point object made by AddPoint: Coordinates reads back the three numbers (a two-number point gets z 0) and can be written, points that are not two or three numbers are refused on creation and on writing, and unrelated properties are refused.",
-    [("c1", "coordinates of 12 points, written and read back", "point_geometry"), ("c2", "bad points and unknown members are refused and change nothing", "point_refused")],
-    "point display size and style and the vendor program's results", "fam_censusthirtysix_tests.cpp: 12 points, 16 refusals")
+    [("c1", "coordinates of @points@ points, written and read back", "point_geometry"), ("c2", "bad points and unknown members are refused and change nothing", "point_refused")],
+    "point display size and style and the vendor program's results", "fam_censusthirtysix_tests.cpp: @points@ points, @point_ref@ refused calls")
 row("D8-AUTOCAD-CENSUS-0789", "ApiLwPolyline", "the lightweight polyline automation object",
     API + " provides a lightweight polyline object made by AddLightWeightPolyline from a flat list of x y values with at least three vertices: Coordinates reads back the list, Closed starts as nil and can be written, Length is the sum of the segments (plus the closing segment when Closed), Area is the shoelace area of the vertex list, Coordinates can be replaced (the vertex count in the drawing data follows and the elevation of the first vertex is kept), and a list with fewer than three vertices, an odd number of numbers or a non-number is refused on creation and on replacing.",
-    [("c1", "geometry of 12 polygons, open and closed", "lwpoly_geometry"), ("c2", "replacing coordinates and the closed flag", "lwpoly_closed_put"), ("c3", "bad lists and read-only members are refused and change nothing", "lwpoly_refused")],
-    "bulge arcs, widths, elevation, vertex insertion and removal and the vendor program's results", "fam_censusthirtysix_tests.cpp: 12 polygons, 4 replacements, 21 refusals")
+    [("c1", "geometry of @polys@ polygons, open and closed", "lwpoly_geometry"), ("c2", "replacing coordinates and the closed flag", "lwpoly_closed_put"), ("c3", "bad lists and read-only members are refused and change nothing", "lwpoly_refused")],
+    "bulge arcs, widths, elevation, vertex insertion and removal and the vendor program's results", "fam_censusthirtysix_tests.cpp: @polys@ polygons, @poly_puts@ replacement sequences, @poly_ref@ refused calls")
 row("D8-AUTOCAD-CENSUS-0781", "ApiEllipse", "the ellipse automation object",
-    API + " provides an ellipse object made by AddEllipse from a centre, a major axis vector and a radius ratio: Center, MajorAxis, MajorRadius (the vector length), MinorRadius (major times ratio), RadiusRatio, Area (pi times the two radii) and the full-ellipse angles 0 and 2 pi (or the stored start and end angles of a partial ellipse) are given for 11 ellipses, only Layer and Color can be written and every geometry write is refused with a cannot-be-changed message, bad points and a non-number ratio are refused.",
-    [("c1", "values of 11 ellipses", "ellipse_geometry"), ("c2", "layer and colour writes work, geometry writes and unknown members are refused", "ellipse_refused")],
-    "partial ellipses, rotation of the axes by writing and the vendor program's results", "fam_censusthirtysix_tests.cpp: 11 ellipses, 17 refusals")
+    API + " provides an ellipse object made by AddEllipse from a centre, a major axis vector and a radius ratio: Center, MajorAxis, MajorRadius (the vector length), MinorRadius (major times ratio), RadiusRatio, Area (pi times the two radii) and the full-ellipse angles 0 and 2 pi (or the stored start and end angles of a partial ellipse) are given for @ellipses@ ellipses, only Layer and Color can be written and every geometry write is refused with a cannot-be-changed message (current Dino 8 behaviour, not a file format rule; the refused calls change nothing), bad points and a non-number ratio are refused.",
+    [("c1", "values of @ellipses@ ellipses", "ellipse_geometry"), ("c2", "layer and colour writes work, geometry writes and unknown members are refused", "ellipse_refused")],
+    "partial ellipses, rotation of the axes by writing and the vendor program's results", "fam_censusthirtysix_tests.cpp: @ellipses@ ellipses, @ellipse_ref@ refused calls")
 row("D8-AUTOCAD-CENSUS-0806", "ApiSpline", "the spline automation object",
-    API + " gives a spline object (reached from an entity name) with Degree, NumberOfControlPoints and ControlPoints read from its data for three splines; only Layer and Color can be written and writes of the degree or the control points are refused with a cannot-be-changed message, and radius or length properties are refused.",
-    [("c1", "degree, count and control points of three splines", "spline_properties"), ("c2", "layer write works, geometry writes and unknown members are refused", "spline_refused")],
-    "creating splines through the automation layer, fit points, knots, weights and the vendor program's results", "fam_censusthirtysix_tests.cpp: 3 splines and 8 steps")
+    API + " gives a spline object (reached from an entity name) with Degree, NumberOfControlPoints and ControlPoints read from its data for @splines@ splines; only Layer and Color can be written and writes of the degree or the control points are refused with a cannot-be-changed message (current Dino 8 behaviour, not a file format rule; the refused calls change nothing), and radius or length properties are refused.",
+    [("c1", "degree, count and control points of @splines@ splines", "spline_properties"), ("c2", "layer write works, geometry writes and unknown members are refused", "spline_refused")],
+    "creating splines through the automation layer, fit points, knots, weights and the vendor program's results", "fam_censusthirtysix_tests.cpp: @splines@ splines and @spline_steps@ steps of write and refusal checks")
 row("D8-AUTOCAD-CENSUS-0752", "ApiObject", "the database object base of the automation layer",
     API + " gives every drawing object an ObjectID (a whole number equal to its entity name and distinct for distinct objects), a Handle (read-only text from the drawing data), an identity that survives the round trip object to entity name and back, and Delete or Erase that removes it from the model space; any later use of a deleted object, including deleting it again, is refused with an erased message.",
-    [("c1", "ids, handles and round trips of 6 objects of different kinds", "object_identity"), ("c2", "deleted objects refuse every further use", "object_erased")],
-    "object names (class names), extension dictionaries, owner ids and the vendor program's results", "fam_censusthirtysix_tests.cpp: 6 objects and 10 uses of an erased object")
+    [("c1", "ids, handles and round trips of @objs@ objects of different kinds", "object_identity"), ("c2", "deleted objects refuse every further use", "object_erased")],
+    "object names (class names), extension dictionaries, owner ids and the vendor program's results", "fam_censusthirtysix_tests.cpp: @objs@ objects and @erased_uses@ refused uses of an erased object")
 row("D8-AUTOCAD-CENSUS-0753", "ApiEntity", "the graphical object base of the automation layer",
-    API + " gives every graphical object a Layer (text, can be empty), a Color (a whole number, 256 until set) and the methods Copy (a new object with the same data and its own id, the original untouched), Update (asks the host to redraw the object once per call), Move (translation by the vector between two points), Rotate (turn about a base point in the XY plane, arcs also add the angle) and ScaleEntity (scale about a base point by a positive factor, radii multiply, arc lengths follow); wrong types, a scale factor of zero or less, bad points, wrong argument counts and objects the methods do not support (ellipse, spline) are refused with a message and change nothing.",
+    API + " gives every graphical object a Layer (text, can be empty), a Color (a whole number, 256 until set) and the methods Copy (a new object with the same data and its own id, the original untouched), Update (asks the host to redraw the object once per call), Move (translation by the vector between two points), Rotate (turn about a base point in the XY plane, arcs also add the angle; angles that leave the range 0 up to 2 pi are not claimed) and ScaleEntity (scale about a base point by a positive factor, radii multiply, arc lengths follow); wrong types, a scale factor of zero or less, bad points, wrong argument counts and objects the methods do not support (ellipse, spline) are refused with a message and change nothing.",
     [("c1", "layer and colour of 6 object kinds: default colour, write, read back, wrong types refused", "entity_layer_color"), ("c2", "copy gives an independent object with the same data", "entity_copy"),
      ("c3", "move, rotate and scale of lines, circles, arcs, points and polylines against closed-form coordinates", "entity_transform"), ("c4", "unsupported objects, bad factors, bad points and argument counts are refused and change nothing", "entity_refused")],
-    "colour by true colour or colour book, linetype scale, lineweight, visibility, mirror, array and offset methods and the vendor program's results", "fam_censusthirtysix_tests.cpp: 6 kinds, copy cases, 5 transform sequences over 5 kinds, 21 refusals")
+    "colour by true colour or colour book, linetype scale, lineweight, visibility, mirror, array and offset methods and the vendor program's results", "fam_censusthirtysix_tests.cpp: layer and colour and copy cases over 6 kinds, @ent_lines@ transform sequences (line, circle, arc, point each) plus polylines, @ent_ref@ refused calls")
 
 # ---------------------------------------------------------------- emit
 def cname(name):

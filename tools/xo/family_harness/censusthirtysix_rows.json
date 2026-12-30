@@ -200,7 +200,7 @@
   "program": "autocad",
   "op": "the DIESEL function strlen",
   "statement": "Dino 8's status-line expression evaluator provides a strlen function: $(strlen,text) is the number of characters of its argument text (a quoted argument loses its quotes and keeps commas, blanks count), arguments are evaluated first, the name is read in any letter case, a wrong number of arguments gives the error text $? and marks the result as failed; in the marked variant the failing call is replaced by $(name,??) (unknown function: $(name)??) and the rest of the text is kept.",
-  "corpus": "fam_censusthirtysix_tests.cpp: 25 random texts, 5 fixed texts, quoted, nested, case and error forms",
+  "corpus": "fam_censusthirtysix_tests.cpp: 71 table calls of the plain evaluator and 12 of the marked evaluator (random and fixed texts, quoted, nested, case and error forms)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "texts, whole numbers, truth values and messages compared exactly; real values within 1e-9 relative (a 0.1 percent error in a formula term fails)"
@@ -225,7 +225,7 @@
   "program": "autocad",
   "op": "the DIESEL function upper",
   "statement": "Dino 8's status-line expression evaluator provides an upper function: $(upper,text) is its argument text with every ASCII letter in upper case and every other character unchanged, quoted text loses its quotes, arguments are evaluated first, the name is read in any letter case and a wrong number of arguments gives $?.",
-  "corpus": "fam_censusthirtysix_tests.cpp: 15 random texts, 7 fixed texts, quoted, nested, case and error forms",
+  "corpus": "fam_censusthirtysix_tests.cpp: 49 table calls (random and fixed texts, quoted, nested, case and error forms, upper and lower)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "texts, whole numbers, truth values and messages compared exactly; real values within 1e-9 relative (a 0.1 percent error in a formula term fails)"
@@ -246,7 +246,7 @@
   "program": "autocad",
   "op": "the DIESEL function eq",
   "statement": "Dino 8's status-line expression evaluator provides an eq function: $(eq,a,b) is 1 when the two argument texts (after evaluation and removal of enclosing quotes) are identical character for character, and 0 otherwise (letter case, blanks and number spelling matter); a wrong number of arguments gives $?.",
-  "corpus": "fam_censusthirtysix_tests.cpp: 13 text pairs and 10 quoted, nested, case and error forms",
+  "corpus": "fam_censusthirtysix_tests.cpp: 23 table calls (text pairs, quoted, nested, case and error forms)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "texts, whole numbers, truth values and messages compared exactly; real values within 1e-9 relative (a 0.1 percent error in a formula term fails)"
@@ -266,8 +266,8 @@
   "test": "extra::FamCensusThirtySixDieselXor",
   "program": "autocad",
   "op": "the DIESEL function xor",
-  "statement": "Dino 8's status-line expression evaluator provides an xor function: $(xor,a,b,...) with two to nine numeric arguments is the bitwise exclusive or of their whole parts (a real is cut towards zero), written as a plain whole number; one argument, ten arguments and a non-number give $?; the sibling functions and and or follow the same argument rules and are checked in the same table.",
-  "corpus": "fam_censusthirtysix_tests.cpp: 42 random calls, 8 pairs x 3 functions, 5 refusals per function",
+  "statement": "Dino 8's status-line expression evaluator provides an xor function: $(xor,a,b,...) with two to nine numeric arguments is the bitwise exclusive or of their whole parts (a real is cut towards zero), written as a plain whole number; one argument, ten arguments and a non-number give $? (the limit of nine arguments is current Dino 8 behaviour, pinned as such, not a rule of the language); the sibling functions and and or follow the same argument rules and are checked in the same table.",
+  "corpus": "fam_censusthirtysix_tests.cpp: 90 table calls for xor, and, or (random calls, fixed pairs, refusals)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "texts, whole numbers, truth values and messages compared exactly; real values within 1e-9 relative (a 0.1 percent error in a formula term fails)"
@@ -287,8 +287,8 @@
   "test": "extra::FamCensusThirtySixDieselFix",
   "program": "autocad",
   "op": "the DIESEL function fix",
-  "statement": "Dino 8's status-line expression evaluator provides a fix function: $(fix,x) is the whole part of the number x (cut towards zero, so -2.7 gives -2 and -0.5 gives 0), written as a plain whole number; quoted numbers are read, a non-number, an empty argument and a wrong number of arguments give $?.",
-  "corpus": "fam_censusthirtysix_tests.cpp: 18 random reals, 14 fixed values, quoted, nested and refusal forms",
+  "statement": "Dino 8's status-line expression evaluator provides a fix function: $(fix,x) is the whole part of the number x (cut towards zero, so -2.7 gives -2 and -0.5 gives 0), written as a plain whole number for numbers below 1e15 in magnitude (larger numbers are not claimed); quoted numbers are read, a non-number, an empty argument and a wrong number of arguments give $?.",
+  "corpus": "fam_censusthirtysix_tests.cpp: 52 table calls (random reals, fixed values below 1e15 in magnitude, quoted, nested and refusal forms)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "texts, whole numbers, truth values and messages compared exactly; real values within 1e-9 relative (a 0.1 percent error in a formula term fails)"
@@ -299,7 +299,7 @@
     "text": "random reals between -1000 and 1000, fixed edge values, quoted and nested forms and refusals"
    }
   ],
-  "rest": "numbers beyond 1e15 and the vendor program's results",
+  "rest": "numbers of magnitude 1e15 and above (including where the written form changes) and the vendor program's results",
   "notes": "P2 census36 2026-12-30: test extra::FamCensusThirtySixDieselFix in dino8-kernel/tests/extra/fam_censusthirtysix_tests.cpp, script tables from tools/xo/family_harness/gen_censusthirtysix.py (oracle: that generator alone, closed-form mathematics and plain definitions); clauses c1 all asserted; narrowed as in the statement, remainder in open row D8-AUTOCAD-SPLITB-9011"
  },
  {
@@ -309,7 +309,7 @@
   "program": "autocad",
   "op": "the DIESEL function eval",
   "statement": "Dino 8's status-line expression evaluator provides an eval function: $(eval,text) evaluates its argument and then evaluates the resulting text again as an expression (so a variable holding the text $(*,6,7) gives 42 where the plain variable gives the text itself), plain text evaluates to itself, and a wrong number of arguments or a failing argument gives $?.",
-  "corpus": "fam_censusthirtysix_tests.cpp: 12 evaluation forms",
+  "corpus": "fam_censusthirtysix_tests.cpp: 18 evaluation forms",
   "tolerance": {
    "class": "EXACT",
    "threshold": "texts, whole numbers, truth values and messages compared exactly; real values within 1e-9 relative (a 0.1 percent error in a formula term fails)"
@@ -330,7 +330,7 @@
   "program": "autocad",
   "op": "the application automation object",
   "statement": "Dino 8's automation layer (the vla- functions) provides an application object: vlax-get-acad-object returns an object value whose Name is Dino 8 and whose ActiveDocument is the same document object every time; the name can be read with get-property in any letter case, an unknown property, a write to Name or ActiveDocument, a non-object argument and wrong argument counts are refused with a message.",
-  "corpus": "fam_censusthirtysix_tests.cpp: 7 steps for existence and 11 refusals",
+  "corpus": "fam_censusthirtysix_tests.cpp: 13 steps for existence and 11 refused calls",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "texts, whole numbers, truth values and messages compared exactly; real values within 1e-9 relative (a 0.1 percent error in a formula term fails)"
@@ -355,7 +355,7 @@
   "program": "autocad",
   "op": "the document automation object",
   "statement": "Dino 8's automation layer (the vla- functions) provides a document object: it is reached as the application's ActiveDocument, gives its ModelSpace collection (the same one on each call) and the Application it belongs to, counts the objects of the model space, and refuses an unknown property, a write to ModelSpace, any method (it has none yet) and a non-object argument with a message.",
-  "corpus": "fam_censusthirtysix_tests.cpp: 12 steps",
+  "corpus": "fam_censusthirtysix_tests.cpp: 14 steps",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "texts, whole numbers, truth values and messages compared exactly; real values within 1e-9 relative (a 0.1 percent error in a formula term fails)"
@@ -376,7 +376,7 @@
   "program": "autocad",
   "op": "the model space collection object",
   "statement": "Dino 8's automation layer (the vla- functions) provides a model-space collection (without a drawing host Count is 0, Item is refused and the Add methods say the entity access is not available): Count is the number of objects added and not deleted, Item(i) gives the i-th object in creation order and refuses a negative, too large, non-whole or non-number index with an invalid-index message, deleting an object lowers Count and shifts the later items, Name is *Model_Space, Count and Name cannot be written, the Add methods refuse a wrong number of arguments and leave Count unchanged, and unknown methods and properties are refused.",
-  "corpus": "fam_censusthirtysix_tests.cpp: 9 additions, 8 invalid indexes, 3 deletions, 9 argument-count refusals",
+  "corpus": "fam_censusthirtysix_tests.cpp: 9 additions, 8 invalid-index refusals, 3 deletions, 9 argument-count refusals",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "texts, whole numbers, truth values and messages compared exactly; real values within 1e-9 relative (a 0.1 percent error in a formula term fails)"
@@ -413,7 +413,7 @@
   "program": "autocad",
   "op": "the line automation object",
   "statement": "Dino 8's automation layer (the vla- functions) provides a line object made by AddLine: StartPoint and EndPoint read back what was given, Length is the 3D distance, Angle the direction of the XY difference in radians in the range 0 up to 2 pi, Delta the coordinate difference, StartPoint and EndPoint can be written (a two-number point gets z 0) and update the derived values, Length, Angle and Delta are read-only, points that are not two or three numbers are refused, unrelated properties and methods are refused.",
-  "corpus": "fam_censusthirtysix_tests.cpp: 19 lines, 5 put sequences, 22 refusals",
+  "corpus": "fam_censusthirtysix_tests.cpp: 19 lines, 5 put sequences, 25 refused calls",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "texts, whole numbers, truth values and messages compared exactly; real values within 1e-9 relative (a 0.1 percent error in a formula term fails)"
@@ -442,7 +442,7 @@
   "program": "autocad",
   "op": "the circle automation object",
   "statement": "Dino 8's automation layer (the vla- functions) provides a circle object made by AddCircle: Center, Radius, Diameter (twice the radius), Circumference (2 pi r) and Area (pi r squared) agree for 15 circles, Radius, Diameter and Center can be written (Diameter sets the radius to half) and update the derived values, Area and Circumference are read-only, a non-number radius or diameter and bad points are refused (the message names the value and the property), arc-only and line-only properties are refused, and a stored Normal is read and left alone by Move, Rotate and ScaleEntity.",
-  "corpus": "fam_censusthirtysix_tests.cpp: 15 circles, 6 put sequences, 28 refusals",
+  "corpus": "fam_censusthirtysix_tests.cpp: 15 circles, 6 put sequences, 22 refused calls",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "texts, whole numbers, truth values and messages compared exactly; real values within 1e-9 relative (a 0.1 percent error in a formula term fails)"
@@ -471,7 +471,7 @@
   "program": "autocad",
   "op": "the arc automation object",
   "statement": "Dino 8's automation layer (the vla- functions) provides an arc object made by AddArc with a start angle below its end angle (a sweep of at most 2 pi): Center, Radius, Diameter, StartAngle, EndAngle, TotalAngle (end minus start), ArcLength (r times the sweep), Area (r squared times the sweep over 2) and the StartPoint and EndPoint on the circle agree for 14 arcs (moving an arc leaves its angles and radius alone, scaling leaves its angles alone), the angles, radius and centre can be written and update the derived values, the end points and derived values are read-only, a non-number angle and bad points are refused.",
-  "corpus": "fam_censusthirtysix_tests.cpp: 14 arcs, 6 put sequences, 28 refusals",
+  "corpus": "fam_censusthirtysix_tests.cpp: 14 arcs, 6 put sequences, 23 refused calls",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "texts, whole numbers, truth values and messages compared exactly; real values within 1e-9 relative (a 0.1 percent error in a formula term fails)"
@@ -500,7 +500,7 @@
   "program": "autocad",
   "op": "the point automation object",
   "statement": "Dino 8's automation layer (the vla- functions) provides a point object made by AddPoint: Coordinates reads back the three numbers (a two-number point gets z 0) and can be written, points that are not two or three numbers are refused on creation and on writing, and unrelated properties are refused.",
-  "corpus": "fam_censusthirtysix_tests.cpp: 12 points, 16 refusals",
+  "corpus": "fam_censusthirtysix_tests.cpp: 11 points, 18 refused calls",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "texts, whole numbers, truth values and messages compared exactly; real values within 1e-9 relative (a 0.1 percent error in a formula term fails)"
@@ -508,7 +508,7 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "coordinates of 12 points, written and read back"
+    "text": "coordinates of 11 points, written and read back"
    },
    {
     "id": "c2",
@@ -525,7 +525,7 @@
   "program": "autocad",
   "op": "the lightweight polyline automation object",
   "statement": "Dino 8's automation layer (the vla- functions) provides a lightweight polyline object made by AddLightWeightPolyline from a flat list of x y values with at least three vertices: Coordinates reads back the list, Closed starts as nil and can be written, Length is the sum of the segments (plus the closing segment when Closed), Area is the shoelace area of the vertex list, Coordinates can be replaced (the vertex count in the drawing data follows and the elevation of the first vertex is kept), and a list with fewer than three vertices, an odd number of numbers or a non-number is refused on creation and on replacing.",
-  "corpus": "fam_censusthirtysix_tests.cpp: 12 polygons, 4 replacements, 21 refusals",
+  "corpus": "fam_censusthirtysix_tests.cpp: 12 polygons, 4 replacement sequences, 26 refused calls",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "texts, whole numbers, truth values and messages compared exactly; real values within 1e-9 relative (a 0.1 percent error in a formula term fails)"
@@ -553,8 +553,8 @@
   "test": "extra::FamCensusThirtySixApiEllipse",
   "program": "autocad",
   "op": "the ellipse automation object",
-  "statement": "Dino 8's automation layer (the vla- functions) provides an ellipse object made by AddEllipse from a centre, a major axis vector and a radius ratio: Center, MajorAxis, MajorRadius (the vector length), MinorRadius (major times ratio), RadiusRatio, Area (pi times the two radii) and the full-ellipse angles 0 and 2 pi (or the stored start and end angles of a partial ellipse) are given for 11 ellipses, only Layer and Color can be written and every geometry write is refused with a cannot-be-changed message, bad points and a non-number ratio are refused.",
-  "corpus": "fam_censusthirtysix_tests.cpp: 11 ellipses, 17 refusals",
+  "statement": "Dino 8's automation layer (the vla- functions) provides an ellipse object made by AddEllipse from a centre, a major axis vector and a radius ratio: Center, MajorAxis, MajorRadius (the vector length), MinorRadius (major times ratio), RadiusRatio, Area (pi times the two radii) and the full-ellipse angles 0 and 2 pi (or the stored start and end angles of a partial ellipse) are given for 12 ellipses, only Layer and Color can be written and every geometry write is refused with a cannot-be-changed message (current Dino 8 behaviour, not a file format rule; the refused calls change nothing), bad points and a non-number ratio are refused.",
+  "corpus": "fam_censusthirtysix_tests.cpp: 12 ellipses, 13 refused calls",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "texts, whole numbers, truth values and messages compared exactly; real values within 1e-9 relative (a 0.1 percent error in a formula term fails)"
@@ -562,7 +562,7 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "values of 11 ellipses"
+    "text": "values of 12 ellipses"
    },
    {
     "id": "c2",
@@ -578,8 +578,8 @@
   "test": "extra::FamCensusThirtySixApiSpline",
   "program": "autocad",
   "op": "the spline automation object",
-  "statement": "Dino 8's automation layer (the vla- functions) gives a spline object (reached from an entity name) with Degree, NumberOfControlPoints and ControlPoints read from its data for three splines; only Layer and Color can be written and writes of the degree or the control points are refused with a cannot-be-changed message, and radius or length properties are refused.",
-  "corpus": "fam_censusthirtysix_tests.cpp: 3 splines and 8 steps",
+  "statement": "Dino 8's automation layer (the vla- functions) gives a spline object (reached from an entity name) with Degree, NumberOfControlPoints and ControlPoints read from its data for 3 splines; only Layer and Color can be written and writes of the degree or the control points are refused with a cannot-be-changed message (current Dino 8 behaviour, not a file format rule; the refused calls change nothing), and radius or length properties are refused.",
+  "corpus": "fam_censusthirtysix_tests.cpp: 3 splines and 14 steps of write and refusal checks",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "texts, whole numbers, truth values and messages compared exactly; real values within 1e-9 relative (a 0.1 percent error in a formula term fails)"
@@ -587,7 +587,7 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "degree, count and control points of three splines"
+    "text": "degree, count and control points of 3 splines"
    },
    {
     "id": "c2",
@@ -604,7 +604,7 @@
   "program": "autocad",
   "op": "the database object base of the automation layer",
   "statement": "Dino 8's automation layer (the vla- functions) gives every drawing object an ObjectID (a whole number equal to its entity name and distinct for distinct objects), a Handle (read-only text from the drawing data), an identity that survives the round trip object to entity name and back, and Delete or Erase that removes it from the model space; any later use of a deleted object, including deleting it again, is refused with an erased message.",
-  "corpus": "fam_censusthirtysix_tests.cpp: 6 objects and 10 uses of an erased object",
+  "corpus": "fam_censusthirtysix_tests.cpp: 6 objects and 12 refused uses of an erased object",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "texts, whole numbers, truth values and messages compared exactly; real values within 1e-9 relative (a 0.1 percent error in a formula term fails)"
@@ -628,8 +628,8 @@
   "test": "extra::FamCensusThirtySixApiEntity",
   "program": "autocad",
   "op": "the graphical object base of the automation layer",
-  "statement": "Dino 8's automation layer (the vla- functions) gives every graphical object a Layer (text, can be empty), a Color (a whole number, 256 until set) and the methods Copy (a new object with the same data and its own id, the original untouched), Update (asks the host to redraw the object once per call), Move (translation by the vector between two points), Rotate (turn about a base point in the XY plane, arcs also add the angle) and ScaleEntity (scale about a base point by a positive factor, radii multiply, arc lengths follow); wrong types, a scale factor of zero or less, bad points, wrong argument counts and objects the methods do not support (ellipse, spline) are refused with a message and change nothing.",
-  "corpus": "fam_censusthirtysix_tests.cpp: 6 kinds, copy cases, 5 transform sequences over 5 kinds, 21 refusals",
+  "statement": "Dino 8's automation layer (the vla- functions) gives every graphical object a Layer (text, can be empty), a Color (a whole number, 256 until set) and the methods Copy (a new object with the same data and its own id, the original untouched), Update (asks the host to redraw the object once per call), Move (translation by the vector between two points), Rotate (turn about a base point in the XY plane, arcs also add the angle; angles that leave the range 0 up to 2 pi are not claimed) and ScaleEntity (scale about a base point by a positive factor, radii multiply, arc lengths follow); wrong types, a scale factor of zero or less, bad points, wrong argument counts and objects the methods do not support (ellipse, spline) are refused with a message and change nothing.",
+  "corpus": "fam_censusthirtysix_tests.cpp: layer and colour and copy cases over 6 kinds, 5 transform sequences (line, circle, arc, point each) plus polylines, 20 refused calls",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "texts, whole numbers, truth values and messages compared exactly; real values within 1e-9 relative (a 0.1 percent error in a formula term fails)"
