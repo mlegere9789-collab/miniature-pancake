@@ -496,7 +496,7 @@ D8_EXTRA_TEST(BimAttrMaterialThermal) {
     const s17::ThermalOutput o = s17::ThermalFromSkins(spec);
     std::vector<double> got{o.ok ? 1.0 : 0.0};
     if (o.ok) {
-      got.insert(got.end(), {o.r_layers, o.r_si, o.r_se, o.r_total, o.u_value, o.headline, o.areal_heat_capacity, o.mass_per_area});
+      got.insert(got.end(), {o.r_layers, o.r_si, o.r_se, o.r_total, o.u_value, o.headline, o.areal_heat_capacity, o.mass_per_area, o.overridden ? 1.0 : 0.0});
     }
     // clause: D8-ARCHICAD-ATTRIB-0011 c1
     // clause: D8-ARCHICAD-ATTRIB-0011 c2
