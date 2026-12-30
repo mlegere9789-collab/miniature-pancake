@@ -25,6 +25,11 @@ PROPS = {
         "volume_net": "General_NetVolume", "perimeter": "General_FloorPlanPerimeter", "top_elev": "Slab_TopElevation",
         "bottom_elev": "Slab_BottomElevation",
     },
+    "Column": {
+        "width": "Column_CoreWidth", "depth": "Column_CoreDepth", "volume_gross": "Column_GrossCoreVolume",
+        "side_area": "Column_GrossCoreSideSurfaceArea", "top_area": "Column_GrossCoreTopSurfaceArea",
+        "perimeter_base": "Column_PerimeterOfBase", "height_max": "Column_MaximumHeight", "height_min": "Column_MinimumHeight",
+    },
     "Zone": {
         "area": "Zone_CalculatedArea", "area_net": "Zone_NetArea", "perimeter": "Zone_Perimeter", "perimeter_net": "Zone_NetPerimeter",
         "walls_perimeter": "Zone_WallsPerimeter", "walls_area": "Zone_WallsSurfaceArea", "floor_thickness": "Zone_FloorThickness",
@@ -111,6 +116,8 @@ def main():
                 hit = [e for e in data["Slab"] if close(e["area_top"], g["w"] * g["h"]) and close(e["perimeter"], 2 * (g["w"] + g["h"]))]
             elif op == "beam_default":
                 hit = [e for e in data["Beam"] if close(e["length"], g["length"])]
+            elif op == "column_default":
+                hit = data["Column"]
             elif op == "zone_in_room_rect":
                 hit = data["Zone"] if len(data["Zone"]) == 1 else []
             elif op == "wall_room_rect":

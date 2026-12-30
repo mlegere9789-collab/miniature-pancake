@@ -40,7 +40,13 @@ Archicad installed (version), the Python package (free), and the development kit
 
 ## Observed 2026-12-30 (update)
 * Build 29.3000 INT. The JSON interface of this build has no element-creation commands, so element creation is done by driving the application window and
-  reading built-in quantities over JSON. Only walls (lengths, three heights, one closed room), a zone, rectangular slabs and beams (24 records) were observed. Everything else in cases.jsonl (485 cases) is an Unknown until the
+  reading built-in quantities over JSON. Only walls (lengths, three heights, one closed room), a zone, rectangular slabs and beams (25 records) were observed. Everything else in cases.jsonl (486 cases) is an Unknown until the
   C++ add-on route or a longer supervised GUI session is used. See ../REPORT-2026-12-30-sketchup-archicad.md.
 
+
+
+## Task list addition (owner, 2026-12-30): Archicad Learning Center tours
+* Work through every product tour in the Learning Center, in order, as a way to reach element types and settings that are slow to build by hand.
+* Observer rules still apply: tour text, sample content and screenshots are vendor material and are never copied into the repository; only numbers read back
+  over the JSON interface from elements built during a tour, plus our own notes on what was done, are recorded. Status: not started.
 

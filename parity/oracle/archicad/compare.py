@@ -17,8 +17,8 @@ REL = {"inside_skin_volume", "outside_skin_volume", "net_inside_area", "area", "
        "qto_volume", "surface_area", "profile_area", "area_top", "area_bottom", "edge_area", "holes_area", "volume_gross",
        "volume_net", "side_area_left", "side_area_right", "end_area"}
 ABS = {"length", "height", "end_thickness", "ridge_height", "inches", "thickness", "perimeter", "top_elev", "bottom_elev", "width"}
-REL |= {"area_net", "volume_net", "walls_area"}
-ABS |= {"perimeter_net", "walls_perimeter", "floor_thickness"}
+REL |= {"area_net", "volume_net", "walls_area", "side_area", "top_area"}
+ABS |= {"perimeter_net", "walls_perimeter", "floor_thickness", "depth", "perimeter_base", "height_max", "height_min"}
 ALLOWED = EXACT | REL | ABS | {"value", "rounded", "parsed", "layer_volumes"}
 REL_TOL, ABS_TOL = 1e-6, 1e-6
 

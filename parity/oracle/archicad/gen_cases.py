@@ -48,6 +48,9 @@ def gen():
     add("ROOM", "wall_room_rect", {"w": 5.0, "h": 4.0}, "wall_junctions_solid_ops", room_m)
     add("ZROOM", "zone_in_room_rect", {"w": 5.0, "h": 4.0}, "zones",
         ["area", "area_net", "perimeter", "perimeter_net", "walls_perimeter", "walls_area", "floor_thickness", "volume_net", "count"])
+    # A column placed with the tool defaults (identical copies measure the same: one record).
+    add("COLD", "column_default", {}, "beams_columns",
+        ["width", "depth", "volume_gross", "side_area", "top_area", "perimeter_base", "height_max", "height_min", "count"])
     # Rectangular slabs drawn with the tool defaults (composite slab, 0.3 m thick), and beams with the default cross-section.
     for w, h in ((4.0, 3.0), (2.0, 3.0), (5.0, 2.0), (1.0, 1.0), (0.5, 0.5)):
         add("SLABR", "slab_rect_default", {"w": w, "h": h}, "slabs",

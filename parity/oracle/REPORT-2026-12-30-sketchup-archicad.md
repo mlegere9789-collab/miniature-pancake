@@ -6,7 +6,7 @@ Observer machine, owner-authorised. Numbers, counts and flags only; no vendor ma
 
 | Program | Build | Cases generated | Golden records | Status |
 |---|---|---|---|---|
-| Archicad | 29.3000 INT (installed 29.0.0.3000) | 485 | **24** (9 wall lengths, 3 wall heights, 5 rectangular slabs, 5 beam lengths, 1 closed room of 4 walls, 1 zone) | partial: elements drawn in the application window, quantities read over JSON |
+| Archicad | 29.3000 INT (installed 29.0.0.3000) | 486 | **25** (9 wall lengths, 3 wall heights, 5 rectangular slabs, 5 beam lengths, 1 closed room of 4 walls, 1 zone, 1 default column) | partial: elements drawn in the application window, quantities read over JSON |
 | SketchUp | 2026 (26.2.243) | 905 | **0** | not observed: the executable is no longer on disk (see below) |
 
 Nothing here reaches the "at least 600 / 500 cases" target in golden form. The generators and runners exist; the measurements do not.
@@ -24,6 +24,12 @@ Nothing here reaches the "at least 600 / 500 cases" target in golden form. The g
   (`ARC-ROOM-0001`, walls in drawing order): wall corner clean-up changes the inside-skin volume by wall, 3.75 / 2.8125 / 3.5625 / 2.625 m3 for walls of
   5, 4, 5, 4 m (an isolated 5 m wall would give 3.75 and an isolated 4 m wall 3.0). A zone clicked inside that room (`ARC-ZROOM-0001`): calculated and net area
   15.75 m2, perimeter 16.0 m, which equals the room measured to the inside of the 0.25 m core on every side (4.5 x 3.5 m); floor thickness 0.1 m.
+* **Measured, fourth tranche (1 record, in a fresh project after the earlier one was closed).** A default column (`ARC-COLD-0001`): 0.3 x 0.3 m core, 2.8 m
+  high, volume 0.252 m3, side area 3.36 m2, perimeter of base 1.2 m. Merged into the same golden file; the other 24 records come from the earlier project.
+* **Tried and not recorded.** Two pitched roofs were placed by free clicks (pivot polygon rectangle, 45 degree default pitch, 0.3 m thick). Their footprints are
+  irregular hip shapes that cannot be described by typed inputs, so a Dino 8 runner could not reproduce them; no record is kept (Unknown). Curtain walls, stairs,
+  shells, morphs and object parameters were not attempted: each needs multi-step dialogs or non-reproducible clicking. The Learning Center tours were added to the
+  task list on the owner's request and not started.
 * **Driving Archicad: lessons for the next session.** The JSON port stops answering while a modal dialog is open, and keystrokes sent while one is open are lost.
   Dialogs seen: an Information dialog about elements changed on unseen stories (Undo / Continue), a warning when deleting elevation markers, and "no closed
   polygon" when a zone click lands outside the room. Typed tracker values work for the straight-wall chain only intermittently; the rectangular wall method
