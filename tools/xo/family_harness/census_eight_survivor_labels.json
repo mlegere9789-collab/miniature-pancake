@@ -7,30 +7,6 @@
  },
  {
   "file": "mesh_edit.cpp",
-  "line": 68,
-  "kind": "outside_claim",
-  "reason": "the two-dimensional basis of the ear clipping of a polygon with more than four corners (only the caps of the n-gon cylinder, n of 5 or more, reach it): the rows pin the number of cap triangles, the area, the volume and the closedness, which hold for every triangulation of a convex cap; which diagonals the ear clipping picks and the basis it works in are not claimed"
- },
- {
-  "file": "mesh_edit.cpp",
-  "line": 69,
-  "kind": "outside_claim",
-  "reason": "the two-dimensional basis of the ear clipping of a polygon with more than four corners (only the caps of the n-gon cylinder, n of 5 or more, reach it): the rows pin the number of cap triangles, the area, the volume and the closedness, which hold for every triangulation of a convex cap; which diagonals the ear clipping picks and the basis it works in are not claimed"
- },
- {
-  "file": "mesh_edit.cpp",
-  "line": 70,
-  "kind": "outside_claim",
-  "reason": "the two-dimensional basis of the ear clipping of a polygon with more than four corners (only the caps of the n-gon cylinder, n of 5 or more, reach it): the rows pin the number of cap triangles, the area, the volume and the closedness, which hold for every triangulation of a convex cap; which diagonals the ear clipping picks and the basis it works in are not claimed"
- },
- {
-  "file": "mesh_edit.cpp",
-  "line": 74,
-  "kind": "outside_claim",
-  "reason": "the two-dimensional basis of the ear clipping of a polygon with more than four corners (only the caps of the n-gon cylinder, n of 5 or more, reach it): the rows pin the number of cap triangles, the area, the volume and the closedness, which hold for every triangulation of a convex cap; which diagonals the ear clipping picks and the basis it works in are not claimed"
- },
- {
-  "file": "mesh_edit.cpp",
   "line": 81,
   "kind": "equivalent",
   "reason": "the remap entries are only tested with '< 0'; -2 behaves like -1"
@@ -46,12 +22,6 @@
   "line": 96,
   "kind": "equivalent",
   "reason": "the first pass numbers every used vertex in index order; if the last index is skipped there it receives the next free number when its first face is processed, and every other used vertex is already numbered, so it still comes last, the same place as in the original"
- },
- {
-  "file": "mesh_edit.cpp",
-  "line": 104,
-  "kind": "equivalent",
-  "reason": "the branches for 3 and for 4 corners come first, so only polygons with more than 4 corners reach this test; 'k > 3' and 'k >= 4' give the same decision there"
  },
  {
   "file": "mesh_edit.cpp",
@@ -145,12 +115,6 @@
  },
  {
   "file": "mesh_edit.cpp",
-  "line": 391,
-  "kind": "outside_claim",
-  "reason": "the mutants that store 2 or -1 are equivalent (the flag is only tested for non-zero); the mutants '||' and '<=' differ only for a listed vertex index outside the mesh, which the statement leaves out (listed vertices are taken inside the mesh); with in-range lists they behave like the original, also in an address-sanitizer run"
- },
- {
-  "file": "mesh_edit.cpp",
   "line": 397,
   "kind": "equivalent",
   "reason": "the point Point3d::Origin is the zero point, so adding it or subtracting it changes nothing"
@@ -178,12 +142,6 @@
   "line": 918,
   "kind": "equivalent",
   "reason": "the value is only tested for being non-zero, and both 2 and -1 are non-zero"
- },
- {
-  "file": "mesh_edit.cpp",
-  "line": 929,
-  "kind": "outside_claim",
-  "reason": "the lower clamp of the cosine only matters when rounding puts the dot product of two unit normals just below -1 (faces folded flat onto each other), where the unclamped value gives not-a-number; the face-set rows do not claim joining such faces in the flat-regions mode (the same clamp is pinned for sharp edges, line 158)"
  },
  {
   "file": "mesh_edit.cpp",
@@ -244,5 +202,17 @@
   "line": 288,
   "kind": "equivalent",
   "reason": "starting the fan at i = 0 adds the cross product of the zero vector (the first corner minus itself) and so nothing (the other two mutants of this line, i = -1 and the sum in the second operand, were killed in the sanitizer runs)"
+ },
+ {
+  "file": "mesh_edit.cpp",
+  "line": 391,
+  "kind": "equivalent",
+  "reason": "the mutants that store 2 or -1 into the flag are equivalent because the flag is only tested for being non-zero; the mutants '||' and '<=' are undefined behaviour for a listed index outside the mesh (-1 and the vertex count are in the table) and were killed in the sanitizer runs"
+ },
+ {
+  "file": "mesh_edit.cpp",
+  "line": 130,
+  "kind": "equivalent",
+  "reason": "the deleted statement is the path compression of Find (p[x] = p[p[x]]); the loop then still walks x = p[x] to the root, so the root found is the same and only the speed of later calls differs"
  }
 ]
