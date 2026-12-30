@@ -1,0 +1,704 @@
+[
+ {
+  "id": "D8-REVIT-CENSUS-1437",
+  "split_id": "D8-REVIT-SPLITB-6001",
+  "test": "extra::FamCensusTenAbs",
+  "program": "revit",
+  "op": "the Flow component Absolute",
+  "statement": "Dino 8's Absolute component (the Flow engine) gives the absolute value of a number: a negative number gives its positive counterpart exactly (-3, -0.5, -1e-300, -1e300), a positive number and zero give themselves.",
+  "corpus": "fam_censusten_tests.cpp with data/fam_censusten_data.h (gen_censusten.py): 7 cases in 3 clause groups (c1 4, c2 2, c3 1) from the closed form |x|",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within the tolerance column of each case (0 to 1e-12 absolute, or 1e-13 relative, stated per case); refusals equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "negative inputs give the same magnitude with the sign dropped (integers, fractions, 1e-300 and 1e300)"
+   },
+   {
+    "id": "c2",
+    "text": "positive inputs are returned unchanged"
+   },
+   {
+    "id": "c3",
+    "text": "zero gives zero"
+   }
+  ],
+  "rest": "behaviour for the text, list and missing inputs, the matching of lists of values item by item, the node description and palette entry",
+  "notes": "P2 census10 2026-12-30: test extra::FamCensusTenAbs in dino8-kernel/tests/extra/fam_censusten_tests.cpp, tables from tools/xo/family_harness/gen_censusten.py (oracle: the closed form |x|); clauses c1, c2, c3 all asserted; narrowed to the Dino Flow component Absolute, remainder in open row D8-REVIT-SPLITB-6001"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1460",
+  "split_id": "D8-REVIT-SPLITB-6002",
+  "test": "extra::FamCensusTenSine",
+  "program": "revit",
+  "op": "the Flow component Sine",
+  "statement": "Dino 8's Sine component (the Flow engine) gives the sine of an angle given in radians: the principal angles of the first and second quadrants and 0, 180, 270 degrees, negative angles, angles beyond one turn, and plain numbers read as radians (the number 90 is 90 radians, not a right angle); its values are in [-1, 1].",
+  "corpus": "fam_censusten_tests.cpp with data/fam_censusten_data.h (gen_censusten.py): 16 cases in 3 clause groups (c1 9, c2 4, c3 3) from Python math.sin on the stated double input",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 absolute of the Python value (a 0.1 percent error in any term is far outside)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the sine of 0 and of 30, 45, 60, 90 (where defined), 120, 135, 180 and 270 degrees, given in radians"
+   },
+   {
+    "id": "c2",
+    "text": "negative angles and angles beyond one turn"
+   },
+   {
+    "id": "c3",
+    "text": "the input is in radians: 1, 30 and 90 are read as radians"
+   }
+  ],
+  "rest": "angles where the function is undefined or not finite, values near them, the unit setting of the document, lists of angles item by item, the node description",
+  "notes": "P2 census10 2026-12-30: test extra::FamCensusTenSine in dino8-kernel/tests/extra/fam_censusten_tests.cpp, tables from tools/xo/family_harness/gen_censusten.py (oracle: Python math.sin on the stated double input); clauses c1, c2, c3 all asserted; narrowed to the Dino Flow component Sine, remainder in open row D8-REVIT-SPLITB-6002"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1444",
+  "split_id": "D8-REVIT-SPLITB-6003",
+  "test": "extra::FamCensusTenCosine",
+  "program": "revit",
+  "op": "the Flow component Cosine",
+  "statement": "Dino 8's Cosine component (the Flow engine) gives the cosine of an angle given in radians: the principal angles of the first and second quadrants and 0, 180, 270 degrees, negative angles, angles beyond one turn, and plain numbers read as radians (the number 90 is 90 radians, not a right angle); its values are in [-1, 1].",
+  "corpus": "fam_censusten_tests.cpp with data/fam_censusten_data.h (gen_censusten.py): 16 cases in 3 clause groups (c1 9, c2 4, c3 3) from Python math.cos on the stated double input",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 absolute of the Python value (a 0.1 percent error in any term is far outside)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the cosine of 0 and of 30, 45, 60, 90 (where defined), 120, 135, 180 and 270 degrees, given in radians"
+   },
+   {
+    "id": "c2",
+    "text": "negative angles and angles beyond one turn"
+   },
+   {
+    "id": "c3",
+    "text": "the input is in radians: 1, 30 and 90 are read as radians"
+   }
+  ],
+  "rest": "angles where the function is undefined or not finite, values near them, the unit setting of the document, lists of angles item by item, the node description",
+  "notes": "P2 census10 2026-12-30: test extra::FamCensusTenCosine in dino8-kernel/tests/extra/fam_censusten_tests.cpp, tables from tools/xo/family_harness/gen_censusten.py (oracle: Python math.cos on the stated double input); clauses c1, c2, c3 all asserted; narrowed to the Dino Flow component Cosine, remainder in open row D8-REVIT-SPLITB-6003"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1463",
+  "split_id": "D8-REVIT-SPLITB-6004",
+  "test": "extra::FamCensusTenTangent",
+  "program": "revit",
+  "op": "the Flow component Tangent",
+  "statement": "Dino 8's Tangent component (the Flow engine) gives the tangent of an angle given in radians: the principal angles of the first and second quadrants and 0, 180, 270 degrees, negative angles, angles beyond one turn, and plain numbers read as radians (the number 90 is 90 radians, not a right angle); the angles where it is undefined (odd multiples of 90 degrees) are not claimed.",
+  "corpus": "fam_censusten_tests.cpp with data/fam_censusten_data.h (gen_censusten.py): 15 cases in 3 clause groups (c1 8, c2 4, c3 3) from Python math.tan on the stated double input",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 absolute of the Python value (a 0.1 percent error in any term is far outside)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the tangent of 0 and of 30, 45, 60, 90 (where defined), 120, 135, 180 and 270 degrees, given in radians"
+   },
+   {
+    "id": "c2",
+    "text": "negative angles and angles beyond one turn"
+   },
+   {
+    "id": "c3",
+    "text": "the input is in radians: 1, 30 and 90 are read as radians"
+   }
+  ],
+  "rest": "angles where the function is undefined or not finite, values near them, the unit setting of the document, lists of angles item by item, the node description",
+  "notes": "P2 census10 2026-12-30: test extra::FamCensusTenTangent in dino8-kernel/tests/extra/fam_censusten_tests.cpp, tables from tools/xo/family_harness/gen_censusten.py (oracle: Python math.tan on the stated double input); clauses c1, c2, c3 all asserted; narrowed to the Dino Flow component Tangent, remainder in open row D8-REVIT-SPLITB-6004"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1461",
+  "split_id": "D8-REVIT-SPLITB-6005",
+  "test": "extra::FamCensusTenSqrt",
+  "program": "revit",
+  "op": "the Flow component Sqrt",
+  "statement": "Dino 8's Sqrt component (the Flow engine) gives the square root of a number that is zero or positive: 0, 1, 4 and a quarter give 0, 1, 2 and a half, non-squares such as 2, 3 and 123456789 give the rounded root, and 1e-6 and 1e12 give 1e-3 and 1e6.",
+  "corpus": "fam_censusten_tests.cpp with data/fam_censusten_data.h (gen_censusten.py): 9 cases in 3 clause groups (c1 4, c2 3, c3 2) from Python math.sqrt",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-13 relative of the Python value"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "perfect squares (0, 1, 4, 0.25) give exact roots"
+   },
+   {
+    "id": "c2",
+    "text": "2, 3 and one millionth give the rounded square root"
+   },
+   {
+    "id": "c3",
+    "text": "a large square (1e12) and a large non-square"
+   }
+  ],
+  "rest": "negative inputs (the node's own result for them is not pinned), lists item by item, the node description",
+  "notes": "P2 census10 2026-12-30: test extra::FamCensusTenSqrt in dino8-kernel/tests/extra/fam_censusten_tests.cpp, tables from tools/xo/family_harness/gen_censusten.py (oracle: Python math.sqrt); clauses c1, c2, c3 all asserted; narrowed to the Dino Flow component Sqrt, remainder in open row D8-REVIT-SPLITB-6005"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1445",
+  "split_id": "D8-REVIT-SPLITB-6006",
+  "test": "extra::FamCensusTenRadians",
+  "program": "revit",
+  "op": "the Flow component Radians",
+  "statement": "Dino 8's Radians component (the Flow engine) converts degrees to radians by multiplying by pi over 180: 180 gives pi, 90 gives pi over 2, 0 gives 0, 1 gives 0.017453..., negative angles keep their sign and 720 degrees gives four pi (angles are not reduced to one turn).",
+  "corpus": "fam_censusten_tests.cpp with data/fam_censusten_data.h (gen_censusten.py): 8 cases in 3 clause groups (c1 5, c2 2, c3 1) from the closed form degrees x pi / 180",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-13 of the closed form"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "0, 90, 180, 360 and 1 degree"
+   },
+   {
+    "id": "c2",
+    "text": "negative angles and 720 degrees (no reduction)"
+   },
+   {
+    "id": "c3",
+    "text": "a fractional angle (37.5)"
+   }
+  ],
+  "rest": "lists item by item, the reverse conversion node, the node description",
+  "notes": "P2 census10 2026-12-30: test extra::FamCensusTenRadians in dino8-kernel/tests/extra/fam_censusten_tests.cpp, tables from tools/xo/family_harness/gen_censusten.py (oracle: the closed form degrees x pi / 180); clauses c1, c2, c3 all asserted; narrowed to the Dino Flow component Radians, remainder in open row D8-REVIT-SPLITB-6006"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1451",
+  "split_id": "D8-REVIT-SPLITB-6007",
+  "test": "extra::FamCensusTenMax",
+  "program": "revit",
+  "op": "the Flow component Maximum",
+  "statement": "Dino 8's Maximum component (the Flow engine) gives the larger of two numbers: for either order of the two, for two negatives, for equal numbers, for zero against a negative and for numbers a factor of 1e18 apart.",
+  "corpus": "fam_censusten_tests.cpp with data/fam_censusten_data.h (gen_censusten.py): 9 cases in 4 clause groups (c1 2, c2 2, c3 2, c4 3) from Python max",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "exact equality"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a below b and a above b give b and a"
+   },
+   {
+    "id": "c2",
+    "text": "two negative numbers"
+   },
+   {
+    "id": "c3",
+    "text": "equal numbers and zero against a negative"
+   },
+   {
+    "id": "c4",
+    "text": "very different magnitudes and mixed signs"
+   }
+  ],
+  "rest": "lists item by item, more than two inputs, not-a-number inputs, the node description",
+  "notes": "P2 census10 2026-12-30: test extra::FamCensusTenMax in dino8-kernel/tests/extra/fam_censusten_tests.cpp, tables from tools/xo/family_harness/gen_censusten.py (oracle: Python max); clauses c1, c2, c3, c4 all asserted; narrowed to the Dino Flow component Maximum, remainder in open row D8-REVIT-SPLITB-6007"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1452",
+  "split_id": "D8-REVIT-SPLITB-6008",
+  "test": "extra::FamCensusTenMin",
+  "program": "revit",
+  "op": "the Flow component Minimum",
+  "statement": "Dino 8's Minimum component (the Flow engine) gives the smaller of two numbers: for either order of the two, for two negatives, for equal numbers, for zero against a negative and for numbers a factor of 1e18 apart.",
+  "corpus": "fam_censusten_tests.cpp with data/fam_censusten_data.h (gen_censusten.py): 9 cases in 4 clause groups (c1 2, c2 2, c3 2, c4 3) from Python min",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "exact equality"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a below b and a above b give a and b"
+   },
+   {
+    "id": "c2",
+    "text": "two negative numbers"
+   },
+   {
+    "id": "c3",
+    "text": "equal numbers and zero against a negative"
+   },
+   {
+    "id": "c4",
+    "text": "very different magnitudes and mixed signs"
+   }
+  ],
+  "rest": "lists item by item, more than two inputs, not-a-number inputs, the node description",
+  "notes": "P2 census10 2026-12-30: test extra::FamCensusTenMin in dino8-kernel/tests/extra/fam_censusten_tests.cpp, tables from tools/xo/family_harness/gen_censusten.py (oracle: Python min); clauses c1, c2, c3, c4 all asserted; narrowed to the Dino Flow component Minimum, remainder in open row D8-REVIT-SPLITB-6008"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1453",
+  "split_id": "D8-REVIT-SPLITB-6009",
+  "test": "extra::FamCensusTenModulus",
+  "program": "revit",
+  "op": "the Flow component Modulus",
+  "statement": "Dino 8's Modulus component (the Flow engine) gives the remainder of the integer division of whole numbers A by B as a whole number that takes the sign of A and is smaller in size than B (7 mod 3 is 1, -7 mod 3 is -1, 7 mod -3 is 1, -7 mod -3 is -1, 6 mod 3 is 0, 2 mod 5 is 2), and refuses a zero divisor with an error and no result.",
+  "corpus": "fam_censusten_tests.cpp with data/fam_censusten_data.h (gen_censusten.py): 13 cases in 4 clause groups (c1 5, c2 3, c3 2, c4 3) from exact integer remainder (Python math.fmod on integers)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "exact equality of the whole-number result; refusals have an error message and no output"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "positive whole numbers: exact multiples, a dividend smaller than the divisor and large operands"
+   },
+   {
+    "id": "c2",
+    "text": "a negative dividend keeps its sign"
+   },
+   {
+    "id": "c3",
+    "text": "a negative divisor does not change the result"
+   },
+   {
+    "id": "c4",
+    "text": "a zero divisor (also with a zero or negative dividend) is refused with an error and no result"
+   }
+  ],
+  "rest": "operands that are not whole numbers (the component rounds them), operands beyond the int range, the floored (always non-negative) modulo of other programs, lists item by item, the node description",
+  "notes": "P2 census10 2026-12-30: test extra::FamCensusTenModulus in dino8-kernel/tests/extra/fam_censusten_tests.cpp, tables from tools/xo/family_harness/gen_censusten.py (oracle: exact integer remainder (Python math.fmod on integers)); clauses c1, c2, c3, c4 all asserted; narrowed to the Dino Flow component Modulus, remainder in open row D8-REVIT-SPLITB-6009"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1454",
+  "split_id": "D8-REVIT-SPLITB-6010",
+  "test": "extra::FamCensusTenPower",
+  "program": "revit",
+  "op": "the Flow component Power",
+  "statement": "Dino 8's Power component (the Flow engine) raises A to the power B for the cases where the real result exists: integer powers, negative exponents, the exponent one half, exponent 0 (gives 1), base 0, negative bases with integer exponents (sign by parity) and fractional bases and exponents.",
+  "corpus": "fam_censusten_tests.cpp with data/fam_censusten_data.h (gen_censusten.py): 11 cases in 5 clause groups (c1 3, c2 2, c3 2, c4 2, c5 2) from Python math.pow",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-13 relative of the Python value"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "positive integer powers (2^10, 3^2, 5^3)"
+   },
+   {
+    "id": "c2",
+    "text": "a negative exponent and the exponent one half"
+   },
+   {
+    "id": "c3",
+    "text": "exponent 0 and a zero base"
+   },
+   {
+    "id": "c4",
+    "text": "a negative base with an odd and an even integer exponent"
+   },
+   {
+    "id": "c5",
+    "text": "fractional base and exponent"
+   }
+  ],
+  "rest": "a negative base with a fractional exponent, 0 to a negative power, overflow, lists item by item, the node description",
+  "notes": "P2 census10 2026-12-30: test extra::FamCensusTenPower in dino8-kernel/tests/extra/fam_censusten_tests.cpp, tables from tools/xo/family_harness/gen_censusten.py (oracle: Python math.pow); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the Dino Flow component Power, remainder in open row D8-REVIT-SPLITB-6010"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1447",
+  "split_id": "D8-REVIT-SPLITB-6011",
+  "test": "extra::FamCensusTenFactorial",
+  "program": "revit",
+  "op": "the Flow component Factorial",
+  "statement": "Dino 8's Factorial component (the Flow engine) gives n factorial for a whole number n from 0 to 170 (0 and 1 give 1, n up to 20 are exact, larger values agree with the exact integer to 1e-13 relative) and refuses a negative number and a number above 170, whose factorial does not fit a double.",
+  "corpus": "fam_censusten_tests.cpp with data/fam_censusten_data.h (gen_censusten.py): 23 cases in 4 clause groups (c1 11, c2 3, c3 5, c4 4) from exact integer factorial (Python math.factorial)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "exact up to 20 factorial, 1e-13 relative above; refusals have an error message and no output"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "0 to 10 factorial exactly"
+   },
+   {
+    "id": "c2",
+    "text": "12, 15 and 20 factorial exactly"
+   },
+   {
+    "id": "c3",
+    "text": "21, 25, 50, 100 and 170 factorial to 1e-13 relative"
+   },
+   {
+    "id": "c4",
+    "text": "-1, -5, 171 and 1000 are refused with an error and no result"
+   }
+  ],
+  "rest": "the warning text above 20 factorial, non-integer inputs, lists item by item, the node description",
+  "notes": "P2 census10 2026-12-30: test extra::FamCensusTenFactorial in dino8-kernel/tests/extra/fam_censusten_tests.cpp, tables from tools/xo/family_harness/gen_censusten.py (oracle: exact integer factorial (Python math.factorial)); clauses c1, c2, c3, c4 all asserted; narrowed to the Dino Flow component Factorial, remainder in open row D8-REVIT-SPLITB-6011"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1472",
+  "split_id": "D8-REVIT-SPLITB-6012",
+  "test": "extra::FamCensusTenSeries",
+  "program": "revit",
+  "op": "the Flow component Series",
+  "statement": "Dino 8's Series component (the Flow engine) gives Count numbers Start + Step x i for i from 0: any sign and fraction of Start and Step, a zero step (repeats Start), a count of 1, and no numbers for a count of 0 or below; each item is worked out from its index so that tenth steps do not drift.",
+  "corpus": "fam_censusten_tests.cpp with data/fam_censusten_data.h (gen_censusten.py): 9 cases in 5 clause groups (c1 2, c2 2, c3 1, c4 2, c5 2) from the closed form Start + Step x i in Python floats",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-9 of the closed form (counts and emptiness exact)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "five items from 0 step 1 and a negative step"
+   },
+   {
+    "id": "c2",
+    "text": "a zero step and a single item"
+   },
+   {
+    "id": "c3",
+    "text": "fractional start and step"
+   },
+   {
+    "id": "c4",
+    "text": "count 0 and count -3 give an empty list"
+   },
+   {
+    "id": "c5",
+    "text": "ten tenths and a large start with a tiny step agree with Start + Step x i to 1e-9"
+   }
+  ],
+  "rest": "the 100000-item limit, the default values, lists of starts or steps matched item by item, the node description",
+  "notes": "P2 census10 2026-12-30: test extra::FamCensusTenSeries in dino8-kernel/tests/extra/fam_censusten_tests.cpp, tables from tools/xo/family_harness/gen_censusten.py (oracle: the closed form Start + Step x i in Python floats); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the Dino Flow component Series, remainder in open row D8-REVIT-SPLITB-6012"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1462",
+  "split_id": "D8-REVIT-SPLITB-6013",
+  "test": "extra::FamCensusTenMassAddition",
+  "program": "revit",
+  "op": "the Flow component Mass Addition",
+  "statement": "Dino 8's Mass Addition component (the Flow engine) gives the sum of a list of numbers and, as a second output, the running sums after each item in order: [1, 2, 3] gives 6 and 1, 3, 6; negative items subtract and a single item gives itself.",
+  "corpus": "fam_censusten_tests.cpp with data/fam_censusten_data.h (gen_censusten.py): 7 cases in 4 clause groups (c1 2, c2 2, c3 1, c4 2) from sequential addition of the items in Python floats",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-9 (the count of running sums exact)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the sum and running sums of short integer lists and a single item"
+   },
+   {
+    "id": "c2",
+    "text": "negative items and fractions"
+   },
+   {
+    "id": "c3",
+    "text": "the running sums follow the order of the list"
+   },
+   {
+    "id": "c4",
+    "text": "ten tenths and a large and small mix agree with sequential addition to 1e-9"
+   }
+  ],
+  "rest": "an empty list, nested lists and trees, non-number items, the node description",
+  "notes": "P2 census10 2026-12-30: test extra::FamCensusTenMassAddition in dino8-kernel/tests/extra/fam_censusten_tests.cpp, tables from tools/xo/family_harness/gen_censusten.py (oracle: sequential addition of the items in Python floats); clauses c1, c2, c3, c4 all asserted; narrowed to the Dino Flow component Mass Addition, remainder in open row D8-REVIT-SPLITB-6013"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1675",
+  "split_id": "D8-REVIT-SPLITB-6014",
+  "test": "extra::FamCensusTenCross",
+  "program": "revit",
+  "op": "the Flow component Cross Product",
+  "statement": "Dino 8's Cross Product component (the Flow engine) gives the vector cross product A x B by the right-hand rule and, as a second output, its length: x cross y is z, y cross x is -z, parallel vectors and a zero vector give the zero vector with length 0, and with the Unitize input on the result has length 1 while the length output still reports the length before unitizing; unitizing a zero result leaves it zero.",
+  "corpus": "fam_censusten_tests.cpp with data/fam_censusten_data.h (gen_censusten.py): 15 cases in 6 clause groups (c1 4, c2 2, c3 3, c4 2, c5 3, c6 1) from exact arithmetic cross product (a2 b3 - a3 b2, ...)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 of the closed form"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the unit axes in both orders"
+   },
+   {
+    "id": "c2",
+    "text": "general integer and fractional vectors (and the length output)"
+   },
+   {
+    "id": "c3",
+    "text": "parallel, antiparallel and zero vectors"
+   },
+   {
+    "id": "c4",
+    "text": "with Unitize off the result is the plain cross product"
+   },
+   {
+    "id": "c5",
+    "text": "with Unitize on the result has length 1 and the length output is the length before unitizing"
+   },
+   {
+    "id": "c6",
+    "text": "Unitize on with parallel vectors stays zero"
+   }
+  ],
+  "rest": "the warning text for parallel vectors, planes and other kinds as inputs, lists item by item, the node description",
+  "notes": "P2 census10 2026-12-30: test extra::FamCensusTenCross in dino8-kernel/tests/extra/fam_censusten_tests.cpp, tables from tools/xo/family_harness/gen_censusten.py (oracle: exact arithmetic cross product (a2 b3 - a3 b2, ...)); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the Dino Flow component Cross Product, remainder in open row D8-REVIT-SPLITB-6014"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1676",
+  "split_id": "D8-REVIT-SPLITB-6015",
+  "test": "extra::FamCensusTenDot",
+  "program": "revit",
+  "op": "the Flow component Dot Product",
+  "statement": "Dino 8's Dot Product component (the Flow engine) gives the dot product of two vectors, the sum of the products of matching components: (1, 2, 3) . (4, 5, 6) is 32, perpendicular vectors give 0, opposite vectors give a negative number, and every component of both vectors counts.",
+  "corpus": "fam_censusten_tests.cpp with data/fam_censusten_data.h (gen_censusten.py): 9 cases in 5 clause groups (c1 2, c2 2, c3 1, c4 3, c5 1) from exact arithmetic a1 b1 + a2 b2 + a3 b3",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 of the closed form"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "integer and fractional vectors"
+   },
+   {
+    "id": "c2",
+    "text": "perpendicular vectors give 0"
+   },
+   {
+    "id": "c3",
+    "text": "opposite directions give a negative result"
+   },
+   {
+    "id": "c4",
+    "text": "each of the three components contributes (axis vector against 7, 11, 13)"
+   },
+   {
+    "id": "c5",
+    "text": "the order of the two vectors does not matter"
+   }
+  ],
+  "rest": "the unit angle interpretation, points as inputs, lists item by item, the node description",
+  "notes": "P2 census10 2026-12-30: test extra::FamCensusTenDot in dino8-kernel/tests/extra/fam_censusten_tests.cpp, tables from tools/xo/family_harness/gen_censusten.py (oracle: exact arithmetic a1 b1 + a2 b2 + a3 b3); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the Dino Flow component Dot Product, remainder in open row D8-REVIT-SPLITB-6015"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1673",
+  "split_id": "D8-REVIT-SPLITB-6016",
+  "test": "extra::FamCensusTenUnitVector",
+  "program": "revit",
+  "op": "the Flow component Unit Vector",
+  "statement": "Dino 8's Unit Vector component (the Flow engine) gives the vector scaled to length 1 with the same direction ((3, 4, 0) gives (0.6, 0.8, 0), (0, 0, -5) gives (0, 0, -1), a vector of length 1e-6 and one of length 1e8 are scaled too) and refuses a vector no longer than 1e-12 (the zero vector, 9e-13 long and 4e-13 along a diagonal) with an error and no result; 1.1e-12 is long enough.",
+  "corpus": "fam_censusten_tests.cpp with data/fam_censusten_data.h (gen_censusten.py): 11 cases in 4 clause groups (c1 4, c2 1, c3 3, c4 3) from closed form v / |v| in Python floats",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 of the closed form; refusals have an error message and no output"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "(3, 4, 0), (0, 0, -5), the space diagonal and a mixed-sign vector give the unit vector"
+   },
+   {
+    "id": "c2",
+    "text": "a unit vector stays itself"
+   },
+   {
+    "id": "c3",
+    "text": "very small (1e-6, 1.1e-12) and large vectors are scaled"
+   },
+   {
+    "id": "c4",
+    "text": "the zero vector and vectors shorter than 1e-12 are refused with an error and no result"
+   }
+  ],
+  "rest": "the exact boundary at 1e-12, lists item by item, points as inputs, the node description",
+  "notes": "P2 census10 2026-12-30: test extra::FamCensusTenUnitVector in dino8-kernel/tests/extra/fam_censusten_tests.cpp, tables from tools/xo/family_harness/gen_censusten.py (oracle: closed form v / |v| in Python floats); clauses c1, c2, c3, c4 all asserted; narrowed to the Dino Flow component Unit Vector, remainder in open row D8-REVIT-SPLITB-6016"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1678",
+  "split_id": "D8-REVIT-SPLITB-6017",
+  "test": "extra::FamCensusTenVectorReverse",
+  "program": "revit",
+  "op": "the Flow component Vector Reverse",
+  "statement": "Dino 8's Vector Reverse component (the Flow engine) gives the opposite vector with every component's sign changed: (1, 2, 3) gives (-1, -2, -3), mixed signs flip each, the zero vector stays zero.",
+  "corpus": "fam_censusten_tests.cpp with data/fam_censusten_data.h (gen_censusten.py): 5 cases in 3 clause groups (c1 2, c2 2, c3 1) from negation of each component",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "exact equality"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "positive and mixed-sign vectors"
+   },
+   {
+    "id": "c2",
+    "text": "the zero vector and a single axis"
+   },
+   {
+    "id": "c3",
+    "text": "a vector that is already negative becomes positive"
+   }
+  ],
+  "rest": "lists item by item, points as inputs, the node description",
+  "notes": "P2 census10 2026-12-30: test extra::FamCensusTenVectorReverse in dino8-kernel/tests/extra/fam_censusten_tests.cpp, tables from tools/xo/family_harness/gen_censusten.py (oracle: negation of each component); clauses c1, c2, c3 all asserted; narrowed to the Dino Flow component Vector Reverse, remainder in open row D8-REVIT-SPLITB-6017"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1671",
+  "split_id": "D8-REVIT-SPLITB-6018",
+  "test": "extra::FamCensusTenVectorAdd",
+  "program": "revit",
+  "op": "the Flow component Vector Addition",
+  "statement": "Dino 8's Vector Addition component (the Flow engine) gives the sum of two vectors component by component: integer and mixed-sign vectors, opposite vectors giving zero, vectors along a single axis and fractions.",
+  "corpus": "fam_censusten_tests.cpp with data/fam_censusten_data.h (gen_censusten.py): 7 cases in 4 clause groups (c1 2, c2 1, c3 3, c4 1) from component-wise addition",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 of the closed form"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "integer and mixed-sign vectors"
+   },
+   {
+    "id": "c2",
+    "text": "opposite vectors give the zero vector"
+   },
+   {
+    "id": "c3",
+    "text": "each axis separately"
+   },
+   {
+    "id": "c4",
+    "text": "fractional components"
+   }
+  ],
+  "rest": "lists item by item, more than two vectors, points as inputs, the node description",
+  "notes": "P2 census10 2026-12-30: test extra::FamCensusTenVectorAdd in dino8-kernel/tests/extra/fam_censusten_tests.cpp, tables from tools/xo/family_harness/gen_censusten.py (oracle: component-wise addition); clauses c1, c2, c3, c4 all asserted; narrowed to the Dino Flow component Vector Addition, remainder in open row D8-REVIT-SPLITB-6018"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1543",
+  "split_id": "D8-REVIT-SPLITB-6019",
+  "test": "extra::FamCensusTenConstructPoint",
+  "program": "revit",
+  "op": "the Flow component Construct Point",
+  "statement": "Dino 8's Construct Point component (the Flow engine) creates the point (x, y, z) from three numbers, exactly; a coordinate that is not given is 0.",
+  "corpus": "fam_censusten_tests.cpp with data/fam_censusten_data.h (gen_censusten.py): 6 cases in 3 clause groups (c1 2, c2 1, c3 3) from the identity of the coordinates",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "exact equality"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "(1, 2, 3) and a point with a negative, a fractional and a large coordinate"
+   },
+   {
+    "id": "c2",
+    "text": "each coordinate lands in its own axis (7, 11, 13)"
+   },
+   {
+    "id": "c3",
+    "text": "coordinates that are not given are 0 (only x, x and y)"
+   }
+  ],
+  "rest": "lists of coordinates matched item by item, points as inputs, the node description",
+  "notes": "P2 census10 2026-12-30: test extra::FamCensusTenConstructPoint in dino8-kernel/tests/extra/fam_censusten_tests.cpp, tables from tools/xo/family_harness/gen_censusten.py (oracle: the identity of the coordinates); clauses c1, c2, c3 all asserted; narrowed to the Dino Flow component Construct Point, remainder in open row D8-REVIT-SPLITB-6019"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1548",
+  "split_id": "D8-REVIT-SPLITB-6020",
+  "test": "extra::FamCensusTenPointX",
+  "program": "revit",
+  "op": "the Flow component Deconstruct Point (output X)",
+  "statement": "Dino 8's Deconstruct Point component (the Flow engine) gives the x coordinate of a point, exactly, as its X output (points with distinct components, a zero component, negative, fractional and large values).",
+  "corpus": "fam_censusten_tests.cpp with data/fam_censusten_data.h (gen_censusten.py): 5 cases in 3 clause groups (c1 2, c2 2, c3 1) from the identity of the coordinate",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "exact equality"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "ordinary and negative, fractional, large coordinates"
+   },
+   {
+    "id": "c2",
+    "text": "distinct components (7, 11, 13) and a zero component land in the right output"
+   },
+   {
+    "id": "c3",
+    "text": "values 1e9, -1e-9 and 3.5 are returned exactly"
+   }
+  ],
+  "rest": "the other two outputs, lists of points, the node description",
+  "notes": "P2 census10 2026-12-30: test extra::FamCensusTenPointX in dino8-kernel/tests/extra/fam_censusten_tests.cpp, tables from tools/xo/family_harness/gen_censusten.py (oracle: the identity of the coordinate); clauses c1, c2, c3 all asserted; narrowed to the Dino Flow component Deconstruct Point (output X), remainder in open row D8-REVIT-SPLITB-6020"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1549",
+  "split_id": "D8-REVIT-SPLITB-6021",
+  "test": "extra::FamCensusTenPointY",
+  "program": "revit",
+  "op": "the Flow component Deconstruct Point (output Y)",
+  "statement": "Dino 8's Deconstruct Point component (the Flow engine) gives the y coordinate of a point, exactly, as its Y output (points with distinct components, a zero component, negative, fractional and large values).",
+  "corpus": "fam_censusten_tests.cpp with data/fam_censusten_data.h (gen_censusten.py): 5 cases in 3 clause groups (c1 2, c2 2, c3 1) from the identity of the coordinate",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "exact equality"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "ordinary and negative, fractional, large coordinates"
+   },
+   {
+    "id": "c2",
+    "text": "distinct components (7, 11, 13) and a zero component land in the right output"
+   },
+   {
+    "id": "c3",
+    "text": "values 1e9, -1e-9 and 3.5 are returned exactly"
+   }
+  ],
+  "rest": "the other two outputs, lists of points, the node description",
+  "notes": "P2 census10 2026-12-30: test extra::FamCensusTenPointY in dino8-kernel/tests/extra/fam_censusten_tests.cpp, tables from tools/xo/family_harness/gen_censusten.py (oracle: the identity of the coordinate); clauses c1, c2, c3 all asserted; narrowed to the Dino Flow component Deconstruct Point (output Y), remainder in open row D8-REVIT-SPLITB-6021"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1550",
+  "split_id": "D8-REVIT-SPLITB-6022",
+  "test": "extra::FamCensusTenPointZ",
+  "program": "revit",
+  "op": "the Flow component Deconstruct Point (output Z)",
+  "statement": "Dino 8's Deconstruct Point component (the Flow engine) gives the z coordinate of a point, exactly, as its Z output (points with distinct components, a zero component, negative, fractional and large values).",
+  "corpus": "fam_censusten_tests.cpp with data/fam_censusten_data.h (gen_censusten.py): 5 cases in 3 clause groups (c1 2, c2 2, c3 1) from the identity of the coordinate",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "exact equality"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "ordinary and negative, fractional, large coordinates"
+   },
+   {
+    "id": "c2",
+    "text": "distinct components (7, 11, 13) and a zero component land in the right output"
+   },
+   {
+    "id": "c3",
+    "text": "values 1e9, -1e-9 and 3.5 are returned exactly"
+   }
+  ],
+  "rest": "the other two outputs, lists of points, the node description",
+  "notes": "P2 census10 2026-12-30: test extra::FamCensusTenPointZ in dino8-kernel/tests/extra/fam_censusten_tests.cpp, tables from tools/xo/family_harness/gen_censusten.py (oracle: the identity of the coordinate); clauses c1, c2, c3 all asserted; narrowed to the Dino Flow component Deconstruct Point (output Z), remainder in open row D8-REVIT-SPLITB-6022"
+ }
+]
