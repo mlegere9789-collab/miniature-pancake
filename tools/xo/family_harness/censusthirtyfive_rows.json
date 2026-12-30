@@ -1140,7 +1140,7 @@
    },
    {
     "id": "c5",
-    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
    }
   ],
   "rest": "what the variable controls in the application (dialog or command-line prompts for attribute entry), undo of a change and the reference application's own values and ranges",
@@ -1177,7 +1177,7 @@
    },
    {
     "id": "c5",
-    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
    }
   ],
   "rest": "what the variable controls in the application (allows multiline attributes), undo of a change and the reference application's own values and ranges",
@@ -1214,7 +1214,7 @@
    },
    {
     "id": "c5",
-    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
    }
   ],
   "rest": "what the variable controls in the application (prompts for attribute values on insert), undo of a change and the reference application's own values and ranges",
@@ -1251,7 +1251,7 @@
    },
    {
     "id": "c5",
-    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
    }
   ],
   "rest": "what the variable controls in the application (shows marker blips when points are picked), undo of a change and the reference application's own values and ranges",
@@ -1288,7 +1288,7 @@
    },
    {
     "id": "c5",
-    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
    }
   ],
   "rest": "what the variable controls in the application (evaluates formulas and global constants in text boxes), undo of a change and the reference application's own values and ranges",
@@ -1325,7 +1325,7 @@
    },
    {
     "id": "c5",
-    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
    }
   ],
   "rest": "what the variable controls in the application (shows or hides camera objects), undo of a change and the reference application's own values and ranges",
@@ -1362,7 +1362,7 @@
    },
    {
     "id": "c5",
-    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
    }
   ],
   "rest": "what the variable controls in the application (default camera height), undo of a change and the reference application's own values and ranges",
@@ -1399,7 +1399,7 @@
    },
    {
     "id": "c5",
-    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
    }
   ],
   "rest": "what the variable controls in the application (default circle radius), undo of a change and the reference application's own values and ranges",
@@ -1436,7 +1436,7 @@
    },
    {
     "id": "c5",
-    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
    }
   ],
   "rest": "what the variable controls in the application (current multiline style), undo of a change and the reference application's own values and ranges",
@@ -1473,7 +1473,7 @@
    },
    {
     "id": "c5",
-    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
    }
   ],
   "rest": "what the variable controls in the application (shows or hides the 3D compass), undo of a change and the reference application's own values and ranges",
@@ -1510,7 +1510,7 @@
    },
    {
     "id": "c5",
-    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
    }
   ],
   "rest": "what the variable controls in the application (crosshair size as percent of screen), undo of a change and the reference application's own values and ranges",
@@ -1547,7 +1547,7 @@
    },
    {
     "id": "c5",
-    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
    }
   ],
   "rest": "what the variable controls in the application (enables default lighting), undo of a change and the reference application's own values and ranges",
@@ -1584,7 +1584,7 @@
    },
    {
     "id": "c5",
-    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
    }
   ],
   "rest": "what the variable controls in the application (inner diameter of donuts), undo of a change and the reference application's own values and ranges",
@@ -1621,7 +1621,7 @@
    },
    {
     "id": "c5",
-    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
    }
   ],
   "rest": "what the variable controls in the application (outer diameter of donuts), undo of a change and the reference application's own values and ranges",
@@ -1658,7 +1658,7 @@
    },
    {
     "id": "c5",
-    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
    }
   ],
   "rest": "what the variable controls in the application (suppresses certain prompts), undo of a change and the reference application's own values and ranges",
@@ -1695,7 +1695,7 @@
    },
    {
     "id": "c5",
-    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
    }
   ],
   "rest": "what the variable controls in the application (frequency of major grid lines), undo of a change and the reference application's own values and ranges",
@@ -1732,7 +1732,7 @@
    },
    {
     "id": "c5",
-    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
    }
   ],
   "rest": "what the variable controls in the application (size of grip boxes), undo of a change and the reference application's own values and ranges",
@@ -1769,7 +1769,7 @@
    },
    {
     "id": "c5",
-    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
    }
   ],
   "rest": "what the variable controls in the application (grip tooltips display), undo of a change and the reference application's own values and ranges",
@@ -1806,7 +1806,7 @@
    },
    {
     "id": "c5",
-    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
    }
   ],
   "rest": "what the variable controls in the application (gap between hidden lines), undo of a change and the reference application's own values and ranges",
@@ -1843,7 +1843,7 @@
    },
    {
     "id": "c5",
-    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
    }
   ],
   "rest": "what the variable controls in the application (doubles user-defined hatch pattern), undo of a change and the reference application's own values and ranges",
@@ -1880,7 +1880,7 @@
    },
    {
     "id": "c5",
-    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
    }
   ],
   "rest": "what the variable controls in the application (highlights entire image or its frame), undo of a change and the reference application's own values and ranges",
@@ -1917,7 +1917,7 @@
    },
    {
     "id": "c5",
-    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
    }
   ],
   "rest": "what the variable controls in the application (camera lens length in mm), undo of a change and the reference application's own values and ranges",
@@ -1954,7 +1954,7 @@
    },
    {
     "id": "c5",
-    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
    }
   ],
   "rest": "what the variable controls in the application (display of the menu bar), undo of a change and the reference application's own values and ranges",
@@ -1991,7 +1991,7 @@
    },
    {
     "id": "c5",
-    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
    }
   ],
   "rest": "what the variable controls in the application (display of the text formatting toolbar), undo of a change and the reference application's own values and ranges",
@@ -2028,7 +2028,7 @@
    },
    {
     "id": "c5",
-    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
    }
   ],
   "rest": "what the variable controls in the application (OLE object display in views), undo of a change and the reference application's own values and ranges",
@@ -2094,7 +2094,7 @@
    },
    {
     "id": "c5",
-    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
    }
   ],
   "rest": "what the variable controls in the application (quick text mode), undo of a change and the reference application's own values and ranges",
@@ -2131,7 +2131,7 @@
    },
    {
     "id": "c5",
-    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+    "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
    }
   ],
   "rest": "what the variable controls in the application (resolution used to convert units for raster export and plot), undo of a change and the reference application's own values and ranges",

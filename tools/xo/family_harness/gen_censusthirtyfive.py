@@ -247,7 +247,7 @@ def build_rows(reg):
         "c2": "every offered value inside the declared type and range is accepted, in upper and lower case name, and stored exactly (a padded integer text is accepted)",
         "c3": "every value outside the range, of the wrong type or not a finite number is refused with the status OutOfRange or BadType and the stored value stays as it was",
         "c4": "setting it as a number follows the same rules (the same status, a non-whole number refused for an integer, a text variable refused with BadType)",
-        "c5": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload",
+        "c5": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were",
     }
     cl_ro = {
         "c1": cl_var["c1"],

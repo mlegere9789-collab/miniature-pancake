@@ -277,6 +277,22 @@ inline void CheckVarDrawingText(const char* row, const std::vector<VarCase>& all
     Ck(s.LoadDrawing(bare + "@x=" + value + "\n" + bare + "#=" + value + "\n" + bare + "@2x=" + value + "\n" + probe + "\n") == want_applied, row, c.name,
        "a key whose viewport or space part is not a number is not applied and does not stop the reading of the lines after it");
   }
+  {
+    // keyed lines belong to the viewport or space variable they name; they restore that key only and leave the current viewport and space alone
+    sv::Store s(false);
+    Ck(s.SaveDrawing().find("GRIDMODE=") == std::string::npos && s.SaveDrawing().find("LIMMIN=") == std::string::npos, row, c.name,
+       "a viewport or space variable is never written as a plain NAME=value line");
+    s.SetCurrentViewport(5);
+    s.SetCurrentSpace(3);
+    Ck(s.LoadDrawing("GRIDMODE@2=0\nLIMMIN#1=2,3\nGRIDMODE@x=0\nLIMMIN#=1,1\n") == 2, row, c.name, "keyed lines are applied to the variable they name and counted");
+    Ck(s.CurrentViewport() == 5 && s.CurrentSpace() == 3, row, c.name, "reading keyed lines leaves the current viewport and space as they were");
+    const std::string saved = s.SaveDrawing();
+    Ck(saved.find("GRIDMODE@2=0\n") != std::string::npos && saved.find("LIMMIN#1=") != std::string::npos, row, c.name, "a keyed line restores the key it names");
+    Ck(saved.find("GRIDMODE@5") == std::string::npos && saved.find("LIMMIN#3") == std::string::npos && saved.find("GRIDMODE@0") == std::string::npos, row, c.name,
+       "a keyed line does not touch the current viewport or space key");
+    s.LoadDrawing("");
+    Ck(s.SaveDrawing().find("GRIDMODE@") == std::string::npos && s.SaveDrawing().find("LIMMIN#") == std::string::npos, row, c.name, "a drawing text without them resets keyed variables");
+  }
   if (c.saved && c.alt >= 0 && !c.reject.empty()) {
     sv::Store s(false);
     Ck(s.LoadDrawing(prefix + c.reject[0].text + "\n") == 0, row, c.name, "a refused value in the drawing text is not applied");
