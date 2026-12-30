@@ -1,12 +1,12 @@
 {
  "file": "dino8-kernel/include/dino8/kernel/census27_sq31.h",
- "note": "Claimed code: every function of census27_sq31.h (key selection by action, rectangle, circle, polygon, side of a frame, column, more, less and linked; channel selection by action and range, expansion, settings, hide, reveal, rename, group and ungroup) with the helpers they rely on (Need, Combine, KeyY, Apply). The gate covers every mutant the tool generates for lines 31-300 (--max-per-line 100, --max 3000, both above the candidate count, so nothing is sampled out) at the branch tip.",
+ "note": "Claimed code: every function of census27_sq31.h (key selection by action, rectangle, circle, polygon, side of a frame, column, more, less and linked; channel selection by action and range, expansion, settings, hide, reveal, rename, group and ungroup) with the helpers they rely on (Need, Combine, KeyY, Apply). The gate covers every mutant the tool generates for lines 31-301 (--max-per-line 100, --max 3000, both above the candidate count, so nothing is sampled out) at the branch tip.",
  "tests_run": "all 30 tests of the family (filter FamCensusTwentySeven)",
  "groups": [
   {
    "gate": "parity/qc/w0_p2_census27_gate/census27.json",
    "file": "dino8-kernel/include/dino8/kernel/census27_sq31.h",
-   "lines": "31-300",
+   "lines": "31-301",
    "what": "all functions of the census27 model and their helpers",
    "excluded": "none",
    "rows": [
