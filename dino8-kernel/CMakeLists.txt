@@ -109,8 +109,11 @@ add_library(dino8_kernel STATIC
   src/modifiers_sq29.cpp
   src/colornodes_sq29.cpp
   src/geonodes_sq29.cpp
+  src/geonodes_more_sq29.cpp
+  src/shadernodes_more_sq29.cpp
   src/mesh_sq29.cpp
   src/constraints_sq29.cpp
+  src/animops_sq29.cpp
   src/renderanim2_sq30.cpp
   src/objops_sq29.cpp
   src/select_sq17.cpp
