@@ -1,0 +1,47 @@
+[
+ {
+  "file": "dino8-kernel/src/arch_calc.cpp",
+  "original": "constexpr double kEps = 1e-9;",
+  "mutated": "constexpr double kEps = 1.5e-9;",
+  "why": "tolerance constant kEps 1e-9 changed to 1.5e-9",
+  "test": "extra::FamCensusSixteen",
+  "status": "killed",
+  "first_failing_check": "FAILED: D8-ARCHICAD-CENSUS-0130 [10 risers, riser 1.2e-9 over the maximum] c2 has the expected number of values"
+ },
+ {
+  "file": "dino8-kernel/src/arch_calc.cpp",
+  "original": "constexpr double kEps = 1e-9;",
+  "mutated": "constexpr double kEps = 1.2e-9;",
+  "why": "tolerance constant kEps 1e-9 changed to 1.2e-9",
+  "test": "extra::FamCensusSixteen",
+  "status": "killed",
+  "first_failing_check": "FAILED: D8-ARCHICAD-CENSUS-0130 [10 risers, riser 1.2e-9 over the maximum] c2 has the expected number of values"
+ },
+ {
+  "file": "dino8-kernel/src/arch_calc.cpp",
+  "original": "constexpr double kEps = 1e-9;",
+  "mutated": "constexpr double kEps = 5e-10;",
+  "why": "tolerance constant kEps 1e-9 changed to 5e-10",
+  "test": "extra::FamCensusSixteen",
+  "status": "killed",
+  "first_failing_check": "FAILED: D8-ARCHICAD-CENSUS-0130 [riser exactly on the lower slack edge] c2 has the expected number of values"
+ },
+ {
+  "file": "dino8-kernel/src/arch_calc.cpp",
+  "original": "constexpr double kEps = 1e-9;",
+  "mutated": "constexpr double kEps = 1e-8;",
+  "why": "tolerance constant kEps 1e-9 changed to 1e-8",
+  "test": "extra::FamCensusSixteen",
+  "status": "killed",
+  "first_failing_check": "FAILED: D8-ARCHICAD-CENSUS-0130 [rise 0.19 plus 2e-9] c2 is refused or gives nothing"
+ },
+ {
+  "file": "dino8-kernel/src/arch_calc.cpp",
+  "original": "constexpr double kEps = 1e-9;",
+  "mutated": "constexpr double kEps = 1e-10;",
+  "why": "tolerance constant kEps 1e-9 changed to 1e-10",
+  "test": "extra::FamCensusSixteen",
+  "status": "killed",
+  "first_failing_check": "FAILED: D8-ARCHICAD-CENSUS-0130 [rise 1.9 plus 2e-9] c2 has the expected number of values"
+ }
+]

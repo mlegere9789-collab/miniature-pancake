@@ -1,0 +1,65 @@
+[
+ {
+  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+  "original": "constexpr double kEps = 1e-9;",
+  "mutated": "constexpr double kEps = 1.5e-9;",
+  "why": "tolerance constant kEps 1e-9 changed to 1.5e-9",
+  "test": "extra::FamCensusSixteen",
+  "status": "killed",
+  "first_failing_check": "FAILED: D8-REVIT-CENSUS-0131 [offset 1.2e-9 (kept)] c4 has the expected number of values"
+ },
+ {
+  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+  "original": "constexpr double kEps = 1e-9;",
+  "mutated": "constexpr double kEps = 1.2e-9;",
+  "why": "tolerance constant kEps 1e-9 changed to 1.2e-9",
+  "test": "extra::FamCensusSixteen",
+  "status": "killed",
+  "first_failing_check": "FAILED: D8-REVIT-CENSUS-0131 [offset 1.2e-9 (kept)] c4 has the expected number of values"
+ },
+ {
+  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+  "original": "constexpr double kEps = 1e-9;",
+  "mutated": "constexpr double kEps = 5e-10;",
+  "why": "tolerance constant kEps 1e-9 changed to 5e-10",
+  "test": "extra::FamCensusSixteen",
+  "status": "killed",
+  "first_failing_check": "FAILED: D8-REVIT-CENSUS-0131 [offset exactly on the end tolerance] c4 has the expected number of values"
+ },
+ {
+  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+  "original": "constexpr double kEps = 1e-9;",
+  "mutated": "constexpr double kEps = 1e-8;",
+  "why": "tolerance constant kEps 1e-9 changed to 1e-8",
+  "test": "extra::FamCensusSixteen",
+  "status": "killed",
+  "first_failing_check": "FAILED: D8-REVIT-CENSUS-0131 [line at 2e-9 from the end] c4 has the expected number of values"
+ },
+ {
+  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+  "original": "constexpr double kEps = 1e-9;",
+  "mutated": "constexpr double kEps = 1e-10;",
+  "why": "tolerance constant kEps 1e-9 changed to 1e-10",
+  "test": "extra::FamCensusSixteen",
+  "status": "killed",
+  "first_failing_check": "FAILED: D8-REVIT-CENSUS-0131 [line at 5e-10 from the end] c4 has the expected number of values"
+ },
+ {
+  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+  "original": "constexpr double kPi = 3.14159265358979323846;",
+  "mutated": "constexpr double kPi = 3.1416;",
+  "why": "constant kPi changed to 3.1416",
+  "test": "extra::FamCensusSixteen",
+  "status": "killed",
+  "first_failing_check": "FAILED: D8-REVIT-CENSUS-0131 [angle 10] c3 value 3: got 2.0289822045953101, want 2.0289809421253948, tolerance 3.52898e-10"
+ },
+ {
+  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+  "original": "constexpr double kPi = 3.14159265358979323846;",
+  "mutated": "constexpr double kPi = 3.14159266;",
+  "why": "constant kPi changed to 3.14159266",
+  "test": "extra::FamCensusSixteen",
+  "status": "killed",
+  "first_failing_check": "FAILED: D8-REVIT-CENSUS-0131 [angle 10] c3 value 3: got 2.0289809432269799, want 2.0289809421253948, tolerance 3.52898e-10"
+ }
+]

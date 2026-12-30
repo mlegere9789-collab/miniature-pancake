@@ -1,0 +1,20 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+  "original": "for (size_t i = 0; i + 1 < profile.size(); ++i) {",
+  "mutated": "for (size_t i = 0; i + 1 <= profile.size(); ++i) {",
+  "why": "loop bound one past the end (undefined behaviour)",
+  "test": "extra::FamCensusSixteenRailingHeight",
+  "status": "killed (AddressSanitizer abort)",
+  "first_failing_check": "heap-buffer-overflow at bim3_calc.h:300, reproducer tools/xo/family_harness/censussixteen_asan_toprail.cpp"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+  "original": "for (size_t i = 0; i + 1 < profile.size(); ++i) {",
+  "mutated": "for (size_t i = 0; i + 0 < profile.size(); ++i) {",
+  "why": "loop bound one past the end (undefined behaviour)",
+  "test": "extra::FamCensusSixteenRailingHeight",
+  "status": "killed (AddressSanitizer abort)",
+  "first_failing_check": "heap-buffer-overflow at bim3_calc.h:300, reproducer tools/xo/family_harness/censussixteen_asan_toprail.cpp"
+ }
+]
