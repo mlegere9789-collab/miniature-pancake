@@ -26,9 +26,10 @@
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_own.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_rows3.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_graph.json",
-    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_graphh.json",
-    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json"
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_outp.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -174,6 +175,18 @@
       ]
      ]
     },
+    "dino8-app/src/flow/FlowNodesOutput.cpp": {
+     "the forward declaration and the call of RegisterGhGeomFlowNodes in RegisterBuiltinNodes (the component exists only through them)": [
+      [
+       29,
+       29
+      ],
+      [
+       90,
+       90
+      ]
+     ]
+    },
     "dino8-kernel/src/curve.cpp": {
      "NurbsCurve::Degree, ControlPointCount and ControlPointAt (the vertex accessors of every curve input)": [
       [
@@ -207,9 +220,10 @@
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_own.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_rows3.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_graph.json",
-    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_graphh.json",
-    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json"
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_outp.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -355,6 +369,18 @@
       ]
      ]
     },
+    "dino8-app/src/flow/FlowNodesOutput.cpp": {
+     "the forward declaration and the call of RegisterGhGeomFlowNodes in RegisterBuiltinNodes (the component exists only through them)": [
+      [
+       29,
+       29
+      ],
+      [
+       90,
+       90
+      ]
+     ]
+    },
     "dino8-kernel/src/curve.cpp": {
      "NurbsCurve::Degree, ControlPointCount and ControlPointAt (the vertex accessors of every curve input)": [
       [
@@ -388,9 +414,10 @@
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_own.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_rows3.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_graph.json",
-    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_graphh.json",
-    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json"
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_outp.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -536,6 +563,18 @@
       ]
      ]
     },
+    "dino8-app/src/flow/FlowNodesOutput.cpp": {
+     "the forward declaration and the call of RegisterGhGeomFlowNodes in RegisterBuiltinNodes (the component exists only through them)": [
+      [
+       29,
+       29
+      ],
+      [
+       90,
+       90
+      ]
+     ]
+    },
     "dino8-kernel/src/curve.cpp": {
      "NurbsCurve::Degree, ControlPointCount and ControlPointAt (the vertex accessors of every curve input)": [
       [
@@ -569,9 +608,10 @@
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_own.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_rows3.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_graph.json",
-    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_graphh.json",
-    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json"
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_outp.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -717,6 +757,18 @@
       ]
      ]
     },
+    "dino8-app/src/flow/FlowNodesOutput.cpp": {
+     "the forward declaration and the call of RegisterGhGeomFlowNodes in RegisterBuiltinNodes (the component exists only through them)": [
+      [
+       29,
+       29
+      ],
+      [
+       90,
+       90
+      ]
+     ]
+    },
     "dino8-kernel/src/curve.cpp": {
      "NurbsCurve::Degree, ControlPointCount and ControlPointAt (the vertex accessors of every curve input)": [
       [
@@ -750,9 +802,10 @@
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_own.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_rows3.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_graph.json",
-    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_graphh.json",
-    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json"
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_outp.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -898,6 +951,18 @@
       ]
      ]
     },
+    "dino8-app/src/flow/FlowNodesOutput.cpp": {
+     "the forward declaration and the call of RegisterGhGeomFlowNodes in RegisterBuiltinNodes (the component exists only through them)": [
+      [
+       29,
+       29
+      ],
+      [
+       90,
+       90
+      ]
+     ]
+    },
     "dino8-kernel/src/curve.cpp": {
      "NurbsCurve::Degree, ControlPointCount and ControlPointAt (the vertex accessors of every curve input)": [
       [
@@ -924,16 +989,17 @@
     },
     {
      "id": "c2",
-     "text": "the unwired defaults and refusals of collinear, equal, non-finite and missing points"
+     "text": "the unwired defaults, both sides of the 1e-9 limit on the sine at A, and refusals of collinear, equal, non-finite and missing points"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_own.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_rows3.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_graph.json",
-    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_graphh.json",
-    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json"
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_outp.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1079,6 +1145,18 @@
       ]
      ]
     },
+    "dino8-app/src/flow/FlowNodesOutput.cpp": {
+     "the forward declaration and the call of RegisterGhGeomFlowNodes in RegisterBuiltinNodes (the component exists only through them)": [
+      [
+       29,
+       29
+      ],
+      [
+       90,
+       90
+      ]
+     ]
+    },
     "dino8-kernel/src/curve.cpp": {
      "NurbsCurve::Degree, ControlPointCount and ControlPointAt (the vertex accessors of every curve input)": [
       [
@@ -1112,9 +1190,10 @@
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_own.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_rows3.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_graph.json",
-    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_graphh.json",
-    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json"
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_outp.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1260,6 +1339,18 @@
       ]
      ]
     },
+    "dino8-app/src/flow/FlowNodesOutput.cpp": {
+     "the forward declaration and the call of RegisterGhGeomFlowNodes in RegisterBuiltinNodes (the component exists only through them)": [
+      [
+       29,
+       29
+      ],
+      [
+       90,
+       90
+      ]
+     ]
+    },
     "dino8-kernel/src/curve.cpp": {
      "NurbsCurve::Degree, ControlPointCount and ControlPointAt (the vertex accessors of every curve input)": [
       [
@@ -1286,16 +1377,17 @@
     },
     {
      "id": "c2",
-     "text": "the unwired defaults and refusals of collinear, equal, non-finite and missing points"
+     "text": "the unwired defaults, both sides of the 1e-9 limit on the sine at A, and refusals of collinear, equal, non-finite and missing points"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_own.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_rows3.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_graph.json",
-    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_graphh.json",
-    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json"
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_outp.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1441,6 +1533,18 @@
       ]
      ]
     },
+    "dino8-app/src/flow/FlowNodesOutput.cpp": {
+     "the forward declaration and the call of RegisterGhGeomFlowNodes in RegisterBuiltinNodes (the component exists only through them)": [
+      [
+       29,
+       29
+      ],
+      [
+       90,
+       90
+      ]
+     ]
+    },
     "dino8-kernel/src/curve.cpp": {
      "NurbsCurve::Degree, ControlPointCount and ControlPointAt (the vertex accessors of every curve input)": [
       [
@@ -1474,9 +1578,10 @@
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_own.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_rows3.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_graph.json",
-    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_graphh.json",
-    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json"
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_outp.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1622,6 +1727,18 @@
       ]
      ]
     },
+    "dino8-app/src/flow/FlowNodesOutput.cpp": {
+     "the forward declaration and the call of RegisterGhGeomFlowNodes in RegisterBuiltinNodes (the component exists only through them)": [
+      [
+       29,
+       29
+      ],
+      [
+       90,
+       90
+      ]
+     ]
+    },
     "dino8-kernel/src/curve.cpp": {
      "NurbsCurve::Degree, ControlPointCount and ControlPointAt (the vertex accessors of every curve input)": [
       [
@@ -1659,9 +1776,10 @@
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_own.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_rows3.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_graph.json",
-    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_graphh.json",
-    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json"
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_outp.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1813,6 +1931,18 @@
       ]
      ]
     },
+    "dino8-app/src/flow/FlowNodesOutput.cpp": {
+     "the forward declaration and the call of RegisterGhGeomFlowNodes in RegisterBuiltinNodes (the component exists only through them)": [
+      [
+       29,
+       29
+      ],
+      [
+       90,
+       90
+      ]
+     ]
+    },
     "dino8-kernel/src/curve.cpp": {
      "NurbsCurve::Degree, ControlPointCount and ControlPointAt (the vertex accessors of every curve input)": [
       [
@@ -1846,9 +1976,10 @@
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_own.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_rows3.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_graph.json",
-    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_graphh.json",
-    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json"
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_outp.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -2000,6 +2131,18 @@
       ]
      ]
     },
+    "dino8-app/src/flow/FlowNodesOutput.cpp": {
+     "the forward declaration and the call of RegisterGhGeomFlowNodes in RegisterBuiltinNodes (the component exists only through them)": [
+      [
+       29,
+       29
+      ],
+      [
+       90,
+       90
+      ]
+     ]
+    },
     "dino8-kernel/src/curve.cpp": {
      "NurbsCurve::Degree, ControlPointCount and ControlPointAt (the vertex accessors of every curve input)": [
       [
@@ -2033,9 +2176,10 @@
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_own.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_rows3.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_graph.json",
-    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_graphh.json",
-    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json"
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_outp.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -2181,6 +2325,18 @@
       ]
      ]
     },
+    "dino8-app/src/flow/FlowNodesOutput.cpp": {
+     "the forward declaration and the call of RegisterGhGeomFlowNodes in RegisterBuiltinNodes (the component exists only through them)": [
+      [
+       29,
+       29
+      ],
+      [
+       90,
+       90
+      ]
+     ]
+    },
     "dino8-kernel/src/curve.cpp": {
      "NurbsCurve::Degree, ControlPointCount and ControlPointAt (the vertex accessors of every curve input)": [
       [
@@ -2214,9 +2370,10 @@
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_own.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_rows3.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_graph.json",
-    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_graphh.json",
-    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json"
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_outp.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -2362,6 +2519,18 @@
       ]
      ]
     },
+    "dino8-app/src/flow/FlowNodesOutput.cpp": {
+     "the forward declaration and the call of RegisterGhGeomFlowNodes in RegisterBuiltinNodes (the component exists only through them)": [
+      [
+       29,
+       29
+      ],
+      [
+       90,
+       90
+      ]
+     ]
+    },
     "dino8-kernel/src/curve.cpp": {
      "NurbsCurve::Degree, ControlPointCount and ControlPointAt (the vertex accessors of every curve input)": [
       [
@@ -2395,9 +2564,10 @@
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_own.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_rows3.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_graph.json",
-    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_graphh.json",
-    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json"
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_outp.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -2543,6 +2713,18 @@
       ]
      ]
     },
+    "dino8-app/src/flow/FlowNodesOutput.cpp": {
+     "the forward declaration and the call of RegisterGhGeomFlowNodes in RegisterBuiltinNodes (the component exists only through them)": [
+      [
+       29,
+       29
+      ],
+      [
+       90,
+       90
+      ]
+     ]
+    },
     "dino8-kernel/src/curve.cpp": {
      "NurbsCurve::Degree, ControlPointCount and ControlPointAt (the vertex accessors of every curve input)": [
       [
@@ -2576,9 +2758,10 @@
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_own.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_rows3.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_graph.json",
-    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_graphh.json",
-    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json"
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_outp.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -2724,6 +2907,18 @@
       ]
      ]
     },
+    "dino8-app/src/flow/FlowNodesOutput.cpp": {
+     "the forward declaration and the call of RegisterGhGeomFlowNodes in RegisterBuiltinNodes (the component exists only through them)": [
+      [
+       29,
+       29
+      ],
+      [
+       90,
+       90
+      ]
+     ]
+    },
     "dino8-kernel/src/curve.cpp": {
      "NurbsCurve::Degree, ControlPointCount and ControlPointAt (the vertex accessors of every curve input)": [
       [
@@ -2761,9 +2956,10 @@
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_own.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_rows3.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_graph.json",
-    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_graphh.json",
-    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json"
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_outp.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -2909,6 +3105,18 @@
       ]
      ]
     },
+    "dino8-app/src/flow/FlowNodesOutput.cpp": {
+     "the forward declaration and the call of RegisterGhGeomFlowNodes in RegisterBuiltinNodes (the component exists only through them)": [
+      [
+       29,
+       29
+      ],
+      [
+       90,
+       90
+      ]
+     ]
+    },
     "dino8-kernel/src/curve.cpp": {
      "NurbsCurve::Degree, ControlPointCount and ControlPointAt (the vertex accessors of every curve input)": [
       [
@@ -2942,9 +3150,10 @@
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_own.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_rows3.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_graph.json",
-    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_graphh.json",
-    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json"
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_outp.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -3090,6 +3299,18 @@
       ]
      ]
     },
+    "dino8-app/src/flow/FlowNodesOutput.cpp": {
+     "the forward declaration and the call of RegisterGhGeomFlowNodes in RegisterBuiltinNodes (the component exists only through them)": [
+      [
+       29,
+       29
+      ],
+      [
+       90,
+       90
+      ]
+     ]
+    },
     "dino8-kernel/src/curve.cpp": {
      "NurbsCurve::Degree, ControlPointCount and ControlPointAt (the vertex accessors of every curve input)": [
       [
@@ -3123,9 +3344,10 @@
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_own.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_rows3.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_graph.json",
-    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_graphh.json",
-    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json"
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_outp.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -3271,6 +3493,18 @@
       ]
      ]
     },
+    "dino8-app/src/flow/FlowNodesOutput.cpp": {
+     "the forward declaration and the call of RegisterGhGeomFlowNodes in RegisterBuiltinNodes (the component exists only through them)": [
+      [
+       29,
+       29
+      ],
+      [
+       90,
+       90
+      ]
+     ]
+    },
     "dino8-kernel/src/curve.cpp": {
      "NurbsCurve::Degree, ControlPointCount and ControlPointAt (the vertex accessors of every curve input)": [
       [
@@ -3304,9 +3538,10 @@
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_own.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_rows3.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_graph.json",
-    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_graphh.json",
-    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json"
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_outp.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -3452,6 +3687,18 @@
       ]
      ]
     },
+    "dino8-app/src/flow/FlowNodesOutput.cpp": {
+     "the forward declaration and the call of RegisterGhGeomFlowNodes in RegisterBuiltinNodes (the component exists only through them)": [
+      [
+       29,
+       29
+      ],
+      [
+       90,
+       90
+      ]
+     ]
+    },
     "dino8-kernel/src/curve.cpp": {
      "NurbsCurve::Degree, ControlPointCount and ControlPointAt (the vertex accessors of every curve input)": [
       [
@@ -3485,9 +3732,10 @@
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_own.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_rows3.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_graph.json",
-    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_graphh.json",
-    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json"
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_outp.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -3633,6 +3881,18 @@
       ]
      ]
     },
+    "dino8-app/src/flow/FlowNodesOutput.cpp": {
+     "the forward declaration and the call of RegisterGhGeomFlowNodes in RegisterBuiltinNodes (the component exists only through them)": [
+      [
+       29,
+       29
+      ],
+      [
+       90,
+       90
+      ]
+     ]
+    },
     "dino8-kernel/src/curve.cpp": {
      "NurbsCurve::Degree, ControlPointCount and ControlPointAt (the vertex accessors of every curve input)": [
       [
@@ -3666,9 +3926,10 @@
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_own.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_rows3.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_graph.json",
-    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
     "parity/qc/w0_p2_ghgeom_gate/ghgeom_graphh.json",
-    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json"
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_outp.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -3811,6 +4072,18 @@
       [
        87,
        87
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowNodesOutput.cpp": {
+     "the forward declaration and the call of RegisterGhGeomFlowNodes in RegisterBuiltinNodes (the component exists only through them)": [
+      [
+       29,
+       29
+      ],
+      [
+       90,
+       90
       ]
      ]
     },

@@ -30,8 +30,8 @@
  "files": [
   "dino8-app/src/flow/FlowData.cpp"
  ],
- "commit": "a7a3e868fdac642b2eb3ab7915de51e5af8c5d85",
- "seed": "95",
+ "commit": "ec0aa236b68db2019c9ef6425b416ea3192c7024",
+ "seed": "4177",
  "executed_line_count": 17,
  "candidate_mutants": 14,
  "baseline": {
@@ -87,13 +87,13 @@
   },
   "extra::FamGhgeomM0151": {
    "seconds": 0.02,
-   "checks_ok": 120,
+   "checks_ok": 159,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamGhgeomM0151"
    ],
-   "ok_hash": "4f4497bf5d56eb7b"
+   "ok_hash": "b0081443c219d880"
   },
   "extra::FamGhgeomM0152": {
    "seconds": 0.02,
@@ -107,13 +107,13 @@
   },
   "extra::FamGhgeomM0153": {
    "seconds": 0.02,
-   "checks_ok": 110,
+   "checks_ok": 140,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamGhgeomM0153"
    ],
-   "ok_hash": "85628338539fb277"
+   "ok_hash": "a2ec579b49620157"
   },
   "extra::FamGhgeomM0154": {
    "seconds": 0.02,
@@ -288,20 +288,8 @@
    "operator": "bool-literal",
    "desc": "false -> true",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-GH-MATHS-0151 Circumcentre: A wired to nothing is refused: the input is refused with an error",
+   "first_failing_check": "FAILED: D8-GH-MATHS-0151 Circumcentre: a corner wired to nothing is refused: the input is refused with an error",
    "killed_by": "extra::FamGhgeomM0151"
-  },
-  {
-   "file": "dino8-app/src/flow/FlowData.cpp",
-   "line": 173,
-   "function": "dino8::flow::Value::AsVector(ON_3dVector&) const",
-   "original": "  if (!AsPoint(p)) return false;",
-   "mutated": "  if (AsPoint(p)) return false;",
-   "operator": "negation",
-   "desc": "remove !",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-GH-VECTOR-0085 Multiply: Multiply of 7 vectors by 7 factors: no error is flagged (The vector and the factor must be a vector and a number)",
-   "killed_by": "extra::FamGhgeomV0085"
   },
   {
    "file": "dino8-app/src/flow/FlowData.cpp",
@@ -317,6 +305,18 @@
   },
   {
    "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 173,
+   "function": "dino8::flow::Value::AsVector(ON_3dVector&) const",
+   "original": "  if (!AsPoint(p)) return false;",
+   "mutated": "  if (AsPoint(p)) return false;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-VECTOR-0085 Multiply: Multiply of 7 vectors by 7 factors: no error is flagged (The vector and the factor must be a vector and a number)",
+   "killed_by": "extra::FamGhgeomV0085"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
    "line": 174,
    "function": "dino8::flow::Value::AsVector(ON_3dVector&) const",
    "original": "  out = Vector3d(p.x, p.y, p.z);",
@@ -324,7 +324,7 @@
    "operator": "delete-statement",
    "desc": "delete statement",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-GH-VECTOR-0085 Multiply: Multiply of 7 vectors by 7 factors: output 0 item 0 is xyz 1.3906520633323477e-309 0 1.3906520633325058e-309 and does not match the table",
+   "first_failing_check": "FAILED: D8-GH-VECTOR-0085 Multiply: Multiply of 7 vectors by 7 factors: output 0 item 0 is xyz 1.3905094191289347e-309 0 1.3905094191290928e-309 and does not match the table",
    "killed_by": "extra::FamGhgeomV0085"
   },
   {
@@ -344,9 +344,9 @@
    "line": 179,
    "function": "dino8::flow::Value::AsPlane(dino8::flow::Plane&) const",
    "original": "  if (kind == Kind::Plane) { out = plane; return true; }",
-   "mutated": "  if (kind == Kind::Plane) { out = plane; return false; }",
-   "operator": "bool-literal",
-   "desc": "true -> false",
+   "mutated": "  if (!(kind == Kind::Plane)) { out = plane; return true; }",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
    "tag": "check",
    "first_failing_check": "FAILED: D8-GH-VECTOR-0095 To Polar: world XY plane: 11 points: no error is flagged (The input must be a point and a plane)",
    "killed_by": "extra::FamGhgeomV0095"
@@ -380,18 +380,18 @@
   {
    "file": "dino8-app/src/flow/FlowData.cpp",
    "line": 236,
-   "operator": "break-continue",
-   "desc": "break -> continue",
-   "mutated": "    case Kind::Point: r.point = x * point; continue;",
-   "message": "/tmp/claude-0/s/776610869302/scratchpad/b/lane1-mg/mutgate-ws/src/dino8-app/src/flow/mgsyn_FlowData.cpp:236:44: error: continue statement not within a loop"
-  },
-  {
-   "file": "dino8-app/src/flow/FlowData.cpp",
-   "line": 236,
    "operator": "arith",
    "desc": "* -> /",
    "mutated": "    case Kind::Point: r.point = x / point; break;",
    "message": "/tmp/claude-0/s/776610869302/scratchpad/b/lane1-mg/mutgate-ws/src/dino8-app/src/flow/mgsyn_FlowData.cpp:236:35: error: no match for \u2018operator/\u2019 (operand types are \u2018const ON_Xform\u2019 and \u2018const dino8::kernel::Point3d\u2019 {aka \u2018const ON_3dPoint\u2019})"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 236,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "mutated": "    case Kind::Point: r.point = x * point; continue;",
+   "message": "/tmp/claude-0/s/776610869302/scratchpad/b/lane1-mg/mutgate-ws/src/dino8-app/src/flow/mgsyn_FlowData.cpp:236:44: error: continue statement not within a loop"
   },
   {
    "file": "dino8-app/src/flow/FlowData.cpp",
@@ -404,12 +404,12 @@
  ],
  "by_operator": {
   "bool-literal": {
-   "killed": 6,
+   "killed": 5,
    "survived": 0,
    "compile_failed": 0
   },
   "negation": {
-   "killed": 1,
+   "killed": 2,
    "survived": 0,
    "compile_failed": 0
   },
@@ -423,15 +423,15 @@
    "survived": 0,
    "compile_failed": 0
   },
-  "break-continue": {
-   "killed": 0,
-   "survived": 0,
-   "compile_failed": 2
-  },
   "arith": {
    "killed": 0,
    "survived": 0,
    "compile_failed": 1
+  },
+  "break-continue": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 2
   },
   "return-default": {
    "killed": 1,
@@ -467,15 +467,15 @@
   }
  },
  "seconds": {
-  "wall_total": 12.2,
-  "per_mutant_wall": 0.94,
+  "wall_total": 12.3,
+  "per_mutant_wall": 0.95,
   "per_mutant_worker_mean": 0.38,
   "build_mean": 0.9,
   "test_mean": 0.23,
   "baseline_tests": 0.4,
   "jobs": 2,
-  "schemata_build_total": 4.8,
-  "end_to_end": 16.3
+  "schemata_build_total": 5.1,
+  "end_to_end": 21.1
  },
  "jobs": 2,
  "max": 100000,
@@ -505,14 +505,14 @@
    "desc": "true -> false",
    "original": "    case Kind::Number: case Kind::Integer: case Kind::Boolean: out = num; return true;",
    "mutated": "    case Kind::Number: case Kind::Integer: case Kind::Boolean: out = num; return false;",
-   "mutant_id": 5,
+   "mutant_id": 4,
    "path": "schemata",
    "killed_by": "extra::FamGhgeomC0125",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-GH-CURVE-0125 Knot Vector: degree 3 with 7 control points: output 0 has 8 items, expected 11",
-   "test_seconds": 0.07,
-   "seconds": 0.08,
+   "test_seconds": 0.09,
+   "seconds": 0.09,
    "confirmed_alone": true
   },
   {
@@ -523,7 +523,7 @@
    "desc": "true -> false",
    "original": "    case Kind::Point: case Kind::Vector: out = point; return true;",
    "mutated": "    case Kind::Point: case Kind::Vector: out = point; return false;",
-   "mutant_id": 4,
+   "mutant_id": 1,
    "path": "schemata",
    "killed_by": "extra::FamGhgeomM0151",
    "status": "killed",
@@ -541,32 +541,14 @@
    "desc": "false -> true",
    "original": "    default: return false;",
    "mutated": "    default: return true;",
-   "mutant_id": 8,
+   "mutant_id": 6,
    "path": "schemata",
    "killed_by": "extra::FamGhgeomM0151",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-GH-MATHS-0151 Circumcentre: A wired to nothing is refused: the input is refused with an error",
+   "first_failing_check": "FAILED: D8-GH-MATHS-0151 Circumcentre: a corner wired to nothing is refused: the input is refused with an error",
    "test_seconds": 0.12,
    "seconds": 0.12,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-app/src/flow/FlowData.cpp",
-   "line": 173,
-   "function": "dino8::flow::Value::AsVector(ON_3dVector&) const",
-   "operator": "negation",
-   "desc": "remove !",
-   "original": "  if (!AsPoint(p)) return false;",
-   "mutated": "  if (AsPoint(p)) return false;",
-   "mutant_id": 6,
-   "path": "schemata",
-   "killed_by": "extra::FamGhgeomV0085",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-GH-VECTOR-0085 Multiply: Multiply of 7 vectors by 7 factors: no error is flagged (The vector and the factor must be a vector and a number)",
-   "test_seconds": 0.24,
-   "seconds": 0.24,
    "confirmed_alone": true
   },
   {
@@ -577,12 +559,30 @@
    "desc": "false -> true",
    "original": "  if (!AsPoint(p)) return false;",
    "mutated": "  if (!AsPoint(p)) return true;",
-   "mutant_id": 11,
+   "mutant_id": 10,
    "path": "schemata",
    "killed_by": "extra::FamGhgeomV0085",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-GH-VECTOR-0085 Multiply: Multiply with the vector wired to nothing is refused: the input is refused with an error",
+   "test_seconds": 0.24,
+   "seconds": 0.24,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 173,
+   "function": "dino8::flow::Value::AsVector(ON_3dVector&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!AsPoint(p)) return false;",
+   "mutated": "  if (AsPoint(p)) return false;",
+   "mutant_id": 12,
+   "path": "schemata",
+   "killed_by": "extra::FamGhgeomV0085",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-VECTOR-0085 Multiply: Multiply of 7 vectors by 7 factors: no error is flagged (The vector and the factor must be a vector and a number)",
    "test_seconds": 0.24,
    "seconds": 0.24,
    "confirmed_alone": true
@@ -595,12 +595,12 @@
    "desc": "delete statement",
    "original": "  out = Vector3d(p.x, p.y, p.z);",
    "mutated": "  ;",
-   "mutant_id": 1,
+   "mutant_id": 3,
    "path": "schemata",
    "killed_by": "extra::FamGhgeomV0085",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-GH-VECTOR-0085 Multiply: Multiply of 7 vectors by 7 factors: output 0 item 0 is xyz 1.3906520633323477e-309 0 1.3906520633325058e-309 and does not match the table",
+   "first_failing_check": "FAILED: D8-GH-VECTOR-0085 Multiply: Multiply of 7 vectors by 7 factors: output 0 item 0 is xyz 1.3905094191289347e-309 0 1.3905094191290928e-309 and does not match the table",
    "test_seconds": 0.24,
    "seconds": 0.24,
    "confirmed_alone": true
@@ -613,7 +613,7 @@
    "desc": "true -> false",
    "original": "  return true;",
    "mutated": "  return false;",
-   "mutant_id": 9,
+   "mutant_id": 8,
    "path": "schemata",
    "killed_by": "extra::FamGhgeomV0085",
    "status": "killed",
@@ -627,11 +627,11 @@
    "file": "dino8-app/src/flow/FlowData.cpp",
    "line": 179,
    "function": "dino8::flow::Value::AsPlane(dino8::flow::Plane&) const",
-   "operator": "bool-literal",
-   "desc": "true -> false",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
    "original": "  if (kind == Kind::Plane) { out = plane; return true; }",
-   "mutated": "  if (kind == Kind::Plane) { out = plane; return false; }",
-   "mutant_id": 3,
+   "mutated": "  if (!(kind == Kind::Plane)) { out = plane; return true; }",
+   "mutant_id": 5,
    "path": "schemata",
    "killed_by": "extra::FamGhgeomV0095",
    "status": "killed",
@@ -655,25 +655,9 @@
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-GH-VECTOR-0095 To Polar: world XY plane: 11 points: no error is flagged (The input must be a point and a plane)",
-   "test_seconds": 0.31,
-   "seconds": 0.31,
+   "test_seconds": 0.29,
+   "seconds": 0.3,
    "confirmed_alone": true
-  },
-  {
-   "file": "dino8-app/src/flow/FlowData.cpp",
-   "line": 236,
-   "function": "dino8::flow::Value::Transformed(ON_Xform const&) const",
-   "operator": "break-continue",
-   "desc": "break -> continue",
-   "original": "    case Kind::Point: r.point = x * point; break;",
-   "mutated": "    case Kind::Point: r.point = x * point; continue;",
-   "mutant_id": 7,
-   "path": "syntax",
-   "status": "compile_failed",
-   "fallback_reason": "guarded form did not compile",
-   "message": "/tmp/claude-0/s/776610869302/scratchpad/b/lane1-mg/mutgate-ws/src/dino8-app/src/flow/mgsyn_FlowData.cpp:236:44: error: continue statement not within a loop",
-   "build_seconds": 0.9,
-   "seconds": 0.9
   },
   {
    "file": "dino8-app/src/flow/FlowData.cpp",
@@ -683,13 +667,29 @@
    "desc": "* -> /",
    "original": "    case Kind::Point: r.point = x * point; break;",
    "mutated": "    case Kind::Point: r.point = x / point; break;",
-   "mutant_id": 12,
+   "mutant_id": 2,
    "path": "syntax",
    "status": "compile_failed",
    "fallback_reason": "guarded form did not compile",
    "message": "/tmp/claude-0/s/776610869302/scratchpad/b/lane1-mg/mutgate-ws/src/dino8-app/src/flow/mgsyn_FlowData.cpp:236:35: error: no match for \u2018operator/\u2019 (operand types are \u2018const ON_Xform\u2019 and \u2018const dino8::kernel::Point3d\u2019 {aka \u2018const ON_3dPoint\u2019})",
-   "build_seconds": 0.83,
-   "seconds": 0.83
+   "build_seconds": 0.9,
+   "seconds": 0.9
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 236,
+   "function": "dino8::flow::Value::Transformed(ON_Xform const&) const",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "    case Kind::Point: r.point = x * point; break;",
+   "mutated": "    case Kind::Point: r.point = x * point; continue;",
+   "mutant_id": 11,
+   "path": "syntax",
+   "status": "compile_failed",
+   "fallback_reason": "guarded form did not compile",
+   "message": "/tmp/claude-0/s/776610869302/scratchpad/b/lane1-mg/mutgate-ws/src/dino8-app/src/flow/mgsyn_FlowData.cpp:236:44: error: continue statement not within a loop",
+   "build_seconds": 0.84,
+   "seconds": 0.84
   },
   {
    "file": "dino8-app/src/flow/FlowData.cpp",
@@ -699,13 +699,13 @@
    "desc": "break -> continue",
    "original": "    case Kind::Vector: { Vector3d v(point.x, point.y, point.z); v.Transform(x); r.point = Point3d(v.x, v.y, v.z); break; }",
    "mutated": "    case Kind::Vector: { Vector3d v(point.x, point.y, point.z); v.Transform(x); r.point = Point3d(v.x, v.y, v.z); continue; }",
-   "mutant_id": 10,
+   "mutant_id": 9,
    "path": "syntax",
    "status": "compile_failed",
    "fallback_reason": "guarded form did not compile",
    "message": "/tmp/claude-0/s/776610869302/scratchpad/b/lane1-mg/mutgate-ws/src/dino8-app/src/flow/mgsyn_FlowData.cpp:237:115: error: continue statement not within a loop",
-   "build_seconds": 0.9,
-   "seconds": 0.9
+   "build_seconds": 0.88,
+   "seconds": 0.88
   },
   {
    "file": "dino8-app/src/flow/FlowData.cpp",
@@ -715,14 +715,14 @@
    "desc": "return <expr> -> return {}",
    "original": "  return r;",
    "mutated": "  return {};",
-   "mutant_id": 2,
+   "mutant_id": 7,
    "path": "schemata",
    "killed_by": "extra::FamGhgeomX0025",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-GH-XFORM-0025 Project Along: straight down onto the XY plane: output 0 item 0 is kind Null and does not match the table",
-   "test_seconds": 0.38,
-   "seconds": 0.38,
+   "test_seconds": 0.37,
+   "seconds": 0.37,
    "confirmed_alone": true
   }
  ]

@@ -55,6 +55,7 @@ ENGINE = {"dino8-app/src/flow/FlowGraph.cpp": {"EvalContext::Out and OutList (wi
                                               "Value::AsVector (without the plane line 171)": [[170, 170], [172, 176]], "Value::AsPlane (plane kind)": [[179, 179]], "Value::Transformed (point and vector kinds)": [[233, 237], [243, 246]]},
           "dino8-app/src/flow/FlowData.h": {"Value factories Number, Point, Vector and PlaneV (the kind of every output)": [[67, 67], [71, 73]]},
           "dino8-app/src/flow/FlowGraph.h": {"EvalContext::In, List, Num, Int (body without the default argument and the clamp of huge values) and Fail": [[59, 60], [62, 62], [71, 72], [74, 76], [87, 87]]},
+          "dino8-app/src/flow/FlowNodesOutput.cpp": {"the forward declaration and the call of RegisterGhGeomFlowNodes in RegisterBuiltinNodes (the component exists only through them)": [[29, 29], [90, 90]]},
           "dino8-kernel/src/curve.cpp": {"NurbsCurve::Degree, ControlPointCount and ControlPointAt (the vertex accessors of every curve input)": [[1716, 1718], [1756, 1764]]}}
 lines = []
 for r in rows:

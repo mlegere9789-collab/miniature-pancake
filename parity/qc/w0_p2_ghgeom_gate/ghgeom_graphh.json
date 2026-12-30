@@ -30,8 +30,8 @@
  "files": [
   "dino8-app/src/flow/FlowGraph.h"
  ],
- "commit": "a7a3e868fdac642b2eb3ab7915de51e5af8c5d85",
- "seed": "95",
+ "commit": "ec0aa236b68db2019c9ef6425b416ea3192c7024",
+ "seed": "4177",
  "executed_line_count": 6,
  "candidate_mutants": 12,
  "baseline": {
@@ -87,13 +87,13 @@
   },
   "extra::FamGhgeomM0151": {
    "seconds": 0.02,
-   "checks_ok": 120,
+   "checks_ok": 159,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamGhgeomM0151"
    ],
-   "ok_hash": "4f4497bf5d56eb7b"
+   "ok_hash": "b0081443c219d880"
   },
   "extra::FamGhgeomM0152": {
    "seconds": 0.02,
@@ -107,13 +107,13 @@
   },
   "extra::FamGhgeomM0153": {
    "seconds": 0.02,
-   "checks_ok": 110,
+   "checks_ok": 140,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamGhgeomM0153"
    ],
-   "ok_hash": "85628338539fb277"
+   "ok_hash": "a2ec579b49620157"
   },
   "extra::FamGhgeomM0154": {
    "seconds": 0.02,
@@ -315,7 +315,7 @@
    "line": 72,
    "function": "dino8::flow::EvalContext::Int(int, int) const",
    "original": "    if (!In(i).AsNumber(v) || !std::isfinite(v)) return fallback;",
-   "mutated": "    if (!In(i).AsNumber(v) || std::isfinite(v)) return fallback;",
+   "mutated": "    if (In(i).AsNumber(v) || !std::isfinite(v)) return fallback;",
    "operator": "negation",
    "desc": "remove !",
    "tag": "check",
@@ -415,15 +415,15 @@
   }
  },
  "seconds": {
-  "wall_total": 190.0,
-  "per_mutant_wall": 21.11,
-  "per_mutant_worker_mean": 2.46,
-  "build_mean": 19.7,
-  "test_mean": 0.27,
+  "wall_total": 202.1,
+  "per_mutant_wall": 22.45,
+  "per_mutant_worker_mean": 2.76,
+  "build_mean": 22.6,
+  "test_mean": 0.25,
   "baseline_tests": 0.4,
   "jobs": 2,
-  "schemata_build_total": 167.3,
-  "end_to_end": 262.2
+  "schemata_build_total": 176.6,
+  "end_to_end": 275.2
  },
  "jobs": 2,
  "max": 100000,
@@ -453,14 +453,14 @@
    "desc": "< -> >",
    "original": "  const Value& In(int i) const { return i < static_cast<int>(items.size()) ? items[i] : null_; }",
    "mutated": "  const Value& In(int i) const { return i > static_cast<int>(items.size()) ? items[i] : null_; }",
-   "mutant_id": 3,
+   "mutant_id": 5,
    "path": "schemata",
    "killed_by": "extra::FamGhgeomC0099",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-GH-CURVE-0099 Segment Lengths: a 3-4-5 step then 12 up: no error is flagged (The input must be a polyline)",
-   "test_seconds": 0.03,
-   "seconds": 0.03,
+   "test_seconds": 0.02,
+   "seconds": 0.02,
    "confirmed_alone": true
   },
   {
@@ -471,29 +471,13 @@
    "desc": "< -> <=",
    "original": "  const Value& In(int i) const { return i < static_cast<int>(items.size()) ? items[i] : null_; }",
    "mutated": "  const Value& In(int i) const { return i <= static_cast<int>(items.size()) ? items[i] : null_; }",
-   "mutant_id": 8,
+   "mutant_id": 9,
    "path": "schemata",
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.74,
-   "seconds": 0.74
-  },
-  {
-   "file": "dino8-app/src/flow/FlowGraph.h",
-   "line": 60,
-   "function": "dino8::flow::EvalContext::List(int) const",
-   "operator": "relational",
-   "desc": "< -> <=",
-   "original": "  const std::vector<Value>& List(int i) const { return i < static_cast<int>(lists.size()) ? lists[i] : empty_; }",
-   "mutated": "  const std::vector<Value>& List(int i) const { return i <= static_cast<int>(lists.size()) ? lists[i] : empty_; }",
-   "mutant_id": 1,
-   "path": "schemata",
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.74,
-   "seconds": 0.74
+   "test_seconds": 0.69,
+   "seconds": 0.69
   },
   {
    "file": "dino8-app/src/flow/FlowGraph.h",
@@ -503,15 +487,31 @@
    "desc": "< -> >",
    "original": "  const std::vector<Value>& List(int i) const { return i < static_cast<int>(lists.size()) ? lists[i] : empty_; }",
    "mutated": "  const std::vector<Value>& List(int i) const { return i > static_cast<int>(lists.size()) ? lists[i] : empty_; }",
-   "mutant_id": 7,
+   "mutant_id": 3,
    "path": "schemata",
    "killed_by": "extra::FamGhgeomV0096",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-GH-VECTOR-0096 Points to Numbers: four points: output 0 has 0 items, expected 4",
-   "test_seconds": 0.41,
-   "seconds": 0.41,
+   "test_seconds": 0.33,
+   "seconds": 0.33,
    "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 60,
+   "function": "dino8::flow::EvalContext::List(int) const",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "  const std::vector<Value>& List(int i) const { return i < static_cast<int>(lists.size()) ? lists[i] : empty_; }",
+   "mutated": "  const std::vector<Value>& List(int i) const { return i <= static_cast<int>(lists.size()) ? lists[i] : empty_; }",
+   "mutant_id": 8,
+   "path": "schemata",
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.76,
+   "seconds": 0.76
   },
   {
    "file": "dino8-app/src/flow/FlowGraph.h",
@@ -524,13 +524,13 @@
    "mutant_id": 2,
    "path": "fallback",
    "fallback_reason": "static scope",
-   "build_seconds": 19.67,
+   "build_seconds": 22.56,
    "killed_by": "extra::FamGhgeomU0083",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-GH-VECTOR-0083 Unit Y: Unit Y with the factor wired to nothing counts the factor as 0: output 0 item 0 is xyz 0 1 0 and does not match the table",
-   "test_seconds": 0.24,
-   "seconds": 19.92
+   "test_seconds": 0.18,
+   "seconds": 22.76
   },
   {
    "file": "dino8-app/src/flow/FlowGraph.h",
@@ -539,14 +539,14 @@
    "operator": "negation",
    "desc": "remove !",
    "original": "    if (!In(i).AsNumber(v) || !std::isfinite(v)) return fallback;",
-   "mutated": "    if (!In(i).AsNumber(v) || std::isfinite(v)) return fallback;",
-   "mutant_id": 6,
+   "mutated": "    if (In(i).AsNumber(v) || !std::isfinite(v)) return fallback;",
+   "mutant_id": 1,
    "path": "schemata",
    "killed_by": "extra::FamGhgeomC0125",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-GH-CURVE-0125 Knot Vector: degree 3 with 7 control points: output 0 has 8 items, expected 11",
-   "test_seconds": 0.08,
+   "test_seconds": 0.07,
    "seconds": 0.08,
    "confirmed_alone": true
   },
@@ -558,7 +558,7 @@
    "desc": "|| -> &&",
    "original": "    if (!In(i).AsNumber(v) || !std::isfinite(v)) return fallback;",
    "mutated": "    if (!In(i).AsNumber(v) && !std::isfinite(v)) return fallback;",
-   "mutant_id": 9,
+   "mutant_id": 7,
    "path": "schemata",
    "killed_by": "extra::FamGhgeomC0125",
    "status": "killed",
@@ -576,14 +576,14 @@
    "desc": "return <expr> -> return {}",
    "original": "    return static_cast<int>(std::llround(v));",
    "mutated": "    return {};",
-   "mutant_id": 4,
+   "mutant_id": 6,
    "path": "schemata",
    "killed_by": "extra::FamGhgeomC0125",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-GH-CURVE-0125 Knot Vector: degree 3 with 4 control points: no error is flagged (Degree must be at least 1 and Count above the Degree)",
-   "test_seconds": 0.08,
-   "seconds": 0.08,
+   "test_seconds": 0.07,
+   "seconds": 0.07,
    "confirmed_alone": true
   },
   {
@@ -594,7 +594,7 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  void Fail(const std::string& msg) { if (error.empty()) error = msg; }",
    "mutated": "  void Fail(const std::string& msg) { if (!(error.empty())) error = msg; }",
-   "mutant_id": 5,
+   "mutant_id": 4,
    "path": "schemata",
    "killed_by": "extra::FamGhgeomC0099",
    "status": "killed",
