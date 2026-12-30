@@ -50,8 +50,8 @@
   "line": 242,
   "operator": "relational",
   "mutation": "> -> >= in: if (pivot.at(k) > pivot.at(best)) best = k;",
-  "label": "equivalent",
-  "reason": "`>` and `>=` differ only when two pivots are exactly equal; each of the four routes is an exact algebraic identity for the same quaternion, so either choice gives the same quaternion up to rounding of order 1e-16, far below the test tolerance"
+  "label": "outside the claim",
+  "reason": "`>` and `>=` differ only when two pivots are exactly equal. For an exactly orthonormal rotation block every route gives the same quaternion up to rounding (about 1e-16), but SeparateTransform also accepts columns that are square only within 1e-9: with exactly tied x and y pivots and a 5e-10 skew between columns the two routes differ by about 1.8e-10, far above the test tolerance. So this is NOT equivalent for the inputs the function accepts. The claim (c1) covers only rotations built from a quaternion (orthonormal columns); the quaternion produced for a skewed, tied-pivot matrix is not claimed and is named in the open remainder row D8-BLENDER-SPLITB-7211"
  },
  {
   "gate": "parity/qc/w0_p2_census12_gate/rot.json",

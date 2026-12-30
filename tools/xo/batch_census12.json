@@ -4,7 +4,7 @@
  "scope_note": "These credits cover 16 Blender census rows (node and modifier factories) whose maths the kernel now has as small closed-form functions (boolean math, compare, bit math, axis-angle, euler and quaternion rotations, rotate vector, align to vector, matrix product, transform split, sharp edges by angle and four stroke edits), each rewritten into a measurable clause set and pinned by tables from an independent Python oracle; none claims equality with the reference application's output data.",
  "claim_map": {
   "file": "dino8-kernel/include/dino8/kernel/nodemath_censustwelve.h",
-  "note": "Claimed code: the whole header nodemath_censustwelve.h except the three result-struct declarations at the top and the namespace end. Each group is gated with every mutant the tool generates for its lines (--max-per-line 100, above the largest per-line count, --max 3000, above the candidate count). logic (seed 71) and rot (seed 72) were run at commit 6a7e5c18; the later commits change only lines of the strokes group (one added line in SharpEdgesByAngle, which moved the strokes range by one line) and Register, manifest and gate-record files, and strokes (seed 83) was run at commit db982e96. Counts: valid = tried minus compile_failed: logic 111 (111 killed, 0 survived), rot 451 (444, 7), strokes 295 (287, 8).",
+  "note": "Claimed code: the whole header nodemath_censustwelve.h except the three result-struct declarations at the top and the namespace end. Each group is gated with every mutant the tool generates for its lines (--max-per-line 100, above the largest per-line count, --max 3000, above the candidate count). All three groups were run at commit aef22f2e (the last commit that touches code or tests; later commits add only Register text, label and gate-record files): logic seed 92, rot seed 91, strokes seed 93. Counts: valid = tried minus compile_failed: logic 111 (111 killed, 0 survived), rot 451 (444, 7), strokes 295 (287, 8). Mutants that the tool does not generate (a removed fabs on the squareness test, a limit moved to 1.1e-9 or 0.9e-9 for squareness and for the align test, an angle + 1e-6 on the sharp-edge test) were tried by hand at the same commit; each fails at least one registered test.",
   "tests_run": "extra::FamCensusTwelveBooleanMath, Compare, BitMath, AxisAngle, EulerToRotation, InvertRotation, RotateRotation, RotateVector, AlignRotation, MultiplyMatrices, SeparateTransform, SharpEdgesByAngle, StrokeSubdivide, StrokeArray, StrokeSmooth, StrokeSimplify",
   "groups": [
    {
@@ -307,7 +307,7 @@
     },
     {
      "id": "c2",
-     "text": "a target exactly against the axis gives the half turn about the next axis for all three axes; a direction 3e-5 from the opposite (inside the limit) gives the half turn and 5e-5 (outside) the ordinary rotation"
+     "text": "a target exactly against the axis gives the half turn about the next axis for all three axes; directions 3e-5 and 4.36e-5 from the opposite (1 + cos at 0.45 and 0.95 times the limit) give the half turn and 4.58e-5 and 5e-5 (1.05 and 1.25 times) the ordinary rotation"
     },
     {
      "id": "c3",
@@ -365,11 +365,11 @@
     },
     {
      "id": "c2",
-     "text": "scales 1e-6 and 2e-12 (each column) and columns exactly at the squareness limit (each pair, and with lengths 2 and 3) are accepted"
+     "text": "scales 1e-6, 2e-12 and 1.05e-12 (each column) and columns at the squareness limit and at 0.95 times it, with either sign of the dot product (each pair, and with lengths 2 and 3), are accepted"
     },
     {
      "id": "c3",
-     "text": "last row errors of 1e-13 in each place, scales 5e-13, exactly 1e-12 and 0 in each column, columns just beyond the squareness limit (each pair, and with lengths 2 and 3), shears, mirrored transforms and non-finite entries are refused"
+     "text": "any last row other than exactly 0 0 0 1 (errors of 1e-13 in each place), scales 0.95e-12, 5e-13, exactly 1e-12 and 0 in each column, columns beyond the squareness limit (2e-9 and 1.05 times it, each pair, and with lengths 2 and 3, also with a negative dot product), shears of either sign, mirrored transforms and non-finite entries are refused"
     }
    ],
    "gate_files": [
@@ -394,7 +394,7 @@
     },
     {
      "id": "c2",
-     "text": "a threshold of exactly 90 degrees leaves a cube's 90 degree edges not sharp, thresholds 1e-4 either side flip them, boundary edges are never sharp, three faces on an edge are sharp at threshold pi, a wrongly wound face is not repaired, and a far-off or larger mesh gives the same list"
+     "text": "a threshold of exactly 90 degrees leaves a cube's 90 degree edges not sharp, thresholds 1e-4 and 1e-9 either side flip them, boundary edges are never sharp, three faces on an edge are sharp at threshold pi, a wrongly wound face is not repaired, and a far-off or larger mesh gives the same list"
     },
     {
      "id": "c3",
