@@ -195,6 +195,12 @@ inline void CheckVarDefault(const char* row, const std::vector<VarCase>& all) {
   Ck(sv::Find(std::string(c.name) + "X") == nullptr, row, c.name, "a longer name is not this variable");
   Ck(sv::Find(std::string(c.name).substr(1)) == nullptr, row, c.name, "a shorter name is not this variable");
   Ck(s.SetText(std::string(c.name) + "X", "1") == sv::Res::Unknown, row, c.name, "an unknown name is refused as Unknown");
+  Ck(s.SetNumber(std::string(c.name) + "X", 1) == sv::Res::Unknown, row, c.name, "an unknown name is refused as Unknown when set as a number");
+  double none = 0;
+  std::string none_text;
+  Ck(!s.GetNumber("NOSUCHVARIABLE", none) && !s.GetText("NOSUCHVARIABLE", none_text), row, c.name, "an unknown name cannot be read");
+  Ck(s.Num("NOSUCHVARIABLE") == 0 && s.Str("NOSUCHVARIABLE").empty(), row, c.name, "the convenience readers give 0 and the empty text for an unknown name");
+  if (c.type == 't') Ck(s.Num(c.name) == 0, row, c.name, "the number reader gives 0 for a text variable");
 }
 
 inline void CheckVarAccept(const char* row, const std::vector<VarCase>& all) {
@@ -249,6 +255,30 @@ inline void CheckVarDrawingText(const char* row, const std::vector<VarCase>& all
   const std::string base = fresh.SaveDrawing();
   Ck((base.find("\n" + prefix) != std::string::npos || base.compare(0, prefix.size(), prefix) == 0) == c.saved, row, c.name,
      std::string("the variable is ") + (c.saved ? "" : "not ") + "written into the drawing text");
+  const std::string probe = c.alt >= 0 ? std::string(c.accept[static_cast<size_t>(c.alt)].line) : prefix + "Other";
+  const int want_applied = c.saved && c.alt >= 0 ? 1 : 0;
+  {
+    sv::Store s(false);
+    Ck(s.LoadDrawing(probe + "\n") == want_applied, row, c.name, "reading its own line applies " + std::to_string(want_applied) + " line");
+    Ck(s.LoadDrawing("") == 0, row, c.name, "an empty drawing text applies no line");
+  }
+  {
+    sv::Store s(false);
+    Ck(s.LoadDrawing("a line without an equals sign\nNOSUCHVARIABLE=1\nGRIPSIZE=3\n" + probe + "\n") == want_applied, row, c.name,
+       "lines that are malformed, unknown or for a session variable are skipped and the reading goes on to its own line");
+  }
+  if (c.alt >= 0) {
+    sv::Store s(false);
+    const std::string value = probe.substr(prefix.size());
+    const std::string bare = prefix.substr(0, prefix.size() - 1);
+    Ck(s.LoadDrawing(bare + "@2=" + value + "\n" + bare + "#1=" + value + "\n") == 0, row, c.name, "a viewport or space key is not applied to a plain variable");
+    Ck(Reads(s, c, c.def_number, c.def_text), row, c.name, "such keys leave the plain value at its default");
+  }
+  if (c.saved && c.alt >= 0 && !c.reject.empty()) {
+    sv::Store s(false);
+    Ck(s.LoadDrawing(prefix + c.reject[0].text + "\n") == 0, row, c.name, "a refused value in the drawing text is not applied");
+    Ck(Reads(s, c, c.def_number, c.def_text), row, c.name, "a refused value in the drawing text leaves the default");
+  }
   if (c.alt < 0) return;
   const Offer& a = c.accept[static_cast<size_t>(c.alt)];
   sv::Store s(false);

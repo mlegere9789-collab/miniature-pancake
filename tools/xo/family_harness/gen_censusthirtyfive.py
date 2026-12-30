@@ -92,6 +92,7 @@ FILE_CASES = [
     "NOCOMMA\nX1, *ABC\n",
     "X9, ARRAY\nX1, *ABC\n",
     "X1,*ABC\n",
+    "  X1, * Abc  \n",
 ]
 SET_CASES = [("X1", "ABC"), (" ", "ABC"), ("", "ABC"), ("A B", "ABC"), ("A,B", "ABC"), ("A;B", "ABC"), ("A*", "ABC"), ("A\tB", "ABC"), ("X1", ""), ("X1", "AB C"), ("X1", "*ABC")]
 
@@ -177,7 +178,7 @@ def var_offers(name):
         mid = (lo + hi) // 2
         acc += [mk(str(lo), lo), mk(str(hi), hi), mk(str(mid), mid), mk(" %d " % hi, hi)]
         rej += [(str(lo - 1), "OutOfRange", 0.0, "", ""), (str(hi + 1), "OutOfRange", 0.0, "", ""), ("abc", "BadType", 0.0, "", ""), ("", "BadType", 0.0, "", ""),
-                ("1.5", "BadType", 0.0, "", ""), ("0x10", "BadType", 0.0, "", "")]
+                ("1.5", "BadType", 0.0, "", ""), ("0x10", "BadType", 0.0, "", ""), ("5x", "BadType", 0.0, "", "")]
         nums += [(float(mid), "Ok"), (float(hi), "Ok"), (float(lo - 1), "OutOfRange"), (float(hi + 1), "OutOfRange"), (float(mid) + 0.5, "BadType")]
     else:
         if excl:
@@ -194,7 +195,7 @@ def var_offers(name):
                 rej += [(repr(hi + 0.001), "OutOfRange", 0.0, "", "")]
                 nums += [(hi + 0.001, "OutOfRange")]
             nums += [(2.5, "Ok"), (lo - 0.001, "OutOfRange")]
-        rej += [("abc", "BadType", 0.0, "", ""), ("", "BadType", 0.0, "", ""), ("nan", "BadType", 0.0, "", ""), ("inf", "BadType", 0.0, "", "")]
+        rej += [("abc", "BadType", 0.0, "", ""), ("", "BadType", 0.0, "", ""), ("nan", "BadType", 0.0, "", ""), ("inf", "BadType", 0.0, "", ""), ("2.5x", "BadType", 0.0, "", "")]
     alt = -1
     for i, a in enumerate(acc):
         same = (a[3] == dflt) if t == "t" else (a[2] == float(dflt))
@@ -246,12 +247,12 @@ def build_rows(reg):
         "c2": "every offered value inside the declared type and range is accepted, in upper and lower case name, and stored exactly (a padded integer text is accepted)",
         "c3": "every value outside the range, of the wrong type or not a finite number is refused with the status OutOfRange or BadType and the stored value stays as it was",
         "c4": "setting it as a number follows the same rules (the same status, a non-whole number refused for an integer, a text variable refused with BadType)",
-        "c5": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default); a session variable is not written and is left alone by a reload",
+        "c5": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload",
     }
     cl_ro = {
         "c1": cl_var["c1"],
         "c2": "every attempt to set it, as text or as a number, is refused with the status ReadOnly and the value stays the default",
-        "c3": "it is not written into the drawing text",
+        "c3": "it is not written into the drawing text and a drawing text line for it is not applied",
     }
     for suffix, name in sorted((v[0], k) for k, v in SPEC.items()):
         s = SPEC[name]
