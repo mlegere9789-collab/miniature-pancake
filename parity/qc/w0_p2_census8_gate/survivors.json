@@ -1,5 +1,5 @@
 {
- "note": "Survivors of the three mutgate2 runs at the branch tip (seed 59). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
+ "note": "Survivors of the three mutgate2 runs at the branch tip (seed 59 (groups A1 A2 B1 C1 C2) and 60 (group B2)). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
  "gate_groups": {
   "A1": {
    "tried": 620,
@@ -25,14 +25,6 @@
    "kill_rate": 0.9231,
    "seed": "59"
   },
-  "B2": {
-   "tried": 118,
-   "killed": 102,
-   "survived": 13,
-   "compile_failed": 3,
-   "kill_rate": 0.887,
-   "seed": "59"
-  },
   "C1": {
    "tried": 309,
    "killed": 305,
@@ -48,6 +40,14 @@
    "compile_failed": 1,
    "kill_rate": 0.9369,
    "seed": "59"
+  },
+  "B2": {
+   "tried": 182,
+   "killed": 163,
+   "survived": 16,
+   "compile_failed": 3,
+   "kill_rate": 0.9106,
+   "seed": "60"
   }
  },
  "sanitizer_runs": [
@@ -71,6 +71,39 @@
    "group": "B1",
    "status": "killed (address sanitizer / libstdc++ bounds assertion)",
    "asan": "/usr/include/c++/13/bits/stl_vector.h:1128: std::vector<_Tp, _Alloc>::reference std::vector<_Tp, _Alloc>::operator[](size_type) [with _Tp = char; _Alloc = std::allocator<char>; reference = char&; size_type = long unsigned int]: Assertion '__n < this->size()' failed.",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 270,
+   "original": "  for (int v = 0; v < nv; ++v) {",
+   "mutated": "  for (int v = 0; v <= nv; ++v) {",
+   "operator": "relational",
+   "group": "C2",
+   "status": "killed (address sanitizer / libstdc++ bounds assertion)",
+   "asan": "/usr/include/c++/13/bits/stl_vector.h:1128: std::vector<_Tp, _Alloc>::reference std::vector<_Tp, _Alloc>::operator[](size_type) [with _Tp = int; _Alloc = std::allocator<int>; reference = int&; size_type = long unsigned int]: Assertion '__n < this->size()' failed.",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 288,
+   "original": "    for (int i = 1; i + 1 < k; ++i) n += ON_CrossProduct(ON_3dPoint(raw.m_V[face.vi[i]]) - p0, ON_3dPoint(raw.m_V[face.vi[i + 1]]) - p0);",
+   "mutated": "    for (int i = -1; i + 1 < k; ++i) n += ON_CrossProduct(ON_3dPoint(raw.m_V[face.vi[i]]) - p0, ON_3dPoint(raw.m_V[face.vi[i + 1]]) - p0);",
+   "operator": "unary-minus",
+   "group": "C2",
+   "status": "killed (address sanitizer / libstdc++ bounds assertion)",
+   "asan": "mid redzone:       f2   Stack right redzone:     f3   Stack after return:      f5   Stack use after scope:   f8   Global redzone:          f9   Global init order:       f6   Poisoned by user:        f7   Container overflow:      fc   Array cookie:            ac   Intra object redzone:    bb   ASan i",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 120,
+   "original": "    for (size_t k = 0; k < poly.size(); ++k) m[Key(poly[k], poly[(k + 1) % poly.size()])].push_back(static_cast<int>(fi));",
+   "mutated": "    for (size_t k = 0; k <= poly.size(); ++k) m[Key(poly[k], poly[(k + 1) % poly.size()])].push_back(static_cast<int>(fi));",
+   "operator": "relational",
+   "group": "B2",
+   "status": "killed (address sanitizer / libstdc++ bounds assertion)",
+   "asan": "/usr/include/c++/13/bits/stl_vector.h:1147: std::vector<_Tp, _Alloc>::const_reference std::vector<_Tp, _Alloc>::operator[](size_type) const [with _Tp = int; _Alloc = std::allocator<int>; const_reference = const int&; size_type = long unsigned int]: Assertion '__n < this->size()' failed.",
    "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
   },
   {
@@ -105,28 +138,6 @@
    "status": "killed (address sanitizer / libstdc++ bounds assertion)",
    "asan": "/usr/include/c++/13/bits/stl_vector.h:1128: std::vector<_Tp, _Alloc>::reference std::vector<_Tp, _Alloc>::operator[](size_type) [with _Tp = ON_3dVector; _Alloc = std::allocator<ON_3dVector>; reference = ON_3dVector&; size_type = long unsigned int]: Assertion '__n < this->size()' failed.",
    "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
-  },
-  {
-   "file": "dino8-kernel/src/mesh_sq17.cpp",
-   "line": 270,
-   "original": "  for (int v = 0; v < nv; ++v) {",
-   "mutated": "  for (int v = 0; v <= nv; ++v) {",
-   "operator": "relational",
-   "group": "C2",
-   "status": "killed (address sanitizer / libstdc++ bounds assertion)",
-   "asan": "/usr/include/c++/13/bits/stl_vector.h:1128: std::vector<_Tp, _Alloc>::reference std::vector<_Tp, _Alloc>::operator[](size_type) [with _Tp = int; _Alloc = std::allocator<int>; reference = int&; size_type = long unsigned int]: Assertion '__n < this->size()' failed.",
-   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
-  },
-  {
-   "file": "dino8-kernel/src/mesh_sq17.cpp",
-   "line": 288,
-   "original": "    for (int i = 1; i + 1 < k; ++i) n += ON_CrossProduct(ON_3dPoint(raw.m_V[face.vi[i]]) - p0, ON_3dPoint(raw.m_V[face.vi[i + 1]]) - p0);",
-   "mutated": "    for (int i = -1; i + 1 < k; ++i) n += ON_CrossProduct(ON_3dPoint(raw.m_V[face.vi[i]]) - p0, ON_3dPoint(raw.m_V[face.vi[i + 1]]) - p0);",
-   "operator": "unary-minus",
-   "group": "C2",
-   "status": "killed (address sanitizer / libstdc++ bounds assertion)",
-   "asan": "mid redzone:       f2   Stack right redzone:     f3   Stack after return:      f5   Stack use after scope:   f8   Global redzone:          f9   Global init order:       f6   Poisoned by user:        f7   Container overflow:      fc   Array cookie:            ac   Intra object redzone:    bb   ASan i",
-   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
   }
  ],
  "equivalent": [
@@ -139,7 +150,7 @@
   {
    "file": "mesh_edit.cpp",
    "line": 36,
-   "mutants": 1,
+   "mutants": 2,
    "reason": "in a triangle face the fourth stored corner repeats the third (vi[3] equals vi[2]), so vi[3] is the same index as vi[2]"
   },
   {

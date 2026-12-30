@@ -53,8 +53,8 @@
    {
     "gate": "parity/qc/w0_p2_census8_gate/B2.json",
     "file": "dino8-kernel/src/mesh_edit.cpp",
-    "lines": "904-940,2101-2141",
-    "what": "FlatLinkedFaces (used by InitFaceSets) and ShrinkFattenMesh",
+    "lines": "26-54,113-123,904-940,2101-2141",
+    "what": "FlatLinkedFaces (used by InitFaceSets) and ShrinkFattenMesh, with the helpers they rely on (ToSoup, Newell, Key, EdgeFaces)",
     "rows": [
      "D8-BLENDER-CENSUS-1873",
      "D8-BLENDER-CENSUS-0544"
