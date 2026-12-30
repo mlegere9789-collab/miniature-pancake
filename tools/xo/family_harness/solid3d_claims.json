@@ -1,0 +1,230 @@
+{
+ "D8-AUTOCAD-SOLID3D-0017": {
+  "gates": [
+   "mesh_final.json"
+  ],
+  "map": [
+   {
+    "file": "dino8-kernel/src/boolean.cpp",
+    "ranges": [
+     [
+      55,
+      136
+     ],
+     [
+      160,
+      204
+     ]
+    ],
+    "note": "ToManifold, FromManifold, ToManifoldOp, BooleanCombine, SplitByPlane (mesh), Decompose as listed"
+   },
+   {
+    "file": "dino8-kernel/src/mesh.cpp",
+    "ranges": [
+     [
+      108,
+      133
+     ],
+     [
+      176,
+      203
+     ],
+     [
+      859,
+      990
+     ]
+    ],
+    "note": "Mesh::Volume, Mesh::Area, Mesh::VolumeMassProperties"
+   }
+  ]
+ },
+ "D8-AUTOCAD-SOLID3D-0018": {
+  "gates": [
+   "mesh_final.json"
+  ],
+  "map": [
+   {
+    "file": "dino8-kernel/src/boolean.cpp",
+    "ranges": [
+     [
+      55,
+      136
+     ],
+     [
+      160,
+      204
+     ]
+    ],
+    "note": "ToManifold, FromManifold, ToManifoldOp, BooleanCombine, SplitByPlane (mesh), Decompose as listed"
+   },
+   {
+    "file": "dino8-kernel/src/mesh.cpp",
+    "ranges": [
+     [
+      108,
+      133
+     ],
+     [
+      176,
+      203
+     ],
+     [
+      859,
+      990
+     ]
+    ],
+    "note": "Mesh::Volume, Mesh::Area, Mesh::VolumeMassProperties"
+   }
+  ]
+ },
+ "D8-AUTOCAD-SOLID3D-0019": {
+  "gates": [
+   "mesh_final.json"
+  ],
+  "map": [
+   {
+    "file": "dino8-kernel/src/boolean.cpp",
+    "ranges": [
+     [
+      55,
+      136
+     ],
+     [
+      160,
+      204
+     ]
+    ],
+    "note": "ToManifold, FromManifold, ToManifoldOp, BooleanCombine, SplitByPlane (mesh), Decompose as listed"
+   },
+   {
+    "file": "dino8-kernel/src/mesh.cpp",
+    "ranges": [
+     [
+      108,
+      133
+     ],
+     [
+      176,
+      203
+     ],
+     [
+      859,
+      990
+     ]
+    ],
+    "note": "Mesh::Volume, Mesh::Area, Mesh::VolumeMassProperties"
+   }
+  ]
+ },
+ "D8-AUTOCAD-SOLID3D-0021": {
+  "gates": [
+   "mesh_final.json"
+  ],
+  "map": [
+   {
+    "file": "dino8-kernel/src/boolean.cpp",
+    "ranges": [
+     [
+      55,
+      136
+     ],
+     [
+      410,
+      426
+     ]
+    ],
+    "note": "ToManifold, FromManifold, ToManifoldOp, BooleanCombine, SplitByPlane (mesh), Decompose as listed"
+   },
+   {
+    "file": "dino8-kernel/src/mesh.cpp",
+    "ranges": [
+     [
+      108,
+      133
+     ],
+     [
+      176,
+      203
+     ],
+     [
+      859,
+      990
+     ]
+    ],
+    "note": "Mesh::Volume, Mesh::Area, Mesh::VolumeMassProperties"
+   }
+  ]
+ },
+ "D8-AUTOCAD-SOLID3D-0051": {
+  "gates": [
+   "mesh_final.json"
+  ],
+  "map": [
+   {
+    "file": "dino8-kernel/src/boolean.cpp",
+    "ranges": [
+     [
+      55,
+      136
+     ],
+     [
+      160,
+      204
+     ],
+     [
+      603,
+      616
+     ]
+    ],
+    "note": "ToManifold, FromManifold, ToManifoldOp, BooleanCombine, SplitByPlane (mesh), Decompose as listed"
+   },
+   {
+    "file": "dino8-kernel/src/mesh.cpp",
+    "ranges": [
+     [
+      108,
+      133
+     ],
+     [
+      176,
+      203
+     ],
+     [
+      859,
+      990
+     ]
+    ],
+    "note": "Mesh::Volume, Mesh::Area, Mesh::VolumeMassProperties"
+   }
+  ]
+ },
+ "D8-AUTOCAD-SOLID3D-0009": {
+  "gates": [
+   "mesh_final.json"
+  ],
+  "map": [
+   {
+    "file": "dino8-kernel/src/mesh.cpp",
+    "ranges": [
+     [
+      108,
+      133
+     ],
+     [
+      176,
+      203
+     ],
+     [
+      859,
+      990
+     ],
+     [
+      5406,
+      5522
+     ]
+    ],
+    "note": "Mesh::Volume, Area, VolumeMassProperties, ExtractValidatedBoundaryEdges, ExtrudeCappedSolid"
+   }
+  ]
+ }
+}
