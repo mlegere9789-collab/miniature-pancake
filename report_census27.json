@@ -1,0 +1,46 @@
+{
+  "theme": "census27",
+  "branch": "w0-p2-census27",
+  "tip": "55d4ce2adf976542b4a6183b5de316b423b5078e",
+  "rows_delivered": [
+    "All 30 census27 rows remain claimed. The 14 rejected rows now carry the new tests: D8-BLENDER-ACTION-0022, D8-BLENDER-GRAPH-0050, D8-BLENDER-ACTION-0024, D8-BLENDER-GRAPH-0051, D8-BLENDER-ACTION-0026, D8-BLENDER-GRAPH-0054, D8-BLENDER-ACTION-0027, D8-BLENDER-GRAPH-0055, D8-BLENDER-ACTION-0025, D8-BLENDER-GRAPH-0052, D8-BLENDER-ANIM-0016, D8-BLENDER-ANIM-0018, D8-BLENDER-ANIM-0019, D8-BLENDER-ANIM-0020",
+    "The other 16 rows are unchanged in content: D8-BLENDER-ACTION-0021, D8-BLENDER-GRAPH-0049 and the rest of the 30"
+  ],
+  "rows_skipped": [],
+  "reviewer_rows_pass": [
+    "D8-BLENDER-ACTION-0021",
+    "D8-BLENDER-GRAPH-0049",
+    "D8-BLENDER-ACTION-0022",
+    "D8-BLENDER-GRAPH-0050",
+    "D8-BLENDER-ACTION-0024",
+    "D8-BLENDER-GRAPH-0051",
+    "D8-BLENDER-ACTION-0026",
+    "D8-BLENDER-GRAPH-0054",
+    "D8-BLENDER-ACTION-0027",
+    "D8-BLENDER-GRAPH-0055",
+    "D8-BLENDER-ANIM-0016",
+    "D8-BLENDER-ANIM-0018",
+    "D8-BLENDER-ANIM-0019",
+    "D8-BLENDER-ANIM-0020",
+    "D8-BLENDER-ACTION-0028",
+    "D8-BLENDER-GRAPH-0056",
+    "D8-BLENDER-ACTION-0029",
+    "D8-BLENDER-GRAPH-0057",
+    "D8-BLENDER-ACTION-0030",
+    "D8-BLENDER-GRAPH-0058",
+    "D8-BLENDER-ANIM-0015",
+    "D8-BLENDER-ANIM-0007",
+    "D8-BLENDER-ANIM-0010",
+    "D8-BLENDER-ANIM-0014",
+    "D8-BLENDER-ANIM-0012",
+    "D8-BLENDER-ANIM-0021",
+    "D8-BLENDER-GRAPH-0034",
+    "D8-BLENDER-GRAPH-0045"
+  ],
+  "reviewer_rows_reject": [
+    "D8-BLENDER-ACTION-0025",
+    "D8-BLENDER-GRAPH-0052"
+  ],
+  "reviewer_overall": "REJECT for 2 of the 30 rows (D8-BLENDER-ACTION-0025 and D8-BLENDER-GRAPH-0052), PASS for the other 28. All 14 earlier required fixes are verified fixed. Details below.\n\nChecks:\n- Build and run: I built the test target standalone from the tip. 6215 checks ran with 0 failures.\n- Oracle independence: I wrote my own exact-rational oracle and ran it over every key-table case (251 cases, 133 of them refusals), with 0 mismatches. I also re-derived the channel-table cases for ANIM-0016, 0018, 0019 and 0020, with 0 mismatches. The generator does not call the C++.\n- Previous mutants, all now killed:\n  - isfinite replaced by !isnan for the left/right frame.\n  - Radius squared times 1.002, and times 0.998.\n  - dx scaled by 1.001 and by 0.999.\n  - Mode and side range halves dropped for box, circle, lasso, left/right and the channel-setting function, in each of the 14 reworked rows.\n  - Infinity checks dropped on x0, x1, y1, the centre y and the radius, and a lasso check skipping its last coordinate.\n- Further mutants of my own, all killed by the right rows:\n  - Combine's subtract mode changed to before || !hit.\n  - Lasso px < changed to px <= (39 failures).\n  - Left/right x < frame changed to x <= frame.\n  - last < size changed to <=, and first >= 0 dropped.\n  - Mode check dropped in box-select-channels.\n  - Setting range widened to 3.\n  - Lasso space check changed to space <= 1, and the same change in box.\n  - Box x1 and y1 scaled by 1.001.\n- Equivalent: changing space == 0 || space == 1 to space >= 0 && space <= 1 survives, and it is truly equivalent.\n- Survivors outside the gate set, not rejected: radius squared times 1.001 (about a 0.05 percent radius error, not the 0.1 percent the brief asks for), and epsilon-sized fuzz of 0.0004 on box or left/right edges (below the 0.001 case spacing). Neither is claimed by a row.\n- Gate: mutgate2 at a60b167, seed 5521, lines 31-301 of census27_sq31.h. 478 valid, 478 killed, 0 survived, 4 compile_failed, 100%. That range covers every function and helper the rows claim (Need, Combine, KeyY, Apply and all public functions). The header is byte-identical between a60b167 and the tip, and the later commits touch only the register, manifest and gate files. The gate-map file has 30 rows.\n- Register and hygiene: 30 registered rows changed and 30 SPLITB-80xx remainder rows added, all open, with status open, no evidence and no tier. The corpus case counts match the actual c1/c2/c3 counts in the data tables for all 30 rows. No stray files, and no banned words or model ids. The namespace fam_censustwentyseven is unique on the base branch. No other origin/w0-p2-* branch touches these rows. The 30 rows also appear in older integration branches such as w0-rw*, which carry the whole register. I treated that as base content, not a competing claim, and did not diff those branches.",
+  "author_report": "Branch w0-p2-census27, tip 55d4ce2adf976542b4a6183b5de316b423b5078e, pushed. Worktree was already on the branch at the old tip (6be404434).\nFixes, all in the generator (tools/xo/family_harness/gen_censustwentyseven.py), with cases regenerated into data/fam_censustwentyseven_data.h. The model header census27_sq31.h is unchanged.\n1) Box 0022/0050: plus and minus infinity and NaN in each of x0, x1, y0, y1; space -1; mode 4.\n2) Circle 0024/0051: mode -1 and 4; space -1; radius +inf and -inf; each infinite or NaN centre coordinate. A new scene has keys 5.003 and 4.997 from the centre under radius 5, run in both spaces, so the dope-sheet case is covered too.\n3) Lasso 0026/0054: mode -1 and 4; space -1; plus and minus infinity at coordinates 0, 3 and 7.\n4) Left/right 0027/0055: side -1; frame +inf and -inf; mode 4.\n5) Column 0025/0052: column mode -1; frame +inf and -inf in mode 1; NaN, +inf and -inf in mode 0.\n6) ANIM-0016: mode -1 and mode 4 refusals added.\n7) ANIM-0018/0019/0020: each now refuses modes -1, 3 and 4, on both a selected list and an empty-selection list.\n8) The clause texts and the register corpus case counts (regenerated by apply_register) are updated in the 14 rows.\nGate: mutgate2 at commit a60b167, seed 5521, lines 31-301 of census27_sq31.h. 482 candidate mutants, 478 valid, 478 killed, 0 survived, 4 compile_failed (return {} guarded form). Rate 100%. The commits after the gate run touch only the register, manifest and gate record, not the header.\nBy hand I also checked the reviewer's mutants. Replacing every isfinite with !isnan fails 46 checks. Radius squared times 1.002 on its own fails the 5.003 cases in both ACTION-0024 and GRAPH-0051.\nGate record and gate map were rewritten with make_manifest_censustwentyseven.py; nothing was hand-edited.\nPresubmit: PRESUBMIT PASS, 0 failures, 0 warnings. The macOS libc++ compile stand-in was skipped because the headers are missing here.\nCatalogue: all 13 items checked, plus the gate-map item. Namespace is fam_censustwentyseven; I did not re-run the grep against origin before this push.\nRemainder rows: the 30 D8-BLENDER-SPLITB-8001 series rows are rewritten by apply_register. No row was withdrawn."
+}
