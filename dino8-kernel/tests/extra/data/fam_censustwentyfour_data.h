@@ -211,6 +211,8 @@ inline const std::vector<ClampCase> k_clamp = {
     {"positive zero above a negative-zero low end stays positive zero", "c1", 0.0, -0.0, 10.0, false, 0.0},
     {"negative zero at the high end stays negative zero", "c1", -0.0, -10.0, 0.0, false, -0.0},
     {"positive zero below a negative-zero high end stays positive zero", "c1", 0.0, -10.0, -0.0, false, 0.0},
+    {"zero ends of opposite sign keep the roles they were given: above gives the high end +0", "c3", 5.0, -0.0, 0.0, false, 0.0},
+    {"zero ends of opposite sign keep the roles they were given: below gives the low end -0", "c3", -5.0, -0.0, 0.0, false, -0.0},
     {"NaN value", "c4", std::numeric_limits<double>::quiet_NaN(), 0.0, 1.0, true, 0.0},
     {"NaN low end", "c4", 0.5, std::numeric_limits<double>::quiet_NaN(), 1.0, true, 0.0},
     {"NaN high end", "c4", 0.5, 0.0, std::numeric_limits<double>::quiet_NaN(), true, 0.0},

@@ -469,14 +469,14 @@
     "text": "NaN refused"
    }
   ],
-  "corpus": "sixteen clampings (inside, at the ends, zeros of both signs at the ends, outside, a one-point range, reversed ends) and three NaN refusals",
+  "corpus": "eighteen clampings (inside, at the ends, zeros of both signs at and as the ends, outside, a one-point range, reversed ends) and three NaN refusals",
   "id": "D8-GH-MATHS-0156",
   "notes": "P2 census24 2026-12-30: narrowed to the clauses c1: inside the range and at its ends; c2: clamped to an end; c3: ends given in either order; c4: NaN refused; independent Python oracle in tools/xo/family_harness/gen_censustwentyfour.py; remainder row D8-GH-SPLITB-8516.",
   "op": "Clamp",
   "program": "grasshopper",
   "rest": "clamping to a domain object, trees of inputs, and the component's own port names",
   "split_id": "D8-GH-SPLITB-8516",
-  "statement": "Dino 8 provides Clamp (Maths > Util): a number is limited to the closed range between two given ends (the ends may come in either order); a number inside, or equal to an end, is unchanged (including the sign of a zero: -0 stays -0 and +0 stays +0), infinities clamp to the ends; NaN in any argument is refused and leaves the result untouched.",
+  "statement": "Dino 8 provides Clamp (Maths > Util): a number is limited to the closed range between two given ends (the ends may come in either order); a number inside, or equal to an end, is unchanged (including the sign of a zero: -0 stays -0 and +0 stays +0; equal ends keep the roles they were given, so a number clamped to the pair -0, +0 comes out as the end it passed), infinities clamp to the ends; NaN in any argument is refused and leaves the result untouched.",
   "test": "extra::FamCensusTwentyFourClamp",
   "tolerance": {
    "class": "EXACT",

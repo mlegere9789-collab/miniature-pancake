@@ -190,7 +190,9 @@ for lab, cl, x, lo, hi in [("inside the range", "c1", 5.0, 0.0, 10.0), ("negativ
     a, bb = min(lo, hi), max(lo, hi)
     clamp.append((lab, cl, x, lo, hi, False, min(max(x, a), bb)))
 for lab, cl, x, lo, hi, w in [("negative zero at the low end stays negative zero", "c1", -0.0, 0.0, 10.0, -0.0), ("positive zero above a negative-zero low end stays positive zero", "c1", 0.0, -0.0, 10.0, 0.0),
-                              ("negative zero at the high end stays negative zero", "c1", -0.0, -10.0, 0.0, -0.0), ("positive zero below a negative-zero high end stays positive zero", "c1", 0.0, -10.0, -0.0, 0.0)]:
+                              ("negative zero at the high end stays negative zero", "c1", -0.0, -10.0, 0.0, -0.0), ("positive zero below a negative-zero high end stays positive zero", "c1", 0.0, -10.0, -0.0, 0.0),
+                              ("zero ends of opposite sign keep the roles they were given: above gives the high end +0", "c3", 5.0, -0.0, 0.0, 0.0),
+                              ("zero ends of opposite sign keep the roles they were given: below gives the low end -0", "c3", -5.0, -0.0, 0.0, -0.0)]:
     clamp.append((lab, cl, x, lo, hi, False, w))
 for lab, x, lo, hi in [("NaN value", NAN, 0.0, 1.0), ("NaN low end", 0.5, NAN, 1.0), ("NaN high end", 0.5, 0.0, NAN)]:
     clamp.append((lab, "c4", x, lo, hi, True, 0.0))
@@ -492,8 +494,8 @@ ROWS = [
          rest="the reference application's own result for a number in no interval (an index of -1 or a null), two-dimensional domains, and the component's own port names", corpus="thirteen searches (inside, ends, overlap, reversed intervals) and nine refusals including numbers one step outside an end",
          tol="exact index"),
     dict(id="D8-GH-MATHS-0156", test="FamCensusTwentyFourClamp", op="Clamp", table="k_clamp", fn="CheckClamp", arg="", groups=["c1", "c2", "c3", "c4"], split="D8-GH-SPLITB-8516",
-         statement="Dino 8 provides Clamp (Maths > Util): a number is limited to the closed range between two given ends (the ends may come in either order); a number inside, or equal to an end, is unchanged (including the sign of a zero: -0 stays -0 and +0 stays +0), infinities clamp to the ends; NaN in any argument is refused and leaves the result untouched.",
-         rest="clamping to a domain object, trees of inputs, and the component's own port names", corpus="sixteen clampings (inside, at the ends, zeros of both signs at the ends, outside, a one-point range, reversed ends) and three NaN refusals",
+         statement="Dino 8 provides Clamp (Maths > Util): a number is limited to the closed range between two given ends (the ends may come in either order); a number inside, or equal to an end, is unchanged (including the sign of a zero: -0 stays -0 and +0 stays +0; equal ends keep the roles they were given, so a number clamped to the pair -0, +0 comes out as the end it passed), infinities clamp to the ends; NaN in any argument is refused and leaves the result untouched.",
+         rest="clamping to a domain object, trees of inputs, and the component's own port names", corpus="eighteen clampings (inside, at the ends, zeros of both signs at and as the ends, outside, a one-point range, reversed ends) and three NaN refusals",
          tol="exact value"),
     dict(id="D8-GH-MATHS-0157", test="FamCensusTwentyFourExtremes", op="Extremes", table="k_ext", fn="CheckExtremes", arg="", groups=["c1", "c2", "c3"], split="D8-GH-SPLITB-8517",
          statement="Dino 8 provides Extremes (Maths > Util): the lowest and the highest number of a list (of equal numbers, such as +0 and -0, the first one in the list is returned); a list with a NaN in any place, or an empty list, is refused and leaves both results untouched.",
