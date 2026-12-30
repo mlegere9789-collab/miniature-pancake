@@ -1,0 +1,665 @@
+{
+ "batch_id": "p2-draft2d",
+ "branch": "w0-p2-draft2d",
+ "scope_note": "These 13 credits cover closed-form 2D drafting models written for this lane (measure and divide on arcs and polylines, tangent circles of a given radius, arcs from three kinds of data, rectangle outlines with cut or rounded corners, reversing polylines with arcs, rounding and chamfering polyline corners, block insertion and array item matrices, offsets of circles and arcs) and four pins of existing dimension-text code (decimal separator, zero-feet and zero-inch suppression, prefix and suffix), each against a Python oracle (complex-number geometry, exact decimal and fraction arithmetic, matrix products); none claims equality with the reference application's drawing commands, which stay in the open remainder rows.",
+ "rows": [
+  {
+   "id": "D8-AUTOCAD-SPLIT-0014",
+   "tests": [
+    "extra::FamDraft2d0014"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "divide and measure an arc give the oracle's points, including an arc across 0 degrees and the tolerance on the step at the arc's end"
+    },
+    {
+     "id": "c2",
+     "text": "divide and measure a straight-segment polyline (open, closed, repeated vertex, a division on a vertex) give the oracle's points"
+    },
+    {
+     "id": "c3",
+     "text": "invalid parts, steps, arcs and polylines are refused with std::invalid_argument"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_draft2d_gate/draft2d_cpp.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-6907"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/cad2d_draft2d.cpp",
+    "functions": {
+     "DivideArc": [
+      [
+       122,
+       131
+      ]
+     ],
+     "MeasureArc": [
+      [
+       133,
+       144
+      ]
+     ],
+     "DividePolyline": [
+      [
+       146,
+       152
+      ]
+     ],
+     "MeasurePolyline": [
+      [
+       154,
+       161
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      10,
+      112
+     ],
+     [
+      296,
+      340
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-AUTOCAD-SPLIT-0016",
+   "tests": [
+    "extra::FamDraft2d0016"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "tangent circles to two circles match the oracle, the touching tolerance of 1e-9 acting on both sides"
+    },
+    {
+     "id": "c2",
+     "text": "tangent circles to a line and a circle match the oracle, the touching tolerance of 1e-9 acting on both sides"
+    },
+    {
+     "id": "c3",
+     "text": "non-positive radii, equal centres and a zero-length line are refused with std::invalid_argument"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_draft2d_gate/draft2d_cpp.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-6908"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/cad2d_draft2d.cpp",
+    "functions": {
+     "TangentCirclesToTwoCircles": [
+      [
+       164,
+       175
+      ]
+     ],
+     "TangentCirclesToLineAndCircle": [
+      [
+       177,
+       203
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      10,
+      112
+     ],
+     [
+      296,
+      340
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-AUTOCAD-SPLIT-0006",
+   "tests": [
+    "extra::FamDraft2d0006"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the arc from start, centre and included angle matches the oracle, with the size limits of the angle on both sides"
+    },
+    {
+     "id": "c2",
+     "text": "the arc from centre, start and chord matches the oracle, with the diameter limit on both sides"
+    },
+    {
+     "id": "c3",
+     "text": "the arc from start, end and radius matches the oracle for both signs and the half-chord limit on both sides"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_draft2d_gate/draft2d_cpp.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-6905"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/cad2d_draft2d.cpp",
+    "functions": {
+     "ArcFromStartCentreAngle": [
+      [
+       206,
+       213
+      ]
+     ],
+     "ArcFromCentreStartChord": [
+      [
+       215,
+       221
+      ]
+     ],
+     "ArcFromStartEndRadius": [
+      [
+       223,
+       236
+      ]
+     ],
+     "NormalizeDegrees": [
+      [
+       114,
+       119
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      10,
+      112
+     ],
+     [
+      296,
+      340
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-AUTOCAD-SPLIT-0008",
+   "tests": [
+    "extra::FamDraft2d0008"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "square and chamfered outlines match the oracle, plain and rotated, in both orientations"
+    },
+    {
+     "id": "c2",
+     "text": "rounded outlines match the oracle, the arcs' bulges having the sign of the outline's direction"
+    },
+    {
+     "id": "c3",
+     "text": "cuts that use up a side and invalid inputs are refused, and a cut just under half of a side is kept"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_draft2d_gate/draft2d_cpp.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-6906"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/cad2d_draft2d.cpp",
+    "functions": {
+     "RectangleOutline": [
+      [
+       239,
+       273
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      10,
+      112
+     ],
+     [
+      296,
+      340
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-AUTOCAD-SPLIT-0040",
+   "tests": [
+    "extra::FamDraft2d0040"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "open polylines reverse to the oracle's vertices and bulges"
+    },
+    {
+     "id": "c2",
+     "text": "closed polylines reverse to the oracle's vertices and bulges"
+    },
+    {
+     "id": "c3",
+     "text": "too few vertices are refused, and a negative bulge reverses to a positive one"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_draft2d_gate/draft2d_cpp.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-6909"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/cad2d_draft2d.cpp",
+    "functions": {
+     "ReversePolyline": [
+      [
+       276,
+       294
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      10,
+      112
+     ],
+     [
+      296,
+      340
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-AUTOCAD-SPLIT-6805",
+   "tests": [
+    "extra::FamDraft2d6805"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "open polylines are rounded as the oracle says, left and right turns, obtuse and sharp corners, and the straight-vertex tolerance on both sides"
+    },
+    {
+     "id": "c2",
+     "text": "closed polylines are rounded as the oracle says"
+    },
+    {
+     "id": "c3",
+     "text": "the room check and invalid inputs: a gap under 1e-9 refused, one above kept, and the refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_draft2d_gate/draft2d_cpp.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-6911"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/cad2d_draft2d.cpp",
+    "functions": {
+     "FilletPolylineCorners": [
+      [
+       342,
+       370
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      10,
+      112
+     ],
+     [
+      296,
+      340
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-AUTOCAD-SPLIT-6806",
+   "tests": [
+    "extra::FamDraft2d6806"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "open polylines are chamfered as the oracle says, with the straight-vertex tolerance on both sides"
+    },
+    {
+     "id": "c2",
+     "text": "closed polylines are chamfered as the oracle says"
+    },
+    {
+     "id": "c3",
+     "text": "the room check and invalid inputs: a gap under 1e-9 refused, one above kept, and the refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_draft2d_gate/draft2d_cpp.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-6912"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/cad2d_draft2d.cpp",
+    "functions": {
+     "ChamferPolylineCorners": [
+      [
+       372,
+       400
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      10,
+      112
+     ],
+     [
+      296,
+      340
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-AUTOCAD-SPLIT-7701",
+   "tests": [
+    "extra::FamDraft2d7701"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the insertion matrix matches the oracle's matrix product for scale, mirror and rotation, zero scale refused"
+    },
+    {
+     "id": "c2",
+     "text": "rectangular array item matrices match the oracle, keeping each block's scale and mirror"
+    },
+    {
+     "id": "c3",
+     "text": "polar array item matrices match the oracle for turning and fixed orientation, the full-circle tolerance acting on both sides"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_draft2d_gate/draft2d_cpp.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-6913"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/cad2d_draft2d.cpp",
+    "functions": {
+     "BlockInsertMatrix": [
+      [
+       403,
+       408
+      ]
+     ],
+     "RectangularArrayOfBlock": [
+      [
+       410,
+       423
+      ]
+     ],
+     "PolarArrayOfBlock": [
+      [
+       425,
+       448
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      10,
+      112
+     ],
+     [
+      296,
+      340
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-AUTOCAD-SPLIT-6403",
+   "tests": [
+    "extra::FamDraft2d6403"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "circle offsets match the oracle with the collapse limit of 1e-12 on both sides"
+    },
+    {
+     "id": "c2",
+     "text": "arc offsets by distance match the oracle including the end points"
+    },
+    {
+     "id": "c3",
+     "text": "arc offsets through a point match the oracle"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_draft2d_gate/draft2d_cpp.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-6910"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/cad2d_draft2d.cpp",
+    "functions": {
+     "OffsetCircleRadius": [
+      [
+       451,
+       456
+      ]
+     ],
+     "OffsetArc": [
+      [
+       458,
+       461
+      ]
+     ],
+     "OffsetArcThroughPoint": [
+      [
+       463,
+       468
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      10,
+      112
+     ],
+     [
+      296,
+      340
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1016",
+   "tests": [
+    "extra::FamDraft2d1016"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the number text matches the oracle for periods, commas, spaces and longer separators, with rounding, place limits and suppression"
+    },
+    {
+     "id": "c2",
+     "text": "the separator is applied after rounding on whole-number and carry cases"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_draft2d_gate/draft2d_sq16.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-6902"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq16_dim.h",
+    "functions": {
+     "DimNumber": [
+      [
+       24,
+       43
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": []
+   }
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1021",
+   "tests": [
+    "extra::FamDraft2d1021"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "zero and non-zero feet are shown or omitted per mode as the oracle says, for both unit styles and for negative values"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_draft2d_gate/draft2d_sq19.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-6903"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+    "functions": {
+     "FeetInchText": [
+      [
+       29,
+       75
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": []
+   }
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1022",
+   "tests": [
+    "extra::FamDraft2d1022"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "zero and non-zero inches, including values that round to a whole foot, are shown or omitted per mode as the oracle says"
+    },
+    {
+     "id": "c2",
+     "text": "separators, rounding half away from zero, reduced fractions and the place limit"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_draft2d_gate/draft2d_sq19.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-6904"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h",
+    "functions": {
+     "FeetInchText": [
+      [
+       29,
+       75
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": []
+   }
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0306",
+   "tests": [
+    "extra::FamDraft2d0306"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the composed text matches the oracle for generated text, markers and user text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_draft2d_gate/draft2d_sq16.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-6901"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq16_dim.h",
+    "functions": {
+     "ComposeDimensionText": [
+      [
+       70,
+       82
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": []
+   }
+  }
+ ],
+ "split_rows": [
+  "D8-AUTOCAD-SPLITB-6907",
+  "D8-AUTOCAD-SPLITB-6908",
+  "D8-AUTOCAD-SPLITB-6905",
+  "D8-AUTOCAD-SPLITB-6906",
+  "D8-AUTOCAD-SPLITB-6909",
+  "D8-AUTOCAD-SPLITB-6911",
+  "D8-AUTOCAD-SPLITB-6912",
+  "D8-AUTOCAD-SPLITB-6913",
+  "D8-AUTOCAD-SPLITB-6910",
+  "D8-AUTOCAD-SPLITB-6902",
+  "D8-AUTOCAD-SPLITB-6903",
+  "D8-AUTOCAD-SPLITB-6904",
+  "D8-AUTOCAD-SPLITB-6901"
+ ]
+}
