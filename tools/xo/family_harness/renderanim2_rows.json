@@ -1,0 +1,802 @@
+[
+ {
+  "id": "D8-BLENDER-SCREEN-0005",
+  "split_id": "D8-BLENDER-SPLITB-6001",
+  "rest": "the playback timer, frame dropping and sync modes, audio scrubbing, the wrap rule at the reference application's exact boundary and its undo behaviour",
+  "op": "AnimationStep",
+  "test": "extra::FamRenderanim2AnimationStep",
+  "statement": "In the kernel's own render and animation settings model (renderanim2): advancing playback by one step in the kernel's own timeline model: the current frame moves by the non-zero step; a step that would pass the scene end (or start) wraps to the first (or last) frame with playback still running when looping and otherwise stops on that end frame with playback stopped; a zero step or an empty range is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Advancing playback by one step in the kernel's own timeline model: the current frame moves by the non-zero step; a step that would pass the scene end (or start) wraps to the first (or last) frame with playback still running when looping and otherwise stops on that end frame with playback stopped; a zero step or an empty range is refused"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+   },
+   {
+    "id": "c3",
+    "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+   }
+  ],
+  "corpus": "15 table cases (8 main, 5 edge, 2 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_renderanim2.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number; integers and flags exact"
+  },
+  "notes": "P2 renderanim2 2026-12-30: table-driven family test (tests/extra/fam_renderanim2_tests.cpp, data from tools/xo/family_harness/gen_renderanim2.py) of the kernel function AnimationStep in the render and animation settings model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6001."
+ },
+ {
+  "id": "D8-BLENDER-SCREEN-0006",
+  "split_id": "D8-BLENDER-SPLITB-6002",
+  "rest": "the choice of the nearest end, the view update, subframe handling and the reference application's undo behaviour",
+  "op": "JumpToEndpoint",
+  "test": "extra::FamRenderanim2JumpToEndpoint",
+  "statement": "In the kernel's own render and animation settings model (renderanim2): jumping to an end of the timeline in the kernel's own model: the target is the first or last frame of the preview range when it is on and otherwise of the scene range; an empty effective range is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Jumping to an end of the timeline in the kernel's own model: the target is the first or last frame of the preview range when it is on and otherwise of the scene range; an empty effective range is refused"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+   },
+   {
+    "id": "c3",
+    "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+   }
+  ],
+  "corpus": "10 table cases (6 main, 2 edge, 2 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_renderanim2.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number; integers and flags exact"
+  },
+  "notes": "P2 renderanim2 2026-12-30: table-driven family test (tests/extra/fam_renderanim2_tests.cpp, data from tools/xo/family_harness/gen_renderanim2.py) of the kernel function JumpToEndpoint in the render and animation settings model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6002."
+ },
+ {
+  "id": "D8-BLENDER-SCREEN-0007",
+  "split_id": "D8-BLENDER-SPLITB-6003",
+  "rest": "clamping to the scene range, wrapping, the animation-updating side effects and the reference application's undo behaviour",
+  "op": "FrameOffset",
+  "test": "extra::FamRenderanim2FrameOffset",
+  "statement": "In the kernel's own render and animation settings model (renderanim2): moving the current frame by a whole number of frames in the kernel's own model: the result is the current frame plus the offset, negative offsets allowed, and results beyond one billion frames either way are refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Moving the current frame by a whole number of frames in the kernel's own model: the result is the current frame plus the offset, negative offsets allowed, and results beyond one billion frames either way are refused"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+   },
+   {
+    "id": "c3",
+    "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+   }
+  ],
+  "corpus": "10 table cases (5 main, 3 edge, 2 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_renderanim2.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number; integers and flags exact"
+  },
+  "notes": "P2 renderanim2 2026-12-30: table-driven family test (tests/extra/fam_renderanim2_tests.cpp, data from tools/xo/family_harness/gen_renderanim2.py) of the kernel function FrameOffset in the render and animation settings model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6003."
+ },
+ {
+  "id": "D8-BLENDER-SCREEN-0010",
+  "split_id": "D8-BLENDER-SPLITB-6004",
+  "rest": "the key bindings and step sizes of the reference application, subframes and its undo behaviour",
+  "op": "JumpTimeByDelta",
+  "test": "extra::FamRenderanim2JumpTimeByDelta",
+  "statement": "In the kernel's own render and animation settings model (renderanim2): jumping by a time delta in the kernel's own model: the delta in seconds is converted with frames per second = fps / base and rounded half away from zero, and added to the current frame; a non-positive fps or base is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Jumping by a time delta in the kernel's own model: the delta in seconds is converted with frames per second = fps / base and rounded half away from zero, and added to the current frame; a non-positive fps or base is refused"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+   },
+   {
+    "id": "c3",
+    "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+   }
+  ],
+  "corpus": "16 table cases (6 main, 5 edge, 5 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_renderanim2.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number; integers and flags exact"
+  },
+  "notes": "P2 renderanim2 2026-12-30: table-driven family test (tests/extra/fam_renderanim2_tests.cpp, data from tools/xo/family_harness/gen_renderanim2.py) of the kernel function JumpTimeByDelta in the render and animation settings model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6004."
+ },
+ {
+  "id": "D8-BLENDER-ANIM-0001",
+  "split_id": "D8-BLENDER-SPLITB-6005",
+  "rest": "scrubbing from the pointer, snapping to keys or markers, the animation update that follows and the reference application's undo behaviour",
+  "op": "ChangeFrame",
+  "test": "extra::FamRenderanim2ChangeFrame",
+  "statement": "In the kernel's own render and animation settings model (renderanim2): setting the current frame from a number in the kernel's own model: with subframes on the whole part is the floor and the rest the subframe; with subframes off the number is rounded half up to a whole frame and the subframe is zero; a number that is not finite or is a billion or more in size is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Setting the current frame from a number in the kernel's own model: with subframes on the whole part is the floor and the rest the subframe; with subframes off the number is rounded half up to a whole frame and the subframe is zero; a number that is not finite or is a billion or more in size is refused"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+   },
+   {
+    "id": "c3",
+    "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+   }
+  ],
+  "corpus": "13 table cases (5 main, 5 edge, 3 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_renderanim2.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number; integers and flags exact"
+  },
+  "notes": "P2 renderanim2 2026-12-30: table-driven family test (tests/extra/fam_renderanim2_tests.cpp, data from tools/xo/family_harness/gen_renderanim2.py) of the kernel function ChangeFrame in the render and animation settings model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6005."
+ },
+ {
+  "id": "D8-BLENDER-ANIM-0028",
+  "split_id": "D8-BLENDER-SPLITB-6006",
+  "rest": "the preview-range variant, the notification of dependent editors and the reference application's undo behaviour",
+  "op": "SetEndFrame",
+  "test": "extra::FamRenderanim2SetEndFrame",
+  "statement": "In the kernel's own render and animation settings model (renderanim2): setting the scene end to the current frame in the kernel's own model: the end becomes the current frame and the start is pulled down to it when it would otherwise lie after the new end; nothing else changes.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Setting the scene end to the current frame in the kernel's own model: the end becomes the current frame and the start is pulled down to it when it would otherwise lie after the new end; nothing else changes"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+   }
+  ],
+  "corpus": "8 table cases (4 main, 4 edge) on hand-built inputs, expected values from tools/xo/family_harness/gen_renderanim2.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number; integers and flags exact"
+  },
+  "notes": "P2 renderanim2 2026-12-30: table-driven family test (tests/extra/fam_renderanim2_tests.cpp, data from tools/xo/family_harness/gen_renderanim2.py) of the kernel function SetEndFrame in the render and animation settings model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6006."
+ },
+ {
+  "id": "D8-BLENDER-ANIM-0064",
+  "split_id": "D8-BLENDER-SPLITB-6007",
+  "rest": "the preview-range variant, the notification of dependent editors and the reference application's undo behaviour",
+  "op": "SetStartFrame",
+  "test": "extra::FamRenderanim2SetStartFrame",
+  "statement": "In the kernel's own render and animation settings model (renderanim2): setting the scene start to the current frame in the kernel's own model: the start becomes the current frame and the end is pushed up to it when it would otherwise lie before the new start; nothing else changes.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Setting the scene start to the current frame in the kernel's own model: the start becomes the current frame and the end is pushed up to it when it would otherwise lie before the new start; nothing else changes"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+   }
+  ],
+  "corpus": "8 table cases (4 main, 4 edge) on hand-built inputs, expected values from tools/xo/family_harness/gen_renderanim2.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number; integers and flags exact"
+  },
+  "notes": "P2 renderanim2 2026-12-30: table-driven family test (tests/extra/fam_renderanim2_tests.cpp, data from tools/xo/family_harness/gen_renderanim2.py) of the kernel function SetStartFrame in the render and animation settings model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6007."
+ },
+ {
+  "id": "D8-BLENDER-ANIM-0052",
+  "split_id": "D8-BLENDER-SPLITB-6008",
+  "rest": "choosing the two frames by dragging in the editor, subframes and the reference application's undo behaviour",
+  "op": "SetPreviewRange",
+  "test": "extra::FamRenderanim2SetPreviewRange",
+  "statement": "In the kernel's own render and animation settings model (renderanim2): setting the preview range from two frames in the kernel's own model: the smaller becomes its start, the larger its end, and the preview range is switched on.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Setting the preview range from two frames in the kernel's own model: the smaller becomes its start, the larger its end, and the preview range is switched on"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+   }
+  ],
+  "corpus": "7 table cases (4 main, 3 edge) on hand-built inputs, expected values from tools/xo/family_harness/gen_renderanim2.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number; integers and flags exact"
+  },
+  "notes": "P2 renderanim2 2026-12-30: table-driven family test (tests/extra/fam_renderanim2_tests.cpp, data from tools/xo/family_harness/gen_renderanim2.py) of the kernel function SetPreviewRange in the render and animation settings model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6008."
+ },
+ {
+  "id": "D8-BLENDER-ANIM-0051",
+  "split_id": "D8-BLENDER-SPLITB-6009",
+  "rest": "the reference application's handling of the stored preview values, the playback range it falls back to and its undo behaviour",
+  "op": "ClearPreviewRange",
+  "test": "extra::FamRenderanim2ClearPreviewRange",
+  "statement": "In the kernel's own render and animation settings model (renderanim2): clearing the preview range in the kernel's own model: the preview range is switched off and its bounds are reset to the scene range; an empty scene range is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Clearing the preview range in the kernel's own model: the preview range is switched off and its bounds are reset to the scene range; an empty scene range is refused"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+   },
+   {
+    "id": "c3",
+    "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+   }
+  ],
+  "corpus": "7 table cases (3 main, 2 edge, 2 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_renderanim2.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number; integers and flags exact"
+  },
+  "notes": "P2 renderanim2 2026-12-30: table-driven family test (tests/extra/fam_renderanim2_tests.cpp, data from tools/xo/family_harness/gen_renderanim2.py) of the kernel function ClearPreviewRange in the render and animation settings model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6009."
+ },
+ {
+  "id": "D8-BLENDER-SCREEN-0008",
+  "split_id": "D8-BLENDER-SPLITB-6010",
+  "rest": "which channels count as visible or selected, subframe keys, the cursor feedback and the reference application's undo behaviour",
+  "op": "JumpToKeyframe",
+  "test": "extra::FamRenderanim2JumpToKeyframe",
+  "statement": "In the kernel's own render and animation settings model (renderanim2): jumping to a neighbouring key in the kernel's own model: forward gives the smallest key frame strictly after the current frame, backward the largest strictly before it, and the current frame is kept when there is none; duplicates and unordered input do not matter.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Jumping to a neighbouring key in the kernel's own model: forward gives the smallest key frame strictly after the current frame, backward the largest strictly before it, and the current frame is kept when there is none; duplicates and unordered input do not matter"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+   }
+  ],
+  "corpus": "13 table cases (5 main, 8 edge) on hand-built inputs, expected values from tools/xo/family_harness/gen_renderanim2.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number; integers and flags exact"
+  },
+  "notes": "P2 renderanim2 2026-12-30: table-driven family test (tests/extra/fam_renderanim2_tests.cpp, data from tools/xo/family_harness/gen_renderanim2.py) of the kernel function JumpToKeyframe in the render and animation settings model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6010."
+ },
+ {
+  "id": "D8-BLENDER-SCREEN-0009",
+  "split_id": "D8-BLENDER-SPLITB-6011",
+  "rest": "marker names and camera binding, the status message and the reference application's undo behaviour",
+  "op": "JumpToMarker",
+  "test": "extra::FamRenderanim2JumpToMarker",
+  "statement": "In the kernel's own render and animation settings model (renderanim2): jumping to a neighbouring timeline marker in the kernel's own model: forward gives the smallest marker frame strictly after the current frame, backward the largest strictly before it, and the current frame is kept when there is none.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Jumping to a neighbouring timeline marker in the kernel's own model: forward gives the smallest marker frame strictly after the current frame, backward the largest strictly before it, and the current frame is kept when there is none"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+   }
+  ],
+  "corpus": "9 table cases (4 main, 5 edge) on hand-built inputs, expected values from tools/xo/family_harness/gen_renderanim2.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number; integers and flags exact"
+  },
+  "notes": "P2 renderanim2 2026-12-30: table-driven family test (tests/extra/fam_renderanim2_tests.cpp, data from tools/xo/family_harness/gen_renderanim2.py) of the kernel function JumpToMarker in the render and animation settings model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6011."
+ },
+ {
+  "id": "D8-BLENDER-ACTION-0010",
+  "split_id": "D8-BLENDER-SPLITB-6012",
+  "rest": "the choice of which keys are selected across channels, the cursor feedback and the reference application's undo behaviour",
+  "op": "JumpToSelectedMean",
+  "test": "extra::FamRenderanim2JumpToSelectedMean",
+  "statement": "In the kernel's own render and animation settings model (renderanim2): jumping to the selected keys in the kernel's own model: the current frame becomes the mean of the selected key frames rounded half away from zero; an empty selection is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Jumping to the selected keys in the kernel's own model: the current frame becomes the mean of the selected key frames rounded half away from zero; an empty selection is refused"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+   },
+   {
+    "id": "c3",
+    "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+   }
+  ],
+  "corpus": "11 table cases (5 main, 5 edge, 1 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_renderanim2.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number; integers and flags exact"
+  },
+  "notes": "P2 renderanim2 2026-12-30: table-driven family test (tests/extra/fam_renderanim2_tests.cpp, data from tools/xo/family_harness/gen_renderanim2.py) of the kernel function JumpToSelectedMean in the render and animation settings model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6012."
+ },
+ {
+  "id": "D8-BLENDER-MARKER-0011",
+  "split_id": "D8-BLENDER-SPLITB-6013",
+  "rest": "marker names, the toggling behaviour of the reference application and its undo behaviour",
+  "op": "SelectMarkersAround",
+  "test": "extra::FamRenderanim2SelectMarkersAround",
+  "statement": "In the kernel's own render and animation settings model (renderanim2): selecting markers around the current frame in the kernel's own model: markers strictly before (or strictly after) the current frame become selected; without extension all other markers are deselected, with extension existing selection is kept; marker frames never change.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Selecting markers around the current frame in the kernel's own model: markers strictly before (or strictly after) the current frame become selected; without extension all other markers are deselected, with extension existing selection is kept; marker frames never change"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+   }
+  ],
+  "corpus": "10 table cases (4 main, 6 edge) on hand-built inputs, expected values from tools/xo/family_harness/gen_renderanim2.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number; integers and flags exact"
+  },
+  "notes": "P2 renderanim2 2026-12-30: table-driven family test (tests/extra/fam_renderanim2_tests.cpp, data from tools/xo/family_harness/gen_renderanim2.py) of the kernel function SelectMarkersAround in the render and animation settings model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6013."
+ },
+ {
+  "id": "D8-BLENDER-MARKER-0006",
+  "split_id": "D8-BLENDER-SPLITB-6014",
+  "rest": "interactive dragging, snapping, marker names and the reference application's undo behaviour",
+  "op": "MoveSelectedMarkers",
+  "test": "extra::FamRenderanim2MoveSelectedMarkers",
+  "statement": "In the kernel's own render and animation settings model (renderanim2): moving markers in the kernel's own model: the frame of every selected marker changes by the offset, unselected markers and the selection flags stay; a result beyond one billion frames either way is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Moving markers in the kernel's own model: the frame of every selected marker changes by the offset, unselected markers and the selection flags stay; a result beyond one billion frames either way is refused"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+   },
+   {
+    "id": "c3",
+    "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+   }
+  ],
+  "corpus": "10 table cases (4 main, 4 edge, 2 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_renderanim2.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number; integers and flags exact"
+  },
+  "notes": "P2 renderanim2 2026-12-30: table-driven family test (tests/extra/fam_renderanim2_tests.cpp, data from tools/xo/family_harness/gen_renderanim2.py) of the kernel function MoveSelectedMarkers in the render and animation settings model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6014."
+ },
+ {
+  "id": "D8-BLENDER-MARKER-0004",
+  "split_id": "D8-BLENDER-SPLITB-6015",
+  "rest": "the interactive move that follows the duplication, marker names and the reference application's undo behaviour",
+  "op": "DuplicateSelectedMarkers",
+  "test": "extra::FamRenderanim2DuplicateSelectedMarkers",
+  "statement": "In the kernel's own render and animation settings model (renderanim2): duplicating markers in the kernel's own model: every marker is kept, selection is cleared on the originals, and one new selected marker per selected original is appended at the same frame in the original order.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Duplicating markers in the kernel's own model: every marker is kept, selection is cleared on the originals, and one new selected marker per selected original is appended at the same frame in the original order"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+   }
+  ],
+  "corpus": "7 table cases (4 main, 3 edge) on hand-built inputs, expected values from tools/xo/family_harness/gen_renderanim2.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number; integers and flags exact"
+  },
+  "notes": "P2 renderanim2 2026-12-30: table-driven family test (tests/extra/fam_renderanim2_tests.cpp, data from tools/xo/family_harness/gen_renderanim2.py) of the kernel function DuplicateSelectedMarkers in the render and animation settings model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6015."
+ },
+ {
+  "id": "D8-BLENDER-ACTION-0012",
+  "split_id": "D8-BLENDER-SPLITB-6016",
+  "rest": "the evaluation of the curve between keys, handle recalculation, the set of visible channels and the reference application's undo behaviour",
+  "op": "SetSelectedInterpolation",
+  "test": "extra::FamRenderanim2SetSelectedInterpolation",
+  "statement": "In the kernel's own render and animation settings model (renderanim2): setting the interpolation of keys in the kernel's own model: the mode (0 constant, 1 linear, 2 Bezier, 3 to 12 the easing curves) is stored on every selected key and nothing else changes; a mode outside 0 to 12 is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Setting the interpolation of keys in the kernel's own model: the mode (0 constant, 1 linear, 2 Bezier, 3 to 12 the easing curves) is stored on every selected key and nothing else changes; a mode outside 0 to 12 is refused"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+   },
+   {
+    "id": "c3",
+    "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+   }
+  ],
+  "corpus": "10 table cases (4 main, 4 edge, 2 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_renderanim2.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number; integers and flags exact"
+  },
+  "notes": "P2 renderanim2 2026-12-30: table-driven family test (tests/extra/fam_renderanim2_tests.cpp, data from tools/xo/family_harness/gen_renderanim2.py) of the kernel function SetSelectedInterpolation in the render and animation settings model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6016."
+ },
+ {
+  "id": "D8-BLENDER-ACTION-0008",
+  "split_id": "D8-BLENDER-SPLITB-6017",
+  "rest": "how each easing mode shapes the curve, handle recalculation and the reference application's undo behaviour",
+  "op": "SetSelectedEasing",
+  "test": "extra::FamRenderanim2SetSelectedEasing",
+  "statement": "In the kernel's own render and animation settings model (renderanim2): setting the easing side of keys in the kernel's own model: the mode (0 automatic, 1 in, 2 out, 3 in and out) is stored on every selected key and nothing else changes; a mode outside 0 to 3 is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Setting the easing side of keys in the kernel's own model: the mode (0 automatic, 1 in, 2 out, 3 in and out) is stored on every selected key and nothing else changes; a mode outside 0 to 3 is refused"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+   },
+   {
+    "id": "c3",
+    "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+   }
+  ],
+  "corpus": "9 table cases (4 main, 3 edge, 2 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_renderanim2.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number; integers and flags exact"
+  },
+  "notes": "P2 renderanim2 2026-12-30: table-driven family test (tests/extra/fam_renderanim2_tests.cpp, data from tools/xo/family_harness/gen_renderanim2.py) of the kernel function SetSelectedEasing in the render and animation settings model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6017."
+ },
+ {
+  "id": "D8-BLENDER-ACTION-0014",
+  "split_id": "D8-BLENDER-SPLITB-6018",
+  "rest": "the display of the types in the editor, the meaning the reference application gives each type and its undo behaviour",
+  "op": "SetSelectedType",
+  "test": "extra::FamRenderanim2SetSelectedType",
+  "statement": "In the kernel's own render and animation settings model (renderanim2): setting the key type in the kernel's own model: the type (0 to 5) is stored on every selected key and nothing else changes; a type outside 0 to 5 is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Setting the key type in the kernel's own model: the type (0 to 5) is stored on every selected key and nothing else changes; a type outside 0 to 5 is refused"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+   },
+   {
+    "id": "c3",
+    "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+   }
+  ],
+  "corpus": "9 table cases (4 main, 3 edge, 2 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_renderanim2.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number; integers and flags exact"
+  },
+  "notes": "P2 renderanim2 2026-12-30: table-driven family test (tests/extra/fam_renderanim2_tests.cpp, data from tools/xo/family_harness/gen_renderanim2.py) of the kernel function SetSelectedType in the render and animation settings model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6018."
+ },
+ {
+  "id": "D8-BLENDER-ACTION-0016",
+  "split_id": "D8-BLENDER-SPLITB-6019",
+  "rest": "handle mirroring, the choice of pivot from the cursor or the selection and the reference application's undo behaviour",
+  "op": "MirrorSelectedKeys",
+  "test": "extra::FamRenderanim2MirrorSelectedKeys",
+  "statement": "In the kernel's own render and animation settings model (renderanim2): mirroring keys in the kernel's own model: mode 0 reflects the frames, mode 1 the values, of the selected keys about the pivot (new = 2 * pivot - old), the other fields are kept, and the list is ordered by frame with ties in their earlier order; any other mode is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Mirroring keys in the kernel's own model: mode 0 reflects the frames, mode 1 the values, of the selected keys about the pivot (new = 2 * pivot - old), the other fields are kept, and the list is ordered by frame with ties in their earlier order; any other mode is refused"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+   },
+   {
+    "id": "c3",
+    "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+   }
+  ],
+  "corpus": "12 table cases (5 main, 4 edge, 3 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_renderanim2.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number; integers and flags exact"
+  },
+  "notes": "P2 renderanim2 2026-12-30: table-driven family test (tests/extra/fam_renderanim2_tests.cpp, data from tools/xo/family_harness/gen_renderanim2.py) of the kernel function MirrorSelectedKeys in the render and animation settings model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6019."
+ },
+ {
+  "id": "D8-BLENDER-ACTION-0005",
+  "split_id": "D8-BLENDER-SPLITB-6020",
+  "rest": "removing the curves and animation data that become empty, protected channels and the reference application's undo behaviour",
+  "op": "DeleteSelectedKeys",
+  "test": "extra::FamRenderanim2DeleteSelectedKeys",
+  "statement": "In the kernel's own render and animation settings model (renderanim2): deleting keys in the kernel's own model: every selected key is removed and the unselected keys remain in their order with all fields unchanged.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Deleting keys in the kernel's own model: every selected key is removed and the unselected keys remain in their order with all fields unchanged"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+   }
+  ],
+  "corpus": "7 table cases (4 main, 3 edge) on hand-built inputs, expected values from tools/xo/family_harness/gen_renderanim2.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number; integers and flags exact"
+  },
+  "notes": "P2 renderanim2 2026-12-30: table-driven family test (tests/extra/fam_renderanim2_tests.cpp, data from tools/xo/family_harness/gen_renderanim2.py) of the kernel function DeleteSelectedKeys in the render and animation settings model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6020."
+ },
+ {
+  "id": "D8-BLENDER-ACTION-0006",
+  "split_id": "D8-BLENDER-SPLITB-6021",
+  "rest": "the interactive move that follows, replacement of keys on the same frame and the reference application's undo behaviour",
+  "op": "DuplicateSelectedKeys",
+  "test": "extra::FamRenderanim2DuplicateSelectedKeys",
+  "statement": "In the kernel's own render and animation settings model (renderanim2): duplicating keys in the kernel's own model: each selected key is deselected and immediately followed by a selected copy with the same frame, value and modes; unselected keys are kept in place.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Duplicating keys in the kernel's own model: each selected key is deselected and immediately followed by a selected copy with the same frame, value and modes; unselected keys are kept in place"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+   }
+  ],
+  "corpus": "6 table cases (3 main, 3 edge) on hand-built inputs, expected values from tools/xo/family_harness/gen_renderanim2.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number; integers and flags exact"
+  },
+  "notes": "P2 renderanim2 2026-12-30: table-driven family test (tests/extra/fam_renderanim2_tests.cpp, data from tools/xo/family_harness/gen_renderanim2.py) of the kernel function DuplicateSelectedKeys in the render and animation settings model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6021."
+ },
+ {
+  "id": "D8-BLENDER-ACTION-0019",
+  "split_id": "D8-BLENDER-SPLITB-6022",
+  "rest": "the choice of channels, the scene range fallback of the reference application and its undo behaviour",
+  "op": "PreviewRangeFromKeys",
+  "test": "extra::FamRenderanim2PreviewRangeFromKeys",
+  "statement": "In the kernel's own render and animation settings model (renderanim2): setting the preview range from the selected keys in the kernel's own model: the start is the lowest selected frame rounded down, the end the highest rounded up, and the preview range is switched on; no selected key is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Setting the preview range from the selected keys in the kernel's own model: the start is the lowest selected frame rounded down, the end the highest rounded up, and the preview range is switched on; no selected key is refused"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+   },
+   {
+    "id": "c3",
+    "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+   }
+  ],
+  "corpus": "9 table cases (4 main, 3 edge, 2 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_renderanim2.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number; integers and flags exact"
+  },
+  "notes": "P2 renderanim2 2026-12-30: table-driven family test (tests/extra/fam_renderanim2_tests.cpp, data from tools/xo/family_harness/gen_renderanim2.py) of the kernel function PreviewRangeFromKeys in the render and animation settings model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6022."
+ },
+ {
+  "id": "D8-BLENDER-NLA-0002",
+  "split_id": "D8-BLENDER-SPLITB-6023",
+  "rest": "reading the range from an action, the selection of strips to process, the reference application's rounding and its undo behaviour",
+  "op": "SyncActionLength",
+  "test": "extra::FamRenderanim2SyncActionLength",
+  "statement": "In the kernel's own render and animation settings model (renderanim2): syncing a strip with its action in the kernel's own model: the strip takes the given action frame range and its end becomes start + (action end - action start) * scale * repeat; an empty or reversed action range or a non-positive scale or repeat is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Syncing a strip with its action in the kernel's own model: the strip takes the given action frame range and its end becomes start + (action end - action start) * scale * repeat; an empty or reversed action range or a non-positive scale or repeat is refused"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+   },
+   {
+    "id": "c3",
+    "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+   }
+  ],
+  "corpus": "13 table cases (6 main, 2 edge, 5 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_renderanim2.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number; integers and flags exact"
+  },
+  "notes": "P2 renderanim2 2026-12-30: table-driven family test (tests/extra/fam_renderanim2_tests.cpp, data from tools/xo/family_harness/gen_renderanim2.py) of the kernel function SyncActionLength in the render and animation settings model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6023."
+ },
+ {
+  "id": "D8-BLENDER-NLA-0005",
+  "split_id": "D8-BLENDER-SPLITB-6024",
+  "rest": "baking the scale into curves of the action itself, the selected-strip loop and the reference application's undo behaviour",
+  "op": "ApplyScale",
+  "test": "extra::FamRenderanim2ApplyScale",
+  "statement": "In the kernel's own render and animation settings model (renderanim2): applying a strip's scale in the kernel's own model: the scale is folded into the action range (action end = action start + (action end - action start) * scale), the scale becomes 1, and the end is recomputed as start + length * repeat; a non-positive scale or repeat or an empty action range is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Applying a strip's scale in the kernel's own model: the scale is folded into the action range (action end = action start + (action end - action start) * scale), the scale becomes 1, and the end is recomputed as start + length * repeat; a non-positive scale or repeat or an empty action range is refused"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+   },
+   {
+    "id": "c3",
+    "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+   }
+  ],
+  "corpus": "9 table cases (4 main, 2 edge, 3 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_renderanim2.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number; integers and flags exact"
+  },
+  "notes": "P2 renderanim2 2026-12-30: table-driven family test (tests/extra/fam_renderanim2_tests.cpp, data from tools/xo/family_harness/gen_renderanim2.py) of the kernel function ApplyScale in the render and animation settings model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6024."
+ },
+ {
+  "id": "D8-BLENDER-NLA-0008",
+  "split_id": "D8-BLENDER-SPLITB-6025",
+  "rest": "the selected-strip loop, the reference application's treatment of the strip end and its undo behaviour",
+  "op": "ClearScale",
+  "test": "extra::FamRenderanim2ClearScale",
+  "statement": "In the kernel's own render and animation settings model (renderanim2): clearing a strip's scale in the kernel's own model: the scale becomes 1 with the action range kept, and the end is recomputed as start + (action end - action start) * repeat; a non-positive scale or repeat or an empty action range is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Clearing a strip's scale in the kernel's own model: the scale becomes 1 with the action range kept, and the end is recomputed as start + (action end - action start) * repeat; a non-positive scale or repeat or an empty action range is refused"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+   },
+   {
+    "id": "c3",
+    "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+   }
+  ],
+  "corpus": "9 table cases (4 main, 2 edge, 3 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_renderanim2.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number; integers and flags exact"
+  },
+  "notes": "P2 renderanim2 2026-12-30: table-driven family test (tests/extra/fam_renderanim2_tests.cpp, data from tools/xo/family_harness/gen_renderanim2.py) of the kernel function ClearScale in the render and animation settings model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6025."
+ },
+ {
+  "id": "D8-BLENDER-NLA-0028",
+  "split_id": "D8-BLENDER-SPLITB-6026",
+  "rest": "the other snap targets of the reference application (end, markers, current frame), the transition handling and its undo behaviour",
+  "op": "SnapStrips",
+  "test": "extra::FamRenderanim2SnapStrips",
+  "statement": "In the kernel's own render and animation settings model (renderanim2): snapping strips in the kernel's own model: the start of every selected strip moves to the nearest whole frame (halves round up) and the end moves by the same amount, so the length is kept; unselected strips and all other fields are unchanged.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Snapping strips in the kernel's own model: the start of every selected strip moves to the nearest whole frame (halves round up) and the end moves by the same amount, so the length is kept; unselected strips and all other fields are unchanged"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+   }
+  ],
+  "corpus": "9 table cases (4 main, 5 edge) on hand-built inputs, expected values from tools/xo/family_harness/gen_renderanim2.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number; integers and flags exact"
+  },
+  "notes": "P2 renderanim2 2026-12-30: table-driven family test (tests/extra/fam_renderanim2_tests.cpp, data from tools/xo/family_harness/gen_renderanim2.py) of the kernel function SnapStrips in the render and animation settings model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6026."
+ },
+ {
+  "id": "D8-BLENDER-NLA-0030",
+  "split_id": "D8-BLENDER-SPLITB-6027",
+  "rest": "splitting several selected strips, transition and metastrip handling, the cut frame chosen from the current frame and the reference application's undo behaviour",
+  "op": "SplitStrip",
+  "test": "extra::FamRenderanim2SplitStrip",
+  "statement": "In the kernel's own render and animation settings model (renderanim2): splitting a strip in the kernel's own model: at a frame strictly inside a strip with repeat 1 it becomes two selected strips, the first ending and the second starting on that frame, and the action frame at the cut, action start + (cut - start) / scale, ends the first action range and starts the second; cuts on or outside the ends, a repeat other than 1 and invalid strips are refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Splitting a strip in the kernel's own model: at a frame strictly inside a strip with repeat 1 it becomes two selected strips, the first ending and the second starting on that frame, and the action frame at the cut, action start + (cut - start) / scale, ends the first action range and starts the second; cuts on or outside the ends, a repeat other than 1 and invalid strips are refused"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+   },
+   {
+    "id": "c3",
+    "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+   }
+  ],
+  "corpus": "13 table cases (4 main, 3 edge, 6 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_renderanim2.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number; integers and flags exact"
+  },
+  "notes": "P2 renderanim2 2026-12-30: table-driven family test (tests/extra/fam_renderanim2_tests.cpp, data from tools/xo/family_harness/gen_renderanim2.py) of the kernel function SplitStrip in the render and animation settings model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6027."
+ },
+ {
+  "id": "D8-BLENDER-NLA-0031",
+  "split_id": "D8-BLENDER-SPLITB-6028",
+  "rest": "swapping with transitions or across several tracks, the selection rule of the reference application and its undo behaviour",
+  "op": "SwapStrips",
+  "test": "extra::FamRenderanim2SwapStrips",
+  "statement": "In the kernel's own render and animation settings model (renderanim2): swapping two strips on one track in the kernel's own model: the second takes the first's start, the first follows it after the original gap, both keep their lengths and all other fields; strips that overlap, touch in the wrong order or have no length are refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Swapping two strips on one track in the kernel's own model: the second takes the first's start, the first follows it after the original gap, both keep their lengths and all other fields; strips that overlap, touch in the wrong order or have no length are refused"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+   },
+   {
+    "id": "c3",
+    "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+   }
+  ],
+  "corpus": "10 table cases (4 main, 2 edge, 4 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_renderanim2.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number; integers and flags exact"
+  },
+  "notes": "P2 renderanim2 2026-12-30: table-driven family test (tests/extra/fam_renderanim2_tests.cpp, data from tools/xo/family_harness/gen_renderanim2.py) of the kernel function SwapStrips in the render and animation settings model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6028."
+ },
+ {
+  "id": "D8-BLENDER-NLA-0023",
+  "split_id": "D8-BLENDER-SPLITB-6029",
+  "rest": "the strip choice across tracks, the scene range fallback of the reference application and its undo behaviour",
+  "op": "PreviewRangeFromStrips",
+  "test": "extra::FamRenderanim2PreviewRangeFromStrips",
+  "statement": "In the kernel's own render and animation settings model (renderanim2): setting the preview range from the selected strips in the kernel's own model: the start is the lowest selected strip start rounded down, the end the highest selected strip end rounded up, and the preview range is switched on; no selected strip is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Setting the preview range from the selected strips in the kernel's own model: the start is the lowest selected strip start rounded down, the end the highest selected strip end rounded up, and the preview range is switched on; no selected strip is refused"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+   },
+   {
+    "id": "c3",
+    "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+   }
+  ],
+  "corpus": "9 table cases (4 main, 3 edge, 2 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_renderanim2.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number; integers and flags exact"
+  },
+  "notes": "P2 renderanim2 2026-12-30: table-driven family test (tests/extra/fam_renderanim2_tests.cpp, data from tools/xo/family_harness/gen_renderanim2.py) of the kernel function PreviewRangeFromStrips in the render and animation settings model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6029."
+ },
+ {
+  "id": "D8-BLENDER-RENDER-0014",
+  "split_id": "D8-BLENDER-SPLITB-6030",
+  "rest": "the render percentage, border and frame-size presets of the reference application, and its undo behaviour",
+  "op": "SwapDimensions",
+  "test": "extra::FamRenderanim2SwapDimensions",
+  "statement": "In the kernel's own render and animation settings model (renderanim2): swapping the output orientation in the kernel's own model: the horizontal and vertical resolution exchange values and so do the horizontal and vertical pixel aspect; a non-positive resolution or aspect is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Swapping the output orientation in the kernel's own model: the horizontal and vertical resolution exchange values and so do the horizontal and vertical pixel aspect; a non-positive resolution or aspect is refused"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+   },
+   {
+    "id": "c3",
+    "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+   }
+  ],
+  "corpus": "11 table cases (4 main, 3 edge, 4 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_renderanim2.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number; integers and flags exact"
+  },
+  "notes": "P2 renderanim2 2026-12-30: table-driven family test (tests/extra/fam_renderanim2_tests.cpp, data from tools/xo/family_harness/gen_renderanim2.py) of the kernel function SwapDimensions in the render and animation settings model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-6030."
+ }
+]
