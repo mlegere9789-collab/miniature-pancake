@@ -145,7 +145,7 @@
    }
   ],
   "code": "BLENDER",
-  "corpus": "32 table cases on seven faces: two squares, a rectangle, two triangles, a parallelogram, a tilted square and a square one unit up, expected values from tools/xo/family_harness/gen_meshsubtwo.py",
+  "corpus": "78 table cases on seven faces: two squares, a rectangle, two triangles, a parallelogram, a tilted square and a square one unit up, expected values from tools/xo/family_harness/gen_meshsubtwo.py",
   "id": "D8-BLENDER-UV-0044",
   "notes": "P2 meshsub2 2026-12-30: table-driven family test (tests/extra/fam_meshsubtwo_tests.cpp, data from tools/xo/family_harness/gen_meshsubtwo.py) of the existing kernel function SimilarFaces (src/mesh_edit.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-5806; the functions take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's output data is not claimed.",
   "op": "SimilarFaces",
@@ -223,7 +223,7 @@
    }
   ],
   "code": "BLENDER",
-  "corpus": "23 table cases on a quad grid, a square tube, a wrapped torus, a cube, a triangle grid, a mix of quads and triangles, three triangles on one edge and two quads at a corner, expected values from tools/xo/family_harness/gen_meshsubtwo.py",
+  "corpus": "28 table cases on a quad grid, a square tube, a wrapped torus, a cube, a triangle grid, a mix of quads and triangles, three triangles on one edge and two quads at a corner, expected values from tools/xo/family_harness/gen_meshsubtwo.py",
   "id": "D8-BLENDER-UV-0034",
   "notes": "P2 meshsub2 2026-12-30: table-driven family test (tests/extra/fam_meshsubtwo_tests.cpp, data from tools/xo/family_harness/gen_meshsubtwo.py) of the existing kernel function EdgeRingThrough (src/mesh_edit_sq13b.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-5809; the functions take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's output data is not claimed.",
   "op": "EdgeRingThrough",
@@ -249,7 +249,7 @@
    }
   ],
   "code": "BLENDER",
-  "corpus": "23 table cases on a quad grid, a square tube, a wrapped torus, a cube, a triangle grid, a mix of quads and triangles, three triangles on one edge and two quads at a corner, expected values from tools/xo/family_harness/gen_meshsubtwo.py",
+  "corpus": "28 table cases on a quad grid, a square tube, a wrapped torus, a cube, a triangle grid, a mix of quads and triangles, three triangles on one edge and two quads at a corner, expected values from tools/xo/family_harness/gen_meshsubtwo.py",
   "id": "D8-BLENDER-MESH-0124",
   "notes": "P2 meshsub2 2026-12-30: table-driven family test (tests/extra/fam_meshsubtwo_tests.cpp, data from tools/xo/family_harness/gen_meshsubtwo.py) of the existing kernel function EdgeRingThrough (src/mesh_edit_sq13b.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-5810; the functions take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's output data is not claimed.",
   "op": "EdgeRingThrough",
@@ -275,7 +275,7 @@
    }
   ],
   "code": "BLENDER",
-  "corpus": "24 table cases on a quad grid, a square tube, a torus, a cube, a triangle grid, three triangles on one edge and a 2x1 grid, starting edges in both directions, expected values from tools/xo/family_harness/gen_meshsubtwo.py",
+  "corpus": "38 table cases on a quad grid, a square tube, a torus, a cube, a triangle grid, three triangles on one edge and a 2x1 grid, starting edges in both directions, expected values from tools/xo/family_harness/gen_meshsubtwo.py",
   "id": "D8-BLENDER-MESH-0123",
   "notes": "P2 meshsub2 2026-12-30: table-driven family test (tests/extra/fam_meshsubtwo_tests.cpp, data from tools/xo/family_harness/gen_meshsubtwo.py) of the existing kernel function EdgeLoopThrough (src/mesh_edit.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-5811; the functions take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's output data is not claimed.",
   "op": "EdgeLoopThrough",
@@ -305,7 +305,7 @@
    }
   ],
   "code": "BLENDER",
-  "corpus": "24 table cases on a cube, a 45 degree fold, a flat grid, a tetrahedron, three triangles on one edge and two quads at a corner, expected values from tools/xo/family_harness/gen_meshsubtwo.py",
+  "corpus": "32 table cases on a cube, a 45 degree fold, a flat grid, a tetrahedron, three triangles on one edge and two quads at a corner, expected values from tools/xo/family_harness/gen_meshsubtwo.py",
   "id": "D8-BLENDER-MESH-0144",
   "notes": "P2 meshsub2 2026-12-30: table-driven family test (tests/extra/fam_meshsubtwo_tests.cpp, data from tools/xo/family_harness/gen_meshsubtwo.py) of the existing kernel function SharpMeshEdges (src/mesh_edit.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-5812; the functions take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's output data is not claimed.",
   "op": "SharpMeshEdges",
@@ -331,7 +331,7 @@
    }
   ],
   "code": "RHINO",
-  "corpus": "34 table cases on three triangles on one edge, two quads with a shared edge walked the same way, a cube, an open grid, a mix and three stacked triangles, expected values from tools/xo/family_harness/gen_meshsubtwo.py",
+  "corpus": "37 table cases on three triangles on one edge, two quads with a shared edge walked the same way, a cube, an open grid, a mix and three stacked triangles, expected values from tools/xo/family_harness/gen_meshsubtwo.py",
   "id": "D8-RHINO-MESH-0026",
   "notes": "P2 meshsub2 2026-12-30: table-driven family test (tests/extra/fam_meshsubtwo_tests.cpp, data from tools/xo/family_harness/gen_meshsubtwo.py) of the existing kernel function NonManifoldMeshEdges (src/mesh_edit.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-RHINO-SPLITB-5813; the functions take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's output data is not claimed.",
   "op": "NonManifoldMeshEdges",
@@ -353,11 +353,19 @@
    },
    {
     "id": "c2",
+    "text": "the result keeps every vertex in index order"
+   },
+   {
+    "id": "c3",
+    "text": "cached face and vertex normals of the input are not carried over to the result"
+   },
+   {
+    "id": "c4",
     "text": "a minimum corner count below 3 is refused with an invalid-argument error"
    }
   ],
   "code": "RHINO",
-  "corpus": "13 table cases on seven faces (a skew quad in two labellings, a unit square, a triangle, a kite in two labellings, a non-planar quad) and a cube, expected values from tools/xo/family_harness/gen_meshsubtwo.py",
+  "corpus": "16 table cases on seven faces (a skew quad in two labellings, a unit square, a triangle, a kite in two labellings, a non-planar quad), a cube and a set of integer quads chosen so that the beauty rule decides both ways, expected values from tools/xo/family_harness/gen_meshsubtwo.py",
   "id": "D8-RHINO-MESH-0087",
   "notes": "P2 meshsub2 2026-12-30: table-driven family test (tests/extra/fam_meshsubtwo_tests.cpp, data from tools/xo/family_harness/gen_meshsubtwo.py) of the existing kernel function TriangulateFaces (src/mesh_edit.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-RHINO-SPLITB-5814; the functions take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's output data is not claimed.",
   "op": "TriangulateFaces",
@@ -380,10 +388,14 @@
    {
     "id": "c2",
     "text": "every face keeps its index, its corner order and its corner positions"
+   },
+   {
+    "id": "c3",
+    "text": "the result keeps the used vertices in index order (a vertex no face uses is dropped) and appends one more vertex per further group, in vertex order"
    }
   ],
   "code": "RHINO",
-  "corpus": "15 table cases on a 2x1 and a 2x2 grid, a cube, three triangles on one edge, a triangle grid and two quads at a corner, with cuts that separate, cuts that do not, and listed edges that are absent, expected values from tools/xo/family_harness/gen_meshsubtwo.py",
+  "corpus": "18 table cases on a 2x1 and a 2x2 grid, a cube, three triangles on one edge, a triangle grid and two quads at a corner, with cuts that separate, cuts that do not, and listed edges that are absent, expected values from tools/xo/family_harness/gen_meshsubtwo.py",
   "id": "D8-RHINO-MESH-0090",
   "notes": "P2 meshsub2 2026-12-30: table-driven family test (tests/extra/fam_meshsubtwo_tests.cpp, data from tools/xo/family_harness/gen_meshsubtwo.py) of the existing kernel function SplitMeshEdges (src/mesh_edit.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-RHINO-SPLITB-5815; the functions take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's output data is not claimed.",
   "op": "SplitMeshEdges",
@@ -409,11 +421,15 @@
    },
    {
     "id": "c3",
+    "text": "the result keeps the used vertices in index order and appends one more vertex per further group, in vertex order"
+   },
+   {
+    "id": "c4",
     "text": "a negative or non-numeric angle is refused with an invalid-argument error"
    }
   ],
   "code": "RHINO",
-  "corpus": "7 table cases on a cube, a 45 degree fold, a tetrahedron, a flat grid and three triangles on one edge, with angles just under, at and just over the fold angle, expected values from tools/xo/family_harness/gen_meshsubtwo.py",
+  "corpus": "8 table cases on a cube, a 45 degree fold, a tetrahedron, a flat grid and three triangles on one edge, with angles just under, at and just over the fold angle, expected values from tools/xo/family_harness/gen_meshsubtwo.py",
   "id": "D8-RHINO-MESH-0031",
   "notes": "P2 meshsub2 2026-12-30: table-driven family test (tests/extra/fam_meshsubtwo_tests.cpp, data from tools/xo/family_harness/gen_meshsubtwo.py) of the existing kernel function EdgeSplitByAngle (src/mesh_edit.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-RHINO-SPLITB-5816; the functions take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's output data is not claimed.",
   "op": "EdgeSplitByAngle",
@@ -435,18 +451,22 @@
    },
    {
     "id": "c2",
-    "text": "an edge that is not in the mesh, or an outline of two loops, is refused with an invalid-argument error"
+    "text": "the result keeps the vertices that the faces still use, in index order, and drops the others"
+   },
+   {
+    "id": "c3",
+    "text": "an edge that is not in the mesh, an outline of two loops, an outline that touches itself or no outline at all is refused with an invalid-argument error"
    }
   ],
   "code": "BLENDER",
-  "corpus": "13 table cases on two triangles, a strip of four triangles, a fan of three, a square of four triangles and three triangles on one edge, expected values from tools/xo/family_harness/gen_meshsubtwo.py",
+  "corpus": "16 table cases on two triangles, a strip of four triangles, a fan of three, a square of four triangles and three triangles on one edge, expected values from tools/xo/family_harness/gen_meshsubtwo.py",
   "id": "D8-BLENDER-MESH-0024",
   "notes": "P2 meshsub2 2026-12-30: table-driven family test (tests/extra/fam_meshsubtwo_tests.cpp, data from tools/xo/family_harness/gen_meshsubtwo.py) of the existing kernel function DissolveEdges (src/mesh_edit.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-5817; the functions take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's output data is not claimed.",
   "op": "DissolveEdges",
   "rest": "outlines of more than four corners (stored as ear-clipped triangles), the order of the output faces, the reference application's options (dissolve vertices, face split, boundary tolerance) and equality with its output",
   "source": "mesh_edit.cpp",
   "split_id": "D8-BLENDER-SPLITB-5817",
-  "statement": "Dissolve Edges on a mesh (kernel DissolveEdges): the two faces on each listed edge that has exactly two faces become one polygon, faces joined through several listed edges become one polygon bounded by the outline of the group, edges with one face or with three or more faces are ignored, an edge may be listed in either vertex order or twice, and the other faces are kept; an edge that is not in the mesh, or a group whose outline is not one simple loop (a ring of faces round a hole), is refused with an invalid-argument error. Compared up to the order of faces and the starting corner, for outlines of three or four corners.",
+  "statement": "Dissolve Edges on a mesh (kernel DissolveEdges): the two faces on each listed edge that has exactly two faces become one polygon, faces joined through several listed edges become one polygon bounded by the outline of the group, edges with one face or with three or more faces are ignored, an edge may be listed in either vertex order or twice, and the other faces are kept; an edge that is not in the mesh, or a group whose outline is not one simple loop (a ring of faces round a hole, a chain that touches itself, a closed surface with no outline), is refused with an invalid-argument error. Compared up to the order of faces and the starting corner, for outlines of three or four corners.",
   "test": "extra::FamMeshSubTwoDissolveEdgesMesh",
   "tolerance": {
    "class": "EXACT",
@@ -461,11 +481,15 @@
    },
    {
     "id": "c2",
+    "text": "the result keeps the vertices that the faces still use, in index order, and drops the others (the dissolved vertices)"
+   },
+   {
+    "id": "c3",
     "text": "a boundary vertex, a vertex on a non-manifold edge, an unused vertex or an id out of range is refused with an invalid-argument error"
    }
   ],
   "code": "BLENDER",
-  "corpus": "7 table cases on a square of four triangles, three triangles round a point and two such squares side by side, with one, two and repeated vertices, expected values from tools/xo/family_harness/gen_meshsubtwo.py",
+  "corpus": "8 table cases on a square of four triangles, three triangles round a point and two such squares side by side, with one, two and repeated vertices, expected values from tools/xo/family_harness/gen_meshsubtwo.py",
   "id": "D8-BLENDER-MESH-0028",
   "notes": "P2 meshsub2 2026-12-30: table-driven family test (tests/extra/fam_meshsubtwo_tests.cpp, data from tools/xo/family_harness/gen_meshsubtwo.py) of the existing kernel function DissolveVertices (src/mesh_edit.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-5818; the functions take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's output data is not claimed.",
   "op": "DissolveVertices",
@@ -491,6 +515,10 @@
    },
    {
     "id": "c3",
+    "text": "the result keeps the original vertices in order and appends the copies in order of first use"
+   },
+   {
+    "id": "c4",
     "text": "a face id that is negative or past the end is refused with an invalid-argument error"
    }
   ],

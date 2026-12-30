@@ -103,7 +103,11 @@ D8_EXTRA_TEST(FamMeshSubTwoSplitQuadsToTriangles) {
   // clause: D8-RHINO-MESH-0087 c1
   fam_meshsubtwo::CheckFaces("D8-RHINO-MESH-0087", fam_meshsubtwo::k_rhino_mesh_0087_c1);
   // clause: D8-RHINO-MESH-0087 c2
-  fam_meshsubtwo::CheckRefused("D8-RHINO-MESH-0087", fam_meshsubtwo::k_rhino_mesh_0087_c2);
+  fam_meshsubtwo::CheckVertices("D8-RHINO-MESH-0087", fam_meshsubtwo::k_rhino_mesh_0087_c2);
+  // clause: D8-RHINO-MESH-0087 c3
+  fam_meshsubtwo::CheckNoNormals("D8-RHINO-MESH-0087", fam_meshsubtwo::k_rhino_mesh_0087_c3);
+  // clause: D8-RHINO-MESH-0087 c4
+  fam_meshsubtwo::CheckRefused("D8-RHINO-MESH-0087", fam_meshsubtwo::k_rhino_mesh_0087_c4);
 }
 
 D8_EXTRA_TEST(FamMeshSubTwoUnweldEdges) {
@@ -111,6 +115,8 @@ D8_EXTRA_TEST(FamMeshSubTwoUnweldEdges) {
   fam_meshsubtwo::CheckGroups("D8-RHINO-MESH-0090", fam_meshsubtwo::k_rhino_mesh_0090_c1);
   // clause: D8-RHINO-MESH-0090 c2
   fam_meshsubtwo::CheckFaces("D8-RHINO-MESH-0090", fam_meshsubtwo::k_rhino_mesh_0090_c2);
+  // clause: D8-RHINO-MESH-0090 c3
+  fam_meshsubtwo::CheckVertices("D8-RHINO-MESH-0090", fam_meshsubtwo::k_rhino_mesh_0090_c3);
 }
 
 D8_EXTRA_TEST(FamMeshSubTwoUnweldByAngle) {
@@ -119,21 +125,27 @@ D8_EXTRA_TEST(FamMeshSubTwoUnweldByAngle) {
   // clause: D8-RHINO-MESH-0031 c2
   fam_meshsubtwo::CheckFaces("D8-RHINO-MESH-0031", fam_meshsubtwo::k_rhino_mesh_0031_c2);
   // clause: D8-RHINO-MESH-0031 c3
-  fam_meshsubtwo::CheckRefused("D8-RHINO-MESH-0031", fam_meshsubtwo::k_rhino_mesh_0031_c3);
+  fam_meshsubtwo::CheckVertices("D8-RHINO-MESH-0031", fam_meshsubtwo::k_rhino_mesh_0031_c3);
+  // clause: D8-RHINO-MESH-0031 c4
+  fam_meshsubtwo::CheckRefused("D8-RHINO-MESH-0031", fam_meshsubtwo::k_rhino_mesh_0031_c4);
 }
 
 D8_EXTRA_TEST(FamMeshSubTwoDissolveEdgesMesh) {
   // clause: D8-BLENDER-MESH-0024 c1
   fam_meshsubtwo::CheckFaces("D8-BLENDER-MESH-0024", fam_meshsubtwo::k_blender_mesh_0024_c1);
   // clause: D8-BLENDER-MESH-0024 c2
-  fam_meshsubtwo::CheckRefused("D8-BLENDER-MESH-0024", fam_meshsubtwo::k_blender_mesh_0024_c2);
+  fam_meshsubtwo::CheckVertices("D8-BLENDER-MESH-0024", fam_meshsubtwo::k_blender_mesh_0024_c2);
+  // clause: D8-BLENDER-MESH-0024 c3
+  fam_meshsubtwo::CheckRefused("D8-BLENDER-MESH-0024", fam_meshsubtwo::k_blender_mesh_0024_c3);
 }
 
 D8_EXTRA_TEST(FamMeshSubTwoDissolveVerticesMesh) {
   // clause: D8-BLENDER-MESH-0028 c1
   fam_meshsubtwo::CheckFaces("D8-BLENDER-MESH-0028", fam_meshsubtwo::k_blender_mesh_0028_c1);
   // clause: D8-BLENDER-MESH-0028 c2
-  fam_meshsubtwo::CheckRefused("D8-BLENDER-MESH-0028", fam_meshsubtwo::k_blender_mesh_0028_c2);
+  fam_meshsubtwo::CheckVertices("D8-BLENDER-MESH-0028", fam_meshsubtwo::k_blender_mesh_0028_c2);
+  // clause: D8-BLENDER-MESH-0028 c3
+  fam_meshsubtwo::CheckRefused("D8-BLENDER-MESH-0028", fam_meshsubtwo::k_blender_mesh_0028_c3);
 }
 
 D8_EXTRA_TEST(FamMeshSubTwoDuplicateFacesMesh) {
@@ -142,5 +154,7 @@ D8_EXTRA_TEST(FamMeshSubTwoDuplicateFacesMesh) {
   // clause: D8-BLENDER-MESH-0030 c2
   fam_meshsubtwo::CheckGroups("D8-BLENDER-MESH-0030", fam_meshsubtwo::k_blender_mesh_0030_c2);
   // clause: D8-BLENDER-MESH-0030 c3
-  fam_meshsubtwo::CheckRefused("D8-BLENDER-MESH-0030", fam_meshsubtwo::k_blender_mesh_0030_c3);
+  fam_meshsubtwo::CheckVertices("D8-BLENDER-MESH-0030", fam_meshsubtwo::k_blender_mesh_0030_c3);
+  // clause: D8-BLENDER-MESH-0030 c4
+  fam_meshsubtwo::CheckRefused("D8-BLENDER-MESH-0030", fam_meshsubtwo::k_blender_mesh_0030_c4);
 }

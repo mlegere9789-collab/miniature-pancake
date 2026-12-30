@@ -96,15 +96,67 @@ def fold():
 def tetra():
     return [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0)], [[0, 2, 1], [0, 1, 3], [0, 3, 2], [1, 2, 3]]
 
+def beauty_quads():
+    """integer quads in the plane z = 0 picked by a fixed generator so that, for every one, a wrong triangle in the beauty rule changes the outcome
+    or the two diagonals give different outcomes: 8 where the beauty rule takes 1-3 and 8 where it takes 0-2"""
+    seed = 12345
+    def rnd(n):
+        nonlocal seed
+        seed = (seed * 1103515245 + 12345) % 2147483648
+        return (seed >> 8) % n
+    taken = {True: [], False: []}
+    P, F = [], []
+    tries = 0
+    while (len(taken[True]) < 8 or len(taken[False]) < 8) and tries < 5000:
+        tries += 1
+        q = [(float(rnd(9) - 4), float(rnd(9) - 4), 0.0) for _ in range(4)]
+        if len(set(q)) < 4:
+            continue
+        if abs(norm(newell(q, [0, 1, 2, 3]))) < 2.0 or min(norm(cross(sub(q[1], q[0]), sub(q[2], q[0]))), norm(cross(sub(q[2], q[0]), sub(q[3], q[0]))),
+                                                          norm(cross(sub(q[1], q[0]), sub(q[3], q[0]))), norm(cross(sub(q[2], q[1]), sub(q[3], q[1])))) < 1.0:
+            continue
+        m02 = min(tri_angle_min(q[0], q[1], q[2]), tri_angle_min(q[0], q[2], q[3]))
+        m13 = min(tri_angle_min(q[0], q[1], q[3]), tri_angle_min(q[1], q[2], q[3]))
+        if abs(m13 - m02) < 0.02:
+            continue
+        v02 = min(tri_angle_min(q[0], q[1], q[3]), tri_angle_min(q[0], q[2], q[3]))   # the second triangle of 0-2 replaced by the first of 1-3 (a wrong term)
+        use02 = not (m13 > m02 + 1e-12)
+        if (not (m13 > v02 + 1e-12)) == use02:
+            continue
+        if len(taken[use02]) >= 8:
+            continue
+        taken[use02].append(q)
+    for q in taken[True] + taken[False]:
+        F.append(list(range(len(P), len(P) + 4)))
+        P.extend(q)
+    return P, F
+
+def windmill():
+    """three triangles that share only vertex 0"""
+    return [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (-1.0, 0.0, 0.0), (0.0, -1.0, 0.0), (2.0, 2.0, 1.0), (2.0, -2.0, 1.0)], [[0, 1, 2], [0, 3, 4], [0, 5, 6]]
+
+swap04 = [4, 1, 2, 3, 0] + list(range(5, 16))
+
+def sandwich():
+    """one triangle with normal (1,1,1) used twice, wound opposite ways: three edges of two faces whose unit normals are exactly opposite"""
+    return [(1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0)], [[0, 1, 2], [2, 1, 0]]
+
+def bigfold():
+    """a unit quad in the plane z = 0 and a long quad that rises from its edge y = 1 by 1048577 over a run of 1048576 (45 degrees plus 2.7e-5 degrees)"""
+    R, H = 1048576.0, 1048577.0
+    return [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (1.0, 1.0, 0.0), (0.0, 1.0, 0.0), (1.0, 1.0 + R, H), (0.0, 1.0 + R, H)], [[0, 1, 2, 3], [3, 2, 4, 5]]
+
 def wheel():
     """five rim vertices on a shallow arc and a hub far below; triangles hub, rim k, rim k + 1 (rim 0 and rim 4 are not joined)"""
     rim = [(-4.0, 0.0, 0.0), (-2.0, 1.0, 0.0), (0.0, 1.5, 0.0), (2.0, 1.0, 0.0), (4.0, 0.0, 0.0)]
     return rim + [(0.0, -9.0, 0.0)], [[5, k, k + 1] for k in range(4)]
 
 def faceset():
-    """six faces used by the similarity tests: 0 unit square, 1 rectangle 2 x 1, 2 right triangle with legs 1, 3 right triangle with legs 2 and 1
-    (area 1), 4 parallelogram of base 2 and height 0.5 (area 1), 5 unit square tilted 45 degrees about the x axis (area sqrt 2), 6 unit square one
-    unit above face 0"""
+    """seventeen faces used by the similarity tests: 0 unit square, 1 rectangle 2 x 1, 2 right triangle with legs 1, 3 right triangle with legs 2 and 1
+    (area 1, its last edge the long leg), 4 parallelogram of base 2 and height 0.5 (area 1), 5 unit square tilted 45 degrees about the x axis through the
+    origin (area sqrt 2), 6 unit square one unit above face 0, 7 unit square tilted 45 degrees about the y axis through the origin, 8 face 7 moved
+    sideways so that its plane is 0.7071 away, 9 triangle with normal (1,1,1), 10 the same triangle wound the other way, 11 face 9 moved so that its plane is
+    0.144 away, 12 unit square in the plane x = 0, 13 a quad that is not planar, 14 face 13 moved up by 0.375, 15 and 16 triangles with the normal of face 13 whose planes are 0.2552 below and above the plane through face 13's first corner"""
     P = []
     F = []
     def add(poly):
@@ -113,10 +165,20 @@ def faceset():
     add([(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (1.0, 1.0, 0.0), (0.0, 1.0, 0.0)])
     add([(3.0, 0.0, 0.0), (5.0, 0.0, 0.0), (5.0, 1.0, 0.0), (3.0, 1.0, 0.0)])
     add([(6.0, 0.0, 0.0), (7.0, 0.0, 0.0), (6.0, 1.0, 0.0)])
-    add([(8.0, 0.0, 0.0), (10.0, 0.0, 0.0), (8.0, 1.0, 0.0)])
+    add([(10.0, 0.0, 0.0), (8.0, 1.0, 0.0), (8.0, 0.0, 0.0)])
     add([(0.0, 3.0, 0.0), (2.0, 3.0, 0.0), (2.5, 3.5, 0.0), (0.5, 3.5, 0.0)])
-    add([(0.0, 5.0, 0.0), (1.0, 5.0, 0.0), (1.0, 6.0, 1.0), (0.0, 6.0, 1.0)])
+    add([(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (1.0, 1.0, 1.0), (0.0, 1.0, 1.0)])
     add([(0.0, 8.0, 1.0), (1.0, 8.0, 1.0), (1.0, 9.0, 1.0), (0.0, 9.0, 1.0)])
+    add([(0.0, 0.0, 0.0), (0.0, 1.0, 0.0), (1.0, 1.0, 1.0), (1.0, 0.0, 1.0)])
+    add([(-0.5, 0.0, 0.5), (-0.5, 1.0, 0.5), (0.5, 1.0, 1.5), (0.5, 0.0, 1.5)])
+    add([(1.0, 20.0, 0.0), (0.0, 21.0, 0.0), (0.0, 20.0, 1.0)])
+    add([(0.0, 20.0, 1.0), (0.0, 21.0, 0.0), (1.0, 20.0, 0.0)])
+    add([(1.5, 19.0, 0.25), (0.5, 20.0, 0.25), (0.5, 19.0, 1.25)])
+    add([(0.0, 10.0, 0.0), (0.0, 11.0, 0.0), (0.0, 11.0, 1.0), (0.0, 10.0, 1.0)])
+    add([(0.0, 30.0, 0.0), (1.0, 30.0, 0.0), (1.0, 31.0, 1.0), (0.0, 31.0, 0.0)])
+    add([(0.0, 30.0, 0.375), (1.0, 30.0, 0.375), (1.0, 31.0, 1.375), (0.0, 31.0, 0.375)])
+    add([(0.0, 30.0, -0.3125), (1.0, 30.0, 0.1875), (0.0, 31.0, 0.1875)])
+    add([(0.0, 30.0, 0.3125), (1.0, 30.0, 0.8125), (0.0, 31.0, 0.8125)])
     return P, F
 
 def skew_quads():
@@ -422,6 +484,9 @@ def triangulate(P, F, method, minv):
     return out
 
 def unweld_groups(P, F, split):
+    return [(P[v], g) for (v, g) in unweld_detail(P, F, split)]
+
+def unweld_detail(P, F, split):
     """for every vertex, the faces around it split into the groups that stay joined across the edges at that vertex that are not listed"""
     ef = edge_faces(F)
     sk = {key(a, b) for a, b in split}
@@ -444,7 +509,7 @@ def unweld_groups(P, F, split):
             if g not in seen:
                 seen.append(g)
         for g in seen:
-            groups.append((P[v], g))
+            groups.append((v, g))
     return groups
 
 def dissolve(P, F, groups_faces):
@@ -466,8 +531,10 @@ def dissolve(P, F, groups_faces):
             loop.append(cur)
             cur = nxt[cur]
         assert len(loop) in (3, 4), loop
-        added.append([P[v] for v in loop])
-    return [poly_pts(P, f) for i, f in enumerate(F) if i not in gone] + added
+        added.append(loop)
+    kept = [f for i, f in enumerate(F) if i not in gone]
+    used = sorted({v for f in kept + added for v in f})
+    return [poly_pts(P, f) for f in kept] + [[P[v] for v in f] for f in added], [P[v] for v in used]
 
 def groups_by_edges(F, edges):
     ef = edge_faces(F)
@@ -489,6 +556,35 @@ def groups_by_edges(F, edges):
         comps.setdefault(find(i), []).append(i)
     return [comps[r] for r in sorted(comps, key=lambda r: min(comps[r]))]
 
+def relabel(m, perm):
+    """the same mesh with vertex v renamed perm[v]"""
+    P = [None] * len(m[0])
+    for v, q in enumerate(m[0]):
+        P[perm[v]] = q
+    return P, [[perm[v] for v in f] for f in m[1]]
+
+def with_loose(m, at):
+    """a vertex that no face uses inserted at index `at`"""
+    P = list(m[0])
+    P.insert(at, (9.0, 9.0, 0.0))
+    return P, [[v + 1 if v >= at else v for v in f] for f in m[1]]
+
+def vlist_used(P, F):
+    used = sorted({v for f in F for v in f})
+    return [P[v] for v in used]
+
+def unweld_vlist(P, F, split):
+    """the used vertices in index order, then one extra vertex per further group of a vertex, vertices in index order"""
+    gs = unweld_detail(P, F, split)
+    extra = []
+    for v in range(len(P)):
+        mine = [g for (u, g) in gs if u == v]
+        extra += [P[v]] * max(0, len(mine) - 1)
+    return vlist_used(P, F) + extra
+
+def tri_interior_cases():
+    return []
+
 # ------------------------------------------------------------------ literal emitters
 def fl(x):
     if math.isnan(x):
@@ -506,14 +602,14 @@ def lists_lit(ls): return "{" + ", ".join(ints(l) for l in ls) + "}"
 def pairs_lit(es): return "{" + ", ".join("{%d, %d}" % (a, b) for a, b in es) + "}"
 def groups_lit(gs): return "{" + ", ".join("{%s, %s}" % (pt(p), ints(f)) for p, f in gs) + "}"
 
-def case(label, op, mesh, a=(), edges=(), p=0, q=0, r=0, d=0.0, vec=(0.0, 0.0, 0.0), exp=(), expf=(), ordered=0, expg=()):
+def case(label, op, mesh, a=(), edges=(), p=0, q=0, r=0, d=0.0, vec=(0.0, 0.0, 0.0), exp=(), expf=(), ordered=0, expg=(), expv=()):
     return {"label": label, "op": op, "mesh": mesh, "a": list(a), "edges": list(edges), "p": p, "q": q, "r": r, "d": d, "vec": vec,
-            "exp": [list(e) for e in exp], "expf": [list(f) for f in expf], "ordered": ordered, "expg": list(expg)}
+            "exp": [list(e) for e in exp], "expf": [list(f) for f in expf], "ordered": ordered, "expg": list(expg), "expv": list(expv)}
 
 def case_lit(c):
-    return "{%s, %d, %s, %s, %s, %d, %d, %d, %s, %s, %s, %s, %d, %s}" % (
+    return "{%s, %d, %s, %s, %s, %d, %d, %d, %s, %s, %s, %s, %d, %s, {%s}}" % (
         json.dumps(c["label"]), c["op"], mesh_lit(c["mesh"]), ints(c["a"]), pairs_lit(c["edges"]), c["p"], c["q"], c["r"], fl(c["d"]), pt(c["vec"]),
-        lists_lit(c["exp"]), faces_lit(c["expf"]), c["ordered"], groups_lit(c["expg"]))
+        lists_lit(c["exp"]), faces_lit(c["expf"]), c["ordered"], groups_lit(c["expg"]), ", ".join(pt(p) for p in c["expv"]))
 
 # ------------------------------------------------------------------ the rows
 ROWS = []
@@ -625,22 +721,46 @@ def build_rows():
     # ---- similar
     fs_P, fs_F = faceset()
     fsm = (fs_P, fs_F)
+    ang_a, _ = None, None
     spec = [("area equal, threshold 0, seed 0", [0], AREA, EQ, 0.0), ("area equal, threshold 0.5 (a difference of exactly 0.5 counts), seed 0", [0], AREA, EQ, 0.5),
             ("area equal, threshold 0.499 (a difference of 0.5 does not count), seed 0", [0], AREA, EQ, 0.499), ("area greater, threshold 0, seed 0", [0], AREA, GT, 0.0),
             ("area greater, threshold 0.5, seed 0", [0], AREA, GT, 0.5), ("area less, threshold 0, seed 0", [0], AREA, LT, 0.0), ("area less, threshold 1, seed 0", [0], AREA, LT, 1.0),
-            ("area equal, threshold 0, seed 1", [1], AREA, EQ, 0.0), ("area equal, threshold 0, seeds 1 and 2", [1, 2], AREA, EQ, 0.0),
-            ("perimeter equal, threshold 0, seed 0", [0], PERIM, EQ, 0.0), ("perimeter equal, threshold 2, seed 0", [0], PERIM, EQ, 2.0), ("perimeter greater, threshold 0, seed 0", [0], PERIM, GT, 0.0),
-            ("perimeter less, threshold 0, seed 1", [1], PERIM, LT, 0.0), ("perimeter greater, threshold 1, seed 1", [1], PERIM, GT, 1.0),
+            ("area equal, threshold 0, seed 1", [1], AREA, EQ, 0.0), ("area equal, threshold 0, seeds 1 and 2", [1, 2], AREA, EQ, 0.0), ("area equal, threshold 0, seeds 2 and 1", [2, 1], AREA, EQ, 0.0),
+            ("area equal, no seed", [], AREA, EQ, 0.0),
+            ("perimeter equal, threshold 0, seed 0", [0], PERIM, EQ, 0.0), ("perimeter equal, threshold 2, seed 0", [0], PERIM, EQ, 2.0), ("perimeter equal, threshold 1.999, seed 0", [0], PERIM, EQ, 1.999),
+            ("perimeter greater, threshold 0, seed 0", [0], PERIM, GT, 0.0), ("perimeter less, threshold 0, seed 1", [1], PERIM, LT, 0.0), ("perimeter greater, threshold 1, seed 1", [1], PERIM, GT, 1.0),
+            ("perimeter equal, threshold 0, seed 3 (long last edge)", [3], PERIM, EQ, 0.0), ("perimeter equal, threshold 0.5, seed 3", [3], PERIM, EQ, 0.5),
+            ("perimeter equal, threshold 0.001, seeds 0 and 3", [0, 3], PERIM, EQ, 0.001), ("perimeter equal, threshold 0.001, seeds 3 and 0", [3, 0], PERIM, EQ, 0.001),
             ("sides equal, seed 0", [0], SIDES, EQ, 0.0), ("sides equal, seed 2", [2], SIDES, EQ, 0.0), ("sides greater, seed 0, threshold 0", [0], SIDES, GT, 0.0),
             ("sides greater, seed 0, threshold 1 (the threshold plays no part)", [0], SIDES, GT, 1.0), ("sides less, seed 2, threshold 1 (the threshold plays no part)", [2], SIDES, LT, 1.0),
-            ("sides greater, seed 2", [2], SIDES, GT, 0.0), ("sides less, seed 0", [0], SIDES, LT, 0.0),
+            ("sides greater, seed 2", [2], SIDES, GT, 0.0), ("sides less, seed 0", [0], SIDES, LT, 0.0), ("sides equal, seeds 0 and 2", [0, 2], SIDES, EQ, 0.0),
+            ("sides equal, seeds 2 and 0", [2, 0], SIDES, EQ, 0.0), ("sides greater, seeds 0 and 2", [0, 2], SIDES, GT, 0.0), ("sides less, seeds 2 and 0", [2, 0], SIDES, LT, 0.0),
             ("normal equal, threshold 0, seed 0", [0], NORMAL, EQ, 0.0), ("normal equal, threshold 45 (an angle of exactly 45 degrees counts), seed 0", [0], NORMAL, EQ, 45.0),
-            ("normal equal, threshold 44.9, seed 0", [0], NORMAL, EQ, 44.9), ("normal greater, threshold 30, seed 0", [0], NORMAL, GT, 30.0), ("normal greater, threshold 46, seed 0", [0], NORMAL, GT, 46.0),
+            ("normal equal, threshold 44.9, seed 0", [0], NORMAL, EQ, 44.9), ("normal equal, threshold 44.9999999995 (5e-10 degrees under the angle, inside the slack), seed 0", [0], NORMAL, EQ, 44.9999999995),
+            ("normal equal, threshold 44.9999995 (5e-7 degrees under the angle, outside the slack), seed 0", [0], NORMAL, EQ, 44.9999995),
+            ("normal greater, threshold 30, seed 0", [0], NORMAL, GT, 30.0), ("normal greater, threshold 46, seed 0", [0], NORMAL, GT, 46.0),
+            ("normal greater, threshold 45.0000000005 (inside the slack), seed 0", [0], NORMAL, GT, 45.0000000005), ("normal greater, threshold 45.0000005 (outside the slack), seed 0", [0], NORMAL, GT, 45.0000005),
             ("normal less, threshold 30, seed 5", [5], NORMAL, LT, 30.0), ("normal less, threshold 50, seed 5", [5], NORMAL, LT, 50.0),
+            ("normal less, threshold 44.9999999995, seed 0", [0], NORMAL, LT, 44.9999999995), ("normal less, threshold 44.9999995, seed 0", [0], NORMAL, LT, 44.9999995),
+            ("normal equal, threshold 0, seed 9 (unit normal whose self dot product rounds above 1)", [9], NORMAL, EQ, 0.0), ("normal greater, threshold 179, seed 9 (opposite face)", [9], NORMAL, GT, 179.0),
+            ("normal greater, threshold 100, seed 0", [0], NORMAL, GT, 100.0), ("normal equal, threshold 90, seed 0", [0], NORMAL, EQ, 90.0),
+            ("normal equal, threshold 0, seeds 0 and 9", [0, 9], NORMAL, EQ, 0.0), ("normal equal, threshold 0, seeds 9 and 0", [9, 0], NORMAL, EQ, 0.0),
+            ("normal equal, threshold 60, seeds 0 and 12", [0, 12], NORMAL, EQ, 60.0), ("normal equal, threshold 60, seeds 12 and 0", [12, 0], NORMAL, EQ, 60.0),
             ("coplanar, threshold 0, seed 0", [0], COPLANAR, EQ, 0.0), ("coplanar, threshold 1 (planes one apart count), seed 0", [0], COPLANAR, EQ, 1.0),
-            ("coplanar, threshold 0.9, seed 0", [0], COPLANAR, EQ, 0.9), ("coplanar, threshold 45, seed 5", [5], COPLANAR, EQ, 45.0)]
+            ("coplanar, threshold 0.9, seed 0", [0], COPLANAR, EQ, 0.9), ("coplanar, threshold 0.9999999995 (inside the slack), seed 0", [0], COPLANAR, EQ, 0.9999999995),
+            ("coplanar, threshold 0.9999995 (outside the slack), seed 0", [0], COPLANAR, EQ, 0.9999995),
+            ("coplanar, threshold 45, seed 0 (a plane through the origin at 45 degrees)", [0], COPLANAR, EQ, 45.0), ("coplanar, threshold 44.9999999995, seed 0", [0], COPLANAR, EQ, 44.9999999995),
+            ("coplanar, threshold 44.9999995, seed 0", [0], COPLANAR, EQ, 44.9999995), ("coplanar, threshold 100, seed 0 (the vertical square through the origin)", [0], COPLANAR, EQ, 100.0),
+            ("coplanar, threshold 0, seed 10 (opposite triangle)", [10], COPLANAR, EQ, 0.0), ("coplanar, threshold 179, seed 9", [9], COPLANAR, EQ, 179.0),
+            ("coplanar, threshold 180 (the opposite triangle, 24 apart, now counts), seed 9", [9], COPLANAR, EQ, 180.0), ("coplanar, threshold 180, seed 10", [10], COPLANAR, EQ, 180.0),
+            ("coplanar, threshold 0.143 (the moved triangle is 0.144 away), seed 9", [9], COPLANAR, EQ, 0.143), ("coplanar, threshold 0.145, seed 9", [9], COPLANAR, EQ, 0.145),
+            ("coplanar, threshold 0.7, seed 7 (parallel square 0.7071 away)", [7], COPLANAR, EQ, 0.7), ("coplanar, threshold 0.72, seed 7", [7], COPLANAR, EQ, 0.72),
+            ("coplanar, threshold 0.2, seed 13 (non planar quad, plane through its first corner)", [13], COPLANAR, EQ, 0.2), ("coplanar, threshold 0.3, seed 13", [13], COPLANAR, EQ, 0.3),
+            ("coplanar, threshold 0.4, seed 13", [13], COPLANAR, EQ, 0.4), ("coplanar, threshold 0.1, seed 13", [13], COPLANAR, EQ, 0.1),
+            ("coplanar, threshold 0.2, seed 15", [15], COPLANAR, EQ, 0.2), ("coplanar, threshold 0.4, seed 16", [16], COPLANAR, EQ, 0.4),
+            ("coplanar, threshold 0, seeds 0 and 12", [0, 12], COPLANAR, EQ, 0.0), ("coplanar, threshold 0, seeds 12 and 0", [12, 0], COPLANAR, EQ, 0.0)]
     c1 = [case(l, 5, fsm, a=s, p=t, q=c, d=th, exp=[similar(fs_P, fs_F, s, t, c, th)]) for (l, s, t, c, th) in spec]
-    c2 = [case("seed face past the end", 5, fsm, a=[7], p=AREA, q=EQ, d=0.0), case("negative seed face", 5, fsm, a=[-1], p=AREA, q=EQ, d=0.0),
+    c2 = [case("seed face past the end", 5, fsm, a=[len(fs_F)], p=AREA, q=EQ, d=0.0), case("negative seed face", 5, fsm, a=[-1], p=AREA, q=EQ, d=0.0),
           case("negative threshold", 5, fsm, a=[0], p=AREA, q=EQ, d=-0.1), case("threshold not a number", 5, fsm, a=[0], p=AREA, q=EQ, d=float("nan"))]
     row("D8-BLENDER-UV-0044", "FamMeshSubTwoSelectSimilarUv", "SimilarFaces",
         "Select Similar on the faces of a UV layout held as a mesh (kernel SimilarFaces): the faces whose area, perimeter, corner count, normal direction or plane compare with that "
@@ -716,7 +836,8 @@ def build_rows():
         return out
     c1 = ring_cases([("grid 3x2", grid(3, 2), [(0, 1), (5, 6), (1, 5), (4, 8), (9, 10)]), ("cylinder", cyl, [(0, 1), (0, 4), (5, 9), (8, 9)]), ("torus", tor, [(0, 1), (0, 4), (5, 6)]),
                      ("cube", cube(), [(0, 1), (4, 7)]), ("triangle grid", tg22, [(0, 1), (1, 4)]), ("quads and triangles", mixed, [(0, 1), (3, 4), (1, 4), (2, 5)]),
-                     ("three triangles on one edge", fin(), [(0, 1)]), ("two quads at a corner", bow, [(0, 1), (0, 3)])])
+                     ("three triangles on one edge", fin(), [(0, 1)]), ("two quads at a corner", bow, [(0, 1), (0, 3)]),
+                     ("one triangle", ([(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (0.0, 1.0, 0.0)], [[0, 1, 2]]), [(0, 1), (2, 0), (1, 2)]), ("grid 3x2 with the labels 0 and 4 exchanged", relabel(grid(3, 2), [4, 1, 2, 3, 0] + list(range(5, 12))), [(5, 6), (1, 5)])])
     r2 = [case("edge that is not in the mesh", 9, grid(2, 2), p=0, q=8), case("vertex past the end", 9, grid(2, 2), p=0, q=99)]
     for rid, test, text, nm in [("D8-BLENDER-UV-0034", "FamMeshSubTwoEdgeRingSelectUv", "Edge Ring Select on a UV layout held as a mesh", "UV"),
                                 ("D8-BLENDER-MESH-0124", "FamMeshSubTwoMultiSelectEdgeRings", "Multi Select Edge Rings on a mesh", "mesh")]:
@@ -741,7 +862,10 @@ def build_rows():
         return out
     c1 = loop_cases([("grid 3x3", grid(3, 3), [(5, 6), (6, 5), (5, 9), (0, 1), (1, 2), (0, 4), (12, 13)]), ("cylinder", cyl, [(4, 5), (5, 4), (4, 0), (0, 1), (8, 9)]),
                      ("torus", tor, [(0, 1), (1, 0), (0, 4), (5, 9)]), ("cube", cube(), [(0, 1), (4, 5)]), ("triangle grid", tg22, [(3, 4), (1, 4)]),
-                     ("three triangles on one edge", fin(), [(0, 1), (0, 2)]), ("grid 2x1", grid(2, 1), [(1, 4), (0, 1)])])
+                     ("three triangles on one edge", fin(), [(0, 1), (0, 2)]), ("grid 2x1", grid(2, 1), [(1, 4), (0, 1)]),
+                     ("triangle grid 2x2 (boundary vertices with four edges)", tg22, [(0, 1), (1, 0), (1, 2)]), ("one triangle", ([(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (0.0, 1.0, 0.0)], [[0, 1, 2]]), [(0, 1), (2, 0)]),
+                     ("one quad", grid(1, 1), [(0, 1), (2, 0)]), ("three triangles at one corner", windmill(), [(2, 0), (0, 2), (1, 0), (4, 0)]),
+                     ("grid 3x3 with the labels 0 and 4 exchanged", relabel(grid(3, 3), swap04), [(5, 6), (6, 5), (0, 5)])])
     r2 = [case("edge that is not in the mesh", 8, grid(2, 2), p=0, q=8)]
     row("D8-BLENDER-MESH-0123", "FamMeshSubTwoMultiSelectEdgeLoops", "EdgeLoopThrough",
         "Multi Select Edge Loops on a mesh (kernel EdgeLoopThrough): from an edge the loop is walked both ways as a vertex sequence listed so that the start edge appears in its given "
@@ -759,7 +883,9 @@ def build_rows():
     def sharp_case(name, m, ang):
         return case("%s, angle %s" % (name, ang), 10, m, d=ang, exp=[flat_pairs(sharp_edges(m[0], m[1], ang))])
     c1 = [sharp_case("cube", cube(), a) for a in (0.0, 89.9, 90.0, 90.1, 179.0)] + [sharp_case("45 degree fold", fo, a) for a in (0.0, 44.9, 45.0, 45.1)] + \
-         [sharp_case("flat grid", fl33, a) for a in (0.0, 10.0)] + [sharp_case("tetrahedron", tetra(), a) for a in (0.0, 60.0, 70.0, 71.0)] + \
+         [sharp_case("flat grid", fl33, a) for a in (0.0, 10.0)] + [sharp_case("tetrahedron", tetra(), a) for a in (0.0, 89.9, 90.0, 90.1, 125.2, 125.3)] + \
+         [sharp_case("two coincident triangles facing opposite ways", sandwich(), a) for a in (0.0, 179.9, 180.0)] + \
+         [sharp_case("fold of 45 degrees plus 2.7e-5 degrees (a big quad rising 1048577 over 1048576)", bigfold(), a) for a in (45.0, 45.00003, 44.9)] + \
          [sharp_case("three triangles on one edge", fin(), 0.0), sharp_case("two quads at a corner", bow, 0.0)]
     def shade_case(name, m, ang, keep, existing):
         sharp = {key(a, b) for a, b in sharp_edges(m[0], m[1], ang)}
@@ -795,7 +921,13 @@ def build_rows():
             c1.append(case("%s, boundary %d, three or more faces %d, same direction %d" % ((name,) + flags), 12, m, p=flags[0], q=flags[1], r=flags[2],
                            exp=[flat_pairs(nonmanifold_edges(m[1], *[bool(x) for x in flags]))]))
     stack = ([(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0)], [[0, 1, 2], [0, 1, 2], [0, 1, 2], [0, 1, 3]])
-    c2 = [case(n, 13, m, exp=[interior_faces(m[1])]) for n, m in [("three stacked triangles and one more on an edge", stack), ("cube", cube()), ("three triangles on one edge", fin()), ("open grid 2x1", grid(2, 1))]]
+    P7 = [(float(i), float(i * i % 5), float(i % 3)) for i in range(7)]
+    stack_last = (stack[0], [[0, 1, 3], [0, 1, 2], [0, 1, 2], [0, 1, 2]])
+    thin_first = (P7, [[0, 1, 2], [1, 2, 3], [2, 1, 4], [2, 0, 5], [0, 2, 6]])
+    thin_last = (P7, [[0, 1, 2], [0, 1, 3], [1, 0, 4], [1, 2, 5], [2, 1, 6]])
+    c2 = [case(n, 13, m, exp=[interior_faces(m[1])]) for n, m in [("three stacked triangles and one more on an edge", stack), ("one more triangle first, three stacked triangles after", stack_last),
+          ("a triangle whose first edge has one user and the others three", thin_first), ("a triangle whose last edge has one user and the others three", thin_last),
+          ("cube", cube()), ("three triangles on one edge", fin()), ("open grid 2x1", grid(2, 1))]]
     row("D8-RHINO-MESH-0026", "FamMeshSubTwoNonManifoldFaces", "NonManifoldMeshEdges",
         "The non-manifold part of a mesh that Separate Non-Manifold Faces works from (kernels NonManifoldMeshEdges and InteriorMeshFaces): the edges used by one face (boundary), by three or "
         "more faces, and by two faces that walk the edge the same way, each kind switchable, returned sorted; and the faces all of whose edges are used by three or more faces.",
@@ -813,6 +945,13 @@ def build_rows():
     c1.append(case("seven mixed faces, beauty, minimum corners 5 (quads kept)", 14, sq, p=BEAUTY, q=5, expf=triangulate(sq[0], sq[1], BEAUTY, 5)))
     c1.append(case("seven mixed faces, fixed, minimum corners 5 (quads kept)", 14, sq, p=FIXED, q=5, expf=triangulate(sq[0], sq[1], FIXED, 5)))
     c1.append(case("cube, fixed", 14, cube(), p=FIXED, q=4, expf=triangulate(cube()[0], cube()[1], FIXED, 4)))
+    bq = beauty_quads()
+    c1.append(case("%d integer quads, beauty" % len(bq[1]), 14, bq, p=BEAUTY, q=4, expf=triangulate(bq[0], bq[1], BEAUTY, 4)))
+    for meth, nm in ((SHORTEST, "shortest diagonal"), (LONGEST, "longest diagonal")):
+        c1.append(case("%d integer quads, %s" % (len(bq[1]), nm), 14, bq, p=meth, q=4, expf=triangulate(bq[0], bq[1], meth, 4)))
+    for c in c1:
+        c["expv"] = vlist_used(c["mesh"][0], c["mesh"][1])
+    c3 = [c for c in c1 if c["q"] != 5]
     c2 = [case("minimum corners 2", 14, sq, p=BEAUTY, q=2), case("minimum corners 0", 14, sq, p=FIXED, q=0)]
     row("D8-RHINO-MESH-0087", "FamMeshSubTwoSplitQuadsToTriangles", "TriangulateFaces",
         "Split Quads Into Triangles on a mesh (kernel TriangulateFaces): every quad of 4 or more corners (per the minimum-corner option, default 4) becomes two triangles along the diagonal "
@@ -821,8 +960,10 @@ def build_rows():
         "error. The face set is compared up to the order of the output faces.",
         "the order of the output faces and vertices, render-mesh versus object-mesh handling, n-gons, vertex normals and colours, the reference application's own choice of diagonal and equality with its output",
         [("c1", "the output triangles and untouched faces equal the independently computed split for every method and minimum option of the table", "CheckFaces", c1),
-         ("c2", "a minimum corner count below 3 is refused with an invalid-argument error", "CheckRefused", c2)],
-        "%d table cases on seven faces (a skew quad in two labellings, a unit square, a triangle, a kite in two labellings, a non-planar quad) and a cube" % len(c1), EXACT, "mesh_edit.cpp")
+         ("c2", "the result keeps every vertex in index order", "CheckVertices", c1),
+         ("c3", "cached face and vertex normals of the input are not carried over to the result", "CheckNoNormals", c3),
+         ("c4", "a minimum corner count below 3 is refused with an invalid-argument error", "CheckRefused", c2)],
+        "%d table cases on seven faces (a skew quad in two labellings, a unit square, a triangle, a kite in two labellings, a non-planar quad), a cube and a set of integer quads chosen so that the beauty rule decides both ways" % len(c1), EXACT, "mesh_edit.cpp")
 
     # ---- unweld
     g21 = grid(2, 1)
@@ -830,11 +971,13 @@ def build_rows():
     cb = cube()
     def unweld_case(name, m, edges):
         pos = [poly_pts(m[0], f) for f in m[1]]
-        return case("%s, unweld %s" % (name, edges), 15, m, edges=edges, ordered=1, expf=pos, expg=unweld_groups(m[0], m[1], edges))
+        return case("%s, unweld %s" % (name, edges), 15, m, edges=edges, ordered=1, expf=pos, expg=unweld_groups(m[0], m[1], edges), expv=unweld_vlist(m[0], m[1], edges))
     ucases = [unweld_case("grid 2x1", g21, [(1, 4)]), unweld_case("grid 2x1", g21, [(4, 1)]), unweld_case("grid 2x1", g21, []), unweld_case("grid 2x1", g21, [(0, 1)]),
               unweld_case("grid 2x2", g22, [(4, 5)]), unweld_case("grid 2x2", g22, [(3, 4), (4, 5)]), unweld_case("grid 2x2", g22, [(1, 4), (4, 7)]), unweld_case("grid 2x2", g22, [(1, 4), (4, 5), (4, 7), (3, 4)]),
               unweld_case("grid 2x2", g22, [(1, 4), (4, 7), (0, 8)]), unweld_case("cube", cb, [(0, 1)]), unweld_case("cube", cb, [(6, 2), (6, 5), (6, 7)]), unweld_case("cube", cb, [(0, 1), (1, 2), (2, 3), (3, 0)]),
-              unweld_case("three triangles on one edge", fin(), [(0, 1)]), unweld_case("triangle grid 2x2", tri_grid(2, 2), [(1, 4), (4, 3)]), unweld_case("two quads at a corner", bow, [(0, 1)])]
+              unweld_case("three triangles on one edge", fin(), [(0, 1)]), unweld_case("triangle grid 2x2", tri_grid(2, 2), [(1, 4), (4, 3)]), unweld_case("two quads at a corner", bow, [(0, 1)]),
+              unweld_case("grid 2x1 with a loose vertex first", with_loose(g21, 0), [(2, 5)]), unweld_case("grid 2x1 with a loose vertex in the middle", with_loose(g21, 3), [(1, 5)]),
+              unweld_case("islands", isl, [(0, 1), (4, 5)])]
     c1 = ucases
     c2 = ucases
     row("D8-RHINO-MESH-0090", "FamMeshSubTwoUnweldEdges", "SplitMeshEdges",
@@ -843,15 +986,17 @@ def build_rows():
         "alone does not separate the faces around an interior vertex); every face keeps its position in the list and its corner positions.",
         "the vertex numbering of the result, unwelding per selected face or by draft angle, vertex normals and colours, render versus object mesh, and equality with the reference application's result",
         [("c1", "the output vertices, each with its position and the faces that use it, equal the independently computed groups for every case of the table", "CheckGroups", c1),
-         ("c2", "every face keeps its index, its corner order and its corner positions", "CheckFaces", c2)],
+         ("c2", "every face keeps its index, its corner order and its corner positions", "CheckFaces", c2),
+         ("c3", "the result keeps the used vertices in index order (a vertex no face uses is dropped) and appends one more vertex per further group, in vertex order", "CheckVertices", c1)],
         "%d table cases on a 2x1 and a 2x2 grid, a cube, three triangles on one edge, a triangle grid and two quads at a corner, with cuts that separate, cuts that do not, and listed edges that are absent" % len(c1),
         EXACT, "mesh_edit.cpp")
     # by angle
     def angle_case(name, m, ang):
         es = sharp_edges(m[0], m[1], ang)
         pos = [poly_pts(m[0], f) for f in m[1]]
-        return case("%s, split at angle %s" % (name, ang), 19, m, d=ang, ordered=1, expf=pos, expg=unweld_groups(m[0], m[1], es))
-    a1 = [angle_case("cube", cb, 89.9), angle_case("cube", cb, 90.0), angle_case("45 degree fold", fo, 44.9), angle_case("45 degree fold", fo, 45.0), angle_case("tetrahedron", tetra(), 60.0),
+        return case("%s, split at angle %s" % (name, ang), 19, m, d=ang, ordered=1, expf=pos, expg=unweld_groups(m[0], m[1], es), expv=unweld_vlist(m[0], m[1], es))
+    a1 = [angle_case("cube", cb, 89.9), angle_case("cube", cb, 90.0), angle_case("45 degree fold", fo, 44.9), angle_case("45 degree fold", fo, 45.0), angle_case("tetrahedron", tetra(), 100.0),
+          angle_case("two coincident triangles facing opposite ways", sandwich(), 179.0),
           angle_case("flat grid", fl33, 0.0), angle_case("three triangles on one edge", fin(), 0.0)]
     a2 = [case("negative angle", 19, cb, d=-1.0), case("angle not a number", 19, cb, d=float("nan"))]
     row("D8-RHINO-MESH-0031", "FamMeshSubTwoUnweldByAngle", "EdgeSplitByAngle",
@@ -861,7 +1006,8 @@ def build_rows():
         "unwelding a hand-picked edge selection, the vertex numbering, shading and vertex data of the result, and equality with the reference application's result",
         [("c1", "the output vertex groups equal the independently computed unwelding at the sharp edges for every case", "CheckGroups", a1),
          ("c2", "every face keeps its index, its corner order and its corner positions", "CheckFaces", a1),
-         ("c3", "a negative or non-numeric angle is refused with an invalid-argument error", "CheckRefused", a2)],
+         ("c3", "the result keeps the used vertices in index order and appends one more vertex per further group, in vertex order", "CheckVertices", a1),
+         ("c4", "a negative or non-numeric angle is refused with an invalid-argument error", "CheckRefused", a2)],
         "%d table cases on a cube, a 45 degree fold, a tetrahedron, a flat grid and three triangles on one edge, with angles just under, at and just over the fold angle" % len(a1), EXACT, "mesh_edit.cpp")
 
     # ---- dissolve
@@ -871,20 +1017,29 @@ def build_rows():
     strip = ([(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (2.0, 0.0, 0.0), (0.0, 1.0, 0.0), (1.0, 1.0, 0.0), (2.0, 1.0, 0.0)], [[0, 1, 4], [0, 4, 3], [1, 2, 5], [1, 5, 4]])
     def dis_e(name, m, edges):
         groups = groups_by_edges(m[1], edges)
-        return case("%s, dissolve edges %s" % (name, edges), 16, m, edges=edges, expf=dissolve(m[0], m[1], groups))
+        fc, vl = dissolve(m[0], m[1], groups)
+        return case("%s, dissolve edges %s" % (name, edges), 16, m, edges=edges, expf=fc, expv=vl)
     c1 = [dis_e("two triangles", pair, [(0, 2)]), dis_e("two triangles", pair, [(2, 0)]), dis_e("two triangles", pair, [(0, 2), (2, 0)]), dis_e("two triangles", pair, [(0, 1)]), dis_e("two triangles", pair, []),
           dis_e("strip of four triangles", strip, [(0, 4)]), dis_e("strip of four triangles", strip, [(0, 4), (1, 5)]), dis_e("strip of four triangles", strip, [(1, 4)]),
           dis_e("triangle fan of three", tri3, [(0, 3), (1, 3)]), dis_e("square of four triangles", sq2, [(0, 4), (1, 4), (2, 4)]), dis_e("square of four triangles", sq2, [(4, 0), (4, 2)]),
-          dis_e("three triangles on one edge", fin(), [(0, 1)]), dis_e("two triangles", pair, [(0, 2), (0, 1)])]
+          dis_e("three triangles on one edge", fin(), [(0, 1)]), dis_e("two triangles", pair, [(0, 2), (0, 1)]), dis_e("two triangles", pair, [(0, 1), (0, 2)]),
+          dis_e("strip of four triangles", strip, [(0, 3), (0, 4)]), dis_e("strip of four triangles", strip, [(3, 4), (0, 4), (1, 5)])]
+    gr44 = grid(4, 4)
+    cshape = [(6, 7), (2, 7), (3, 8), (8, 9), (13, 14), (13, 18)]
+    cube_all = [(0, 1), (1, 2), (2, 3), (3, 0), (4, 5), (5, 6), (6, 7), (7, 4), (0, 4), (1, 5), (2, 6), (3, 7)]
     c2 = [case("edge not in the mesh", 16, pair, edges=[(1, 3)]), case("edge with a vertex past the end", 16, pair, edges=[(0, 9)]),
-          case("outline of two loops (a ring of four quads round a tube)", 16, cylinder(1), edges=[(0, 4), (1, 5), (2, 6), (3, 7)])]
+          case("outline of two loops (a ring of four quads round a tube)", 16, cylinder(1), edges=[(0, 4), (1, 5), (2, 6), (3, 7)]),
+          case("every edge of a cube (the faces have no outline)", 16, cb, edges=cube_all),
+          case("a chain of seven faces that closes on itself at one vertex (the outline touches itself)", 16, gr44, edges=cshape),
+          case("seven faces of a 3x3 grid, the middle and one corner left out (the outline touches itself)", 16, grid(3, 3), edges=[(2, 6), (6, 7), (10, 11), (10, 14), (9, 13), (8, 9)])]
     row("D8-BLENDER-MESH-0024", "FamMeshSubTwoDissolveEdgesMesh", "DissolveEdges",
         "Dissolve Edges on a mesh (kernel DissolveEdges): the two faces on each listed edge that has exactly two faces become one polygon, faces joined through several listed edges become "
         "one polygon bounded by the outline of the group, edges with one face or with three or more faces are ignored, an edge may be listed in either vertex order or twice, and the "
-        "other faces are kept; an edge that is not in the mesh, or a group whose outline is not one simple loop (a ring of faces round a hole), is refused with an invalid-argument error. Compared up to the order of faces and the starting corner, for outlines of three or four corners.",
+        "other faces are kept; an edge that is not in the mesh, or a group whose outline is not one simple loop (a ring of faces round a hole, a chain that touches itself, a closed surface with no outline), is refused with an invalid-argument error. Compared up to the order of faces and the starting corner, for outlines of three or four corners.",
         "outlines of more than four corners (stored as ear-clipped triangles), the order of the output faces, the reference application's options (dissolve vertices, face split, boundary tolerance) and equality with its output",
         [("c1", "the output faces equal the independently computed outline polygons plus the unchanged faces for every case of the table", "CheckFaces", c1),
-         ("c2", "an edge that is not in the mesh, or an outline of two loops, is refused with an invalid-argument error", "CheckRefused", c2)],
+         ("c2", "the result keeps the vertices that the faces still use, in index order, and drops the others", "CheckVertices", c1),
+         ("c3", "an edge that is not in the mesh, an outline of two loops, an outline that touches itself or no outline at all is refused with an invalid-argument error", "CheckRefused", c2)],
         "%d table cases on two triangles, a strip of four triangles, a fan of three, a square of four triangles and three triangles on one edge" % len(c1), EXACT, "mesh_edit.cpp")
     def dis_v(name, m, verts):
         ef = edge_faces(m[1])
@@ -905,12 +1060,15 @@ def build_rows():
         for i in sorted(sel):
             comps.setdefault(find(i), []).append(i)
         gl = [comps[r] for r in sorted(comps, key=lambda r: min(comps[r]))]
-        return case("%s, dissolve vertices %s" % (name, verts), 17, m, a=verts, expf=dissolve(m[0], m[1], gl))
+        fc, vl = dissolve(m[0], m[1], gl)
+        return case("%s, dissolve vertices %s" % (name, verts), 17, m, a=verts, expf=fc, expv=vl)
+    sq2c = ([(0.5, 0.5, 0.0), (0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (1.0, 1.0, 0.0), (0.0, 1.0, 0.0)], [[1, 2, 0], [2, 3, 0], [3, 4, 0], [4, 1, 0]])
     p2 = ([(0.0, 0.0, 0.0), (2.0, 0.0, 0.0), (4.0, 0.0, 0.0), (0.0, 2.0, 0.0), (2.0, 2.0, 0.0), (4.0, 2.0, 0.0), (1.0, 1.0, 0.0), (3.0, 1.0, 0.0)],
           [[0, 1, 6], [1, 4, 6], [4, 3, 6], [3, 0, 6], [1, 2, 7], [2, 5, 7], [5, 4, 7], [4, 1, 7]])
     c1 = [dis_v("square of four triangles", sq2, [4]), dis_v("three triangles", tri3, [3]), dis_v("two squares of four triangles", p2, [6]), dis_v("two squares of four triangles", p2, [7]),
-          dis_v("two squares of four triangles", p2, [6, 7]), dis_v("three triangles", tri3, [3, 3]), dis_v("square of four triangles", sq2, [])]
-    c2 = [case("vertex on the boundary", 17, sq2, a=[0]), case("vertex past the end", 17, sq2, a=[9]), case("negative vertex", 17, sq2, a=[-1]), case("vertex that no face uses", 17, islands(), a=[11]),
+          dis_v("two squares of four triangles", p2, [6, 7]), dis_v("three triangles", tri3, [3, 3]), dis_v("square of four triangles", sq2, []),
+          dis_v("square of four triangles with the centre numbered 0", sq2c, [0])]
+    c2 = [case("vertex on the boundary", 17, sq2, a=[0]), case("vertex past the end", 17, sq2, a=[9]), case("vertex one past the end", 17, sq2, a=[5]), case("negative vertex", 17, sq2, a=[-1]), case("vertex that no face uses", 17, islands(), a=[11]),
           case("vertex on an edge of three faces", 17, fin(), a=[0])]
     row("D8-BLENDER-MESH-0028", "FamMeshSubTwoDissolveVerticesMesh", "DissolveVertices",
         "Dissolve Vertices on a mesh (kernel DissolveVertices): every listed interior vertex (all its edges used by two faces) disappears and the faces around it become one polygon bounded "
@@ -919,7 +1077,8 @@ def build_rows():
         "to the order of faces and the starting corner, for outlines of three or four corners.",
         "outlines of more than four corners (stored as ear-clipped triangles), the order of the output faces, the reference application's face-split and tolerance options and equality with its output",
         [("c1", "the output faces equal the independently computed outline polygons plus the unchanged faces for every case of the table", "CheckFaces", c1),
-         ("c2", "a boundary vertex, a vertex on a non-manifold edge, an unused vertex or an id out of range is refused with an invalid-argument error", "CheckRefused", c2)],
+         ("c2", "the result keeps the vertices that the faces still use, in index order, and drops the others (the dissolved vertices)", "CheckVertices", c1),
+         ("c3", "a boundary vertex, a vertex on a non-manifold edge, an unused vertex or an id out of range is refused with an invalid-argument error", "CheckRefused", c2)],
         "%d table cases on a square of four triangles, three triangles round a point and two such squares side by side, with one, two and repeated vertices" % len(c1), EXACT, "mesh_edit.cpp")
 
     # ---- duplicate
@@ -943,7 +1102,7 @@ def build_rows():
             for v in f:
                 users.setdefault(v, []).append(i)
         gs = [(P[v], sorted(set(fl))) for v, fl in sorted(users.items())]
-        return case("%s, duplicate faces %s by %s" % (name, faces, list(vec)), 18, m, a=faces, vec=vec, ordered=1, expf=[poly_pts(P, f) for f in F], expg=gs)
+        return case("%s, duplicate faces %s by %s" % (name, faces, list(vec)), 18, m, a=faces, vec=vec, ordered=1, expf=[poly_pts(P, f) for f in F], expg=gs, expv=vlist_used(P, F))
     c1 = [dup("grid 2x1", g21, [0], (0.0, 0.0, 1.0)), dup("grid 2x1", g21, [0, 1], (0.5, 0.0, 0.0)), dup("grid 2x1", g21, [1, 0], (0.0, -2.0, 0.5)), dup("grid 2x1", g21, [], (1.0, 1.0, 1.0)),
           dup("grid 2x1", g21, [0, 0], (0.0, 0.0, 2.0)), dup("cube", cb, [0, 1], (0.0, 0.0, 3.0)), dup("triangle grid 2x2", tri_grid(2, 2), [0, 1, 2], (0.0, 0.0, 0.0)), dup("cube", cb, [5], (-1.0, 0.0, 0.0))]
     c2 = [case("face past the end", 18, g21, a=[2]), case("negative face", 18, g21, a=[-1])]
@@ -954,7 +1113,8 @@ def build_rows():
         "the reference application's own definition of duplicate (selection afterwards, interactive translation, linked data, hidden faces) and equality with its output",
         [("c1", "the result faces, in order, equal the original faces followed by the offset copies in list order, with their corner order", "CheckFaces", c1),
          ("c2", "the vertices of the result, with the faces that use each, show that copies share one vertex per original vertex and that the original vertices keep their original faces", "CheckGroups", c1),
-         ("c3", "a face id that is negative or past the end is refused with an invalid-argument error", "CheckRefused", c2)],
+         ("c3", "the result keeps the original vertices in order and appends the copies in order of first use", "CheckVertices", c1),
+         ("c4", "a face id that is negative or past the end is refused with an invalid-argument error", "CheckRefused", c2)],
         "%d table cases on a 2x1 grid, a cube and a triangle grid, with one, several, repeated and no faces and zero and non-zero offsets" % len(c1), EXACT, "mesh_edit.cpp")
 
 def sanity():

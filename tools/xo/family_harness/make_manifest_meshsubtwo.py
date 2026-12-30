@@ -44,10 +44,18 @@ manifest = {"batch_id": a.batch_id, "branch": a.branch,
             "scope_note": "These credits cover existing kernel functions for mesh selection and edit operations (select more and less, linked, similar, shortest path, edge loop and ring, sharp edges, non-manifold edges, quad splitting, unwelding, dissolving, duplicating) pinned by closed-form tables on small meshes; none claims equality with Blender or Rhino output data.",
             "claim_map": claims, "rows": []}
 lines = []
+def gates_for(row_id):
+    out = []
+    for grp in claims.get("groups", []):
+        rel = "parity/qc/w0_p2_meshsubtwo_gate/%s.json" % grp["name"]
+        if rel in gates and (grp.get("relied_on_by") == "every row" or row_id in grp.get("rows", [])):
+            out.append(rel)
+    return out
 for r in rows:
-    manifest["rows"].append({"id": r["id"], "tests": [r["test"]], "clauses": r["clauses"], "gate_files": gates,
+    mine = gates_for(r["id"])
+    manifest["rows"].append({"id": r["id"], "tests": [r["test"]], "clauses": r["clauses"], "gate_files": mine,
                              "own_mutants": 0, "own_killed": 0, "split_rows": [r["split_id"]]})
-    lines.append(json.dumps({"row": r["id"], "tests": [r["test"]], "files": sorted(files), "gate_files": gates,
+    lines.append(json.dumps({"row": r["id"], "tests": [r["test"]], "files": sorted(files), "gate_files": mine,
                              "gate_kill_rate": round(rate, 4), "gate_mutants": valid, "gate_group": "meshsubtwo_family", "gate_scope": a.scope,
                              "survivors_justified": a.justify, "own_mutants": 0, "own_killed": 0}, sort_keys=False))
 json.dump(manifest, open(os.path.join(ROOT, "tools", "xo", "batch_meshsubtwo.json"), "w"), indent=1)

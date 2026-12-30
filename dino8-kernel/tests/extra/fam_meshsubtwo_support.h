@@ -27,6 +27,8 @@ struct Out {
   std::vector<std::vector<int>> ints;
   std::vector<FacePts> faces;  // in result face order, corners in stored order
   std::vector<Group> groups;
+  std::vector<Pt> verts;   // every vertex of the result, in order
+  int normals = 0;         // how many cached normals (face plus vertex) the result carries
 };
 
 inline std::vector<dk::MeshEdgeKey> Keys(const std::vector<std::pair<int, int>>& e) {
@@ -58,6 +60,8 @@ inline void Read(const dk::Mesh& m, Out& o) {
     }
     o.faces.push_back(fp);
   }
+  for (int v = 0; v < r.m_V.Count(); ++v) o.verts.push_back({r.m_V[v].x, r.m_V[v].y, r.m_V[v].z});
+  o.normals = r.m_N.Count() + r.m_FN.Count();
   for (int v = 0; v < r.m_V.Count(); ++v) {
     if (users[static_cast<size_t>(v)].empty()) continue;
     Group g;
@@ -70,7 +74,11 @@ inline void Read(const dk::Mesh& m, Out& o) {
 
 inline Out Run(const Case& c) {
   Out o;
-  const dk::Mesh mesh = fammo::Build(c.in);
+  dk::Mesh mesh = fammo::Build(c.in);
+  if (c.op == 14) {  // the input carries cached normals
+    mesh.raw().ComputeFaceNormals();
+    mesh.raw().ComputeVertexNormals();
+  }
   switch (c.op) {
     case 0: o.ints.push_back(dk::GrowVertexSelection(mesh, c.a, c.p != 0)); break;
     case 1: o.ints.push_back(dk::ShrinkVertexSelection(mesh, c.a, c.p != 0)); break;
@@ -215,6 +223,36 @@ inline void CheckGroups(const char* row, const std::vector<Case>& cases) {
     ok = ok && got.size() == want.size();
     for (size_t i = 0; ok && i < got.size(); ++i) ok = SamePt(got[i].p, want[i].p) && got[i].faces == want[i].faces;
     fammo::Ck(ok, row, c.label, "vertex groups" + note);
+  }
+}
+
+// the result's vertices equal the expected positions in order
+inline void CheckVertices(const char* row, const std::vector<Case>& cases) {
+  for (const Case& c : cases) {
+    std::string note;
+    bool ok = true;
+    Out o;
+    try {
+      o = Run(c);
+    } catch (const std::exception& e) {
+      ok = false;
+      note = std::string(" threw: ") + e.what();
+    }
+    ok = ok && o.verts.size() == c.expv.size();
+    for (size_t i = 0; ok && i < c.expv.size(); ++i) ok = SamePt(o.verts[i], c.expv[i]);
+    fammo::Ck(ok, row, c.label, "vertex list" + note);
+  }
+}
+
+// the result carries no cached normals although the input did
+inline void CheckNoNormals(const char* row, const std::vector<Case>& cases) {
+  for (const Case& c : cases) {
+    bool ok = false;
+    try {
+      ok = Run(c).normals == 0;
+    } catch (const std::exception&) {
+    }
+    fammo::Ck(ok, row, c.label, "no cached normals");
   }
 }
 

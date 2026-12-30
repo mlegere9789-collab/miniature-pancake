@@ -33,6 +33,7 @@ struct Case {
   std::vector<FacePts> expf;               // expected faces as corner positions
   int ordered;                             // 1: faces must match in order and corner order, 0: as a set up to corner rotation
   std::vector<Group> expg;                 // expected unwelding groups
+  std::vector<Pt> expv;                    // expected vertex positions of the result, in order
 };
 
 }  // namespace fam_meshsubtwo
