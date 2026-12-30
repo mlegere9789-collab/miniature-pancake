@@ -232,22 +232,29 @@ OUT["k_cplx"] = ("CplxCase", [f'{{{q(l)}, {q(c)}, {d(re)}, {d(im)}, {b(r)}, {d(a
 
 # triangle
 def tri_o(a, bb, c):
-    A = math.acos((bb * bb + c * c - a * a) / (2 * bb * c))
-    B = math.acos((a * a + c * c - bb * bb) / (2 * a * c))
-    C = math.acos((a * a + bb * bb - c * c) / (2 * a * bb))
+    # exact rational cosines, angle = atan2(sine, cosine) with the sine from the exact 1 - cos^2
+    def ang(x, y, z):
+        cs = (Fraction(y) ** 2 + Fraction(z) ** 2 - Fraction(x) ** 2) / (2 * Fraction(y) * Fraction(z))
+        return math.atan2(math.sqrt(float(1 - cs * cs)), float(cs))
+    A, B, C = ang(a, bb, c), ang(bb, a, c), ang(c, a, bb)
     assert abs(A + B + C - math.pi) < 1e-12
-    assert abs(math.sin(A) / a - math.sin(B) / bb) < 1e-12 and abs(math.sin(B) / bb - math.sin(C) / c) < 1e-12  # law of sines
+    assert abs(math.sin(A) / a - math.sin(B) / bb) < 1e-9 and abs(math.sin(B) / bb - math.sin(C) / c) < 1e-9  # law of sines
     return A, B, C
 
 
+# nearly flat triangles that pass the strict side test in doubles but whose double-precision cosine rounds past 1 or -1 (found by search over doubles)
+LO_CASE = (7.437773128505346, 1.5774195277815148, 5.8603536007238315)
 tr = []
 for lab, cl, s in [("3-4-5 right triangle", "c1", (3.0, 4.0, 5.0)), ("equilateral", "c1", (2.0, 2.0, 2.0)), ("isosceles", "c1", (5.0, 5.0, 6.0)), ("scalene", "c1", (7.0, 9.0, 11.0)),
                    ("sides in another order give the angles in that order", "c2", (5.0, 3.0, 4.0)), ("longest side first", "c2", (11.0, 7.0, 9.0)), ("very thin but valid", "c2", (3.0, 4.0, 6.999999)),
-                   ("a tiny triangle", "c2", (1e-6, 1e-6, 1e-6)), ("a huge triangle", "c2", (3e100, 4e100, 5e100))]:
+                   ("a tiny triangle", "c2", (1e-6, 1e-6, 1e-6)), ("a huge triangle", "c2", (3e100, 4e100, 5e100)),
+                   ("a nearly flat triangle whose double cosine rounds above 1", "c2", (0.2867131225756183, 5.665728162741339, 5.952441285316957)),
+                   ("a nearly flat triangle whose double cosine rounds below minus 1", "c2", LO_CASE)]:
     A, B, C = tri_o(*s)
-    tr.append((lab, cl, s[0], s[1], s[2], False, A, B, C, 1e-9))
+    tr.append((lab, cl, s[0], s[1], s[2], False, A, B, C, 1e-6 if 'rounds' in lab else 1e-9))
 for lab, s in [("flat: the first side equals the sum of the others", (7.0, 3.0, 4.0)), ("flat: the second side equals the sum", (3.0, 7.0, 4.0)), ("flat: the third side equals the sum", (3.0, 4.0, 7.0)),
-               ("a side longer than the sum", (1.0, 1.0, 5.0)), ("a zero side", (0.0, 1.0, 1.0)), ("a negative side", (-3.0, 4.0, 5.0)), ("a NaN side", (NAN, 4.0, 5.0)), ("an infinite side", (3.0, INF, 5.0)),
+               ("a side longer than the sum", (1.0, 1.0, 5.0)), ("a zero side", (0.0, 1.0, 1.0)), ("a negative side", (-3.0, 4.0, 5.0)), ("a NaN side", (NAN, 4.0, 5.0)), ("a NaN second side", (3.0, NAN, 5.0)), ("a NaN third side", (3.0, 4.0, NAN)), ("an infinite first side", (INF, 4.0, 5.0)), ("an infinite third side", (3.0, 4.0, INF)), ("all sides infinite", (INF, INF, INF)),
+               ("a negative second side", (3.0, -4.0, 5.0)), ("a negative third side", (3.0, 4.0, -5.0)), ("a zero second side", (1.0, 0.0, 1.0)), ("a zero third side", (1.0, 1.0, 0.0)), ("an infinite side", (3.0, INF, 5.0)),
                ("the second side too long", (1.0, 5.0, 1.0)), ("the first side too long", (5.0, 1.0, 1.0))]:
     tr.append((lab, "c3", s[0], s[1], s[2], True, 0.0, 0.0, 0.0, ABS))
 OUT["k_tri"] = ("TriCase", [f'{{{q(l)}, {q(c)}, {d(a)}, {d(bb)}, {d(cc)}, {b(r)}, {d(x)}, {d(y)}, {d(z)}, {d(t)}}}' for l, c, a, bb, cc, r, x, y, z, t in tr])
@@ -275,7 +282,7 @@ for lab, cl, dm, nu, nv in [("two by three cells, u changes fastest", "c1", (0.0
     cs = cells_o(*dm, nu, nv)
     dom.append((lab, cl, dm, nu, nv, False, len(cs), cs, -1e-12))
 dom.append(("the cell count limit of a million is accepted", "c3", (0.0, 1.0, 0.0, 1.0), 1000, 1000, False, 1000000, [], -1e-12))
-for lab, dm, nu, nv in [("one cell over the limit", (0.0, 1.0, 0.0, 1.0), 1001, 1000), ("the product overflows an int", (0.0, 1.0, 0.0, 1.0), 100000, 100000), ("zero u steps", (0.0, 1.0, 0.0, 1.0), 0, 2), ("zero v steps", (0.0, 1.0, 0.0, 1.0), 2, 0),
+for lab, dm, nu, nv in [("one cell over the limit", (0.0, 1.0, 0.0, 1.0), 1001, 1000), ("one cell over the limit in one row", (0.0, 1.0, 0.0, 1.0), 1000001, 1), ("the product overflows an int", (0.0, 1.0, 0.0, 1.0), 100000, 100000), ("zero u steps", (0.0, 1.0, 0.0, 1.0), 0, 2), ("zero v steps", (0.0, 1.0, 0.0, 1.0), 2, 0),
                         ("negative u steps", (0.0, 1.0, 0.0, 1.0), -1, 2), ("negative v steps", (0.0, 1.0, 0.0, 1.0), 2, -3), ("a NaN end", (NAN, 1.0, 0.0, 1.0), 2, 2), ("an infinite u end", (0.0, INF, 0.0, 1.0), 2, 2),
                         ("an infinite v start", (0.0, 1.0, -INF, 1.0), 2, 2), ("an infinite v end", (0.0, 1.0, 0.0, INF), 2, 2), ("a NaN v end", (0.0, 1.0, 0.0, NAN), 2, 2), ("a NaN u end", (0.0, NAN, 0.0, 1.0), 2, 2)]:
     dom.append((lab, "c3", dm, nu, nv, True, 0, [], ABS))

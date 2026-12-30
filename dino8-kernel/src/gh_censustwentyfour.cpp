@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstddef>
+#include <limits>
 
 namespace dino8::kernel::gh_censustwentyfour {
 
@@ -85,7 +86,7 @@ bool Clamp(double x, double lo, double hi, double& out) {
 
 bool Extremes(const Numbers& v, double& lo, double& hi) {
   if (v.empty()) return false;
-  double l = v[0], h = v[0];
+  double l = std::numeric_limits<double>::infinity(), h = -l;
   for (double x : v) {
     if (std::isnan(x)) return false;
     if (x < l) l = x;
@@ -100,8 +101,8 @@ bool WeightedAverage(const Numbers& v, const Numbers& w, double& out) {
   if (v.empty() || v.size() != w.size()) return false;
   double num = 0, den = 0;
   for (size_t i = 0; i < v.size(); ++i) {
-    num += v[i] * w[i];
-    den += w[i];
+    num += v.at(i) * w.at(i);
+    den += w.at(i);
   }
   if (den == 0) return false;
   const double r = num / den;
@@ -118,7 +119,7 @@ bool ComplexArgument(double re, double im, double& arg, double& modulus) {
 }
 
 bool TriangleAngles(double a, double b, double c, double& angle_a, double& angle_b, double& angle_c) {
-  if (!Finite(a) || !Finite(b) || !Finite(c) || a <= 0 || b <= 0 || c <= 0) return false;
+  if (!(a > 0 && b > 0 && c > 0)) return false;  // also catches NaN; a side of 0 or below and infinite sides fail the inequalities below
   if (a >= b + c || b >= a + c || c >= a + b) return false;
   auto ang = [](double x, double y, double z) { return std::acos(std::max(-1.0, std::min(1.0, (y * y + z * z - x * x) / (2 * y * z)))); };
   angle_a = ang(a, b, c);
@@ -199,7 +200,7 @@ bool RotateDirection(const V3& p, const V3& centre, const V3& from, const V3& to
   const double s = std::sqrt(k.x * k.x + k.y * k.y + k.z * k.z);
   const double c = f.x * t.x + f.y * t.y + f.z * t.z;
   if (s < 1e-12) {
-    if (c < 0) return false;
+    if (std::signbit(c)) return false;
     out = p;
     return true;
   }
