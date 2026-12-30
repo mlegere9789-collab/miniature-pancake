@@ -436,7 +436,8 @@ def battery(t, mgr):
            ("rename", "x", "q", ""), ("rename", "99", "q", ""), ("rename", "1", "", ""), ("rename", "1", "A", ""), ("rename", "4", "b" * 63, ""), ("rename", "1", "Z" * 64, ""),
            ("rename", "0", "q", ""), ("rename", "1234567890", "q", ""), ("rename", "123456789", "q", ""), ("rename", "12345678", "q", ""), ("rename", "01", "q", "")]
     if mgr:
-        ops += [("newin", "BlendDataNothing", t, "x"), ("newin", mgr, "Nope", "x"), ("newin", mgr, "Screen" if t != "Screen" else "Camera", "x") if MGR[mgr] not in chain("Screen") else ("newin", mgr, "ID", "x")]
+        foreign = "Scene" if MGR[mgr] != "Scene" else "World"
+        ops += [("newin", "BlendDataNothing", t, "x"), ("newin", mgr, "Nope", "x"), ("newin", mgr, "MeshVertex", "x"), ("newin", mgr, "ID", "x"), ("newin", mgr, foreign, "x")]
     if len(fam) > 1:
         for ty in fam:
             ops.append(mk(ty, "Shared"))

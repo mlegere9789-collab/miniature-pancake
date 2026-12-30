@@ -1,0 +1,218 @@
+[
+ {
+  "file": "datamodel_census30.h",
+  "line": 62,
+  "kind": "equivalent",
+  "reason": "return nullptr / return \"\" / return Result() to return {}: value-initialisation of a pointer, a std::string and of the aggregate Result (ok true, empty message by their default member initialisers) gives exactly the value the original returns"
+ },
+ {
+  "file": "datamodel_census30.h",
+  "line": 68,
+  "kind": "equivalent",
+  "reason": "return nullptr / return \"\" / return Result() to return {}: value-initialisation of a pointer, a std::string and of the aggregate Result (ok true, empty message by their default member initialisers) gives exactly the value the original returns"
+ },
+ {
+  "file": "datamodel_census30.h",
+  "line": 164,
+  "kind": "equivalent",
+  "reason": "return nullptr / return \"\" / return Result() to return {}: value-initialisation of a pointer, a std::string and of the aggregate Result (ok true, empty message by their default member initialisers) gives exactly the value the original returns"
+ },
+ {
+  "file": "datamodel_census30.h",
+  "line": 170,
+  "kind": "equivalent",
+  "reason": "return nullptr / return \"\" / return Result() to return {}: value-initialisation of a pointer, a std::string and of the aggregate Result (ok true, empty message by their default member initialisers) gives exactly the value the original returns"
+ },
+ {
+  "file": "datamodel_census30.h",
+  "line": 175,
+  "kind": "equivalent",
+  "reason": "v < p.lo to v <= p.lo: for v equal to lo the assignment v = p.lo stores the same value, so the result is the same for every v"
+ },
+ {
+  "file": "datamodel_census30.h",
+  "line": 176,
+  "kind": "equivalent",
+  "reason": "v > p.hi to v >= p.hi: for v equal to hi the assignment v = p.hi stores the same value, so the result is the same for every v"
+ },
+ {
+  "file": "datamodel_census30.h",
+  "line": 180,
+  "kind": "equivalent",
+  "reason": "return nullptr / return \"\" / return Result() to return {}: value-initialisation of a pointer, a std::string and of the aggregate Result (ok true, empty message by their default member initialisers) gives exactly the value the original returns"
+ },
+ {
+  "file": "datamodel_census30.h",
+  "line": 186,
+  "kind": "equivalent",
+  "reason": "return nullptr / return \"\" / return Result() to return {}: value-initialisation of a pointer, a std::string and of the aggregate Result (ok true, empty message by their default member initialisers) gives exactly the value the original returns"
+ },
+ {
+  "file": "datamodel_census30.h",
+  "line": 193,
+  "kind": "equivalent",
+  "reason": "return nullptr / return \"\" / return Result() to return {}: value-initialisation of a pointer, a std::string and of the aggregate Result (ok true, empty message by their default member initialisers) gives exactly the value the original returns"
+ },
+ {
+  "file": "datamodel_census30.h",
+  "line": 232,
+  "kind": "equivalent",
+  "reason": "return nullptr / return \"\" / return Result() to return {}: value-initialisation of a pointer, a std::string and of the aggregate Result (ok true, empty message by their default member initialisers) gives exactly the value the original returns"
+ },
+ {
+  "file": "datamodel_census30.h",
+  "line": 238,
+  "kind": "equivalent",
+  "reason": "return nullptr / return \"\" / return Result() to return {}: value-initialisation of a pointer, a std::string and of the aggregate Result (ok true, empty message by their default member initialisers) gives exactly the value the original returns"
+ },
+ {
+  "file": "datamodel_census30.h",
+  "line": 275,
+  "kind": "equivalent",
+  "reason": "find(' ', 5) to find(' ', 6): this line is reached only after ApplyLine accepted the line, which needs a declared property name; a declared name is not empty, so the character at index 5 is not a space and both searches return the same position"
+ },
+ {
+  "file": "datamodel_census30.h",
+  "line": 281,
+  "kind": "equivalent",
+  "reason": "return nullptr / return \"\" / return Result() to return {}: value-initialisation of a pointer, a std::string and of the aggregate Result (ok true, empty message by their default member initialisers) gives exactly the value the original returns"
+ },
+ {
+  "file": "datamodel_census30.h",
+  "line": 288,
+  "kind": "equivalent",
+  "reason": "return nullptr / return \"\" / return Result() to return {}: value-initialisation of a pointer, a std::string and of the aggregate Result (ok true, empty message by their default member initialisers) gives exactly the value the original returns"
+ },
+ {
+  "file": "datamodel_census30.h",
+  "line": 299,
+  "kind": "equivalent",
+  "reason": "return nullptr / return \"\" / return Result() to return {}: value-initialisation of a pointer, a std::string and of the aggregate Result (ok true, empty message by their default member initialisers) gives exactly the value the original returns"
+ },
+ {
+  "file": "datamodel_census30.h",
+  "line": 331,
+  "kind": "equivalent",
+  "reason": "return nullptr / return \"\" / return Result() to return {}: value-initialisation of a pointer, a std::string and of the aggregate Result (ok true, empty message by their default member initialisers) gives exactly the value the original returns"
+ },
+ {
+  "file": "datamodel_census30.h",
+  "line": 341,
+  "kind": "equivalent",
+  "reason": "the initial value of a local that every path overwrites before reading it: the local is set by a successful ParseHandle/Resolve call or by the assignment in the loop condition, and the paths on which the call fails return before the local is read, so no run can observe the initial value"
+ },
+ {
+  "file": "datamodel_census30.h",
+  "line": 348,
+  "kind": "equivalent",
+  "reason": "return nullptr / return \"\" / return Result() to return {}: value-initialisation of a pointer, a std::string and of the aggregate Result (ok true, empty message by their default member initialisers) gives exactly the value the original returns"
+ },
+ {
+  "file": "datamodel_census30.h",
+  "line": 351,
+  "kind": "equivalent",
+  "reason": "the initial value of a local that every path overwrites before reading it: the local is set by a successful ParseHandle/Resolve call or by the assignment in the loop condition, and the paths on which the call fails return before the local is read, so no run can observe the initial value"
+ },
+ {
+  "file": "datamodel_census30.h",
+  "line": 357,
+  "kind": "equivalent",
+  "reason": "the initial value of a local that every path overwrites before reading it: the local is set by a successful ParseHandle/Resolve call or by the assignment in the loop condition, and the paths on which the call fails return before the local is read, so no run can observe the initial value"
+ },
+ {
+  "file": "datamodel_census30.h",
+  "line": 362,
+  "kind": "equivalent",
+  "reason": "return nullptr / return \"\" / return Result() to return {}: value-initialisation of a pointer, a std::string and of the aggregate Result (ok true, empty message by their default member initialisers) gives exactly the value the original returns"
+ },
+ {
+  "file": "datamodel_census30.h",
+  "line": 365,
+  "kind": "equivalent",
+  "reason": "the initial value of a local that every path overwrites before reading it: the local is set by a successful ParseHandle/Resolve call or by the assignment in the loop condition, and the paths on which the call fails return before the local is read, so no run can observe the initial value"
+ },
+ {
+  "file": "datamodel_census30.h",
+  "line": 372,
+  "kind": "equivalent",
+  "reason": "return nullptr / return \"\" / return Result() to return {}: value-initialisation of a pointer, a std::string and of the aggregate Result (ok true, empty message by their default member initialisers) gives exactly the value the original returns"
+ },
+ {
+  "file": "datamodel_census30.h",
+  "line": 375,
+  "kind": "equivalent",
+  "reason": "the initial value of a local that every path overwrites before reading it: the local is set by a successful ParseHandle/Resolve call or by the assignment in the loop condition, and the paths on which the call fails return before the local is read, so no run can observe the initial value"
+ },
+ {
+  "file": "datamodel_census30.h",
+  "line": 384,
+  "kind": "equivalent",
+  "reason": "return nullptr / return \"\" / return Result() to return {}: value-initialisation of a pointer, a std::string and of the aggregate Result (ok true, empty message by their default member initialisers) gives exactly the value the original returns"
+ },
+ {
+  "file": "datamodel_census30.h",
+  "line": 387,
+  "kind": "equivalent",
+  "reason": "the initial value of a local that every path overwrites before reading it: the local is set by a successful ParseHandle/Resolve call or by the assignment in the loop condition, and the paths on which the call fails return before the local is read, so no run can observe the initial value"
+ },
+ {
+  "file": "datamodel_census30.h",
+  "line": 395,
+  "kind": "equivalent",
+  "reason": "return nullptr / return \"\" / return Result() to return {}: value-initialisation of a pointer, a std::string and of the aggregate Result (ok true, empty message by their default member initialisers) gives exactly the value the original returns"
+ },
+ {
+  "file": "datamodel_census30.h",
+  "line": 398,
+  "kind": "equivalent",
+  "reason": "the initial value of a local that every path overwrites before reading it: the local is set by a successful ParseHandle/Resolve call or by the assignment in the loop condition, and the paths on which the call fails return before the local is read, so no run can observe the initial value"
+ },
+ {
+  "file": "datamodel_census30.h",
+  "line": 404,
+  "kind": "equivalent",
+  "reason": "return nullptr / return \"\" / return Result() to return {}: value-initialisation of a pointer, a std::string and of the aggregate Result (ok true, empty message by their default member initialisers) gives exactly the value the original returns"
+ },
+ {
+  "file": "datamodel_census30.h",
+  "line": 416,
+  "kind": "equivalent",
+  "reason": "return 0 to return {}: a value-initialised int is 0"
+ },
+ {
+  "file": "datamodel_census30.h",
+  "line": 450,
+  "kind": "equivalent",
+  "reason": "the initial value of a local that every path overwrites before reading it: the local is set by a successful ParseHandle/Resolve call or by the assignment in the loop condition, and the paths on which the call fails return before the local is read, so no run can observe the initial value"
+ },
+ {
+  "file": "datamodel_census30.h",
+  "line": 462,
+  "kind": "equivalent",
+  "reason": "the initial value of a local that every path overwrites before reading it: the local is set by a successful ParseHandle/Resolve call or by the assignment in the loop condition, and the paths on which the call fails return before the local is read, so no run can observe the initial value"
+ },
+ {
+  "file": "datamodel_census30.h",
+  "line": 486,
+  "kind": "equivalent",
+  "reason": "the initial value of a local that every path overwrites before reading it: the local is set by a successful ParseHandle/Resolve call or by the assignment in the loop condition, and the paths on which the call fails return before the local is read, so no run can observe the initial value"
+ },
+ {
+  "file": "datamodel_census30.h",
+  "line": 501,
+  "kind": "equivalent",
+  "reason": "return nullptr / return \"\" / return Result() to return {}: value-initialisation of a pointer, a std::string and of the aggregate Result (ok true, empty message by their default member initialisers) gives exactly the value the original returns"
+ },
+ {
+  "file": "datamodel_census30.h",
+  "line": 508,
+  "kind": "equivalent",
+  "reason": "return nullptr / return \"\" / return Result() to return {}: value-initialisation of a pointer, a std::string and of the aggregate Result (ok true, empty message by their default member initialisers) gives exactly the value the original returns"
+ },
+ {
+  "file": "datamodel_census30.h",
+  "line": 514,
+  "kind": "equivalent",
+  "reason": "the initial value of a local that every path overwrites before reading it: the local is set by a successful ParseHandle/Resolve call or by the assignment in the loop condition, and the paths on which the call fails return before the local is read, so no run can observe the initial value"
+ }
+]

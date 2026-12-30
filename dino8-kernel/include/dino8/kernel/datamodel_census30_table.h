@@ -123,9 +123,6 @@ inline const std::vector<TypeSpec>& TypeTable() {
           {"empty_size", Kind::Float, 0.0001, 1000.0, "1.0000", "", 0},
           {"pass_index", Kind::Int, 0.0, 32767.0, "0", "", 0},
       }},
-      {"PaintCurve", "ID", true, false, {
-          {"smoothness", Kind::Float, 0.0, 1.0, "0.5000", "", 0},
-      }},
       {"Palette", "ID", true, false, {
           {"columns", Kind::Int, 1.0, 64.0, "8", "", 0},
       }},
@@ -143,10 +140,6 @@ inline const std::vector<TypeSpec>& TypeTable() {
           {"frame_end", Kind::Int, 0.0, 1048574.0, "250", "", 0},
           {"frame_step", Kind::Int, 1.0, 100.0, "1", "", 0},
           {"use_gravity", Kind::Bool, 0.0, 0.0, "true", "", 0},
-      }},
-      {"Screen", "ID", true, false, {
-          {"fullscreen", Kind::Bool, 0.0, 0.0, "false", "", 0},
-          {"scene_name", Kind::Text, 0.0, 0.0, "", "", 63},
       }},
       {"Sound", "ID", true, false, {
           {"filepath", Kind::Text, 0.0, 0.0, "", "", 255},

@@ -13290,7 +13290,9 @@ static const OpWant kOps1265_0[] = {
   {"rename", "01", "q", "", "bad handle '01'", 0, 0x7954ac77e6f32329ULL, 9, 9},
   {"newin", "BlendDataNothing", "Brush", "x", "collection 'BlendDataNothing' does not exist", 0, 0x7954ac77e6f32329ULL, 9, 9},
   {"newin", "BlendDataBrushes", "Nope", "x", "unknown type 'Nope'", 0, 0x7954ac77e6f32329ULL, 9, 9},
-  {"newin", "BlendDataBrushes", "Screen", "x", "collection 'BlendDataBrushes' does not accept type 'Screen'", 0, 0x7954ac77e6f32329ULL, 9, 9},
+  {"newin", "BlendDataBrushes", "MeshVertex", "x", "collection 'BlendDataBrushes' does not accept type 'MeshVertex'", 0, 0x7954ac77e6f32329ULL, 9, 9},
+  {"newin", "BlendDataBrushes", "ID", "x", "collection 'BlendDataBrushes' does not accept type 'ID'", 0, 0x7954ac77e6f32329ULL, 9, 9},
+  {"newin", "BlendDataBrushes", "Scene", "x", "collection 'BlendDataBrushes' does not accept type 'Scene'", 0, 0x7954ac77e6f32329ULL, 9, 9},
   {"set", "1", "note", "text value 0", "", 0, 0x912fcf02c07cc71fULL, 9, 9},
   {"set", "1", "note", "\001bad", "Brush.note: character outside printable ASCII", 0, 0x912fcf02c07cc71fULL, 9, 9},
   {"set", "1", "no_such_property", "1", "Brush has no property 'no_such_property'", 0, 0x912fcf02c07cc71fULL, 9, 9},
@@ -13401,7 +13403,9 @@ static const OpWant kOps1265_1[] = {
   {"rename", "01", "q", "", "bad handle '01'", 0, 0x7954ac77e6f32329ULL, 9, 9},
   {"newin", "BlendDataNothing", "Brush", "x", "collection 'BlendDataNothing' does not exist", 0, 0x7954ac77e6f32329ULL, 9, 9},
   {"newin", "BlendDataBrushes", "Nope", "x", "unknown type 'Nope'", 0, 0x7954ac77e6f32329ULL, 9, 9},
-  {"newin", "BlendDataBrushes", "Screen", "x", "collection 'BlendDataBrushes' does not accept type 'Screen'", 0, 0x7954ac77e6f32329ULL, 9, 9},
+  {"newin", "BlendDataBrushes", "MeshVertex", "x", "collection 'BlendDataBrushes' does not accept type 'MeshVertex'", 0, 0x7954ac77e6f32329ULL, 9, 9},
+  {"newin", "BlendDataBrushes", "ID", "x", "collection 'BlendDataBrushes' does not accept type 'ID'", 0, 0x7954ac77e6f32329ULL, 9, 9},
+  {"newin", "BlendDataBrushes", "Scene", "x", "collection 'BlendDataBrushes' does not accept type 'Scene'", 0, 0x7954ac77e6f32329ULL, 9, 9},
   {"set", "1", "note", "text value 0", "", 0, 0x912fcf02c07cc71fULL, 9, 9},
   {"set", "1", "note", "\001bad", "Brush.note: character outside printable ASCII", 0, 0x912fcf02c07cc71fULL, 9, 9},
   {"set", "1", "no_such_property", "1", "Brush has no property 'no_such_property'", 0, 0x912fcf02c07cc71fULL, 9, 9},
@@ -13512,7 +13516,9 @@ static const OpWant kOps1265_2[] = {
   {"rename", "01", "q", "", "bad handle '01'", 0, 0x7954ac77e6f32329ULL, 9, 9},
   {"newin", "BlendDataNothing", "Brush", "x", "collection 'BlendDataNothing' does not exist", 0, 0x7954ac77e6f32329ULL, 9, 9},
   {"newin", "BlendDataBrushes", "Nope", "x", "unknown type 'Nope'", 0, 0x7954ac77e6f32329ULL, 9, 9},
-  {"newin", "BlendDataBrushes", "Screen", "x", "collection 'BlendDataBrushes' does not accept type 'Screen'", 0, 0x7954ac77e6f32329ULL, 9, 9},
+  {"newin", "BlendDataBrushes", "MeshVertex", "x", "collection 'BlendDataBrushes' does not accept type 'MeshVertex'", 0, 0x7954ac77e6f32329ULL, 9, 9},
+  {"newin", "BlendDataBrushes", "ID", "x", "collection 'BlendDataBrushes' does not accept type 'ID'", 0, 0x7954ac77e6f32329ULL, 9, 9},
+  {"newin", "BlendDataBrushes", "Scene", "x", "collection 'BlendDataBrushes' does not accept type 'Scene'", 0, 0x7954ac77e6f32329ULL, 9, 9},
   {"set", "1", "note", "text value 0", "", 0, 0x912fcf02c07cc71fULL, 9, 9},
   {"set", "1", "note", "\001bad", "Brush.note: character outside printable ASCII", 0, 0x912fcf02c07cc71fULL, 9, 9},
   {"set", "1", "no_such_property", "1", "Brush has no property 'no_such_property'", 0, 0x912fcf02c07cc71fULL, 9, 9},
@@ -13588,7 +13594,7 @@ static const OpWant kOps1265_2[] = {
   {"newin", "BlendDataBrushes", "Nope", "A.001", "unknown type 'Nope'", 0, 0xe858b6af222357feULL, 11, 11},
   {"unlink", "7", "7", "", "no such reference", 0, 0xe858b6af222357feULL, 11, 11},
 };
-static const ScenarioWant kScen1265[] = {{kOps1265_0, 109}, {kOps1265_1, 109}, {kOps1265_2, 109}};
+static const ScenarioWant kScen1265[] = {{kOps1265_0, 111}, {kOps1265_1, 111}, {kOps1265_2, 111}};
 static const RowWant kRow1265 = {"D8-BLENDER-CENSUS-1265", "mgr", "BlendDataBrushes", "Brush", "ID", true, "Brush", kProps1265, 5, kProbes1265, 80, "instance Brush\012prop note qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq\012prop size 250\012prop strength 0.0000\012prop blend erase\012prop smooth_stroke false\012end\012", "instance Brush\012prop note \012prop size 50\012prop strength 0.5000\012prop blend mix\012prop smooth_stroke false\012end\012", "instance Brush\012prop smooth_stroke false\012end\012", "instance Brush\012prop note \012prop size 50\012prop strength 0.5000\012prop blend mix\012prop smooth_stroke false\012end\012", kBadInst1265, 11, kBadBank1265, 23, kScen1265, 3, ""};
 
 static const PropWant kProps1266[] = {{"note", "text", ""}, {"focal_length", "float", "50.0000"}, {"sensor_width", "float", "36.0000"}, {"projection", "enum", "perspective"}};
@@ -13713,7 +13719,9 @@ static const OpWant kOps1266_0[] = {
   {"rename", "01", "q", "", "bad handle '01'", 0, 0x2bf6567d6c27777aULL, 9, 9},
   {"newin", "BlendDataNothing", "Camera", "x", "collection 'BlendDataNothing' does not exist", 0, 0x2bf6567d6c27777aULL, 9, 9},
   {"newin", "BlendDataCameras", "Nope", "x", "unknown type 'Nope'", 0, 0x2bf6567d6c27777aULL, 9, 9},
-  {"newin", "BlendDataCameras", "Screen", "x", "collection 'BlendDataCameras' does not accept type 'Screen'", 0, 0x2bf6567d6c27777aULL, 9, 9},
+  {"newin", "BlendDataCameras", "MeshVertex", "x", "collection 'BlendDataCameras' does not accept type 'MeshVertex'", 0, 0x2bf6567d6c27777aULL, 9, 9},
+  {"newin", "BlendDataCameras", "ID", "x", "collection 'BlendDataCameras' does not accept type 'ID'", 0, 0x2bf6567d6c27777aULL, 9, 9},
+  {"newin", "BlendDataCameras", "Scene", "x", "collection 'BlendDataCameras' does not accept type 'Scene'", 0, 0x2bf6567d6c27777aULL, 9, 9},
   {"set", "1", "note", "text value 0", "", 0, 0x5c660412c00ded84ULL, 9, 9},
   {"set", "1", "note", "\001bad", "Camera.note: character outside printable ASCII", 0, 0x5c660412c00ded84ULL, 9, 9},
   {"set", "1", "no_such_property", "1", "Camera has no property 'no_such_property'", 0, 0x5c660412c00ded84ULL, 9, 9},
@@ -13824,7 +13832,9 @@ static const OpWant kOps1266_1[] = {
   {"rename", "01", "q", "", "bad handle '01'", 0, 0x2bf6567d6c27777aULL, 9, 9},
   {"newin", "BlendDataNothing", "Camera", "x", "collection 'BlendDataNothing' does not exist", 0, 0x2bf6567d6c27777aULL, 9, 9},
   {"newin", "BlendDataCameras", "Nope", "x", "unknown type 'Nope'", 0, 0x2bf6567d6c27777aULL, 9, 9},
-  {"newin", "BlendDataCameras", "Screen", "x", "collection 'BlendDataCameras' does not accept type 'Screen'", 0, 0x2bf6567d6c27777aULL, 9, 9},
+  {"newin", "BlendDataCameras", "MeshVertex", "x", "collection 'BlendDataCameras' does not accept type 'MeshVertex'", 0, 0x2bf6567d6c27777aULL, 9, 9},
+  {"newin", "BlendDataCameras", "ID", "x", "collection 'BlendDataCameras' does not accept type 'ID'", 0, 0x2bf6567d6c27777aULL, 9, 9},
+  {"newin", "BlendDataCameras", "Scene", "x", "collection 'BlendDataCameras' does not accept type 'Scene'", 0, 0x2bf6567d6c27777aULL, 9, 9},
   {"set", "1", "note", "text value 0", "", 0, 0x5c660412c00ded84ULL, 9, 9},
   {"set", "1", "note", "\001bad", "Camera.note: character outside printable ASCII", 0, 0x5c660412c00ded84ULL, 9, 9},
   {"set", "1", "no_such_property", "1", "Camera has no property 'no_such_property'", 0, 0x5c660412c00ded84ULL, 9, 9},
@@ -13935,7 +13945,9 @@ static const OpWant kOps1266_2[] = {
   {"rename", "01", "q", "", "bad handle '01'", 0, 0x2bf6567d6c27777aULL, 9, 9},
   {"newin", "BlendDataNothing", "Camera", "x", "collection 'BlendDataNothing' does not exist", 0, 0x2bf6567d6c27777aULL, 9, 9},
   {"newin", "BlendDataCameras", "Nope", "x", "unknown type 'Nope'", 0, 0x2bf6567d6c27777aULL, 9, 9},
-  {"newin", "BlendDataCameras", "Screen", "x", "collection 'BlendDataCameras' does not accept type 'Screen'", 0, 0x2bf6567d6c27777aULL, 9, 9},
+  {"newin", "BlendDataCameras", "MeshVertex", "x", "collection 'BlendDataCameras' does not accept type 'MeshVertex'", 0, 0x2bf6567d6c27777aULL, 9, 9},
+  {"newin", "BlendDataCameras", "ID", "x", "collection 'BlendDataCameras' does not accept type 'ID'", 0, 0x2bf6567d6c27777aULL, 9, 9},
+  {"newin", "BlendDataCameras", "Scene", "x", "collection 'BlendDataCameras' does not accept type 'Scene'", 0, 0x2bf6567d6c27777aULL, 9, 9},
   {"set", "1", "note", "text value 0", "", 0, 0x5c660412c00ded84ULL, 9, 9},
   {"set", "1", "note", "\001bad", "Camera.note: character outside printable ASCII", 0, 0x5c660412c00ded84ULL, 9, 9},
   {"set", "1", "no_such_property", "1", "Camera has no property 'no_such_property'", 0, 0x5c660412c00ded84ULL, 9, 9},
@@ -14011,7 +14023,7 @@ static const OpWant kOps1266_2[] = {
   {"newin", "BlendDataCameras", "Nope", "A", "unknown type 'Nope'", 0, 0xdc26d99ce0ff0c78ULL, 16, 16},
   {"remove", "18", "", "", "", 0, 0xf553cce84185981eULL, 15, 15},
 };
-static const ScenarioWant kScen1266[] = {{kOps1266_0, 109}, {kOps1266_1, 109}, {kOps1266_2, 109}};
+static const ScenarioWant kScen1266[] = {{kOps1266_0, 111}, {kOps1266_1, 111}, {kOps1266_2, 111}};
 static const RowWant kRow1266 = {"D8-BLENDER-CENSUS-1266", "mgr", "BlendDataCameras", "Camera", "ID", true, "Camera", kProps1266, 4, kProbes1266, 82, "instance Camera\012prop note qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq\012prop focal_length 1.0000\012prop sensor_width 1.0000\012prop projection panoramic\012end\012", "instance Camera\012prop note \012prop focal_length 50.0000\012prop sensor_width 36.0000\012prop projection perspective\012end\012", "instance Camera\012prop projection panoramic\012end\012", "instance Camera\012prop note \012prop focal_length 50.0000\012prop sensor_width 36.0000\012prop projection panoramic\012end\012", kBadInst1266, 11, kBadBank1266, 23, kScen1266, 3, ""};
 
 static const PropWant kProps1267[] = {{"note", "text", ""}, {"hide_viewport", "bool", "false"}, {"hide_render", "bool", "false"}, {"color_tag", "enum", "none"}, {"offset_x", "float", "0.0000"}};
@@ -14126,7 +14138,9 @@ static const OpWant kOps1267_0[] = {
   {"rename", "01", "q", "", "bad handle '01'", 0, 0xc2b350822b522b32ULL, 9, 9},
   {"newin", "BlendDataNothing", "Collection", "x", "collection 'BlendDataNothing' does not exist", 0, 0xc2b350822b522b32ULL, 9, 9},
   {"newin", "BlendDataCollections", "Nope", "x", "unknown type 'Nope'", 0, 0xc2b350822b522b32ULL, 9, 9},
-  {"newin", "BlendDataCollections", "Screen", "x", "collection 'BlendDataCollections' does not accept type 'Screen'", 0, 0xc2b350822b522b32ULL, 9, 9},
+  {"newin", "BlendDataCollections", "MeshVertex", "x", "collection 'BlendDataCollections' does not accept type 'MeshVertex'", 0, 0xc2b350822b522b32ULL, 9, 9},
+  {"newin", "BlendDataCollections", "ID", "x", "collection 'BlendDataCollections' does not accept type 'ID'", 0, 0xc2b350822b522b32ULL, 9, 9},
+  {"newin", "BlendDataCollections", "Scene", "x", "collection 'BlendDataCollections' does not accept type 'Scene'", 0, 0xc2b350822b522b32ULL, 9, 9},
   {"set", "1", "note", "text value 0", "", 0, 0x19ed0eb3f5a5b5ccULL, 9, 9},
   {"set", "1", "note", "\001bad", "Collection.note: character outside printable ASCII", 0, 0x19ed0eb3f5a5b5ccULL, 9, 9},
   {"set", "1", "no_such_property", "1", "Collection has no property 'no_such_property'", 0, 0x19ed0eb3f5a5b5ccULL, 9, 9},
@@ -14237,7 +14251,9 @@ static const OpWant kOps1267_1[] = {
   {"rename", "01", "q", "", "bad handle '01'", 0, 0xc2b350822b522b32ULL, 9, 9},
   {"newin", "BlendDataNothing", "Collection", "x", "collection 'BlendDataNothing' does not exist", 0, 0xc2b350822b522b32ULL, 9, 9},
   {"newin", "BlendDataCollections", "Nope", "x", "unknown type 'Nope'", 0, 0xc2b350822b522b32ULL, 9, 9},
-  {"newin", "BlendDataCollections", "Screen", "x", "collection 'BlendDataCollections' does not accept type 'Screen'", 0, 0xc2b350822b522b32ULL, 9, 9},
+  {"newin", "BlendDataCollections", "MeshVertex", "x", "collection 'BlendDataCollections' does not accept type 'MeshVertex'", 0, 0xc2b350822b522b32ULL, 9, 9},
+  {"newin", "BlendDataCollections", "ID", "x", "collection 'BlendDataCollections' does not accept type 'ID'", 0, 0xc2b350822b522b32ULL, 9, 9},
+  {"newin", "BlendDataCollections", "Scene", "x", "collection 'BlendDataCollections' does not accept type 'Scene'", 0, 0xc2b350822b522b32ULL, 9, 9},
   {"set", "1", "note", "text value 0", "", 0, 0x19ed0eb3f5a5b5ccULL, 9, 9},
   {"set", "1", "note", "\001bad", "Collection.note: character outside printable ASCII", 0, 0x19ed0eb3f5a5b5ccULL, 9, 9},
   {"set", "1", "no_such_property", "1", "Collection has no property 'no_such_property'", 0, 0x19ed0eb3f5a5b5ccULL, 9, 9},
@@ -14348,7 +14364,9 @@ static const OpWant kOps1267_2[] = {
   {"rename", "01", "q", "", "bad handle '01'", 0, 0xc2b350822b522b32ULL, 9, 9},
   {"newin", "BlendDataNothing", "Collection", "x", "collection 'BlendDataNothing' does not exist", 0, 0xc2b350822b522b32ULL, 9, 9},
   {"newin", "BlendDataCollections", "Nope", "x", "unknown type 'Nope'", 0, 0xc2b350822b522b32ULL, 9, 9},
-  {"newin", "BlendDataCollections", "Screen", "x", "collection 'BlendDataCollections' does not accept type 'Screen'", 0, 0xc2b350822b522b32ULL, 9, 9},
+  {"newin", "BlendDataCollections", "MeshVertex", "x", "collection 'BlendDataCollections' does not accept type 'MeshVertex'", 0, 0xc2b350822b522b32ULL, 9, 9},
+  {"newin", "BlendDataCollections", "ID", "x", "collection 'BlendDataCollections' does not accept type 'ID'", 0, 0xc2b350822b522b32ULL, 9, 9},
+  {"newin", "BlendDataCollections", "Scene", "x", "collection 'BlendDataCollections' does not accept type 'Scene'", 0, 0xc2b350822b522b32ULL, 9, 9},
   {"set", "1", "note", "text value 0", "", 0, 0x19ed0eb3f5a5b5ccULL, 9, 9},
   {"set", "1", "note", "\001bad", "Collection.note: character outside printable ASCII", 0, 0x19ed0eb3f5a5b5ccULL, 9, 9},
   {"set", "1", "no_such_property", "1", "Collection has no property 'no_such_property'", 0, 0x19ed0eb3f5a5b5ccULL, 9, 9},
@@ -14424,7 +14442,7 @@ static const OpWant kOps1267_2[] = {
   {"reload", "", "", "", "", 0, 0x4a61b588a27bd69cULL, 15, 15},
   {"unlink", "17", "4", "", "", 0, 0x753d6e9adf87f93cULL, 15, 15},
 };
-static const ScenarioWant kScen1267[] = {{kOps1267_0, 109}, {kOps1267_1, 109}, {kOps1267_2, 109}};
+static const ScenarioWant kScen1267[] = {{kOps1267_0, 111}, {kOps1267_1, 111}, {kOps1267_2, 111}};
 static const RowWant kRow1267 = {"D8-BLENDER-CENSUS-1267", "mgr", "BlendDataCollections", "Collection", "ID", true, "Collection", kProps1267, 5, kProbes1267, 72, "instance Collection\012prop note qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq\012prop hide_viewport false\012prop hide_render false\012prop color_tag brown\012prop offset_x -10000.0000\012end\012", "instance Collection\012prop note \012prop hide_viewport false\012prop hide_render false\012prop color_tag none\012prop offset_x 0.0000\012end\012", "instance Collection\012prop offset_x 10000.0000\012end\012", "instance Collection\012prop note \012prop hide_viewport false\012prop hide_render false\012prop color_tag none\012prop offset_x 10000.0000\012end\012", kBadInst1267, 11, kBadBank1267, 23, kScen1267, 3, ""};
 
 static const PropWant kProps1271[] = {{"note", "text", ""}, {"filepath", "text", ""}, {"source", "enum", "file"}, {"alpha_mode", "enum", "straight"}, {"half_float", "bool", "false"}};
@@ -14520,7 +14538,9 @@ static const OpWant kOps1271_0[] = {
   {"rename", "01", "q", "", "bad handle '01'", 0, 0x0b411110d7149b8cULL, 9, 9},
   {"newin", "BlendDataNothing", "Image", "x", "collection 'BlendDataNothing' does not exist", 0, 0x0b411110d7149b8cULL, 9, 9},
   {"newin", "BlendDataImages", "Nope", "x", "unknown type 'Nope'", 0, 0x0b411110d7149b8cULL, 9, 9},
-  {"newin", "BlendDataImages", "Screen", "x", "collection 'BlendDataImages' does not accept type 'Screen'", 0, 0x0b411110d7149b8cULL, 9, 9},
+  {"newin", "BlendDataImages", "MeshVertex", "x", "collection 'BlendDataImages' does not accept type 'MeshVertex'", 0, 0x0b411110d7149b8cULL, 9, 9},
+  {"newin", "BlendDataImages", "ID", "x", "collection 'BlendDataImages' does not accept type 'ID'", 0, 0x0b411110d7149b8cULL, 9, 9},
+  {"newin", "BlendDataImages", "Scene", "x", "collection 'BlendDataImages' does not accept type 'Scene'", 0, 0x0b411110d7149b8cULL, 9, 9},
   {"set", "1", "note", "text value 0", "", 0, 0x7242fb58d540b85eULL, 9, 9},
   {"set", "1", "note", "\001bad", "Image.note: character outside printable ASCII", 0, 0x7242fb58d540b85eULL, 9, 9},
   {"set", "1", "no_such_property", "1", "Image has no property 'no_such_property'", 0, 0x7242fb58d540b85eULL, 9, 9},
@@ -14631,7 +14651,9 @@ static const OpWant kOps1271_1[] = {
   {"rename", "01", "q", "", "bad handle '01'", 0, 0x0b411110d7149b8cULL, 9, 9},
   {"newin", "BlendDataNothing", "Image", "x", "collection 'BlendDataNothing' does not exist", 0, 0x0b411110d7149b8cULL, 9, 9},
   {"newin", "BlendDataImages", "Nope", "x", "unknown type 'Nope'", 0, 0x0b411110d7149b8cULL, 9, 9},
-  {"newin", "BlendDataImages", "Screen", "x", "collection 'BlendDataImages' does not accept type 'Screen'", 0, 0x0b411110d7149b8cULL, 9, 9},
+  {"newin", "BlendDataImages", "MeshVertex", "x", "collection 'BlendDataImages' does not accept type 'MeshVertex'", 0, 0x0b411110d7149b8cULL, 9, 9},
+  {"newin", "BlendDataImages", "ID", "x", "collection 'BlendDataImages' does not accept type 'ID'", 0, 0x0b411110d7149b8cULL, 9, 9},
+  {"newin", "BlendDataImages", "Scene", "x", "collection 'BlendDataImages' does not accept type 'Scene'", 0, 0x0b411110d7149b8cULL, 9, 9},
   {"set", "1", "note", "text value 0", "", 0, 0x7242fb58d540b85eULL, 9, 9},
   {"set", "1", "note", "\001bad", "Image.note: character outside printable ASCII", 0, 0x7242fb58d540b85eULL, 9, 9},
   {"set", "1", "no_such_property", "1", "Image has no property 'no_such_property'", 0, 0x7242fb58d540b85eULL, 9, 9},
@@ -14742,7 +14764,9 @@ static const OpWant kOps1271_2[] = {
   {"rename", "01", "q", "", "bad handle '01'", 0, 0x0b411110d7149b8cULL, 9, 9},
   {"newin", "BlendDataNothing", "Image", "x", "collection 'BlendDataNothing' does not exist", 0, 0x0b411110d7149b8cULL, 9, 9},
   {"newin", "BlendDataImages", "Nope", "x", "unknown type 'Nope'", 0, 0x0b411110d7149b8cULL, 9, 9},
-  {"newin", "BlendDataImages", "Screen", "x", "collection 'BlendDataImages' does not accept type 'Screen'", 0, 0x0b411110d7149b8cULL, 9, 9},
+  {"newin", "BlendDataImages", "MeshVertex", "x", "collection 'BlendDataImages' does not accept type 'MeshVertex'", 0, 0x0b411110d7149b8cULL, 9, 9},
+  {"newin", "BlendDataImages", "ID", "x", "collection 'BlendDataImages' does not accept type 'ID'", 0, 0x0b411110d7149b8cULL, 9, 9},
+  {"newin", "BlendDataImages", "Scene", "x", "collection 'BlendDataImages' does not accept type 'Scene'", 0, 0x0b411110d7149b8cULL, 9, 9},
   {"set", "1", "note", "text value 0", "", 0, 0x7242fb58d540b85eULL, 9, 9},
   {"set", "1", "note", "\001bad", "Image.note: character outside printable ASCII", 0, 0x7242fb58d540b85eULL, 9, 9},
   {"set", "1", "no_such_property", "1", "Image has no property 'no_such_property'", 0, 0x7242fb58d540b85eULL, 9, 9},
@@ -14818,7 +14842,7 @@ static const OpWant kOps1271_2[] = {
   {"newin", "BlendDataImages", "Scene", "N\011", "collection 'BlendDataImages' does not accept type 'Scene'", 0, 0xf425060026410f12ULL, 17, 17},
   {"set", "1", "filepath", "qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq", "", 0, 0x328fdd03a9eb42c3ULL, 17, 17},
 };
-static const ScenarioWant kScen1271[] = {{kOps1271_0, 109}, {kOps1271_1, 109}, {kOps1271_2, 109}};
+static const ScenarioWant kScen1271[] = {{kOps1271_0, 111}, {kOps1271_1, 111}, {kOps1271_2, 111}};
 static const RowWant kRow1271 = {"D8-BLENDER-CENSUS-1271", "mgr", "BlendDataImages", "Image", "ID", true, "Image", kProps1271, 5, kProbes1271, 53, "instance Image\012prop note qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq\012prop filepath qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq\012prop source viewer\012prop alpha_mode none\012prop half_float false\012end\012", "instance Image\012prop note \012prop filepath \012prop source file\012prop alpha_mode straight\012prop half_float false\012end\012", "instance Image\012prop half_float false\012end\012", "instance Image\012prop note \012prop filepath \012prop source file\012prop alpha_mode straight\012prop half_float false\012end\012", kBadInst1271, 11, kBadBank1271, 23, kScen1271, 3, ""};
 
 static const PropWant kProps1274[] = {{"note", "text", ""}, {"energy", "float", "1000.0000"}, {"soft_size", "float", "0.2500"}, {"casts_shadow", "bool", "true"}};
@@ -14941,7 +14965,9 @@ static const OpWant kOps1274_0[] = {
   {"rename", "01", "q", "", "bad handle '01'", 0, 0xb179b65e64ce97feULL, 9, 9},
   {"newin", "BlendDataNothing", "Light", "x", "collection 'BlendDataNothing' does not exist", 0, 0xb179b65e64ce97feULL, 9, 9},
   {"newin", "BlendDataLights", "Nope", "x", "unknown type 'Nope'", 0, 0xb179b65e64ce97feULL, 9, 9},
-  {"newin", "BlendDataLights", "Screen", "x", "collection 'BlendDataLights' does not accept type 'Screen'", 0, 0xb179b65e64ce97feULL, 9, 9},
+  {"newin", "BlendDataLights", "MeshVertex", "x", "collection 'BlendDataLights' does not accept type 'MeshVertex'", 0, 0xb179b65e64ce97feULL, 9, 9},
+  {"newin", "BlendDataLights", "ID", "x", "collection 'BlendDataLights' does not accept type 'ID'", 0, 0xb179b65e64ce97feULL, 9, 9},
+  {"newin", "BlendDataLights", "Scene", "x", "collection 'BlendDataLights' does not accept type 'Scene'", 0, 0xb179b65e64ce97feULL, 9, 9},
   {"newin", "BlendDataLights", "Light", "Shared", "", 10, 0x518428356d05817bULL, 10, 10},
   {"newin", "BlendDataLights", "AreaLight", "Shared", "", 11, 0x8cdeb582e182d733ULL, 11, 11},
   {"newin", "BlendDataLights", "PointLight", "Shared", "", 12, 0xda2a839469d11a66ULL, 12, 12},
@@ -15058,7 +15084,9 @@ static const OpWant kOps1274_1[] = {
   {"rename", "01", "q", "", "bad handle '01'", 0, 0xb179b65e64ce97feULL, 9, 9},
   {"newin", "BlendDataNothing", "Light", "x", "collection 'BlendDataNothing' does not exist", 0, 0xb179b65e64ce97feULL, 9, 9},
   {"newin", "BlendDataLights", "Nope", "x", "unknown type 'Nope'", 0, 0xb179b65e64ce97feULL, 9, 9},
-  {"newin", "BlendDataLights", "Screen", "x", "collection 'BlendDataLights' does not accept type 'Screen'", 0, 0xb179b65e64ce97feULL, 9, 9},
+  {"newin", "BlendDataLights", "MeshVertex", "x", "collection 'BlendDataLights' does not accept type 'MeshVertex'", 0, 0xb179b65e64ce97feULL, 9, 9},
+  {"newin", "BlendDataLights", "ID", "x", "collection 'BlendDataLights' does not accept type 'ID'", 0, 0xb179b65e64ce97feULL, 9, 9},
+  {"newin", "BlendDataLights", "Scene", "x", "collection 'BlendDataLights' does not accept type 'Scene'", 0, 0xb179b65e64ce97feULL, 9, 9},
   {"newin", "BlendDataLights", "Light", "Shared", "", 10, 0x518428356d05817bULL, 10, 10},
   {"newin", "BlendDataLights", "AreaLight", "Shared", "", 11, 0x8cdeb582e182d733ULL, 11, 11},
   {"newin", "BlendDataLights", "PointLight", "Shared", "", 12, 0xda2a839469d11a66ULL, 12, 12},
@@ -15175,7 +15203,9 @@ static const OpWant kOps1274_2[] = {
   {"rename", "01", "q", "", "bad handle '01'", 0, 0xb179b65e64ce97feULL, 9, 9},
   {"newin", "BlendDataNothing", "Light", "x", "collection 'BlendDataNothing' does not exist", 0, 0xb179b65e64ce97feULL, 9, 9},
   {"newin", "BlendDataLights", "Nope", "x", "unknown type 'Nope'", 0, 0xb179b65e64ce97feULL, 9, 9},
-  {"newin", "BlendDataLights", "Screen", "x", "collection 'BlendDataLights' does not accept type 'Screen'", 0, 0xb179b65e64ce97feULL, 9, 9},
+  {"newin", "BlendDataLights", "MeshVertex", "x", "collection 'BlendDataLights' does not accept type 'MeshVertex'", 0, 0xb179b65e64ce97feULL, 9, 9},
+  {"newin", "BlendDataLights", "ID", "x", "collection 'BlendDataLights' does not accept type 'ID'", 0, 0xb179b65e64ce97feULL, 9, 9},
+  {"newin", "BlendDataLights", "Scene", "x", "collection 'BlendDataLights' does not accept type 'Scene'", 0, 0xb179b65e64ce97feULL, 9, 9},
   {"newin", "BlendDataLights", "Light", "Shared", "", 10, 0x518428356d05817bULL, 10, 10},
   {"newin", "BlendDataLights", "AreaLight", "Shared", "", 11, 0x8cdeb582e182d733ULL, 11, 11},
   {"newin", "BlendDataLights", "PointLight", "Shared", "", 12, 0xda2a839469d11a66ULL, 12, 12},
@@ -15257,7 +15287,7 @@ static const OpWant kOps1274_2[] = {
   {"link", "3", "4", "", "", 0, 0x77ed4bd34c272f8eULL, 22, 22},
   {"link", "99", "26", "", "no datablock with handle 99", 0, 0x77ed4bd34c272f8eULL, 22, 22},
 };
-static const ScenarioWant kScen1274[] = {{kOps1274_0, 115}, {kOps1274_1, 115}, {kOps1274_2, 115}};
+static const ScenarioWant kScen1274[] = {{kOps1274_0, 117}, {kOps1274_1, 117}, {kOps1274_2, 117}};
 static const RowWant kRow1274 = {"D8-BLENDER-CENSUS-1274", "mgr", "BlendDataLights", "Light", "ID", true, "Light", kProps1274, 4, kProbes1274, 80, "instance Light\012prop note qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq\012prop energy 0.0000\012prop soft_size 0.0000\012prop casts_shadow false\012end\012", "instance Light\012prop note \012prop energy 1000.0000\012prop soft_size 0.2500\012prop casts_shadow true\012end\012", "instance Light\012prop casts_shadow false\012end\012", "instance Light\012prop note \012prop energy 1000.0000\012prop soft_size 0.2500\012prop casts_shadow false\012end\012", kBadInst1274, 11, kBadBank1274, 23, kScen1274, 3, ""};
 
 static const PropWant kProps1276[] = {{"note", "text", ""}, {"opacity", "float", "1.0000"}, {"roughness", "float", "0.5000"}, {"metallic", "float", "0.0000"}, {"blend_mode", "enum", "opaque"}};
@@ -15413,7 +15443,9 @@ static const OpWant kOps1276_0[] = {
   {"rename", "01", "q", "", "bad handle '01'", 0, 0xa7210b1025403c79ULL, 9, 9},
   {"newin", "BlendDataNothing", "Material", "x", "collection 'BlendDataNothing' does not exist", 0, 0xa7210b1025403c79ULL, 9, 9},
   {"newin", "BlendDataMaterials", "Nope", "x", "unknown type 'Nope'", 0, 0xa7210b1025403c79ULL, 9, 9},
-  {"newin", "BlendDataMaterials", "Screen", "x", "collection 'BlendDataMaterials' does not accept type 'Screen'", 0, 0xa7210b1025403c79ULL, 9, 9},
+  {"newin", "BlendDataMaterials", "MeshVertex", "x", "collection 'BlendDataMaterials' does not accept type 'MeshVertex'", 0, 0xa7210b1025403c79ULL, 9, 9},
+  {"newin", "BlendDataMaterials", "ID", "x", "collection 'BlendDataMaterials' does not accept type 'ID'", 0, 0xa7210b1025403c79ULL, 9, 9},
+  {"newin", "BlendDataMaterials", "Scene", "x", "collection 'BlendDataMaterials' does not accept type 'Scene'", 0, 0xa7210b1025403c79ULL, 9, 9},
   {"set", "1", "note", "text value 0", "", 0, 0x6f0f664c0423fa53ULL, 9, 9},
   {"set", "1", "note", "\001bad", "Material.note: character outside printable ASCII", 0, 0x6f0f664c0423fa53ULL, 9, 9},
   {"set", "1", "no_such_property", "1", "Material has no property 'no_such_property'", 0, 0x6f0f664c0423fa53ULL, 9, 9},
@@ -15524,7 +15556,9 @@ static const OpWant kOps1276_1[] = {
   {"rename", "01", "q", "", "bad handle '01'", 0, 0xa7210b1025403c79ULL, 9, 9},
   {"newin", "BlendDataNothing", "Material", "x", "collection 'BlendDataNothing' does not exist", 0, 0xa7210b1025403c79ULL, 9, 9},
   {"newin", "BlendDataMaterials", "Nope", "x", "unknown type 'Nope'", 0, 0xa7210b1025403c79ULL, 9, 9},
-  {"newin", "BlendDataMaterials", "Screen", "x", "collection 'BlendDataMaterials' does not accept type 'Screen'", 0, 0xa7210b1025403c79ULL, 9, 9},
+  {"newin", "BlendDataMaterials", "MeshVertex", "x", "collection 'BlendDataMaterials' does not accept type 'MeshVertex'", 0, 0xa7210b1025403c79ULL, 9, 9},
+  {"newin", "BlendDataMaterials", "ID", "x", "collection 'BlendDataMaterials' does not accept type 'ID'", 0, 0xa7210b1025403c79ULL, 9, 9},
+  {"newin", "BlendDataMaterials", "Scene", "x", "collection 'BlendDataMaterials' does not accept type 'Scene'", 0, 0xa7210b1025403c79ULL, 9, 9},
   {"set", "1", "note", "text value 0", "", 0, 0x6f0f664c0423fa53ULL, 9, 9},
   {"set", "1", "note", "\001bad", "Material.note: character outside printable ASCII", 0, 0x6f0f664c0423fa53ULL, 9, 9},
   {"set", "1", "no_such_property", "1", "Material has no property 'no_such_property'", 0, 0x6f0f664c0423fa53ULL, 9, 9},
@@ -15635,7 +15669,9 @@ static const OpWant kOps1276_2[] = {
   {"rename", "01", "q", "", "bad handle '01'", 0, 0xa7210b1025403c79ULL, 9, 9},
   {"newin", "BlendDataNothing", "Material", "x", "collection 'BlendDataNothing' does not exist", 0, 0xa7210b1025403c79ULL, 9, 9},
   {"newin", "BlendDataMaterials", "Nope", "x", "unknown type 'Nope'", 0, 0xa7210b1025403c79ULL, 9, 9},
-  {"newin", "BlendDataMaterials", "Screen", "x", "collection 'BlendDataMaterials' does not accept type 'Screen'", 0, 0xa7210b1025403c79ULL, 9, 9},
+  {"newin", "BlendDataMaterials", "MeshVertex", "x", "collection 'BlendDataMaterials' does not accept type 'MeshVertex'", 0, 0xa7210b1025403c79ULL, 9, 9},
+  {"newin", "BlendDataMaterials", "ID", "x", "collection 'BlendDataMaterials' does not accept type 'ID'", 0, 0xa7210b1025403c79ULL, 9, 9},
+  {"newin", "BlendDataMaterials", "Scene", "x", "collection 'BlendDataMaterials' does not accept type 'Scene'", 0, 0xa7210b1025403c79ULL, 9, 9},
   {"set", "1", "note", "text value 0", "", 0, 0x6f0f664c0423fa53ULL, 9, 9},
   {"set", "1", "note", "\001bad", "Material.note: character outside printable ASCII", 0, 0x6f0f664c0423fa53ULL, 9, 9},
   {"set", "1", "no_such_property", "1", "Material has no property 'no_such_property'", 0, 0x6f0f664c0423fa53ULL, 9, 9},
@@ -15711,7 +15747,7 @@ static const OpWant kOps1276_2[] = {
   {"rename", "23", "Name.001", "", "", 0, 0x6e4b89338a40ad9cULL, 21, 21},
   {"link", "21", "4", "", "", 0, 0x2084d2f0298121ecULL, 21, 21},
 };
-static const ScenarioWant kScen1276[] = {{kOps1276_0, 109}, {kOps1276_1, 109}, {kOps1276_2, 109}};
+static const ScenarioWant kScen1276[] = {{kOps1276_0, 111}, {kOps1276_1, 111}, {kOps1276_2, 111}};
 static const RowWant kRow1276 = {"D8-BLENDER-CENSUS-1276", "mgr", "BlendDataMaterials", "Material", "ID", true, "Material", kProps1276, 5, kProbes1276, 113, "instance Material\012prop note qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq\012prop opacity 0.0000\012prop roughness 0.0000\012prop metallic 0.0000\012prop blend_mode blend\012end\012", "instance Material\012prop note \012prop opacity 1.0000\012prop roughness 0.5000\012prop metallic 0.0000\012prop blend_mode opaque\012end\012", "instance Material\012prop blend_mode blend\012end\012", "instance Material\012prop note \012prop opacity 1.0000\012prop roughness 0.5000\012prop metallic 0.0000\012prop blend_mode blend\012end\012", kBadInst1276, 11, kBadBank1276, 23, kScen1276, 3, ""};
 
 static const PropWant kProps1277[] = {{"note", "text", ""}, {"smooth_angle", "float", "30.0000"}, {"auto_texture_space", "bool", "true"}};
@@ -15804,7 +15840,9 @@ static const OpWant kOps1277_0[] = {
   {"rename", "01", "q", "", "bad handle '01'", 0, 0xb3b1d6af0d710aecULL, 9, 9},
   {"newin", "BlendDataNothing", "Mesh", "x", "collection 'BlendDataNothing' does not exist", 0, 0xb3b1d6af0d710aecULL, 9, 9},
   {"newin", "BlendDataMeshes", "Nope", "x", "unknown type 'Nope'", 0, 0xb3b1d6af0d710aecULL, 9, 9},
-  {"newin", "BlendDataMeshes", "Screen", "x", "collection 'BlendDataMeshes' does not accept type 'Screen'", 0, 0xb3b1d6af0d710aecULL, 9, 9},
+  {"newin", "BlendDataMeshes", "MeshVertex", "x", "collection 'BlendDataMeshes' does not accept type 'MeshVertex'", 0, 0xb3b1d6af0d710aecULL, 9, 9},
+  {"newin", "BlendDataMeshes", "ID", "x", "collection 'BlendDataMeshes' does not accept type 'ID'", 0, 0xb3b1d6af0d710aecULL, 9, 9},
+  {"newin", "BlendDataMeshes", "Scene", "x", "collection 'BlendDataMeshes' does not accept type 'Scene'", 0, 0xb3b1d6af0d710aecULL, 9, 9},
   {"set", "1", "note", "text value 0", "", 0, 0x91246d28f9e5bc92ULL, 9, 9},
   {"set", "1", "note", "\001bad", "Mesh.note: character outside printable ASCII", 0, 0x91246d28f9e5bc92ULL, 9, 9},
   {"set", "1", "no_such_property", "1", "Mesh has no property 'no_such_property'", 0, 0x91246d28f9e5bc92ULL, 9, 9},
@@ -15915,7 +15953,9 @@ static const OpWant kOps1277_1[] = {
   {"rename", "01", "q", "", "bad handle '01'", 0, 0xb3b1d6af0d710aecULL, 9, 9},
   {"newin", "BlendDataNothing", "Mesh", "x", "collection 'BlendDataNothing' does not exist", 0, 0xb3b1d6af0d710aecULL, 9, 9},
   {"newin", "BlendDataMeshes", "Nope", "x", "unknown type 'Nope'", 0, 0xb3b1d6af0d710aecULL, 9, 9},
-  {"newin", "BlendDataMeshes", "Screen", "x", "collection 'BlendDataMeshes' does not accept type 'Screen'", 0, 0xb3b1d6af0d710aecULL, 9, 9},
+  {"newin", "BlendDataMeshes", "MeshVertex", "x", "collection 'BlendDataMeshes' does not accept type 'MeshVertex'", 0, 0xb3b1d6af0d710aecULL, 9, 9},
+  {"newin", "BlendDataMeshes", "ID", "x", "collection 'BlendDataMeshes' does not accept type 'ID'", 0, 0xb3b1d6af0d710aecULL, 9, 9},
+  {"newin", "BlendDataMeshes", "Scene", "x", "collection 'BlendDataMeshes' does not accept type 'Scene'", 0, 0xb3b1d6af0d710aecULL, 9, 9},
   {"set", "1", "note", "text value 0", "", 0, 0x91246d28f9e5bc92ULL, 9, 9},
   {"set", "1", "note", "\001bad", "Mesh.note: character outside printable ASCII", 0, 0x91246d28f9e5bc92ULL, 9, 9},
   {"set", "1", "no_such_property", "1", "Mesh has no property 'no_such_property'", 0, 0x91246d28f9e5bc92ULL, 9, 9},
@@ -16026,7 +16066,9 @@ static const OpWant kOps1277_2[] = {
   {"rename", "01", "q", "", "bad handle '01'", 0, 0xb3b1d6af0d710aecULL, 9, 9},
   {"newin", "BlendDataNothing", "Mesh", "x", "collection 'BlendDataNothing' does not exist", 0, 0xb3b1d6af0d710aecULL, 9, 9},
   {"newin", "BlendDataMeshes", "Nope", "x", "unknown type 'Nope'", 0, 0xb3b1d6af0d710aecULL, 9, 9},
-  {"newin", "BlendDataMeshes", "Screen", "x", "collection 'BlendDataMeshes' does not accept type 'Screen'", 0, 0xb3b1d6af0d710aecULL, 9, 9},
+  {"newin", "BlendDataMeshes", "MeshVertex", "x", "collection 'BlendDataMeshes' does not accept type 'MeshVertex'", 0, 0xb3b1d6af0d710aecULL, 9, 9},
+  {"newin", "BlendDataMeshes", "ID", "x", "collection 'BlendDataMeshes' does not accept type 'ID'", 0, 0xb3b1d6af0d710aecULL, 9, 9},
+  {"newin", "BlendDataMeshes", "Scene", "x", "collection 'BlendDataMeshes' does not accept type 'Scene'", 0, 0xb3b1d6af0d710aecULL, 9, 9},
   {"set", "1", "note", "text value 0", "", 0, 0x91246d28f9e5bc92ULL, 9, 9},
   {"set", "1", "note", "\001bad", "Mesh.note: character outside printable ASCII", 0, 0x91246d28f9e5bc92ULL, 9, 9},
   {"set", "1", "no_such_property", "1", "Mesh has no property 'no_such_property'", 0, 0x91246d28f9e5bc92ULL, 9, 9},
@@ -16102,7 +16144,7 @@ static const OpWant kOps1277_2[] = {
   {"set", "1", "smooth_angle", "1.00006", "", 0, 0xe8174a5d449a0da6ULL, 12, 12},
   {"fake", "123456", "x", "", "no datablock with handle 123456", 0, 0xe8174a5d449a0da6ULL, 12, 12},
 };
-static const ScenarioWant kScen1277[] = {{kOps1277_0, 109}, {kOps1277_1, 109}, {kOps1277_2, 109}};
+static const ScenarioWant kScen1277[] = {{kOps1277_0, 111}, {kOps1277_1, 111}, {kOps1277_2, 111}};
 static const RowWant kRow1277 = {"D8-BLENDER-CENSUS-1277", "mgr", "BlendDataMeshes", "Mesh", "ID", true, "Mesh", kProps1277, 3, kProbes1277, 50, "instance Mesh\012prop note qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq\012prop smooth_angle 0.0000\012prop auto_texture_space false\012end\012", "instance Mesh\012prop note \012prop smooth_angle 30.0000\012prop auto_texture_space true\012end\012", "instance Mesh\012prop auto_texture_space false\012end\012", "instance Mesh\012prop note \012prop smooth_angle 30.0000\012prop auto_texture_space false\012end\012", kBadInst1277, 11, kBadBank1277, 23, kScen1277, 3, ""};
 
 static const PropWant kProps1281[] = {{"note", "text", ""}, {"camera_visible", "bool", "true"}, {"selectable", "bool", "true"}, {"display_type", "enum", "textured"}, {"empty_size", "float", "1.0000"}, {"pass_index", "int", "0"}};
@@ -16231,7 +16273,9 @@ static const OpWant kOps1281_0[] = {
   {"rename", "01", "q", "", "bad handle '01'", 0, 0x3d16f8e4ead459e8ULL, 9, 9},
   {"newin", "BlendDataNothing", "Object", "x", "collection 'BlendDataNothing' does not exist", 0, 0x3d16f8e4ead459e8ULL, 9, 9},
   {"newin", "BlendDataObjects", "Nope", "x", "unknown type 'Nope'", 0, 0x3d16f8e4ead459e8ULL, 9, 9},
-  {"newin", "BlendDataObjects", "Screen", "x", "collection 'BlendDataObjects' does not accept type 'Screen'", 0, 0x3d16f8e4ead459e8ULL, 9, 9},
+  {"newin", "BlendDataObjects", "MeshVertex", "x", "collection 'BlendDataObjects' does not accept type 'MeshVertex'", 0, 0x3d16f8e4ead459e8ULL, 9, 9},
+  {"newin", "BlendDataObjects", "ID", "x", "collection 'BlendDataObjects' does not accept type 'ID'", 0, 0x3d16f8e4ead459e8ULL, 9, 9},
+  {"newin", "BlendDataObjects", "Scene", "x", "collection 'BlendDataObjects' does not accept type 'Scene'", 0, 0x3d16f8e4ead459e8ULL, 9, 9},
   {"set", "1", "note", "text value 0", "", 0, 0xb33c86dbbf5aa7a6ULL, 9, 9},
   {"set", "1", "note", "\001bad", "Object.note: character outside printable ASCII", 0, 0xb33c86dbbf5aa7a6ULL, 9, 9},
   {"set", "1", "no_such_property", "1", "Object has no property 'no_such_property'", 0, 0xb33c86dbbf5aa7a6ULL, 9, 9},
@@ -16342,7 +16386,9 @@ static const OpWant kOps1281_1[] = {
   {"rename", "01", "q", "", "bad handle '01'", 0, 0x3d16f8e4ead459e8ULL, 9, 9},
   {"newin", "BlendDataNothing", "Object", "x", "collection 'BlendDataNothing' does not exist", 0, 0x3d16f8e4ead459e8ULL, 9, 9},
   {"newin", "BlendDataObjects", "Nope", "x", "unknown type 'Nope'", 0, 0x3d16f8e4ead459e8ULL, 9, 9},
-  {"newin", "BlendDataObjects", "Screen", "x", "collection 'BlendDataObjects' does not accept type 'Screen'", 0, 0x3d16f8e4ead459e8ULL, 9, 9},
+  {"newin", "BlendDataObjects", "MeshVertex", "x", "collection 'BlendDataObjects' does not accept type 'MeshVertex'", 0, 0x3d16f8e4ead459e8ULL, 9, 9},
+  {"newin", "BlendDataObjects", "ID", "x", "collection 'BlendDataObjects' does not accept type 'ID'", 0, 0x3d16f8e4ead459e8ULL, 9, 9},
+  {"newin", "BlendDataObjects", "Scene", "x", "collection 'BlendDataObjects' does not accept type 'Scene'", 0, 0x3d16f8e4ead459e8ULL, 9, 9},
   {"set", "1", "note", "text value 0", "", 0, 0xb33c86dbbf5aa7a6ULL, 9, 9},
   {"set", "1", "note", "\001bad", "Object.note: character outside printable ASCII", 0, 0xb33c86dbbf5aa7a6ULL, 9, 9},
   {"set", "1", "no_such_property", "1", "Object has no property 'no_such_property'", 0, 0xb33c86dbbf5aa7a6ULL, 9, 9},
@@ -16453,7 +16499,9 @@ static const OpWant kOps1281_2[] = {
   {"rename", "01", "q", "", "bad handle '01'", 0, 0x3d16f8e4ead459e8ULL, 9, 9},
   {"newin", "BlendDataNothing", "Object", "x", "collection 'BlendDataNothing' does not exist", 0, 0x3d16f8e4ead459e8ULL, 9, 9},
   {"newin", "BlendDataObjects", "Nope", "x", "unknown type 'Nope'", 0, 0x3d16f8e4ead459e8ULL, 9, 9},
-  {"newin", "BlendDataObjects", "Screen", "x", "collection 'BlendDataObjects' does not accept type 'Screen'", 0, 0x3d16f8e4ead459e8ULL, 9, 9},
+  {"newin", "BlendDataObjects", "MeshVertex", "x", "collection 'BlendDataObjects' does not accept type 'MeshVertex'", 0, 0x3d16f8e4ead459e8ULL, 9, 9},
+  {"newin", "BlendDataObjects", "ID", "x", "collection 'BlendDataObjects' does not accept type 'ID'", 0, 0x3d16f8e4ead459e8ULL, 9, 9},
+  {"newin", "BlendDataObjects", "Scene", "x", "collection 'BlendDataObjects' does not accept type 'Scene'", 0, 0x3d16f8e4ead459e8ULL, 9, 9},
   {"set", "1", "note", "text value 0", "", 0, 0xb33c86dbbf5aa7a6ULL, 9, 9},
   {"set", "1", "note", "\001bad", "Object.note: character outside printable ASCII", 0, 0xb33c86dbbf5aa7a6ULL, 9, 9},
   {"set", "1", "no_such_property", "1", "Object has no property 'no_such_property'", 0, 0xb33c86dbbf5aa7a6ULL, 9, 9},
@@ -16529,7 +16577,7 @@ static const OpWant kOps1281_2[] = {
   {"copy", "20", "", "", "", 21, 0x5c0ee568c0386067ULL, 19, 19},
   {"newin", "BlendDataObjects", "Nope", "Object.001", "unknown type 'Nope'", 0, 0x5c0ee568c0386067ULL, 19, 19},
 };
-static const ScenarioWant kScen1281[] = {{kOps1281_0, 109}, {kOps1281_1, 109}, {kOps1281_2, 109}};
+static const ScenarioWant kScen1281[] = {{kOps1281_0, 111}, {kOps1281_1, 111}, {kOps1281_2, 111}};
 static const RowWant kRow1281 = {"D8-BLENDER-CENSUS-1281", "mgr", "BlendDataObjects", "Object", "ID", true, "Object", kProps1281, 6, kProbes1281, 86, "instance Object\012prop note qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq\012prop camera_visible false\012prop selectable false\012prop display_type textured\012prop empty_size 0.0001\012prop pass_index 16383\012end\012", "instance Object\012prop note \012prop camera_visible true\012prop selectable true\012prop display_type textured\012prop empty_size 1.0000\012prop pass_index 0\012end\012", "instance Object\012prop pass_index 32767\012end\012", "instance Object\012prop note \012prop camera_visible true\012prop selectable true\012prop display_type textured\012prop empty_size 1.0000\012prop pass_index 32767\012end\012", kBadInst1281, 11, kBadBank1281, 23, kScen1281, 3, ""};
 
 static const PropWant kProps1282[] = {{"note", "text", ""}, {"columns", "int", "8"}};
@@ -16604,7 +16652,9 @@ static const OpWant kOps1282_0[] = {
   {"rename", "01", "q", "", "bad handle '01'", 0, 0x362a22addc22cf3fULL, 9, 9},
   {"newin", "BlendDataNothing", "Palette", "x", "collection 'BlendDataNothing' does not exist", 0, 0x362a22addc22cf3fULL, 9, 9},
   {"newin", "BlendDataPalettes", "Nope", "x", "unknown type 'Nope'", 0, 0x362a22addc22cf3fULL, 9, 9},
-  {"newin", "BlendDataPalettes", "Screen", "x", "collection 'BlendDataPalettes' does not accept type 'Screen'", 0, 0x362a22addc22cf3fULL, 9, 9},
+  {"newin", "BlendDataPalettes", "MeshVertex", "x", "collection 'BlendDataPalettes' does not accept type 'MeshVertex'", 0, 0x362a22addc22cf3fULL, 9, 9},
+  {"newin", "BlendDataPalettes", "ID", "x", "collection 'BlendDataPalettes' does not accept type 'ID'", 0, 0x362a22addc22cf3fULL, 9, 9},
+  {"newin", "BlendDataPalettes", "Scene", "x", "collection 'BlendDataPalettes' does not accept type 'Scene'", 0, 0x362a22addc22cf3fULL, 9, 9},
   {"set", "1", "note", "text value 0", "", 0, 0x74510f54955ae0d5ULL, 9, 9},
   {"set", "1", "note", "\001bad", "Palette.note: character outside printable ASCII", 0, 0x74510f54955ae0d5ULL, 9, 9},
   {"set", "1", "no_such_property", "1", "Palette has no property 'no_such_property'", 0, 0x74510f54955ae0d5ULL, 9, 9},
@@ -16715,7 +16765,9 @@ static const OpWant kOps1282_1[] = {
   {"rename", "01", "q", "", "bad handle '01'", 0, 0x362a22addc22cf3fULL, 9, 9},
   {"newin", "BlendDataNothing", "Palette", "x", "collection 'BlendDataNothing' does not exist", 0, 0x362a22addc22cf3fULL, 9, 9},
   {"newin", "BlendDataPalettes", "Nope", "x", "unknown type 'Nope'", 0, 0x362a22addc22cf3fULL, 9, 9},
-  {"newin", "BlendDataPalettes", "Screen", "x", "collection 'BlendDataPalettes' does not accept type 'Screen'", 0, 0x362a22addc22cf3fULL, 9, 9},
+  {"newin", "BlendDataPalettes", "MeshVertex", "x", "collection 'BlendDataPalettes' does not accept type 'MeshVertex'", 0, 0x362a22addc22cf3fULL, 9, 9},
+  {"newin", "BlendDataPalettes", "ID", "x", "collection 'BlendDataPalettes' does not accept type 'ID'", 0, 0x362a22addc22cf3fULL, 9, 9},
+  {"newin", "BlendDataPalettes", "Scene", "x", "collection 'BlendDataPalettes' does not accept type 'Scene'", 0, 0x362a22addc22cf3fULL, 9, 9},
   {"set", "1", "note", "text value 0", "", 0, 0x74510f54955ae0d5ULL, 9, 9},
   {"set", "1", "note", "\001bad", "Palette.note: character outside printable ASCII", 0, 0x74510f54955ae0d5ULL, 9, 9},
   {"set", "1", "no_such_property", "1", "Palette has no property 'no_such_property'", 0, 0x74510f54955ae0d5ULL, 9, 9},
@@ -16826,7 +16878,9 @@ static const OpWant kOps1282_2[] = {
   {"rename", "01", "q", "", "bad handle '01'", 0, 0x362a22addc22cf3fULL, 9, 9},
   {"newin", "BlendDataNothing", "Palette", "x", "collection 'BlendDataNothing' does not exist", 0, 0x362a22addc22cf3fULL, 9, 9},
   {"newin", "BlendDataPalettes", "Nope", "x", "unknown type 'Nope'", 0, 0x362a22addc22cf3fULL, 9, 9},
-  {"newin", "BlendDataPalettes", "Screen", "x", "collection 'BlendDataPalettes' does not accept type 'Screen'", 0, 0x362a22addc22cf3fULL, 9, 9},
+  {"newin", "BlendDataPalettes", "MeshVertex", "x", "collection 'BlendDataPalettes' does not accept type 'MeshVertex'", 0, 0x362a22addc22cf3fULL, 9, 9},
+  {"newin", "BlendDataPalettes", "ID", "x", "collection 'BlendDataPalettes' does not accept type 'ID'", 0, 0x362a22addc22cf3fULL, 9, 9},
+  {"newin", "BlendDataPalettes", "Scene", "x", "collection 'BlendDataPalettes' does not accept type 'Scene'", 0, 0x362a22addc22cf3fULL, 9, 9},
   {"set", "1", "note", "text value 0", "", 0, 0x74510f54955ae0d5ULL, 9, 9},
   {"set", "1", "note", "\001bad", "Palette.note: character outside printable ASCII", 0, 0x74510f54955ae0d5ULL, 9, 9},
   {"set", "1", "no_such_property", "1", "Palette has no property 'no_such_property'", 0, 0x74510f54955ae0d5ULL, 9, 9},
@@ -16902,7 +16956,7 @@ static const OpWant kOps1282_2[] = {
   {"unlink", "2", "1", "", "", 0, 0xf165758d39d3a314ULL, 10, 10},
   {"set", "8", "note", "a b=c", "", 0, 0x82c92ce02358ffefULL, 10, 10},
 };
-static const ScenarioWant kScen1282[] = {{kOps1282_0, 109}, {kOps1282_1, 109}, {kOps1282_2, 109}};
+static const ScenarioWant kScen1282[] = {{kOps1282_0, 111}, {kOps1282_1, 111}, {kOps1282_2, 111}};
 static const RowWant kRow1282 = {"D8-BLENDER-CENSUS-1282", "mgr", "BlendDataPalettes", "Palette", "ID", true, "Palette", kProps1282, 2, kProbes1282, 32, "instance Palette\012prop note qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq\012prop columns 32\012end\012", "instance Palette\012prop note \012prop columns 8\012end\012", "instance Palette\012prop columns 64\012end\012", "instance Palette\012prop note \012prop columns 64\012end\012", kBadInst1282, 11, kBadBank1282, 23, kScen1282, 3, ""};
 
 static const PropWant kProps1283[] = {{"note", "text", ""}, {"count", "int", "1000"}, {"start", "float", "1.0000"}, {"end", "float", "200.0000"}, {"emit_from", "enum", "face"}};
@@ -17046,7 +17100,9 @@ static const OpWant kOps1283_0[] = {
   {"rename", "01", "q", "", "bad handle '01'", 0, 0x3dce3f80fe684ae6ULL, 9, 9},
   {"newin", "BlendDataNothing", "ParticleSettings", "x", "collection 'BlendDataNothing' does not exist", 0, 0x3dce3f80fe684ae6ULL, 9, 9},
   {"newin", "BlendDataParticles", "Nope", "x", "unknown type 'Nope'", 0, 0x3dce3f80fe684ae6ULL, 9, 9},
-  {"newin", "BlendDataParticles", "Screen", "x", "collection 'BlendDataParticles' does not accept type 'Screen'", 0, 0x3dce3f80fe684ae6ULL, 9, 9},
+  {"newin", "BlendDataParticles", "MeshVertex", "x", "collection 'BlendDataParticles' does not accept type 'MeshVertex'", 0, 0x3dce3f80fe684ae6ULL, 9, 9},
+  {"newin", "BlendDataParticles", "ID", "x", "collection 'BlendDataParticles' does not accept type 'ID'", 0, 0x3dce3f80fe684ae6ULL, 9, 9},
+  {"newin", "BlendDataParticles", "Scene", "x", "collection 'BlendDataParticles' does not accept type 'Scene'", 0, 0x3dce3f80fe684ae6ULL, 9, 9},
   {"set", "1", "note", "text value 0", "", 0, 0x97fd3146bf9872b4ULL, 9, 9},
   {"set", "1", "note", "\001bad", "ParticleSettings.note: character outside printable ASCII", 0, 0x97fd3146bf9872b4ULL, 9, 9},
   {"set", "1", "no_such_property", "1", "ParticleSettings has no property 'no_such_property'", 0, 0x97fd3146bf9872b4ULL, 9, 9},
@@ -17157,7 +17213,9 @@ static const OpWant kOps1283_1[] = {
   {"rename", "01", "q", "", "bad handle '01'", 0, 0x3dce3f80fe684ae6ULL, 9, 9},
   {"newin", "BlendDataNothing", "ParticleSettings", "x", "collection 'BlendDataNothing' does not exist", 0, 0x3dce3f80fe684ae6ULL, 9, 9},
   {"newin", "BlendDataParticles", "Nope", "x", "unknown type 'Nope'", 0, 0x3dce3f80fe684ae6ULL, 9, 9},
-  {"newin", "BlendDataParticles", "Screen", "x", "collection 'BlendDataParticles' does not accept type 'Screen'", 0, 0x3dce3f80fe684ae6ULL, 9, 9},
+  {"newin", "BlendDataParticles", "MeshVertex", "x", "collection 'BlendDataParticles' does not accept type 'MeshVertex'", 0, 0x3dce3f80fe684ae6ULL, 9, 9},
+  {"newin", "BlendDataParticles", "ID", "x", "collection 'BlendDataParticles' does not accept type 'ID'", 0, 0x3dce3f80fe684ae6ULL, 9, 9},
+  {"newin", "BlendDataParticles", "Scene", "x", "collection 'BlendDataParticles' does not accept type 'Scene'", 0, 0x3dce3f80fe684ae6ULL, 9, 9},
   {"set", "1", "note", "text value 0", "", 0, 0x97fd3146bf9872b4ULL, 9, 9},
   {"set", "1", "note", "\001bad", "ParticleSettings.note: character outside printable ASCII", 0, 0x97fd3146bf9872b4ULL, 9, 9},
   {"set", "1", "no_such_property", "1", "ParticleSettings has no property 'no_such_property'", 0, 0x97fd3146bf9872b4ULL, 9, 9},
@@ -17268,7 +17326,9 @@ static const OpWant kOps1283_2[] = {
   {"rename", "01", "q", "", "bad handle '01'", 0, 0x3dce3f80fe684ae6ULL, 9, 9},
   {"newin", "BlendDataNothing", "ParticleSettings", "x", "collection 'BlendDataNothing' does not exist", 0, 0x3dce3f80fe684ae6ULL, 9, 9},
   {"newin", "BlendDataParticles", "Nope", "x", "unknown type 'Nope'", 0, 0x3dce3f80fe684ae6ULL, 9, 9},
-  {"newin", "BlendDataParticles", "Screen", "x", "collection 'BlendDataParticles' does not accept type 'Screen'", 0, 0x3dce3f80fe684ae6ULL, 9, 9},
+  {"newin", "BlendDataParticles", "MeshVertex", "x", "collection 'BlendDataParticles' does not accept type 'MeshVertex'", 0, 0x3dce3f80fe684ae6ULL, 9, 9},
+  {"newin", "BlendDataParticles", "ID", "x", "collection 'BlendDataParticles' does not accept type 'ID'", 0, 0x3dce3f80fe684ae6ULL, 9, 9},
+  {"newin", "BlendDataParticles", "Scene", "x", "collection 'BlendDataParticles' does not accept type 'Scene'", 0, 0x3dce3f80fe684ae6ULL, 9, 9},
   {"set", "1", "note", "text value 0", "", 0, 0x97fd3146bf9872b4ULL, 9, 9},
   {"set", "1", "note", "\001bad", "ParticleSettings.note: character outside printable ASCII", 0, 0x97fd3146bf9872b4ULL, 9, 9},
   {"set", "1", "no_such_property", "1", "ParticleSettings has no property 'no_such_property'", 0, 0x97fd3146bf9872b4ULL, 9, 9},
@@ -17344,7 +17404,7 @@ static const OpWant kOps1283_2[] = {
   {"newin", "BlendDataParticles", "Nope", "", "unknown type 'Nope'", 0, 0xc5917eff40d0e19fULL, 14, 14},
   {"copy", "4", "", "", "", 19, 0xd1675208b6cd0df8ULL, 15, 15},
 };
-static const ScenarioWant kScen1283[] = {{kOps1283_0, 109}, {kOps1283_1, 109}, {kOps1283_2, 109}};
+static const ScenarioWant kScen1283[] = {{kOps1283_0, 111}, {kOps1283_1, 111}, {kOps1283_2, 111}};
 static const RowWant kRow1283 = {"D8-BLENDER-CENSUS-1283", "mgr", "BlendDataParticles", "ParticleSettings", "ID", true, "ParticleSettings", kProps1283, 5, kProbes1283, 101, "instance ParticleSettings\012prop note qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq\012prop count 5000000\012prop start -1048574.0000\012prop end -1048574.0000\012prop emit_from volume\012end\012", "instance ParticleSettings\012prop note \012prop count 1000\012prop start 1.0000\012prop end 200.0000\012prop emit_from face\012end\012", "instance ParticleSettings\012prop emit_from volume\012end\012", "instance ParticleSettings\012prop note \012prop count 1000\012prop start 1.0000\012prop end 200.0000\012prop emit_from volume\012end\012", kBadInst1283, 11, kBadBank1283, 23, kScen1283, 3, ""};
 
 static const PropWant kProps1284[] = {{"note", "text", ""}, {"frame_start", "int", "1"}, {"frame_end", "int", "250"}, {"frame_step", "int", "1"}, {"use_gravity", "bool", "true"}};
@@ -17464,7 +17524,9 @@ static const OpWant kOps1284_0[] = {
   {"rename", "01", "q", "", "bad handle '01'", 0, 0x5ac5b1c8aee11cfeULL, 9, 9},
   {"newin", "BlendDataNothing", "Scene", "x", "collection 'BlendDataNothing' does not exist", 0, 0x5ac5b1c8aee11cfeULL, 9, 9},
   {"newin", "BlendDataScenes", "Nope", "x", "unknown type 'Nope'", 0, 0x5ac5b1c8aee11cfeULL, 9, 9},
-  {"newin", "BlendDataScenes", "Screen", "x", "collection 'BlendDataScenes' does not accept type 'Screen'", 0, 0x5ac5b1c8aee11cfeULL, 9, 9},
+  {"newin", "BlendDataScenes", "MeshVertex", "x", "collection 'BlendDataScenes' does not accept type 'MeshVertex'", 0, 0x5ac5b1c8aee11cfeULL, 9, 9},
+  {"newin", "BlendDataScenes", "ID", "x", "collection 'BlendDataScenes' does not accept type 'ID'", 0, 0x5ac5b1c8aee11cfeULL, 9, 9},
+  {"newin", "BlendDataScenes", "World", "x", "collection 'BlendDataScenes' does not accept type 'World'", 0, 0x5ac5b1c8aee11cfeULL, 9, 9},
   {"set", "1", "note", "text value 0", "", 0, 0x040c51ad1832a498ULL, 9, 9},
   {"set", "1", "note", "\001bad", "Scene.note: character outside printable ASCII", 0, 0x040c51ad1832a498ULL, 9, 9},
   {"set", "1", "no_such_property", "1", "Scene has no property 'no_such_property'", 0, 0x040c51ad1832a498ULL, 9, 9},
@@ -17575,7 +17637,9 @@ static const OpWant kOps1284_1[] = {
   {"rename", "01", "q", "", "bad handle '01'", 0, 0x5ac5b1c8aee11cfeULL, 9, 9},
   {"newin", "BlendDataNothing", "Scene", "x", "collection 'BlendDataNothing' does not exist", 0, 0x5ac5b1c8aee11cfeULL, 9, 9},
   {"newin", "BlendDataScenes", "Nope", "x", "unknown type 'Nope'", 0, 0x5ac5b1c8aee11cfeULL, 9, 9},
-  {"newin", "BlendDataScenes", "Screen", "x", "collection 'BlendDataScenes' does not accept type 'Screen'", 0, 0x5ac5b1c8aee11cfeULL, 9, 9},
+  {"newin", "BlendDataScenes", "MeshVertex", "x", "collection 'BlendDataScenes' does not accept type 'MeshVertex'", 0, 0x5ac5b1c8aee11cfeULL, 9, 9},
+  {"newin", "BlendDataScenes", "ID", "x", "collection 'BlendDataScenes' does not accept type 'ID'", 0, 0x5ac5b1c8aee11cfeULL, 9, 9},
+  {"newin", "BlendDataScenes", "World", "x", "collection 'BlendDataScenes' does not accept type 'World'", 0, 0x5ac5b1c8aee11cfeULL, 9, 9},
   {"set", "1", "note", "text value 0", "", 0, 0x040c51ad1832a498ULL, 9, 9},
   {"set", "1", "note", "\001bad", "Scene.note: character outside printable ASCII", 0, 0x040c51ad1832a498ULL, 9, 9},
   {"set", "1", "no_such_property", "1", "Scene has no property 'no_such_property'", 0, 0x040c51ad1832a498ULL, 9, 9},
@@ -17686,7 +17750,9 @@ static const OpWant kOps1284_2[] = {
   {"rename", "01", "q", "", "bad handle '01'", 0, 0x5ac5b1c8aee11cfeULL, 9, 9},
   {"newin", "BlendDataNothing", "Scene", "x", "collection 'BlendDataNothing' does not exist", 0, 0x5ac5b1c8aee11cfeULL, 9, 9},
   {"newin", "BlendDataScenes", "Nope", "x", "unknown type 'Nope'", 0, 0x5ac5b1c8aee11cfeULL, 9, 9},
-  {"newin", "BlendDataScenes", "Screen", "x", "collection 'BlendDataScenes' does not accept type 'Screen'", 0, 0x5ac5b1c8aee11cfeULL, 9, 9},
+  {"newin", "BlendDataScenes", "MeshVertex", "x", "collection 'BlendDataScenes' does not accept type 'MeshVertex'", 0, 0x5ac5b1c8aee11cfeULL, 9, 9},
+  {"newin", "BlendDataScenes", "ID", "x", "collection 'BlendDataScenes' does not accept type 'ID'", 0, 0x5ac5b1c8aee11cfeULL, 9, 9},
+  {"newin", "BlendDataScenes", "World", "x", "collection 'BlendDataScenes' does not accept type 'World'", 0, 0x5ac5b1c8aee11cfeULL, 9, 9},
   {"set", "1", "note", "text value 0", "", 0, 0x040c51ad1832a498ULL, 9, 9},
   {"set", "1", "note", "\001bad", "Scene.note: character outside printable ASCII", 0, 0x040c51ad1832a498ULL, 9, 9},
   {"set", "1", "no_such_property", "1", "Scene has no property 'no_such_property'", 0, 0x040c51ad1832a498ULL, 9, 9},
@@ -17762,7 +17828,7 @@ static const OpWant kOps1284_2[] = {
   {"remove", "7", "", "", "", 0, 0x606e690d68fc4b73ULL, 15, 15},
   {"set", "15", "note", "\177", "Scene.note: character outside printable ASCII", 0, 0x606e690d68fc4b73ULL, 15, 15},
 };
-static const ScenarioWant kScen1284[] = {{kOps1284_0, 109}, {kOps1284_1, 109}, {kOps1284_2, 109}};
+static const ScenarioWant kScen1284[] = {{kOps1284_0, 111}, {kOps1284_1, 111}, {kOps1284_2, 111}};
 static const RowWant kRow1284 = {"D8-BLENDER-CENSUS-1284", "mgr", "BlendDataScenes", "Scene", "ID", true, "Scene", kProps1284, 5, kProbes1284, 77, "instance Scene\012prop note qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq\012prop frame_start 524287\012prop frame_end 524287\012prop frame_step 50\012prop use_gravity false\012end\012", "instance Scene\012prop note \012prop frame_start 1\012prop frame_end 250\012prop frame_step 1\012prop use_gravity true\012end\012", "instance Scene\012prop use_gravity false\012end\012", "instance Scene\012prop note \012prop frame_start 1\012prop frame_end 250\012prop frame_step 1\012prop use_gravity false\012end\012", kBadInst1284, 11, kBadBank1284, 23, kScen1284, 3, ""};
 
 static const PropWant kProps1285[] = {{"note", "text", ""}, {"filepath", "text", ""}, {"mono", "bool", "false"}};
@@ -17837,7 +17903,9 @@ static const OpWant kOps1285_0[] = {
   {"rename", "01", "q", "", "bad handle '01'", 0, 0x741f8abf5006aa80ULL, 9, 9},
   {"newin", "BlendDataNothing", "Sound", "x", "collection 'BlendDataNothing' does not exist", 0, 0x741f8abf5006aa80ULL, 9, 9},
   {"newin", "BlendDataSounds", "Nope", "x", "unknown type 'Nope'", 0, 0x741f8abf5006aa80ULL, 9, 9},
-  {"newin", "BlendDataSounds", "Screen", "x", "collection 'BlendDataSounds' does not accept type 'Screen'", 0, 0x741f8abf5006aa80ULL, 9, 9},
+  {"newin", "BlendDataSounds", "MeshVertex", "x", "collection 'BlendDataSounds' does not accept type 'MeshVertex'", 0, 0x741f8abf5006aa80ULL, 9, 9},
+  {"newin", "BlendDataSounds", "ID", "x", "collection 'BlendDataSounds' does not accept type 'ID'", 0, 0x741f8abf5006aa80ULL, 9, 9},
+  {"newin", "BlendDataSounds", "Scene", "x", "collection 'BlendDataSounds' does not accept type 'Scene'", 0, 0x741f8abf5006aa80ULL, 9, 9},
   {"set", "1", "note", "text value 0", "", 0, 0x2c28b307b530331aULL, 9, 9},
   {"set", "1", "note", "\001bad", "Sound.note: character outside printable ASCII", 0, 0x2c28b307b530331aULL, 9, 9},
   {"set", "1", "no_such_property", "1", "Sound has no property 'no_such_property'", 0, 0x2c28b307b530331aULL, 9, 9},
@@ -17948,7 +18016,9 @@ static const OpWant kOps1285_1[] = {
   {"rename", "01", "q", "", "bad handle '01'", 0, 0x741f8abf5006aa80ULL, 9, 9},
   {"newin", "BlendDataNothing", "Sound", "x", "collection 'BlendDataNothing' does not exist", 0, 0x741f8abf5006aa80ULL, 9, 9},
   {"newin", "BlendDataSounds", "Nope", "x", "unknown type 'Nope'", 0, 0x741f8abf5006aa80ULL, 9, 9},
-  {"newin", "BlendDataSounds", "Screen", "x", "collection 'BlendDataSounds' does not accept type 'Screen'", 0, 0x741f8abf5006aa80ULL, 9, 9},
+  {"newin", "BlendDataSounds", "MeshVertex", "x", "collection 'BlendDataSounds' does not accept type 'MeshVertex'", 0, 0x741f8abf5006aa80ULL, 9, 9},
+  {"newin", "BlendDataSounds", "ID", "x", "collection 'BlendDataSounds' does not accept type 'ID'", 0, 0x741f8abf5006aa80ULL, 9, 9},
+  {"newin", "BlendDataSounds", "Scene", "x", "collection 'BlendDataSounds' does not accept type 'Scene'", 0, 0x741f8abf5006aa80ULL, 9, 9},
   {"set", "1", "note", "text value 0", "", 0, 0x2c28b307b530331aULL, 9, 9},
   {"set", "1", "note", "\001bad", "Sound.note: character outside printable ASCII", 0, 0x2c28b307b530331aULL, 9, 9},
   {"set", "1", "no_such_property", "1", "Sound has no property 'no_such_property'", 0, 0x2c28b307b530331aULL, 9, 9},
@@ -18059,7 +18129,9 @@ static const OpWant kOps1285_2[] = {
   {"rename", "01", "q", "", "bad handle '01'", 0, 0x741f8abf5006aa80ULL, 9, 9},
   {"newin", "BlendDataNothing", "Sound", "x", "collection 'BlendDataNothing' does not exist", 0, 0x741f8abf5006aa80ULL, 9, 9},
   {"newin", "BlendDataSounds", "Nope", "x", "unknown type 'Nope'", 0, 0x741f8abf5006aa80ULL, 9, 9},
-  {"newin", "BlendDataSounds", "Screen", "x", "collection 'BlendDataSounds' does not accept type 'Screen'", 0, 0x741f8abf5006aa80ULL, 9, 9},
+  {"newin", "BlendDataSounds", "MeshVertex", "x", "collection 'BlendDataSounds' does not accept type 'MeshVertex'", 0, 0x741f8abf5006aa80ULL, 9, 9},
+  {"newin", "BlendDataSounds", "ID", "x", "collection 'BlendDataSounds' does not accept type 'ID'", 0, 0x741f8abf5006aa80ULL, 9, 9},
+  {"newin", "BlendDataSounds", "Scene", "x", "collection 'BlendDataSounds' does not accept type 'Scene'", 0, 0x741f8abf5006aa80ULL, 9, 9},
   {"set", "1", "note", "text value 0", "", 0, 0x2c28b307b530331aULL, 9, 9},
   {"set", "1", "note", "\001bad", "Sound.note: character outside printable ASCII", 0, 0x2c28b307b530331aULL, 9, 9},
   {"set", "1", "no_such_property", "1", "Sound has no property 'no_such_property'", 0, 0x2c28b307b530331aULL, 9, 9},
@@ -18135,7 +18207,7 @@ static const OpWant kOps1285_2[] = {
   {"link", "8", "15", "", "", 0, 0xfb8265d707be9dbeULL, 12, 12},
   {"fake", "12", "x", "", "fake user flag must be true or false", 0, 0xfb8265d707be9dbeULL, 12, 12},
 };
-static const ScenarioWant kScen1285[] = {{kOps1285_0, 109}, {kOps1285_1, 109}, {kOps1285_2, 109}};
+static const ScenarioWant kScen1285[] = {{kOps1285_0, 111}, {kOps1285_1, 111}, {kOps1285_2, 111}};
 static const RowWant kRow1285 = {"D8-BLENDER-CENSUS-1285", "mgr", "BlendDataSounds", "Sound", "ID", true, "Sound", kProps1285, 3, kProbes1285, 32, "instance Sound\012prop note qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq\012prop filepath qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq\012prop mono false\012end\012", "instance Sound\012prop note \012prop filepath \012prop mono false\012end\012", "instance Sound\012prop mono false\012end\012", "instance Sound\012prop note \012prop filepath \012prop mono false\012end\012", kBadInst1285, 11, kBadBank1285, 23, kScen1285, 3, ""};
 
 static const PropWant kProps1286[] = {{"note", "text", ""}, {"is_module", "bool", "false"}, {"indent", "enum", "tabs"}};
@@ -18206,7 +18278,9 @@ static const OpWant kOps1286_0[] = {
   {"rename", "01", "q", "", "bad handle '01'", 0, 0xa9e13833ba79d91bULL, 9, 9},
   {"newin", "BlendDataNothing", "Text", "x", "collection 'BlendDataNothing' does not exist", 0, 0xa9e13833ba79d91bULL, 9, 9},
   {"newin", "BlendDataTexts", "Nope", "x", "unknown type 'Nope'", 0, 0xa9e13833ba79d91bULL, 9, 9},
-  {"newin", "BlendDataTexts", "Screen", "x", "collection 'BlendDataTexts' does not accept type 'Screen'", 0, 0xa9e13833ba79d91bULL, 9, 9},
+  {"newin", "BlendDataTexts", "MeshVertex", "x", "collection 'BlendDataTexts' does not accept type 'MeshVertex'", 0, 0xa9e13833ba79d91bULL, 9, 9},
+  {"newin", "BlendDataTexts", "ID", "x", "collection 'BlendDataTexts' does not accept type 'ID'", 0, 0xa9e13833ba79d91bULL, 9, 9},
+  {"newin", "BlendDataTexts", "Scene", "x", "collection 'BlendDataTexts' does not accept type 'Scene'", 0, 0xa9e13833ba79d91bULL, 9, 9},
   {"set", "1", "note", "text value 0", "", 0, 0x425d03cb602506c1ULL, 9, 9},
   {"set", "1", "note", "\001bad", "Text.note: character outside printable ASCII", 0, 0x425d03cb602506c1ULL, 9, 9},
   {"set", "1", "no_such_property", "1", "Text has no property 'no_such_property'", 0, 0x425d03cb602506c1ULL, 9, 9},
@@ -18317,7 +18391,9 @@ static const OpWant kOps1286_1[] = {
   {"rename", "01", "q", "", "bad handle '01'", 0, 0xa9e13833ba79d91bULL, 9, 9},
   {"newin", "BlendDataNothing", "Text", "x", "collection 'BlendDataNothing' does not exist", 0, 0xa9e13833ba79d91bULL, 9, 9},
   {"newin", "BlendDataTexts", "Nope", "x", "unknown type 'Nope'", 0, 0xa9e13833ba79d91bULL, 9, 9},
-  {"newin", "BlendDataTexts", "Screen", "x", "collection 'BlendDataTexts' does not accept type 'Screen'", 0, 0xa9e13833ba79d91bULL, 9, 9},
+  {"newin", "BlendDataTexts", "MeshVertex", "x", "collection 'BlendDataTexts' does not accept type 'MeshVertex'", 0, 0xa9e13833ba79d91bULL, 9, 9},
+  {"newin", "BlendDataTexts", "ID", "x", "collection 'BlendDataTexts' does not accept type 'ID'", 0, 0xa9e13833ba79d91bULL, 9, 9},
+  {"newin", "BlendDataTexts", "Scene", "x", "collection 'BlendDataTexts' does not accept type 'Scene'", 0, 0xa9e13833ba79d91bULL, 9, 9},
   {"set", "1", "note", "text value 0", "", 0, 0x425d03cb602506c1ULL, 9, 9},
   {"set", "1", "note", "\001bad", "Text.note: character outside printable ASCII", 0, 0x425d03cb602506c1ULL, 9, 9},
   {"set", "1", "no_such_property", "1", "Text has no property 'no_such_property'", 0, 0x425d03cb602506c1ULL, 9, 9},
@@ -18428,7 +18504,9 @@ static const OpWant kOps1286_2[] = {
   {"rename", "01", "q", "", "bad handle '01'", 0, 0xa9e13833ba79d91bULL, 9, 9},
   {"newin", "BlendDataNothing", "Text", "x", "collection 'BlendDataNothing' does not exist", 0, 0xa9e13833ba79d91bULL, 9, 9},
   {"newin", "BlendDataTexts", "Nope", "x", "unknown type 'Nope'", 0, 0xa9e13833ba79d91bULL, 9, 9},
-  {"newin", "BlendDataTexts", "Screen", "x", "collection 'BlendDataTexts' does not accept type 'Screen'", 0, 0xa9e13833ba79d91bULL, 9, 9},
+  {"newin", "BlendDataTexts", "MeshVertex", "x", "collection 'BlendDataTexts' does not accept type 'MeshVertex'", 0, 0xa9e13833ba79d91bULL, 9, 9},
+  {"newin", "BlendDataTexts", "ID", "x", "collection 'BlendDataTexts' does not accept type 'ID'", 0, 0xa9e13833ba79d91bULL, 9, 9},
+  {"newin", "BlendDataTexts", "Scene", "x", "collection 'BlendDataTexts' does not accept type 'Scene'", 0, 0xa9e13833ba79d91bULL, 9, 9},
   {"set", "1", "note", "text value 0", "", 0, 0x425d03cb602506c1ULL, 9, 9},
   {"set", "1", "note", "\001bad", "Text.note: character outside printable ASCII", 0, 0x425d03cb602506c1ULL, 9, 9},
   {"set", "1", "no_such_property", "1", "Text has no property 'no_such_property'", 0, 0x425d03cb602506c1ULL, 9, 9},
@@ -18504,7 +18582,7 @@ static const OpWant kOps1286_2[] = {
   {"link", "7", "10", "", "", 0, 0xa7cb04ddd142a8c0ULL, 15, 15},
   {"remove", "3", "", "", "datablock 'A.002' is still used by 3 users", 0, 0xa7cb04ddd142a8c0ULL, 15, 15},
 };
-static const ScenarioWant kScen1286[] = {{kOps1286_0, 109}, {kOps1286_1, 109}, {kOps1286_2, 109}};
+static const ScenarioWant kScen1286[] = {{kOps1286_0, 111}, {kOps1286_1, 111}, {kOps1286_2, 111}};
 static const RowWant kRow1286 = {"D8-BLENDER-CENSUS-1286", "mgr", "BlendDataTexts", "Text", "ID", true, "Text", kProps1286, 3, kProbes1286, 28, "instance Text\012prop note qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq\012prop is_module false\012prop indent spaces\012end\012", "instance Text\012prop note \012prop is_module false\012prop indent tabs\012end\012", "instance Text\012prop indent spaces\012end\012", "instance Text\012prop note \012prop is_module false\012prop indent spaces\012end\012", kBadInst1286, 11, kBadBank1286, 23, kScen1286, 3, ""};
 
 static const PropWant kProps1287[] = {{"note", "text", ""}, {"intensity", "float", "1.0000"}, {"contrast", "float", "1.0000"}, {"noise_scale", "float", "0.2500"}};
@@ -18650,7 +18728,9 @@ static const OpWant kOps1287_0[] = {
   {"rename", "01", "q", "", "bad handle '01'", 0, 0x26f46e7683f9b1fdULL, 9, 9},
   {"newin", "BlendDataNothing", "Texture", "x", "collection 'BlendDataNothing' does not exist", 0, 0x26f46e7683f9b1fdULL, 9, 9},
   {"newin", "BlendDataTextures", "Nope", "x", "unknown type 'Nope'", 0, 0x26f46e7683f9b1fdULL, 9, 9},
-  {"newin", "BlendDataTextures", "Screen", "x", "collection 'BlendDataTextures' does not accept type 'Screen'", 0, 0x26f46e7683f9b1fdULL, 9, 9},
+  {"newin", "BlendDataTextures", "MeshVertex", "x", "collection 'BlendDataTextures' does not accept type 'MeshVertex'", 0, 0x26f46e7683f9b1fdULL, 9, 9},
+  {"newin", "BlendDataTextures", "ID", "x", "collection 'BlendDataTextures' does not accept type 'ID'", 0, 0x26f46e7683f9b1fdULL, 9, 9},
+  {"newin", "BlendDataTextures", "Scene", "x", "collection 'BlendDataTextures' does not accept type 'Scene'", 0, 0x26f46e7683f9b1fdULL, 9, 9},
   {"set", "1", "note", "text value 0", "", 0, 0xe16a9b6f5e160f8bULL, 9, 9},
   {"set", "1", "note", "\001bad", "Texture.note: character outside printable ASCII", 0, 0xe16a9b6f5e160f8bULL, 9, 9},
   {"set", "1", "no_such_property", "1", "Texture has no property 'no_such_property'", 0, 0xe16a9b6f5e160f8bULL, 9, 9},
@@ -18761,7 +18841,9 @@ static const OpWant kOps1287_1[] = {
   {"rename", "01", "q", "", "bad handle '01'", 0, 0x26f46e7683f9b1fdULL, 9, 9},
   {"newin", "BlendDataNothing", "Texture", "x", "collection 'BlendDataNothing' does not exist", 0, 0x26f46e7683f9b1fdULL, 9, 9},
   {"newin", "BlendDataTextures", "Nope", "x", "unknown type 'Nope'", 0, 0x26f46e7683f9b1fdULL, 9, 9},
-  {"newin", "BlendDataTextures", "Screen", "x", "collection 'BlendDataTextures' does not accept type 'Screen'", 0, 0x26f46e7683f9b1fdULL, 9, 9},
+  {"newin", "BlendDataTextures", "MeshVertex", "x", "collection 'BlendDataTextures' does not accept type 'MeshVertex'", 0, 0x26f46e7683f9b1fdULL, 9, 9},
+  {"newin", "BlendDataTextures", "ID", "x", "collection 'BlendDataTextures' does not accept type 'ID'", 0, 0x26f46e7683f9b1fdULL, 9, 9},
+  {"newin", "BlendDataTextures", "Scene", "x", "collection 'BlendDataTextures' does not accept type 'Scene'", 0, 0x26f46e7683f9b1fdULL, 9, 9},
   {"set", "1", "note", "text value 0", "", 0, 0xe16a9b6f5e160f8bULL, 9, 9},
   {"set", "1", "note", "\001bad", "Texture.note: character outside printable ASCII", 0, 0xe16a9b6f5e160f8bULL, 9, 9},
   {"set", "1", "no_such_property", "1", "Texture has no property 'no_such_property'", 0, 0xe16a9b6f5e160f8bULL, 9, 9},
@@ -18872,7 +18954,9 @@ static const OpWant kOps1287_2[] = {
   {"rename", "01", "q", "", "bad handle '01'", 0, 0x26f46e7683f9b1fdULL, 9, 9},
   {"newin", "BlendDataNothing", "Texture", "x", "collection 'BlendDataNothing' does not exist", 0, 0x26f46e7683f9b1fdULL, 9, 9},
   {"newin", "BlendDataTextures", "Nope", "x", "unknown type 'Nope'", 0, 0x26f46e7683f9b1fdULL, 9, 9},
-  {"newin", "BlendDataTextures", "Screen", "x", "collection 'BlendDataTextures' does not accept type 'Screen'", 0, 0x26f46e7683f9b1fdULL, 9, 9},
+  {"newin", "BlendDataTextures", "MeshVertex", "x", "collection 'BlendDataTextures' does not accept type 'MeshVertex'", 0, 0x26f46e7683f9b1fdULL, 9, 9},
+  {"newin", "BlendDataTextures", "ID", "x", "collection 'BlendDataTextures' does not accept type 'ID'", 0, 0x26f46e7683f9b1fdULL, 9, 9},
+  {"newin", "BlendDataTextures", "Scene", "x", "collection 'BlendDataTextures' does not accept type 'Scene'", 0, 0x26f46e7683f9b1fdULL, 9, 9},
   {"set", "1", "note", "text value 0", "", 0, 0xe16a9b6f5e160f8bULL, 9, 9},
   {"set", "1", "note", "\001bad", "Texture.note: character outside printable ASCII", 0, 0xe16a9b6f5e160f8bULL, 9, 9},
   {"set", "1", "no_such_property", "1", "Texture has no property 'no_such_property'", 0, 0xe16a9b6f5e160f8bULL, 9, 9},
@@ -18948,7 +19032,7 @@ static const OpWant kOps1287_2[] = {
   {"copy", "9", "", "", "", 16, 0xb17f72d516d44d50ULL, 12, 12},
   {"newin", "BlendDataTextures", "Nope", "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww", "unknown type 'Nope'", 0, 0xb17f72d516d44d50ULL, 12, 12},
 };
-static const ScenarioWant kScen1287[] = {{kOps1287_0, 109}, {kOps1287_1, 109}, {kOps1287_2, 109}};
+static const ScenarioWant kScen1287[] = {{kOps1287_0, 111}, {kOps1287_1, 111}, {kOps1287_2, 111}};
 static const RowWant kRow1287 = {"D8-BLENDER-CENSUS-1287", "mgr", "BlendDataTextures", "Texture", "ID", true, "Texture", kProps1287, 4, kProbes1287, 103, "instance Texture\012prop note qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq\012prop intensity 0.0000\012prop contrast 0.0000\012prop noise_scale 0.0001\012end\012", "instance Texture\012prop note \012prop intensity 1.0000\012prop contrast 1.0000\012prop noise_scale 0.2500\012end\012", "instance Texture\012prop noise_scale 2.0000\012end\012", "instance Texture\012prop note \012prop intensity 1.0000\012prop contrast 1.0000\012prop noise_scale 2.0000\012end\012", kBadInst1287, 11, kBadBank1287, 23, kScen1287, 3, ""};
 
 static const PropWant kProps1288[] = {{"note", "text", ""}, {"start_frame", "int", "0"}, {"velocity_scale", "float", "1.0000"}};
@@ -19053,7 +19137,9 @@ static const OpWant kOps1288_0[] = {
   {"rename", "01", "q", "", "bad handle '01'", 0, 0x1afcc9d89e834d09ULL, 9, 9},
   {"newin", "BlendDataNothing", "Volume", "x", "collection 'BlendDataNothing' does not exist", 0, 0x1afcc9d89e834d09ULL, 9, 9},
   {"newin", "BlendDataVolumes", "Nope", "x", "unknown type 'Nope'", 0, 0x1afcc9d89e834d09ULL, 9, 9},
-  {"newin", "BlendDataVolumes", "Screen", "x", "collection 'BlendDataVolumes' does not accept type 'Screen'", 0, 0x1afcc9d89e834d09ULL, 9, 9},
+  {"newin", "BlendDataVolumes", "MeshVertex", "x", "collection 'BlendDataVolumes' does not accept type 'MeshVertex'", 0, 0x1afcc9d89e834d09ULL, 9, 9},
+  {"newin", "BlendDataVolumes", "ID", "x", "collection 'BlendDataVolumes' does not accept type 'ID'", 0, 0x1afcc9d89e834d09ULL, 9, 9},
+  {"newin", "BlendDataVolumes", "Scene", "x", "collection 'BlendDataVolumes' does not accept type 'Scene'", 0, 0x1afcc9d89e834d09ULL, 9, 9},
   {"set", "1", "note", "text value 0", "", 0, 0x3ea2b9fefcb5565bULL, 9, 9},
   {"set", "1", "note", "\001bad", "Volume.note: character outside printable ASCII", 0, 0x3ea2b9fefcb5565bULL, 9, 9},
   {"set", "1", "no_such_property", "1", "Volume has no property 'no_such_property'", 0, 0x3ea2b9fefcb5565bULL, 9, 9},
@@ -19164,7 +19250,9 @@ static const OpWant kOps1288_1[] = {
   {"rename", "01", "q", "", "bad handle '01'", 0, 0x1afcc9d89e834d09ULL, 9, 9},
   {"newin", "BlendDataNothing", "Volume", "x", "collection 'BlendDataNothing' does not exist", 0, 0x1afcc9d89e834d09ULL, 9, 9},
   {"newin", "BlendDataVolumes", "Nope", "x", "unknown type 'Nope'", 0, 0x1afcc9d89e834d09ULL, 9, 9},
-  {"newin", "BlendDataVolumes", "Screen", "x", "collection 'BlendDataVolumes' does not accept type 'Screen'", 0, 0x1afcc9d89e834d09ULL, 9, 9},
+  {"newin", "BlendDataVolumes", "MeshVertex", "x", "collection 'BlendDataVolumes' does not accept type 'MeshVertex'", 0, 0x1afcc9d89e834d09ULL, 9, 9},
+  {"newin", "BlendDataVolumes", "ID", "x", "collection 'BlendDataVolumes' does not accept type 'ID'", 0, 0x1afcc9d89e834d09ULL, 9, 9},
+  {"newin", "BlendDataVolumes", "Scene", "x", "collection 'BlendDataVolumes' does not accept type 'Scene'", 0, 0x1afcc9d89e834d09ULL, 9, 9},
   {"set", "1", "note", "text value 0", "", 0, 0x3ea2b9fefcb5565bULL, 9, 9},
   {"set", "1", "note", "\001bad", "Volume.note: character outside printable ASCII", 0, 0x3ea2b9fefcb5565bULL, 9, 9},
   {"set", "1", "no_such_property", "1", "Volume has no property 'no_such_property'", 0, 0x3ea2b9fefcb5565bULL, 9, 9},
@@ -19275,7 +19363,9 @@ static const OpWant kOps1288_2[] = {
   {"rename", "01", "q", "", "bad handle '01'", 0, 0x1afcc9d89e834d09ULL, 9, 9},
   {"newin", "BlendDataNothing", "Volume", "x", "collection 'BlendDataNothing' does not exist", 0, 0x1afcc9d89e834d09ULL, 9, 9},
   {"newin", "BlendDataVolumes", "Nope", "x", "unknown type 'Nope'", 0, 0x1afcc9d89e834d09ULL, 9, 9},
-  {"newin", "BlendDataVolumes", "Screen", "x", "collection 'BlendDataVolumes' does not accept type 'Screen'", 0, 0x1afcc9d89e834d09ULL, 9, 9},
+  {"newin", "BlendDataVolumes", "MeshVertex", "x", "collection 'BlendDataVolumes' does not accept type 'MeshVertex'", 0, 0x1afcc9d89e834d09ULL, 9, 9},
+  {"newin", "BlendDataVolumes", "ID", "x", "collection 'BlendDataVolumes' does not accept type 'ID'", 0, 0x1afcc9d89e834d09ULL, 9, 9},
+  {"newin", "BlendDataVolumes", "Scene", "x", "collection 'BlendDataVolumes' does not accept type 'Scene'", 0, 0x1afcc9d89e834d09ULL, 9, 9},
   {"set", "1", "note", "text value 0", "", 0, 0x3ea2b9fefcb5565bULL, 9, 9},
   {"set", "1", "note", "\001bad", "Volume.note: character outside printable ASCII", 0, 0x3ea2b9fefcb5565bULL, 9, 9},
   {"set", "1", "no_such_property", "1", "Volume has no property 'no_such_property'", 0, 0x3ea2b9fefcb5565bULL, 9, 9},
@@ -19351,7 +19441,7 @@ static const OpWant kOps1288_2[] = {
   {"newin", "BlendDataVolumes", "Object", "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww", "collection 'BlendDataVolumes' does not accept type 'Object'", 0, 0x8a69396e3788caaeULL, 12, 12},
   {"reload", "", "", "", "", 0, 0x8a69396e3788caaeULL, 12, 12},
 };
-static const ScenarioWant kScen1288[] = {{kOps1288_0, 109}, {kOps1288_1, 109}, {kOps1288_2, 109}};
+static const ScenarioWant kScen1288[] = {{kOps1288_0, 111}, {kOps1288_1, 111}, {kOps1288_2, 111}};
 static const RowWant kRow1288 = {"D8-BLENDER-CENSUS-1288", "mgr", "BlendDataVolumes", "Volume", "ID", true, "Volume", kProps1288, 3, kProbes1288, 62, "instance Volume\012prop note qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq\012prop start_frame -5\012prop velocity_scale 0.0000\012end\012", "instance Volume\012prop note \012prop start_frame 0\012prop velocity_scale 1.0000\012end\012", "instance Volume\012prop velocity_scale 1000.0000\012end\012", "instance Volume\012prop note \012prop start_frame 0\012prop velocity_scale 1000.0000\012end\012", kBadInst1288, 11, kBadBank1288, 23, kScen1288, 3, ""};
 
 static const PropWant kProps1289[] = {{"note", "text", ""}, {"use_nodes", "bool", "false"}, {"exposure", "float", "0.0000"}, {"mist_start", "float", "5.0000"}};
@@ -19474,7 +19564,9 @@ static const OpWant kOps1289_0[] = {
   {"rename", "01", "q", "", "bad handle '01'", 0, 0xe6987e13a7869a53ULL, 9, 9},
   {"newin", "BlendDataNothing", "World", "x", "collection 'BlendDataNothing' does not exist", 0, 0xe6987e13a7869a53ULL, 9, 9},
   {"newin", "BlendDataWorlds", "Nope", "x", "unknown type 'Nope'", 0, 0xe6987e13a7869a53ULL, 9, 9},
-  {"newin", "BlendDataWorlds", "Screen", "x", "collection 'BlendDataWorlds' does not accept type 'Screen'", 0, 0xe6987e13a7869a53ULL, 9, 9},
+  {"newin", "BlendDataWorlds", "MeshVertex", "x", "collection 'BlendDataWorlds' does not accept type 'MeshVertex'", 0, 0xe6987e13a7869a53ULL, 9, 9},
+  {"newin", "BlendDataWorlds", "ID", "x", "collection 'BlendDataWorlds' does not accept type 'ID'", 0, 0xe6987e13a7869a53ULL, 9, 9},
+  {"newin", "BlendDataWorlds", "Scene", "x", "collection 'BlendDataWorlds' does not accept type 'Scene'", 0, 0xe6987e13a7869a53ULL, 9, 9},
   {"set", "1", "note", "text value 0", "", 0, 0xe13cbb2d4c834455ULL, 9, 9},
   {"set", "1", "note", "\001bad", "World.note: character outside printable ASCII", 0, 0xe13cbb2d4c834455ULL, 9, 9},
   {"set", "1", "no_such_property", "1", "World has no property 'no_such_property'", 0, 0xe13cbb2d4c834455ULL, 9, 9},
@@ -19585,7 +19677,9 @@ static const OpWant kOps1289_1[] = {
   {"rename", "01", "q", "", "bad handle '01'", 0, 0xe6987e13a7869a53ULL, 9, 9},
   {"newin", "BlendDataNothing", "World", "x", "collection 'BlendDataNothing' does not exist", 0, 0xe6987e13a7869a53ULL, 9, 9},
   {"newin", "BlendDataWorlds", "Nope", "x", "unknown type 'Nope'", 0, 0xe6987e13a7869a53ULL, 9, 9},
-  {"newin", "BlendDataWorlds", "Screen", "x", "collection 'BlendDataWorlds' does not accept type 'Screen'", 0, 0xe6987e13a7869a53ULL, 9, 9},
+  {"newin", "BlendDataWorlds", "MeshVertex", "x", "collection 'BlendDataWorlds' does not accept type 'MeshVertex'", 0, 0xe6987e13a7869a53ULL, 9, 9},
+  {"newin", "BlendDataWorlds", "ID", "x", "collection 'BlendDataWorlds' does not accept type 'ID'", 0, 0xe6987e13a7869a53ULL, 9, 9},
+  {"newin", "BlendDataWorlds", "Scene", "x", "collection 'BlendDataWorlds' does not accept type 'Scene'", 0, 0xe6987e13a7869a53ULL, 9, 9},
   {"set", "1", "note", "text value 0", "", 0, 0xe13cbb2d4c834455ULL, 9, 9},
   {"set", "1", "note", "\001bad", "World.note: character outside printable ASCII", 0, 0xe13cbb2d4c834455ULL, 9, 9},
   {"set", "1", "no_such_property", "1", "World has no property 'no_such_property'", 0, 0xe13cbb2d4c834455ULL, 9, 9},
@@ -19696,7 +19790,9 @@ static const OpWant kOps1289_2[] = {
   {"rename", "01", "q", "", "bad handle '01'", 0, 0xe6987e13a7869a53ULL, 9, 9},
   {"newin", "BlendDataNothing", "World", "x", "collection 'BlendDataNothing' does not exist", 0, 0xe6987e13a7869a53ULL, 9, 9},
   {"newin", "BlendDataWorlds", "Nope", "x", "unknown type 'Nope'", 0, 0xe6987e13a7869a53ULL, 9, 9},
-  {"newin", "BlendDataWorlds", "Screen", "x", "collection 'BlendDataWorlds' does not accept type 'Screen'", 0, 0xe6987e13a7869a53ULL, 9, 9},
+  {"newin", "BlendDataWorlds", "MeshVertex", "x", "collection 'BlendDataWorlds' does not accept type 'MeshVertex'", 0, 0xe6987e13a7869a53ULL, 9, 9},
+  {"newin", "BlendDataWorlds", "ID", "x", "collection 'BlendDataWorlds' does not accept type 'ID'", 0, 0xe6987e13a7869a53ULL, 9, 9},
+  {"newin", "BlendDataWorlds", "Scene", "x", "collection 'BlendDataWorlds' does not accept type 'Scene'", 0, 0xe6987e13a7869a53ULL, 9, 9},
   {"set", "1", "note", "text value 0", "", 0, 0xe13cbb2d4c834455ULL, 9, 9},
   {"set", "1", "note", "\001bad", "World.note: character outside printable ASCII", 0, 0xe13cbb2d4c834455ULL, 9, 9},
   {"set", "1", "no_such_property", "1", "World has no property 'no_such_property'", 0, 0xe13cbb2d4c834455ULL, 9, 9},
@@ -19772,7 +19868,7 @@ static const OpWant kOps1289_2[] = {
   {"set", "4", "use_nodes", "1", "World.use_nodes: not a boolean (true or false)", 0, 0xa4f25d099d5c665fULL, 15, 15},
   {"fake", "18", "true", "", "", 0, 0xc7184b28be33ab6aULL, 15, 15},
 };
-static const ScenarioWant kScen1289[] = {{kOps1289_0, 109}, {kOps1289_1, 109}, {kOps1289_2, 109}};
+static const ScenarioWant kScen1289[] = {{kOps1289_0, 111}, {kOps1289_1, 111}, {kOps1289_2, 111}};
 static const RowWant kRow1289 = {"D8-BLENDER-CENSUS-1289", "mgr", "BlendDataWorlds", "World", "ID", true, "World", kProps1289, 4, kProbes1289, 80, "instance World\012prop note qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq\012prop use_nodes false\012prop exposure -10.0000\012prop mist_start 0.0000\012end\012", "instance World\012prop note \012prop use_nodes false\012prop exposure 0.0000\012prop mist_start 5.0000\012end\012", "instance World\012prop mist_start 10000.0000\012end\012", "instance World\012prop note \012prop use_nodes false\012prop exposure 0.0000\012prop mist_start 10000.0000\012end\012", kBadInst1289, 11, kBadBank1289, 23, kScen1289, 3, ""};
 
 static const PropWant kProps1301[] = {{"index", "int", "0"}, {"select", "bool", "false"}, {"hide", "bool", "false"}, {"bevel_weight", "float", "0.0000"}};
