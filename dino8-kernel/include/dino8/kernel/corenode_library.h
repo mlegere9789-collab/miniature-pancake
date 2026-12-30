@@ -182,8 +182,17 @@ inline Result RangeOf(const Args& a) {
 inline Result Rounded(const Args& a) {
   const long long d = Whole(a[1]);
   if (d < 0 || d > 15) return Bad("digits must be from 0 to 15");
-  const double p = std::pow(10.0, static_cast<double>(d));
-  return Finite(std::round(a[0].number * p) / p);
+  // The scaled value is judged on the exact product of the input and the power of ten: the double product and its exact
+  // error (fused multiply-add) together tell whether the true value lies below, on or above the half.
+  double q = 1.0;
+  for (long long i = 0; i < d; ++i) q *= 10.0;
+  const double mag = std::fabs(a[0].number);
+  const double scaled = mag * q;
+  const double error = std::fma(mag, q, -scaled);
+  const double whole = std::floor(scaled);
+  const double above_half = (scaled - whole - 0.5) + error;
+  const double units = whole + (above_half >= 0.0 ? 1.0 : 0.0);
+  return Finite(std::copysign(units / q, a[0].number));
 }
 
 inline Result Replaced(const Args& a) {

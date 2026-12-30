@@ -477,10 +477,10 @@ def tol_for(v):
     return 0.0
 
 
-def add_ok(key, node, args, clause="c2", label=None, mode=-1, tol=None):
+def add_ok(key, node, args, clause="c2", label=None, mode=-1, tol=None, bits=False):
     v = laced(node, args, [m for m, i in MODES.items() if i == mode][0]) if mode >= 0 else run(node, args)
     t = tol if tol is not None else (tol_for(v) if not isinstance(v, (list, dict)) else 1e-12)
-    CASES.append(dict(key=key, clause=clause, label=label or ("%s %s" % (node, jd(args)))[:70], kind="ok", node=node, args=jd(args), expect=jd(v), tol=t, mode=mode))
+    CASES.append(dict(key=key, clause=clause, label=label or ("%s %s" % (node, jd(args)))[:70], kind="okbits" if bits else "ok", node=node, args=jd(args), expect=jd(v), tol=t, mode=mode))
 
 
 def add_err(key, node, args, clause, label=None, mode=-1):
@@ -599,26 +599,34 @@ node("1418", "List.SetUnion", [[1], [1]], "gives the distinct items of the first
      [[[1, 2], [2, 3]], [[1, 1], [1]], [[], []], [[3, 1], [2, 1]], [[[1]], [[1], [2]]], [[1], [True, 1]]])
 node("1419", "List.ShiftIndices", [[1], 1], "moves every item amount places toward the end, wrapping around (negative amounts move toward the start); an empty list stays empty",
      [[[1, 2, 3, 4], 1], [[1, 2, 3, 4], -1], [[1, 2, 3, 4], 4], [[1, 2, 3, 4], 5], [[1, 2, 3, 4], -5], [[1, 2, 3, 4], 0], [[], 3], [[1], 7], [[1, 2, 3, 4], 2], [[1, 2, 3, 4], -2]])
-node("1420", "List.Sort", [[1]], "gives the items in ascending order: numbers by value, strings by their UTF-8 bytes (capitals before lower case), equal items keeping their order; mixed kinds are refused",
+node("1420", "List.Sort", [[1]], "gives the items in ascending order: numbers by value, strings by their UTF-8 bytes (capitals before lower case), equal items keeping their order (checked with 0.0 and -0.0, which compare equal but have different signs); mixed kinds are refused",
      [[[3, 1, 2]], [[2, -1, 2, 0.5]], [["b", "a", "B"]], [["b", "ab", "a", ""]], [[]], [[1]], [["é", "z"]]], "items that are not all numbers or all strings",
      [[[1, "a"]], [[True, False]], [[[1]]], [[None]], [[1, NAN]], [[INF]], [["a", 1]]])
 node("1427", "List.UniqueItems", [[1]], "gives the items without repeats (structural equality), each kept at its first appearance",
      [[[1, 2, 1, 3, 2]], [[]], [[[1], [1], [2]]], [[1, "1", True, 1]], [[None, None]], [[1]], [[{"a": 1}, {"a": 1}]]])
 LST = list(range(10))
 node("1429", "List.Slice", [[1], 0, 1, 1], "gives the items from start up to but not including end, taking every step-th one; a negative start or end counts from the end and both are clamped to the list; start at or past end gives an empty list",
-     [[LST, 2, 5, 1], [LST, 0, 10, 3], [LST, -3, 10, 1], [LST, 0, -2, 1], [LST, 5, 2, 1], [LST, -20, 3, 1], [LST, 2, 100, 4], [LST, 0, 10, 1], [[], 0, 1, 1], [LST, 3, 3, 1], [LST, 9, 10, 5], [LST, 0, 0, 1], [LST, 0, -10, 1], [LST, 0, -11, 1], [LST, -10, 3, 1], [LST, -11, 3, 1]],
+     [[LST, 2, 5, 1], [LST, 0, 10, 3], [LST, -3, 10, 1], [LST, 0, -2, 1], [LST, 5, 2, 1], [LST, -20, 3, 1], [LST, 2, 100, 4], [LST, 0, 10, 1], [[], 0, 1, 1], [LST, 3, 3, 1], [LST, 9, 10, 5], [LST, 0, 0, 1], [LST, 0, -10, 1], [LST, 0, -11, 1], [LST, -10, 3, 1], [LST, -11, 3, 1], [LST, -1, 10, 1], [LST, 0, -1, 1], [LST, -1, -1, 1], [LST, -2, -1, 1], [LST, 8, -1, 1], [LST, -1, 100, 2]],
      "a step below 1", [[LST, 0, 1, 0], [LST, 0, 1, -1]])
 
 add_ok("List.DropItems", "List.DropItems", [[1, 2, 3], 1e15], "c2", "amount 1e15 is a whole number")
 add_ok("List.DropItems", "List.DropItems", [[1, 2, 3], -1e15], "c2", "amount -1e15 is a whole number")
+
+# stability pinned with signed zeros: 0.0 and -0.0 are equal as numbers, so only their order shows whether equal items kept their place;
+# 40 items so that an unstable library sort (which switches from insertion sort above 16 items) is exercised
+ZS = [0.0 if (i * 7 + i // 3) % 3 else -0.0 for i in range(40)]
+ZS[5], ZS[17], ZS[30] = 2.0, -1.0, 1.0
+add_ok("List.Sort", "List.Sort", [ZS], "c2", "40 items with +0 and -0 keep their order", bits=True)
+add_ok("List.Sort", "List.Sort", [[0.0, -0.0, 0.0, -0.0, 0.0]], "c2", "five zeros of both signs keep their order", bits=True)
+add_ok("List.Sort", "List.Sort", [[-0.0, 0.0, -1.0, 0.0, -0.0]], "c2", "zeros of both signs after a smaller item keep their order", bits=True)
 
 # ---- math nodes
 node("1438", "Math.Acos", [0.5], "gives the angle in degrees, from 0 to 180, whose cosine is the input, which must be from -1 to 1",
      [[1], [-1], [0], [0.5], [-0.5], [0.8], [0.9999999], [-0.9999999]], "an input outside -1 to 1", [[1.0000001], [-1.0000001], [2]])
 node("1439", "Math.Asin", [0.5], "gives the angle in degrees, from -90 to 90, whose sine is the input, which must be from -1 to 1",
      [[1], [-1], [0], [0.5], [-0.5], [0.8], [0.9999999], [-0.9999999]], "an input outside -1 to 1", [[1.0000001], [-1.0000001], [-2]])
-node("1440", "Math.Atan", [1], "gives the angle in degrees, strictly between -90 and 90, whose tangent is the input",
-     [[0], [1], [-1], [1e10], [-1e10], [1.7320508075688772], [0.001], [-3.5]])
+node("1440", "Math.Atan", [1], "gives the angle in degrees, from -90 to 90 inclusive, whose tangent is the input (in double arithmetic the ends themselves are reached for inputs of about 1e16 and more)",
+     [[0], [1], [-1], [1e10], [-1e10], [1.7320508075688772], [0.001], [-3.5], [1e15], [-1e15], [1e16], [-1e16], [1e300], [-1e300]])
 node("1441", "Math.Atan2", [1, 1], "gives the direction in degrees, from -180 to 180, of the point (x, y) seen from the origin, measured from the positive x axis (0 for a point on it, 180 for the negative axis, 0 for the origin)",
      [[1, 1], [1, -1], [-1, -1], [-1, 1], [0, 1], [0, -1], [1, 0], [-1, 0], [0, 0], [0, -0.0], [3, 4], [-4, -3]])
 node("1442", "Math.Average", [[1]], "gives the sum of the numbers divided by their count; an empty list or an item that is not a number is refused",
@@ -631,9 +639,10 @@ node("1449", "Math.Log", [1], "gives the natural logarithm of the input, which m
      [[1], [2.718281828459045], [10], [0.5], [1e-300], [1e300], [2]], "an input of 0 or less", [[0], [-1], [-1e-300]])
 node("1450", "Math.Log10", [1], "gives the base ten logarithm of the input, which must be greater than 0",
      [[1], [1000], [0.001], [2], [1e-300], [1e300], [50]], "an input of 0 or less", [[0], [-5], [-1e-300]])
-node("1458", "Math.Round", [1.5, 0], "rounds to the given number of decimal digits (0 to 15), halves going away from zero, judged on the exact value of the input",
-     [[2.5, 0], [-2.5, 0], [2.4, 0], [0.125, 2], [-0.125, 2], [3.14159, 3], [1234.5678, 1], [1234.5678, 0], [0.5, 0], [-0.5, 0], [1.5, 15], [0.4999, 0], [1.25, 1], [1.35, 1], [-1.25, 1], [7, 3], [0.0625, 3]],
-     "a digits input below 0 or above 15", [[1.5, -1], [1.5, 16], [1.5, 100]])
+node("1458", "Math.Round", [1.5, 0], "rounds to the given number of decimal digits (0 to 15), halves going away from zero, judged on the exact value of the input (so 2.675, which is a little below the half, goes to 2.67) as long as the input times ten to the digits stays below 9e15",
+     [[2.675, 2], [-2.675, 2], [1.115, 2], [0.15, 1], [-0.15, 1], [1.005, 2], [0.285, 2], [0.125, 2], [1.25, 1], [-1.25, 1], [2.5, 0], [-2.5, 0], [2.4, 0], [0.125, 2], [-0.125, 2], [3.14159, 3], [1234.5678, 1], [1234.5678, 0], [0.5, 0], [-0.5, 0], [1.5, 15], [0.4999, 0], [1.25, 1], [1.35, 1], [-1.25, 1], [7, 3], [0.0625, 3]],
+     "a digits input below 0 or above 15", [[1.5, -1], [1.5, 16], [1.5, 100]],
+     rest="inputs whose magnitude times ten to the digits reaches 9e15, where the scaled product is no longer exact in double arithmetic; ")
 node("1459", "Math.Sign", [1], "gives 1 for a positive input, -1 for a negative one and 0 for zero", [[5], [-0.001], [0], [-0.0], [1e-300], [-1e300]])
 node("1464", "Math.Clamp", [1, 0, 2], "gives the input limited to the range from low to high: low below it, high above it, the input itself in between; low must not exceed high",
      [[5, 0, 10], [-5, 0, 10], [15, 0, 10], [0, 0, 10], [10, 0, 10], [3, 3, 3], [4, 3, 3], [2, 3, 3], [-1.5, -2, -1], [-3, -2, -1], [0, -2, -1]], "low above high", [[1, 5, 4], [1, 0.0001, 0], [5, 4, 3]])
@@ -686,6 +695,11 @@ for sfx, mode, key, camel, defn in LACING:
         add_ok(key, "String.Concat", a, "c3", "concat laced %s" % jd(a), mode=MODES[mode])
     add_ok(key, "List.Count", [[1, 2, 3]], "c4", "a list input is not laced", mode=MODES[mode])
     add_ok(key, "String.Concat", [], "c4", "no input is not laced", mode=MODES[mode])
+    add_ok(key, "List.Contains", [[[1, 2], [3]], [1, 2]], "c4", "an any input given a list is not laced (Contains)", mode=MODES[mode])
+    add_ok(key, "List.Contains", [[[1, 2], [3]], [4, 5]], "c4", "an any input given a list is not laced (Contains, no match)", mode=MODES[mode])
+    add_ok(key, "List.AddItemToEnd", [[1], [2, 3]], "c4", "an any input given a list stays one item (AddItemToEnd)", mode=MODES[mode])
+    add_ok(key, "List.Equals", [[1, 2], [1, 2]], "c4", "two any inputs given lists are compared as lists (Equals)", mode=MODES[mode])
+    add_ok(key, "List.Equals", [[1, 2], [1, 3]], "c4", "two any inputs given different lists (Equals)", mode=MODES[mode])
     add_err(key, "Math.Atan2", [[1, "x"], [1, 2]], "c5", "an item of the wrong type refuses the call", mode=MODES[mode])
     add_err(key, "Math.Atan2", [[1, 2], "q"], "c5", "a wrong scalar refuses the call", mode=MODES[mode])
     CASES.append(dict(key=key, clause="c5", label="an unknown node is refused laced", kind="err", node="No.Such", args="[[1, 2]]", expect="No.Such: no such node", tol=0.0, mode=MODES[mode]))
@@ -770,8 +784,7 @@ def rows_json(rows, cases):
         if r["kind"] == "node":
             op = "the core node " + r["node"] + " of the Dino 8 value model"
             stmt = "Dino 8 provides the core node %s in its own value model (null, bool, number, string, list, dictionary): declared as %s; it %s; it accepts only the declared input types and refuses the rest with a message naming the input." % (r["node"], describe(r["node"]), r["statement_core"])
-            rest = r["rest"] or ""
-            rest = "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo"
+            rest = (r["rest"] or "") + "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo"
             oracle = "Python's own list, string and math library and the plain set and sequence definitions"
         else:
             op = "the Dino 8 lacing mode " + r["mode"]

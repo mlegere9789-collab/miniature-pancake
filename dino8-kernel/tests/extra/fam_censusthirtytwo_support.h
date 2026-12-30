@@ -208,6 +208,15 @@ inline std::string Show(const cn::Value& v) {
   }
 }
 
+// true when two values have the same shape and every number in them has the same sign bit (so +0 and -0 differ)
+inline bool SameSigns(const cn::Value& a, const cn::Value& b) {
+  if (a.kind != b.kind || a.items.size() != b.items.size()) return false;
+  if (a.kind == cn::Kind::Number) return std::signbit(a.number) == std::signbit(b.number);
+  for (std::size_t i = 0; i < a.items.size(); ++i)
+    if (!SameSigns(a.items[i], b.items[i])) return false;
+  return true;
+}
+
 inline cn::Lacing ModeOf(int m) {
   return m == 0 ? cn::Lacing::Auto : (m == 1 ? cn::Lacing::Shortest : (m == 2 ? cn::Lacing::Longest : cn::Lacing::CrossProduct));
 }
@@ -254,6 +263,7 @@ inline void RunCase(const char* row, const Case& c) {
     return;
   }
   Ck(Near(r.value, want, c.tol), row, label, "value: got " + Show(r.value) + ", want " + c.expect);
+  if (kind == "okbits") Ck(SameSigns(r.value, want), row, label, "signs of zeros: got " + Show(r.value) + ", want " + c.expect);
 }
 
 // runs every case of one node (key) and clause group of the generated table; the group must not be empty

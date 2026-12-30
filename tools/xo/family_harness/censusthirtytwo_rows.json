@@ -774,8 +774,8 @@
   "test": "extra::FamCensusThirtyTwoListSort",
   "program": "revit",
   "op": "the core node List.Sort of the Dino 8 value model",
-  "statement": "Dino 8 provides the core node List.Sort in its own value model (null, bool, number, string, list, dictionary): declared as List.Sort(list:list)->list; it gives the items in ascending order: numbers by value, strings by their UTF-8 bytes (capitals before lower case), equal items keeping their order; mixed kinds are refused; it accepts only the declared input types and refuses the rest with a message naming the input.",
-  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 18 cases in 4 clause groups (c1 1, c2 7, c3 3, c4 7)",
+  "statement": "Dino 8 provides the core node List.Sort in its own value model (null, bool, number, string, list, dictionary): declared as List.Sort(list:list)->list; it gives the items in ascending order: numbers by value, strings by their UTF-8 bytes (capitals before lower case), equal items keeping their order (checked with 0.0 and -0.0, which compare equal but have different signs); mixed kinds are refused; it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 21 cases in 4 clause groups (c1 1, c2 10, c3 3, c4 7)",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
@@ -787,7 +787,7 @@
    },
    {
     "id": "c2",
-    "text": "closed form: it gives the items in ascending order: numbers by value, strings by their UTF-8 bytes (capitals before lower case), equal items keeping their order; mixed kinds are refused"
+    "text": "closed form: it gives the items in ascending order: numbers by value, strings by their UTF-8 bytes (capitals before lower case), equal items keeping their order (checked with 0.0 and -0.0, which compare equal but have different signs); mixed kinds are refused"
    },
    {
     "id": "c3",
@@ -837,7 +837,7 @@
   "program": "revit",
   "op": "the core node List.Slice of the Dino 8 value model",
   "statement": "Dino 8 provides the core node List.Slice in its own value model (null, bool, number, string, list, dictionary): declared as List.Slice(list:list,start:int,end:int,step:int)->list; it gives the items from start up to but not including end, taking every step-th one; a negative start or end counts from the end and both are clamped to the list; start at or past end gives an empty list; it accepts only the declared input types and refuses the rest with a message naming the input.",
-  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 40 cases in 4 clause groups (c1 1, c2 16, c3 21, c4 2)",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 46 cases in 4 clause groups (c1 1, c2 22, c3 21, c4 2)",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
@@ -935,8 +935,8 @@
   "test": "extra::FamCensusThirtyTwoMathAtan",
   "program": "revit",
   "op": "the core node Math.Atan of the Dino 8 value model",
-  "statement": "Dino 8 provides the core node Math.Atan in its own value model (null, bool, number, string, list, dictionary): declared as Math.Atan(number:number)->number; it gives the angle in degrees, strictly between -90 and 90, whose tangent is the input; it accepts only the declared input types and refuses the rest with a message naming the input.",
-  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 15 cases in 3 clause groups (c1 1, c2 8, c3 6)",
+  "statement": "Dino 8 provides the core node Math.Atan in its own value model (null, bool, number, string, list, dictionary): declared as Math.Atan(number:number)->number; it gives the angle in degrees, from -90 to 90 inclusive, whose tangent is the input (in double arithmetic the ends themselves are reached for inputs of about 1e16 and more); it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 21 cases in 3 clause groups (c1 1, c2 14, c3 6)",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
@@ -948,7 +948,7 @@
    },
    {
     "id": "c2",
-    "text": "closed form: it gives the angle in degrees, strictly between -90 and 90, whose tangent is the input"
+    "text": "closed form: it gives the angle in degrees, from -90 to 90 inclusive, whose tangent is the input (in double arithmetic the ends themselves are reached for inputs of about 1e16 and more)"
    },
    {
     "id": "c3",
@@ -1183,8 +1183,8 @@
   "test": "extra::FamCensusThirtyTwoMathRound",
   "program": "revit",
   "op": "the core node Math.Round of the Dino 8 value model",
-  "statement": "Dino 8 provides the core node Math.Round in its own value model (null, bool, number, string, list, dictionary): declared as Math.Round(number:number,digits:int)->number; it rounds to the given number of decimal digits (0 to 15), halves going away from zero, judged on the exact value of the input; it accepts only the declared input types and refuses the rest with a message naming the input.",
-  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 33 cases in 4 clause groups (c1 1, c2 17, c3 12, c4 3)",
+  "statement": "Dino 8 provides the core node Math.Round in its own value model (null, bool, number, string, list, dictionary): declared as Math.Round(number:number,digits:int)->number; it rounds to the given number of decimal digits (0 to 15), halves going away from zero, judged on the exact value of the input (so 2.675, which is a little below the half, goes to 2.67) as long as the input times ten to the digits stays below 9e15; it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 43 cases in 4 clause groups (c1 1, c2 27, c3 12, c4 3)",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
@@ -1196,7 +1196,7 @@
    },
    {
     "id": "c2",
-    "text": "closed form: it rounds to the given number of decimal digits (0 to 15), halves going away from zero, judged on the exact value of the input"
+    "text": "closed form: it rounds to the given number of decimal digits (0 to 15), halves going away from zero, judged on the exact value of the input (so 2.675, which is a little below the half, goes to 2.67) as long as the input times ten to the digits stays below 9e15"
    },
    {
     "id": "c3",
@@ -1207,7 +1207,7 @@
     "text": "refused with the message \"Math.Round: ...\" and no result: a digits input below 0 or above 15; the values on each side of the limit are pinned"
    }
   ],
-  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "rest": "inputs whose magnitude times ten to the digits reaches 9e15, where the scaled product is no longer exact in double arithmetic; equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
   "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoMathRound in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3, c4 all asserted; narrowed to the core node Math.Round of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8639"
  },
  {
@@ -1738,7 +1738,7 @@
   "program": "revit",
   "op": "the Dino 8 lacing mode auto",
   "statement": "Dino 8 provides the node lacing mode auto for its core nodes: list inputs of length 1 repeat their one item; the other lists pair up item by item up to the shortest of them; applied to a node, an input whose declared type is not list or any and that is given a list is laced and the others repeat.",
-  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 41 cases in 5 clause groups (c1 1, c2 16, c3 16, c4 2, c5 6)",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 46 cases in 5 clause groups (c1 1, c2 16, c3 16, c4 7, c5 6)",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
@@ -1775,7 +1775,7 @@
   "program": "revit",
   "op": "the Dino 8 lacing mode shortest",
   "statement": "Dino 8 provides the node lacing mode shortest for its core nodes: the lists pair up item by item up to the shortest list; applied to a node, an input whose declared type is not list or any and that is given a list is laced and the others repeat.",
-  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 41 cases in 5 clause groups (c1 1, c2 16, c3 16, c4 2, c5 6)",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 46 cases in 5 clause groups (c1 1, c2 16, c3 16, c4 7, c5 6)",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
@@ -1812,7 +1812,7 @@
   "program": "revit",
   "op": "the Dino 8 lacing mode longest",
   "statement": "Dino 8 provides the node lacing mode longest for its core nodes: the lists pair up item by item up to the longest list, a shorter list repeating its last item; applied to a node, an input whose declared type is not list or any and that is given a list is laced and the others repeat.",
-  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 41 cases in 5 clause groups (c1 1, c2 16, c3 16, c4 2, c5 6)",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 46 cases in 5 clause groups (c1 1, c2 16, c3 16, c4 7, c5 6)",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
@@ -1849,7 +1849,7 @@
   "program": "revit",
   "op": "the Dino 8 lacing mode cross",
   "statement": "Dino 8 provides the node lacing mode cross for its core nodes: every item of every list is combined with every item of the others, the first list changing slowest, and the results nest once per laced list; applied to a node, an input whose declared type is not list or any and that is given a list is laced and the others repeat.",
-  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 41 cases in 5 clause groups (c1 1, c2 16, c3 16, c4 2, c5 6)",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 46 cases in 5 clause groups (c1 1, c2 16, c3 16, c4 7, c5 6)",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
