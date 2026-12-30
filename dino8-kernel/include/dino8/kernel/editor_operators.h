@@ -128,7 +128,7 @@ inline Status Load(const std::string& text, Document* out) {
       std::string v[13];
       for (int k = 0; k < 13; ++k) {
         const std::string prefix = std::string(keys[k]) + "=";
-        if (w[1 + k].rfind(prefix, 0) != 0) return Fail("bad item field");
+        if (w[1 + k].compare(0, prefix.size(), prefix) != 0) return Fail("bad item field");
         v[k] = w[1 + k].substr(prefix.size());
       }
       Item it;
@@ -164,7 +164,7 @@ inline Status Load(const std::string& text, Document* out) {
     int max_id = 0;
     bool active_found = kv.second.active == 0;
     for (const Item& it : kv.second.items) {
-      if (it.id > max_id) max_id = it.id;
+      max_id = std::max(max_id, it.id);
       if (it.id == kv.second.active) active_found = true;
     }
     if (!active_found) return Fail("active id names no item");

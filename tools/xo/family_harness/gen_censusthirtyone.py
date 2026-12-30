@@ -464,6 +464,8 @@ def case_list(kind, coll, p, rng):
             del a[key]
             add("missing %s" % key, a, mk(s0))
         add("not a number", {"x0": "a", "y0": "1", "x1": "4", "y1": "4"}, mk(s0))
+        add("a number with a leading space", {"x0": " 1", "y0": "1", "x1": "4", "y1": "4"}, mk(s0))
+        add("a number with a trailing space", {"x0": "1 ", "y0": "1", "x1": "4", "y1": "4"}, mk(s0))
         add("infinite corner", {"x0": "1", "y0": "1", "x1": "inf", "y1": "4"}, mk(s0))
         add("not-a-number corner", {"x0": "1", "y0": "1", "x1": "4", "y1": "nan"}, mk(s0))
         add("unknown mode", {"x0": "1", "y0": "1", "x1": "4", "y1": "4", "mode": "ADD"}, mk(s0))
@@ -604,7 +606,7 @@ def case_list(kind, coll, p, rng):
         base = lambda: noisy(rng, 4, "P", [0, 1, 1, 0])
         for v in ("12", "0", "-3.5", "0.125", "1e3"):
             add("to %s" % v, {"to": v}, base())
-        for bad in ("", "x", "nan", "inf", "-inf"):
+        for bad in ("", "x", "nan", "inf", "-inf", " 5", "5 "):
             add("bad value %r" % bad, {"to": bad}, base())
         add("to missing", {}, base())
         add("nothing selected", {"to": "5"}, noisy(rng, 2, "P", [0, 0]))

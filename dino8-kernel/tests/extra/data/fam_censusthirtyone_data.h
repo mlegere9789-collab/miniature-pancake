@@ -11572,6 +11572,44 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
 )DOC",
      "",
      "argument x0 must be a finite number"},
+    {"a number with a leading space", "strips.select_box", {{"x0", " 1"}, {"x1", "4"}, {"y0", "1"}, {"y1", "4"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=10
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
+)DOC",
+     "",
+     "argument x0 must be a finite number"},
+    {"a number with a trailing space", "strips.select_box", {{"x0", "1 "}, {"x1", "4"}, {"y0", "1"}, {"y1", "4"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=10
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
+)DOC",
+     "",
+     "argument x0 must be a finite number"},
     {"infinite corner", "strips.select_box", {{"x0", "1"}, {"x1", "inf"}, {"y0", "1"}, {"y1", "4"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
@@ -12200,6 +12238,44 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
 )DOC",
      "",
      "argument x0 must be a finite number"},
+    {"a number with a leading space", "tracks.select_box", {{"x0", " 1"}, {"x1", "4"}, {"y0", "1"}, {"y1", "4"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection tracks active=0 next=10
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
+)DOC",
+     "",
+     "argument x0 must be a finite number"},
+    {"a number with a trailing space", "tracks.select_box", {{"x0", "1 "}, {"x1", "4"}, {"y0", "1"}, {"y1", "4"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection tracks active=0 next=10
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
+)DOC",
+     "",
+     "argument x0 must be a finite number"},
     {"infinite corner", "tracks.select_box", {{"x0", "1"}, {"x1", "inf"}, {"y0", "1"}, {"y1", "4"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
@@ -12810,6 +12886,44 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      "",
      "argument y1 must be a finite number"},
     {"not a number", "points.select_box", {{"x0", "a"}, {"x1", "4"}, {"y0", "1"}, {"y1", "4"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection points active=0 next=10
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
+)DOC",
+     "",
+     "argument x0 must be a finite number"},
+    {"a number with a leading space", "points.select_box", {{"x0", " 1"}, {"x1", "4"}, {"y0", "1"}, {"y1", "4"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection points active=0 next=10
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
+)DOC",
+     "",
+     "argument x0 must be a finite number"},
+    {"a number with a trailing space", "points.select_box", {{"x0", "1 "}, {"x1", "4"}, {"y0", "1"}, {"y1", "4"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=10
@@ -23273,7 +23387,7 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
 )DOC",
      "",
      "argument to must be a finite number"},
-    {"to missing", "strips.snap", {},
+    {"bad value ' 5'", "strips.snap", {{"to", " 5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=5
@@ -23287,12 +23401,40 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
 )DOC",
      "",
      "argument to must be a finite number"},
+    {"bad value '5 '", "strips.snap", {{"to", "5 "}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=5
+item id=1 name=P1 sel=0 hid=1 lock=0 mute=0 group=1 kind=3 tag=3 x=5 y=6 a=8 b=8
+item id=2 name=P2 sel=1 hid=0 lock=0 mute=0 group=3 kind=4 tag=4 x=3 y=1 a=7 b=1
+item id=3 name=P3 sel=1 hid=1 lock=1 mute=0 group=1 kind=1 tag=1 x=4 y=0 a=20 b=2
+item id=4 name=P4 sel=0 hid=1 lock=0 mute=0 group=0 kind=3 tag=8 x=-2 y=3 a=1 b=4
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
+)DOC",
+     "",
+     "argument to must be a finite number"},
+    {"to missing", "strips.snap", {},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=5
+item id=1 name=P1 sel=0 hid=0 lock=0 mute=0 group=1 kind=4 tag=8 x=6 y=-1 a=7 b=5
+item id=2 name=P2 sel=1 hid=0 lock=1 mute=1 group=1 kind=4 tag=1 x=1 y=0 a=15 b=7
+item id=3 name=P3 sel=1 hid=0 lock=0 mute=0 group=1 kind=3 tag=6 x=1 y=-2 a=7 b=1
+item id=4 name=P4 sel=0 hid=0 lock=0 mute=1 group=2 kind=2 tag=6 x=6 y=-3 a=17 b=9
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
+)DOC",
+     "",
+     "argument to must be a finite number"},
     {"nothing selected", "strips.snap", {{"to", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=3
-item id=1 name=P1 sel=0 hid=1 lock=0 mute=0 group=1 kind=3 tag=3 x=5 y=6 a=8 b=8
-item id=2 name=P2 sel=0 hid=0 lock=0 mute=0 group=3 kind=4 tag=4 x=3 y=1 a=7 b=1
+item id=1 name=P1 sel=0 hid=0 lock=1 mute=0 group=0 kind=3 tag=4 x=2 y=6 a=9 b=1
+item id=2 name=P2 sel=0 hid=0 lock=1 mute=1 group=1 kind=4 tag=8 x=3 y=-1 a=16 b=6
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
