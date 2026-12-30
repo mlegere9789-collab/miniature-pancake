@@ -286,6 +286,8 @@ for name, sp in (("box0", 0), ("box1", 1)):
     add(QK, name, "infinite bound refused", "c3", sc, [sp, 0, INF, 0, 1, 0])
     add(QK, name, "not a number in y refused", "c3", sc, [sp, 0, 4, 0, NAN, 0])
     add(QK, name, "mode 3 refused", "c3", sc, [sp, 0, 4, 0, 1, 3])
+    add(QK, name, "mode 3 refused on an empty list", "c3", K_EMPTY, [sp, 0, 4, 0, 1, 3])
+    add(QK, name, "not a number in y low refused", "c3", sc, [sp, 0, 4, NAN, 1, 0])
     add(QK, name, "mode -1 refused", "c3", sc, [sp, 0, 4, 0, 1, -1])
     add(QK, name, "space 2 refused", "c3", sc, [2, 0, 4, 0, 1, 0])
 # the two spaces differ: dope rows use the curve index, graph rows the value
@@ -323,6 +325,7 @@ for name, sp in (("circle0", 0), ("circle1", 1)):
     add(QK, name, "infinite centre refused", "c3", sc, [sp, INF, 0, 1, 0])
     add(QK, name, "not a number centre y refused", "c3", sc, [sp, 0, NAN, 1, 0])
     add(QK, name, "mode 3 refused", "c3", sc, [sp, 0, 0, 1, 3])
+    add(QK, name, "mode 3 refused on an empty list", "c3", K_EMPTY, [sp, 0, 0, 1, 3])
     add(QK, name, "space 2 refused", "c3", sc, [2, 0, 0, 1, 0])
 
 SQ = [0, 0, 4, 0, 4, 4, 0, 4]
@@ -349,6 +352,7 @@ for name, sp in (("lasso0", 0), ("lasso1", 1)):
     add(QK, name, "odd coordinate count refused", "c3", sc, [sp, 0, 0, 0, 1, 1, 0, 2, 1])
     add(QK, name, "not a number refused", "c3", sc, [sp, 0, 0, 0, NAN, 1, 1, 0, 2])
     add(QK, name, "mode 3 refused", "c3", sc, [sp, 3] + SQ)
+    add(QK, name, "mode 3 refused on an empty list", "c3", K_EMPTY, [sp, 3] + SQ)
     add(QK, name, "space 2 refused", "c3", sc, [2, 0] + SQ)
 
 for name, base in (("leftright", K_LR),):
@@ -369,6 +373,8 @@ for name, base in (("leftright", K_LR),):
     add(QK, name, "not a number frame refused", "c3", base, [NAN, 0, 0])
     add(QK, name, "side 2 refused", "c3", base, [3, 2, 0])
     add(QK, name, "mode 3 refused", "c3", base, [3, 0, 3])
+    add(QK, name, "mode 3 refused on an empty list", "c3", K_EMPTY, [3, 0, 3])
+    add(QK, name, "mode -1 refused", "c3", base, [3, 0, -1])
 
 for name in ("column",):
     add(QK, name, "frames of the selected keys", "c1", K_COL, [0, 0])
