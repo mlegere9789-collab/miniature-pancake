@@ -70,6 +70,8 @@ D8_EXTRA_TEST(FamCensus28SnapUnits) {
   fam_census28::CheckUnits("D8-AUTOCAD-SNAP-0033", fam_census28::k_snap, "c5");
   // clause: D8-AUTOCAD-SNAP-0033 c6
   fam_census28::CheckUnits("D8-AUTOCAD-SNAP-0033", fam_census28::k_snap, "c6");
+  // clause: D8-AUTOCAD-SNAP-0033 c7
+  fam_census28::CheckUnitSetters("D8-AUTOCAD-SNAP-0033", fam_census28::k_usetters, "c7");
 }
 
 D8_EXTRA_TEST(FamCensus28AlignPairs) {

@@ -229,6 +229,11 @@ class M:
     def __mul__(s, k):
         return M(k * s.A, k * s.sx, k * s.sy, k * s.sxx, k * s.syy, k * s.sxy)
 
+    def rot(s, phi):  # turned about the origin by phi
+        c, sn = math.cos(phi), math.sin(phi)
+        return M(s.A, c * s.sx - sn * s.sy, sn * s.sx + c * s.sy, c * c * s.sxx - 2 * c * sn * s.sxy + sn * sn * s.syy,
+                 sn * sn * s.sxx + 2 * c * sn * s.sxy + c * c * s.syy, c * sn * s.sxx + (c * c - sn * sn) * s.sxy - c * sn * s.syy)
+
     def at(s, x0, y0):  # the piece, built about the origin, moved by (x0, y0)
         return M(s.A, s.sx + x0 * s.A, s.sy + y0 * s.A, s.sxx + 2 * x0 * s.sx + x0 * x0 * s.A, s.syy + 2 * y0 * s.sy + y0 * y0 * s.A,
                  s.sxy + x0 * s.sy + y0 * s.sx + x0 * y0 * s.A)
@@ -253,7 +258,7 @@ def sector_right(r, alpha):  # the sector from -alpha to +alpha about the +X axi
     return M(r * r * alpha, 2 * r ** 3 * sa / 3, 0, r ** 4 / 4 * (alpha + sa * ca), r ** 4 / 4 * (alpha - sa * ca), 0)
 
 
-def segment_loops(r, alpha, x0, y0, clockwise):
+def segment_loops(r, alpha, x0, y0, clockwise, phi=0.0):
     """the circular segment cut by the chord between the angles -alpha and +alpha, moved by (x0, y0): (loop, moments, perimeter)"""
     sa, ca = math.sin(alpha), math.cos(alpha)
     P, Q = (r * ca + x0, -r * sa + y0), (r * ca + x0, r * sa + y0)
@@ -262,7 +267,9 @@ def segment_loops(r, alpha, x0, y0, clockwise):
     O = (0.0, 0.0)
     m = (sector_right(r, alpha) - tri(O, (r * ca, -r * sa), (r * ca, r * sa)) * sgn).at(x0, y0)
     loop = [(Q[0], Q[1], -b), (P[0], P[1], 0)] if clockwise else [(P[0], P[1], b), (Q[0], Q[1], 0)]
-    return loop, m, 2 * r * sa + 2 * r * alpha
+    cp, sp = math.cos(phi), math.sin(phi)  # then the whole shape is turned about the origin by phi
+    loop = [(cp * x - sp * y, sp * x + cp * y, bb) for (x, y, bb) in loop]
+    return loop, m.rot(phi), 2 * r * sa + 2 * r * alpha
 
 
 def tri(p, q, r):
@@ -318,12 +325,17 @@ mass("c3", "D shape about its centroid", [[(0, 0, 0), (2, 0, 1), (2, 2, 0), (0, 
 mass("c1", "a unit square (sides of length 1 are not skipped)", [RECT(0, 0, 1, 1)], rect(0, 0, 1, 1), 4)
 mass("c1", "a small square of area 0.25 given counter-clockwise keeps its positive area", [RECT(2, 2, 2.5, 2.5)], rect(2, 2, 2.5, 2.5), 2)
 mass("c1", "a repeated vertex adds nothing", [[(0, 0, 0), (2, 0, 0), (2, 0, 0), (2, 2, 0), (0, 2, 0)]], rect(0, 0, 2, 2), 8)
-for (lab, r_, al, x0_, y0_, cw) in [("minor segment of a circle r 3 (half angle 30 degrees) at (2,1)", 3, math.radians(30), 2, 1, False),
-                                     ("major segment of a circle r 2 (half angle 120 degrees) at (-1,2)", 2, math.radians(120), -1, 2, False),
-                                     ("semicircle segment r 2 (half angle 90 degrees)", 2, math.radians(90), 0, 0, False),
-                                     ("clockwise minor segment r 4 (half angle 60 degrees) at (1,-2)", 4, math.radians(60), 1, -2, True),
-                                     ("clockwise major segment r 1.5 (half angle 150 degrees)", 1.5, math.radians(150), 0, 0, True)]:
-    lp, mm, pp = segment_loops(r_, al, x0_, y0_, cw)
+for (lab, r_, al, x0_, y0_, cw, ph) in [("minor segment of a circle r 3 (half angle 30 degrees) at (2,1)", 3, math.radians(30), 2, 1, False, 0.0),
+                                         ("major segment of a circle r 2 (half angle 120 degrees) at (-1,2)", 2, math.radians(120), -1, 2, False, 0.0),
+                                         ("semicircle segment r 2 (half angle 90 degrees)", 2, math.radians(90), 0, 0, False, 0.0),
+                                         ("clockwise minor segment r 4 (half angle 60 degrees) at (1,-2)", 4, math.radians(60), 1, -2, True, 0.0),
+                                         ("clockwise major segment r 1.5 (half angle 150 degrees)", 1.5, math.radians(150), 0, 0, True, 0.0),
+                                         ("minor segment r 3 (half angle 30 degrees) turned 35 degrees about the origin", 3, math.radians(30), 2, 1, False, math.radians(35)),
+                                         ("major segment r 2 (half angle 120 degrees) turned 140 degrees", 2, math.radians(120), -1, 2, False, math.radians(140)),
+                                         ("clockwise minor segment r 4 turned -70 degrees", 4, math.radians(60), 1, -2, True, math.radians(-70)),
+                                         ("clockwise major segment r 1.5 turned 215 degrees", 1.5, math.radians(150), 3, 1, True, math.radians(215)),
+                                         ("semicircle r 2 turned 100 degrees", 2, math.radians(90), 1, 1, False, math.radians(100))]:
+    lp, mm, pp = segment_loops(r_, al, x0_, y0_, cw, ph)
     mass("c7", lab, [lp], mm, pp)
 mass("c6", "rectangle given clockwise: every property equals the counter-clockwise one", [list(reversed(RECT(1, 2, 5, 5)))], rect(1, 2, 5, 5), 14)
 mass("c6", "triangle given clockwise", [[(1, 1, 0), (3, 6, 0), (7, 2, 0)]], tri((1, 1), (7, 2), (3, 6)), math.hypot(6, 1) + math.hypot(4, 4) + math.hypot(2, 5))
@@ -338,6 +350,7 @@ mass_refused("c5", "a loop of two straight vertices has no area", [[(0, 0, 0), (
 mass_refused("c5", "collinear vertices have no area", [[(0, 0, 0), (1, 1, 0), (2, 2, 0)]])
 mass_refused("c5", "a hole larger than the outer loop is refused", [RECT(0, 0, 2, 2), RECT(-5, -5, 5, 5)])
 mass_refused("c5", "a hole equal to the outer loop leaves no area", [RECT(0, 0, 2, 2), RECT(0, 0, 2, 2)])
+mass_refused("c5", "a collinear hole is refused", [RECT(0, 0, 4, 4), [(1, 1, 0), (2, 2, 0), (3, 3, 0)]])
 mass_refused("c5", "a hole of one vertex is refused", [RECT(0, 0, 4, 4), [(1, 1, 0)]])
 mass_refused("c5", "a hole with a vertex that is not a number is refused", [RECT(0, 0, 4, 4), [(1, 1, 0), (2, float("nan"), 0), (3, 3, 0)]])
 mass_refused("c5", "a hole with an infinite bulge is refused", [RECT(0, 0, 4, 4), [(1, 1, float("inf")), (3, 1, 0), (3, 3, 0)]])
@@ -504,6 +517,19 @@ bulge("c3", "clockwise 90 degrees: negative bulge, counter-clockwise start and e
 bulge("c3", "clockwise 150 degrees", (3, -1), (5, 4), -150)
 bulge("c3", "clockwise half circle", (0, 0), (0, 8), -180)
 bulge("c3", "clockwise 300 degrees", (2, 2), (-1, 0), -300)
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------
+# 6b. the unit settings: a = [which setter, value]; want = [accepted]. 0 LUNITS 1..5, 1 LUPREC 0..8, 2 AUNITS 0..4, 3 AUPREC 0..8, 4 ANGDIR 0..1, 5 UNITMODE 0..1, 6 ANGBASE any finite number
+for which, lo, hi in [(0, 1, 5), (1, 0, 8), (2, 0, 4), (3, 0, 8), (4, 0, 1), (5, 0, 1)]:
+    name = ["LUNITS", "LUPREC", "AUNITS", "AUPREC", "ANGDIR", "UNITMODE"][which]
+    for v in [lo - 1, lo, lo + 1 if hi > lo else lo, hi - 1 if hi > lo else hi, hi, hi + 1]:
+        add("usetters", "c7", "%s set to %d" % (name, v), [which, v], [1 if lo <= v <= hi else 0], 0.0)
+add("usetters", "c7", "ANGBASE 0 accepted", [6, 0.0], [1], 0.0)
+add("usetters", "c7", "ANGBASE 1.5 accepted", [6, 1.5], [1], 0.0)
+add("usetters", "c7", "ANGBASE not a number refused", [6, float("nan")], [0], 0.0)
+add("usetters", "c7", "ANGBASE infinite refused", [6, float("inf")], [0], 0.0)
+add("usetters", "c7", "ANGBASE minus infinite refused", [6, float("-inf")], [0], 0.0)
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -678,6 +704,62 @@ uang("snap", "c5", "angle base 90: 90 reads as 0", 90.0, 0, 1, 0, 0, 90.0)
 uang("snap", "c5", "angle base 90 clockwise: 180 reads as 270", 180.0, 0, 1, 1, 0, 90.0)
 uang("snap", "c5", "angle base 30: 10 degrees wraps to 340", 10.0, 0, 1, 0, 0, 30.0)
 uang("snap", "c5", "angle base 45, degrees minutes seconds", 100.5, 1, 4, 0, 0, 45.0)
+ulen("snap", "c1", "engineering 100.25 at 2: more than one foot", 100.25, 3, 2)
+ulen("snap", "c1", "engineering 500.5 at 1", 500.5, 3, 1)
+ulen("snap", "c1", "engineering 1.234 at 2 rounds the inches to the digits", 1.234, 3, 2)
+ulen("snap", "c1", "engineering 5.678 at 1", 5.678, 3, 1)
+ulen("snap", "c1", "engineering zero", 0.0, 3, 2)
+ulen("snap", "c1", "architectural 200.4375 at 1/16: many feet", 200.4375, 4, 4)
+ulen("snap", "c1", "architectural zero", 0.0, 4, 3)
+ulen("snap", "c1", "architectural 13.3 at 1/8 rounds to the step", 13.3, 4, 3)
+ulen("snap", "c1", "fractional 2.7 at 1/8 rounds to the step", 2.7, 5, 3)
+ulen("snap", "c1", "fractional 0.3 at 1/16", 0.3, 5, 4)
+ulen("snap", "c1", "fractional -1.1 at 1/4", -1.1, 5, 2)
+ulen("snap", "c1", "fractional zero", 0.0, 5, 3)
+ulen("snap", "c1", "scientific zero", 0.0, 1, 2)
+ulen("snap", "c1", "scientific negative", -1234.5678, 1, 3)
+uang("snap", "c3", "degrees minutes seconds 12.5 at precision 1 shows minutes", 12.5, 1, 1)
+uang("snap", "c3", "degrees minutes seconds 12.5 at precision 3 shows whole seconds", 12.5, 1, 3)
+uang("snap", "c3", "degrees minutes seconds 12.3456 at precision 5 shows one decimal of a second", 12.3456, 1, 5)
+uang("snap", "c3", "degrees minutes seconds 12.3456 at precision 8 shows four decimals", 12.3456, 1, 8)
+uang("snap", "c3", "degrees minutes seconds 100.5 at precision 6", 100.5, 1, 6)
+uang("snap", "c3", "degrees minutes seconds 359.5 at precision 5", 359.5, 1, 5)
+uang("snap", "c3", "degrees minutes seconds 100.25 at precision 4", 100.25, 1, 4)
+uang("snap", "c3", "decimal 359.999 at precision 1 rounds up to a full turn and shows zero", 359.999, 0, 1)
+uang("snap", "c3", "decimal 400 degrees wraps to 40", 400.0, 0, 1)
+uang("snap", "c3", "decimal 720.5 degrees wraps to 0.5", 720.5, 0, 1)
+uang("snap", "c3", "decimal -400 degrees wraps to 320", -400.0, 0, 1)
+uang("snap", "c3", "radians zero", 0.0, 3, 3)
+uang("snap", "c3", "radians 400 degrees wraps", 400.0, 3, 3)
+uang("snap", "c3", "grads zero", 0.0, 2, 2)
+uang("snap", "c3", "grads 400 degrees wraps", 400.0, 2, 2)
+uang("snap", "c3", "degrees minutes seconds 400 degrees wraps", 400.0, 1, 2)
+uang("snap", "c3", "grads 359.9999 degrees at precision 1 rounds to a full circle and shows zero", 359.9999, 2, 1)
+uang("snap", "c5", "clockwise direction of zero shows no negative zero", 0.0, 0, 1, 1)
+uang("snap", "c5", "clockwise direction of zero in radians", 0.0, 3, 2, 1)
+uang("snap", "c4", "surveyor: 89.5 degrees is N 0.5 E", 89.5, 4, 3)
+uang("snap", "c4", "surveyor: 90.5 degrees is N 0.5 W", 90.5, 4, 3)
+uang("snap", "c4", "surveyor: 179.5 degrees is N 89.5 W", 179.5, 4, 3)
+uang("snap", "c4", "surveyor: 180.5 degrees is S 89.5 W", 180.5, 4, 3)
+uang("snap", "c4", "surveyor: 269.5 degrees is S 0.5 W", 269.5, 4, 3)
+uang("snap", "c4", "surveyor: 270.5 degrees is S 0.5 E", 270.5, 4, 3)
+uang("snap", "c4", "surveyor: 10 degrees is N 80 E", 10.0, 4, 0)
+uang("snap", "c4", "surveyor: 100 degrees is N 10 W", 100.0, 4, 0)
+uang("snap", "c4", "surveyor: 200 degrees is S 70 W", 200.0, 4, 0)
+uang("snap", "c4", "surveyor: 300 degrees is S 30 E", 300.0, 4, 0)
+uang("snap", "c4", "surveyor: 5e-10 degrees counts as east", 5e-10, 4, 0)
+uang("snap", "c4", "surveyor: 2e-9 degrees is not east", 2e-9, 4, 0)
+uang("snap", "c4", "surveyor: 360 minus 5e-10 degrees counts as east", 360 - 5e-10, 4, 0)
+uang("snap", "c4", "surveyor: 360 minus 2e-9 degrees is not east", 360 - 2e-9, 4, 0)
+uang("snap", "c4", "surveyor: 90 plus 5e-10 counts as north", 90 + 5e-10, 4, 0)
+uang("snap", "c4", "surveyor: 90 plus 2e-9 is not north", 90 + 2e-9, 4, 0)
+uang("snap", "c4", "surveyor: 90 minus 2e-9 is not north", 90 - 2e-9, 4, 0)
+uang("snap", "c4", "surveyor: 90 plus 5e-7 is not north", 90 + 5e-7, 4, 0)
+uang("snap", "c4", "surveyor: 180 plus 5e-10 counts as west", 180 + 5e-10, 4, 0)
+uang("snap", "c4", "surveyor: 180 minus 2e-9 is not west", 180 - 2e-9, 4, 0)
+uang("snap", "c4", "surveyor: 270 minus 5e-10 counts as south", 270 - 5e-10, 4, 0)
+uang("snap", "c4", "surveyor: 270 plus 2e-9 is not south", 270 + 2e-9, 4, 0)
+uang("snap", "c4", "surveyor: 270 minus 2e-9 is not south", 270 - 2e-9, 4, 0)
 ulen("snap", "c6", "precision 8 decimal", 2.5, 2, 8)
 ulen("snap", "c6", "precision 0 scientific", 12345.0, 1, 0)
 ulen("snap", "c6", "precision 6 architectural", 0.015625, 4, 6)
@@ -730,7 +812,8 @@ ROWS = [
                   ("c3", "decimal degrees, degrees-minutes-seconds, grads and radians, with wrap into 0 to 360 degrees"),
                   ("c4", "surveyor's bearings: the four quadrants, the four axes, minutes and the input style"),
                   ("c5", "clockwise direction and a base angle shift the displayed value"),
-                  ("c6", "precision extremes 0 and 8 and the matching steps")],
+                  ("c6", "precision extremes 0 and 8 and the matching steps"),
+                  ("c7", "the unit settings are range checked: LUNITS 1 to 5, LUPREC 0 to 8, AUNITS 0 to 4, AUPREC 0 to 8, ANGDIR and UNITMODE 0 or 1, ANGBASE a finite number; a refused value leaves the setting as it was")],
          rest="the insertion scale of the drawing, the unit-system choice and the units dialog", tol="the displayed text equals exactly"),
     dict(id="D8-AUTOCAD-MODIFY-0018", split="D8-AUTOCAD-SPLITB-8107", test="FamCensus28AlignPairs", check="CheckAlign", table="align", op="the ALIGN transform of AlignObjects",
          statement="Aligning with one pair of points moves the source point onto the destination point; with two pairs it also turns the source edge so it lies along the destination edge (the points on the source edge land on the destination edge, at their distance from the first point unless scaling is chosen, in which case at distances multiplied by the destination edge length over the source edge length); with three pairs it turns the source plane onto the destination plane so that all three source points land on their destinations (a rigid motion); scaling is offered with two pairs only; none or more than three pairs, differing counts, coincident points of an edge and three collinear points are refused.",
@@ -820,6 +903,8 @@ def emit_tests():
                     continue
                 lo, hi = {"c1": (0, 5), "c2": (5, 10), "c3": (10, 18), "c4": (0, 18), "c5": (0, 1), "c6": (0, 18), "c7": (0, 18)}[cid]
                 out.append('  fam_census28::CheckMass("%s", fam_census28::k_mass, "%s", %d, %d);' % (r["id"], cid, lo, hi))
+            elif r["check"] == "CheckUnits" and cid == "c7":
+                out.append('  fam_census28::CheckUnitSetters("%s", fam_census28::k_usetters, "%s");' % (r["id"], cid))
             else:
                 out.append('  fam_census28::%s("%s", fam_census28::k_%s, "%s");' % (r["check"], r["id"], tabs[0], cid))
         out.append("}")

@@ -313,4 +313,32 @@ inline int CheckUnits(const char* row, const std::vector<UnitCase>& cases, const
   return Count(row, group, n);
 }
 
+// The unit setters. a = [which, value]; want = [accepted]. A refused value leaves the setting as it was, an accepted one is stored.
+inline int CheckUnitSetters(const char* row, const std::vector<NumCase>& cases, const char* group) {
+  int n = 0;
+  for (const NumCase& c : cases) {
+    if (std::string(c.clause) != group) continue;
+    ++n;
+    c2d::DrawingUnits u;
+    const c2d::DrawingUnits before = u;
+    const int which = static_cast<int>(c.a[0]);
+    const int v = static_cast<int>(c.a[1]);
+    bool ok = false;
+    double stored = 0, kept = 0;
+    switch (which) {
+      case 0: ok = c2d::SetLunits(u, v); stored = u.lunits; kept = before.lunits; break;
+      case 1: ok = c2d::SetLuprec(u, v); stored = u.luprec; kept = before.luprec; break;
+      case 2: ok = c2d::SetAunits(u, v); stored = u.aunits; kept = before.aunits; break;
+      case 3: ok = c2d::SetAuprec(u, v); stored = u.auprec; kept = before.auprec; break;
+      case 4: ok = c2d::SetAngdir(u, v); stored = u.angdir; kept = before.angdir; break;
+      case 5: ok = c2d::SetUnitmode(u, v); stored = u.unitmode; kept = before.unitmode; break;
+      default: ok = c2d::SetAngbase(u, c.a[1]); stored = u.angbase; kept = before.angbase; break;
+    }
+    Ck(ok == (c.want[0] != 0.0), row, c.label, std::string("acceptance: got ") + (ok ? "accepted" : "refused"));
+    const double given = which == 6 ? c.a[1] : static_cast<double>(v);
+    Ck(ok ? stored == given : stored == kept, row, c.label, ok ? "an accepted value is stored" : "a refused value leaves the setting unchanged");
+  }
+  return Count(row, group, n);
+}
+
 }  // namespace fam_census28

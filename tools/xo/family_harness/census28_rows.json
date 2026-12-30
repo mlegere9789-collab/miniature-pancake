@@ -167,7 +167,7 @@
   "program": "autocad",
   "op": "the drawing units display of FormatLength and FormatAngle",
   "statement": "The drawing units set the display of lengths (scientific, decimal, engineering = feet and decimal inches, architectural = feet, inches and a fraction, fractional = units and a fraction) with a precision 0 to 8 (fractions in steps of 1/2^precision), and of angles (decimal degrees, degrees-minutes-seconds, grads, radians, surveyor's bearings) with a precision, a clockwise or counter-clockwise direction and a base direction for zero; the input style writes engineering, architectural and fractional values without spaces and with a hyphen before the fraction, and surveyor's bearings without spaces.",
-  "corpus": "fam_census28_tests.cpp with data/fam_census28_data.h (gen_census28.py): 46 cases in 6 clause groups (c1 14, c2 4, c3 7, c4 10, c5 5, c6 6); expected values from closed forms and exact arithmetic in Python",
+  "corpus": "fam_census28_tests.cpp with data/fam_census28_data.h (gen_census28.py): 102 cases in 6 clause groups (c1 28, c2 4, c3 24, c4 33, c5 7, c6 6); expected values from closed forms and exact arithmetic in Python",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "the displayed text equals exactly"
@@ -196,10 +196,14 @@
    {
     "id": "c6",
     "text": "precision extremes 0 and 8 and the matching steps"
+   },
+   {
+    "id": "c7",
+    "text": "the unit settings are range checked: LUNITS 1 to 5, LUPREC 0 to 8, AUNITS 0 to 4, AUPREC 0 to 8, ANGDIR and UNITMODE 0 or 1, ANGBASE a finite number; a refused value leaves the setting as it was"
    }
   ],
   "rest": "the insertion scale of the drawing, the unit-system choice and the units dialog",
-  "notes": "P2 census28 2026-12-30: test extra::FamCensus28SnapUnits in dino8-kernel/tests/extra/fam_census28_tests.cpp, tables from tools/xo/family_harness/gen_census28.py (oracle: closed-form plane geometry and exact arithmetic written in Python); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the drawing units display of FormatLength and FormatAngle, remainder in open row D8-AUTOCAD-SPLITB-8106"
+  "notes": "P2 census28 2026-12-30: test extra::FamCensus28SnapUnits in dino8-kernel/tests/extra/fam_census28_tests.cpp, tables from tools/xo/family_harness/gen_census28.py (oracle: closed-form plane geometry and exact arithmetic written in Python); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the drawing units display of FormatLength and FormatAngle, remainder in open row D8-AUTOCAD-SPLITB-8106"
  },
  {
   "id": "D8-AUTOCAD-MODIFY-0018",
@@ -245,7 +249,7 @@
   "program": "autocad",
   "op": "the region mass properties of RegionMassProperties",
   "statement": "A closed loop of straight and arc (bulge) segments, with optional holes, has the mass properties of its region: area, perimeter (every loop), centroid, the moments of inertia about the X and Y axes through the origin (Ix = integral of y^2, Iy = integral of x^2) and the product Ixy, their radii of gyration, the same moments about the axes through the centroid, the polar moment (their sum) and the principal moments (the two roots of the centroidal tensor, larger first), whichever way round the loop runs; a loop with no area and a hole not smaller than the outer loop are refused.",
-  "corpus": "fam_census28_tests.cpp with data/fam_census28_data.h (gen_census28.py): 37 cases in 7 clause groups (c1 7, c2 3, c3 3, c4 3, c5 10, c6 6, c7 5); expected values from closed forms and exact arithmetic in Python",
+  "corpus": "fam_census28_tests.cpp with data/fam_census28_data.h (gen_census28.py): 43 cases in 7 clause groups (c1 7, c2 3, c3 3, c4 3, c5 11, c6 6, c7 10); expected values from closed forms and exact arithmetic in Python",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "every property within 1e-9 (relative or absolute) of the closed form; acceptance exact"
