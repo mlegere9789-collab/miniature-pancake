@@ -1,0 +1,647 @@
+[
+ {
+  "id": "D8-REVIT-CENSUS-0080",
+  "test": "extra::FamCensusSixteenMinimumTreadDepth",
+  "op": "CheckStair",
+  "statement": "Minimum tread depth of a stair type (kernel CheckStair): a tread passes the tread rule when its depth is at least the type's minimum tread, a depth short of it by 1e-9 or less still passing, and the verdict on the tread is reported on its own, whatever the riser, run width or step-formula verdicts are.",
+  "rest": "tread limits that depend on the stair kind, the message text for a short tread and the interface that edits the minimum",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a tread at, above and just below the default minimum 0.25: exactly 0.25, 0.26, 0.25 less 5e-10 (inside the 1e-9 slack), 0.25 less 2e-9 (outside), 0.2, 0.249, 0.5 (every verdict from the independent rule)"
+   },
+   {
+    "id": "c2",
+    "text": "a different minimum tread (0.3 and 0.2) moves the pass line with it: 0.29 fails and 0.3 passes under 0.3, 0.2 passes under 0.2, 0.19 fails"
+   },
+   {
+    "id": "c3",
+    "text": "the tread verdict is independent of the other rules: a tread that passes beside a too high riser, a too narrow run and a step formula out of range, and a tread that fails beside otherwise passing values"
+   }
+  ],
+  "cases": 17,
+  "corpus": "tables of 17 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 3 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"
+  },
+  "split_id": "D8-REVIT-SPLITB-7601",
+  "notes": "P2 census16 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censussixteen_tests.cpp, data from tools/xo/family_harness/gen_censussixteen.py) of the kernel function(s) CheckStair; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-7601; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0132",
+  "test": "extra::FamCensusSixteenStairWidth",
+  "op": "CheckStair",
+  "statement": "Stair width of a flight (kernel CheckStair): a run passes the width rule when its width is at least the type's minimum width, a width short of it by 1e-9 or less still passing, and the verdict on the width is reported on its own, whatever the other rule verdicts are.",
+  "rest": "the width of landings, the clear width reduced by handrails, and the interface that edits the width",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "widths around the default minimum 1.0: 1.0, 1.2, 1.0 less 5e-10 (inside the slack), 1.0 less 2e-9 (outside), 0.9, 0.99"
+   },
+   {
+    "id": "c2",
+    "text": "another minimum width (0.8 and 1.2) moves the pass line: 0.79 fails and 0.8 passes under 0.8, 1.19 fails and 1.2 passes under 1.2"
+   },
+   {
+    "id": "c3",
+    "text": "the width verdict is independent of the other rules: a good width beside a too high riser, a short tread and a step formula out of range; a narrow width beside passing values"
+   }
+  ],
+  "cases": 14,
+  "corpus": "tables of 14 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 3 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"
+  },
+  "split_id": "D8-ARCHICAD-SPLITB-7602",
+  "notes": "P2 census16 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censussixteen_tests.cpp, data from tools/xo/family_harness/gen_censussixteen.py) of the kernel function(s) CheckStair; statement narrowed to what the table pins; the part not pinned lives in D8-ARCHICAD-SPLITB-7602; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0130",
+  "test": "extra::FamCensusSixteenStairRiserHeight",
+  "op": "ProposeStairOptions and CheckStair",
+  "statement": "Riser height of a stair (kernel ProposeStairOptions, CheckStair): for a total rise the riser of an option with n risers is the total rise divided by n and only counts whose riser lies in the type's range (the limits inclusive within 1e-9) are offered; a riser is checked against the same range, a value over the maximum or under the minimum by more than 1e-9 failing on its own.",
+  "rest": "the riser height of a stair that is not a whole number of equal risers, the first and last riser corrections and the interface that edits the height",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "riser heights of the offered options are rise / n: rises 2.8, 3.0, 2.4 and 1.0 with the default range, in the order of the option list (fewest risers first)"
+   },
+   {
+    "id": "c2",
+    "text": "range edges: a rise that needs exactly the maximum riser (n * 0.19), one 5e-10 over the maximum for that count (inside the slack), 2e-9 over (outside, that count dropped), and the minimum edge n * 0.1 and 2e-9 under it"
+   },
+   {
+    "id": "c3",
+    "text": "a total rise that is not positive or a minimum riser that is not positive offers nothing"
+   },
+   {
+    "id": "c4",
+    "text": "the riser check: 0.19 and 0.10 pass, 0.19 plus 5e-10 and 0.10 less 5e-10 pass, 0.19 plus 2e-9 and 0.10 less 2e-9 fail, 0.25 and 0.05 fail, the verdict independent of the tread and width"
+   }
+  ],
+  "cases": 27,
+  "corpus": "tables of 27 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 4 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"
+  },
+  "split_id": "D8-ARCHICAD-SPLITB-7603",
+  "notes": "P2 census16 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censussixteen_tests.cpp, data from tools/xo/family_harness/gen_censussixteen.py) of the kernel function(s) ProposeStairOptions and CheckStair; statement narrowed to what the table pins; the part not pinned lives in D8-ARCHICAD-SPLITB-7603; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0129",
+  "test": "extra::FamCensusSixteenStairNumberOfRisers",
+  "op": "ProposeStairOptions",
+  "statement": "Number of risers of a stair (kernel ProposeStairOptions): for a total rise the offered riser counts are exactly those n whose equal riser rise / n lies in the type's range (inclusive within 1e-9) and whose tread then fits the minimum tread and the step formula; the list runs from the fewest risers up unless a reference count is given, when it runs by distance from that count, the smaller count first among equals.",
+  "rest": "choosing a count from the list, a count that varies along the flight and the interface that edits the number",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "riser counts for rises 2.8, 3.0, 2.4, 1.0 and 5.0 under the default range"
+   },
+   {
+    "id": "c2",
+    "text": "the range limits inclusive: rise 1.9 (10 risers at exactly 0.19), 1.9 plus 5e-10 and 2e-9, rise 0.1 and 0.1 less 2e-9 (one riser at the minimum)"
+   },
+   {
+    "id": "c3",
+    "text": "a reference count orders the list by distance from it, ties to the smaller count: reference 15, 17, 1 and 40 for rise 2.8, and a negative or zero reference leaves the plain order"
+   },
+   {
+    "id": "c4",
+    "text": "a count whose tread cannot fit is dropped: a large minimum tread 0.35 drops the high counts (0.35 tread needs a riser of at most 0.155 to keep the formula) and a minimum tread 0.45 leaves none"
+   },
+   {
+    "id": "c5",
+    "text": "a rise or minimum riser that is not positive offers no count; other limits (range 0.15 to 0.2, minimum 0.12) change the list"
+   }
+  ],
+  "cases": 27,
+  "corpus": "tables of 27 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 5 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"
+  },
+  "split_id": "D8-ARCHICAD-SPLITB-7604",
+  "notes": "P2 census16 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censussixteen_tests.cpp, data from tools/xo/family_harness/gen_censussixteen.py) of the kernel function(s) ProposeStairOptions; statement narrowed to what the table pins; the part not pinned lives in D8-ARCHICAD-SPLITB-7604; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0131",
+  "test": "extra::FamCensusSixteenStairTreadDepth",
+  "op": "ProposeStairOptions",
+  "statement": "Tread depth of a stair (kernel ProposeStairOptions): the tread offered for an option is the centre of the step-formula band less twice the riser, never below the minimum tread; a preferred tread replaces it when that preferred depth meets the minimum tread and the band, and is ignored (the formula tread kept) when it does not; an option whose tread misses the band is dropped.",
+  "rest": "a tread that varies along the flight, winders, nosing and the interface that edits the depth",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "formula treads for rises 2.8, 2.4 and 3.0 (centre of the 0.60 to 0.66 band less twice the riser)"
+   },
+   {
+    "id": "c2",
+    "text": "the minimum tread floors the formula tread: minimum 0.3 and 0.33 and 0.35 on rise 2.8"
+   },
+   {
+    "id": "c3",
+    "text": "a preferred tread that fits replaces the formula tread: 0.27 and 0.29 and 0.25 (the minimum) for rise 2.8"
+   },
+   {
+    "id": "c4",
+    "text": "a preferred tread that does not fit is ignored: 0.2 under the minimum, 0.40 over the band for the small risers, 0.249 just under the minimum, and 0.25 less 5e-10 inside the slack"
+   },
+   {
+    "id": "c5",
+    "text": "a preferred tread that sits on a band edge: the lower edge with 2 * riser + tread = 0.60 and the upper edge 0.66 within the slack, and the band edge plus 2e-9 refused for that count"
+   }
+  ],
+  "cases": 18,
+  "corpus": "tables of 18 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 5 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"
+  },
+  "split_id": "D8-ARCHICAD-SPLITB-7605",
+  "notes": "P2 census16 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censussixteen_tests.cpp, data from tools/xo/family_harness/gen_censussixteen.py) of the kernel function(s) ProposeStairOptions; statement narrowed to what the table pins; the part not pinned lives in D8-ARCHICAD-SPLITB-7605; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0083",
+  "test": "extra::FamCensusSixteenStraightRun",
+  "op": "ProposeStairOptions and StraightRunTreads",
+  "statement": "Straight stair run (kernel ProposeStairOptions, StraightRunTreads): a straight run of n risers has n - 1 treads (the upper floor acts as the last tread), so its horizontal length is (n - 1) times the tread depth and its rise n times the riser; a run of 0 or 1 risers has no tread.",
+  "rest": "the plan outline of the run, its width and the sketch tool that places it",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "tread count of a run of n risers: 0, 1, 2, 10 and 17 risers (0 and negative give none)"
+   },
+   {
+    "id": "c2",
+    "text": "horizontal run lengths (n - 1) * tread of the offered options for rises 2.8, 2.4 and 3.0"
+   },
+   {
+    "id": "c3",
+    "text": "the run follows a preferred tread: 0.27 on rise 2.8 and 0.30 on rise 2.4"
+   }
+  ],
+  "cases": 11,
+  "corpus": "tables of 11 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 3 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"
+  },
+  "split_id": "D8-REVIT-SPLITB-7606",
+  "notes": "P2 census16 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censussixteen_tests.cpp, data from tools/xo/family_harness/gen_censussixteen.py) of the kernel function(s) ProposeStairOptions and StraightRunTreads; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-7606; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0084",
+  "test": "extra::FamCensusSixteenFullStepSpiral",
+  "op": "SectorTreadGeometry",
+  "statement": "Full-step spiral stair run (kernel SectorTreadGeometry): n treads share the whole sweep angle (360 degrees for a full turn), each tread being a sector of angle sweep / n between the inner and outer radius; its area is half the angle times the difference of the squared radii and its depth at a radius is the radius times the angle.",
+  "rest": "the riser count that closes the turn, the headroom check, the centre post and the sketch tool that draws the spiral",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a full turn: 12, 14, 16 and 18 treads between radii 0.1 and 1.0 with the walking line at 0.55"
+   },
+   {
+    "id": "c2",
+    "text": "other sweeps and radii: 270 degrees with 10 treads, 540 degrees with 24, a radius pair 0.0 to 0.9 and 0.2 to 1.5"
+   },
+   {
+    "id": "c3",
+    "text": "no treads gives all zero values (0 and negative treads)"
+   }
+  ],
+  "cases": 10,
+  "corpus": "tables of 10 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 3 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"
+  },
+  "split_id": "D8-REVIT-SPLITB-7607",
+  "notes": "P2 census16 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censussixteen_tests.cpp, data from tools/xo/family_harness/gen_censussixteen.py) of the kernel function(s) SectorTreadGeometry; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-7607; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0111",
+  "test": "extra::FamCensusSixteenLShapeWinderRun",
+  "op": "SectorTreadGeometry",
+  "statement": "L-shape winder turn (kernel SectorTreadGeometry): the winder treads of a quarter turn share a sweep of 90 degrees, so n winders each have an angle of 90 degrees over n, an area of half that angle times the difference of the squared radii and a depth at a radius of the radius times the angle.",
+  "rest": "the straight flights each side of the turn, the radius that a winder takes at the corner post and the sketch tool that draws the run",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "three, four, five and six winders on a quarter turn between radii 0.0 and 1.0 (walking line 0.5), and between 0.05 and 1.2"
+   },
+   {
+    "id": "c2",
+    "text": "one winder takes the whole quarter turn and no winder gives zero values"
+   }
+  ],
+  "cases": 8,
+  "corpus": "tables of 8 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 2 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"
+  },
+  "split_id": "D8-REVIT-SPLITB-7608",
+  "notes": "P2 census16 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censussixteen_tests.cpp, data from tools/xo/family_harness/gen_censussixteen.py) of the kernel function(s) SectorTreadGeometry; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-7608; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0112",
+  "test": "extra::FamCensusSixteenUShapeWinderRun",
+  "op": "SectorTreadGeometry",
+  "statement": "U-shape winder turn (kernel SectorTreadGeometry): the winder treads of a half turn share a sweep of 180 degrees, so n winders each have an angle of 180 degrees over n, an area of half that angle times the difference of the squared radii and a depth at a radius of the radius times the angle.",
+  "rest": "the straight flights each side of the turn, the landing that can replace winders and the sketch tool that draws the run",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "six, seven, eight and nine winders on a half turn between radii 0.0 and 1.0 (walking line 0.5), and between 0.1 and 0.9"
+   },
+   {
+    "id": "c2",
+    "text": "no winder gives zero values and a negative count gives zero values"
+   }
+  ],
+  "cases": 8,
+  "corpus": "tables of 8 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 2 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"
+  },
+  "split_id": "D8-REVIT-SPLITB-7609",
+  "notes": "P2 census16 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censussixteen_tests.cpp, data from tools/xo/family_harness/gen_censussixteen.py) of the kernel function(s) SectorTreadGeometry; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-7609; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0136",
+  "test": "extra::FamCensusSixteenRailingInnerPost",
+  "op": "PostStations",
+  "statement": "Inner posts of a railing segment (kernel PostStations): a segment of length L with a largest post spacing s has a post at each end and equal bays, the number of bays being the smallest whole number that keeps every bay within s (a quotient within 1e-9 of a whole number counting as that number, at least one bay); a length or spacing that is not positive gives no post.",
+  "rest": "post size, the corner and end posts, posts that are moved by hand and the interface that sets the spacing",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "stations for lengths 1.0, 2.5, 3.0, 4.2 and 10.0 with spacing 1.0 and 1.2"
+   },
+   {
+    "id": "c2",
+    "text": "bay count edges: a length exactly a multiple of the spacing, the spacing larger than the length (one bay), the length 5e-10 over a multiple (still that many bays) and 2e-9 over (one more bay)"
+   },
+   {
+    "id": "c3",
+    "text": "no length or no spacing gives no post (zero and negative values)"
+   }
+  ],
+  "cases": 20,
+  "corpus": "tables of 20 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 3 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"
+  },
+  "split_id": "D8-ARCHICAD-SPLITB-7610",
+  "notes": "P2 census16 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censussixteen_tests.cpp, data from tools/xo/family_harness/gen_censussixteen.py) of the kernel function(s) PostStations; statement narrowed to what the table pins; the part not pinned lives in D8-ARCHICAD-SPLITB-7610; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0092",
+  "test": "extra::FamCensusSixteenBalusterPlacement",
+  "op": "BalustersPerBay, BalusterGap and PlanRailing",
+  "statement": "Baluster placement in a railing (kernel BalustersPerBay, BalusterGap, PlanRailing): between two posts a bay apart the fewest balusters of a given width are placed so that no clear gap exceeds the largest allowed gap (none when the bay itself is within it), the balusters being evenly spaced with equal gaps (bay less n widths, over n + 1); on a path with several segments each segment is split into bays by the largest post spacing and every bay is filled the same way, the baluster centres running along the path.",
+  "rest": "baluster profiles and patterns that repeat in groups, the rule at the ends of a path and the interface that edits the pattern",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "baluster count and gap for bays 0.5, 0.9, 1.0, 1.2 and 1.5 with a baluster 0.04 wide and a largest gap 0.1"
+   },
+   {
+    "id": "c2",
+    "text": "gap edges: a bay equal to the largest gap needs none, a bay slightly over it needs one, and the bay at which a count adds a baluster (n widths plus (n + 1) gaps)"
+   },
+   {
+    "id": "c3",
+    "text": "a railing on a path: one straight segment, a path with a corner and a three segment path give the length, the bay count, the post and the baluster centres"
+   }
+  ],
+  "cases": 17,
+  "corpus": "tables of 17 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 3 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"
+  },
+  "split_id": "D8-REVIT-SPLITB-7611",
+  "notes": "P2 census16 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censussixteen_tests.cpp, data from tools/xo/family_harness/gen_censussixteen.py) of the kernel function(s) BalustersPerBay, BalusterGap and PlanRailing; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-7611; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0138",
+  "test": "extra::FamCensusSixteenRailingAlongStair",
+  "op": "StairNosingProfile",
+  "statement": "Railing along a stair (kernel StairNosingProfile): the line a railing follows beside a stair is the side view of the nosings, starting at the given elevation; each flight of n risers adds a horizontal length of (n - 1) treads and a rise of n risers and consecutive flights are joined by a level landing of the given length (none when the length is zero or negative).",
+  "rest": "the rail around the turns of the plan, the rail ends and the railing generated from the profile",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "one flight of 16 risers of 0.175 with tread 0.28, from elevation 0 and from 3.0"
+   },
+   {
+    "id": "c2",
+    "text": "two and three flights joined by landings of 1.0, 0.0 and a negative length"
+   },
+   {
+    "id": "c3",
+    "text": "no flight gives the single start point"
+   }
+  ],
+  "cases": 7,
+  "corpus": "tables of 7 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 3 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"
+  },
+  "split_id": "D8-ARCHICAD-SPLITB-7612",
+  "notes": "P2 census16 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censussixteen_tests.cpp, data from tools/xo/family_harness/gen_censussixteen.py) of the kernel function(s) StairNosingProfile; statement narrowed to what the table pins; the part not pinned lives in D8-ARCHICAD-SPLITB-7612; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0137",
+  "test": "extra::FamCensusSixteenRailingHeight",
+  "op": "TopRailElevation",
+  "statement": "Railing height along a stair (kernel TopRailElevation over StairNosingProfile): the top rail lies the railing height above the nosing line when it follows its host (linear between the profile points, before the first point the first elevation, after the last point the last) and the railing height above the start elevation when it does not follow it.",
+  "rest": "the rail heights at landings and top rails of different heights along one railing, handrail extensions and the interface that sets the height",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "following the host: stations on the first flight, at the end of the first flight, on the landing, on the second flight and beyond the end, with a height 0.9"
+   },
+   {
+    "id": "c2",
+    "text": "not following the host: the height above the start elevation at every station (starting from 0 and from 2.0), heights 0.9 and 1.1"
+   },
+   {
+    "id": "c3",
+    "text": "an empty profile gives the height alone, and heights 0.8 and 1.0 on one flight"
+   }
+  ],
+  "cases": 15,
+  "corpus": "tables of 15 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 3 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"
+  },
+  "split_id": "D8-ARCHICAD-SPLITB-7613",
+  "notes": "P2 census16 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censussixteen_tests.cpp, data from tools/xo/family_harness/gen_censussixteen.py) of the kernel function(s) TopRailElevation; statement narrowed to what the table pins; the part not pinned lives in D8-ARCHICAD-SPLITB-7613; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0064",
+  "test": "extra::FamCensusSixteenRoofOverhang",
+  "op": "AnalyseRoof",
+  "statement": "Roof overhang (kernel AnalyseRoof): a roof over a rectangular footprint extends its planes outward by the overhang on every edge, so the edge drops by slope times overhang below the eave line, the surface area is the plan area of the footprint enlarged by the overhang on every side times sqrt(1 + slope squared), a gable ridge is longer by twice the overhang, a half hip ridge by one overhang and a hip ridge is unchanged; the enclosed volume does not depend on the overhang; a negative overhang is refused.",
+  "rest": "overhang measured to a wall face or a fascia, soffit and gutter geometry and the interface that edits the distance",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the eave drop and surface area for overhangs 0, 0.3, 0.6 and 1.0 on a hipped roof 6 by 8 with slope 0.5"
+   },
+   {
+    "id": "c2",
+    "text": "gable roofs (ridge along x, ridge along y): the ridge length grows by twice the overhang, the volume does not change"
+   },
+   {
+    "id": "c3",
+    "text": "half hip roofs (three sloped edges, each of the four gable edges): the ridge length grows by one overhang"
+   },
+   {
+    "id": "c4",
+    "text": "refusals: a negative overhang, a footprint with no width or length, and a pattern of sloped edges that is no roof (two adjacent edges, one edge, none)"
+   },
+   {
+    "id": "c5",
+    "text": "a flat roof (slope 0) drops nothing and has the plan area, and a steeper slope scales the drop (0.1 percent steps in the slope change the drop by that step)"
+   }
+  ],
+  "cases": 24,
+  "corpus": "tables of 24 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 5 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"
+  },
+  "split_id": "D8-REVIT-SPLITB-7614",
+  "notes": "P2 census16 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censussixteen_tests.cpp, data from tools/xo/family_harness/gen_censussixteen.py) of the kernel function(s) AnalyseRoof; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-7614; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0096",
+  "test": "extra::FamCensusSixteenPitchedRoof",
+  "op": "PitchFromDegrees, PitchFromPercent, PitchFromRiseRun, PitchFromElevation and RoofPlaneFromPitch",
+  "statement": "Pitched roof plane (kernel PitchFromDegrees, PitchFromPercent, PitchFromRiseRun, PitchFromElevation, RoofPlaneFromPitch, RoofPlaneElevationAt, RoofPlaneNormal): a plane through an eave line at a given elevation and a pitch given as degrees, percent, rise over run or two elevations, rising on the left or the right of the eave direction; its elevation at a point is the eave elevation plus tan(pitch) times the plan distance from the eave line towards the rising side, its upward normal is (-tan * ux, -tan * uy, 1) over sqrt(1 + tan squared), the pitch is reported in degrees and percent, and a vertical pitch, a zero run or coincident eave points are refused.",
+  "rest": "the plane edit tools, hips and valleys between planes, the trimming of planes to the outline and the polygon method itself",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "pitch in degrees (0, 15, 30, 45, -20 and 60) on an eave along the x axis, rising to the left, with the elevation at a point 3 m in from the eave and the normal"
+   },
+   {
+    "id": "c2",
+    "text": "pitch in percent (0, 25, 100 and -50) and as rise over run (1 over 2, 3 over 4, -1 over 4) with the same eave"
+   },
+   {
+    "id": "c3",
+    "text": "pitch from two elevations: the eave height and a clicked height 1.2 higher at 2.4 m, one lower, and rising to the right of a slanted eave"
+   },
+   {
+    "id": "c4",
+    "text": "refusals: a pitch of 90 degrees, one of 89.9 degrees accepted, a run of 0 or less, and coincident eave points"
+   }
+  ],
+  "cases": 24,
+  "corpus": "tables of 24 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 4 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"
+  },
+  "split_id": "D8-ARCHICAD-SPLITB-7615",
+  "notes": "P2 census16 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censussixteen_tests.cpp, data from tools/xo/family_harness/gen_censussixteen.py) of the kernel function(s) PitchFromDegrees, PitchFromPercent, PitchFromRiseRun, PitchFromElevation and RoofPlaneFromPitch; statement narrowed to what the table pins; the part not pinned lives in D8-ARCHICAD-SPLITB-7615; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0123",
+  "test": "extra::FamCensusSixteenZoneReducedArea",
+  "op": "ZoneAreaUnderLowCeilings",
+  "statement": "Zone reduced area (kernel ZoneAreaUnderLowCeilings): for a zone polygon under a sloping ceiling h = h0 + gx x + gy y, the area where the ceiling is lower than a first limit counts with the fraction 1 - p1 of its value and, with a second lower limit, the area under that lower limit with 1 - p2 (the two limits taken in descending order whatever the order given); the counted area is the full area less p1 times the area between the limits less p2 times the area under the lower limit.",
+  "rest": "reduction rules per country, the choice between the manual and the reduced area, openings, the area of wall thickness and the interface that sets the limits",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a 4 by 5 rectangle under a ceiling rising along x from 1.0 at the first edge by 0.5 per metre, with one limit 1.5 and a reduction of 0.5, then 1.0 and 0.0, 2.0 and 1.0, 0.9 (none low) and 10 (all low)"
+   },
+   {
+    "id": "c2",
+    "text": "two limits (1.5 with 0.5 and 1.2 with 1.0), the limits given in the opposite order, and a lower limit equal to the upper"
+   },
+   {
+    "id": "c3",
+    "text": "a ceiling that falls in both directions over a triangle and a pentagon, and a flat ceiling below and above the limit"
+   }
+  ],
+  "cases": 13,
+  "corpus": "tables of 13 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 3 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"
+  },
+  "split_id": "D8-ARCHICAD-SPLITB-7616",
+  "notes": "P2 census16 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censussixteen_tests.cpp, data from tools/xo/family_harness/gen_censussixteen.py) of the kernel function(s) ZoneAreaUnderLowCeilings; statement narrowed to what the table pins; the part not pinned lives in D8-ARCHICAD-SPLITB-7616; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0131",
+  "test": "extra::FamCensusSixteenGridLineAllSegments",
+  "op": "CurtainGridLines",
+  "statement": "Curtain grid at a fixed distance (kernel CurtainGridLines, rule fixed distance): grid lines are placed across the whole length at the pattern reference plus whole multiples of the distance, the reference being the start plus the offset (beginning justification), the end less the offset (end) or the middle plus the offset (centre); only lines strictly inside the length are kept, each leans from base to top by height times tan of the angle, and the panels are the widths between the ends and the lines; a length, distance or angle outside range is refused.",
+  "rest": "grid lines placed on picked segments only, the all-except-picked variants, the effect on mullions and the interface that places a line",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "beginning justification: distance 1.0 on length 4.5, distance 1.5 on 4.5 (a line exactly one distance from the far end is not kept), offset 0.3 and 1.2"
+   },
+   {
+    "id": "c2",
+    "text": "end and centre justification: distance 1.0 with offsets 0 and 0.3 from the end, and from the middle of lengths 4.5 and 5.0"
+   },
+   {
+    "id": "c3",
+    "text": "leaning lines: angle 10, -10 and 45 degrees with height 3, and a height of 0"
+   },
+   {
+    "id": "c4",
+    "text": "the lines at the ends are dropped (a line within 1e-9 of an end) and refusals: length 0, negative height, distance 0, angle 90 and -90"
+   }
+  ],
+  "cases": 22,
+  "corpus": "tables of 22 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 4 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"
+  },
+  "split_id": "D8-REVIT-SPLITB-7617",
+  "notes": "P2 census16 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censussixteen_tests.cpp, data from tools/xo/family_harness/gen_censussixteen.py) of the kernel function(s) CurtainGridLines; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-7617; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0142",
+  "test": "extra::FamCensusSixteenDivisionFrame",
+  "op": "CurtainGridLines",
+  "statement": "Division frames of a curtain wall (kernel CurtainGridLines, rule largest spacing and rule number of panels): the interior frames are at the grid lines, a largest panel width m dividing a length L into the fewest equal panels no wider than m (a quotient within 1e-9 of a whole number counting as that number) and a panel count n into n equal panels, so n - 1 interior frames, none for one panel; a leaning grid shifts each frame top by height times tan of the angle; a spacing or count out of range is refused.",
+  "rest": "frames at the outer edge, custom frames, frame profiles and the interface that defines the scheme",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "largest spacing 1.2 on lengths 1.0, 1.2, 3.0, 3.6 and 6.1"
+   },
+   {
+    "id": "c2",
+    "text": "the quotient snap: 0.6 over 0.2 style quotients (length 0.6 spacing 0.2, 1.8 over 0.6, 3.3 over 1.1) and one clearly above a whole number"
+   },
+   {
+    "id": "c3",
+    "text": "a number of panels: 1, 2, 3 and 8 on length 5.0, and a leaning grid of 4 panels at 20 degrees"
+   },
+   {
+    "id": "c4",
+    "text": "refusals: a spacing of 0 and a negative spacing, a panel count of 0, 2.5 and negative"
+   }
+  ],
+  "cases": 19,
+  "corpus": "tables of 19 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 4 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"
+  },
+  "split_id": "D8-ARCHICAD-SPLITB-7618",
+  "notes": "P2 census16 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censussixteen_tests.cpp, data from tools/xo/family_harness/gen_censussixteen.py) of the kernel function(s) CurtainGridLines; statement narrowed to what the table pins; the part not pinned lives in D8-ARCHICAD-SPLITB-7618; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0139",
+  "test": "extra::FamCensusSixteenMullionSpacing",
+  "op": "CurtainGridMinSpacing",
+  "statement": "Mullion layout of a curtain wall (kernel CurtainGridMinSpacing): the vertical frames divide the length into as many equal panels as fit with each panel at least the minimum spacing wide (never fewer than one panel; a quotient within 1e-9 of a whole number counting as that number), so the interior frames are at length times k over the count; a lean angle shifts the top of every frame by height times tan of the angle; a spacing that is not positive, a length that is not positive or an angle outside minus 90 to 90 is refused.",
+  "rest": "the mullion profile, join conditions at corners, mullion type and the interface that sets the spacing",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "minimum spacing 1.0 on lengths 0.5, 1.0, 2.9, 3.0, 4.7 and 10.0"
+   },
+   {
+    "id": "c2",
+    "text": "the snap of a quotient near a whole number: 0.9 over 0.3, 2.1 over 0.7, 3 minus 5e-10 over 1 and 3 minus 5e-8 over 1"
+   },
+   {
+    "id": "c3",
+    "text": "leaning frames: 15 and -15 degrees on 3 m height"
+   },
+   {
+    "id": "c4",
+    "text": "refusals: spacing 0 and negative, length 0 and negative, angle 90 and -90"
+   }
+  ],
+  "cases": 18,
+  "corpus": "tables of 18 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 4 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"
+  },
+  "split_id": "D8-ARCHICAD-SPLITB-7619",
+  "notes": "P2 census16 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censussixteen_tests.cpp, data from tools/xo/family_harness/gen_censussixteen.py) of the kernel function(s) CurtainGridMinSpacing; statement narrowed to what the table pins; the part not pinned lives in D8-ARCHICAD-SPLITB-7619; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0140",
+  "test": "extra::FamCensusSixteenTransomSpacing",
+  "op": "CurtainGridLines",
+  "statement": "Transoms of a curtain wall (kernel CurtainGridLines applied along the wall height): the horizontal frames divide the height into equal bands by a number of panels or by a largest band height, at the heights height times k over the count, the fewest equal bands no taller than the largest being used (a quotient within 1e-9 of a whole number counting as that number); the bands are reported from the base up.",
+  "rest": "transom profiles, offsets from the top, joins with mullions and the interface that sets the transoms",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a wall 3.6 high divided into 2, 3 and 4 bands"
+   },
+   {
+    "id": "c2",
+    "text": "a largest band 1.0 on heights 2.0, 2.5, 3.0 and 3.7, and 0.9 over 0.3 style quotients"
+   },
+   {
+    "id": "c3",
+    "text": "a band wider than the wall leaves one band and no frame; a band of 0 is refused"
+   }
+  ],
+  "cases": 10,
+  "corpus": "tables of 10 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 3 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"
+  },
+  "split_id": "D8-ARCHICAD-SPLITB-7620",
+  "notes": "P2 census16 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censussixteen_tests.cpp, data from tools/xo/family_harness/gen_censussixteen.py) of the kernel function(s) CurtainGridLines; statement narrowed to what the table pins; the part not pinned lives in D8-ARCHICAD-SPLITB-7620; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0073",
+  "test": "extra::FamCensusSixteenCompoundCeiling",
+  "op": "StackAtPoint",
+  "statement": "Compound ceiling build-up (kernel StackAtPoint): the layers of a ceiling are listed from the underside up, each starting at the top of the one below it from the base elevation; exactly one layer is flagged as variable and its thickness changes by the shift of the top surface while the layers above it move with it and the others keep their thickness; the total is the sum of the thicknesses; a build-up with no or several variable layers, or a variable layer that would get negative thickness (more than 1e-12 below zero), is refused.",
+  "rest": "layer functions and materials, the pattern of the ceiling, the grid and the interface that edits the layers",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "three layers 0.0125, 0.05 and 0.02 with the middle one variable: zero shift and shifts 0.01, -0.02 and 0.2, from the base elevations 2.4 and 0"
+   },
+   {
+    "id": "c2",
+    "text": "the variable layer reaching zero thickness exactly, 5e-13 below and 5e-12 below (refused)"
+   },
+   {
+    "id": "c3",
+    "text": "no variable layer, two variable layers and an empty build-up are refused; a single layer that is variable is accepted"
+   }
+  ],
+  "cases": 14,
+  "corpus": "tables of 14 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 3 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"
+  },
+  "split_id": "D8-REVIT-SPLITB-7621",
+  "notes": "P2 census16 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censussixteen_tests.cpp, data from tools/xo/family_harness/gen_censussixteen.py) of the kernel function(s) StackAtPoint; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-7621; comparison with the reference application's own results is not claimed."
+ }
+]
