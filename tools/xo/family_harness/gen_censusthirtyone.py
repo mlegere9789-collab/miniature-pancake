@@ -468,20 +468,20 @@ def case_list(kind, coll, p, rng):
         add("not-a-number corner", {"x0": "1", "y0": "1", "x1": "4", "y1": "nan"}, mk(s0))
         add("unknown mode", {"x0": "1", "y0": "1", "x1": "4", "y1": "4", "mode": "ADD"}, mk(s0))
     elif kind == "circle":
-        pos = [(4, 5), (4, 5.5), (1, 6), (1, 6.5), (-4, 1), (-4.5, 1), (1, 1), (6, 2), (3, 3)]
+        pos = [(4, 6), (4, 6.5), (1, 7), (1, 7.5), (-4, 2), (-4.5, 2), (1, 2), (6, 3), (3, 4)]
         mk = lambda sl: [item(i + 1, "C%d" % (i + 1), sel=sl[i], x=pos[i][0], y=pos[i][1]) for i in range(len(pos))]
         s0 = [0] * 9
         s1 = [1, 0, 0, 1, 0, 1, 0, 0, 1]
-        base = {"cx": "1", "cy": "1", "r": "5"}
+        base = {"cx": "1", "cy": "2", "r": "5"}
         add("boundary points in and out, mode default", base, mk(s0))
         for m in ("SET", "EXTEND", "SUBTRACT"):
             b = dict(base)
             b["mode"] = m
             add("mode %s over a mixed selection" % m, b, mk(s1))
-        add("small radius", {"cx": "1", "cy": "1", "r": "0.5"}, mk(s0))
+        add("small radius", {"cx": "1", "cy": "2", "r": "0.5"}, mk(s0))
         add("empty collection", base, [])
         for r in ("0", "-1", "-0.5", "nan", "inf", "x"):
-            add("radius %s" % r, {"cx": "1", "cy": "1", "r": r}, mk(s0))
+            add("radius %s" % r, {"cx": "1", "cy": "2", "r": r}, mk(s0))
         for key in ("cx", "cy", "r"):
             a = dict(base)
             del a[key]
@@ -592,6 +592,7 @@ def case_list(kind, coll, p, rng):
         add("all selected", {"value": vals[1]}, noisy(rng, 3, "X", [1, 1, 1]))
     elif kind == "range":
         add("two selected", {}, [item(1, "G1", a=10, b=5, sel=1), item(2, "G2", a=3, b=4), item(3, "G3", a=20, b=2, sel=1)])
+        add("a later strip starts earlier and another ends later", {}, [item(1, "G1", a=10, b=5, sel=1), item(2, "G2", a=3, b=4, sel=1), item(3, "G3", a=2, b=40), item(4, "G4", a=6, b=30, sel=1)])
         add("longer first strip", {}, [item(1, "G1", a=2, b=30, sel=1), item(2, "G2", a=5, b=1, sel=1), item(3, "G3", a=-4, b=1)])
         add("negative start", {}, [item(1, "G1", a=-5, b=2, sel=1), item(2, "G2", a=-1, b=0.5, sel=1)])
         add("one selected, old settings replaced", {}, [item(1, "G1", a=7, b=3, sel=1)], settings={"range_start": "1", "range_end": "2", "extra": "z"})
@@ -635,7 +636,7 @@ def selfcheck():
 
 # ------------------------------------------------------------------------------------------------------------------------------ rows
 def esc(s):
-    return '"' + s.replace("\\", "\\\\").replace('"', '\\"').replace("\t", "\\t") + '"'
+    return '"' + s.replace("\\", "\\\\").replace('"', '\\"').replace("\t", "\\t").replace("\n", "\\n") + '"'
 
 
 def raw(s):
@@ -694,47 +695,72 @@ REST_TEXT = {
 }
 
 
-def corruptions(text):
-    """(label, damaged text, message): damage that Load must refuse, built from a saved document that holds at least one item"""
+def edits(text):
+    """(mode, label, find, repl, message): textual edits of a saved document that holds at least one item.  Mode r: Load refuses the edited text with the message;
+    e: Load accepts it and Save gives the edited text back; o: Load accepts it and Save gives the original text.  An empty find appends repl."""
     lines = text.split("\n")
-    first_item = next(i for i, ln in enumerate(lines) if ln.startswith("item "))
-    first_col = next(i for i, ln in enumerate(lines) if ln.startswith("collection "))
+    li = next(i for i, ln in enumerate(lines) if ln.startswith("item "))
+    L = lines[li]
+    H = next(ln for ln in lines if ln.startswith("collection "))
+    hi = lines.index(H)
+    ids = []
+    for ln in lines[hi + 1:]:
+        if ln.startswith("collection "):
+            break
+        ids.append(int(ln.split(" ")[1][3:]))
+    maxid = max(ids)
+    hname, hact, hnext = H.split(" ")[1], H.split(" ")[2], H.split(" ")[3]
+    tok = dict(t.split("=", 1) for t in L.split(" ")[1:])
     out = []
 
-    def mod(label, new, msg):
-        out.append((label, "\n".join(new), msg))
-    mod("wrong header", ["dino8-editor-document 2"] + lines[1:], "not an editor document")
-    ls = list(lines)
-    del ls[first_col]
-    mod("item before any collection", ls, "item before any collection")
-    ls = list(lines)
-    ls.insert(first_item + 1, lines[first_item])
-    mod("repeated id", ls, "repeated item id")
-    ls = list(lines)
-    ls[first_item] = lines[first_item].replace(" sel=0 ", " sel=2 ").replace(" sel=1 ", " sel=2 ")
-    mod("flag 2", ls, "bad item flag")
-    ls = list(lines)
-    ls[first_col] = ls[first_col].split(" active=")[0] + " active=99 next=" + lines[first_col].split(" next=")[1]
-    mod("active names no item", ls, "active id names no item")
-    ls = list(lines)
-    ls[first_col] = lines[first_col].split(" next=")[0] + " next=1"
-    mod("next id too low", ls, "next id is not above every id")
-    mod("unknown line", lines[:-1] + ["bogus line", ""], "unknown line")
-    ls = list(lines)
-    ls[first_item] = lines[first_item].split(" x=")[0] + " x=abc " + " ".join(lines[first_item].split(" x=")[1].split(" ")[1:])
-    mod("bad number", ls, "bad item value")
-    ls = list(lines)
-    ls[first_item] = lines[first_item].replace(" id=", " ident=", 1)
-    mod("renamed field", ls, "bad item field")
-    ls = list(lines)
-    ls[first_col] = lines[first_col].replace("collection ", "collection x=y ", 1)
-    mod("collection with an extra word", ls, "unknown line")
-    ls = list(lines)
-    ls.insert(first_item, lines[first_col])
-    mod("repeated collection name", ls, "bad collection name")
-    ls = list(lines)
-    ls.insert(1, "setting =nothing")
-    mod("setting without a name", ls, "bad setting line")
+    def r(label, find, repl, msg):
+        assert find == "" or find in text, (label, find)
+        out.append(("r", label, find, repl, msg))
+    r("wrong header version", HEADER, "dino8-editor-document 2", "not an editor document")
+    r("header with a trailing space", HEADER + "\n", HEADER + " \n", "not an editor document")
+    r("empty text", text, "", "not an editor document")
+    r("collection line removed", H + "\n", "", "item before any collection")
+    r("item line repeated", L + "\n", L + "\n" + L + "\n", "repeated item id")
+    for fl in ("sel", "hid", "lock", "mute"):
+        r("flag %s is 2" % fl, " %s=%s " % (fl, tok[fl]), " %s=2 " % fl, "bad item flag")
+        r("flag %s is empty" % fl, " %s=%s " % (fl, tok[fl]), " %s= " % fl, "bad item flag")
+    r("flag sel has two digits", " sel=%s " % tok["sel"], " sel=%s0 " % tok["sel"], "bad item flag")
+    r("active names no item", hact, "active=99", "active id names no item")
+    r("next equals the largest id", hnext, "next=%d" % maxid, "next id is not above every id")
+    r("next is 0", hnext, "next=0", "bad collection header")
+    r("next is empty", hnext, "next=", "bad collection header")
+    r("next is above the whole number limit", hnext, "next=1000001", "bad collection header")
+    r("active is -1", hact, "active=-1", "bad collection header")
+    r("active is not a number", hact, "active=x", "bad collection header")
+    r("active is empty", hact, "active=", "bad collection header")
+    r("active is above the whole number limit", hact, "active=1000001", "bad collection header")
+    if maxid < 1000000:
+        out.append(("e", "next at the whole number limit", hnext, "next=1000000", ""))
+    r("unknown line appended", "", "bogus\n", "unknown line")
+    r("a blank line appended", "", "\n", "unknown line")
+    r("item with the last field missing", " b=%s" % tok["b"], "", "unknown line")
+    r("item with an extra word", L, L + " extra", "unknown line")
+    r("item word misspelt", "\n" + L, "\nitemx" + L[4:], "unknown line")
+    for key in ("id", "name", "sel", "hid", "lock", "mute", "group", "kind", "tag", "x", "y", "a", "b"):
+        r("item field %s renamed" % key, " %s=" % key, " z%s=" % key, "bad item field")
+    for key, bad in (("id", "0"), ("id", "-3"), ("id", "1000001"), ("id", "abc"), ("group", "x"), ("group", "1000001"), ("group", "-1000001"), ("kind", "2.5"), ("kind", "1000001"), ("tag", "x"), ("tag", "-1000001"),
+                     ("x", "abc"), ("x", "inf"), ("x", "nan"), ("x", "1e999"), ("x", "5x"), ("y", "abc"), ("y", "inf"), ("a", "abc"), ("a", "nan"), ("b", "abc"), ("b", "1e999"), ("name", "")):
+        r("item %s = %r" % (key, bad), " %s=%s" % (key, tok[key]), " %s=%s" % (key, bad), "bad item value")
+    r("item name with an equals sign", " name=%s " % tok["name"], " name=a=b ", "bad item value")
+    for key, good in (("group", "1000000"), ("group", "-1000000"), ("kind", "1000000"), ("tag", "-1000000")):
+        out.append(("e", "item %s = %s" % (key, good), " %s=%s" % (key, tok[key]), " %s=%s" % (key, good), ""))
+    r("collection line repeated", H + "\n", H + "\n" + H + "\n", "bad collection name")
+    r("collection line with an extra word", H, H + " extra", "unknown line")
+    r("collection words swapped", " %s %s" % (hact, hnext), " %s %s" % (hnext, hact), "unknown line")
+    r("collection line with a double space", "collection " + hname, "collection  " + hname, "unknown line")
+    r("collection name with an equals sign", "collection " + hname, "collection a=b", "bad collection name")
+    r("setting with no name", HEADER + "\n", HEADER + "\nsetting =x\n", "bad setting line")
+    r("setting with no equals sign", HEADER + "\n", HEADER + "\nsetting nokey\n", "bad setting line")
+    r("setting with a space in the value", HEADER + "\n", HEADER + "\nsetting a=b c\n", "unknown line")
+    out.append(("e", "setting with an empty value", HEADER + "\n", HEADER + "\nsetting k=\n", ""))
+    out.append(("e", "setting value holding an equals sign", HEADER + "\n", HEADER + "\nsetting a=b=c\n", ""))
+    last = [ln for ln in lines if ln][-1]
+    out.append(("o", "no newline at the end", last + "\n", last, ""))
     return out
 
 
@@ -760,7 +786,8 @@ def build():
         changing = [e for e in eff if e[3] != e[4]]
         assert changing, op
         r.undo = changing[:2]
-        r.corrupt = corruptions(max((e[4] for e in eff), key=lambda t: t.count("\nitem ")))[idx % 12]
+        r.base = max((e[4] for e in eff), key=lambda t: t.count("\nitem "))
+        r.edits = edits(r.base)
         rows.append(r)
     return rows
 
@@ -803,18 +830,19 @@ def emit(rows):
         data += lit_cases("k_%s_c4" % key, r.undo)
         clauses.append(("c4" if r.ref else "c3", "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step", "RunUndoRedo", "k_%s_c4" % key))
         cid = "c5" if r.ref else "c4"
-        label, bad, msg = r.corrupt
-        good = r.eff[0][4]
-        data.append("inline const RoundTrip k_%s_c5 = {%s, %s, %s, %s};" % (key, esc(label), raw(good), raw(bad), esc(msg)))
+        data.append("inline const RoundTrip k_%s_c5 = {%s,\n    %s,\n    {" % (key, esc("saved document"), raw(r.base)))
+        for mode, label, find, repl, msg in r.edits:
+            data.append("     {'%s', %s, %s, %s, %s}," % (mode, esc(label), esc(find), esc(repl), esc(msg)))
+        data.append("    }};")
         data.append("")
-        clauses.append((cid, "the resulting document loads and saves back identically, and the damaged text '%s' is refused with the message '%s'" % (label, msg), "RunRoundTrip", "k_%s_c5" % key))
+        clauses.append((cid, "a saved document loads and saves back identically, and %d textual edits of it (%s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text" % (len(r.edits), "; ".join(e[1] for e in r.edits)[:700]), "RunRoundTrip", "k_%s_c5" % key))
         tests.append("D8_EXTRA_TEST(%s) {" % r.test)
         for cl_id, text, fn, arg in clauses:
             tests.append("  // clause: %s %s" % (r.id, cl_id))
             tests.append('  %s::%s("%s", "%s", %s%s);' % (NS, fn, r.id, cl_id, "" if fn == "RunRegistered" else NS + "::", arg))
         tests.append("}")
         tests.append("")
-        ncase = len(r.eff) + len(r.ref) + len(r.undo) + 2
+        ncase = len(r.eff) + len(r.ref) + len(r.undo) + len(r.edits) + 1
         rows_out.append({"id": r.id, "test": "extra::" + r.test, "op": r.op, "kind": r.kind,
                          "statement": "Dino 8 editor operator '%s' (kernel dino8::kernel::editoroperators, collection '%s'): %s; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's." % (r.op, r.coll, KIND_TEXT[r.kind](r.p)),
                          "rest": REST_TEXT[r.kind],

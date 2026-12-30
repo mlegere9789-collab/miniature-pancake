@@ -25,11 +25,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'wrong header' is refused with the message 'not an editor document'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 12,
-  "corpus": "tables of 12 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 92,
+  "corpus": "tables of 92 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -63,11 +63,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'item before any collection' is refused with the message 'item before any collection'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 12,
-  "corpus": "tables of 12 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 92,
+  "corpus": "tables of 92 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -101,11 +101,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'repeated id' is refused with the message 'repeated item id'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 12,
-  "corpus": "tables of 12 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 92,
+  "corpus": "tables of 92 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -139,11 +139,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'flag 2' is refused with the message 'bad item flag'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 12,
-  "corpus": "tables of 12 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 92,
+  "corpus": "tables of 92 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -177,11 +177,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'active names no item' is refused with the message 'active id names no item'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 12,
-  "corpus": "tables of 12 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 92,
+  "corpus": "tables of 92 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -215,11 +215,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'next id too low' is refused with the message 'next id is not above every id'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 12,
-  "corpus": "tables of 12 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 92,
+  "corpus": "tables of 92 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -253,11 +253,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'unknown line' is refused with the message 'unknown line'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 12,
-  "corpus": "tables of 12 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 92,
+  "corpus": "tables of 92 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -291,11 +291,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'bad number' is refused with the message 'bad item value'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 12,
-  "corpus": "tables of 12 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 92,
+  "corpus": "tables of 92 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -329,11 +329,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'renamed field' is refused with the message 'bad item field'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 12,
-  "corpus": "tables of 12 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 92,
+  "corpus": "tables of 92 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -367,11 +367,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'collection with an extra word' is refused with the message 'unknown line'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 12,
-  "corpus": "tables of 12 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 92,
+  "corpus": "tables of 92 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -405,11 +405,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'repeated collection name' is refused with the message 'bad collection name'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 11,
-  "corpus": "tables of 11 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 91,
+  "corpus": "tables of 91 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -443,11 +443,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'setting without a name' is refused with the message 'bad setting line'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 12,
-  "corpus": "tables of 12 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 92,
+  "corpus": "tables of 92 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -481,11 +481,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'wrong header' is refused with the message 'not an editor document'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 12,
-  "corpus": "tables of 12 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 92,
+  "corpus": "tables of 92 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -519,11 +519,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'item before any collection' is refused with the message 'item before any collection'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 18,
-  "corpus": "tables of 18 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 98,
+  "corpus": "tables of 98 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -557,11 +557,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'repeated id' is refused with the message 'repeated item id'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 18,
-  "corpus": "tables of 18 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 98,
+  "corpus": "tables of 98 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -595,11 +595,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'flag 2' is refused with the message 'bad item flag'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 18,
-  "corpus": "tables of 18 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 98,
+  "corpus": "tables of 98 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -633,11 +633,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'active names no item' is refused with the message 'active id names no item'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 18,
-  "corpus": "tables of 18 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 98,
+  "corpus": "tables of 98 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -667,11 +667,11 @@
    },
    {
     "id": "c4",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'next id too low' is refused with the message 'next id is not above every id'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 15,
-  "corpus": "tables of 15 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 4 clauses",
+  "cases": 95,
+  "corpus": "tables of 95 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 4 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -701,11 +701,11 @@
    },
    {
     "id": "c4",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'unknown line' is refused with the message 'unknown line'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 15,
-  "corpus": "tables of 15 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 4 clauses",
+  "cases": 95,
+  "corpus": "tables of 95 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 4 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -735,11 +735,11 @@
    },
    {
     "id": "c4",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'bad number' is refused with the message 'bad item value'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 15,
-  "corpus": "tables of 15 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 4 clauses",
+  "cases": 95,
+  "corpus": "tables of 95 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 4 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -769,11 +769,11 @@
    },
    {
     "id": "c4",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'renamed field' is refused with the message 'bad item field'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 15,
-  "corpus": "tables of 15 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 4 clauses",
+  "cases": 95,
+  "corpus": "tables of 95 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 4 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -803,11 +803,11 @@
    },
    {
     "id": "c4",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'collection with an extra word' is refused with the message 'unknown line'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 15,
-  "corpus": "tables of 15 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 4 clauses",
+  "cases": 95,
+  "corpus": "tables of 95 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 4 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -837,11 +837,11 @@
    },
    {
     "id": "c4",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'repeated collection name' is refused with the message 'bad collection name'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 15,
-  "corpus": "tables of 15 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 4 clauses",
+  "cases": 95,
+  "corpus": "tables of 95 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 4 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -875,11 +875,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'setting without a name' is refused with the message 'bad setting line'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 10,
-  "corpus": "tables of 10 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 90,
+  "corpus": "tables of 90 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -913,11 +913,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'wrong header' is refused with the message 'not an editor document'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 10,
-  "corpus": "tables of 10 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 90,
+  "corpus": "tables of 90 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -951,11 +951,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'item before any collection' is refused with the message 'item before any collection'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 10,
-  "corpus": "tables of 10 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 90,
+  "corpus": "tables of 90 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -989,11 +989,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'repeated id' is refused with the message 'repeated item id'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 17,
-  "corpus": "tables of 17 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 97,
+  "corpus": "tables of 97 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1027,11 +1027,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'flag 2' is refused with the message 'bad item flag'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 17,
-  "corpus": "tables of 17 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 97,
+  "corpus": "tables of 97 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1065,11 +1065,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'active names no item' is refused with the message 'active id names no item'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 10,
-  "corpus": "tables of 10 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 90,
+  "corpus": "tables of 90 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1103,11 +1103,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'next id too low' is refused with the message 'next id is not above every id'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 11,
-  "corpus": "tables of 11 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 91,
+  "corpus": "tables of 91 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1141,11 +1141,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'unknown line' is refused with the message 'unknown line'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 11,
-  "corpus": "tables of 11 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 91,
+  "corpus": "tables of 91 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1179,11 +1179,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'bad number' is refused with the message 'bad item value'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 22,
-  "corpus": "tables of 22 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 102,
+  "corpus": "tables of 102 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1217,11 +1217,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'renamed field' is refused with the message 'bad item field'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 22,
-  "corpus": "tables of 22 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 102,
+  "corpus": "tables of 102 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1255,11 +1255,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'collection with an extra word' is refused with the message 'unknown line'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 22,
-  "corpus": "tables of 22 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 102,
+  "corpus": "tables of 102 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1293,11 +1293,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'repeated collection name' is refused with the message 'bad collection name'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 20,
-  "corpus": "tables of 20 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 100,
+  "corpus": "tables of 100 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1331,11 +1331,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'setting without a name' is refused with the message 'bad setting line'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 20,
-  "corpus": "tables of 20 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 100,
+  "corpus": "tables of 100 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1369,11 +1369,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'wrong header' is refused with the message 'not an editor document'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 23,
-  "corpus": "tables of 23 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 103,
+  "corpus": "tables of 103 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1407,11 +1407,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'item before any collection' is refused with the message 'item before any collection'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 23,
-  "corpus": "tables of 23 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 103,
+  "corpus": "tables of 103 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1445,11 +1445,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'repeated id' is refused with the message 'repeated item id'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 11,
-  "corpus": "tables of 11 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 91,
+  "corpus": "tables of 91 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1483,11 +1483,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'flag 2' is refused with the message 'bad item flag'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 10,
-  "corpus": "tables of 10 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 90,
+  "corpus": "tables of 90 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1521,11 +1521,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'active names no item' is refused with the message 'active id names no item'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 11,
-  "corpus": "tables of 11 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 91,
+  "corpus": "tables of 91 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1559,11 +1559,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'next id too low' is refused with the message 'next id is not above every id'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 11,
-  "corpus": "tables of 11 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 91,
+  "corpus": "tables of 91 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1597,11 +1597,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'unknown line' is refused with the message 'unknown line'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 11,
-  "corpus": "tables of 11 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 91,
+  "corpus": "tables of 91 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1635,11 +1635,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'bad number' is refused with the message 'bad item value'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 25,
-  "corpus": "tables of 25 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 105,
+  "corpus": "tables of 105 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1673,11 +1673,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'renamed field' is refused with the message 'bad item field'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 25,
-  "corpus": "tables of 25 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 105,
+  "corpus": "tables of 105 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1711,11 +1711,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'collection with an extra word' is refused with the message 'unknown line'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 25,
-  "corpus": "tables of 25 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 105,
+  "corpus": "tables of 105 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1749,11 +1749,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'repeated collection name' is refused with the message 'bad collection name'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 25,
-  "corpus": "tables of 25 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 105,
+  "corpus": "tables of 105 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1787,11 +1787,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'setting without a name' is refused with the message 'bad setting line'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 25,
-  "corpus": "tables of 25 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 105,
+  "corpus": "tables of 105 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1825,11 +1825,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'wrong header' is refused with the message 'not an editor document'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 11,
-  "corpus": "tables of 11 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 91,
+  "corpus": "tables of 91 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1863,11 +1863,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'item before any collection' is refused with the message 'item before any collection'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 11,
-  "corpus": "tables of 11 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 91,
+  "corpus": "tables of 91 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1901,11 +1901,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'repeated id' is refused with the message 'repeated item id'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 11,
-  "corpus": "tables of 11 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 91,
+  "corpus": "tables of 91 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1939,11 +1939,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'flag 2' is refused with the message 'bad item flag'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 18,
-  "corpus": "tables of 18 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 98,
+  "corpus": "tables of 98 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1977,11 +1977,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'active names no item' is refused with the message 'active id names no item'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 18,
-  "corpus": "tables of 18 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 98,
+  "corpus": "tables of 98 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -2015,11 +2015,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'next id too low' is refused with the message 'next id is not above every id'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 12,
-  "corpus": "tables of 12 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 92,
+  "corpus": "tables of 92 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -2053,11 +2053,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'unknown line' is refused with the message 'unknown line'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 18,
-  "corpus": "tables of 18 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 98,
+  "corpus": "tables of 98 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -2091,11 +2091,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'bad number' is refused with the message 'bad item value'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 17,
-  "corpus": "tables of 17 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 97,
+  "corpus": "tables of 97 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -2129,11 +2129,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'renamed field' is refused with the message 'bad item field'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 21,
-  "corpus": "tables of 21 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 101,
+  "corpus": "tables of 101 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -2155,7 +2155,7 @@
    },
    {
     "id": "c2",
-    "text": "6 table cases: equal starts; later strip ends earlier; longer first strip; negative start; one selected, old settings replaced; two selected"
+    "text": "7 table cases: a later strip starts earlier and another ends later; equal starts; later strip ends earlier; longer first strip; negative start; one selected, old settings replaced; two selected"
    },
    {
     "id": "c3",
@@ -2167,11 +2167,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'collection with an extra word' is refused with the message 'unknown line'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 12,
-  "corpus": "tables of 12 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 93,
+  "corpus": "tables of 93 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -2205,11 +2205,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'repeated collection name' is refused with the message 'bad collection name'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 17,
-  "corpus": "tables of 17 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 97,
+  "corpus": "tables of 97 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -2243,11 +2243,11 @@
    },
    {
     "id": "c5",
-    "text": "the resulting document loads and saves back identically, and the damaged text 'setting without a name' is refused with the message 'bad setting line'"
+    "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 11,
-  "corpus": "tables of 11 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 91,
+  "corpus": "tables of 91 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"

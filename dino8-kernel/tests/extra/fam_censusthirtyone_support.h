@@ -27,11 +27,17 @@ struct Case {
   const char* want;  // document after; empty when the call must be refused
   const char* msg;   // refusal message; empty when the call must succeed
 };
+struct Edit {
+  char mode;  // 'r' refused with msg, 'e' accepted and saved back as the edited text, 'o' accepted and saved back as the original text
+  const char* label;
+  const char* find;  // first occurrence is replaced; empty: repl is appended
+  const char* repl;
+  const char* msg;
+};
 struct RoundTrip {
   const char* label;
   const char* good;
-  const char* bad;
-  const char* msg;
+  std::vector<Edit> edits;
 };
 
 inline eo::Call CallOf(const Case& c) {
@@ -105,19 +111,36 @@ inline void RunUndoRedo(const char* row, const char* clause, const std::vector<C
   }
 }
 
-// c5: a document written by Save loads and saves back unchanged; the damaged text is refused with the exact message.
+// c5: a document written by Save loads and saves back unchanged; every textual edit of it is accepted or refused as its table entry says.
 inline void RunRoundTrip(const char* row, const char* clause, const RoundTrip& r) {
   eo::Document d;
   const eo::Status ok = eo::Load(r.good, &d);
   d8test::Check(ok.ok, famh::Where(row, r.label, (std::string(clause) + " the document loads").c_str()).c_str());
   famh::CheckBytes(row, r.label, (std::string(clause) + " save after load").c_str(), eo::Save(d), r.good);
-  eo::Document untouched;
-  untouched.settings["marker"] = "kept";
-  eo::Document target = untouched;
-  const eo::Status bad = eo::Load(r.bad, &target);
-  d8test::Check(!bad.ok, famh::Where(row, r.label, (std::string(clause) + " the damaged text is refused").c_str()).c_str());
-  famh::CheckBytes(row, r.label, (std::string(clause) + " refusal message").c_str(), bad.message, r.msg);
-  d8test::Check(target.settings == untouched.settings && target.collections.empty(), famh::Where(row, r.label, (std::string(clause) + " a refused load leaves the target alone").c_str()).c_str());
+  for (const Edit& e : r.edits) {
+    std::string text = r.good;
+    const std::string find = e.find;
+    if (find.empty()) {
+      text += e.repl;
+    } else {
+      const std::size_t at = text.find(find);
+      d8test::Check(at != std::string::npos, famh::Where(row, e.label, (std::string(clause) + " the edit applies to the document").c_str()).c_str());
+      if (at == std::string::npos) continue;
+      text.replace(at, find.size(), e.repl);
+    }
+    eo::Document untouched;
+    untouched.settings["marker"] = "kept";
+    eo::Document target = untouched;
+    const eo::Status st = eo::Load(text, &target);
+    if (e.mode == 'r') {
+      d8test::Check(!st.ok, famh::Where(row, e.label, (std::string(clause) + " the edited text is refused").c_str()).c_str());
+      famh::CheckBytes(row, e.label, (std::string(clause) + " refusal message").c_str(), st.message, e.msg);
+      d8test::Check(target.settings == untouched.settings && target.collections.empty(), famh::Where(row, e.label, (std::string(clause) + " a refused load leaves the target alone").c_str()).c_str());
+    } else {
+      d8test::Check(st.ok, famh::Where(row, e.label, (std::string(clause) + " the edited text is accepted: " + st.message).c_str()).c_str());
+      famh::CheckBytes(row, e.label, (std::string(clause) + " saved back").c_str(), eo::Save(target), e.mode == 'e' ? text : std::string(r.good));
+    }
+  }
 }
 
 }  // namespace fam_censusthirtyone

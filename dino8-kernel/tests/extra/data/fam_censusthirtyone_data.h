@@ -219,18 +219,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_seq0026_c5 = {"wrong header", R"DOC(dino8-editor-document 1
-setting keep=7
-collection strips active=0 next=6
-item id=1 name=F1 sel=1 hid=0 lock=1 mute=0 group=1 kind=1 tag=9 x=5 y=2 a=10 b=8
-item id=2 name=F2 sel=0 hid=0 lock=0 mute=0 group=2 kind=2 tag=7 x=2 y=4 a=9 b=3
-item id=3 name=F3 sel=1 hid=1 lock=1 mute=1 group=2 kind=2 tag=4 x=3 y=4 a=7 b=8
-item id=4 name=F4 sel=0 hid=1 lock=0 mute=0 group=3 kind=1 tag=1 x=-2 y=2 a=12 b=1
-item id=5 name=F5 sel=0 hid=0 lock=1 mute=0 group=2 kind=4 tag=9 x=6 y=5 a=19 b=5
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 2
+inline const RoundTrip k_seq0026_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=3 next=7
 item id=1 name=F1 sel=0 hid=1 lock=1 mute=1 group=1 kind=2 tag=8 x=6 y=2 a=6 b=4
@@ -242,7 +232,90 @@ item id=6 name=F6 sel=0 hid=1 lock=1 mute=0 group=0 kind=0 tag=9 x=-1 y=4 a=19 b
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "not an editor document"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection strips active=3 next=7\nitem id=1 name=F1 sel=0 hid=1 lock=1 mute=1 group=1 kind=2 tag=8 x=6 y=2 a=6 b=4\nitem id=2 name=F2 sel=0 hid=0 lock=1 mute=1 group=2 kind=4 tag=5 x=0 y=-1 a=2 b=7\nitem id=3 name=F3 sel=1 hid=1 lock=1 mute=0 group=1 kind=2 tag=1 x=2 y=-2 a=12 b=4\nitem id=4 name=F4 sel=0 hid=1 lock=1 mute=0 group=0 kind=4 tag=4 x=3 y=1 a=13 b=5\nitem id=5 name=F5 sel=0 hid=1 lock=0 mute=1 group=0 kind=4 tag=3 x=-3 y=2 a=5 b=8\nitem id=6 name=F6 sel=0 hid=1 lock=1 mute=0 group=0 kind=0 tag=9 x=-1 y=4 a=19 b=8\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection strips active=3 next=7\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=F1 sel=0 hid=1 lock=1 mute=1 group=1 kind=2 tag=8 x=6 y=2 a=6 b=4\n", "item id=1 name=F1 sel=0 hid=1 lock=1 mute=1 group=1 kind=2 tag=8 x=6 y=2 a=6 b=4\nitem id=1 name=F1 sel=0 hid=1 lock=1 mute=1 group=1 kind=2 tag=8 x=6 y=2 a=6 b=4\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=0 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=0 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=1 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=1 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=1 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=1 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=1 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=1 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=0 ", " sel=00 ", "bad item flag"},
+     {'r', "active names no item", "active=3", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=7", "next=6", "next id is not above every id"},
+     {'r', "next is 0", "next=7", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=7", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=7", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=3", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=3", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=3", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=3", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=7", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=4", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=F1 sel=0 hid=1 lock=1 mute=1 group=1 kind=2 tag=8 x=6 y=2 a=6 b=4", "item id=1 name=F1 sel=0 hid=1 lock=1 mute=1 group=1 kind=2 tag=8 x=6 y=2 a=6 b=4 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=F1 sel=0 hid=1 lock=1 mute=1 group=1 kind=2 tag=8 x=6 y=2 a=6 b=4", "\nitemx id=1 name=F1 sel=0 hid=1 lock=1 mute=1 group=1 kind=2 tag=8 x=6 y=2 a=6 b=4", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=1", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=1", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=1", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=2", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=2", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=8", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=8", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=6", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=6", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=6", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=6", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=6", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=2", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=2", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=6", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=6", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=4", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=4", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=F1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=F1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=1", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=1", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=2", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=8", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection strips active=3 next=7\n", "collection strips active=3 next=7\ncollection strips active=3 next=7\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection strips active=3 next=7", "collection strips active=3 next=7 extra", "unknown line"},
+     {'r', "collection words swapped", " active=3 next=7", " next=7 active=3", "unknown line"},
+     {'r', "collection line with a double space", "collection strips", "collection  strips", "unknown line"},
+     {'r', "collection name with an equals sign", "collection strips", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_seq0109_c2 = {
     {"mixed selection and mixed flags", "strips.unlock", {},
@@ -457,19 +530,10 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_seq0109_c5 = {"item before any collection", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_seq0109_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
-collection strips active=0 next=6
-item id=1 name=F1 sel=1 hid=1 lock=0 mute=1 group=2 kind=3 tag=7 x=-2 y=2 a=17 b=4
-item id=2 name=F2 sel=0 hid=0 lock=0 mute=1 group=3 kind=2 tag=6 x=5 y=-3 a=3 b=5
-item id=3 name=F3 sel=1 hid=0 lock=0 mute=0 group=1 kind=4 tag=0 x=3 y=6 a=5 b=3
-item id=4 name=F4 sel=0 hid=1 lock=0 mute=0 group=1 kind=3 tag=8 x=-2 y=-1 a=12 b=7
-item id=5 name=F5 sel=0 hid=0 lock=1 mute=1 group=3 kind=4 tag=3 x=5 y=4 a=18 b=5
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
-setting keep=7
+collection strips active=3 next=7
 item id=1 name=F1 sel=0 hid=1 lock=1 mute=0 group=2 kind=0 tag=7 x=2 y=5 a=0 b=1
 item id=2 name=F2 sel=0 hid=0 lock=0 mute=1 group=2 kind=2 tag=2 x=-1 y=3 a=7 b=4
 item id=3 name=F3 sel=1 hid=0 lock=0 mute=0 group=2 kind=2 tag=2 x=1 y=5 a=11 b=7
@@ -479,7 +543,90 @@ item id=6 name=F6 sel=0 hid=0 lock=0 mute=1 group=2 kind=1 tag=1 x=2 y=-3 a=8 b=
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "item before any collection"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection strips active=3 next=7\nitem id=1 name=F1 sel=0 hid=1 lock=1 mute=0 group=2 kind=0 tag=7 x=2 y=5 a=0 b=1\nitem id=2 name=F2 sel=0 hid=0 lock=0 mute=1 group=2 kind=2 tag=2 x=-1 y=3 a=7 b=4\nitem id=3 name=F3 sel=1 hid=0 lock=0 mute=0 group=2 kind=2 tag=2 x=1 y=5 a=11 b=7\nitem id=4 name=F4 sel=0 hid=0 lock=1 mute=0 group=3 kind=0 tag=7 x=-2 y=3 a=19 b=5\nitem id=5 name=F5 sel=0 hid=0 lock=1 mute=0 group=3 kind=2 tag=4 x=-3 y=0 a=9 b=7\nitem id=6 name=F6 sel=0 hid=0 lock=0 mute=1 group=2 kind=1 tag=1 x=2 y=-3 a=8 b=2\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection strips active=3 next=7\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=F1 sel=0 hid=1 lock=1 mute=0 group=2 kind=0 tag=7 x=2 y=5 a=0 b=1\n", "item id=1 name=F1 sel=0 hid=1 lock=1 mute=0 group=2 kind=0 tag=7 x=2 y=5 a=0 b=1\nitem id=1 name=F1 sel=0 hid=1 lock=1 mute=0 group=2 kind=0 tag=7 x=2 y=5 a=0 b=1\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=0 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=0 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=1 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=1 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=1 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=1 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=0 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=0 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=0 ", " sel=00 ", "bad item flag"},
+     {'r', "active names no item", "active=3", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=7", "next=6", "next id is not above every id"},
+     {'r', "next is 0", "next=7", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=7", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=7", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=3", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=3", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=3", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=3", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=7", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=1", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=F1 sel=0 hid=1 lock=1 mute=0 group=2 kind=0 tag=7 x=2 y=5 a=0 b=1", "item id=1 name=F1 sel=0 hid=1 lock=1 mute=0 group=2 kind=0 tag=7 x=2 y=5 a=0 b=1 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=F1 sel=0 hid=1 lock=1 mute=0 group=2 kind=0 tag=7 x=2 y=5 a=0 b=1", "\nitemx id=1 name=F1 sel=0 hid=1 lock=1 mute=0 group=2 kind=0 tag=7 x=2 y=5 a=0 b=1", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=2", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=2", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=2", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=0", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=0", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=7", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=7", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=2", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=2", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=2", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=2", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=2", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=5", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=5", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=0", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=0", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=1", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=1", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=F1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=F1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=2", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=2", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=0", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=7", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection strips active=3 next=7\n", "collection strips active=3 next=7\ncollection strips active=3 next=7\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection strips active=3 next=7", "collection strips active=3 next=7 extra", "unknown line"},
+     {'r', "collection words swapped", " active=3 next=7", " next=7 active=3", "unknown line"},
+     {'r', "collection line with a double space", "collection strips", "collection  strips", "unknown line"},
+     {'r', "collection name with an equals sign", "collection strips", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_seq0033_c2 = {
     {"mixed selection and mixed flags", "strips.mute", {},
@@ -696,21 +843,10 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_seq0033_c5 = {"repeated id", R"DOC(dino8-editor-document 1
-setting keep=7
-collection strips active=0 next=6
-item id=1 name=F1 sel=1 hid=1 lock=1 mute=1 group=3 kind=3 tag=5 x=3 y=3 a=11 b=6
-item id=2 name=F2 sel=0 hid=1 lock=0 mute=0 group=1 kind=2 tag=4 x=3 y=5 a=19 b=2
-item id=3 name=F3 sel=1 hid=1 lock=0 mute=1 group=1 kind=3 tag=8 x=1 y=-1 a=6 b=4
-item id=4 name=F4 sel=0 hid=1 lock=1 mute=1 group=0 kind=3 tag=5 x=6 y=-2 a=14 b=6
-item id=5 name=F5 sel=0 hid=0 lock=1 mute=0 group=3 kind=2 tag=2 x=3 y=4 a=7 b=8
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_seq0033_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=3 next=7
-item id=1 name=F1 sel=0 hid=1 lock=1 mute=0 group=1 kind=1 tag=9 x=6 y=3 a=8 b=4
 item id=1 name=F1 sel=0 hid=1 lock=1 mute=0 group=1 kind=1 tag=9 x=6 y=3 a=8 b=4
 item id=2 name=F2 sel=0 hid=1 lock=0 mute=1 group=0 kind=3 tag=1 x=-3 y=-2 a=0 b=5
 item id=3 name=F3 sel=1 hid=1 lock=0 mute=1 group=0 kind=2 tag=5 x=2 y=-3 a=11 b=9
@@ -720,7 +856,90 @@ item id=6 name=F6 sel=0 hid=0 lock=0 mute=0 group=2 kind=2 tag=1 x=-3 y=3 a=7 b=
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "repeated item id"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection strips active=3 next=7\nitem id=1 name=F1 sel=0 hid=1 lock=1 mute=0 group=1 kind=1 tag=9 x=6 y=3 a=8 b=4\nitem id=2 name=F2 sel=0 hid=1 lock=0 mute=1 group=0 kind=3 tag=1 x=-3 y=-2 a=0 b=5\nitem id=3 name=F3 sel=1 hid=1 lock=0 mute=1 group=0 kind=2 tag=5 x=2 y=-3 a=11 b=9\nitem id=4 name=F4 sel=0 hid=0 lock=1 mute=1 group=0 kind=4 tag=3 x=-2 y=1 a=6 b=7\nitem id=5 name=F5 sel=0 hid=0 lock=0 mute=1 group=3 kind=0 tag=4 x=-3 y=4 a=5 b=1\nitem id=6 name=F6 sel=0 hid=0 lock=0 mute=0 group=2 kind=2 tag=1 x=-3 y=3 a=7 b=5\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection strips active=3 next=7\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=F1 sel=0 hid=1 lock=1 mute=0 group=1 kind=1 tag=9 x=6 y=3 a=8 b=4\n", "item id=1 name=F1 sel=0 hid=1 lock=1 mute=0 group=1 kind=1 tag=9 x=6 y=3 a=8 b=4\nitem id=1 name=F1 sel=0 hid=1 lock=1 mute=0 group=1 kind=1 tag=9 x=6 y=3 a=8 b=4\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=0 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=0 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=1 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=1 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=1 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=1 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=0 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=0 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=0 ", " sel=00 ", "bad item flag"},
+     {'r', "active names no item", "active=3", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=7", "next=6", "next id is not above every id"},
+     {'r', "next is 0", "next=7", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=7", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=7", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=3", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=3", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=3", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=3", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=7", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=4", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=F1 sel=0 hid=1 lock=1 mute=0 group=1 kind=1 tag=9 x=6 y=3 a=8 b=4", "item id=1 name=F1 sel=0 hid=1 lock=1 mute=0 group=1 kind=1 tag=9 x=6 y=3 a=8 b=4 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=F1 sel=0 hid=1 lock=1 mute=0 group=1 kind=1 tag=9 x=6 y=3 a=8 b=4", "\nitemx id=1 name=F1 sel=0 hid=1 lock=1 mute=0 group=1 kind=1 tag=9 x=6 y=3 a=8 b=4", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=1", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=1", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=1", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=1", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=1", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=9", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=9", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=6", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=6", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=6", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=6", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=6", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=3", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=3", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=8", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=8", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=4", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=4", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=F1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=F1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=1", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=1", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=1", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=9", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection strips active=3 next=7\n", "collection strips active=3 next=7\ncollection strips active=3 next=7\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection strips active=3 next=7", "collection strips active=3 next=7 extra", "unknown line"},
+     {'r', "collection words swapped", " active=3 next=7", " next=7 active=3", "unknown line"},
+     {'r', "collection line with a double space", "collection strips", "collection  strips", "unknown line"},
+     {'r', "collection name with an equals sign", "collection strips", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_gre0034_c2 = {
     {"mixed selection and mixed flags", "layers.hide", {},
@@ -937,21 +1156,11 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_gre0034_c5 = {"flag 2", R"DOC(dino8-editor-document 1
-setting keep=7
-collection layers active=0 next=6
-item id=1 name=F1 sel=1 hid=1 lock=1 mute=0 group=2 kind=3 tag=5 x=6 y=2 a=9 b=2
-item id=2 name=F2 sel=0 hid=1 lock=0 mute=0 group=2 kind=3 tag=0 x=0 y=-3 a=12 b=1
-item id=3 name=F3 sel=1 hid=1 lock=1 mute=1 group=2 kind=3 tag=5 x=3 y=3 a=9 b=3
-item id=4 name=F4 sel=0 hid=0 lock=1 mute=1 group=3 kind=3 tag=9 x=3 y=4 a=4 b=9
-item id=5 name=F5 sel=0 hid=1 lock=1 mute=0 group=2 kind=0 tag=5 x=3 y=4 a=9 b=1
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_gre0034_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
 collection layers active=3 next=7
-item id=1 name=F1 sel=2 hid=0 lock=0 mute=1 group=2 kind=3 tag=3 x=4 y=-3 a=17 b=1
+item id=1 name=F1 sel=0 hid=0 lock=0 mute=1 group=2 kind=3 tag=3 x=4 y=-3 a=17 b=1
 item id=2 name=F2 sel=0 hid=1 lock=1 mute=1 group=1 kind=1 tag=7 x=3 y=0 a=20 b=1
 item id=3 name=F3 sel=1 hid=1 lock=1 mute=0 group=2 kind=0 tag=4 x=3 y=4 a=7 b=5
 item id=4 name=F4 sel=0 hid=1 lock=0 mute=0 group=0 kind=0 tag=7 x=-3 y=2 a=20 b=4
@@ -960,7 +1169,90 @@ item id=6 name=F6 sel=0 hid=1 lock=0 mute=0 group=3 kind=2 tag=8 x=-3 y=3 a=15 b
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "bad item flag"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection layers active=3 next=7\nitem id=1 name=F1 sel=0 hid=0 lock=0 mute=1 group=2 kind=3 tag=3 x=4 y=-3 a=17 b=1\nitem id=2 name=F2 sel=0 hid=1 lock=1 mute=1 group=1 kind=1 tag=7 x=3 y=0 a=20 b=1\nitem id=3 name=F3 sel=1 hid=1 lock=1 mute=0 group=2 kind=0 tag=4 x=3 y=4 a=7 b=5\nitem id=4 name=F4 sel=0 hid=1 lock=0 mute=0 group=0 kind=0 tag=7 x=-3 y=2 a=20 b=4\nitem id=5 name=F5 sel=0 hid=1 lock=0 mute=1 group=2 kind=2 tag=1 x=1 y=-3 a=8 b=4\nitem id=6 name=F6 sel=0 hid=1 lock=0 mute=0 group=3 kind=2 tag=8 x=-3 y=3 a=15 b=8\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection layers active=3 next=7\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=F1 sel=0 hid=0 lock=0 mute=1 group=2 kind=3 tag=3 x=4 y=-3 a=17 b=1\n", "item id=1 name=F1 sel=0 hid=0 lock=0 mute=1 group=2 kind=3 tag=3 x=4 y=-3 a=17 b=1\nitem id=1 name=F1 sel=0 hid=0 lock=0 mute=1 group=2 kind=3 tag=3 x=4 y=-3 a=17 b=1\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=0 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=0 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=0 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=0 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=0 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=0 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=1 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=1 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=0 ", " sel=00 ", "bad item flag"},
+     {'r', "active names no item", "active=3", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=7", "next=6", "next id is not above every id"},
+     {'r', "next is 0", "next=7", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=7", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=7", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=3", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=3", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=3", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=3", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=7", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=1", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=F1 sel=0 hid=0 lock=0 mute=1 group=2 kind=3 tag=3 x=4 y=-3 a=17 b=1", "item id=1 name=F1 sel=0 hid=0 lock=0 mute=1 group=2 kind=3 tag=3 x=4 y=-3 a=17 b=1 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=F1 sel=0 hid=0 lock=0 mute=1 group=2 kind=3 tag=3 x=4 y=-3 a=17 b=1", "\nitemx id=1 name=F1 sel=0 hid=0 lock=0 mute=1 group=2 kind=3 tag=3 x=4 y=-3 a=17 b=1", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=2", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=2", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=2", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=3", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=3", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=3", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=3", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=4", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=4", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=4", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=4", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=4", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=-3", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=-3", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=17", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=17", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=1", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=1", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=F1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=F1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=2", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=2", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=3", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=3", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection layers active=3 next=7\n", "collection layers active=3 next=7\ncollection layers active=3 next=7\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection layers active=3 next=7", "collection layers active=3 next=7 extra", "unknown line"},
+     {'r', "collection words swapped", " active=3 next=7", " next=7 active=3", "unknown line"},
+     {'r', "collection line with a double space", "collection layers", "collection  layers", "unknown line"},
+     {'r', "collection name with an equals sign", "collection layers", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_gre0043_c2 = {
     {"mixed selection and mixed flags", "layers.reveal", {},
@@ -1195,20 +1487,10 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_gre0043_c5 = {"active names no item", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_gre0043_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
-collection layers active=0 next=6
-item id=1 name=F1 sel=1 hid=0 lock=1 mute=0 group=2 kind=4 tag=6 x=2 y=4 a=10 b=9
-item id=2 name=F2 sel=0 hid=0 lock=0 mute=1 group=1 kind=1 tag=6 x=3 y=0 a=6 b=3
-item id=3 name=F3 sel=1 hid=0 lock=0 mute=0 group=2 kind=2 tag=4 x=4 y=5 a=17 b=3
-item id=4 name=F4 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=8 x=2 y=0 a=5 b=1
-item id=5 name=F5 sel=0 hid=0 lock=0 mute=0 group=3 kind=0 tag=2 x=1 y=-2 a=3 b=3
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
-setting keep=7
-collection layers active=99 next=7
+collection layers active=3 next=7
 item id=1 name=F1 sel=0 hid=0 lock=0 mute=0 group=1 kind=0 tag=9 x=-3 y=-2 a=4 b=6
 item id=2 name=F2 sel=0 hid=0 lock=0 mute=1 group=3 kind=0 tag=6 x=1 y=5 a=8 b=7
 item id=3 name=F3 sel=1 hid=0 lock=1 mute=1 group=0 kind=1 tag=1 x=-3 y=-2 a=20 b=6
@@ -1218,7 +1500,90 @@ item id=6 name=F6 sel=0 hid=0 lock=1 mute=0 group=3 kind=2 tag=5 x=2 y=6 a=19 b=
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "active id names no item"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection layers active=3 next=7\nitem id=1 name=F1 sel=0 hid=0 lock=0 mute=0 group=1 kind=0 tag=9 x=-3 y=-2 a=4 b=6\nitem id=2 name=F2 sel=0 hid=0 lock=0 mute=1 group=3 kind=0 tag=6 x=1 y=5 a=8 b=7\nitem id=3 name=F3 sel=1 hid=0 lock=1 mute=1 group=0 kind=1 tag=1 x=-3 y=-2 a=20 b=6\nitem id=4 name=F4 sel=0 hid=0 lock=0 mute=1 group=2 kind=0 tag=5 x=1 y=-3 a=4 b=2\nitem id=5 name=F5 sel=0 hid=0 lock=1 mute=0 group=1 kind=0 tag=8 x=4 y=1 a=11 b=9\nitem id=6 name=F6 sel=0 hid=0 lock=1 mute=0 group=3 kind=2 tag=5 x=2 y=6 a=19 b=9\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection layers active=3 next=7\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=F1 sel=0 hid=0 lock=0 mute=0 group=1 kind=0 tag=9 x=-3 y=-2 a=4 b=6\n", "item id=1 name=F1 sel=0 hid=0 lock=0 mute=0 group=1 kind=0 tag=9 x=-3 y=-2 a=4 b=6\nitem id=1 name=F1 sel=0 hid=0 lock=0 mute=0 group=1 kind=0 tag=9 x=-3 y=-2 a=4 b=6\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=0 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=0 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=0 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=0 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=0 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=0 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=0 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=0 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=0 ", " sel=00 ", "bad item flag"},
+     {'r', "active names no item", "active=3", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=7", "next=6", "next id is not above every id"},
+     {'r', "next is 0", "next=7", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=7", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=7", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=3", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=3", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=3", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=3", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=7", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=6", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=F1 sel=0 hid=0 lock=0 mute=0 group=1 kind=0 tag=9 x=-3 y=-2 a=4 b=6", "item id=1 name=F1 sel=0 hid=0 lock=0 mute=0 group=1 kind=0 tag=9 x=-3 y=-2 a=4 b=6 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=F1 sel=0 hid=0 lock=0 mute=0 group=1 kind=0 tag=9 x=-3 y=-2 a=4 b=6", "\nitemx id=1 name=F1 sel=0 hid=0 lock=0 mute=0 group=1 kind=0 tag=9 x=-3 y=-2 a=4 b=6", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=1", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=1", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=1", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=0", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=0", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=9", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=9", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=-3", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=-3", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=-3", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=-3", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=-3", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=-2", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=-2", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=4", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=4", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=6", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=6", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=F1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=F1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=1", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=1", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=0", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=9", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection layers active=3 next=7\n", "collection layers active=3 next=7\ncollection layers active=3 next=7\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection layers active=3 next=7", "collection layers active=3 next=7 extra", "unknown line"},
+     {'r', "collection words swapped", " active=3 next=7", " next=7 active=3", "unknown line"},
+     {'r', "collection line with a double space", "collection layers", "collection  layers", "unknown line"},
+     {'r', "collection name with an equals sign", "collection layers", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_gre0036_c2 = {
     {"mixed selection and mixed flags", "layers.lock_all", {},
@@ -1453,20 +1818,10 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_gre0036_c5 = {"next id too low", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_gre0036_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
-collection layers active=0 next=6
-item id=1 name=F1 sel=1 hid=0 lock=1 mute=1 group=2 kind=0 tag=1 x=4 y=0 a=8 b=3
-item id=2 name=F2 sel=0 hid=1 lock=1 mute=0 group=0 kind=3 tag=2 x=-1 y=1 a=6 b=9
-item id=3 name=F3 sel=1 hid=1 lock=1 mute=0 group=3 kind=0 tag=1 x=1 y=2 a=3 b=8
-item id=4 name=F4 sel=0 hid=0 lock=1 mute=0 group=1 kind=3 tag=8 x=0 y=0 a=14 b=9
-item id=5 name=F5 sel=0 hid=1 lock=1 mute=1 group=2 kind=1 tag=7 x=-3 y=2 a=8 b=1
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
-setting keep=7
-collection layers active=3 next=1
+collection layers active=3 next=7
 item id=1 name=F1 sel=0 hid=1 lock=1 mute=0 group=3 kind=3 tag=1 x=-3 y=-2 a=20 b=7
 item id=2 name=F2 sel=0 hid=1 lock=1 mute=1 group=2 kind=1 tag=7 x=-2 y=4 a=6 b=3
 item id=3 name=F3 sel=1 hid=1 lock=1 mute=1 group=2 kind=3 tag=4 x=-1 y=0 a=17 b=2
@@ -1476,7 +1831,90 @@ item id=6 name=F6 sel=0 hid=0 lock=1 mute=1 group=3 kind=3 tag=5 x=2 y=5 a=18 b=
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "next id is not above every id"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection layers active=3 next=7\nitem id=1 name=F1 sel=0 hid=1 lock=1 mute=0 group=3 kind=3 tag=1 x=-3 y=-2 a=20 b=7\nitem id=2 name=F2 sel=0 hid=1 lock=1 mute=1 group=2 kind=1 tag=7 x=-2 y=4 a=6 b=3\nitem id=3 name=F3 sel=1 hid=1 lock=1 mute=1 group=2 kind=3 tag=4 x=-1 y=0 a=17 b=2\nitem id=4 name=F4 sel=0 hid=0 lock=1 mute=0 group=0 kind=4 tag=0 x=4 y=4 a=7 b=5\nitem id=5 name=F5 sel=0 hid=0 lock=1 mute=1 group=1 kind=3 tag=0 x=3 y=3 a=17 b=4\nitem id=6 name=F6 sel=0 hid=0 lock=1 mute=1 group=3 kind=3 tag=5 x=2 y=5 a=18 b=7\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection layers active=3 next=7\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=F1 sel=0 hid=1 lock=1 mute=0 group=3 kind=3 tag=1 x=-3 y=-2 a=20 b=7\n", "item id=1 name=F1 sel=0 hid=1 lock=1 mute=0 group=3 kind=3 tag=1 x=-3 y=-2 a=20 b=7\nitem id=1 name=F1 sel=0 hid=1 lock=1 mute=0 group=3 kind=3 tag=1 x=-3 y=-2 a=20 b=7\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=0 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=0 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=1 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=1 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=1 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=1 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=0 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=0 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=0 ", " sel=00 ", "bad item flag"},
+     {'r', "active names no item", "active=3", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=7", "next=6", "next id is not above every id"},
+     {'r', "next is 0", "next=7", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=7", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=7", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=3", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=3", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=3", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=3", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=7", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=7", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=F1 sel=0 hid=1 lock=1 mute=0 group=3 kind=3 tag=1 x=-3 y=-2 a=20 b=7", "item id=1 name=F1 sel=0 hid=1 lock=1 mute=0 group=3 kind=3 tag=1 x=-3 y=-2 a=20 b=7 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=F1 sel=0 hid=1 lock=1 mute=0 group=3 kind=3 tag=1 x=-3 y=-2 a=20 b=7", "\nitemx id=1 name=F1 sel=0 hid=1 lock=1 mute=0 group=3 kind=3 tag=1 x=-3 y=-2 a=20 b=7", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=3", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=3", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=3", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=3", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=3", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=1", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=1", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=-3", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=-3", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=-3", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=-3", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=-3", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=-2", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=-2", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=20", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=20", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=7", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=7", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=F1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=F1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=3", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=3", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=3", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=1", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection layers active=3 next=7\n", "collection layers active=3 next=7\ncollection layers active=3 next=7\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection layers active=3 next=7", "collection layers active=3 next=7 extra", "unknown line"},
+     {'r', "collection words swapped", " active=3 next=7", " next=7 active=3", "unknown line"},
+     {'r', "collection line with a double space", "collection layers", "collection  layers", "unknown line"},
+     {'r', "collection name with an equals sign", "collection layers", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_gre0035_c2 = {
     {"mixed selection and mixed flags", "layers.isolate", {},
@@ -1692,18 +2130,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_gre0035_c5 = {"unknown line", R"DOC(dino8-editor-document 1
-setting keep=7
-collection layers active=0 next=6
-item id=1 name=F1 sel=1 hid=1 lock=0 mute=1 group=2 kind=0 tag=1 x=2 y=1 a=12 b=8
-item id=2 name=F2 sel=0 hid=1 lock=1 mute=1 group=3 kind=4 tag=4 x=4 y=-2 a=7 b=2
-item id=3 name=F3 sel=1 hid=1 lock=1 mute=0 group=3 kind=1 tag=6 x=6 y=1 a=4 b=5
-item id=4 name=F4 sel=0 hid=1 lock=0 mute=0 group=0 kind=4 tag=7 x=5 y=-3 a=8 b=7
-item id=5 name=F5 sel=0 hid=1 lock=0 mute=0 group=2 kind=3 tag=7 x=5 y=-2 a=1 b=7
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_gre0035_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
 collection layers active=3 next=7
 item id=1 name=F1 sel=0 hid=1 lock=0 mute=1 group=1 kind=3 tag=3 x=-2 y=6 a=9 b=2
@@ -1715,8 +2143,90 @@ item id=6 name=F6 sel=0 hid=1 lock=1 mute=0 group=0 kind=0 tag=6 x=1 y=3 a=1 b=1
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-bogus line
-)DOC", "unknown line"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection layers active=3 next=7\nitem id=1 name=F1 sel=0 hid=1 lock=0 mute=1 group=1 kind=3 tag=3 x=-2 y=6 a=9 b=2\nitem id=2 name=F2 sel=0 hid=1 lock=1 mute=0 group=0 kind=4 tag=2 x=-3 y=3 a=12 b=5\nitem id=3 name=F3 sel=1 hid=1 lock=0 mute=0 group=0 kind=3 tag=0 x=1 y=-1 a=5 b=9\nitem id=4 name=F4 sel=0 hid=1 lock=0 mute=0 group=1 kind=1 tag=4 x=1 y=1 a=8 b=3\nitem id=5 name=F5 sel=0 hid=1 lock=0 mute=0 group=3 kind=4 tag=6 x=6 y=3 a=10 b=8\nitem id=6 name=F6 sel=0 hid=1 lock=1 mute=0 group=0 kind=0 tag=6 x=1 y=3 a=1 b=1\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection layers active=3 next=7\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=F1 sel=0 hid=1 lock=0 mute=1 group=1 kind=3 tag=3 x=-2 y=6 a=9 b=2\n", "item id=1 name=F1 sel=0 hid=1 lock=0 mute=1 group=1 kind=3 tag=3 x=-2 y=6 a=9 b=2\nitem id=1 name=F1 sel=0 hid=1 lock=0 mute=1 group=1 kind=3 tag=3 x=-2 y=6 a=9 b=2\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=0 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=0 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=1 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=1 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=0 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=0 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=1 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=1 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=0 ", " sel=00 ", "bad item flag"},
+     {'r', "active names no item", "active=3", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=7", "next=6", "next id is not above every id"},
+     {'r', "next is 0", "next=7", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=7", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=7", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=3", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=3", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=3", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=3", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=7", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=2", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=F1 sel=0 hid=1 lock=0 mute=1 group=1 kind=3 tag=3 x=-2 y=6 a=9 b=2", "item id=1 name=F1 sel=0 hid=1 lock=0 mute=1 group=1 kind=3 tag=3 x=-2 y=6 a=9 b=2 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=F1 sel=0 hid=1 lock=0 mute=1 group=1 kind=3 tag=3 x=-2 y=6 a=9 b=2", "\nitemx id=1 name=F1 sel=0 hid=1 lock=0 mute=1 group=1 kind=3 tag=3 x=-2 y=6 a=9 b=2", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=1", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=1", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=1", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=3", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=3", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=3", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=3", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=-2", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=-2", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=-2", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=-2", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=-2", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=6", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=6", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=9", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=9", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=2", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=2", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=F1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=F1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=1", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=1", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=3", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=3", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection layers active=3 next=7\n", "collection layers active=3 next=7\ncollection layers active=3 next=7\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection layers active=3 next=7", "collection layers active=3 next=7 extra", "unknown line"},
+     {'r', "collection words swapped", " active=3 next=7", " next=7 active=3", "unknown line"},
+     {'r', "collection line with a double space", "collection layers", "collection  layers", "unknown line"},
+     {'r', "collection name with an equals sign", "collection layers", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_gre0045_c2 = {
     {"mixed selection and mixed flags", "materials.hide", {},
@@ -1929,21 +2439,11 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_gre0045_c5 = {"bad number", R"DOC(dino8-editor-document 1
-setting keep=7
-collection materials active=0 next=6
-item id=1 name=F1 sel=1 hid=1 lock=1 mute=1 group=1 kind=3 tag=5 x=-3 y=5 a=17 b=1
-item id=2 name=F2 sel=0 hid=1 lock=0 mute=1 group=0 kind=2 tag=2 x=-3 y=6 a=6 b=7
-item id=3 name=F3 sel=1 hid=1 lock=1 mute=1 group=3 kind=4 tag=6 x=3 y=0 a=3 b=1
-item id=4 name=F4 sel=0 hid=0 lock=0 mute=1 group=1 kind=1 tag=1 x=-3 y=0 a=7 b=6
-item id=5 name=F5 sel=0 hid=1 lock=1 mute=1 group=0 kind=4 tag=5 x=5 y=-3 a=1 b=3
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_gre0045_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
 collection materials active=3 next=7
-item id=1 name=F1 sel=0 hid=1 lock=1 mute=1 group=3 kind=3 tag=7 x=abc y=2 a=1 b=1
+item id=1 name=F1 sel=0 hid=1 lock=1 mute=1 group=3 kind=3 tag=7 x=-2 y=2 a=1 b=1
 item id=2 name=F2 sel=0 hid=0 lock=0 mute=0 group=0 kind=3 tag=8 x=5 y=3 a=18 b=4
 item id=3 name=F3 sel=1 hid=1 lock=0 mute=1 group=3 kind=1 tag=0 x=6 y=1 a=13 b=8
 item id=4 name=F4 sel=0 hid=0 lock=0 mute=0 group=1 kind=1 tag=0 x=4 y=5 a=9 b=6
@@ -1952,7 +2452,90 @@ item id=6 name=F6 sel=0 hid=0 lock=0 mute=1 group=1 kind=1 tag=0 x=4 y=-2 a=6 b=
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "bad item value"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection materials active=3 next=7\nitem id=1 name=F1 sel=0 hid=1 lock=1 mute=1 group=3 kind=3 tag=7 x=-2 y=2 a=1 b=1\nitem id=2 name=F2 sel=0 hid=0 lock=0 mute=0 group=0 kind=3 tag=8 x=5 y=3 a=18 b=4\nitem id=3 name=F3 sel=1 hid=1 lock=0 mute=1 group=3 kind=1 tag=0 x=6 y=1 a=13 b=8\nitem id=4 name=F4 sel=0 hid=0 lock=0 mute=0 group=1 kind=1 tag=0 x=4 y=5 a=9 b=6\nitem id=5 name=F5 sel=0 hid=0 lock=0 mute=0 group=1 kind=2 tag=6 x=4 y=-1 a=1 b=2\nitem id=6 name=F6 sel=0 hid=0 lock=0 mute=1 group=1 kind=1 tag=0 x=4 y=-2 a=6 b=8\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection materials active=3 next=7\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=F1 sel=0 hid=1 lock=1 mute=1 group=3 kind=3 tag=7 x=-2 y=2 a=1 b=1\n", "item id=1 name=F1 sel=0 hid=1 lock=1 mute=1 group=3 kind=3 tag=7 x=-2 y=2 a=1 b=1\nitem id=1 name=F1 sel=0 hid=1 lock=1 mute=1 group=3 kind=3 tag=7 x=-2 y=2 a=1 b=1\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=0 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=0 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=1 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=1 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=1 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=1 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=1 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=1 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=0 ", " sel=00 ", "bad item flag"},
+     {'r', "active names no item", "active=3", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=7", "next=6", "next id is not above every id"},
+     {'r', "next is 0", "next=7", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=7", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=7", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=3", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=3", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=3", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=3", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=7", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=1", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=F1 sel=0 hid=1 lock=1 mute=1 group=3 kind=3 tag=7 x=-2 y=2 a=1 b=1", "item id=1 name=F1 sel=0 hid=1 lock=1 mute=1 group=3 kind=3 tag=7 x=-2 y=2 a=1 b=1 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=F1 sel=0 hid=1 lock=1 mute=1 group=3 kind=3 tag=7 x=-2 y=2 a=1 b=1", "\nitemx id=1 name=F1 sel=0 hid=1 lock=1 mute=1 group=3 kind=3 tag=7 x=-2 y=2 a=1 b=1", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=3", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=3", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=3", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=3", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=3", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=7", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=7", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=-2", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=-2", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=-2", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=-2", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=-2", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=2", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=2", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=1", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=1", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=1", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=1", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=F1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=F1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=3", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=3", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=3", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=7", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection materials active=3 next=7\n", "collection materials active=3 next=7\ncollection materials active=3 next=7\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection materials active=3 next=7", "collection materials active=3 next=7 extra", "unknown line"},
+     {'r', "collection words swapped", " active=3 next=7", " next=7 active=3", "unknown line"},
+     {'r', "collection line with a double space", "collection materials", "collection  materials", "unknown line"},
+     {'r', "collection name with an equals sign", "collection materials", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_gre0050_c2 = {
     {"mixed selection and mixed flags", "materials.reveal", {},
@@ -2187,21 +2770,11 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_gre0050_c5 = {"renamed field", R"DOC(dino8-editor-document 1
-setting keep=7
-collection materials active=0 next=6
-item id=1 name=F1 sel=1 hid=0 lock=1 mute=0 group=0 kind=0 tag=1 x=2 y=5 a=18 b=3
-item id=2 name=F2 sel=0 hid=0 lock=0 mute=1 group=2 kind=3 tag=8 x=4 y=2 a=12 b=1
-item id=3 name=F3 sel=1 hid=0 lock=0 mute=1 group=0 kind=3 tag=4 x=0 y=-2 a=18 b=9
-item id=4 name=F4 sel=0 hid=0 lock=0 mute=0 group=0 kind=4 tag=4 x=-3 y=-3 a=16 b=4
-item id=5 name=F5 sel=0 hid=0 lock=0 mute=0 group=3 kind=2 tag=3 x=-2 y=1 a=12 b=5
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_gre0050_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
 collection materials active=3 next=7
-item ident=1 name=F1 sel=0 hid=0 lock=1 mute=1 group=3 kind=1 tag=7 x=3 y=-1 a=11 b=5
+item id=1 name=F1 sel=0 hid=0 lock=1 mute=1 group=3 kind=1 tag=7 x=3 y=-1 a=11 b=5
 item id=2 name=F2 sel=0 hid=0 lock=0 mute=1 group=0 kind=1 tag=9 x=6 y=4 a=20 b=4
 item id=3 name=F3 sel=1 hid=0 lock=1 mute=1 group=2 kind=4 tag=9 x=-2 y=5 a=6 b=2
 item id=4 name=F4 sel=0 hid=0 lock=1 mute=0 group=0 kind=1 tag=0 x=2 y=6 a=3 b=1
@@ -2210,7 +2783,90 @@ item id=6 name=F6 sel=0 hid=0 lock=0 mute=0 group=2 kind=1 tag=9 x=5 y=-2 a=17 b
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "bad item field"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection materials active=3 next=7\nitem id=1 name=F1 sel=0 hid=0 lock=1 mute=1 group=3 kind=1 tag=7 x=3 y=-1 a=11 b=5\nitem id=2 name=F2 sel=0 hid=0 lock=0 mute=1 group=0 kind=1 tag=9 x=6 y=4 a=20 b=4\nitem id=3 name=F3 sel=1 hid=0 lock=1 mute=1 group=2 kind=4 tag=9 x=-2 y=5 a=6 b=2\nitem id=4 name=F4 sel=0 hid=0 lock=1 mute=0 group=0 kind=1 tag=0 x=2 y=6 a=3 b=1\nitem id=5 name=F5 sel=0 hid=0 lock=0 mute=1 group=1 kind=0 tag=9 x=2 y=4 a=17 b=9\nitem id=6 name=F6 sel=0 hid=0 lock=0 mute=0 group=2 kind=1 tag=9 x=5 y=-2 a=17 b=9\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection materials active=3 next=7\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=F1 sel=0 hid=0 lock=1 mute=1 group=3 kind=1 tag=7 x=3 y=-1 a=11 b=5\n", "item id=1 name=F1 sel=0 hid=0 lock=1 mute=1 group=3 kind=1 tag=7 x=3 y=-1 a=11 b=5\nitem id=1 name=F1 sel=0 hid=0 lock=1 mute=1 group=3 kind=1 tag=7 x=3 y=-1 a=11 b=5\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=0 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=0 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=0 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=0 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=1 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=1 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=1 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=1 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=0 ", " sel=00 ", "bad item flag"},
+     {'r', "active names no item", "active=3", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=7", "next=6", "next id is not above every id"},
+     {'r', "next is 0", "next=7", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=7", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=7", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=3", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=3", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=3", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=3", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=7", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=5", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=F1 sel=0 hid=0 lock=1 mute=1 group=3 kind=1 tag=7 x=3 y=-1 a=11 b=5", "item id=1 name=F1 sel=0 hid=0 lock=1 mute=1 group=3 kind=1 tag=7 x=3 y=-1 a=11 b=5 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=F1 sel=0 hid=0 lock=1 mute=1 group=3 kind=1 tag=7 x=3 y=-1 a=11 b=5", "\nitemx id=1 name=F1 sel=0 hid=0 lock=1 mute=1 group=3 kind=1 tag=7 x=3 y=-1 a=11 b=5", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=3", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=3", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=3", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=1", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=1", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=7", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=7", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=3", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=3", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=3", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=3", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=3", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=-1", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=-1", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=11", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=11", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=5", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=5", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=F1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=F1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=3", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=3", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=1", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=7", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection materials active=3 next=7\n", "collection materials active=3 next=7\ncollection materials active=3 next=7\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection materials active=3 next=7", "collection materials active=3 next=7 extra", "unknown line"},
+     {'r', "collection words swapped", " active=3 next=7", " next=7 active=3", "unknown line"},
+     {'r', "collection line with a double space", "collection materials", "collection  materials", "unknown line"},
+     {'r', "collection name with an equals sign", "collection materials", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_gre0048_c2 = {
     {"mixed selection and mixed flags", "materials.lock_unselected", {},
@@ -2428,20 +3084,10 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_gre0048_c5 = {"collection with an extra word", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_gre0048_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
-collection materials active=0 next=6
-item id=1 name=F1 sel=1 hid=0 lock=1 mute=0 group=3 kind=4 tag=7 x=-3 y=3 a=1 b=3
-item id=2 name=F2 sel=0 hid=1 lock=1 mute=1 group=0 kind=1 tag=9 x=-3 y=5 a=12 b=8
-item id=3 name=F3 sel=1 hid=1 lock=0 mute=0 group=1 kind=1 tag=7 x=6 y=3 a=18 b=9
-item id=4 name=F4 sel=0 hid=0 lock=1 mute=0 group=1 kind=2 tag=7 x=6 y=1 a=16 b=5
-item id=5 name=F5 sel=0 hid=1 lock=1 mute=1 group=2 kind=1 tag=3 x=4 y=6 a=20 b=6
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
-setting keep=7
-collection x=y materials active=3 next=7
+collection materials active=3 next=7
 item id=1 name=F1 sel=0 hid=1 lock=1 mute=0 group=0 kind=0 tag=2 x=4 y=1 a=15 b=6
 item id=2 name=F2 sel=0 hid=1 lock=1 mute=0 group=3 kind=0 tag=7 x=1 y=4 a=14 b=5
 item id=3 name=F3 sel=1 hid=1 lock=1 mute=0 group=3 kind=2 tag=2 x=0 y=-3 a=7 b=5
@@ -2451,7 +3097,90 @@ item id=6 name=F6 sel=0 hid=0 lock=1 mute=1 group=2 kind=0 tag=8 x=3 y=2 a=12 b=
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "unknown line"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection materials active=3 next=7\nitem id=1 name=F1 sel=0 hid=1 lock=1 mute=0 group=0 kind=0 tag=2 x=4 y=1 a=15 b=6\nitem id=2 name=F2 sel=0 hid=1 lock=1 mute=0 group=3 kind=0 tag=7 x=1 y=4 a=14 b=5\nitem id=3 name=F3 sel=1 hid=1 lock=1 mute=0 group=3 kind=2 tag=2 x=0 y=-3 a=7 b=5\nitem id=4 name=F4 sel=0 hid=1 lock=1 mute=0 group=1 kind=0 tag=9 x=-2 y=4 a=15 b=7\nitem id=5 name=F5 sel=0 hid=0 lock=1 mute=1 group=1 kind=3 tag=0 x=3 y=4 a=13 b=2\nitem id=6 name=F6 sel=0 hid=0 lock=1 mute=1 group=2 kind=0 tag=8 x=3 y=2 a=12 b=3\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection materials active=3 next=7\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=F1 sel=0 hid=1 lock=1 mute=0 group=0 kind=0 tag=2 x=4 y=1 a=15 b=6\n", "item id=1 name=F1 sel=0 hid=1 lock=1 mute=0 group=0 kind=0 tag=2 x=4 y=1 a=15 b=6\nitem id=1 name=F1 sel=0 hid=1 lock=1 mute=0 group=0 kind=0 tag=2 x=4 y=1 a=15 b=6\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=0 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=0 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=1 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=1 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=1 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=1 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=0 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=0 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=0 ", " sel=00 ", "bad item flag"},
+     {'r', "active names no item", "active=3", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=7", "next=6", "next id is not above every id"},
+     {'r', "next is 0", "next=7", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=7", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=7", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=3", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=3", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=3", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=3", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=7", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=6", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=F1 sel=0 hid=1 lock=1 mute=0 group=0 kind=0 tag=2 x=4 y=1 a=15 b=6", "item id=1 name=F1 sel=0 hid=1 lock=1 mute=0 group=0 kind=0 tag=2 x=4 y=1 a=15 b=6 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=F1 sel=0 hid=1 lock=1 mute=0 group=0 kind=0 tag=2 x=4 y=1 a=15 b=6", "\nitemx id=1 name=F1 sel=0 hid=1 lock=1 mute=0 group=0 kind=0 tag=2 x=4 y=1 a=15 b=6", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=0", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=0", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=0", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=0", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=0", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=2", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=2", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=4", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=4", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=4", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=4", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=4", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=1", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=1", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=15", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=15", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=6", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=6", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=F1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=F1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=0", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=0", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=0", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=2", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection materials active=3 next=7\n", "collection materials active=3 next=7\ncollection materials active=3 next=7\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection materials active=3 next=7", "collection materials active=3 next=7 extra", "unknown line"},
+     {'r', "collection words swapped", " active=3 next=7", " next=7 active=3", "unknown line"},
+     {'r', "collection line with a double space", "collection materials", "collection  materials", "unknown line"},
+     {'r', "collection name with an equals sign", "collection materials", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_cli0034_c2 = {
     {"mixed selection and mixed flags", "tracks.hide", {},
@@ -2640,20 +3369,9 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_cli0034_c5 = {"repeated collection name", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_cli0034_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
-collection tracks active=0 next=6
-item id=1 name=F1 sel=1 hid=1 lock=1 mute=0 group=1 kind=2 tag=5 x=4 y=2 a=19 b=1
-item id=2 name=F2 sel=0 hid=0 lock=1 mute=0 group=3 kind=1 tag=0 x=-2 y=3 a=5 b=2
-item id=3 name=F3 sel=1 hid=1 lock=0 mute=0 group=0 kind=3 tag=0 x=4 y=0 a=12 b=4
-item id=4 name=F4 sel=0 hid=1 lock=1 mute=0 group=2 kind=4 tag=1 x=5 y=1 a=10 b=7
-item id=5 name=F5 sel=0 hid=1 lock=1 mute=0 group=0 kind=4 tag=6 x=4 y=-1 a=16 b=5
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
-setting keep=7
-collection tracks active=3 next=7
 collection tracks active=3 next=7
 item id=1 name=F1 sel=0 hid=1 lock=1 mute=1 group=3 kind=2 tag=7 x=4 y=-1 a=9 b=9
 item id=2 name=F2 sel=0 hid=0 lock=1 mute=1 group=2 kind=1 tag=6 x=0 y=3 a=15 b=7
@@ -2664,7 +3382,90 @@ item id=6 name=F6 sel=0 hid=0 lock=1 mute=0 group=1 kind=0 tag=9 x=4 y=-3 a=5 b=
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "bad collection name"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection tracks active=3 next=7\nitem id=1 name=F1 sel=0 hid=1 lock=1 mute=1 group=3 kind=2 tag=7 x=4 y=-1 a=9 b=9\nitem id=2 name=F2 sel=0 hid=0 lock=1 mute=1 group=2 kind=1 tag=6 x=0 y=3 a=15 b=7\nitem id=3 name=F3 sel=1 hid=1 lock=1 mute=1 group=1 kind=1 tag=4 x=-3 y=-3 a=4 b=3\nitem id=4 name=F4 sel=0 hid=0 lock=1 mute=1 group=3 kind=3 tag=5 x=4 y=4 a=6 b=2\nitem id=5 name=F5 sel=0 hid=1 lock=0 mute=0 group=0 kind=4 tag=3 x=3 y=-2 a=14 b=9\nitem id=6 name=F6 sel=0 hid=0 lock=1 mute=0 group=1 kind=0 tag=9 x=4 y=-3 a=5 b=3\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection tracks active=3 next=7\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=F1 sel=0 hid=1 lock=1 mute=1 group=3 kind=2 tag=7 x=4 y=-1 a=9 b=9\n", "item id=1 name=F1 sel=0 hid=1 lock=1 mute=1 group=3 kind=2 tag=7 x=4 y=-1 a=9 b=9\nitem id=1 name=F1 sel=0 hid=1 lock=1 mute=1 group=3 kind=2 tag=7 x=4 y=-1 a=9 b=9\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=0 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=0 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=1 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=1 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=1 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=1 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=1 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=1 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=0 ", " sel=00 ", "bad item flag"},
+     {'r', "active names no item", "active=3", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=7", "next=6", "next id is not above every id"},
+     {'r', "next is 0", "next=7", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=7", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=7", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=3", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=3", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=3", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=3", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=7", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=9", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=F1 sel=0 hid=1 lock=1 mute=1 group=3 kind=2 tag=7 x=4 y=-1 a=9 b=9", "item id=1 name=F1 sel=0 hid=1 lock=1 mute=1 group=3 kind=2 tag=7 x=4 y=-1 a=9 b=9 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=F1 sel=0 hid=1 lock=1 mute=1 group=3 kind=2 tag=7 x=4 y=-1 a=9 b=9", "\nitemx id=1 name=F1 sel=0 hid=1 lock=1 mute=1 group=3 kind=2 tag=7 x=4 y=-1 a=9 b=9", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=3", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=3", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=3", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=2", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=2", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=7", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=7", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=4", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=4", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=4", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=4", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=4", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=-1", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=-1", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=9", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=9", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=9", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=9", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=F1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=F1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=3", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=3", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=2", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=7", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection tracks active=3 next=7\n", "collection tracks active=3 next=7\ncollection tracks active=3 next=7\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection tracks active=3 next=7", "collection tracks active=3 next=7 extra", "unknown line"},
+     {'r', "collection words swapped", " active=3 next=7", " next=7 active=3", "unknown line"},
+     {'r', "collection line with a double space", "collection tracks", "collection  tracks", "unknown line"},
+     {'r', "collection name with an equals sign", "collection tracks", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_mas0013_c2 = {
     {"mixed selection and mixed flags", "splines.hide", {},
@@ -2881,19 +3682,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_mas0013_c5 = {"setting without a name", R"DOC(dino8-editor-document 1
-setting keep=7
-collection splines active=0 next=6
-item id=1 name=F1 sel=1 hid=1 lock=1 mute=1 group=1 kind=0 tag=1 x=6 y=-1 a=13 b=6
-item id=2 name=F2 sel=0 hid=1 lock=0 mute=0 group=2 kind=2 tag=3 x=-1 y=-3 a=8 b=1
-item id=3 name=F3 sel=1 hid=1 lock=1 mute=1 group=3 kind=4 tag=0 x=0 y=6 a=12 b=8
-item id=4 name=F4 sel=0 hid=1 lock=0 mute=0 group=0 kind=3 tag=1 x=1 y=3 a=2 b=1
-item id=5 name=F5 sel=0 hid=1 lock=0 mute=0 group=0 kind=2 tag=6 x=4 y=4 a=1 b=4
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
-setting =nothing
+inline const RoundTrip k_mas0013_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
 collection splines active=3 next=7
 item id=1 name=F1 sel=0 hid=0 lock=0 mute=1 group=3 kind=2 tag=2 x=-3 y=1 a=20 b=8
@@ -2905,7 +3695,90 @@ item id=6 name=F6 sel=0 hid=0 lock=0 mute=1 group=3 kind=0 tag=5 x=-3 y=4 a=5 b=
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "bad setting line"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection splines active=3 next=7\nitem id=1 name=F1 sel=0 hid=0 lock=0 mute=1 group=3 kind=2 tag=2 x=-3 y=1 a=20 b=8\nitem id=2 name=F2 sel=0 hid=1 lock=0 mute=0 group=2 kind=4 tag=8 x=-3 y=4 a=9 b=5\nitem id=3 name=F3 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=2 x=-2 y=0 a=15 b=6\nitem id=4 name=F4 sel=0 hid=0 lock=0 mute=1 group=1 kind=1 tag=9 x=0 y=4 a=9 b=3\nitem id=5 name=F5 sel=0 hid=0 lock=1 mute=0 group=1 kind=2 tag=8 x=6 y=-2 a=7 b=7\nitem id=6 name=F6 sel=0 hid=0 lock=0 mute=1 group=3 kind=0 tag=5 x=-3 y=4 a=5 b=1\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection splines active=3 next=7\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=F1 sel=0 hid=0 lock=0 mute=1 group=3 kind=2 tag=2 x=-3 y=1 a=20 b=8\n", "item id=1 name=F1 sel=0 hid=0 lock=0 mute=1 group=3 kind=2 tag=2 x=-3 y=1 a=20 b=8\nitem id=1 name=F1 sel=0 hid=0 lock=0 mute=1 group=3 kind=2 tag=2 x=-3 y=1 a=20 b=8\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=0 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=0 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=0 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=0 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=0 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=0 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=1 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=1 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=0 ", " sel=00 ", "bad item flag"},
+     {'r', "active names no item", "active=3", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=7", "next=6", "next id is not above every id"},
+     {'r', "next is 0", "next=7", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=7", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=7", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=3", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=3", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=3", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=3", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=7", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=8", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=F1 sel=0 hid=0 lock=0 mute=1 group=3 kind=2 tag=2 x=-3 y=1 a=20 b=8", "item id=1 name=F1 sel=0 hid=0 lock=0 mute=1 group=3 kind=2 tag=2 x=-3 y=1 a=20 b=8 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=F1 sel=0 hid=0 lock=0 mute=1 group=3 kind=2 tag=2 x=-3 y=1 a=20 b=8", "\nitemx id=1 name=F1 sel=0 hid=0 lock=0 mute=1 group=3 kind=2 tag=2 x=-3 y=1 a=20 b=8", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=3", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=3", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=3", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=2", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=2", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=2", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=2", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=-3", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=-3", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=-3", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=-3", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=-3", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=1", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=1", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=20", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=20", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=8", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=8", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=F1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=F1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=3", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=3", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=2", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=2", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection splines active=3 next=7\n", "collection splines active=3 next=7\ncollection splines active=3 next=7\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection splines active=3 next=7", "collection splines active=3 next=7 extra", "unknown line"},
+     {'r', "collection words swapped", " active=3 next=7", " next=7 active=3", "unknown line"},
+     {'r', "collection line with a double space", "collection splines", "collection  splines", "unknown line"},
+     {'r', "collection name with an equals sign", "collection splines", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_mas0012_c2 = {
     {"mixed selection and mixed flags", "splines.reveal", {},
@@ -3140,18 +4013,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_mas0012_c5 = {"wrong header", R"DOC(dino8-editor-document 1
-setting keep=7
-collection splines active=0 next=6
-item id=1 name=F1 sel=1 hid=0 lock=0 mute=0 group=2 kind=3 tag=2 x=5 y=4 a=18 b=2
-item id=2 name=F2 sel=0 hid=0 lock=1 mute=1 group=3 kind=4 tag=1 x=4 y=4 a=11 b=8
-item id=3 name=F3 sel=1 hid=0 lock=0 mute=1 group=2 kind=4 tag=3 x=0 y=-2 a=7 b=3
-item id=4 name=F4 sel=0 hid=0 lock=0 mute=1 group=1 kind=1 tag=8 x=-3 y=4 a=6 b=1
-item id=5 name=F5 sel=0 hid=0 lock=1 mute=1 group=3 kind=2 tag=4 x=1 y=1 a=12 b=3
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 2
+inline const RoundTrip k_mas0012_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
 collection splines active=3 next=7
 item id=1 name=F1 sel=0 hid=0 lock=1 mute=0 group=2 kind=2 tag=8 x=5 y=-1 a=8 b=7
@@ -3163,7 +4026,90 @@ item id=6 name=F6 sel=0 hid=0 lock=1 mute=0 group=0 kind=1 tag=2 x=0 y=6 a=15 b=
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "not an editor document"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection splines active=3 next=7\nitem id=1 name=F1 sel=0 hid=0 lock=1 mute=0 group=2 kind=2 tag=8 x=5 y=-1 a=8 b=7\nitem id=2 name=F2 sel=0 hid=0 lock=0 mute=0 group=2 kind=4 tag=8 x=2 y=0 a=1 b=6\nitem id=3 name=F3 sel=1 hid=0 lock=1 mute=1 group=2 kind=3 tag=2 x=-1 y=-2 a=1 b=4\nitem id=4 name=F4 sel=0 hid=0 lock=1 mute=0 group=0 kind=4 tag=4 x=-1 y=-1 a=20 b=4\nitem id=5 name=F5 sel=0 hid=0 lock=1 mute=1 group=3 kind=0 tag=0 x=4 y=-2 a=6 b=9\nitem id=6 name=F6 sel=0 hid=0 lock=1 mute=0 group=0 kind=1 tag=2 x=0 y=6 a=15 b=8\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection splines active=3 next=7\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=F1 sel=0 hid=0 lock=1 mute=0 group=2 kind=2 tag=8 x=5 y=-1 a=8 b=7\n", "item id=1 name=F1 sel=0 hid=0 lock=1 mute=0 group=2 kind=2 tag=8 x=5 y=-1 a=8 b=7\nitem id=1 name=F1 sel=0 hid=0 lock=1 mute=0 group=2 kind=2 tag=8 x=5 y=-1 a=8 b=7\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=0 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=0 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=0 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=0 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=1 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=1 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=0 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=0 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=0 ", " sel=00 ", "bad item flag"},
+     {'r', "active names no item", "active=3", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=7", "next=6", "next id is not above every id"},
+     {'r', "next is 0", "next=7", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=7", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=7", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=3", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=3", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=3", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=3", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=7", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=7", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=F1 sel=0 hid=0 lock=1 mute=0 group=2 kind=2 tag=8 x=5 y=-1 a=8 b=7", "item id=1 name=F1 sel=0 hid=0 lock=1 mute=0 group=2 kind=2 tag=8 x=5 y=-1 a=8 b=7 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=F1 sel=0 hid=0 lock=1 mute=0 group=2 kind=2 tag=8 x=5 y=-1 a=8 b=7", "\nitemx id=1 name=F1 sel=0 hid=0 lock=1 mute=0 group=2 kind=2 tag=8 x=5 y=-1 a=8 b=7", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=2", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=2", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=2", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=2", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=2", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=8", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=8", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=5", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=5", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=5", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=5", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=5", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=-1", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=-1", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=8", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=8", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=7", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=7", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=F1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=F1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=2", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=2", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=2", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=8", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection splines active=3 next=7\n", "collection splines active=3 next=7\ncollection splines active=3 next=7\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection splines active=3 next=7", "collection splines active=3 next=7 extra", "unknown line"},
+     {'r', "collection words swapped", " active=3 next=7", " next=7 active=3", "unknown line"},
+     {'r', "collection line with a double space", "collection splines", "collection  splines", "unknown line"},
+     {'r', "collection name with an equals sign", "collection splines", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_seq0060_c2 = {
     {"mixed selection, action SELECT", "strips.select_all", {{"action", "SELECT"}},
@@ -3524,7 +4470,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_seq0060_c5 = {"item before any collection", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_seq0060_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=6
 item id=1 name=S1 sel=1 hid=0 lock=0 mute=1 group=1 kind=2 tag=1 x=2 y=4 a=7 b=7
@@ -3535,17 +4482,90 @@ item id=5 name=S5 sel=1 hid=0 lock=1 mute=0 group=1 kind=0 tag=8 x=0 y=2 a=19 b=
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
-setting keep=7
-item id=1 name=S1 sel=1 hid=0 lock=0 mute=1 group=1 kind=2 tag=1 x=2 y=4 a=7 b=7
-item id=2 name=S2 sel=1 hid=1 lock=0 mute=1 group=3 kind=4 tag=2 x=0 y=-2 a=14 b=4
-item id=3 name=S3 sel=1 hid=0 lock=1 mute=1 group=0 kind=1 tag=5 x=6 y=-3 a=10 b=7
-item id=4 name=S4 sel=1 hid=0 lock=1 mute=0 group=0 kind=3 tag=2 x=2 y=3 a=9 b=1
-item id=5 name=S5 sel=1 hid=0 lock=1 mute=0 group=1 kind=0 tag=8 x=0 y=2 a=19 b=4
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "item before any collection"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection strips active=0 next=6\nitem id=1 name=S1 sel=1 hid=0 lock=0 mute=1 group=1 kind=2 tag=1 x=2 y=4 a=7 b=7\nitem id=2 name=S2 sel=1 hid=1 lock=0 mute=1 group=3 kind=4 tag=2 x=0 y=-2 a=14 b=4\nitem id=3 name=S3 sel=1 hid=0 lock=1 mute=1 group=0 kind=1 tag=5 x=6 y=-3 a=10 b=7\nitem id=4 name=S4 sel=1 hid=0 lock=1 mute=0 group=0 kind=3 tag=2 x=2 y=3 a=9 b=1\nitem id=5 name=S5 sel=1 hid=0 lock=1 mute=0 group=1 kind=0 tag=8 x=0 y=2 a=19 b=4\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection strips active=0 next=6\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=S1 sel=1 hid=0 lock=0 mute=1 group=1 kind=2 tag=1 x=2 y=4 a=7 b=7\n", "item id=1 name=S1 sel=1 hid=0 lock=0 mute=1 group=1 kind=2 tag=1 x=2 y=4 a=7 b=7\nitem id=1 name=S1 sel=1 hid=0 lock=0 mute=1 group=1 kind=2 tag=1 x=2 y=4 a=7 b=7\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=1 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=1 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=0 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=0 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=0 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=0 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=1 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=1 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=1 ", " sel=10 ", "bad item flag"},
+     {'r', "active names no item", "active=0", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=6", "next=5", "next id is not above every id"},
+     {'r', "next is 0", "next=6", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=6", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=6", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=0", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=0", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=0", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=0", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=6", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=7", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=S1 sel=1 hid=0 lock=0 mute=1 group=1 kind=2 tag=1 x=2 y=4 a=7 b=7", "item id=1 name=S1 sel=1 hid=0 lock=0 mute=1 group=1 kind=2 tag=1 x=2 y=4 a=7 b=7 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=S1 sel=1 hid=0 lock=0 mute=1 group=1 kind=2 tag=1 x=2 y=4 a=7 b=7", "\nitemx id=1 name=S1 sel=1 hid=0 lock=0 mute=1 group=1 kind=2 tag=1 x=2 y=4 a=7 b=7", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=1", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=1", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=1", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=2", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=2", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=1", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=1", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=2", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=2", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=2", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=2", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=2", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=4", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=4", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=7", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=7", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=7", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=7", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=S1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=S1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=1", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=1", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=2", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=1", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection strips active=0 next=6\n", "collection strips active=0 next=6\ncollection strips active=0 next=6\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection strips active=0 next=6", "collection strips active=0 next=6 extra", "unknown line"},
+     {'r', "collection words swapped", " active=0 next=6", " next=6 active=0", "unknown line"},
+     {'r', "collection line with a double space", "collection strips", "collection  strips", "unknown line"},
+     {'r', "collection name with an equals sign", "collection strips", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_gre0071_c2 = {
     {"mixed selection, action SELECT", "strokes.select_all", {{"action", "SELECT"}},
@@ -3906,7 +4926,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_gre0071_c5 = {"repeated id", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_gre0071_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
 collection strokes active=0 next=6
 item id=1 name=S1 sel=1 hid=1 lock=1 mute=1 group=2 kind=1 tag=3 x=0 y=4 a=17 b=6
@@ -3917,19 +4938,90 @@ item id=5 name=S5 sel=1 hid=0 lock=0 mute=1 group=2 kind=3 tag=6 x=-3 y=0 a=6 b=
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
-setting keep=7
-collection strokes active=0 next=6
-item id=1 name=S1 sel=1 hid=1 lock=1 mute=1 group=2 kind=1 tag=3 x=0 y=4 a=17 b=6
-item id=1 name=S1 sel=1 hid=1 lock=1 mute=1 group=2 kind=1 tag=3 x=0 y=4 a=17 b=6
-item id=2 name=S2 sel=1 hid=0 lock=1 mute=1 group=3 kind=2 tag=8 x=-3 y=3 a=6 b=1
-item id=3 name=S3 sel=1 hid=0 lock=0 mute=0 group=1 kind=0 tag=3 x=-1 y=-3 a=7 b=5
-item id=4 name=S4 sel=1 hid=0 lock=0 mute=1 group=0 kind=4 tag=5 x=1 y=3 a=0 b=2
-item id=5 name=S5 sel=1 hid=0 lock=0 mute=1 group=2 kind=3 tag=6 x=-3 y=0 a=6 b=4
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "repeated item id"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection strokes active=0 next=6\nitem id=1 name=S1 sel=1 hid=1 lock=1 mute=1 group=2 kind=1 tag=3 x=0 y=4 a=17 b=6\nitem id=2 name=S2 sel=1 hid=0 lock=1 mute=1 group=3 kind=2 tag=8 x=-3 y=3 a=6 b=1\nitem id=3 name=S3 sel=1 hid=0 lock=0 mute=0 group=1 kind=0 tag=3 x=-1 y=-3 a=7 b=5\nitem id=4 name=S4 sel=1 hid=0 lock=0 mute=1 group=0 kind=4 tag=5 x=1 y=3 a=0 b=2\nitem id=5 name=S5 sel=1 hid=0 lock=0 mute=1 group=2 kind=3 tag=6 x=-3 y=0 a=6 b=4\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection strokes active=0 next=6\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=S1 sel=1 hid=1 lock=1 mute=1 group=2 kind=1 tag=3 x=0 y=4 a=17 b=6\n", "item id=1 name=S1 sel=1 hid=1 lock=1 mute=1 group=2 kind=1 tag=3 x=0 y=4 a=17 b=6\nitem id=1 name=S1 sel=1 hid=1 lock=1 mute=1 group=2 kind=1 tag=3 x=0 y=4 a=17 b=6\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=1 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=1 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=1 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=1 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=1 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=1 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=1 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=1 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=1 ", " sel=10 ", "bad item flag"},
+     {'r', "active names no item", "active=0", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=6", "next=5", "next id is not above every id"},
+     {'r', "next is 0", "next=6", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=6", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=6", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=0", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=0", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=0", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=0", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=6", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=6", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=S1 sel=1 hid=1 lock=1 mute=1 group=2 kind=1 tag=3 x=0 y=4 a=17 b=6", "item id=1 name=S1 sel=1 hid=1 lock=1 mute=1 group=2 kind=1 tag=3 x=0 y=4 a=17 b=6 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=S1 sel=1 hid=1 lock=1 mute=1 group=2 kind=1 tag=3 x=0 y=4 a=17 b=6", "\nitemx id=1 name=S1 sel=1 hid=1 lock=1 mute=1 group=2 kind=1 tag=3 x=0 y=4 a=17 b=6", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=2", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=2", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=2", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=1", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=1", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=3", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=3", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=0", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=0", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=0", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=0", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=0", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=4", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=4", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=17", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=17", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=6", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=6", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=S1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=S1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=2", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=2", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=1", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=3", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection strokes active=0 next=6\n", "collection strokes active=0 next=6\ncollection strokes active=0 next=6\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection strokes active=0 next=6", "collection strokes active=0 next=6 extra", "unknown line"},
+     {'r', "collection words swapped", " active=0 next=6", " next=6 active=0", "unknown line"},
+     {'r', "collection line with a double space", "collection strokes", "collection  strokes", "unknown line"},
+     {'r', "collection name with an equals sign", "collection strokes", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_cli0050_c2 = {
     {"mixed selection, action SELECT", "tracks.select_all", {{"action", "SELECT"}},
@@ -4290,7 +5382,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_cli0050_c5 = {"flag 2", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_cli0050_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=6
 item id=1 name=S1 sel=1 hid=0 lock=0 mute=1 group=2 kind=1 tag=1 x=0 y=-3 a=3 b=4
@@ -4301,18 +5394,90 @@ item id=5 name=S5 sel=1 hid=0 lock=0 mute=1 group=2 kind=0 tag=5 x=-1 y=3 a=3 b=
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
-setting keep=7
-collection tracks active=0 next=6
-item id=1 name=S1 sel=2 hid=0 lock=0 mute=1 group=2 kind=1 tag=1 x=0 y=-3 a=3 b=4
-item id=2 name=S2 sel=1 hid=0 lock=1 mute=0 group=0 kind=4 tag=8 x=6 y=6 a=16 b=9
-item id=3 name=S3 sel=1 hid=0 lock=0 mute=1 group=1 kind=3 tag=2 x=-3 y=6 a=5 b=4
-item id=4 name=S4 sel=1 hid=0 lock=1 mute=0 group=1 kind=0 tag=5 x=3 y=3 a=19 b=3
-item id=5 name=S5 sel=1 hid=0 lock=0 mute=1 group=2 kind=0 tag=5 x=-1 y=3 a=3 b=7
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "bad item flag"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection tracks active=0 next=6\nitem id=1 name=S1 sel=1 hid=0 lock=0 mute=1 group=2 kind=1 tag=1 x=0 y=-3 a=3 b=4\nitem id=2 name=S2 sel=1 hid=0 lock=1 mute=0 group=0 kind=4 tag=8 x=6 y=6 a=16 b=9\nitem id=3 name=S3 sel=1 hid=0 lock=0 mute=1 group=1 kind=3 tag=2 x=-3 y=6 a=5 b=4\nitem id=4 name=S4 sel=1 hid=0 lock=1 mute=0 group=1 kind=0 tag=5 x=3 y=3 a=19 b=3\nitem id=5 name=S5 sel=1 hid=0 lock=0 mute=1 group=2 kind=0 tag=5 x=-1 y=3 a=3 b=7\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection tracks active=0 next=6\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=S1 sel=1 hid=0 lock=0 mute=1 group=2 kind=1 tag=1 x=0 y=-3 a=3 b=4\n", "item id=1 name=S1 sel=1 hid=0 lock=0 mute=1 group=2 kind=1 tag=1 x=0 y=-3 a=3 b=4\nitem id=1 name=S1 sel=1 hid=0 lock=0 mute=1 group=2 kind=1 tag=1 x=0 y=-3 a=3 b=4\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=1 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=1 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=0 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=0 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=0 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=0 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=1 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=1 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=1 ", " sel=10 ", "bad item flag"},
+     {'r', "active names no item", "active=0", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=6", "next=5", "next id is not above every id"},
+     {'r', "next is 0", "next=6", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=6", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=6", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=0", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=0", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=0", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=0", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=6", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=4", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=S1 sel=1 hid=0 lock=0 mute=1 group=2 kind=1 tag=1 x=0 y=-3 a=3 b=4", "item id=1 name=S1 sel=1 hid=0 lock=0 mute=1 group=2 kind=1 tag=1 x=0 y=-3 a=3 b=4 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=S1 sel=1 hid=0 lock=0 mute=1 group=2 kind=1 tag=1 x=0 y=-3 a=3 b=4", "\nitemx id=1 name=S1 sel=1 hid=0 lock=0 mute=1 group=2 kind=1 tag=1 x=0 y=-3 a=3 b=4", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=2", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=2", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=2", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=1", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=1", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=1", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=1", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=0", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=0", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=0", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=0", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=0", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=-3", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=-3", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=3", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=3", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=4", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=4", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=S1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=S1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=2", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=2", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=1", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=1", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection tracks active=0 next=6\n", "collection tracks active=0 next=6\ncollection tracks active=0 next=6\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection tracks active=0 next=6", "collection tracks active=0 next=6 extra", "unknown line"},
+     {'r', "collection words swapped", " active=0 next=6", " next=6 active=0", "unknown line"},
+     {'r', "collection line with a double space", "collection tracks", "collection  tracks", "unknown line"},
+     {'r', "collection name with an equals sign", "collection tracks", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_mas0026_c2 = {
     {"mixed selection, action SELECT", "points.select_all", {{"action", "SELECT"}},
@@ -4673,7 +5838,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_mas0026_c5 = {"active names no item", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_mas0026_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=6
 item id=1 name=S1 sel=1 hid=0 lock=1 mute=0 group=0 kind=4 tag=8 x=-3 y=-2 a=15 b=5
@@ -4684,18 +5850,90 @@ item id=5 name=S5 sel=1 hid=1 lock=1 mute=0 group=3 kind=4 tag=6 x=6 y=-3 a=5 b=
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
-setting keep=7
-collection points active=99 next=6
-item id=1 name=S1 sel=1 hid=0 lock=1 mute=0 group=0 kind=4 tag=8 x=-3 y=-2 a=15 b=5
-item id=2 name=S2 sel=1 hid=0 lock=0 mute=1 group=3 kind=4 tag=6 x=5 y=-2 a=3 b=5
-item id=3 name=S3 sel=1 hid=1 lock=0 mute=1 group=2 kind=2 tag=8 x=3 y=-3 a=9 b=9
-item id=4 name=S4 sel=1 hid=0 lock=1 mute=1 group=2 kind=3 tag=7 x=2 y=4 a=7 b=3
-item id=5 name=S5 sel=1 hid=1 lock=1 mute=0 group=3 kind=4 tag=6 x=6 y=-3 a=5 b=5
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "active id names no item"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection points active=0 next=6\nitem id=1 name=S1 sel=1 hid=0 lock=1 mute=0 group=0 kind=4 tag=8 x=-3 y=-2 a=15 b=5\nitem id=2 name=S2 sel=1 hid=0 lock=0 mute=1 group=3 kind=4 tag=6 x=5 y=-2 a=3 b=5\nitem id=3 name=S3 sel=1 hid=1 lock=0 mute=1 group=2 kind=2 tag=8 x=3 y=-3 a=9 b=9\nitem id=4 name=S4 sel=1 hid=0 lock=1 mute=1 group=2 kind=3 tag=7 x=2 y=4 a=7 b=3\nitem id=5 name=S5 sel=1 hid=1 lock=1 mute=0 group=3 kind=4 tag=6 x=6 y=-3 a=5 b=5\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection points active=0 next=6\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=S1 sel=1 hid=0 lock=1 mute=0 group=0 kind=4 tag=8 x=-3 y=-2 a=15 b=5\n", "item id=1 name=S1 sel=1 hid=0 lock=1 mute=0 group=0 kind=4 tag=8 x=-3 y=-2 a=15 b=5\nitem id=1 name=S1 sel=1 hid=0 lock=1 mute=0 group=0 kind=4 tag=8 x=-3 y=-2 a=15 b=5\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=1 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=1 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=0 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=0 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=1 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=1 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=0 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=0 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=1 ", " sel=10 ", "bad item flag"},
+     {'r', "active names no item", "active=0", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=6", "next=5", "next id is not above every id"},
+     {'r', "next is 0", "next=6", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=6", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=6", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=0", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=0", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=0", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=0", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=6", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=5", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=S1 sel=1 hid=0 lock=1 mute=0 group=0 kind=4 tag=8 x=-3 y=-2 a=15 b=5", "item id=1 name=S1 sel=1 hid=0 lock=1 mute=0 group=0 kind=4 tag=8 x=-3 y=-2 a=15 b=5 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=S1 sel=1 hid=0 lock=1 mute=0 group=0 kind=4 tag=8 x=-3 y=-2 a=15 b=5", "\nitemx id=1 name=S1 sel=1 hid=0 lock=1 mute=0 group=0 kind=4 tag=8 x=-3 y=-2 a=15 b=5", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=0", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=0", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=0", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=4", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=4", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=8", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=8", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=-3", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=-3", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=-3", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=-3", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=-3", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=-2", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=-2", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=15", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=15", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=5", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=5", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=S1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=S1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=0", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=0", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=4", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=8", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection points active=0 next=6\n", "collection points active=0 next=6\ncollection points active=0 next=6\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection points active=0 next=6", "collection points active=0 next=6 extra", "unknown line"},
+     {'r', "collection words swapped", " active=0 next=6", " next=6 active=0", "unknown line"},
+     {'r', "collection line with a double space", "collection points", "collection  points", "unknown line"},
+     {'r', "collection name with an equals sign", "collection points", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_seq0071_c2 = {
     {"pattern 01000", "strips.select_more", {},
@@ -5017,20 +6255,10 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_seq0071_c5 = {"next id too low", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_seq0071_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
-collection strips active=0 next=6
-item id=1 name=M1 sel=1 hid=1 lock=1 mute=0 group=3 kind=0 tag=4 x=2 y=0 a=9 b=8
-item id=2 name=M2 sel=1 hid=0 lock=0 mute=0 group=1 kind=2 tag=3 x=3 y=-3 a=15 b=2
-item id=3 name=M3 sel=1 hid=0 lock=0 mute=0 group=3 kind=3 tag=1 x=5 y=5 a=11 b=1
-item id=4 name=M4 sel=0 hid=0 lock=0 mute=0 group=3 kind=3 tag=6 x=3 y=0 a=17 b=4
-item id=5 name=M5 sel=0 hid=0 lock=0 mute=0 group=1 kind=3 tag=3 x=-1 y=1 a=9 b=6
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
-setting keep=7
-collection strips active=0 next=1
+collection strips active=0 next=8
 item id=1 name=M1 sel=1 hid=0 lock=0 mute=0 group=2 kind=3 tag=0 x=2 y=2 a=13 b=6
 item id=2 name=M2 sel=1 hid=1 lock=1 mute=0 group=0 kind=2 tag=5 x=4 y=1 a=11 b=7
 item id=3 name=M3 sel=1 hid=0 lock=1 mute=0 group=2 kind=2 tag=8 x=0 y=0 a=0 b=6
@@ -5041,7 +6269,90 @@ item id=7 name=M7 sel=1 hid=0 lock=0 mute=0 group=0 kind=4 tag=1 x=6 y=6 a=6 b=7
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "next id is not above every id"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection strips active=0 next=8\nitem id=1 name=M1 sel=1 hid=0 lock=0 mute=0 group=2 kind=3 tag=0 x=2 y=2 a=13 b=6\nitem id=2 name=M2 sel=1 hid=1 lock=1 mute=0 group=0 kind=2 tag=5 x=4 y=1 a=11 b=7\nitem id=3 name=M3 sel=1 hid=0 lock=1 mute=0 group=2 kind=2 tag=8 x=0 y=0 a=0 b=6\nitem id=4 name=M4 sel=1 hid=1 lock=0 mute=1 group=2 kind=2 tag=0 x=-2 y=3 a=12 b=1\nitem id=5 name=M5 sel=1 hid=0 lock=1 mute=0 group=2 kind=3 tag=3 x=0 y=0 a=19 b=4\nitem id=6 name=M6 sel=1 hid=0 lock=0 mute=0 group=2 kind=1 tag=2 x=1 y=5 a=8 b=7\nitem id=7 name=M7 sel=1 hid=0 lock=0 mute=0 group=0 kind=4 tag=1 x=6 y=6 a=6 b=7\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection strips active=0 next=8\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=M1 sel=1 hid=0 lock=0 mute=0 group=2 kind=3 tag=0 x=2 y=2 a=13 b=6\n", "item id=1 name=M1 sel=1 hid=0 lock=0 mute=0 group=2 kind=3 tag=0 x=2 y=2 a=13 b=6\nitem id=1 name=M1 sel=1 hid=0 lock=0 mute=0 group=2 kind=3 tag=0 x=2 y=2 a=13 b=6\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=1 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=1 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=0 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=0 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=0 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=0 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=0 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=0 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=1 ", " sel=10 ", "bad item flag"},
+     {'r', "active names no item", "active=0", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=8", "next=7", "next id is not above every id"},
+     {'r', "next is 0", "next=8", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=8", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=8", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=0", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=0", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=0", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=0", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=8", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=6", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=M1 sel=1 hid=0 lock=0 mute=0 group=2 kind=3 tag=0 x=2 y=2 a=13 b=6", "item id=1 name=M1 sel=1 hid=0 lock=0 mute=0 group=2 kind=3 tag=0 x=2 y=2 a=13 b=6 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=M1 sel=1 hid=0 lock=0 mute=0 group=2 kind=3 tag=0 x=2 y=2 a=13 b=6", "\nitemx id=1 name=M1 sel=1 hid=0 lock=0 mute=0 group=2 kind=3 tag=0 x=2 y=2 a=13 b=6", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=2", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=2", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=2", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=3", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=3", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=0", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=0", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=2", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=2", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=2", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=2", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=2", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=2", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=2", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=13", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=13", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=6", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=6", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=M1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=M1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=2", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=2", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=3", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=0", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection strips active=0 next=8\n", "collection strips active=0 next=8\ncollection strips active=0 next=8\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection strips active=0 next=8", "collection strips active=0 next=8 extra", "unknown line"},
+     {'r', "collection words swapped", " active=0 next=8", " next=8 active=0", "unknown line"},
+     {'r', "collection line with a double space", "collection strips", "collection  strips", "unknown line"},
+     {'r', "collection name with an equals sign", "collection strips", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_seq0068_c2 = {
     {"pattern 01000", "strips.select_less", {},
@@ -5363,18 +6674,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_seq0068_c5 = {"unknown line", R"DOC(dino8-editor-document 1
-setting keep=7
-collection strips active=0 next=6
-item id=1 name=M1 sel=0 hid=1 lock=1 mute=1 group=2 kind=1 tag=7 x=3 y=3 a=15 b=1
-item id=2 name=M2 sel=0 hid=1 lock=0 mute=0 group=2 kind=1 tag=2 x=5 y=3 a=5 b=5
-item id=3 name=M3 sel=0 hid=0 lock=1 mute=1 group=1 kind=4 tag=4 x=2 y=6 a=12 b=7
-item id=4 name=M4 sel=0 hid=0 lock=0 mute=0 group=1 kind=3 tag=6 x=0 y=6 a=7 b=7
-item id=5 name=M5 sel=0 hid=0 lock=1 mute=1 group=1 kind=4 tag=4 x=6 y=6 a=13 b=5
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_seq0068_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=8
 item id=1 name=M1 sel=0 hid=1 lock=0 mute=1 group=1 kind=4 tag=5 x=-2 y=3 a=14 b=6
@@ -5387,8 +6688,90 @@ item id=7 name=M7 sel=0 hid=0 lock=1 mute=0 group=1 kind=0 tag=3 x=6 y=0 a=16 b=
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-bogus line
-)DOC", "unknown line"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection strips active=0 next=8\nitem id=1 name=M1 sel=0 hid=1 lock=0 mute=1 group=1 kind=4 tag=5 x=-2 y=3 a=14 b=6\nitem id=2 name=M2 sel=0 hid=0 lock=1 mute=0 group=1 kind=3 tag=8 x=0 y=-3 a=17 b=7\nitem id=3 name=M3 sel=0 hid=0 lock=1 mute=0 group=1 kind=1 tag=9 x=1 y=5 a=4 b=4\nitem id=4 name=M4 sel=0 hid=0 lock=0 mute=0 group=3 kind=4 tag=9 x=3 y=2 a=14 b=6\nitem id=5 name=M5 sel=0 hid=0 lock=0 mute=0 group=3 kind=3 tag=6 x=2 y=-1 a=20 b=2\nitem id=6 name=M6 sel=1 hid=1 lock=1 mute=0 group=2 kind=1 tag=3 x=1 y=-1 a=1 b=5\nitem id=7 name=M7 sel=0 hid=0 lock=1 mute=0 group=1 kind=0 tag=3 x=6 y=0 a=16 b=3\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection strips active=0 next=8\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=M1 sel=0 hid=1 lock=0 mute=1 group=1 kind=4 tag=5 x=-2 y=3 a=14 b=6\n", "item id=1 name=M1 sel=0 hid=1 lock=0 mute=1 group=1 kind=4 tag=5 x=-2 y=3 a=14 b=6\nitem id=1 name=M1 sel=0 hid=1 lock=0 mute=1 group=1 kind=4 tag=5 x=-2 y=3 a=14 b=6\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=0 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=0 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=1 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=1 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=0 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=0 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=1 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=1 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=0 ", " sel=00 ", "bad item flag"},
+     {'r', "active names no item", "active=0", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=8", "next=7", "next id is not above every id"},
+     {'r', "next is 0", "next=8", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=8", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=8", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=0", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=0", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=0", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=0", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=8", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=6", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=M1 sel=0 hid=1 lock=0 mute=1 group=1 kind=4 tag=5 x=-2 y=3 a=14 b=6", "item id=1 name=M1 sel=0 hid=1 lock=0 mute=1 group=1 kind=4 tag=5 x=-2 y=3 a=14 b=6 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=M1 sel=0 hid=1 lock=0 mute=1 group=1 kind=4 tag=5 x=-2 y=3 a=14 b=6", "\nitemx id=1 name=M1 sel=0 hid=1 lock=0 mute=1 group=1 kind=4 tag=5 x=-2 y=3 a=14 b=6", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=1", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=1", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=1", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=4", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=4", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=5", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=5", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=-2", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=-2", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=-2", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=-2", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=-2", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=3", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=3", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=14", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=14", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=6", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=6", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=M1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=M1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=1", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=1", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=4", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=5", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection strips active=0 next=8\n", "collection strips active=0 next=8\ncollection strips active=0 next=8\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection strips active=0 next=8", "collection strips active=0 next=8 extra", "unknown line"},
+     {'r', "collection words swapped", " active=0 next=8", " next=8 active=0", "unknown line"},
+     {'r', "collection line with a double space", "collection strips", "collection  strips", "unknown line"},
+     {'r', "collection name with an equals sign", "collection strips", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_gre0078_c2 = {
     {"pattern 01000", "strokes.select_more", {},
@@ -5710,21 +7093,11 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_gre0078_c5 = {"bad number", R"DOC(dino8-editor-document 1
-setting keep=7
-collection strokes active=0 next=6
-item id=1 name=M1 sel=1 hid=0 lock=0 mute=1 group=3 kind=1 tag=5 x=5 y=-2 a=0 b=2
-item id=2 name=M2 sel=1 hid=0 lock=1 mute=0 group=0 kind=2 tag=9 x=-1 y=5 a=2 b=3
-item id=3 name=M3 sel=1 hid=0 lock=0 mute=0 group=2 kind=3 tag=2 x=0 y=3 a=20 b=2
-item id=4 name=M4 sel=0 hid=1 lock=1 mute=1 group=2 kind=4 tag=5 x=1 y=2 a=6 b=5
-item id=5 name=M5 sel=0 hid=1 lock=0 mute=1 group=1 kind=0 tag=2 x=5 y=5 a=5 b=7
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_gre0078_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
 collection strokes active=0 next=8
-item id=1 name=M1 sel=1 hid=1 lock=1 mute=1 group=3 kind=1 tag=2 x=abc y=0 a=18 b=7
+item id=1 name=M1 sel=1 hid=1 lock=1 mute=1 group=3 kind=1 tag=2 x=-3 y=0 a=18 b=7
 item id=2 name=M2 sel=1 hid=1 lock=1 mute=1 group=1 kind=0 tag=4 x=4 y=4 a=20 b=9
 item id=3 name=M3 sel=1 hid=0 lock=0 mute=1 group=2 kind=4 tag=1 x=-2 y=5 a=13 b=2
 item id=4 name=M4 sel=1 hid=0 lock=1 mute=1 group=3 kind=0 tag=7 x=2 y=-3 a=17 b=2
@@ -5734,7 +7107,90 @@ item id=7 name=M7 sel=1 hid=0 lock=1 mute=0 group=1 kind=0 tag=8 x=-3 y=4 a=3 b=
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "bad item value"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection strokes active=0 next=8\nitem id=1 name=M1 sel=1 hid=1 lock=1 mute=1 group=3 kind=1 tag=2 x=-3 y=0 a=18 b=7\nitem id=2 name=M2 sel=1 hid=1 lock=1 mute=1 group=1 kind=0 tag=4 x=4 y=4 a=20 b=9\nitem id=3 name=M3 sel=1 hid=0 lock=0 mute=1 group=2 kind=4 tag=1 x=-2 y=5 a=13 b=2\nitem id=4 name=M4 sel=1 hid=0 lock=1 mute=1 group=3 kind=0 tag=7 x=2 y=-3 a=17 b=2\nitem id=5 name=M5 sel=1 hid=1 lock=1 mute=1 group=0 kind=1 tag=0 x=-1 y=5 a=18 b=3\nitem id=6 name=M6 sel=1 hid=1 lock=1 mute=0 group=0 kind=0 tag=2 x=2 y=4 a=5 b=3\nitem id=7 name=M7 sel=1 hid=0 lock=1 mute=0 group=1 kind=0 tag=8 x=-3 y=4 a=3 b=2\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection strokes active=0 next=8\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=M1 sel=1 hid=1 lock=1 mute=1 group=3 kind=1 tag=2 x=-3 y=0 a=18 b=7\n", "item id=1 name=M1 sel=1 hid=1 lock=1 mute=1 group=3 kind=1 tag=2 x=-3 y=0 a=18 b=7\nitem id=1 name=M1 sel=1 hid=1 lock=1 mute=1 group=3 kind=1 tag=2 x=-3 y=0 a=18 b=7\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=1 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=1 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=1 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=1 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=1 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=1 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=1 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=1 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=1 ", " sel=10 ", "bad item flag"},
+     {'r', "active names no item", "active=0", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=8", "next=7", "next id is not above every id"},
+     {'r', "next is 0", "next=8", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=8", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=8", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=0", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=0", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=0", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=0", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=8", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=7", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=M1 sel=1 hid=1 lock=1 mute=1 group=3 kind=1 tag=2 x=-3 y=0 a=18 b=7", "item id=1 name=M1 sel=1 hid=1 lock=1 mute=1 group=3 kind=1 tag=2 x=-3 y=0 a=18 b=7 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=M1 sel=1 hid=1 lock=1 mute=1 group=3 kind=1 tag=2 x=-3 y=0 a=18 b=7", "\nitemx id=1 name=M1 sel=1 hid=1 lock=1 mute=1 group=3 kind=1 tag=2 x=-3 y=0 a=18 b=7", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=3", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=3", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=3", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=1", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=1", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=2", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=2", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=-3", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=-3", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=-3", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=-3", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=-3", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=0", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=0", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=18", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=18", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=7", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=7", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=M1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=M1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=3", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=3", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=1", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=2", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection strokes active=0 next=8\n", "collection strokes active=0 next=8\ncollection strokes active=0 next=8\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection strokes active=0 next=8", "collection strokes active=0 next=8 extra", "unknown line"},
+     {'r', "collection words swapped", " active=0 next=8", " next=8 active=0", "unknown line"},
+     {'r', "collection line with a double space", "collection strokes", "collection  strokes", "unknown line"},
+     {'r', "collection name with an equals sign", "collection strokes", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_gre0076_c2 = {
     {"pattern 01000", "strokes.select_less", {},
@@ -6056,21 +7512,11 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_gre0076_c5 = {"renamed field", R"DOC(dino8-editor-document 1
-setting keep=7
-collection strokes active=0 next=6
-item id=1 name=M1 sel=0 hid=0 lock=1 mute=1 group=3 kind=3 tag=6 x=3 y=-1 a=15 b=8
-item id=2 name=M2 sel=0 hid=0 lock=0 mute=0 group=2 kind=1 tag=2 x=5 y=-2 a=3 b=4
-item id=3 name=M3 sel=0 hid=0 lock=0 mute=1 group=1 kind=1 tag=4 x=5 y=4 a=14 b=9
-item id=4 name=M4 sel=0 hid=0 lock=1 mute=0 group=1 kind=3 tag=0 x=3 y=-3 a=18 b=1
-item id=5 name=M5 sel=0 hid=1 lock=0 mute=1 group=1 kind=4 tag=0 x=0 y=5 a=12 b=3
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_gre0076_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
 collection strokes active=0 next=8
-item ident=1 name=M1 sel=0 hid=0 lock=0 mute=0 group=2 kind=4 tag=2 x=-1 y=-2 a=12 b=1
+item id=1 name=M1 sel=0 hid=0 lock=0 mute=0 group=2 kind=4 tag=2 x=-1 y=-2 a=12 b=1
 item id=2 name=M2 sel=0 hid=1 lock=0 mute=0 group=0 kind=4 tag=6 x=-3 y=2 a=14 b=3
 item id=3 name=M3 sel=0 hid=1 lock=0 mute=1 group=2 kind=1 tag=7 x=3 y=0 a=2 b=3
 item id=4 name=M4 sel=0 hid=0 lock=0 mute=1 group=3 kind=2 tag=5 x=-2 y=5 a=17 b=3
@@ -6080,7 +7526,90 @@ item id=7 name=M7 sel=0 hid=0 lock=0 mute=0 group=3 kind=2 tag=6 x=6 y=-3 a=13 b
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "bad item field"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection strokes active=0 next=8\nitem id=1 name=M1 sel=0 hid=0 lock=0 mute=0 group=2 kind=4 tag=2 x=-1 y=-2 a=12 b=1\nitem id=2 name=M2 sel=0 hid=1 lock=0 mute=0 group=0 kind=4 tag=6 x=-3 y=2 a=14 b=3\nitem id=3 name=M3 sel=0 hid=1 lock=0 mute=1 group=2 kind=1 tag=7 x=3 y=0 a=2 b=3\nitem id=4 name=M4 sel=0 hid=0 lock=0 mute=1 group=3 kind=2 tag=5 x=-2 y=5 a=17 b=3\nitem id=5 name=M5 sel=0 hid=1 lock=1 mute=1 group=0 kind=2 tag=4 x=5 y=0 a=11 b=6\nitem id=6 name=M6 sel=1 hid=0 lock=1 mute=1 group=3 kind=4 tag=5 x=6 y=3 a=3 b=4\nitem id=7 name=M7 sel=0 hid=0 lock=0 mute=0 group=3 kind=2 tag=6 x=6 y=-3 a=13 b=2\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection strokes active=0 next=8\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=M1 sel=0 hid=0 lock=0 mute=0 group=2 kind=4 tag=2 x=-1 y=-2 a=12 b=1\n", "item id=1 name=M1 sel=0 hid=0 lock=0 mute=0 group=2 kind=4 tag=2 x=-1 y=-2 a=12 b=1\nitem id=1 name=M1 sel=0 hid=0 lock=0 mute=0 group=2 kind=4 tag=2 x=-1 y=-2 a=12 b=1\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=0 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=0 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=0 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=0 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=0 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=0 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=0 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=0 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=0 ", " sel=00 ", "bad item flag"},
+     {'r', "active names no item", "active=0", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=8", "next=7", "next id is not above every id"},
+     {'r', "next is 0", "next=8", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=8", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=8", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=0", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=0", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=0", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=0", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=8", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=1", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=M1 sel=0 hid=0 lock=0 mute=0 group=2 kind=4 tag=2 x=-1 y=-2 a=12 b=1", "item id=1 name=M1 sel=0 hid=0 lock=0 mute=0 group=2 kind=4 tag=2 x=-1 y=-2 a=12 b=1 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=M1 sel=0 hid=0 lock=0 mute=0 group=2 kind=4 tag=2 x=-1 y=-2 a=12 b=1", "\nitemx id=1 name=M1 sel=0 hid=0 lock=0 mute=0 group=2 kind=4 tag=2 x=-1 y=-2 a=12 b=1", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=2", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=2", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=2", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=4", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=4", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=2", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=2", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=-1", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=-1", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=-1", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=-1", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=-1", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=-2", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=-2", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=12", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=12", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=1", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=1", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=M1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=M1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=2", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=2", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=4", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=2", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection strokes active=0 next=8\n", "collection strokes active=0 next=8\ncollection strokes active=0 next=8\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection strokes active=0 next=8", "collection strokes active=0 next=8 extra", "unknown line"},
+     {'r', "collection words swapped", " active=0 next=8", " next=8 active=0", "unknown line"},
+     {'r', "collection line with a double space", "collection strokes", "collection  strokes", "unknown line"},
+     {'r', "collection name with an equals sign", "collection strokes", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_mas0033_c2 = {
     {"pattern 01000", "points.select_more", {},
@@ -6402,20 +7931,10 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_mas0033_c5 = {"collection with an extra word", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_mas0033_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
-collection points active=0 next=6
-item id=1 name=M1 sel=1 hid=1 lock=1 mute=0 group=0 kind=0 tag=1 x=0 y=2 a=3 b=1
-item id=2 name=M2 sel=1 hid=1 lock=0 mute=0 group=1 kind=0 tag=9 x=0 y=0 a=4 b=2
-item id=3 name=M3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=2 x=1 y=4 a=17 b=5
-item id=4 name=M4 sel=0 hid=0 lock=0 mute=1 group=1 kind=4 tag=0 x=2 y=6 a=17 b=9
-item id=5 name=M5 sel=0 hid=0 lock=1 mute=1 group=2 kind=2 tag=7 x=4 y=-2 a=3 b=6
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
-setting keep=7
-collection x=y points active=0 next=8
+collection points active=0 next=8
 item id=1 name=M1 sel=1 hid=0 lock=1 mute=0 group=3 kind=4 tag=0 x=4 y=5 a=8 b=2
 item id=2 name=M2 sel=1 hid=1 lock=0 mute=0 group=3 kind=3 tag=5 x=0 y=-2 a=8 b=5
 item id=3 name=M3 sel=1 hid=0 lock=1 mute=1 group=1 kind=4 tag=7 x=4 y=-2 a=17 b=1
@@ -6426,7 +7945,90 @@ item id=7 name=M7 sel=1 hid=1 lock=0 mute=1 group=2 kind=4 tag=3 x=-2 y=1 a=4 b=
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "unknown line"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection points active=0 next=8\nitem id=1 name=M1 sel=1 hid=0 lock=1 mute=0 group=3 kind=4 tag=0 x=4 y=5 a=8 b=2\nitem id=2 name=M2 sel=1 hid=1 lock=0 mute=0 group=3 kind=3 tag=5 x=0 y=-2 a=8 b=5\nitem id=3 name=M3 sel=1 hid=0 lock=1 mute=1 group=1 kind=4 tag=7 x=4 y=-2 a=17 b=1\nitem id=4 name=M4 sel=1 hid=1 lock=1 mute=1 group=2 kind=2 tag=9 x=6 y=4 a=17 b=2\nitem id=5 name=M5 sel=1 hid=0 lock=1 mute=1 group=3 kind=3 tag=8 x=-3 y=1 a=8 b=7\nitem id=6 name=M6 sel=1 hid=0 lock=0 mute=0 group=2 kind=4 tag=2 x=0 y=-2 a=0 b=6\nitem id=7 name=M7 sel=1 hid=1 lock=0 mute=1 group=2 kind=4 tag=3 x=-2 y=1 a=4 b=5\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection points active=0 next=8\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=M1 sel=1 hid=0 lock=1 mute=0 group=3 kind=4 tag=0 x=4 y=5 a=8 b=2\n", "item id=1 name=M1 sel=1 hid=0 lock=1 mute=0 group=3 kind=4 tag=0 x=4 y=5 a=8 b=2\nitem id=1 name=M1 sel=1 hid=0 lock=1 mute=0 group=3 kind=4 tag=0 x=4 y=5 a=8 b=2\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=1 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=1 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=0 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=0 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=1 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=1 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=0 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=0 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=1 ", " sel=10 ", "bad item flag"},
+     {'r', "active names no item", "active=0", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=8", "next=7", "next id is not above every id"},
+     {'r', "next is 0", "next=8", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=8", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=8", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=0", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=0", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=0", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=0", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=8", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=2", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=M1 sel=1 hid=0 lock=1 mute=0 group=3 kind=4 tag=0 x=4 y=5 a=8 b=2", "item id=1 name=M1 sel=1 hid=0 lock=1 mute=0 group=3 kind=4 tag=0 x=4 y=5 a=8 b=2 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=M1 sel=1 hid=0 lock=1 mute=0 group=3 kind=4 tag=0 x=4 y=5 a=8 b=2", "\nitemx id=1 name=M1 sel=1 hid=0 lock=1 mute=0 group=3 kind=4 tag=0 x=4 y=5 a=8 b=2", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=3", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=3", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=3", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=4", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=4", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=0", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=0", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=4", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=4", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=4", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=4", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=4", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=5", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=5", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=8", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=8", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=2", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=2", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=M1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=M1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=3", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=3", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=4", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=0", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection points active=0 next=8\n", "collection points active=0 next=8\ncollection points active=0 next=8\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection points active=0 next=8", "collection points active=0 next=8 extra", "unknown line"},
+     {'r', "collection words swapped", " active=0 next=8", " next=8 active=0", "unknown line"},
+     {'r', "collection line with a double space", "collection points", "collection  points", "unknown line"},
+     {'r', "collection name with an equals sign", "collection points", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_mas0030_c2 = {
     {"pattern 01000", "points.select_less", {},
@@ -6748,20 +8350,9 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_mas0030_c5 = {"repeated collection name", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_mas0030_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
-collection points active=0 next=6
-item id=1 name=M1 sel=0 hid=1 lock=1 mute=1 group=2 kind=0 tag=3 x=-2 y=3 a=20 b=7
-item id=2 name=M2 sel=0 hid=0 lock=1 mute=0 group=1 kind=0 tag=5 x=-2 y=0 a=5 b=1
-item id=3 name=M3 sel=0 hid=1 lock=1 mute=1 group=2 kind=4 tag=6 x=1 y=6 a=16 b=8
-item id=4 name=M4 sel=0 hid=0 lock=0 mute=0 group=3 kind=4 tag=2 x=-1 y=-3 a=9 b=9
-item id=5 name=M5 sel=0 hid=0 lock=0 mute=1 group=0 kind=0 tag=7 x=2 y=4 a=8 b=7
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
-setting keep=7
-collection points active=0 next=8
 collection points active=0 next=8
 item id=1 name=M1 sel=0 hid=1 lock=0 mute=0 group=3 kind=1 tag=0 x=4 y=6 a=9 b=8
 item id=2 name=M2 sel=0 hid=0 lock=1 mute=0 group=0 kind=1 tag=2 x=2 y=-3 a=18 b=4
@@ -6773,7 +8364,90 @@ item id=7 name=M7 sel=0 hid=1 lock=0 mute=1 group=0 kind=2 tag=9 x=-2 y=5 a=1 b=
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "bad collection name"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection points active=0 next=8\nitem id=1 name=M1 sel=0 hid=1 lock=0 mute=0 group=3 kind=1 tag=0 x=4 y=6 a=9 b=8\nitem id=2 name=M2 sel=0 hid=0 lock=1 mute=0 group=0 kind=1 tag=2 x=2 y=-3 a=18 b=4\nitem id=3 name=M3 sel=0 hid=0 lock=1 mute=0 group=0 kind=3 tag=4 x=-2 y=-1 a=4 b=3\nitem id=4 name=M4 sel=0 hid=0 lock=1 mute=1 group=3 kind=3 tag=1 x=-1 y=5 a=9 b=1\nitem id=5 name=M5 sel=0 hid=1 lock=1 mute=1 group=3 kind=0 tag=0 x=2 y=-2 a=11 b=4\nitem id=6 name=M6 sel=1 hid=1 lock=1 mute=0 group=1 kind=2 tag=4 x=-1 y=-2 a=0 b=4\nitem id=7 name=M7 sel=0 hid=1 lock=0 mute=1 group=0 kind=2 tag=9 x=-2 y=5 a=1 b=4\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection points active=0 next=8\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=M1 sel=0 hid=1 lock=0 mute=0 group=3 kind=1 tag=0 x=4 y=6 a=9 b=8\n", "item id=1 name=M1 sel=0 hid=1 lock=0 mute=0 group=3 kind=1 tag=0 x=4 y=6 a=9 b=8\nitem id=1 name=M1 sel=0 hid=1 lock=0 mute=0 group=3 kind=1 tag=0 x=4 y=6 a=9 b=8\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=0 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=0 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=1 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=1 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=0 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=0 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=0 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=0 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=0 ", " sel=00 ", "bad item flag"},
+     {'r', "active names no item", "active=0", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=8", "next=7", "next id is not above every id"},
+     {'r', "next is 0", "next=8", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=8", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=8", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=0", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=0", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=0", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=0", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=8", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=8", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=M1 sel=0 hid=1 lock=0 mute=0 group=3 kind=1 tag=0 x=4 y=6 a=9 b=8", "item id=1 name=M1 sel=0 hid=1 lock=0 mute=0 group=3 kind=1 tag=0 x=4 y=6 a=9 b=8 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=M1 sel=0 hid=1 lock=0 mute=0 group=3 kind=1 tag=0 x=4 y=6 a=9 b=8", "\nitemx id=1 name=M1 sel=0 hid=1 lock=0 mute=0 group=3 kind=1 tag=0 x=4 y=6 a=9 b=8", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=3", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=3", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=3", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=1", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=1", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=0", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=0", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=4", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=4", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=4", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=4", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=4", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=6", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=6", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=9", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=9", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=8", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=8", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=M1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=M1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=3", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=3", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=1", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=0", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection points active=0 next=8\n", "collection points active=0 next=8\ncollection points active=0 next=8\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection points active=0 next=8", "collection points active=0 next=8 extra", "unknown line"},
+     {'r', "collection words swapped", " active=0 next=8", " next=8 active=0", "unknown line"},
+     {'r', "collection line with a double space", "collection points", "collection  points", "unknown line"},
+     {'r', "collection name with an equals sign", "collection points", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_seq0069_c2 = {
     {"one selected", "strips.select_linked", {},
@@ -6978,7 +8652,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_seq0069_c5 = {"setting without a name", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_seq0069_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=1 next=7
 item id=1 name=H1 sel=0 hid=0 lock=0 mute=0 group=1 kind=7 tag=0 x=0 y=0 a=0 b=0
@@ -6990,20 +8665,90 @@ item id=6 name=H6 sel=0 hid=0 lock=0 mute=0 group=0 kind=9 tag=0 x=0 y=0 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
-setting =nothing
-setting keep=7
-collection strips active=1 next=7
-item id=1 name=H1 sel=0 hid=0 lock=0 mute=0 group=1 kind=7 tag=0 x=0 y=0 a=0 b=0
-item id=2 name=H2 sel=1 hid=0 lock=0 mute=0 group=2 kind=7 tag=0 x=0 y=0 a=0 b=0
-item id=3 name=H3 sel=0 hid=0 lock=0 mute=0 group=1 kind=8 tag=0 x=0 y=0 a=0 b=0
-item id=4 name=H4 sel=0 hid=0 lock=0 mute=0 group=3 kind=8 tag=0 x=0 y=0 a=0 b=0
-item id=5 name=H5 sel=1 hid=0 lock=0 mute=0 group=2 kind=9 tag=0 x=0 y=0 a=0 b=0
-item id=6 name=H6 sel=0 hid=0 lock=0 mute=0 group=0 kind=9 tag=0 x=0 y=0 a=0 b=0
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "bad setting line"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection strips active=1 next=7\nitem id=1 name=H1 sel=0 hid=0 lock=0 mute=0 group=1 kind=7 tag=0 x=0 y=0 a=0 b=0\nitem id=2 name=H2 sel=1 hid=0 lock=0 mute=0 group=2 kind=7 tag=0 x=0 y=0 a=0 b=0\nitem id=3 name=H3 sel=0 hid=0 lock=0 mute=0 group=1 kind=8 tag=0 x=0 y=0 a=0 b=0\nitem id=4 name=H4 sel=0 hid=0 lock=0 mute=0 group=3 kind=8 tag=0 x=0 y=0 a=0 b=0\nitem id=5 name=H5 sel=1 hid=0 lock=0 mute=0 group=2 kind=9 tag=0 x=0 y=0 a=0 b=0\nitem id=6 name=H6 sel=0 hid=0 lock=0 mute=0 group=0 kind=9 tag=0 x=0 y=0 a=0 b=0\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection strips active=1 next=7\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=H1 sel=0 hid=0 lock=0 mute=0 group=1 kind=7 tag=0 x=0 y=0 a=0 b=0\n", "item id=1 name=H1 sel=0 hid=0 lock=0 mute=0 group=1 kind=7 tag=0 x=0 y=0 a=0 b=0\nitem id=1 name=H1 sel=0 hid=0 lock=0 mute=0 group=1 kind=7 tag=0 x=0 y=0 a=0 b=0\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=0 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=0 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=0 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=0 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=0 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=0 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=0 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=0 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=0 ", " sel=00 ", "bad item flag"},
+     {'r', "active names no item", "active=1", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=7", "next=6", "next id is not above every id"},
+     {'r', "next is 0", "next=7", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=7", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=7", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=1", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=1", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=1", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=1", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=7", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=0", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=H1 sel=0 hid=0 lock=0 mute=0 group=1 kind=7 tag=0 x=0 y=0 a=0 b=0", "item id=1 name=H1 sel=0 hid=0 lock=0 mute=0 group=1 kind=7 tag=0 x=0 y=0 a=0 b=0 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=H1 sel=0 hid=0 lock=0 mute=0 group=1 kind=7 tag=0 x=0 y=0 a=0 b=0", "\nitemx id=1 name=H1 sel=0 hid=0 lock=0 mute=0 group=1 kind=7 tag=0 x=0 y=0 a=0 b=0", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=1", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=1", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=1", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=7", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=7", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=0", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=0", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=0", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=0", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=0", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=0", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=0", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=0", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=0", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=0", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=0", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=0", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=0", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=H1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=H1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=1", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=1", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=7", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=0", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection strips active=1 next=7\n", "collection strips active=1 next=7\ncollection strips active=1 next=7\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection strips active=1 next=7", "collection strips active=1 next=7 extra", "unknown line"},
+     {'r', "collection words swapped", " active=1 next=7", " next=7 active=1", "unknown line"},
+     {'r', "collection line with a double space", "collection strips", "collection  strips", "unknown line"},
+     {'r', "collection name with an equals sign", "collection strips", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_seq0064_c2 = {
     {"active item 1", "strips.select_grouped", {},
@@ -7226,7 +8971,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_seq0064_c5 = {"wrong header", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_seq0064_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=1 next=7
 item id=1 name=H1 sel=1 hid=0 lock=0 mute=0 group=1 kind=7 tag=0 x=0 y=0 a=0 b=0
@@ -7238,19 +8984,90 @@ item id=6 name=H6 sel=0 hid=0 lock=0 mute=0 group=0 kind=9 tag=0 x=0 y=0 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 2
-setting keep=7
-collection strips active=1 next=7
-item id=1 name=H1 sel=1 hid=0 lock=0 mute=0 group=1 kind=7 tag=0 x=0 y=0 a=0 b=0
-item id=2 name=H2 sel=0 hid=0 lock=0 mute=0 group=2 kind=7 tag=0 x=0 y=0 a=0 b=0
-item id=3 name=H3 sel=1 hid=0 lock=0 mute=0 group=1 kind=8 tag=0 x=0 y=0 a=0 b=0
-item id=4 name=H4 sel=0 hid=0 lock=0 mute=0 group=3 kind=8 tag=0 x=0 y=0 a=0 b=0
-item id=5 name=H5 sel=0 hid=0 lock=0 mute=0 group=2 kind=9 tag=0 x=0 y=0 a=0 b=0
-item id=6 name=H6 sel=0 hid=0 lock=0 mute=0 group=0 kind=9 tag=0 x=0 y=0 a=0 b=0
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "not an editor document"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection strips active=1 next=7\nitem id=1 name=H1 sel=1 hid=0 lock=0 mute=0 group=1 kind=7 tag=0 x=0 y=0 a=0 b=0\nitem id=2 name=H2 sel=0 hid=0 lock=0 mute=0 group=2 kind=7 tag=0 x=0 y=0 a=0 b=0\nitem id=3 name=H3 sel=1 hid=0 lock=0 mute=0 group=1 kind=8 tag=0 x=0 y=0 a=0 b=0\nitem id=4 name=H4 sel=0 hid=0 lock=0 mute=0 group=3 kind=8 tag=0 x=0 y=0 a=0 b=0\nitem id=5 name=H5 sel=0 hid=0 lock=0 mute=0 group=2 kind=9 tag=0 x=0 y=0 a=0 b=0\nitem id=6 name=H6 sel=0 hid=0 lock=0 mute=0 group=0 kind=9 tag=0 x=0 y=0 a=0 b=0\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection strips active=1 next=7\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=H1 sel=1 hid=0 lock=0 mute=0 group=1 kind=7 tag=0 x=0 y=0 a=0 b=0\n", "item id=1 name=H1 sel=1 hid=0 lock=0 mute=0 group=1 kind=7 tag=0 x=0 y=0 a=0 b=0\nitem id=1 name=H1 sel=1 hid=0 lock=0 mute=0 group=1 kind=7 tag=0 x=0 y=0 a=0 b=0\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=1 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=1 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=0 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=0 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=0 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=0 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=0 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=0 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=1 ", " sel=10 ", "bad item flag"},
+     {'r', "active names no item", "active=1", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=7", "next=6", "next id is not above every id"},
+     {'r', "next is 0", "next=7", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=7", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=7", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=1", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=1", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=1", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=1", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=7", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=0", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=H1 sel=1 hid=0 lock=0 mute=0 group=1 kind=7 tag=0 x=0 y=0 a=0 b=0", "item id=1 name=H1 sel=1 hid=0 lock=0 mute=0 group=1 kind=7 tag=0 x=0 y=0 a=0 b=0 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=H1 sel=1 hid=0 lock=0 mute=0 group=1 kind=7 tag=0 x=0 y=0 a=0 b=0", "\nitemx id=1 name=H1 sel=1 hid=0 lock=0 mute=0 group=1 kind=7 tag=0 x=0 y=0 a=0 b=0", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=1", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=1", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=1", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=7", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=7", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=0", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=0", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=0", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=0", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=0", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=0", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=0", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=0", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=0", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=0", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=0", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=0", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=0", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=H1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=H1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=1", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=1", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=7", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=0", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection strips active=1 next=7\n", "collection strips active=1 next=7\ncollection strips active=1 next=7\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection strips active=1 next=7", "collection strips active=1 next=7 extra", "unknown line"},
+     {'r', "collection words swapped", " active=1 next=7", " next=7 active=1", "unknown line"},
+     {'r', "collection line with a double space", "collection strips", "collection  strips", "unknown line"},
+     {'r', "collection name with an equals sign", "collection strips", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_cli0053_c2 = {
     {"active item 1", "tracks.select_grouped", {},
@@ -7473,7 +9290,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_cli0053_c5 = {"item before any collection", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_cli0053_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=1 next=7
 item id=1 name=H1 sel=1 hid=0 lock=0 mute=0 group=1 kind=7 tag=0 x=0 y=0 a=0 b=0
@@ -7485,18 +9303,90 @@ item id=6 name=H6 sel=0 hid=0 lock=0 mute=0 group=0 kind=9 tag=0 x=0 y=0 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
-setting keep=7
-item id=1 name=H1 sel=1 hid=0 lock=0 mute=0 group=1 kind=7 tag=0 x=0 y=0 a=0 b=0
-item id=2 name=H2 sel=0 hid=0 lock=0 mute=0 group=2 kind=7 tag=0 x=0 y=0 a=0 b=0
-item id=3 name=H3 sel=1 hid=0 lock=0 mute=0 group=1 kind=8 tag=0 x=0 y=0 a=0 b=0
-item id=4 name=H4 sel=0 hid=0 lock=0 mute=0 group=3 kind=8 tag=0 x=0 y=0 a=0 b=0
-item id=5 name=H5 sel=0 hid=0 lock=0 mute=0 group=2 kind=9 tag=0 x=0 y=0 a=0 b=0
-item id=6 name=H6 sel=0 hid=0 lock=0 mute=0 group=0 kind=9 tag=0 x=0 y=0 a=0 b=0
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "item before any collection"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection tracks active=1 next=7\nitem id=1 name=H1 sel=1 hid=0 lock=0 mute=0 group=1 kind=7 tag=0 x=0 y=0 a=0 b=0\nitem id=2 name=H2 sel=0 hid=0 lock=0 mute=0 group=2 kind=7 tag=0 x=0 y=0 a=0 b=0\nitem id=3 name=H3 sel=1 hid=0 lock=0 mute=0 group=1 kind=8 tag=0 x=0 y=0 a=0 b=0\nitem id=4 name=H4 sel=0 hid=0 lock=0 mute=0 group=3 kind=8 tag=0 x=0 y=0 a=0 b=0\nitem id=5 name=H5 sel=0 hid=0 lock=0 mute=0 group=2 kind=9 tag=0 x=0 y=0 a=0 b=0\nitem id=6 name=H6 sel=0 hid=0 lock=0 mute=0 group=0 kind=9 tag=0 x=0 y=0 a=0 b=0\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection tracks active=1 next=7\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=H1 sel=1 hid=0 lock=0 mute=0 group=1 kind=7 tag=0 x=0 y=0 a=0 b=0\n", "item id=1 name=H1 sel=1 hid=0 lock=0 mute=0 group=1 kind=7 tag=0 x=0 y=0 a=0 b=0\nitem id=1 name=H1 sel=1 hid=0 lock=0 mute=0 group=1 kind=7 tag=0 x=0 y=0 a=0 b=0\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=1 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=1 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=0 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=0 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=0 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=0 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=0 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=0 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=1 ", " sel=10 ", "bad item flag"},
+     {'r', "active names no item", "active=1", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=7", "next=6", "next id is not above every id"},
+     {'r', "next is 0", "next=7", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=7", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=7", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=1", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=1", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=1", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=1", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=7", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=0", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=H1 sel=1 hid=0 lock=0 mute=0 group=1 kind=7 tag=0 x=0 y=0 a=0 b=0", "item id=1 name=H1 sel=1 hid=0 lock=0 mute=0 group=1 kind=7 tag=0 x=0 y=0 a=0 b=0 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=H1 sel=1 hid=0 lock=0 mute=0 group=1 kind=7 tag=0 x=0 y=0 a=0 b=0", "\nitemx id=1 name=H1 sel=1 hid=0 lock=0 mute=0 group=1 kind=7 tag=0 x=0 y=0 a=0 b=0", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=1", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=1", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=1", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=7", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=7", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=0", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=0", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=0", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=0", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=0", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=0", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=0", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=0", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=0", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=0", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=0", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=0", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=0", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=H1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=H1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=1", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=1", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=7", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=0", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection tracks active=1 next=7\n", "collection tracks active=1 next=7\ncollection tracks active=1 next=7\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection tracks active=1 next=7", "collection tracks active=1 next=7 extra", "unknown line"},
+     {'r', "collection words swapped", " active=1 next=7", " next=7 active=1", "unknown line"},
+     {'r', "collection line with a double space", "collection tracks", "collection  tracks", "unknown line"},
+     {'r', "collection name with an equals sign", "collection tracks", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_seq0062_c2 = {
     {"kind 0", "strips.select_by_type", {{"kind", "0"}},
@@ -7831,7 +9721,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_seq0062_c5 = {"repeated id", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_seq0062_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=7
 item id=1 name=K1 sel=1 hid=0 lock=1 mute=1 group=3 kind=0 tag=6 x=0 y=-1 a=8 b=3
@@ -7843,20 +9734,90 @@ item id=6 name=K6 sel=0 hid=0 lock=0 mute=0 group=0 kind=1 tag=4 x=1 y=-2 a=2 b=
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
-setting keep=7
-collection strips active=0 next=7
-item id=1 name=K1 sel=1 hid=0 lock=1 mute=1 group=3 kind=0 tag=6 x=0 y=-1 a=8 b=3
-item id=1 name=K1 sel=1 hid=0 lock=1 mute=1 group=3 kind=0 tag=6 x=0 y=-1 a=8 b=3
-item id=2 name=K2 sel=0 hid=0 lock=1 mute=1 group=3 kind=1 tag=3 x=5 y=1 a=13 b=4
-item id=3 name=K3 sel=0 hid=0 lock=0 mute=1 group=3 kind=2 tag=9 x=2 y=4 a=16 b=5
-item id=4 name=K4 sel=0 hid=1 lock=0 mute=0 group=0 kind=2 tag=8 x=3 y=5 a=8 b=4
-item id=5 name=K5 sel=0 hid=1 lock=0 mute=1 group=3 kind=5 tag=0 x=-1 y=4 a=5 b=6
-item id=6 name=K6 sel=0 hid=0 lock=0 mute=0 group=0 kind=1 tag=4 x=1 y=-2 a=2 b=4
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "repeated item id"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection strips active=0 next=7\nitem id=1 name=K1 sel=1 hid=0 lock=1 mute=1 group=3 kind=0 tag=6 x=0 y=-1 a=8 b=3\nitem id=2 name=K2 sel=0 hid=0 lock=1 mute=1 group=3 kind=1 tag=3 x=5 y=1 a=13 b=4\nitem id=3 name=K3 sel=0 hid=0 lock=0 mute=1 group=3 kind=2 tag=9 x=2 y=4 a=16 b=5\nitem id=4 name=K4 sel=0 hid=1 lock=0 mute=0 group=0 kind=2 tag=8 x=3 y=5 a=8 b=4\nitem id=5 name=K5 sel=0 hid=1 lock=0 mute=1 group=3 kind=5 tag=0 x=-1 y=4 a=5 b=6\nitem id=6 name=K6 sel=0 hid=0 lock=0 mute=0 group=0 kind=1 tag=4 x=1 y=-2 a=2 b=4\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection strips active=0 next=7\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=K1 sel=1 hid=0 lock=1 mute=1 group=3 kind=0 tag=6 x=0 y=-1 a=8 b=3\n", "item id=1 name=K1 sel=1 hid=0 lock=1 mute=1 group=3 kind=0 tag=6 x=0 y=-1 a=8 b=3\nitem id=1 name=K1 sel=1 hid=0 lock=1 mute=1 group=3 kind=0 tag=6 x=0 y=-1 a=8 b=3\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=1 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=1 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=0 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=0 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=1 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=1 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=1 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=1 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=1 ", " sel=10 ", "bad item flag"},
+     {'r', "active names no item", "active=0", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=7", "next=6", "next id is not above every id"},
+     {'r', "next is 0", "next=7", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=7", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=7", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=0", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=0", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=0", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=0", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=7", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=3", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=K1 sel=1 hid=0 lock=1 mute=1 group=3 kind=0 tag=6 x=0 y=-1 a=8 b=3", "item id=1 name=K1 sel=1 hid=0 lock=1 mute=1 group=3 kind=0 tag=6 x=0 y=-1 a=8 b=3 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=K1 sel=1 hid=0 lock=1 mute=1 group=3 kind=0 tag=6 x=0 y=-1 a=8 b=3", "\nitemx id=1 name=K1 sel=1 hid=0 lock=1 mute=1 group=3 kind=0 tag=6 x=0 y=-1 a=8 b=3", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=3", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=3", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=3", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=0", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=0", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=6", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=6", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=0", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=0", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=0", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=0", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=0", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=-1", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=-1", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=8", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=8", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=3", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=3", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=K1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=K1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=3", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=3", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=0", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=6", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection strips active=0 next=7\n", "collection strips active=0 next=7\ncollection strips active=0 next=7\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection strips active=0 next=7", "collection strips active=0 next=7 extra", "unknown line"},
+     {'r', "collection words swapped", " active=0 next=7", " next=7 active=0", "unknown line"},
+     {'r', "collection line with a double space", "collection strips", "collection  strips", "unknown line"},
+     {'r', "collection name with an equals sign", "collection strips", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_gre0073_c2 = {
     {"kind 0", "strokes.select_by_type", {{"kind", "0"}},
@@ -8191,7 +10152,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_gre0073_c5 = {"flag 2", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_gre0073_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
 collection strokes active=0 next=7
 item id=1 name=K1 sel=1 hid=0 lock=1 mute=1 group=2 kind=0 tag=5 x=1 y=-3 a=7 b=6
@@ -8203,19 +10165,90 @@ item id=6 name=K6 sel=0 hid=0 lock=0 mute=0 group=1 kind=1 tag=8 x=0 y=6 a=7 b=3
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
-setting keep=7
-collection strokes active=0 next=7
-item id=1 name=K1 sel=2 hid=0 lock=1 mute=1 group=2 kind=0 tag=5 x=1 y=-3 a=7 b=6
-item id=2 name=K2 sel=0 hid=1 lock=0 mute=1 group=0 kind=1 tag=7 x=2 y=0 a=13 b=5
-item id=3 name=K3 sel=0 hid=1 lock=1 mute=1 group=0 kind=2 tag=6 x=0 y=0 a=2 b=6
-item id=4 name=K4 sel=0 hid=0 lock=0 mute=1 group=3 kind=2 tag=6 x=5 y=3 a=4 b=7
-item id=5 name=K5 sel=0 hid=1 lock=1 mute=1 group=2 kind=5 tag=8 x=2 y=0 a=17 b=8
-item id=6 name=K6 sel=0 hid=0 lock=0 mute=0 group=1 kind=1 tag=8 x=0 y=6 a=7 b=3
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "bad item flag"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection strokes active=0 next=7\nitem id=1 name=K1 sel=1 hid=0 lock=1 mute=1 group=2 kind=0 tag=5 x=1 y=-3 a=7 b=6\nitem id=2 name=K2 sel=0 hid=1 lock=0 mute=1 group=0 kind=1 tag=7 x=2 y=0 a=13 b=5\nitem id=3 name=K3 sel=0 hid=1 lock=1 mute=1 group=0 kind=2 tag=6 x=0 y=0 a=2 b=6\nitem id=4 name=K4 sel=0 hid=0 lock=0 mute=1 group=3 kind=2 tag=6 x=5 y=3 a=4 b=7\nitem id=5 name=K5 sel=0 hid=1 lock=1 mute=1 group=2 kind=5 tag=8 x=2 y=0 a=17 b=8\nitem id=6 name=K6 sel=0 hid=0 lock=0 mute=0 group=1 kind=1 tag=8 x=0 y=6 a=7 b=3\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection strokes active=0 next=7\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=K1 sel=1 hid=0 lock=1 mute=1 group=2 kind=0 tag=5 x=1 y=-3 a=7 b=6\n", "item id=1 name=K1 sel=1 hid=0 lock=1 mute=1 group=2 kind=0 tag=5 x=1 y=-3 a=7 b=6\nitem id=1 name=K1 sel=1 hid=0 lock=1 mute=1 group=2 kind=0 tag=5 x=1 y=-3 a=7 b=6\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=1 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=1 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=0 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=0 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=1 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=1 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=1 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=1 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=1 ", " sel=10 ", "bad item flag"},
+     {'r', "active names no item", "active=0", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=7", "next=6", "next id is not above every id"},
+     {'r', "next is 0", "next=7", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=7", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=7", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=0", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=0", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=0", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=0", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=7", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=6", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=K1 sel=1 hid=0 lock=1 mute=1 group=2 kind=0 tag=5 x=1 y=-3 a=7 b=6", "item id=1 name=K1 sel=1 hid=0 lock=1 mute=1 group=2 kind=0 tag=5 x=1 y=-3 a=7 b=6 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=K1 sel=1 hid=0 lock=1 mute=1 group=2 kind=0 tag=5 x=1 y=-3 a=7 b=6", "\nitemx id=1 name=K1 sel=1 hid=0 lock=1 mute=1 group=2 kind=0 tag=5 x=1 y=-3 a=7 b=6", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=2", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=2", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=2", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=0", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=0", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=5", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=5", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=1", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=1", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=1", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=1", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=1", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=-3", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=-3", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=7", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=7", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=6", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=6", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=K1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=K1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=2", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=2", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=0", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=5", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection strokes active=0 next=7\n", "collection strokes active=0 next=7\ncollection strokes active=0 next=7\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection strokes active=0 next=7", "collection strokes active=0 next=7 extra", "unknown line"},
+     {'r', "collection words swapped", " active=0 next=7", " next=7 active=0", "unknown line"},
+     {'r', "collection line with a double space", "collection strokes", "collection  strokes", "unknown line"},
+     {'r', "collection name with an equals sign", "collection strokes", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_gre0080_c2 = {
     {"one selected", "strokes.select_similar", {},
@@ -8420,7 +10453,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_gre0080_c5 = {"active names no item", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_gre0080_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
 collection strokes active=1 next=7
 item id=1 name=H1 sel=0 hid=0 lock=0 mute=0 group=7 kind=1 tag=0 x=0 y=0 a=0 b=0
@@ -8432,19 +10466,90 @@ item id=6 name=H6 sel=0 hid=0 lock=0 mute=0 group=9 kind=0 tag=0 x=0 y=0 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
-setting keep=7
-collection strokes active=99 next=7
-item id=1 name=H1 sel=0 hid=0 lock=0 mute=0 group=7 kind=1 tag=0 x=0 y=0 a=0 b=0
-item id=2 name=H2 sel=1 hid=0 lock=0 mute=0 group=7 kind=2 tag=0 x=0 y=0 a=0 b=0
-item id=3 name=H3 sel=0 hid=0 lock=0 mute=0 group=8 kind=1 tag=0 x=0 y=0 a=0 b=0
-item id=4 name=H4 sel=0 hid=0 lock=0 mute=0 group=8 kind=3 tag=0 x=0 y=0 a=0 b=0
-item id=5 name=H5 sel=1 hid=0 lock=0 mute=0 group=9 kind=2 tag=0 x=0 y=0 a=0 b=0
-item id=6 name=H6 sel=0 hid=0 lock=0 mute=0 group=9 kind=0 tag=0 x=0 y=0 a=0 b=0
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "active id names no item"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection strokes active=1 next=7\nitem id=1 name=H1 sel=0 hid=0 lock=0 mute=0 group=7 kind=1 tag=0 x=0 y=0 a=0 b=0\nitem id=2 name=H2 sel=1 hid=0 lock=0 mute=0 group=7 kind=2 tag=0 x=0 y=0 a=0 b=0\nitem id=3 name=H3 sel=0 hid=0 lock=0 mute=0 group=8 kind=1 tag=0 x=0 y=0 a=0 b=0\nitem id=4 name=H4 sel=0 hid=0 lock=0 mute=0 group=8 kind=3 tag=0 x=0 y=0 a=0 b=0\nitem id=5 name=H5 sel=1 hid=0 lock=0 mute=0 group=9 kind=2 tag=0 x=0 y=0 a=0 b=0\nitem id=6 name=H6 sel=0 hid=0 lock=0 mute=0 group=9 kind=0 tag=0 x=0 y=0 a=0 b=0\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection strokes active=1 next=7\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=H1 sel=0 hid=0 lock=0 mute=0 group=7 kind=1 tag=0 x=0 y=0 a=0 b=0\n", "item id=1 name=H1 sel=0 hid=0 lock=0 mute=0 group=7 kind=1 tag=0 x=0 y=0 a=0 b=0\nitem id=1 name=H1 sel=0 hid=0 lock=0 mute=0 group=7 kind=1 tag=0 x=0 y=0 a=0 b=0\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=0 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=0 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=0 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=0 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=0 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=0 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=0 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=0 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=0 ", " sel=00 ", "bad item flag"},
+     {'r', "active names no item", "active=1", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=7", "next=6", "next id is not above every id"},
+     {'r', "next is 0", "next=7", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=7", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=7", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=1", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=1", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=1", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=1", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=7", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=0", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=H1 sel=0 hid=0 lock=0 mute=0 group=7 kind=1 tag=0 x=0 y=0 a=0 b=0", "item id=1 name=H1 sel=0 hid=0 lock=0 mute=0 group=7 kind=1 tag=0 x=0 y=0 a=0 b=0 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=H1 sel=0 hid=0 lock=0 mute=0 group=7 kind=1 tag=0 x=0 y=0 a=0 b=0", "\nitemx id=1 name=H1 sel=0 hid=0 lock=0 mute=0 group=7 kind=1 tag=0 x=0 y=0 a=0 b=0", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=7", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=7", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=7", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=1", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=1", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=0", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=0", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=0", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=0", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=0", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=0", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=0", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=0", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=0", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=0", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=0", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=0", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=0", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=H1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=H1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=7", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=7", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=1", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=0", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection strokes active=1 next=7\n", "collection strokes active=1 next=7\ncollection strokes active=1 next=7\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection strokes active=1 next=7", "collection strokes active=1 next=7 extra", "unknown line"},
+     {'r', "collection words swapped", " active=1 next=7", " next=7 active=1", "unknown line"},
+     {'r', "collection line with a double space", "collection strokes", "collection  strokes", "unknown line"},
+     {'r', "collection name with an equals sign", "collection strokes", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_gre0074_c2 = {
     {"pattern 01011", "strokes.select_ends", {},
@@ -8653,20 +10758,10 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_gre0074_c5 = {"next id too low", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_gre0074_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
-collection strokes active=0 next=6
-item id=1 name=E1 sel=1 hid=1 lock=1 mute=1 group=0 kind=0 tag=4 x=0 y=4 a=15 b=9
-item id=2 name=E2 sel=0 hid=1 lock=1 mute=1 group=0 kind=3 tag=1 x=6 y=0 a=9 b=7
-item id=3 name=E3 sel=0 hid=1 lock=1 mute=0 group=0 kind=2 tag=1 x=0 y=5 a=15 b=5
-item id=4 name=E4 sel=0 hid=1 lock=1 mute=0 group=3 kind=1 tag=9 x=1 y=-2 a=10 b=1
-item id=5 name=E5 sel=1 hid=0 lock=0 mute=0 group=3 kind=2 tag=5 x=0 y=-2 a=9 b=3
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
-setting keep=7
-collection strokes active=0 next=1
+collection strokes active=0 next=8
 item id=1 name=E1 sel=1 hid=0 lock=1 mute=1 group=3 kind=4 tag=2 x=-2 y=6 a=12 b=5
 item id=2 name=E2 sel=0 hid=1 lock=1 mute=0 group=2 kind=3 tag=5 x=1 y=2 a=6 b=1
 item id=3 name=E3 sel=0 hid=1 lock=1 mute=1 group=3 kind=1 tag=0 x=-1 y=3 a=17 b=8
@@ -8677,7 +10772,90 @@ item id=7 name=E7 sel=1 hid=0 lock=1 mute=0 group=3 kind=2 tag=9 x=2 y=6 a=4 b=4
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "next id is not above every id"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection strokes active=0 next=8\nitem id=1 name=E1 sel=1 hid=0 lock=1 mute=1 group=3 kind=4 tag=2 x=-2 y=6 a=12 b=5\nitem id=2 name=E2 sel=0 hid=1 lock=1 mute=0 group=2 kind=3 tag=5 x=1 y=2 a=6 b=1\nitem id=3 name=E3 sel=0 hid=1 lock=1 mute=1 group=3 kind=1 tag=0 x=-1 y=3 a=17 b=8\nitem id=4 name=E4 sel=0 hid=1 lock=1 mute=1 group=2 kind=0 tag=5 x=1 y=6 a=12 b=6\nitem id=5 name=E5 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=2 x=4 y=2 a=19 b=8\nitem id=6 name=E6 sel=0 hid=0 lock=0 mute=0 group=2 kind=1 tag=6 x=-3 y=0 a=2 b=2\nitem id=7 name=E7 sel=1 hid=0 lock=1 mute=0 group=3 kind=2 tag=9 x=2 y=6 a=4 b=4\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection strokes active=0 next=8\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=E1 sel=1 hid=0 lock=1 mute=1 group=3 kind=4 tag=2 x=-2 y=6 a=12 b=5\n", "item id=1 name=E1 sel=1 hid=0 lock=1 mute=1 group=3 kind=4 tag=2 x=-2 y=6 a=12 b=5\nitem id=1 name=E1 sel=1 hid=0 lock=1 mute=1 group=3 kind=4 tag=2 x=-2 y=6 a=12 b=5\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=1 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=1 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=0 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=0 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=1 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=1 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=1 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=1 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=1 ", " sel=10 ", "bad item flag"},
+     {'r', "active names no item", "active=0", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=8", "next=7", "next id is not above every id"},
+     {'r', "next is 0", "next=8", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=8", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=8", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=0", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=0", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=0", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=0", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=8", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=5", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=E1 sel=1 hid=0 lock=1 mute=1 group=3 kind=4 tag=2 x=-2 y=6 a=12 b=5", "item id=1 name=E1 sel=1 hid=0 lock=1 mute=1 group=3 kind=4 tag=2 x=-2 y=6 a=12 b=5 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=E1 sel=1 hid=0 lock=1 mute=1 group=3 kind=4 tag=2 x=-2 y=6 a=12 b=5", "\nitemx id=1 name=E1 sel=1 hid=0 lock=1 mute=1 group=3 kind=4 tag=2 x=-2 y=6 a=12 b=5", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=3", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=3", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=3", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=4", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=4", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=2", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=2", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=-2", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=-2", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=-2", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=-2", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=-2", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=6", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=6", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=12", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=12", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=5", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=5", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=E1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=E1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=3", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=3", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=4", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=2", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection strokes active=0 next=8\n", "collection strokes active=0 next=8\ncollection strokes active=0 next=8\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection strokes active=0 next=8", "collection strokes active=0 next=8 extra", "unknown line"},
+     {'r', "collection words swapped", " active=0 next=8", " next=8 active=0", "unknown line"},
+     {'r', "collection line with a double space", "collection strokes", "collection  strokes", "unknown line"},
+     {'r', "collection name with an equals sign", "collection strokes", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_gre0072_c2 = {
     {"pattern 11111", "strokes.select_alternate", {},
@@ -8897,18 +11075,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_gre0072_c5 = {"unknown line", R"DOC(dino8-editor-document 1
-setting keep=7
-collection strokes active=0 next=6
-item id=1 name=A1 sel=1 hid=1 lock=0 mute=1 group=2 kind=2 tag=4 x=-3 y=-2 a=0 b=2
-item id=2 name=A2 sel=0 hid=0 lock=1 mute=0 group=1 kind=0 tag=2 x=-2 y=6 a=20 b=3
-item id=3 name=A3 sel=1 hid=1 lock=1 mute=1 group=2 kind=1 tag=2 x=0 y=1 a=5 b=4
-item id=4 name=A4 sel=0 hid=1 lock=0 mute=0 group=0 kind=2 tag=8 x=4 y=4 a=1 b=6
-item id=5 name=A5 sel=1 hid=0 lock=0 mute=1 group=1 kind=4 tag=4 x=2 y=-2 a=14 b=8
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_gre0072_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
 collection strokes active=0 next=9
 item id=1 name=A1 sel=0 hid=0 lock=1 mute=0 group=2 kind=4 tag=4 x=3 y=2 a=14 b=6
@@ -8922,8 +11090,90 @@ item id=8 name=A8 sel=1 hid=1 lock=1 mute=1 group=0 kind=3 tag=9 x=6 y=0 a=2 b=6
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-bogus line
-)DOC", "unknown line"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection strokes active=0 next=9\nitem id=1 name=A1 sel=0 hid=0 lock=1 mute=0 group=2 kind=4 tag=4 x=3 y=2 a=14 b=6\nitem id=2 name=A2 sel=1 hid=0 lock=0 mute=0 group=3 kind=3 tag=6 x=1 y=4 a=20 b=8\nitem id=3 name=A3 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=7 x=3 y=5 a=8 b=2\nitem id=4 name=A4 sel=0 hid=0 lock=0 mute=1 group=1 kind=2 tag=4 x=1 y=2 a=1 b=4\nitem id=5 name=A5 sel=1 hid=0 lock=0 mute=1 group=1 kind=4 tag=4 x=-3 y=5 a=14 b=3\nitem id=6 name=A6 sel=0 hid=0 lock=0 mute=0 group=3 kind=2 tag=5 x=-2 y=0 a=20 b=2\nitem id=7 name=A7 sel=0 hid=1 lock=0 mute=0 group=1 kind=0 tag=3 x=6 y=3 a=10 b=8\nitem id=8 name=A8 sel=1 hid=1 lock=1 mute=1 group=0 kind=3 tag=9 x=6 y=0 a=2 b=6\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection strokes active=0 next=9\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=A1 sel=0 hid=0 lock=1 mute=0 group=2 kind=4 tag=4 x=3 y=2 a=14 b=6\n", "item id=1 name=A1 sel=0 hid=0 lock=1 mute=0 group=2 kind=4 tag=4 x=3 y=2 a=14 b=6\nitem id=1 name=A1 sel=0 hid=0 lock=1 mute=0 group=2 kind=4 tag=4 x=3 y=2 a=14 b=6\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=0 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=0 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=0 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=0 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=1 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=1 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=0 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=0 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=0 ", " sel=00 ", "bad item flag"},
+     {'r', "active names no item", "active=0", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=9", "next=8", "next id is not above every id"},
+     {'r', "next is 0", "next=9", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=9", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=9", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=0", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=0", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=0", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=0", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=9", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=6", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=A1 sel=0 hid=0 lock=1 mute=0 group=2 kind=4 tag=4 x=3 y=2 a=14 b=6", "item id=1 name=A1 sel=0 hid=0 lock=1 mute=0 group=2 kind=4 tag=4 x=3 y=2 a=14 b=6 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=A1 sel=0 hid=0 lock=1 mute=0 group=2 kind=4 tag=4 x=3 y=2 a=14 b=6", "\nitemx id=1 name=A1 sel=0 hid=0 lock=1 mute=0 group=2 kind=4 tag=4 x=3 y=2 a=14 b=6", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=2", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=2", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=2", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=4", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=4", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=4", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=4", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=3", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=3", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=3", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=3", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=3", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=2", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=2", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=14", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=14", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=6", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=6", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=A1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=A1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=2", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=2", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=4", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=4", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection strokes active=0 next=9\n", "collection strokes active=0 next=9\ncollection strokes active=0 next=9\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection strokes active=0 next=9", "collection strokes active=0 next=9 extra", "unknown line"},
+     {'r', "collection words swapped", " active=0 next=9", " next=9 active=0", "unknown line"},
+     {'r', "collection line with a double space", "collection strokes", "collection  strokes", "unknown line"},
+     {'r', "collection name with an equals sign", "collection strokes", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_seq0061_c2 = {
     {"edges inside and outside, mode default", "strips.select_box", {{"x0", "1"}, {"x1", "4"}, {"y0", "1"}, {"y1", "4"}},
@@ -9452,7 +11702,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_seq0061_c5 = {"bad number", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_seq0061_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=10
 item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
@@ -9467,22 +11718,90 @@ item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
-setting keep=7
-collection strips active=0 next=10
-item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=abc y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "bad item value"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection strips active=0 next=10\nitem id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0\nitem id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0\nitem id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0\nitem id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0\nitem id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0\nitem id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0\nitem id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0\nitem id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0\nitem id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection strips active=0 next=10\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0\n", "item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0\nitem id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=1 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=1 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=0 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=0 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=0 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=0 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=0 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=0 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=1 ", " sel=10 ", "bad item flag"},
+     {'r', "active names no item", "active=0", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=10", "next=9", "next id is not above every id"},
+     {'r', "next is 0", "next=10", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=10", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=10", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=0", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=0", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=0", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=0", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=10", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=0", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0", "item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0", "\nitemx id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=0", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=0", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=0", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=0", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=0", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=0", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=0", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=1", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=1", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=1", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=1", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=1", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=2", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=2", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=0", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=0", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=0", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=0", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=B1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=B1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=0", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=0", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=0", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=0", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection strips active=0 next=10\n", "collection strips active=0 next=10\ncollection strips active=0 next=10\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection strips active=0 next=10", "collection strips active=0 next=10 extra", "unknown line"},
+     {'r', "collection words swapped", " active=0 next=10", " next=10 active=0", "unknown line"},
+     {'r', "collection line with a double space", "collection strips", "collection  strips", "unknown line"},
+     {'r', "collection name with an equals sign", "collection strips", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_cli0051_c2 = {
     {"edges inside and outside, mode default", "tracks.select_box", {{"x0", "1"}, {"x1", "4"}, {"y0", "1"}, {"y1", "4"}},
@@ -10011,7 +12330,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_cli0051_c5 = {"renamed field", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_cli0051_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=10
 item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
@@ -10026,22 +12346,90 @@ item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
-setting keep=7
-collection tracks active=0 next=10
-item ident=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "bad item field"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection tracks active=0 next=10\nitem id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0\nitem id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0\nitem id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0\nitem id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0\nitem id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0\nitem id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0\nitem id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0\nitem id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0\nitem id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection tracks active=0 next=10\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0\n", "item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0\nitem id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=1 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=1 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=0 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=0 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=0 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=0 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=0 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=0 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=1 ", " sel=10 ", "bad item flag"},
+     {'r', "active names no item", "active=0", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=10", "next=9", "next id is not above every id"},
+     {'r', "next is 0", "next=10", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=10", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=10", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=0", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=0", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=0", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=0", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=10", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=0", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0", "item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0", "\nitemx id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=0", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=0", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=0", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=0", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=0", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=0", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=0", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=1", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=1", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=1", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=1", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=1", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=2", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=2", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=0", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=0", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=0", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=0", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=B1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=B1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=0", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=0", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=0", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=0", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection tracks active=0 next=10\n", "collection tracks active=0 next=10\ncollection tracks active=0 next=10\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection tracks active=0 next=10", "collection tracks active=0 next=10 extra", "unknown line"},
+     {'r', "collection words swapped", " active=0 next=10", " next=10 active=0", "unknown line"},
+     {'r', "collection line with a double space", "collection tracks", "collection  tracks", "unknown line"},
+     {'r', "collection name with an equals sign", "collection tracks", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_mas0027_c2 = {
     {"edges inside and outside, mode default", "points.select_box", {{"x0", "1"}, {"x1", "4"}, {"y0", "1"}, {"y1", "4"}},
@@ -10570,7 +12958,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_mas0027_c5 = {"collection with an extra word", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_mas0027_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=10
 item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
@@ -10585,37 +12974,105 @@ item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
-setting keep=7
-collection x=y points active=0 next=10
-item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "unknown line"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection points active=0 next=10\nitem id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0\nitem id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0\nitem id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0\nitem id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0\nitem id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0\nitem id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0\nitem id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0\nitem id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0\nitem id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection points active=0 next=10\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0\n", "item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0\nitem id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=1 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=1 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=0 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=0 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=0 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=0 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=0 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=0 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=1 ", " sel=10 ", "bad item flag"},
+     {'r', "active names no item", "active=0", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=10", "next=9", "next id is not above every id"},
+     {'r', "next is 0", "next=10", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=10", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=10", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=0", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=0", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=0", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=0", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=10", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=0", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0", "item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0", "\nitemx id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=0", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=0", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=0", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=0", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=0", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=0", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=0", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=1", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=1", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=1", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=1", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=1", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=2", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=2", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=0", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=0", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=0", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=0", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=B1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=B1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=0", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=0", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=0", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=0", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection points active=0 next=10\n", "collection points active=0 next=10\ncollection points active=0 next=10\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection points active=0 next=10", "collection points active=0 next=10 extra", "unknown line"},
+     {'r', "collection words swapped", " active=0 next=10", " next=10 active=0", "unknown line"},
+     {'r', "collection line with a double space", "collection points", "collection  points", "unknown line"},
+     {'r', "collection name with an equals sign", "collection points", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_cli0052_c2 = {
-    {"boundary points in and out, mode default", "tracks.select_circle", {{"cx", "1"}, {"cy", "1"}, {"r", "5"}},
+    {"boundary points in and out, mode default", "tracks.select_circle", {{"cx", "1"}, {"cy", "2"}, {"r", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=10
-item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5 a=0 b=0
-item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5.5 a=0 b=0
-item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6 a=0 b=0
-item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.5 a=0 b=0
-item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=1 a=0 b=0
-item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=1 a=0 b=0
-item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=1 a=0 b=0
-item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=2 a=0 b=0
-item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=3 a=0 b=0
+item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -10623,67 +13080,33 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=10
-item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5 a=0 b=0
-item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5.5 a=0 b=0
-item id=3 name=C3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6 a=0 b=0
-item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.5 a=0 b=0
-item id=5 name=C5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=1 a=0 b=0
-item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=1 a=0 b=0
-item id=7 name=C7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=1 a=0 b=0
-item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=2 a=0 b=0
-item id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=3 a=0 b=0
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC",
-     ""},
-    {"mode SET over a mixed selection", "tracks.select_circle", {{"cx", "1"}, {"cy", "1"}, {"mode", "SET"}, {"r", "5"}},
-     R"DOC(dino8-editor-document 1
-setting keep=7
-collection tracks active=0 next=10
-item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5 a=0 b=0
-item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5.5 a=0 b=0
-item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6 a=0 b=0
-item id=4 name=C4 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.5 a=0 b=0
-item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=1 a=0 b=0
-item id=6 name=C6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=1 a=0 b=0
-item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=1 a=0 b=0
-item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=2 a=0 b=0
-item id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=3 a=0 b=0
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC",
-     R"DOC(dino8-editor-document 1
-setting keep=7
-collection tracks active=0 next=10
-item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5 a=0 b=0
-item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5.5 a=0 b=0
-item id=3 name=C3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6 a=0 b=0
-item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.5 a=0 b=0
-item id=5 name=C5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=1 a=0 b=0
-item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=1 a=0 b=0
-item id=7 name=C7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=1 a=0 b=0
-item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=2 a=0 b=0
-item id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=3 a=0 b=0
+item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      ""},
-    {"mode EXTEND over a mixed selection", "tracks.select_circle", {{"cx", "1"}, {"cy", "1"}, {"mode", "EXTEND"}, {"r", "5"}},
+    {"mode SET over a mixed selection", "tracks.select_circle", {{"cx", "1"}, {"cy", "2"}, {"mode", "SET"}, {"r", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=10
-item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5 a=0 b=0
-item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5.5 a=0 b=0
-item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6 a=0 b=0
-item id=4 name=C4 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.5 a=0 b=0
-item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=1 a=0 b=0
-item id=6 name=C6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=1 a=0 b=0
-item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=1 a=0 b=0
-item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=2 a=0 b=0
-item id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=3 a=0 b=0
+item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -10691,67 +13114,33 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=10
-item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5 a=0 b=0
-item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5.5 a=0 b=0
-item id=3 name=C3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6 a=0 b=0
-item id=4 name=C4 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.5 a=0 b=0
-item id=5 name=C5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=1 a=0 b=0
-item id=6 name=C6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=1 a=0 b=0
-item id=7 name=C7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=1 a=0 b=0
-item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=2 a=0 b=0
-item id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=3 a=0 b=0
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC",
-     ""},
-    {"mode SUBTRACT over a mixed selection", "tracks.select_circle", {{"cx", "1"}, {"cy", "1"}, {"mode", "SUBTRACT"}, {"r", "5"}},
-     R"DOC(dino8-editor-document 1
-setting keep=7
-collection tracks active=0 next=10
-item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5 a=0 b=0
-item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5.5 a=0 b=0
-item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6 a=0 b=0
-item id=4 name=C4 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.5 a=0 b=0
-item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=1 a=0 b=0
-item id=6 name=C6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=1 a=0 b=0
-item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=1 a=0 b=0
-item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=2 a=0 b=0
-item id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=3 a=0 b=0
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC",
-     R"DOC(dino8-editor-document 1
-setting keep=7
-collection tracks active=0 next=10
-item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5 a=0 b=0
-item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5.5 a=0 b=0
-item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6 a=0 b=0
-item id=4 name=C4 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.5 a=0 b=0
-item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=1 a=0 b=0
-item id=6 name=C6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=1 a=0 b=0
-item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=1 a=0 b=0
-item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=2 a=0 b=0
-item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=3 a=0 b=0
+item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      ""},
-    {"small radius", "tracks.select_circle", {{"cx", "1"}, {"cy", "1"}, {"r", "0.5"}},
+    {"mode EXTEND over a mixed selection", "tracks.select_circle", {{"cx", "1"}, {"cy", "2"}, {"mode", "EXTEND"}, {"r", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=10
-item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5 a=0 b=0
-item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5.5 a=0 b=0
-item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6 a=0 b=0
-item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.5 a=0 b=0
-item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=1 a=0 b=0
-item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=1 a=0 b=0
-item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=1 a=0 b=0
-item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=2 a=0 b=0
-item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=3 a=0 b=0
+item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -10759,21 +13148,89 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=10
-item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5 a=0 b=0
-item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5.5 a=0 b=0
-item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6 a=0 b=0
-item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.5 a=0 b=0
-item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=1 a=0 b=0
-item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=1 a=0 b=0
-item id=7 name=C7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=1 a=0 b=0
-item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=2 a=0 b=0
-item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=3 a=0 b=0
+item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      ""},
-    {"empty collection", "tracks.select_circle", {{"cx", "1"}, {"cy", "1"}, {"r", "5"}},
+    {"mode SUBTRACT over a mixed selection", "tracks.select_circle", {{"cx", "1"}, {"cy", "2"}, {"mode", "SUBTRACT"}, {"r", "5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection tracks active=0 next=10
+item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
+)DOC",
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection tracks active=0 next=10
+item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
+)DOC",
+     ""},
+    {"small radius", "tracks.select_circle", {{"cx", "1"}, {"cy", "2"}, {"r", "0.5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection tracks active=0 next=10
+item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
+)DOC",
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection tracks active=0 next=10
+item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
+)DOC",
+     ""},
+    {"empty collection", "tracks.select_circle", {{"cx", "1"}, {"cy", "2"}, {"r", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=1
@@ -10792,133 +13249,133 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
 };
 
 inline const std::vector<Case> k_cli0052_c3 = {
-    {"radius 0", "tracks.select_circle", {{"cx", "1"}, {"cy", "1"}, {"r", "0"}},
+    {"radius 0", "tracks.select_circle", {{"cx", "1"}, {"cy", "2"}, {"r", "0"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=10
-item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5 a=0 b=0
-item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5.5 a=0 b=0
-item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6 a=0 b=0
-item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.5 a=0 b=0
-item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=1 a=0 b=0
-item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=1 a=0 b=0
-item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=1 a=0 b=0
-item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=2 a=0 b=0
-item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=3 a=0 b=0
+item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      "",
      "radius must be above zero"},
-    {"radius -1", "tracks.select_circle", {{"cx", "1"}, {"cy", "1"}, {"r", "-1"}},
+    {"radius -1", "tracks.select_circle", {{"cx", "1"}, {"cy", "2"}, {"r", "-1"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=10
-item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5 a=0 b=0
-item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5.5 a=0 b=0
-item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6 a=0 b=0
-item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.5 a=0 b=0
-item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=1 a=0 b=0
-item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=1 a=0 b=0
-item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=1 a=0 b=0
-item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=2 a=0 b=0
-item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=3 a=0 b=0
+item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      "",
      "radius must be above zero"},
-    {"radius -0.5", "tracks.select_circle", {{"cx", "1"}, {"cy", "1"}, {"r", "-0.5"}},
+    {"radius -0.5", "tracks.select_circle", {{"cx", "1"}, {"cy", "2"}, {"r", "-0.5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=10
-item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5 a=0 b=0
-item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5.5 a=0 b=0
-item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6 a=0 b=0
-item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.5 a=0 b=0
-item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=1 a=0 b=0
-item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=1 a=0 b=0
-item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=1 a=0 b=0
-item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=2 a=0 b=0
-item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=3 a=0 b=0
+item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      "",
      "radius must be above zero"},
-    {"radius nan", "tracks.select_circle", {{"cx", "1"}, {"cy", "1"}, {"r", "nan"}},
+    {"radius nan", "tracks.select_circle", {{"cx", "1"}, {"cy", "2"}, {"r", "nan"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=10
-item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5 a=0 b=0
-item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5.5 a=0 b=0
-item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6 a=0 b=0
-item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.5 a=0 b=0
-item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=1 a=0 b=0
-item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=1 a=0 b=0
-item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=1 a=0 b=0
-item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=2 a=0 b=0
-item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=3 a=0 b=0
+item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      "",
      "argument r must be a finite number"},
-    {"radius inf", "tracks.select_circle", {{"cx", "1"}, {"cy", "1"}, {"r", "inf"}},
+    {"radius inf", "tracks.select_circle", {{"cx", "1"}, {"cy", "2"}, {"r", "inf"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=10
-item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5 a=0 b=0
-item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5.5 a=0 b=0
-item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6 a=0 b=0
-item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.5 a=0 b=0
-item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=1 a=0 b=0
-item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=1 a=0 b=0
-item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=1 a=0 b=0
-item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=2 a=0 b=0
-item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=3 a=0 b=0
+item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      "",
      "argument r must be a finite number"},
-    {"radius x", "tracks.select_circle", {{"cx", "1"}, {"cy", "1"}, {"r", "x"}},
+    {"radius x", "tracks.select_circle", {{"cx", "1"}, {"cy", "2"}, {"r", "x"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=10
-item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5 a=0 b=0
-item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5.5 a=0 b=0
-item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6 a=0 b=0
-item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.5 a=0 b=0
-item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=1 a=0 b=0
-item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=1 a=0 b=0
-item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=1 a=0 b=0
-item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=2 a=0 b=0
-item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=3 a=0 b=0
+item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      "",
      "argument r must be a finite number"},
-    {"missing cx", "tracks.select_circle", {{"cy", "1"}, {"r", "5"}},
+    {"missing cx", "tracks.select_circle", {{"cy", "2"}, {"r", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=10
-item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5 a=0 b=0
-item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5.5 a=0 b=0
-item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6 a=0 b=0
-item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.5 a=0 b=0
-item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=1 a=0 b=0
-item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=1 a=0 b=0
-item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=1 a=0 b=0
-item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=2 a=0 b=0
-item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=3 a=0 b=0
+item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -10929,53 +13386,53 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=10
-item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5 a=0 b=0
-item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5.5 a=0 b=0
-item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6 a=0 b=0
-item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.5 a=0 b=0
-item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=1 a=0 b=0
-item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=1 a=0 b=0
-item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=1 a=0 b=0
-item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=2 a=0 b=0
-item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=3 a=0 b=0
+item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      "",
      "argument cy must be a finite number"},
-    {"missing r", "tracks.select_circle", {{"cx", "1"}, {"cy", "1"}},
+    {"missing r", "tracks.select_circle", {{"cx", "1"}, {"cy", "2"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=10
-item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5 a=0 b=0
-item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5.5 a=0 b=0
-item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6 a=0 b=0
-item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.5 a=0 b=0
-item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=1 a=0 b=0
-item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=1 a=0 b=0
-item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=1 a=0 b=0
-item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=2 a=0 b=0
-item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=3 a=0 b=0
+item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      "",
      "argument r must be a finite number"},
-    {"unknown mode", "tracks.select_circle", {{"cx", "1"}, {"cy", "1"}, {"mode", "ADD"}, {"r", "5"}},
+    {"unknown mode", "tracks.select_circle", {{"cx", "1"}, {"cy", "2"}, {"mode", "ADD"}, {"r", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=10
-item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5 a=0 b=0
-item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5.5 a=0 b=0
-item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6 a=0 b=0
-item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.5 a=0 b=0
-item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=1 a=0 b=0
-item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=1 a=0 b=0
-item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=1 a=0 b=0
-item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=2 a=0 b=0
-item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=3 a=0 b=0
+item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -10985,19 +13442,19 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
 };
 
 inline const std::vector<Case> k_cli0052_c4 = {
-    {"boundary points in and out, mode default", "tracks.select_circle", {{"cx", "1"}, {"cy", "1"}, {"r", "5"}},
+    {"boundary points in and out, mode default", "tracks.select_circle", {{"cx", "1"}, {"cy", "2"}, {"r", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=10
-item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5 a=0 b=0
-item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5.5 a=0 b=0
-item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6 a=0 b=0
-item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.5 a=0 b=0
-item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=1 a=0 b=0
-item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=1 a=0 b=0
-item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=1 a=0 b=0
-item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=2 a=0 b=0
-item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=3 a=0 b=0
+item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -11005,33 +13462,33 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=10
-item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5 a=0 b=0
-item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5.5 a=0 b=0
-item id=3 name=C3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6 a=0 b=0
-item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.5 a=0 b=0
-item id=5 name=C5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=1 a=0 b=0
-item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=1 a=0 b=0
-item id=7 name=C7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=1 a=0 b=0
-item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=2 a=0 b=0
-item id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=3 a=0 b=0
+item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      ""},
-    {"mode SET over a mixed selection", "tracks.select_circle", {{"cx", "1"}, {"cy", "1"}, {"mode", "SET"}, {"r", "5"}},
+    {"mode SET over a mixed selection", "tracks.select_circle", {{"cx", "1"}, {"cy", "2"}, {"mode", "SET"}, {"r", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=10
-item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5 a=0 b=0
-item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5.5 a=0 b=0
-item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6 a=0 b=0
-item id=4 name=C4 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.5 a=0 b=0
-item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=1 a=0 b=0
-item id=6 name=C6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=1 a=0 b=0
-item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=1 a=0 b=0
-item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=2 a=0 b=0
-item id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=3 a=0 b=0
+item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -11039,15 +13496,15 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=10
-item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5 a=0 b=0
-item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5.5 a=0 b=0
-item id=3 name=C3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6 a=0 b=0
-item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.5 a=0 b=0
-item id=5 name=C5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=1 a=0 b=0
-item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=1 a=0 b=0
-item id=7 name=C7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=1 a=0 b=0
-item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=2 a=0 b=0
-item id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=3 a=0 b=0
+item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -11055,53 +13512,121 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_cli0052_c5 = {"repeated collection name", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_cli0052_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=10
-item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5 a=0 b=0
-item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5.5 a=0 b=0
-item id=3 name=C3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6 a=0 b=0
-item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.5 a=0 b=0
-item id=5 name=C5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=1 a=0 b=0
-item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=1 a=0 b=0
-item id=7 name=C7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=1 a=0 b=0
-item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=2 a=0 b=0
-item id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=3 a=0 b=0
+item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
-setting keep=7
-collection tracks active=0 next=10
-collection tracks active=0 next=10
-item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5 a=0 b=0
-item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5.5 a=0 b=0
-item id=3 name=C3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6 a=0 b=0
-item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.5 a=0 b=0
-item id=5 name=C5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=1 a=0 b=0
-item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=1 a=0 b=0
-item id=7 name=C7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=1 a=0 b=0
-item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=2 a=0 b=0
-item id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=3 a=0 b=0
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "bad collection name"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection tracks active=0 next=10\nitem id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0\nitem id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0\nitem id=3 name=C3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0\nitem id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0\nitem id=5 name=C5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0\nitem id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0\nitem id=7 name=C7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0\nitem id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0\nitem id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection tracks active=0 next=10\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0\n", "item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0\nitem id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=1 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=1 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=0 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=0 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=0 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=0 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=0 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=0 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=1 ", " sel=10 ", "bad item flag"},
+     {'r', "active names no item", "active=0", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=10", "next=9", "next id is not above every id"},
+     {'r', "next is 0", "next=10", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=10", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=10", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=0", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=0", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=0", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=0", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=10", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=0", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0", "item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0", "\nitemx id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=0", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=0", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=0", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=0", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=0", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=0", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=0", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=4", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=4", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=4", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=4", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=4", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=6", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=6", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=0", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=0", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=0", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=0", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=C1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=C1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=0", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=0", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=0", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=0", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection tracks active=0 next=10\n", "collection tracks active=0 next=10\ncollection tracks active=0 next=10\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection tracks active=0 next=10", "collection tracks active=0 next=10 extra", "unknown line"},
+     {'r', "collection words swapped", " active=0 next=10", " next=10 active=0", "unknown line"},
+     {'r', "collection line with a double space", "collection tracks", "collection  tracks", "unknown line"},
+     {'r', "collection name with an equals sign", "collection tracks", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_mas0028_c2 = {
-    {"boundary points in and out, mode default", "points.select_circle", {{"cx", "1"}, {"cy", "1"}, {"r", "5"}},
+    {"boundary points in and out, mode default", "points.select_circle", {{"cx", "1"}, {"cy", "2"}, {"r", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=10
-item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5 a=0 b=0
-item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5.5 a=0 b=0
-item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6 a=0 b=0
-item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.5 a=0 b=0
-item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=1 a=0 b=0
-item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=1 a=0 b=0
-item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=1 a=0 b=0
-item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=2 a=0 b=0
-item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=3 a=0 b=0
+item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -11109,67 +13634,33 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=10
-item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5 a=0 b=0
-item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5.5 a=0 b=0
-item id=3 name=C3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6 a=0 b=0
-item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.5 a=0 b=0
-item id=5 name=C5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=1 a=0 b=0
-item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=1 a=0 b=0
-item id=7 name=C7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=1 a=0 b=0
-item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=2 a=0 b=0
-item id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=3 a=0 b=0
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC",
-     ""},
-    {"mode SET over a mixed selection", "points.select_circle", {{"cx", "1"}, {"cy", "1"}, {"mode", "SET"}, {"r", "5"}},
-     R"DOC(dino8-editor-document 1
-setting keep=7
-collection points active=0 next=10
-item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5 a=0 b=0
-item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5.5 a=0 b=0
-item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6 a=0 b=0
-item id=4 name=C4 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.5 a=0 b=0
-item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=1 a=0 b=0
-item id=6 name=C6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=1 a=0 b=0
-item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=1 a=0 b=0
-item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=2 a=0 b=0
-item id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=3 a=0 b=0
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC",
-     R"DOC(dino8-editor-document 1
-setting keep=7
-collection points active=0 next=10
-item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5 a=0 b=0
-item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5.5 a=0 b=0
-item id=3 name=C3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6 a=0 b=0
-item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.5 a=0 b=0
-item id=5 name=C5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=1 a=0 b=0
-item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=1 a=0 b=0
-item id=7 name=C7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=1 a=0 b=0
-item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=2 a=0 b=0
-item id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=3 a=0 b=0
+item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      ""},
-    {"mode EXTEND over a mixed selection", "points.select_circle", {{"cx", "1"}, {"cy", "1"}, {"mode", "EXTEND"}, {"r", "5"}},
+    {"mode SET over a mixed selection", "points.select_circle", {{"cx", "1"}, {"cy", "2"}, {"mode", "SET"}, {"r", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=10
-item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5 a=0 b=0
-item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5.5 a=0 b=0
-item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6 a=0 b=0
-item id=4 name=C4 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.5 a=0 b=0
-item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=1 a=0 b=0
-item id=6 name=C6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=1 a=0 b=0
-item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=1 a=0 b=0
-item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=2 a=0 b=0
-item id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=3 a=0 b=0
+item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -11177,67 +13668,33 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=10
-item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5 a=0 b=0
-item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5.5 a=0 b=0
-item id=3 name=C3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6 a=0 b=0
-item id=4 name=C4 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.5 a=0 b=0
-item id=5 name=C5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=1 a=0 b=0
-item id=6 name=C6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=1 a=0 b=0
-item id=7 name=C7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=1 a=0 b=0
-item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=2 a=0 b=0
-item id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=3 a=0 b=0
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC",
-     ""},
-    {"mode SUBTRACT over a mixed selection", "points.select_circle", {{"cx", "1"}, {"cy", "1"}, {"mode", "SUBTRACT"}, {"r", "5"}},
-     R"DOC(dino8-editor-document 1
-setting keep=7
-collection points active=0 next=10
-item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5 a=0 b=0
-item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5.5 a=0 b=0
-item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6 a=0 b=0
-item id=4 name=C4 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.5 a=0 b=0
-item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=1 a=0 b=0
-item id=6 name=C6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=1 a=0 b=0
-item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=1 a=0 b=0
-item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=2 a=0 b=0
-item id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=3 a=0 b=0
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC",
-     R"DOC(dino8-editor-document 1
-setting keep=7
-collection points active=0 next=10
-item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5 a=0 b=0
-item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5.5 a=0 b=0
-item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6 a=0 b=0
-item id=4 name=C4 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.5 a=0 b=0
-item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=1 a=0 b=0
-item id=6 name=C6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=1 a=0 b=0
-item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=1 a=0 b=0
-item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=2 a=0 b=0
-item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=3 a=0 b=0
+item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      ""},
-    {"small radius", "points.select_circle", {{"cx", "1"}, {"cy", "1"}, {"r", "0.5"}},
+    {"mode EXTEND over a mixed selection", "points.select_circle", {{"cx", "1"}, {"cy", "2"}, {"mode", "EXTEND"}, {"r", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=10
-item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5 a=0 b=0
-item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5.5 a=0 b=0
-item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6 a=0 b=0
-item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.5 a=0 b=0
-item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=1 a=0 b=0
-item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=1 a=0 b=0
-item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=1 a=0 b=0
-item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=2 a=0 b=0
-item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=3 a=0 b=0
+item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -11245,21 +13702,89 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=10
-item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5 a=0 b=0
-item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5.5 a=0 b=0
-item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6 a=0 b=0
-item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.5 a=0 b=0
-item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=1 a=0 b=0
-item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=1 a=0 b=0
-item id=7 name=C7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=1 a=0 b=0
-item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=2 a=0 b=0
-item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=3 a=0 b=0
+item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      ""},
-    {"empty collection", "points.select_circle", {{"cx", "1"}, {"cy", "1"}, {"r", "5"}},
+    {"mode SUBTRACT over a mixed selection", "points.select_circle", {{"cx", "1"}, {"cy", "2"}, {"mode", "SUBTRACT"}, {"r", "5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection points active=0 next=10
+item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
+)DOC",
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection points active=0 next=10
+item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
+)DOC",
+     ""},
+    {"small radius", "points.select_circle", {{"cx", "1"}, {"cy", "2"}, {"r", "0.5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection points active=0 next=10
+item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
+)DOC",
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection points active=0 next=10
+item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
+)DOC",
+     ""},
+    {"empty collection", "points.select_circle", {{"cx", "1"}, {"cy", "2"}, {"r", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=1
@@ -11278,133 +13803,133 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
 };
 
 inline const std::vector<Case> k_mas0028_c3 = {
-    {"radius 0", "points.select_circle", {{"cx", "1"}, {"cy", "1"}, {"r", "0"}},
+    {"radius 0", "points.select_circle", {{"cx", "1"}, {"cy", "2"}, {"r", "0"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=10
-item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5 a=0 b=0
-item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5.5 a=0 b=0
-item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6 a=0 b=0
-item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.5 a=0 b=0
-item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=1 a=0 b=0
-item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=1 a=0 b=0
-item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=1 a=0 b=0
-item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=2 a=0 b=0
-item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=3 a=0 b=0
+item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      "",
      "radius must be above zero"},
-    {"radius -1", "points.select_circle", {{"cx", "1"}, {"cy", "1"}, {"r", "-1"}},
+    {"radius -1", "points.select_circle", {{"cx", "1"}, {"cy", "2"}, {"r", "-1"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=10
-item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5 a=0 b=0
-item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5.5 a=0 b=0
-item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6 a=0 b=0
-item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.5 a=0 b=0
-item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=1 a=0 b=0
-item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=1 a=0 b=0
-item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=1 a=0 b=0
-item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=2 a=0 b=0
-item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=3 a=0 b=0
+item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      "",
      "radius must be above zero"},
-    {"radius -0.5", "points.select_circle", {{"cx", "1"}, {"cy", "1"}, {"r", "-0.5"}},
+    {"radius -0.5", "points.select_circle", {{"cx", "1"}, {"cy", "2"}, {"r", "-0.5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=10
-item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5 a=0 b=0
-item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5.5 a=0 b=0
-item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6 a=0 b=0
-item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.5 a=0 b=0
-item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=1 a=0 b=0
-item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=1 a=0 b=0
-item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=1 a=0 b=0
-item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=2 a=0 b=0
-item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=3 a=0 b=0
+item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      "",
      "radius must be above zero"},
-    {"radius nan", "points.select_circle", {{"cx", "1"}, {"cy", "1"}, {"r", "nan"}},
+    {"radius nan", "points.select_circle", {{"cx", "1"}, {"cy", "2"}, {"r", "nan"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=10
-item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5 a=0 b=0
-item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5.5 a=0 b=0
-item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6 a=0 b=0
-item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.5 a=0 b=0
-item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=1 a=0 b=0
-item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=1 a=0 b=0
-item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=1 a=0 b=0
-item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=2 a=0 b=0
-item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=3 a=0 b=0
+item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      "",
      "argument r must be a finite number"},
-    {"radius inf", "points.select_circle", {{"cx", "1"}, {"cy", "1"}, {"r", "inf"}},
+    {"radius inf", "points.select_circle", {{"cx", "1"}, {"cy", "2"}, {"r", "inf"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=10
-item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5 a=0 b=0
-item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5.5 a=0 b=0
-item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6 a=0 b=0
-item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.5 a=0 b=0
-item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=1 a=0 b=0
-item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=1 a=0 b=0
-item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=1 a=0 b=0
-item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=2 a=0 b=0
-item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=3 a=0 b=0
+item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      "",
      "argument r must be a finite number"},
-    {"radius x", "points.select_circle", {{"cx", "1"}, {"cy", "1"}, {"r", "x"}},
+    {"radius x", "points.select_circle", {{"cx", "1"}, {"cy", "2"}, {"r", "x"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=10
-item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5 a=0 b=0
-item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5.5 a=0 b=0
-item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6 a=0 b=0
-item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.5 a=0 b=0
-item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=1 a=0 b=0
-item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=1 a=0 b=0
-item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=1 a=0 b=0
-item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=2 a=0 b=0
-item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=3 a=0 b=0
+item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      "",
      "argument r must be a finite number"},
-    {"missing cx", "points.select_circle", {{"cy", "1"}, {"r", "5"}},
+    {"missing cx", "points.select_circle", {{"cy", "2"}, {"r", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=10
-item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5 a=0 b=0
-item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5.5 a=0 b=0
-item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6 a=0 b=0
-item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.5 a=0 b=0
-item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=1 a=0 b=0
-item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=1 a=0 b=0
-item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=1 a=0 b=0
-item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=2 a=0 b=0
-item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=3 a=0 b=0
+item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -11415,53 +13940,53 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=10
-item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5 a=0 b=0
-item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5.5 a=0 b=0
-item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6 a=0 b=0
-item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.5 a=0 b=0
-item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=1 a=0 b=0
-item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=1 a=0 b=0
-item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=1 a=0 b=0
-item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=2 a=0 b=0
-item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=3 a=0 b=0
+item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      "",
      "argument cy must be a finite number"},
-    {"missing r", "points.select_circle", {{"cx", "1"}, {"cy", "1"}},
+    {"missing r", "points.select_circle", {{"cx", "1"}, {"cy", "2"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=10
-item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5 a=0 b=0
-item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5.5 a=0 b=0
-item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6 a=0 b=0
-item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.5 a=0 b=0
-item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=1 a=0 b=0
-item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=1 a=0 b=0
-item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=1 a=0 b=0
-item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=2 a=0 b=0
-item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=3 a=0 b=0
+item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      "",
      "argument r must be a finite number"},
-    {"unknown mode", "points.select_circle", {{"cx", "1"}, {"cy", "1"}, {"mode", "ADD"}, {"r", "5"}},
+    {"unknown mode", "points.select_circle", {{"cx", "1"}, {"cy", "2"}, {"mode", "ADD"}, {"r", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=10
-item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5 a=0 b=0
-item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5.5 a=0 b=0
-item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6 a=0 b=0
-item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.5 a=0 b=0
-item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=1 a=0 b=0
-item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=1 a=0 b=0
-item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=1 a=0 b=0
-item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=2 a=0 b=0
-item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=3 a=0 b=0
+item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -11471,19 +13996,19 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
 };
 
 inline const std::vector<Case> k_mas0028_c4 = {
-    {"boundary points in and out, mode default", "points.select_circle", {{"cx", "1"}, {"cy", "1"}, {"r", "5"}},
+    {"boundary points in and out, mode default", "points.select_circle", {{"cx", "1"}, {"cy", "2"}, {"r", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=10
-item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5 a=0 b=0
-item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5.5 a=0 b=0
-item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6 a=0 b=0
-item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.5 a=0 b=0
-item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=1 a=0 b=0
-item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=1 a=0 b=0
-item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=1 a=0 b=0
-item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=2 a=0 b=0
-item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=3 a=0 b=0
+item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -11491,33 +14016,33 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=10
-item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5 a=0 b=0
-item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5.5 a=0 b=0
-item id=3 name=C3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6 a=0 b=0
-item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.5 a=0 b=0
-item id=5 name=C5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=1 a=0 b=0
-item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=1 a=0 b=0
-item id=7 name=C7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=1 a=0 b=0
-item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=2 a=0 b=0
-item id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=3 a=0 b=0
+item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      ""},
-    {"mode SET over a mixed selection", "points.select_circle", {{"cx", "1"}, {"cy", "1"}, {"mode", "SET"}, {"r", "5"}},
+    {"mode SET over a mixed selection", "points.select_circle", {{"cx", "1"}, {"cy", "2"}, {"mode", "SET"}, {"r", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=10
-item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5 a=0 b=0
-item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5.5 a=0 b=0
-item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6 a=0 b=0
-item id=4 name=C4 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.5 a=0 b=0
-item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=1 a=0 b=0
-item id=6 name=C6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=1 a=0 b=0
-item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=1 a=0 b=0
-item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=2 a=0 b=0
-item id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=3 a=0 b=0
+item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -11525,15 +14050,15 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=10
-item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5 a=0 b=0
-item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5.5 a=0 b=0
-item id=3 name=C3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6 a=0 b=0
-item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.5 a=0 b=0
-item id=5 name=C5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=1 a=0 b=0
-item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=1 a=0 b=0
-item id=7 name=C7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=1 a=0 b=0
-item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=2 a=0 b=0
-item id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=3 a=0 b=0
+item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -11541,38 +14066,106 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_mas0028_c5 = {"setting without a name", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_mas0028_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=10
-item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5 a=0 b=0
-item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5.5 a=0 b=0
-item id=3 name=C3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6 a=0 b=0
-item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.5 a=0 b=0
-item id=5 name=C5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=1 a=0 b=0
-item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=1 a=0 b=0
-item id=7 name=C7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=1 a=0 b=0
-item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=2 a=0 b=0
-item id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=3 a=0 b=0
+item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
-setting =nothing
-setting keep=7
-collection points active=0 next=10
-item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5 a=0 b=0
-item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=5.5 a=0 b=0
-item id=3 name=C3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6 a=0 b=0
-item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.5 a=0 b=0
-item id=5 name=C5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=1 a=0 b=0
-item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=1 a=0 b=0
-item id=7 name=C7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=1 a=0 b=0
-item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=2 a=0 b=0
-item id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=3 a=0 b=0
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "bad setting line"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection points active=0 next=10\nitem id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0\nitem id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0\nitem id=3 name=C3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0\nitem id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0\nitem id=5 name=C5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0\nitem id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0\nitem id=7 name=C7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0\nitem id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0\nitem id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection points active=0 next=10\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0\n", "item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0\nitem id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=1 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=1 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=0 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=0 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=0 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=0 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=0 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=0 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=1 ", " sel=10 ", "bad item flag"},
+     {'r', "active names no item", "active=0", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=10", "next=9", "next id is not above every id"},
+     {'r', "next is 0", "next=10", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=10", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=10", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=0", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=0", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=0", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=0", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=10", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=0", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0", "item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0", "\nitemx id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=0", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=0", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=0", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=0", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=0", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=0", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=0", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=4", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=4", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=4", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=4", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=4", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=6", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=6", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=0", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=0", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=0", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=0", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=C1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=C1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=0", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=0", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=0", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=0", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection points active=0 next=10\n", "collection points active=0 next=10\ncollection points active=0 next=10\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection points active=0 next=10", "collection points active=0 next=10 extra", "unknown line"},
+     {'r', "collection words swapped", " active=0 next=10", " next=10 active=0", "unknown line"},
+     {'r', "collection line with a double space", "collection points", "collection  points", "unknown line"},
+     {'r', "collection name with an equals sign", "collection points", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_cli0054_c2 = {
     {"square, inside, outside and on the edges", "tracks.select_lasso", {{"points", "0,0;4,0;4,4;0,4"}},
@@ -12170,7 +14763,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_cli0054_c5 = {"wrong header", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_cli0054_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=12
 item id=1 name=L1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
@@ -12187,24 +14781,90 @@ item id=11 name=L11 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=4 a=0 b
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 2
-setting keep=7
-collection tracks active=0 next=12
-item id=1 name=L1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
-item id=2 name=L2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5 y=2 a=0 b=0
-item id=3 name=L3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-1 y=2 a=0 b=0
-item id=4 name=L4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
-item id=5 name=L5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=-1 a=0 b=0
-item id=6 name=L6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=2 a=0 b=0
-item id=7 name=L7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=8 name=L8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0 a=0 b=0
-item id=9 name=L9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=10 name=L10 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=0 b=0
-item id=11 name=L11 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=4 a=0 b=0
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "not an editor document"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection tracks active=0 next=12\nitem id=1 name=L1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0\nitem id=2 name=L2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5 y=2 a=0 b=0\nitem id=3 name=L3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-1 y=2 a=0 b=0\nitem id=4 name=L4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0\nitem id=5 name=L5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=-1 a=0 b=0\nitem id=6 name=L6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=2 a=0 b=0\nitem id=7 name=L7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0\nitem id=8 name=L8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0 a=0 b=0\nitem id=9 name=L9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0\nitem id=10 name=L10 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=0 b=0\nitem id=11 name=L11 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=4 a=0 b=0\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection tracks active=0 next=12\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=L1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0\n", "item id=1 name=L1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0\nitem id=1 name=L1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=1 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=1 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=0 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=0 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=0 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=0 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=0 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=0 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=1 ", " sel=10 ", "bad item flag"},
+     {'r', "active names no item", "active=0", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=12", "next=11", "next id is not above every id"},
+     {'r', "next is 0", "next=12", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=12", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=12", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=0", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=0", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=0", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=0", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=12", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=0", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=L1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0", "item id=1 name=L1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=L1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0", "\nitemx id=1 name=L1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=0", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=0", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=0", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=0", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=0", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=0", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=0", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=2", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=2", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=2", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=2", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=2", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=2", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=2", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=0", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=0", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=0", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=0", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=L1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=L1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=0", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=0", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=0", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=0", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection tracks active=0 next=12\n", "collection tracks active=0 next=12\ncollection tracks active=0 next=12\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection tracks active=0 next=12", "collection tracks active=0 next=12 extra", "unknown line"},
+     {'r', "collection words swapped", " active=0 next=12", " next=12 active=0", "unknown line"},
+     {'r', "collection line with a double space", "collection tracks", "collection  tracks", "unknown line"},
+     {'r', "collection name with an equals sign", "collection tracks", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_mas0029_c2 = {
     {"square, inside, outside and on the edges", "points.select_lasso", {{"points", "0,0;4,0;4,4;0,4"}},
@@ -12802,7 +15462,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_mas0029_c5 = {"item before any collection", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_mas0029_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=12
 item id=1 name=L1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
@@ -12819,23 +15480,90 @@ item id=11 name=L11 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=4 a=0 b
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
-setting keep=7
-item id=1 name=L1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
-item id=2 name=L2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5 y=2 a=0 b=0
-item id=3 name=L3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-1 y=2 a=0 b=0
-item id=4 name=L4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
-item id=5 name=L5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=-1 a=0 b=0
-item id=6 name=L6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=2 a=0 b=0
-item id=7 name=L7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=8 name=L8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0 a=0 b=0
-item id=9 name=L9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=10 name=L10 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=0 b=0
-item id=11 name=L11 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=4 a=0 b=0
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "item before any collection"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection points active=0 next=12\nitem id=1 name=L1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0\nitem id=2 name=L2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5 y=2 a=0 b=0\nitem id=3 name=L3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-1 y=2 a=0 b=0\nitem id=4 name=L4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0\nitem id=5 name=L5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=-1 a=0 b=0\nitem id=6 name=L6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=2 a=0 b=0\nitem id=7 name=L7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0\nitem id=8 name=L8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0 a=0 b=0\nitem id=9 name=L9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0\nitem id=10 name=L10 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=0 b=0\nitem id=11 name=L11 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=4 a=0 b=0\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection points active=0 next=12\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=L1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0\n", "item id=1 name=L1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0\nitem id=1 name=L1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=1 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=1 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=0 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=0 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=0 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=0 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=0 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=0 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=1 ", " sel=10 ", "bad item flag"},
+     {'r', "active names no item", "active=0", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=12", "next=11", "next id is not above every id"},
+     {'r', "next is 0", "next=12", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=12", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=12", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=0", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=0", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=0", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=0", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=12", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=0", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=L1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0", "item id=1 name=L1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=L1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0", "\nitemx id=1 name=L1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=0", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=0", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=0", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=0", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=0", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=0", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=0", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=2", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=2", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=2", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=2", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=2", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=2", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=2", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=0", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=0", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=0", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=0", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=L1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=L1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=0", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=0", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=0", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=0", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection points active=0 next=12\n", "collection points active=0 next=12\ncollection points active=0 next=12\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection points active=0 next=12", "collection points active=0 next=12 extra", "unknown line"},
+     {'r', "collection words swapped", " active=0 next=12", " next=12 active=0", "unknown line"},
+     {'r', "collection line with a double space", "collection points", "collection  points", "unknown line"},
+     {'r', "collection name with an equals sign", "collection points", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_seq0012_c2 = {
     {"one of five selected, the active item kept", "strips.delete", {},
@@ -13034,7 +15762,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_seq0012_c5 = {"repeated id", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_seq0012_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=4 next=6
 item id=1 name=R1 sel=0 hid=1 lock=1 mute=1 group=1 kind=2 tag=5 x=5 y=3 a=13 b=6
@@ -13044,18 +15773,90 @@ item id=5 name=R5 sel=0 hid=1 lock=0 mute=1 group=1 kind=3 tag=5 x=-3 y=6 a=12 b
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
-setting keep=7
-collection strips active=4 next=6
-item id=1 name=R1 sel=0 hid=1 lock=1 mute=1 group=1 kind=2 tag=5 x=5 y=3 a=13 b=6
-item id=1 name=R1 sel=0 hid=1 lock=1 mute=1 group=1 kind=2 tag=5 x=5 y=3 a=13 b=6
-item id=3 name=R3 sel=0 hid=0 lock=0 mute=0 group=3 kind=4 tag=6 x=2 y=-3 a=0 b=5
-item id=4 name=R4 sel=0 hid=0 lock=1 mute=0 group=2 kind=4 tag=9 x=6 y=4 a=15 b=1
-item id=5 name=R5 sel=0 hid=1 lock=0 mute=1 group=1 kind=3 tag=5 x=-3 y=6 a=12 b=5
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "repeated item id"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection strips active=4 next=6\nitem id=1 name=R1 sel=0 hid=1 lock=1 mute=1 group=1 kind=2 tag=5 x=5 y=3 a=13 b=6\nitem id=3 name=R3 sel=0 hid=0 lock=0 mute=0 group=3 kind=4 tag=6 x=2 y=-3 a=0 b=5\nitem id=4 name=R4 sel=0 hid=0 lock=1 mute=0 group=2 kind=4 tag=9 x=6 y=4 a=15 b=1\nitem id=5 name=R5 sel=0 hid=1 lock=0 mute=1 group=1 kind=3 tag=5 x=-3 y=6 a=12 b=5\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection strips active=4 next=6\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=R1 sel=0 hid=1 lock=1 mute=1 group=1 kind=2 tag=5 x=5 y=3 a=13 b=6\n", "item id=1 name=R1 sel=0 hid=1 lock=1 mute=1 group=1 kind=2 tag=5 x=5 y=3 a=13 b=6\nitem id=1 name=R1 sel=0 hid=1 lock=1 mute=1 group=1 kind=2 tag=5 x=5 y=3 a=13 b=6\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=0 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=0 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=1 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=1 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=1 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=1 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=1 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=1 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=0 ", " sel=00 ", "bad item flag"},
+     {'r', "active names no item", "active=4", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=6", "next=5", "next id is not above every id"},
+     {'r', "next is 0", "next=6", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=6", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=6", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=4", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=4", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=4", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=4", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=6", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=6", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=R1 sel=0 hid=1 lock=1 mute=1 group=1 kind=2 tag=5 x=5 y=3 a=13 b=6", "item id=1 name=R1 sel=0 hid=1 lock=1 mute=1 group=1 kind=2 tag=5 x=5 y=3 a=13 b=6 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=R1 sel=0 hid=1 lock=1 mute=1 group=1 kind=2 tag=5 x=5 y=3 a=13 b=6", "\nitemx id=1 name=R1 sel=0 hid=1 lock=1 mute=1 group=1 kind=2 tag=5 x=5 y=3 a=13 b=6", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=1", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=1", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=1", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=2", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=2", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=5", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=5", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=5", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=5", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=5", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=5", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=5", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=3", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=3", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=13", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=13", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=6", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=6", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=R1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=R1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=1", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=1", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=2", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=5", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection strips active=4 next=6\n", "collection strips active=4 next=6\ncollection strips active=4 next=6\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection strips active=4 next=6", "collection strips active=4 next=6 extra", "unknown line"},
+     {'r', "collection words swapped", " active=4 next=6", " next=6 active=4", "unknown line"},
+     {'r', "collection line with a double space", "collection strips", "collection  strips", "unknown line"},
+     {'r', "collection name with an equals sign", "collection strips", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_gre0042_c2 = {
     {"the active item in the middle", "layers.remove_active", {},
@@ -13220,7 +16021,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_gre0042_c5 = {"flag 2", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_gre0042_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
 collection layers active=0 next=6
 item id=1 name=R1 sel=1 hid=0 lock=0 mute=0 group=3 kind=1 tag=7 x=0 y=0 a=18 b=3
@@ -13230,17 +16032,90 @@ item id=5 name=R5 sel=0 hid=1 lock=0 mute=1 group=3 kind=2 tag=9 x=2 y=3 a=7 b=3
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
-setting keep=7
-collection layers active=0 next=6
-item id=1 name=R1 sel=2 hid=0 lock=0 mute=0 group=3 kind=1 tag=7 x=0 y=0 a=18 b=3
-item id=2 name=R2 sel=0 hid=1 lock=1 mute=0 group=2 kind=1 tag=6 x=-2 y=-2 a=10 b=7
-item id=4 name=R4 sel=1 hid=1 lock=1 mute=0 group=0 kind=0 tag=1 x=-3 y=0 a=11 b=6
-item id=5 name=R5 sel=0 hid=1 lock=0 mute=1 group=3 kind=2 tag=9 x=2 y=3 a=7 b=3
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "bad item flag"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection layers active=0 next=6\nitem id=1 name=R1 sel=1 hid=0 lock=0 mute=0 group=3 kind=1 tag=7 x=0 y=0 a=18 b=3\nitem id=2 name=R2 sel=0 hid=1 lock=1 mute=0 group=2 kind=1 tag=6 x=-2 y=-2 a=10 b=7\nitem id=4 name=R4 sel=1 hid=1 lock=1 mute=0 group=0 kind=0 tag=1 x=-3 y=0 a=11 b=6\nitem id=5 name=R5 sel=0 hid=1 lock=0 mute=1 group=3 kind=2 tag=9 x=2 y=3 a=7 b=3\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection layers active=0 next=6\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=R1 sel=1 hid=0 lock=0 mute=0 group=3 kind=1 tag=7 x=0 y=0 a=18 b=3\n", "item id=1 name=R1 sel=1 hid=0 lock=0 mute=0 group=3 kind=1 tag=7 x=0 y=0 a=18 b=3\nitem id=1 name=R1 sel=1 hid=0 lock=0 mute=0 group=3 kind=1 tag=7 x=0 y=0 a=18 b=3\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=1 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=1 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=0 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=0 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=0 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=0 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=0 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=0 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=1 ", " sel=10 ", "bad item flag"},
+     {'r', "active names no item", "active=0", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=6", "next=5", "next id is not above every id"},
+     {'r', "next is 0", "next=6", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=6", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=6", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=0", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=0", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=0", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=0", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=6", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=3", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=R1 sel=1 hid=0 lock=0 mute=0 group=3 kind=1 tag=7 x=0 y=0 a=18 b=3", "item id=1 name=R1 sel=1 hid=0 lock=0 mute=0 group=3 kind=1 tag=7 x=0 y=0 a=18 b=3 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=R1 sel=1 hid=0 lock=0 mute=0 group=3 kind=1 tag=7 x=0 y=0 a=18 b=3", "\nitemx id=1 name=R1 sel=1 hid=0 lock=0 mute=0 group=3 kind=1 tag=7 x=0 y=0 a=18 b=3", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=3", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=3", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=3", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=1", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=1", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=7", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=7", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=0", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=0", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=0", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=0", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=0", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=0", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=0", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=18", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=18", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=3", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=3", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=R1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=R1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=3", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=3", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=1", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=7", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection layers active=0 next=6\n", "collection layers active=0 next=6\ncollection layers active=0 next=6\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection layers active=0 next=6", "collection layers active=0 next=6 extra", "unknown line"},
+     {'r', "collection words swapped", " active=0 next=6", " next=6 active=0", "unknown line"},
+     {'r', "collection line with a double space", "collection layers", "collection  layers", "unknown line"},
+     {'r', "collection name with an equals sign", "collection layers", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_cli0019_c2 = {
     {"one of five selected, the active item kept", "tracks.delete", {},
@@ -13439,7 +16314,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_cli0019_c5 = {"active names no item", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_cli0019_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=4 next=6
 item id=1 name=R1 sel=0 hid=1 lock=0 mute=1 group=2 kind=1 tag=5 x=-2 y=3 a=11 b=4
@@ -13449,17 +16325,90 @@ item id=5 name=R5 sel=0 hid=1 lock=1 mute=0 group=3 kind=1 tag=5 x=2 y=-1 a=3 b=
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
-setting keep=7
-collection tracks active=99 next=6
-item id=1 name=R1 sel=0 hid=1 lock=0 mute=1 group=2 kind=1 tag=5 x=-2 y=3 a=11 b=4
-item id=3 name=R3 sel=0 hid=1 lock=1 mute=1 group=1 kind=4 tag=4 x=3 y=-3 a=4 b=2
-item id=4 name=R4 sel=0 hid=0 lock=1 mute=1 group=0 kind=2 tag=1 x=5 y=-2 a=16 b=9
-item id=5 name=R5 sel=0 hid=1 lock=1 mute=0 group=3 kind=1 tag=5 x=2 y=-1 a=3 b=4
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "active id names no item"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection tracks active=4 next=6\nitem id=1 name=R1 sel=0 hid=1 lock=0 mute=1 group=2 kind=1 tag=5 x=-2 y=3 a=11 b=4\nitem id=3 name=R3 sel=0 hid=1 lock=1 mute=1 group=1 kind=4 tag=4 x=3 y=-3 a=4 b=2\nitem id=4 name=R4 sel=0 hid=0 lock=1 mute=1 group=0 kind=2 tag=1 x=5 y=-2 a=16 b=9\nitem id=5 name=R5 sel=0 hid=1 lock=1 mute=0 group=3 kind=1 tag=5 x=2 y=-1 a=3 b=4\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection tracks active=4 next=6\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=R1 sel=0 hid=1 lock=0 mute=1 group=2 kind=1 tag=5 x=-2 y=3 a=11 b=4\n", "item id=1 name=R1 sel=0 hid=1 lock=0 mute=1 group=2 kind=1 tag=5 x=-2 y=3 a=11 b=4\nitem id=1 name=R1 sel=0 hid=1 lock=0 mute=1 group=2 kind=1 tag=5 x=-2 y=3 a=11 b=4\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=0 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=0 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=1 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=1 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=0 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=0 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=1 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=1 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=0 ", " sel=00 ", "bad item flag"},
+     {'r', "active names no item", "active=4", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=6", "next=5", "next id is not above every id"},
+     {'r', "next is 0", "next=6", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=6", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=6", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=4", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=4", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=4", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=4", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=6", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=4", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=R1 sel=0 hid=1 lock=0 mute=1 group=2 kind=1 tag=5 x=-2 y=3 a=11 b=4", "item id=1 name=R1 sel=0 hid=1 lock=0 mute=1 group=2 kind=1 tag=5 x=-2 y=3 a=11 b=4 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=R1 sel=0 hid=1 lock=0 mute=1 group=2 kind=1 tag=5 x=-2 y=3 a=11 b=4", "\nitemx id=1 name=R1 sel=0 hid=1 lock=0 mute=1 group=2 kind=1 tag=5 x=-2 y=3 a=11 b=4", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=2", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=2", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=2", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=1", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=1", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=5", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=5", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=-2", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=-2", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=-2", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=-2", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=-2", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=3", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=3", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=11", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=11", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=4", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=4", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=R1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=R1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=2", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=2", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=1", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=5", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection tracks active=4 next=6\n", "collection tracks active=4 next=6\ncollection tracks active=4 next=6\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection tracks active=4 next=6", "collection tracks active=4 next=6 extra", "unknown line"},
+     {'r', "collection words swapped", " active=4 next=6", " next=6 active=4", "unknown line"},
+     {'r', "collection line with a double space", "collection tracks", "collection  tracks", "unknown line"},
+     {'r', "collection name with an equals sign", "collection tracks", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_cli0017_c2 = {
     {"one of five selected, the active item kept", "markers.delete", {},
@@ -13658,7 +16607,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_cli0017_c5 = {"next id too low", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_cli0017_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
 collection markers active=4 next=6
 item id=1 name=R1 sel=0 hid=0 lock=1 mute=0 group=2 kind=4 tag=5 x=-3 y=-2 a=10 b=2
@@ -13668,17 +16618,90 @@ item id=5 name=R5 sel=0 hid=0 lock=0 mute=1 group=3 kind=3 tag=4 x=1 y=5 a=7 b=6
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
-setting keep=7
-collection markers active=4 next=1
-item id=1 name=R1 sel=0 hid=0 lock=1 mute=0 group=2 kind=4 tag=5 x=-3 y=-2 a=10 b=2
-item id=3 name=R3 sel=0 hid=1 lock=0 mute=1 group=0 kind=2 tag=0 x=4 y=2 a=15 b=7
-item id=4 name=R4 sel=0 hid=1 lock=1 mute=0 group=0 kind=2 tag=5 x=0 y=-2 a=19 b=6
-item id=5 name=R5 sel=0 hid=0 lock=0 mute=1 group=3 kind=3 tag=4 x=1 y=5 a=7 b=6
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "next id is not above every id"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection markers active=4 next=6\nitem id=1 name=R1 sel=0 hid=0 lock=1 mute=0 group=2 kind=4 tag=5 x=-3 y=-2 a=10 b=2\nitem id=3 name=R3 sel=0 hid=1 lock=0 mute=1 group=0 kind=2 tag=0 x=4 y=2 a=15 b=7\nitem id=4 name=R4 sel=0 hid=1 lock=1 mute=0 group=0 kind=2 tag=5 x=0 y=-2 a=19 b=6\nitem id=5 name=R5 sel=0 hid=0 lock=0 mute=1 group=3 kind=3 tag=4 x=1 y=5 a=7 b=6\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection markers active=4 next=6\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=R1 sel=0 hid=0 lock=1 mute=0 group=2 kind=4 tag=5 x=-3 y=-2 a=10 b=2\n", "item id=1 name=R1 sel=0 hid=0 lock=1 mute=0 group=2 kind=4 tag=5 x=-3 y=-2 a=10 b=2\nitem id=1 name=R1 sel=0 hid=0 lock=1 mute=0 group=2 kind=4 tag=5 x=-3 y=-2 a=10 b=2\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=0 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=0 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=0 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=0 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=1 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=1 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=0 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=0 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=0 ", " sel=00 ", "bad item flag"},
+     {'r', "active names no item", "active=4", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=6", "next=5", "next id is not above every id"},
+     {'r', "next is 0", "next=6", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=6", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=6", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=4", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=4", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=4", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=4", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=6", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=2", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=R1 sel=0 hid=0 lock=1 mute=0 group=2 kind=4 tag=5 x=-3 y=-2 a=10 b=2", "item id=1 name=R1 sel=0 hid=0 lock=1 mute=0 group=2 kind=4 tag=5 x=-3 y=-2 a=10 b=2 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=R1 sel=0 hid=0 lock=1 mute=0 group=2 kind=4 tag=5 x=-3 y=-2 a=10 b=2", "\nitemx id=1 name=R1 sel=0 hid=0 lock=1 mute=0 group=2 kind=4 tag=5 x=-3 y=-2 a=10 b=2", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=2", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=2", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=2", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=4", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=4", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=5", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=5", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=-3", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=-3", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=-3", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=-3", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=-3", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=-2", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=-2", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=10", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=10", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=2", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=2", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=R1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=R1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=2", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=2", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=4", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=5", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection markers active=4 next=6\n", "collection markers active=4 next=6\ncollection markers active=4 next=6\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection markers active=4 next=6", "collection markers active=4 next=6 extra", "unknown line"},
+     {'r', "collection words swapped", " active=4 next=6", " next=6 active=4", "unknown line"},
+     {'r', "collection line with a double space", "collection markers", "collection  markers", "unknown line"},
+     {'r', "collection name with an equals sign", "collection markers", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_mas0007_c2 = {
     {"one of five selected, the active item kept", "points.delete", {},
@@ -13877,7 +16900,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_mas0007_c5 = {"unknown line", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_mas0007_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=4 next=6
 item id=1 name=R1 sel=0 hid=1 lock=0 mute=0 group=1 kind=3 tag=1 x=3 y=-2 a=1 b=5
@@ -13887,18 +16911,90 @@ item id=5 name=R5 sel=0 hid=0 lock=1 mute=1 group=2 kind=4 tag=3 x=-2 y=5 a=7 b=
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
-setting keep=7
-collection points active=4 next=6
-item id=1 name=R1 sel=0 hid=1 lock=0 mute=0 group=1 kind=3 tag=1 x=3 y=-2 a=1 b=5
-item id=3 name=R3 sel=0 hid=0 lock=1 mute=0 group=1 kind=4 tag=6 x=-1 y=-2 a=4 b=4
-item id=4 name=R4 sel=0 hid=1 lock=1 mute=0 group=0 kind=2 tag=3 x=6 y=5 a=9 b=1
-item id=5 name=R5 sel=0 hid=0 lock=1 mute=1 group=2 kind=4 tag=3 x=-2 y=5 a=7 b=6
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-bogus line
-)DOC", "unknown line"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection points active=4 next=6\nitem id=1 name=R1 sel=0 hid=1 lock=0 mute=0 group=1 kind=3 tag=1 x=3 y=-2 a=1 b=5\nitem id=3 name=R3 sel=0 hid=0 lock=1 mute=0 group=1 kind=4 tag=6 x=-1 y=-2 a=4 b=4\nitem id=4 name=R4 sel=0 hid=1 lock=1 mute=0 group=0 kind=2 tag=3 x=6 y=5 a=9 b=1\nitem id=5 name=R5 sel=0 hid=0 lock=1 mute=1 group=2 kind=4 tag=3 x=-2 y=5 a=7 b=6\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection points active=4 next=6\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=R1 sel=0 hid=1 lock=0 mute=0 group=1 kind=3 tag=1 x=3 y=-2 a=1 b=5\n", "item id=1 name=R1 sel=0 hid=1 lock=0 mute=0 group=1 kind=3 tag=1 x=3 y=-2 a=1 b=5\nitem id=1 name=R1 sel=0 hid=1 lock=0 mute=0 group=1 kind=3 tag=1 x=3 y=-2 a=1 b=5\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=0 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=0 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=1 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=1 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=0 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=0 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=0 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=0 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=0 ", " sel=00 ", "bad item flag"},
+     {'r', "active names no item", "active=4", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=6", "next=5", "next id is not above every id"},
+     {'r', "next is 0", "next=6", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=6", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=6", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=4", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=4", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=4", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=4", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=6", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=5", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=R1 sel=0 hid=1 lock=0 mute=0 group=1 kind=3 tag=1 x=3 y=-2 a=1 b=5", "item id=1 name=R1 sel=0 hid=1 lock=0 mute=0 group=1 kind=3 tag=1 x=3 y=-2 a=1 b=5 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=R1 sel=0 hid=1 lock=0 mute=0 group=1 kind=3 tag=1 x=3 y=-2 a=1 b=5", "\nitemx id=1 name=R1 sel=0 hid=1 lock=0 mute=0 group=1 kind=3 tag=1 x=3 y=-2 a=1 b=5", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=1", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=1", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=1", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=3", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=3", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=1", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=1", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=3", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=3", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=3", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=3", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=3", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=-2", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=-2", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=1", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=1", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=5", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=5", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=R1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=R1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=1", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=1", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=3", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=1", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection points active=4 next=6\n", "collection points active=4 next=6\ncollection points active=4 next=6\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection points active=4 next=6", "collection points active=4 next=6 extra", "unknown line"},
+     {'r', "collection words swapped", " active=4 next=6", " next=6 active=4", "unknown line"},
+     {'r', "collection line with a double space", "collection points", "collection  points", "unknown line"},
+     {'r', "collection name with an equals sign", "collection points", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_seq0057_c2 = {
     {"into an empty collection", "strips.add_scene", {},
@@ -14292,24 +17388,101 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_seq0057_c5 = {"bad number", R"DOC(dino8-editor-document 1
-setting keep=7
-collection strips active=1 next=2
-item id=1 name=Scene sel=1 hid=0 lock=0 mute=0 group=0 kind=1 tag=0 x=0 y=0 a=1 b=100
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_seq0057_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=4 next=5
-item id=1 name=Q1 sel=0 hid=0 lock=0 mute=1 group=0 kind=3 tag=8 x=abc y=0 a=6 b=1
+item id=1 name=Q1 sel=0 hid=0 lock=0 mute=1 group=0 kind=3 tag=8 x=6 y=0 a=6 b=1
 item id=2 name=Q2 sel=0 hid=0 lock=1 mute=0 group=3 kind=4 tag=7 x=-3 y=-2 a=1 b=6
 item id=3 name=Q3 sel=0 hid=0 lock=1 mute=0 group=3 kind=2 tag=3 x=5 y=2 a=14 b=8
 item id=4 name=Scene sel=1 hid=0 lock=0 mute=0 group=0 kind=1 tag=0 x=0 y=0 a=1 b=100
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "bad item value"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection strips active=4 next=5\nitem id=1 name=Q1 sel=0 hid=0 lock=0 mute=1 group=0 kind=3 tag=8 x=6 y=0 a=6 b=1\nitem id=2 name=Q2 sel=0 hid=0 lock=1 mute=0 group=3 kind=4 tag=7 x=-3 y=-2 a=1 b=6\nitem id=3 name=Q3 sel=0 hid=0 lock=1 mute=0 group=3 kind=2 tag=3 x=5 y=2 a=14 b=8\nitem id=4 name=Scene sel=1 hid=0 lock=0 mute=0 group=0 kind=1 tag=0 x=0 y=0 a=1 b=100\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection strips active=4 next=5\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=Q1 sel=0 hid=0 lock=0 mute=1 group=0 kind=3 tag=8 x=6 y=0 a=6 b=1\n", "item id=1 name=Q1 sel=0 hid=0 lock=0 mute=1 group=0 kind=3 tag=8 x=6 y=0 a=6 b=1\nitem id=1 name=Q1 sel=0 hid=0 lock=0 mute=1 group=0 kind=3 tag=8 x=6 y=0 a=6 b=1\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=0 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=0 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=0 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=0 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=0 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=0 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=1 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=1 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=0 ", " sel=00 ", "bad item flag"},
+     {'r', "active names no item", "active=4", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=5", "next=4", "next id is not above every id"},
+     {'r', "next is 0", "next=5", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=5", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=5", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=4", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=4", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=4", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=4", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=5", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=1", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=Q1 sel=0 hid=0 lock=0 mute=1 group=0 kind=3 tag=8 x=6 y=0 a=6 b=1", "item id=1 name=Q1 sel=0 hid=0 lock=0 mute=1 group=0 kind=3 tag=8 x=6 y=0 a=6 b=1 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=Q1 sel=0 hid=0 lock=0 mute=1 group=0 kind=3 tag=8 x=6 y=0 a=6 b=1", "\nitemx id=1 name=Q1 sel=0 hid=0 lock=0 mute=1 group=0 kind=3 tag=8 x=6 y=0 a=6 b=1", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=0", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=0", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=0", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=3", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=3", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=8", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=8", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=6", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=6", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=6", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=6", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=6", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=0", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=0", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=6", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=6", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=1", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=1", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=Q1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=Q1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=0", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=0", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=3", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=8", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection strips active=4 next=5\n", "collection strips active=4 next=5\ncollection strips active=4 next=5\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection strips active=4 next=5", "collection strips active=4 next=5 extra", "unknown line"},
+     {'r', "collection words swapped", " active=4 next=5", " next=5 active=4", "unknown line"},
+     {'r', "collection line with a double space", "collection strips", "collection  strips", "unknown line"},
+     {'r', "collection name with an equals sign", "collection strips", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_seq0031_c2 = {
     {"into an empty collection", "strips.add_movie", {},
@@ -14703,24 +17876,101 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_seq0031_c5 = {"renamed field", R"DOC(dino8-editor-document 1
-setting keep=7
-collection strips active=1 next=2
-item id=1 name=Movie sel=1 hid=0 lock=0 mute=0 group=0 kind=2 tag=0 x=0 y=0 a=1 b=250
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_seq0031_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=4 next=5
-item ident=1 name=Q1 sel=0 hid=0 lock=0 mute=0 group=0 kind=3 tag=9 x=5 y=3 a=12 b=7
+item id=1 name=Q1 sel=0 hid=0 lock=0 mute=0 group=0 kind=3 tag=9 x=5 y=3 a=12 b=7
 item id=2 name=Q2 sel=0 hid=1 lock=0 mute=1 group=0 kind=0 tag=7 x=1 y=6 a=12 b=2
 item id=3 name=Q3 sel=0 hid=0 lock=0 mute=0 group=3 kind=0 tag=2 x=-2 y=-1 a=4 b=3
 item id=4 name=Movie sel=1 hid=0 lock=0 mute=0 group=0 kind=2 tag=0 x=0 y=0 a=1 b=250
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "bad item field"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection strips active=4 next=5\nitem id=1 name=Q1 sel=0 hid=0 lock=0 mute=0 group=0 kind=3 tag=9 x=5 y=3 a=12 b=7\nitem id=2 name=Q2 sel=0 hid=1 lock=0 mute=1 group=0 kind=0 tag=7 x=1 y=6 a=12 b=2\nitem id=3 name=Q3 sel=0 hid=0 lock=0 mute=0 group=3 kind=0 tag=2 x=-2 y=-1 a=4 b=3\nitem id=4 name=Movie sel=1 hid=0 lock=0 mute=0 group=0 kind=2 tag=0 x=0 y=0 a=1 b=250\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection strips active=4 next=5\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=Q1 sel=0 hid=0 lock=0 mute=0 group=0 kind=3 tag=9 x=5 y=3 a=12 b=7\n", "item id=1 name=Q1 sel=0 hid=0 lock=0 mute=0 group=0 kind=3 tag=9 x=5 y=3 a=12 b=7\nitem id=1 name=Q1 sel=0 hid=0 lock=0 mute=0 group=0 kind=3 tag=9 x=5 y=3 a=12 b=7\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=0 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=0 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=0 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=0 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=0 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=0 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=0 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=0 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=0 ", " sel=00 ", "bad item flag"},
+     {'r', "active names no item", "active=4", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=5", "next=4", "next id is not above every id"},
+     {'r', "next is 0", "next=5", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=5", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=5", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=4", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=4", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=4", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=4", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=5", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=7", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=Q1 sel=0 hid=0 lock=0 mute=0 group=0 kind=3 tag=9 x=5 y=3 a=12 b=7", "item id=1 name=Q1 sel=0 hid=0 lock=0 mute=0 group=0 kind=3 tag=9 x=5 y=3 a=12 b=7 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=Q1 sel=0 hid=0 lock=0 mute=0 group=0 kind=3 tag=9 x=5 y=3 a=12 b=7", "\nitemx id=1 name=Q1 sel=0 hid=0 lock=0 mute=0 group=0 kind=3 tag=9 x=5 y=3 a=12 b=7", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=0", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=0", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=0", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=3", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=3", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=9", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=9", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=5", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=5", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=5", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=5", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=5", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=3", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=3", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=12", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=12", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=7", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=7", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=Q1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=Q1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=0", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=0", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=3", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=9", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection strips active=4 next=5\n", "collection strips active=4 next=5\ncollection strips active=4 next=5\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection strips active=4 next=5", "collection strips active=4 next=5 extra", "unknown line"},
+     {'r', "collection words swapped", " active=4 next=5", " next=5 active=4", "unknown line"},
+     {'r', "collection line with a double space", "collection strips", "collection  strips", "unknown line"},
+     {'r', "collection name with an equals sign", "collection strips", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_gre0028_c2 = {
     {"into an empty collection", "layers.add", {},
@@ -15114,16 +18364,10 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_gre0028_c5 = {"collection with an extra word", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_gre0028_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
-collection layers active=1 next=2
-item id=1 name=Layer sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=0 b=1
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
-setting keep=7
-collection x=y layers active=4 next=5
+collection layers active=4 next=5
 item id=1 name=Q1 sel=0 hid=0 lock=0 mute=1 group=2 kind=1 tag=1 x=-2 y=5 a=10 b=3
 item id=2 name=Q2 sel=0 hid=0 lock=0 mute=0 group=3 kind=4 tag=1 x=5 y=3 a=2 b=8
 item id=3 name=Q3 sel=0 hid=1 lock=1 mute=1 group=3 kind=4 tag=9 x=-1 y=4 a=8 b=7
@@ -15131,7 +18375,90 @@ item id=4 name=Layer sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=0 
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "unknown line"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection layers active=4 next=5\nitem id=1 name=Q1 sel=0 hid=0 lock=0 mute=1 group=2 kind=1 tag=1 x=-2 y=5 a=10 b=3\nitem id=2 name=Q2 sel=0 hid=0 lock=0 mute=0 group=3 kind=4 tag=1 x=5 y=3 a=2 b=8\nitem id=3 name=Q3 sel=0 hid=1 lock=1 mute=1 group=3 kind=4 tag=9 x=-1 y=4 a=8 b=7\nitem id=4 name=Layer sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=0 b=1\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection layers active=4 next=5\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=Q1 sel=0 hid=0 lock=0 mute=1 group=2 kind=1 tag=1 x=-2 y=5 a=10 b=3\n", "item id=1 name=Q1 sel=0 hid=0 lock=0 mute=1 group=2 kind=1 tag=1 x=-2 y=5 a=10 b=3\nitem id=1 name=Q1 sel=0 hid=0 lock=0 mute=1 group=2 kind=1 tag=1 x=-2 y=5 a=10 b=3\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=0 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=0 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=0 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=0 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=0 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=0 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=1 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=1 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=0 ", " sel=00 ", "bad item flag"},
+     {'r', "active names no item", "active=4", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=5", "next=4", "next id is not above every id"},
+     {'r', "next is 0", "next=5", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=5", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=5", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=4", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=4", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=4", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=4", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=5", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=3", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=Q1 sel=0 hid=0 lock=0 mute=1 group=2 kind=1 tag=1 x=-2 y=5 a=10 b=3", "item id=1 name=Q1 sel=0 hid=0 lock=0 mute=1 group=2 kind=1 tag=1 x=-2 y=5 a=10 b=3 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=Q1 sel=0 hid=0 lock=0 mute=1 group=2 kind=1 tag=1 x=-2 y=5 a=10 b=3", "\nitemx id=1 name=Q1 sel=0 hid=0 lock=0 mute=1 group=2 kind=1 tag=1 x=-2 y=5 a=10 b=3", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=2", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=2", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=2", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=1", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=1", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=1", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=1", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=-2", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=-2", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=-2", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=-2", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=-2", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=5", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=5", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=10", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=10", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=3", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=3", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=Q1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=Q1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=2", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=2", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=1", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=1", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection layers active=4 next=5\n", "collection layers active=4 next=5\ncollection layers active=4 next=5\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection layers active=4 next=5", "collection layers active=4 next=5 extra", "unknown line"},
+     {'r', "collection words swapped", " active=4 next=5", " next=5 active=4", "unknown line"},
+     {'r', "collection line with a double space", "collection layers", "collection  layers", "unknown line"},
+     {'r', "collection name with an equals sign", "collection layers", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_mas0015_c2 = {
     {"into an empty collection", "mask_layers.add", {},
@@ -15525,16 +18852,9 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_mas0015_c5 = {"repeated collection name", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_mas0015_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
-collection mask_layers active=1 next=2
-item id=1 name=MaskLayer sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=0 b=1
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
-setting keep=7
-collection mask_layers active=4 next=5
 collection mask_layers active=4 next=5
 item id=1 name=Q1 sel=0 hid=0 lock=1 mute=1 group=1 kind=1 tag=2 x=0 y=4 a=19 b=1
 item id=2 name=Q2 sel=0 hid=0 lock=0 mute=0 group=1 kind=0 tag=7 x=-2 y=0 a=14 b=7
@@ -15543,7 +18863,90 @@ item id=4 name=MaskLayer sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "bad collection name"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection mask_layers active=4 next=5\nitem id=1 name=Q1 sel=0 hid=0 lock=1 mute=1 group=1 kind=1 tag=2 x=0 y=4 a=19 b=1\nitem id=2 name=Q2 sel=0 hid=0 lock=0 mute=0 group=1 kind=0 tag=7 x=-2 y=0 a=14 b=7\nitem id=3 name=Q3 sel=0 hid=0 lock=1 mute=0 group=2 kind=0 tag=6 x=-2 y=-3 a=19 b=7\nitem id=4 name=MaskLayer sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=0 b=1\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection mask_layers active=4 next=5\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=Q1 sel=0 hid=0 lock=1 mute=1 group=1 kind=1 tag=2 x=0 y=4 a=19 b=1\n", "item id=1 name=Q1 sel=0 hid=0 lock=1 mute=1 group=1 kind=1 tag=2 x=0 y=4 a=19 b=1\nitem id=1 name=Q1 sel=0 hid=0 lock=1 mute=1 group=1 kind=1 tag=2 x=0 y=4 a=19 b=1\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=0 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=0 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=0 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=0 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=1 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=1 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=1 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=1 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=0 ", " sel=00 ", "bad item flag"},
+     {'r', "active names no item", "active=4", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=5", "next=4", "next id is not above every id"},
+     {'r', "next is 0", "next=5", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=5", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=5", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=4", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=4", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=4", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=4", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=5", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=1", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=Q1 sel=0 hid=0 lock=1 mute=1 group=1 kind=1 tag=2 x=0 y=4 a=19 b=1", "item id=1 name=Q1 sel=0 hid=0 lock=1 mute=1 group=1 kind=1 tag=2 x=0 y=4 a=19 b=1 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=Q1 sel=0 hid=0 lock=1 mute=1 group=1 kind=1 tag=2 x=0 y=4 a=19 b=1", "\nitemx id=1 name=Q1 sel=0 hid=0 lock=1 mute=1 group=1 kind=1 tag=2 x=0 y=4 a=19 b=1", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=1", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=1", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=1", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=1", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=1", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=2", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=2", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=0", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=0", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=0", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=0", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=0", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=4", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=4", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=19", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=19", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=1", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=1", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=Q1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=Q1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=1", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=1", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=1", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=2", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection mask_layers active=4 next=5\n", "collection mask_layers active=4 next=5\ncollection mask_layers active=4 next=5\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection mask_layers active=4 next=5", "collection mask_layers active=4 next=5 extra", "unknown line"},
+     {'r', "collection words swapped", " active=4 next=5", " next=5 active=4", "unknown line"},
+     {'r', "collection line with a double space", "collection mask_layers", "collection  mask_layers", "unknown line"},
+     {'r', "collection name with an equals sign", "collection mask_layers", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_gpe0003_c2 = {
     {"into an empty collection", "annotations.add", {},
@@ -15937,15 +19340,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_gpe0003_c5 = {"setting without a name", R"DOC(dino8-editor-document 1
-setting keep=7
-collection annotations active=1 next=2
-item id=1 name=Note sel=1 hid=0 lock=0 mute=0 group=0 kind=3 tag=0 x=0 y=0 a=0 b=0
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
-setting =nothing
+inline const RoundTrip k_gpe0003_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
 collection annotations active=4 next=5
 item id=1 name=Q1 sel=0 hid=0 lock=1 mute=0 group=2 kind=1 tag=3 x=-3 y=-3 a=2 b=7
@@ -15955,7 +19351,90 @@ item id=4 name=Note sel=1 hid=0 lock=0 mute=0 group=0 kind=3 tag=0 x=0 y=0 a=0 b
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "bad setting line"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection annotations active=4 next=5\nitem id=1 name=Q1 sel=0 hid=0 lock=1 mute=0 group=2 kind=1 tag=3 x=-3 y=-3 a=2 b=7\nitem id=2 name=Q2 sel=0 hid=1 lock=0 mute=1 group=3 kind=3 tag=8 x=-2 y=-1 a=9 b=6\nitem id=3 name=Q3 sel=0 hid=0 lock=1 mute=0 group=1 kind=2 tag=3 x=-1 y=3 a=15 b=8\nitem id=4 name=Note sel=1 hid=0 lock=0 mute=0 group=0 kind=3 tag=0 x=0 y=0 a=0 b=0\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection annotations active=4 next=5\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=Q1 sel=0 hid=0 lock=1 mute=0 group=2 kind=1 tag=3 x=-3 y=-3 a=2 b=7\n", "item id=1 name=Q1 sel=0 hid=0 lock=1 mute=0 group=2 kind=1 tag=3 x=-3 y=-3 a=2 b=7\nitem id=1 name=Q1 sel=0 hid=0 lock=1 mute=0 group=2 kind=1 tag=3 x=-3 y=-3 a=2 b=7\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=0 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=0 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=0 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=0 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=1 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=1 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=0 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=0 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=0 ", " sel=00 ", "bad item flag"},
+     {'r', "active names no item", "active=4", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=5", "next=4", "next id is not above every id"},
+     {'r', "next is 0", "next=5", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=5", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=5", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=4", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=4", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=4", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=4", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=5", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=7", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=Q1 sel=0 hid=0 lock=1 mute=0 group=2 kind=1 tag=3 x=-3 y=-3 a=2 b=7", "item id=1 name=Q1 sel=0 hid=0 lock=1 mute=0 group=2 kind=1 tag=3 x=-3 y=-3 a=2 b=7 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=Q1 sel=0 hid=0 lock=1 mute=0 group=2 kind=1 tag=3 x=-3 y=-3 a=2 b=7", "\nitemx id=1 name=Q1 sel=0 hid=0 lock=1 mute=0 group=2 kind=1 tag=3 x=-3 y=-3 a=2 b=7", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=2", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=2", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=2", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=1", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=1", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=3", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=3", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=-3", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=-3", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=-3", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=-3", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=-3", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=-3", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=-3", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=2", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=2", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=7", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=7", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=Q1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=Q1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=2", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=2", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=1", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=3", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection annotations active=4 next=5\n", "collection annotations active=4 next=5\ncollection annotations active=4 next=5\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection annotations active=4 next=5", "collection annotations active=4 next=5 extra", "unknown line"},
+     {'r', "collection words swapped", " active=4 next=5", " next=5 active=4", "unknown line"},
+     {'r', "collection line with a double space", "collection annotations", "collection  annotations", "unknown line"},
+     {'r', "collection name with an equals sign", "collection annotations", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_seq0014_c2 = {
     {"one selected", "strips.duplicate", {},
@@ -16162,18 +19641,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_seq0014_c5 = {"wrong header", R"DOC(dino8-editor-document 1
-setting keep=7
-collection strips active=5 next=6
-item id=1 name=D1 sel=0 hid=1 lock=0 mute=1 group=1 kind=4 tag=1 x=-3 y=5 a=9 b=6
-item id=2 name=D2 sel=0 hid=0 lock=1 mute=1 group=2 kind=1 tag=6 x=5 y=3 a=19 b=5
-item id=3 name=D3 sel=0 hid=0 lock=0 mute=1 group=3 kind=3 tag=3 x=6 y=0 a=0 b=5
-item id=4 name=D4 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=5 x=2 y=-1 a=11 b=7
-item id=5 name=D2.001 sel=1 hid=0 lock=1 mute=1 group=2 kind=1 tag=6 x=5 y=3 a=19 b=5
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 2
+inline const RoundTrip k_seq0014_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=6 next=7
 item id=1 name=D1 sel=0 hid=0 lock=1 mute=1 group=2 kind=1 tag=7 x=-1 y=2 a=6 b=8
@@ -16185,7 +19654,90 @@ item id=6 name=D4.001 sel=1 hid=0 lock=0 mute=0 group=1 kind=2 tag=8 x=6 y=-2 a=
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "not an editor document"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection strips active=6 next=7\nitem id=1 name=D1 sel=0 hid=0 lock=1 mute=1 group=2 kind=1 tag=7 x=-1 y=2 a=6 b=8\nitem id=2 name=D2 sel=0 hid=0 lock=1 mute=0 group=0 kind=0 tag=6 x=-3 y=3 a=10 b=6\nitem id=3 name=D3 sel=0 hid=1 lock=1 mute=1 group=0 kind=4 tag=1 x=5 y=-1 a=7 b=1\nitem id=4 name=D4 sel=0 hid=0 lock=0 mute=0 group=1 kind=2 tag=8 x=6 y=-2 a=1 b=8\nitem id=5 name=D1.001 sel=1 hid=0 lock=1 mute=1 group=2 kind=1 tag=7 x=-1 y=2 a=6 b=8\nitem id=6 name=D4.001 sel=1 hid=0 lock=0 mute=0 group=1 kind=2 tag=8 x=6 y=-2 a=1 b=8\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection strips active=6 next=7\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=D1 sel=0 hid=0 lock=1 mute=1 group=2 kind=1 tag=7 x=-1 y=2 a=6 b=8\n", "item id=1 name=D1 sel=0 hid=0 lock=1 mute=1 group=2 kind=1 tag=7 x=-1 y=2 a=6 b=8\nitem id=1 name=D1 sel=0 hid=0 lock=1 mute=1 group=2 kind=1 tag=7 x=-1 y=2 a=6 b=8\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=0 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=0 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=0 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=0 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=1 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=1 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=1 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=1 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=0 ", " sel=00 ", "bad item flag"},
+     {'r', "active names no item", "active=6", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=7", "next=6", "next id is not above every id"},
+     {'r', "next is 0", "next=7", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=7", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=7", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=6", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=6", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=6", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=6", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=7", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=8", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=D1 sel=0 hid=0 lock=1 mute=1 group=2 kind=1 tag=7 x=-1 y=2 a=6 b=8", "item id=1 name=D1 sel=0 hid=0 lock=1 mute=1 group=2 kind=1 tag=7 x=-1 y=2 a=6 b=8 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=D1 sel=0 hid=0 lock=1 mute=1 group=2 kind=1 tag=7 x=-1 y=2 a=6 b=8", "\nitemx id=1 name=D1 sel=0 hid=0 lock=1 mute=1 group=2 kind=1 tag=7 x=-1 y=2 a=6 b=8", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=2", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=2", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=2", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=1", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=1", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=7", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=7", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=-1", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=-1", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=-1", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=-1", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=-1", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=2", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=2", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=6", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=6", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=8", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=8", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=D1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=D1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=2", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=2", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=1", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=7", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection strips active=6 next=7\n", "collection strips active=6 next=7\ncollection strips active=6 next=7\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection strips active=6 next=7", "collection strips active=6 next=7 extra", "unknown line"},
+     {'r', "collection words swapped", " active=6 next=7", " next=7 active=6", "unknown line"},
+     {'r', "collection line with a double space", "collection strips", "collection  strips", "unknown line"},
+     {'r', "collection name with an equals sign", "collection strips", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_mas0008_c2 = {
     {"one selected", "splines.duplicate", {},
@@ -16392,19 +19944,10 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_mas0008_c5 = {"item before any collection", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_mas0008_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
-collection splines active=5 next=6
-item id=1 name=D1 sel=0 hid=0 lock=1 mute=1 group=3 kind=2 tag=3 x=2 y=3 a=16 b=5
-item id=2 name=D2 sel=0 hid=1 lock=1 mute=1 group=3 kind=1 tag=6 x=-1 y=4 a=7 b=5
-item id=3 name=D3 sel=0 hid=0 lock=1 mute=1 group=2 kind=3 tag=5 x=5 y=-1 a=9 b=1
-item id=4 name=D4 sel=0 hid=1 lock=0 mute=0 group=2 kind=0 tag=9 x=5 y=1 a=4 b=9
-item id=5 name=D2.001 sel=1 hid=1 lock=1 mute=1 group=3 kind=1 tag=6 x=-1 y=4 a=7 b=5
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
-setting keep=7
+collection splines active=6 next=7
 item id=1 name=D1 sel=0 hid=0 lock=0 mute=0 group=2 kind=4 tag=4 x=2 y=1 a=11 b=5
 item id=2 name=D2 sel=0 hid=1 lock=1 mute=1 group=1 kind=0 tag=8 x=5 y=-1 a=10 b=3
 item id=3 name=D3 sel=0 hid=0 lock=0 mute=1 group=2 kind=2 tag=2 x=2 y=0 a=1 b=1
@@ -16414,7 +19957,90 @@ item id=6 name=D4.001 sel=1 hid=1 lock=1 mute=1 group=0 kind=1 tag=5 x=5 y=5 a=3
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "item before any collection"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection splines active=6 next=7\nitem id=1 name=D1 sel=0 hid=0 lock=0 mute=0 group=2 kind=4 tag=4 x=2 y=1 a=11 b=5\nitem id=2 name=D2 sel=0 hid=1 lock=1 mute=1 group=1 kind=0 tag=8 x=5 y=-1 a=10 b=3\nitem id=3 name=D3 sel=0 hid=0 lock=0 mute=1 group=2 kind=2 tag=2 x=2 y=0 a=1 b=1\nitem id=4 name=D4 sel=0 hid=1 lock=1 mute=1 group=0 kind=1 tag=5 x=5 y=5 a=3 b=4\nitem id=5 name=D1.001 sel=1 hid=0 lock=0 mute=0 group=2 kind=4 tag=4 x=2 y=1 a=11 b=5\nitem id=6 name=D4.001 sel=1 hid=1 lock=1 mute=1 group=0 kind=1 tag=5 x=5 y=5 a=3 b=4\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection splines active=6 next=7\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=D1 sel=0 hid=0 lock=0 mute=0 group=2 kind=4 tag=4 x=2 y=1 a=11 b=5\n", "item id=1 name=D1 sel=0 hid=0 lock=0 mute=0 group=2 kind=4 tag=4 x=2 y=1 a=11 b=5\nitem id=1 name=D1 sel=0 hid=0 lock=0 mute=0 group=2 kind=4 tag=4 x=2 y=1 a=11 b=5\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=0 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=0 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=0 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=0 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=0 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=0 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=0 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=0 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=0 ", " sel=00 ", "bad item flag"},
+     {'r', "active names no item", "active=6", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=7", "next=6", "next id is not above every id"},
+     {'r', "next is 0", "next=7", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=7", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=7", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=6", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=6", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=6", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=6", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=7", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=5", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=D1 sel=0 hid=0 lock=0 mute=0 group=2 kind=4 tag=4 x=2 y=1 a=11 b=5", "item id=1 name=D1 sel=0 hid=0 lock=0 mute=0 group=2 kind=4 tag=4 x=2 y=1 a=11 b=5 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=D1 sel=0 hid=0 lock=0 mute=0 group=2 kind=4 tag=4 x=2 y=1 a=11 b=5", "\nitemx id=1 name=D1 sel=0 hid=0 lock=0 mute=0 group=2 kind=4 tag=4 x=2 y=1 a=11 b=5", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=2", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=2", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=2", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=4", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=4", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=4", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=4", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=2", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=2", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=2", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=2", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=2", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=1", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=1", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=11", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=11", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=5", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=5", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=D1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=D1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=2", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=2", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=4", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=4", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection splines active=6 next=7\n", "collection splines active=6 next=7\ncollection splines active=6 next=7\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection splines active=6 next=7", "collection splines active=6 next=7 extra", "unknown line"},
+     {'r', "collection words swapped", " active=6 next=7", " next=7 active=6", "unknown line"},
+     {'r', "collection line with a double space", "collection splines", "collection  splines", "unknown line"},
+     {'r', "collection name with an equals sign", "collection splines", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_gre0029_c2 = {
     {"one selected", "layers.duplicate", {},
@@ -16621,21 +20247,10 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_gre0029_c5 = {"repeated id", R"DOC(dino8-editor-document 1
-setting keep=7
-collection layers active=5 next=6
-item id=1 name=D1 sel=0 hid=1 lock=0 mute=0 group=1 kind=4 tag=9 x=6 y=1 a=13 b=8
-item id=2 name=D2 sel=0 hid=1 lock=1 mute=0 group=3 kind=2 tag=0 x=1 y=4 a=7 b=4
-item id=3 name=D3 sel=0 hid=1 lock=1 mute=0 group=3 kind=3 tag=2 x=3 y=4 a=0 b=9
-item id=4 name=D4 sel=0 hid=1 lock=0 mute=1 group=0 kind=4 tag=8 x=-2 y=2 a=6 b=1
-item id=5 name=D2.001 sel=1 hid=1 lock=1 mute=0 group=3 kind=2 tag=0 x=1 y=4 a=7 b=4
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_gre0029_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
 collection layers active=6 next=7
-item id=1 name=D1 sel=0 hid=1 lock=1 mute=1 group=1 kind=4 tag=0 x=-1 y=2 a=18 b=7
 item id=1 name=D1 sel=0 hid=1 lock=1 mute=1 group=1 kind=4 tag=0 x=-1 y=2 a=18 b=7
 item id=2 name=D2 sel=0 hid=0 lock=0 mute=1 group=0 kind=4 tag=1 x=5 y=2 a=4 b=6
 item id=3 name=D3 sel=0 hid=1 lock=1 mute=0 group=3 kind=1 tag=7 x=-1 y=3 a=13 b=9
@@ -16645,7 +20260,90 @@ item id=6 name=D4.001 sel=1 hid=1 lock=0 mute=0 group=0 kind=0 tag=4 x=5 y=5 a=4
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "repeated item id"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection layers active=6 next=7\nitem id=1 name=D1 sel=0 hid=1 lock=1 mute=1 group=1 kind=4 tag=0 x=-1 y=2 a=18 b=7\nitem id=2 name=D2 sel=0 hid=0 lock=0 mute=1 group=0 kind=4 tag=1 x=5 y=2 a=4 b=6\nitem id=3 name=D3 sel=0 hid=1 lock=1 mute=0 group=3 kind=1 tag=7 x=-1 y=3 a=13 b=9\nitem id=4 name=D4 sel=0 hid=1 lock=0 mute=0 group=0 kind=0 tag=4 x=5 y=5 a=4 b=9\nitem id=5 name=D1.001 sel=1 hid=1 lock=1 mute=1 group=1 kind=4 tag=0 x=-1 y=2 a=18 b=7\nitem id=6 name=D4.001 sel=1 hid=1 lock=0 mute=0 group=0 kind=0 tag=4 x=5 y=5 a=4 b=9\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection layers active=6 next=7\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=D1 sel=0 hid=1 lock=1 mute=1 group=1 kind=4 tag=0 x=-1 y=2 a=18 b=7\n", "item id=1 name=D1 sel=0 hid=1 lock=1 mute=1 group=1 kind=4 tag=0 x=-1 y=2 a=18 b=7\nitem id=1 name=D1 sel=0 hid=1 lock=1 mute=1 group=1 kind=4 tag=0 x=-1 y=2 a=18 b=7\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=0 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=0 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=1 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=1 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=1 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=1 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=1 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=1 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=0 ", " sel=00 ", "bad item flag"},
+     {'r', "active names no item", "active=6", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=7", "next=6", "next id is not above every id"},
+     {'r', "next is 0", "next=7", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=7", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=7", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=6", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=6", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=6", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=6", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=7", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=7", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=D1 sel=0 hid=1 lock=1 mute=1 group=1 kind=4 tag=0 x=-1 y=2 a=18 b=7", "item id=1 name=D1 sel=0 hid=1 lock=1 mute=1 group=1 kind=4 tag=0 x=-1 y=2 a=18 b=7 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=D1 sel=0 hid=1 lock=1 mute=1 group=1 kind=4 tag=0 x=-1 y=2 a=18 b=7", "\nitemx id=1 name=D1 sel=0 hid=1 lock=1 mute=1 group=1 kind=4 tag=0 x=-1 y=2 a=18 b=7", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=1", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=1", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=1", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=4", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=4", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=0", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=0", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=-1", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=-1", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=-1", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=-1", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=-1", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=2", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=2", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=18", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=18", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=7", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=7", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=D1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=D1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=1", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=1", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=4", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=0", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection layers active=6 next=7\n", "collection layers active=6 next=7\ncollection layers active=6 next=7\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection layers active=6 next=7", "collection layers active=6 next=7 extra", "unknown line"},
+     {'r', "collection words swapped", " active=6 next=7", " next=7 active=6", "unknown line"},
+     {'r', "collection line with a double space", "collection layers", "collection  layers", "unknown line"},
+     {'r', "collection name with an equals sign", "collection layers", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_gre0041_c2 = {
     {"active in the middle, direction default", "layers.move", {},
@@ -16949,7 +20647,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_gre0041_c5 = {"flag 2", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_gre0041_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
 collection layers active=2 next=5
 item id=2 name=V2 sel=1 hid=1 lock=1 mute=0 group=2 kind=0 tag=2 x=-3 y=6 a=6 b=5
@@ -16959,17 +20658,90 @@ item id=4 name=V4 sel=1 hid=0 lock=0 mute=1 group=0 kind=3 tag=2 x=3 y=6 a=14 b=
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
-setting keep=7
-collection layers active=2 next=5
-item id=2 name=V2 sel=2 hid=1 lock=1 mute=0 group=2 kind=0 tag=2 x=-3 y=6 a=6 b=5
-item id=1 name=V1 sel=0 hid=0 lock=1 mute=1 group=1 kind=3 tag=1 x=-3 y=5 a=7 b=8
-item id=3 name=V3 sel=0 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=-1 y=-3 a=2 b=1
-item id=4 name=V4 sel=1 hid=0 lock=0 mute=1 group=0 kind=3 tag=2 x=3 y=6 a=14 b=8
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "bad item flag"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection layers active=2 next=5\nitem id=2 name=V2 sel=1 hid=1 lock=1 mute=0 group=2 kind=0 tag=2 x=-3 y=6 a=6 b=5\nitem id=1 name=V1 sel=0 hid=0 lock=1 mute=1 group=1 kind=3 tag=1 x=-3 y=5 a=7 b=8\nitem id=3 name=V3 sel=0 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=-1 y=-3 a=2 b=1\nitem id=4 name=V4 sel=1 hid=0 lock=0 mute=1 group=0 kind=3 tag=2 x=3 y=6 a=14 b=8\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection layers active=2 next=5\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=2 name=V2 sel=1 hid=1 lock=1 mute=0 group=2 kind=0 tag=2 x=-3 y=6 a=6 b=5\n", "item id=2 name=V2 sel=1 hid=1 lock=1 mute=0 group=2 kind=0 tag=2 x=-3 y=6 a=6 b=5\nitem id=2 name=V2 sel=1 hid=1 lock=1 mute=0 group=2 kind=0 tag=2 x=-3 y=6 a=6 b=5\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=1 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=1 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=1 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=1 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=1 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=1 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=0 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=0 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=1 ", " sel=10 ", "bad item flag"},
+     {'r', "active names no item", "active=2", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=5", "next=4", "next id is not above every id"},
+     {'r', "next is 0", "next=5", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=5", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=5", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=2", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=2", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=2", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=2", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=5", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=5", "", "unknown line"},
+     {'r', "item with an extra word", "item id=2 name=V2 sel=1 hid=1 lock=1 mute=0 group=2 kind=0 tag=2 x=-3 y=6 a=6 b=5", "item id=2 name=V2 sel=1 hid=1 lock=1 mute=0 group=2 kind=0 tag=2 x=-3 y=6 a=6 b=5 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=2 name=V2 sel=1 hid=1 lock=1 mute=0 group=2 kind=0 tag=2 x=-3 y=6 a=6 b=5", "\nitemx id=2 name=V2 sel=1 hid=1 lock=1 mute=0 group=2 kind=0 tag=2 x=-3 y=6 a=6 b=5", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=2", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=2", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=2", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=2", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=2", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=2", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=2", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=0", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=0", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=2", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=2", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=-3", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=-3", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=-3", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=-3", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=-3", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=6", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=6", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=6", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=6", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=5", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=5", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=V2", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=V2 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=2", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=2", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=0", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=2", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection layers active=2 next=5\n", "collection layers active=2 next=5\ncollection layers active=2 next=5\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection layers active=2 next=5", "collection layers active=2 next=5 extra", "unknown line"},
+     {'r', "collection words swapped", " active=2 next=5", " next=5 active=2", "unknown line"},
+     {'r', "collection line with a double space", "collection layers", "collection  layers", "unknown line"},
+     {'r', "collection name with an equals sign", "collection layers", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_mas0014_c2 = {
     {"active in the middle, direction default", "mask_layers.move", {},
@@ -17273,7 +21045,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_mas0014_c5 = {"active names no item", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_mas0014_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
 collection mask_layers active=2 next=5
 item id=2 name=V2 sel=1 hid=0 lock=0 mute=1 group=2 kind=4 tag=9 x=-1 y=3 a=7 b=1
@@ -17283,17 +21056,90 @@ item id=4 name=V4 sel=1 hid=1 lock=1 mute=1 group=2 kind=1 tag=8 x=3 y=-3 a=6 b=
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
-setting keep=7
-collection mask_layers active=99 next=5
-item id=2 name=V2 sel=1 hid=0 lock=0 mute=1 group=2 kind=4 tag=9 x=-1 y=3 a=7 b=1
-item id=1 name=V1 sel=0 hid=0 lock=1 mute=0 group=1 kind=2 tag=9 x=-1 y=3 a=12 b=8
-item id=3 name=V3 sel=0 hid=0 lock=0 mute=1 group=0 kind=3 tag=5 x=4 y=-1 a=4 b=9
-item id=4 name=V4 sel=1 hid=1 lock=1 mute=1 group=2 kind=1 tag=8 x=3 y=-3 a=6 b=5
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "active id names no item"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection mask_layers active=2 next=5\nitem id=2 name=V2 sel=1 hid=0 lock=0 mute=1 group=2 kind=4 tag=9 x=-1 y=3 a=7 b=1\nitem id=1 name=V1 sel=0 hid=0 lock=1 mute=0 group=1 kind=2 tag=9 x=-1 y=3 a=12 b=8\nitem id=3 name=V3 sel=0 hid=0 lock=0 mute=1 group=0 kind=3 tag=5 x=4 y=-1 a=4 b=9\nitem id=4 name=V4 sel=1 hid=1 lock=1 mute=1 group=2 kind=1 tag=8 x=3 y=-3 a=6 b=5\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection mask_layers active=2 next=5\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=2 name=V2 sel=1 hid=0 lock=0 mute=1 group=2 kind=4 tag=9 x=-1 y=3 a=7 b=1\n", "item id=2 name=V2 sel=1 hid=0 lock=0 mute=1 group=2 kind=4 tag=9 x=-1 y=3 a=7 b=1\nitem id=2 name=V2 sel=1 hid=0 lock=0 mute=1 group=2 kind=4 tag=9 x=-1 y=3 a=7 b=1\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=1 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=1 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=0 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=0 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=0 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=0 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=1 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=1 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=1 ", " sel=10 ", "bad item flag"},
+     {'r', "active names no item", "active=2", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=5", "next=4", "next id is not above every id"},
+     {'r', "next is 0", "next=5", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=5", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=5", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=2", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=2", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=2", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=2", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=5", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=1", "", "unknown line"},
+     {'r', "item with an extra word", "item id=2 name=V2 sel=1 hid=0 lock=0 mute=1 group=2 kind=4 tag=9 x=-1 y=3 a=7 b=1", "item id=2 name=V2 sel=1 hid=0 lock=0 mute=1 group=2 kind=4 tag=9 x=-1 y=3 a=7 b=1 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=2 name=V2 sel=1 hid=0 lock=0 mute=1 group=2 kind=4 tag=9 x=-1 y=3 a=7 b=1", "\nitemx id=2 name=V2 sel=1 hid=0 lock=0 mute=1 group=2 kind=4 tag=9 x=-1 y=3 a=7 b=1", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=2", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=2", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=2", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=2", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=2", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=2", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=2", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=4", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=4", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=9", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=9", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=-1", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=-1", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=-1", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=-1", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=-1", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=3", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=3", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=7", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=7", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=1", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=1", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=V2", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=V2 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=2", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=2", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=4", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=9", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection mask_layers active=2 next=5\n", "collection mask_layers active=2 next=5\ncollection mask_layers active=2 next=5\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection mask_layers active=2 next=5", "collection mask_layers active=2 next=5 extra", "unknown line"},
+     {'r', "collection words swapped", " active=2 next=5", " next=5 active=2", "unknown line"},
+     {'r', "collection line with a double space", "collection mask_layers", "collection  mask_layers", "unknown line"},
+     {'r', "collection name with an equals sign", "collection mask_layers", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_mas0040_c2 = {
     {"two adjacent selected", "splines.switch_direction", {},
@@ -17524,19 +21370,10 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_mas0040_c5 = {"next id too low", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_mas0040_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
-collection splines active=0 next=5
-item id=1 name=W1 sel=0 hid=0 lock=0 mute=1 group=3 kind=3 tag=9 x=-1 y=-2 a=17 b=2
-item id=3 name=W3 sel=1 hid=1 lock=1 mute=0 group=0 kind=4 tag=2 x=0 y=6 a=17 b=4
-item id=2 name=W2 sel=1 hid=0 lock=0 mute=0 group=2 kind=0 tag=8 x=2 y=-1 a=18 b=6
-item id=4 name=W4 sel=0 hid=1 lock=1 mute=1 group=1 kind=4 tag=0 x=-1 y=4 a=17 b=5
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
-setting keep=7
-collection splines active=0 next=1
+collection splines active=0 next=8
 item id=4 name=W4 sel=1 hid=1 lock=0 mute=0 group=1 kind=0 tag=4 x=-3 y=-2 a=17 b=3
 item id=2 name=W2 sel=0 hid=0 lock=0 mute=1 group=0 kind=4 tag=8 x=5 y=0 a=8 b=9
 item id=3 name=W3 sel=1 hid=0 lock=1 mute=1 group=3 kind=1 tag=4 x=6 y=-3 a=2 b=1
@@ -17547,7 +21384,90 @@ item id=7 name=W7 sel=0 hid=0 lock=1 mute=0 group=1 kind=3 tag=0 x=-3 y=5 a=7 b=
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "next id is not above every id"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection splines active=0 next=8\nitem id=4 name=W4 sel=1 hid=1 lock=0 mute=0 group=1 kind=0 tag=4 x=-3 y=-2 a=17 b=3\nitem id=2 name=W2 sel=0 hid=0 lock=0 mute=1 group=0 kind=4 tag=8 x=5 y=0 a=8 b=9\nitem id=3 name=W3 sel=1 hid=0 lock=1 mute=1 group=3 kind=1 tag=4 x=6 y=-3 a=2 b=1\nitem id=1 name=W1 sel=1 hid=1 lock=1 mute=1 group=0 kind=1 tag=0 x=5 y=6 a=11 b=2\nitem id=5 name=W5 sel=0 hid=1 lock=1 mute=0 group=0 kind=2 tag=8 x=5 y=-1 a=10 b=9\nitem id=6 name=W6 sel=0 hid=1 lock=1 mute=0 group=1 kind=1 tag=8 x=0 y=-2 a=14 b=1\nitem id=7 name=W7 sel=0 hid=0 lock=1 mute=0 group=1 kind=3 tag=0 x=-3 y=5 a=7 b=6\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection splines active=0 next=8\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=4 name=W4 sel=1 hid=1 lock=0 mute=0 group=1 kind=0 tag=4 x=-3 y=-2 a=17 b=3\n", "item id=4 name=W4 sel=1 hid=1 lock=0 mute=0 group=1 kind=0 tag=4 x=-3 y=-2 a=17 b=3\nitem id=4 name=W4 sel=1 hid=1 lock=0 mute=0 group=1 kind=0 tag=4 x=-3 y=-2 a=17 b=3\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=1 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=1 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=1 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=1 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=0 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=0 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=0 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=0 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=1 ", " sel=10 ", "bad item flag"},
+     {'r', "active names no item", "active=0", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=8", "next=7", "next id is not above every id"},
+     {'r', "next is 0", "next=8", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=8", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=8", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=0", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=0", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=0", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=0", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=8", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=3", "", "unknown line"},
+     {'r', "item with an extra word", "item id=4 name=W4 sel=1 hid=1 lock=0 mute=0 group=1 kind=0 tag=4 x=-3 y=-2 a=17 b=3", "item id=4 name=W4 sel=1 hid=1 lock=0 mute=0 group=1 kind=0 tag=4 x=-3 y=-2 a=17 b=3 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=4 name=W4 sel=1 hid=1 lock=0 mute=0 group=1 kind=0 tag=4 x=-3 y=-2 a=17 b=3", "\nitemx id=4 name=W4 sel=1 hid=1 lock=0 mute=0 group=1 kind=0 tag=4 x=-3 y=-2 a=17 b=3", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=4", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=4", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=4", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=4", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=1", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=1", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=1", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=0", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=0", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=4", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=4", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=-3", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=-3", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=-3", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=-3", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=-3", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=-2", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=-2", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=17", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=17", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=3", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=3", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=W4", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=W4 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=1", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=1", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=0", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=4", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection splines active=0 next=8\n", "collection splines active=0 next=8\ncollection splines active=0 next=8\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection splines active=0 next=8", "collection splines active=0 next=8 extra", "unknown line"},
+     {'r', "collection words swapped", " active=0 next=8", " next=8 active=0", "unknown line"},
+     {'r', "collection line with a double space", "collection splines", "collection  splines", "unknown line"},
+     {'r', "collection name with an equals sign", "collection splines", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_seq0080_c2 = {
     {"value '0'", "strips.set_color_tag", {{"value", "0"}},
@@ -17864,7 +21784,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_seq0080_c5 = {"unknown line", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_seq0080_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=6
 item id=1 name=X1 sel=1 hid=1 lock=0 mute=1 group=1 kind=1 tag=0 x=0 y=-1 a=18 b=1
@@ -17875,19 +21796,90 @@ item id=5 name=X5 sel=0 hid=1 lock=1 mute=1 group=3 kind=1 tag=4 x=6 y=1 a=10 b=
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
-setting keep=7
-collection strips active=0 next=6
-item id=1 name=X1 sel=1 hid=1 lock=0 mute=1 group=1 kind=1 tag=0 x=0 y=-1 a=18 b=1
-item id=2 name=X2 sel=0 hid=0 lock=0 mute=1 group=2 kind=2 tag=2 x=4 y=3 a=15 b=6
-item id=3 name=X3 sel=1 hid=1 lock=1 mute=1 group=3 kind=3 tag=0 x=2 y=2 a=14 b=9
-item id=4 name=X4 sel=0 hid=1 lock=0 mute=1 group=0 kind=2 tag=4 x=-2 y=2 a=20 b=7
-item id=5 name=X5 sel=0 hid=1 lock=1 mute=1 group=3 kind=1 tag=4 x=6 y=1 a=10 b=6
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-bogus line
-)DOC", "unknown line"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection strips active=0 next=6\nitem id=1 name=X1 sel=1 hid=1 lock=0 mute=1 group=1 kind=1 tag=0 x=0 y=-1 a=18 b=1\nitem id=2 name=X2 sel=0 hid=0 lock=0 mute=1 group=2 kind=2 tag=2 x=4 y=3 a=15 b=6\nitem id=3 name=X3 sel=1 hid=1 lock=1 mute=1 group=3 kind=3 tag=0 x=2 y=2 a=14 b=9\nitem id=4 name=X4 sel=0 hid=1 lock=0 mute=1 group=0 kind=2 tag=4 x=-2 y=2 a=20 b=7\nitem id=5 name=X5 sel=0 hid=1 lock=1 mute=1 group=3 kind=1 tag=4 x=6 y=1 a=10 b=6\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection strips active=0 next=6\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=X1 sel=1 hid=1 lock=0 mute=1 group=1 kind=1 tag=0 x=0 y=-1 a=18 b=1\n", "item id=1 name=X1 sel=1 hid=1 lock=0 mute=1 group=1 kind=1 tag=0 x=0 y=-1 a=18 b=1\nitem id=1 name=X1 sel=1 hid=1 lock=0 mute=1 group=1 kind=1 tag=0 x=0 y=-1 a=18 b=1\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=1 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=1 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=1 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=1 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=0 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=0 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=1 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=1 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=1 ", " sel=10 ", "bad item flag"},
+     {'r', "active names no item", "active=0", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=6", "next=5", "next id is not above every id"},
+     {'r', "next is 0", "next=6", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=6", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=6", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=0", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=0", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=0", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=0", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=6", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=1", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=X1 sel=1 hid=1 lock=0 mute=1 group=1 kind=1 tag=0 x=0 y=-1 a=18 b=1", "item id=1 name=X1 sel=1 hid=1 lock=0 mute=1 group=1 kind=1 tag=0 x=0 y=-1 a=18 b=1 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=X1 sel=1 hid=1 lock=0 mute=1 group=1 kind=1 tag=0 x=0 y=-1 a=18 b=1", "\nitemx id=1 name=X1 sel=1 hid=1 lock=0 mute=1 group=1 kind=1 tag=0 x=0 y=-1 a=18 b=1", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=1", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=1", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=1", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=1", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=1", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=0", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=0", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=0", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=0", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=0", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=0", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=0", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=-1", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=-1", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=18", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=18", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=1", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=1", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=X1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=X1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=1", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=1", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=1", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=0", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection strips active=0 next=6\n", "collection strips active=0 next=6\ncollection strips active=0 next=6\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection strips active=0 next=6", "collection strips active=0 next=6 extra", "unknown line"},
+     {'r', "collection words swapped", " active=0 next=6", " next=6 active=0", "unknown line"},
+     {'r', "collection line with a double space", "collection strips", "collection  strips", "unknown line"},
+     {'r', "collection name with an equals sign", "collection strips", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_gre0086_c2 = {
     {"value 'CATMULL'", "strokes.set_curve_type", {{"value", "CATMULL"}},
@@ -18189,7 +22181,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_gre0086_c5 = {"bad number", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_gre0086_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
 collection strokes active=0 next=6
 item id=1 name=X1 sel=1 hid=1 lock=1 mute=0 group=3 kind=0 tag=7 x=0 y=4 a=15 b=6
@@ -18200,18 +22193,90 @@ item id=5 name=X5 sel=0 hid=1 lock=0 mute=0 group=0 kind=2 tag=7 x=6 y=4 a=16 b=
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
-setting keep=7
-collection strokes active=0 next=6
-item id=1 name=X1 sel=1 hid=1 lock=1 mute=0 group=3 kind=0 tag=7 x=abc y=4 a=15 b=6
-item id=2 name=X2 sel=0 hid=0 lock=1 mute=0 group=1 kind=0 tag=5 x=0 y=-1 a=9 b=1
-item id=3 name=X3 sel=1 hid=1 lock=1 mute=1 group=3 kind=0 tag=4 x=2 y=-1 a=19 b=9
-item id=4 name=X4 sel=0 hid=1 lock=0 mute=1 group=0 kind=4 tag=7 x=-3 y=-2 a=12 b=1
-item id=5 name=X5 sel=0 hid=1 lock=0 mute=0 group=0 kind=2 tag=7 x=6 y=4 a=16 b=6
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "bad item value"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection strokes active=0 next=6\nitem id=1 name=X1 sel=1 hid=1 lock=1 mute=0 group=3 kind=0 tag=7 x=0 y=4 a=15 b=6\nitem id=2 name=X2 sel=0 hid=0 lock=1 mute=0 group=1 kind=0 tag=5 x=0 y=-1 a=9 b=1\nitem id=3 name=X3 sel=1 hid=1 lock=1 mute=1 group=3 kind=0 tag=4 x=2 y=-1 a=19 b=9\nitem id=4 name=X4 sel=0 hid=1 lock=0 mute=1 group=0 kind=4 tag=7 x=-3 y=-2 a=12 b=1\nitem id=5 name=X5 sel=0 hid=1 lock=0 mute=0 group=0 kind=2 tag=7 x=6 y=4 a=16 b=6\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection strokes active=0 next=6\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=X1 sel=1 hid=1 lock=1 mute=0 group=3 kind=0 tag=7 x=0 y=4 a=15 b=6\n", "item id=1 name=X1 sel=1 hid=1 lock=1 mute=0 group=3 kind=0 tag=7 x=0 y=4 a=15 b=6\nitem id=1 name=X1 sel=1 hid=1 lock=1 mute=0 group=3 kind=0 tag=7 x=0 y=4 a=15 b=6\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=1 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=1 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=1 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=1 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=1 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=1 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=0 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=0 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=1 ", " sel=10 ", "bad item flag"},
+     {'r', "active names no item", "active=0", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=6", "next=5", "next id is not above every id"},
+     {'r', "next is 0", "next=6", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=6", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=6", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=0", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=0", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=0", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=0", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=6", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=6", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=X1 sel=1 hid=1 lock=1 mute=0 group=3 kind=0 tag=7 x=0 y=4 a=15 b=6", "item id=1 name=X1 sel=1 hid=1 lock=1 mute=0 group=3 kind=0 tag=7 x=0 y=4 a=15 b=6 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=X1 sel=1 hid=1 lock=1 mute=0 group=3 kind=0 tag=7 x=0 y=4 a=15 b=6", "\nitemx id=1 name=X1 sel=1 hid=1 lock=1 mute=0 group=3 kind=0 tag=7 x=0 y=4 a=15 b=6", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=3", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=3", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=3", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=0", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=0", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=7", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=7", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=0", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=0", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=0", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=0", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=0", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=4", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=4", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=15", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=15", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=6", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=6", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=X1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=X1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=3", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=3", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=0", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=7", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection strokes active=0 next=6\n", "collection strokes active=0 next=6\ncollection strokes active=0 next=6\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection strokes active=0 next=6", "collection strokes active=0 next=6 extra", "unknown line"},
+     {'r', "collection words swapped", " active=0 next=6", " next=6 active=0", "unknown line"},
+     {'r', "collection line with a double space", "collection strokes", "collection  strokes", "unknown line"},
+     {'r', "collection name with an equals sign", "collection strokes", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_gre0092_c2 = {
     {"value '0'", "strokes.set_opacity", {{"value", "0"}},
@@ -18573,7 +22638,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_gre0092_c5 = {"renamed field", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_gre0092_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
 collection strokes active=0 next=6
 item id=1 name=X1 sel=1 hid=0 lock=1 mute=1 group=3 kind=3 tag=7 x=-1 y=4 a=0 b=6
@@ -18584,18 +22650,90 @@ item id=5 name=X5 sel=0 hid=0 lock=0 mute=0 group=0 kind=1 tag=1 x=5 y=5 a=8 b=6
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
-setting keep=7
-collection strokes active=0 next=6
-item ident=1 name=X1 sel=1 hid=0 lock=1 mute=1 group=3 kind=3 tag=7 x=-1 y=4 a=0 b=6
-item id=2 name=X2 sel=0 hid=1 lock=0 mute=0 group=3 kind=3 tag=0 x=-3 y=-3 a=19 b=9
-item id=3 name=X3 sel=1 hid=1 lock=0 mute=0 group=0 kind=4 tag=3 x=1 y=-2 a=0 b=8
-item id=4 name=X4 sel=0 hid=0 lock=0 mute=1 group=2 kind=0 tag=2 x=-3 y=0 a=3 b=6
-item id=5 name=X5 sel=0 hid=0 lock=0 mute=0 group=0 kind=1 tag=1 x=5 y=5 a=8 b=6
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "bad item field"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection strokes active=0 next=6\nitem id=1 name=X1 sel=1 hid=0 lock=1 mute=1 group=3 kind=3 tag=7 x=-1 y=4 a=0 b=6\nitem id=2 name=X2 sel=0 hid=1 lock=0 mute=0 group=3 kind=3 tag=0 x=-3 y=-3 a=19 b=9\nitem id=3 name=X3 sel=1 hid=1 lock=0 mute=0 group=0 kind=4 tag=3 x=1 y=-2 a=0 b=8\nitem id=4 name=X4 sel=0 hid=0 lock=0 mute=1 group=2 kind=0 tag=2 x=-3 y=0 a=3 b=6\nitem id=5 name=X5 sel=0 hid=0 lock=0 mute=0 group=0 kind=1 tag=1 x=5 y=5 a=8 b=6\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection strokes active=0 next=6\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=X1 sel=1 hid=0 lock=1 mute=1 group=3 kind=3 tag=7 x=-1 y=4 a=0 b=6\n", "item id=1 name=X1 sel=1 hid=0 lock=1 mute=1 group=3 kind=3 tag=7 x=-1 y=4 a=0 b=6\nitem id=1 name=X1 sel=1 hid=0 lock=1 mute=1 group=3 kind=3 tag=7 x=-1 y=4 a=0 b=6\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=1 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=1 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=0 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=0 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=1 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=1 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=1 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=1 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=1 ", " sel=10 ", "bad item flag"},
+     {'r', "active names no item", "active=0", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=6", "next=5", "next id is not above every id"},
+     {'r', "next is 0", "next=6", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=6", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=6", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=0", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=0", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=0", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=0", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=6", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=6", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=X1 sel=1 hid=0 lock=1 mute=1 group=3 kind=3 tag=7 x=-1 y=4 a=0 b=6", "item id=1 name=X1 sel=1 hid=0 lock=1 mute=1 group=3 kind=3 tag=7 x=-1 y=4 a=0 b=6 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=X1 sel=1 hid=0 lock=1 mute=1 group=3 kind=3 tag=7 x=-1 y=4 a=0 b=6", "\nitemx id=1 name=X1 sel=1 hid=0 lock=1 mute=1 group=3 kind=3 tag=7 x=-1 y=4 a=0 b=6", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=3", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=3", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=3", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=3", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=3", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=7", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=7", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=-1", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=-1", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=-1", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=-1", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=-1", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=4", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=4", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=0", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=0", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=6", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=6", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=X1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=X1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=3", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=3", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=3", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=7", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection strokes active=0 next=6\n", "collection strokes active=0 next=6\ncollection strokes active=0 next=6\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection strokes active=0 next=6", "collection strokes active=0 next=6 extra", "unknown line"},
+     {'r', "collection words swapped", " active=0 next=6", " next=6 active=0", "unknown line"},
+     {'r', "collection line with a double space", "collection strokes", "collection  strokes", "unknown line"},
+     {'r', "collection name with an equals sign", "collection strokes", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_seq0074_c2 = {
     {"two selected", "strips.set_range_to_strips", {},
@@ -18617,6 +22755,32 @@ collection strips active=0 next=4
 item id=1 name=G1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=10 b=5
 item id=2 name=G2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=3 b=4
 item id=3 name=G3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=20 b=2
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
+)DOC",
+     ""},
+    {"a later strip starts earlier and another ends later", "strips.set_range_to_strips", {},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=5
+item id=1 name=G1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=10 b=5
+item id=2 name=G2 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=3 b=4
+item id=3 name=G3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=2 b=40
+item id=4 name=G4 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=6 b=30
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
+)DOC",
+     R"DOC(dino8-editor-document 1
+setting keep=7
+setting range_end=36
+setting range_start=3
+collection strips active=0 next=5
+item id=1 name=G1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=10 b=5
+item id=2 name=G2 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=3 b=4
+item id=3 name=G3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=2 b=40
+item id=4 name=G4 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=6 b=30
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -18789,25 +22953,27 @@ item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      ""},
-    {"longer first strip", "strips.set_range_to_strips", {},
+    {"a later strip starts earlier and another ends later", "strips.set_range_to_strips", {},
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection strips active=0 next=4
-item id=1 name=G1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=2 b=30
-item id=2 name=G2 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=5 b=1
-item id=3 name=G3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=-4 b=1
+collection strips active=0 next=5
+item id=1 name=G1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=10 b=5
+item id=2 name=G2 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=3 b=4
+item id=3 name=G3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=2 b=40
+item id=4 name=G4 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=6 b=30
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      R"DOC(dino8-editor-document 1
 setting keep=7
-setting range_end=32
-setting range_start=2
-collection strips active=0 next=4
-item id=1 name=G1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=2 b=30
-item id=2 name=G2 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=5 b=1
-item id=3 name=G3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=-4 b=1
+setting range_end=36
+setting range_start=3
+collection strips active=0 next=5
+item id=1 name=G1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=10 b=5
+item id=2 name=G2 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=3 b=4
+item id=3 name=G3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=2 b=40
+item id=4 name=G4 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=6 b=30
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -18815,29 +22981,103 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_seq0074_c5 = {"collection with an extra word", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_seq0074_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
-setting range_end=22
-setting range_start=10
-collection strips active=0 next=4
+setting range_end=36
+setting range_start=3
+collection strips active=0 next=5
 item id=1 name=G1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=10 b=5
-item id=2 name=G2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=3 b=4
-item id=3 name=G3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=20 b=2
+item id=2 name=G2 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=3 b=4
+item id=3 name=G3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=2 b=40
+item id=4 name=G4 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=6 b=30
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
-setting keep=7
-setting range_end=22
-setting range_start=10
-collection x=y strips active=0 next=4
-item id=1 name=G1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=10 b=5
-item id=2 name=G2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=3 b=4
-item id=3 name=G3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=20 b=2
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "unknown line"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\nsetting range_end=36\nsetting range_start=3\ncollection strips active=0 next=5\nitem id=1 name=G1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=10 b=5\nitem id=2 name=G2 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=3 b=4\nitem id=3 name=G3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=2 b=40\nitem id=4 name=G4 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=6 b=30\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection strips active=0 next=5\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=G1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=10 b=5\n", "item id=1 name=G1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=10 b=5\nitem id=1 name=G1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=10 b=5\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=1 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=1 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=0 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=0 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=0 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=0 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=0 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=0 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=1 ", " sel=10 ", "bad item flag"},
+     {'r', "active names no item", "active=0", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=5", "next=4", "next id is not above every id"},
+     {'r', "next is 0", "next=5", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=5", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=5", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=0", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=0", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=0", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=0", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=5", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=5", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=G1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=10 b=5", "item id=1 name=G1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=10 b=5 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=G1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=10 b=5", "\nitemx id=1 name=G1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=10 b=5", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=0", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=0", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=0", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=0", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=0", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=0", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=0", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=0", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=0", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=0", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=0", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=0", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=0", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=0", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=10", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=10", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=5", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=5", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=G1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=G1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=0", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=0", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=0", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=0", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection strips active=0 next=5\n", "collection strips active=0 next=5\ncollection strips active=0 next=5\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection strips active=0 next=5", "collection strips active=0 next=5 extra", "unknown line"},
+     {'r', "collection words swapped", " active=0 next=5", " next=5 active=0", "unknown line"},
+     {'r', "collection line with a double space", "collection strips", "collection  strips", "unknown line"},
+     {'r', "collection name with an equals sign", "collection strips", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_seq0076_c2 = {
     {"to 12", "strips.snap", {{"to", "12"}},
@@ -19122,7 +23362,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_seq0076_c5 = {"repeated collection name", R"DOC(dino8-editor-document 1
+inline const RoundTrip k_seq0076_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=5
 item id=1 name=P1 sel=0 hid=1 lock=1 mute=1 group=0 kind=3 tag=2 x=0 y=3 a=4 b=7
@@ -19132,18 +23373,90 @@ item id=4 name=P4 sel=0 hid=0 lock=0 mute=1 group=2 kind=0 tag=7 x=-1 y=-1 a=15 
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
-setting keep=7
-collection strips active=0 next=5
-collection strips active=0 next=5
-item id=1 name=P1 sel=0 hid=1 lock=1 mute=1 group=0 kind=3 tag=2 x=0 y=3 a=4 b=7
-item id=2 name=P2 sel=1 hid=1 lock=0 mute=0 group=3 kind=2 tag=0 x=6 y=5 a=12 b=9
-item id=3 name=P3 sel=1 hid=0 lock=1 mute=0 group=1 kind=1 tag=7 x=6 y=1 a=12 b=5
-item id=4 name=P4 sel=0 hid=0 lock=0 mute=1 group=2 kind=0 tag=7 x=-1 y=-1 a=15 b=5
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "bad collection name"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection strips active=0 next=5\nitem id=1 name=P1 sel=0 hid=1 lock=1 mute=1 group=0 kind=3 tag=2 x=0 y=3 a=4 b=7\nitem id=2 name=P2 sel=1 hid=1 lock=0 mute=0 group=3 kind=2 tag=0 x=6 y=5 a=12 b=9\nitem id=3 name=P3 sel=1 hid=0 lock=1 mute=0 group=1 kind=1 tag=7 x=6 y=1 a=12 b=5\nitem id=4 name=P4 sel=0 hid=0 lock=0 mute=1 group=2 kind=0 tag=7 x=-1 y=-1 a=15 b=5\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection strips active=0 next=5\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=P1 sel=0 hid=1 lock=1 mute=1 group=0 kind=3 tag=2 x=0 y=3 a=4 b=7\n", "item id=1 name=P1 sel=0 hid=1 lock=1 mute=1 group=0 kind=3 tag=2 x=0 y=3 a=4 b=7\nitem id=1 name=P1 sel=0 hid=1 lock=1 mute=1 group=0 kind=3 tag=2 x=0 y=3 a=4 b=7\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=0 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=0 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=1 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=1 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=1 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=1 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=1 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=1 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=0 ", " sel=00 ", "bad item flag"},
+     {'r', "active names no item", "active=0", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=5", "next=4", "next id is not above every id"},
+     {'r', "next is 0", "next=5", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=5", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=5", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=0", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=0", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=0", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=0", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=5", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=7", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=P1 sel=0 hid=1 lock=1 mute=1 group=0 kind=3 tag=2 x=0 y=3 a=4 b=7", "item id=1 name=P1 sel=0 hid=1 lock=1 mute=1 group=0 kind=3 tag=2 x=0 y=3 a=4 b=7 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=P1 sel=0 hid=1 lock=1 mute=1 group=0 kind=3 tag=2 x=0 y=3 a=4 b=7", "\nitemx id=1 name=P1 sel=0 hid=1 lock=1 mute=1 group=0 kind=3 tag=2 x=0 y=3 a=4 b=7", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=0", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=0", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=0", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=3", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=3", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=2", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=2", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=0", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=0", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=0", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=0", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=0", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=3", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=3", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=4", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=4", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=7", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=7", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=P1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=P1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=0", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=0", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=3", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=2", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection strips active=0 next=5\n", "collection strips active=0 next=5\ncollection strips active=0 next=5\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection strips active=0 next=5", "collection strips active=0 next=5 extra", "unknown line"},
+     {'r', "collection words swapped", " active=0 next=5", " next=5 active=0", "unknown line"},
+     {'r', "collection line with a double space", "collection strips", "collection  strips", "unknown line"},
+     {'r', "collection name with an equals sign", "collection strips", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 inline const std::vector<Case> k_seq0093_c2 = {
     {"two selected", "strips.swap", {},
@@ -19315,17 +23628,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      ""},
 };
 
-inline const RoundTrip k_seq0093_c5 = {"setting without a name", R"DOC(dino8-editor-document 1
-setting keep=7
-collection strips active=0 next=4
-item id=1 name=Z1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5 y=0 a=11 b=1
-item id=2 name=Z2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=9 b=2
-item id=3 name=Z3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=0 a=3 b=6
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", R"DOC(dino8-editor-document 1
-setting =nothing
+inline const RoundTrip k_seq0093_c5 = {"saved document",
+    R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=5
 item id=1 name=Z1 sel=0 hid=0 lock=0 mute=1 group=1 kind=3 tag=3 x=0 y=1 a=7 b=4
@@ -19335,6 +23639,89 @@ item id=4 name=Z4 sel=0 hid=0 lock=1 mute=1 group=3 kind=3 tag=4 x=0 y=-3 a=7 b=
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC", "bad setting line"};
+)DOC",
+    {
+     {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
+     {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection strips active=0 next=5\nitem id=1 name=Z1 sel=0 hid=0 lock=0 mute=1 group=1 kind=3 tag=3 x=0 y=1 a=7 b=4\nitem id=2 name=Z2 sel=1 hid=1 lock=1 mute=1 group=3 kind=2 tag=5 x=0 y=4 a=14 b=4\nitem id=3 name=Z3 sel=1 hid=0 lock=0 mute=1 group=0 kind=4 tag=2 x=3 y=-2 a=11 b=2\nitem id=4 name=Z4 sel=0 hid=0 lock=1 mute=1 group=3 kind=3 tag=4 x=0 y=-3 a=7 b=3\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection strips active=0 next=5\n", "", "item before any collection"},
+     {'r', "item line repeated", "item id=1 name=Z1 sel=0 hid=0 lock=0 mute=1 group=1 kind=3 tag=3 x=0 y=1 a=7 b=4\n", "item id=1 name=Z1 sel=0 hid=0 lock=0 mute=1 group=1 kind=3 tag=3 x=0 y=1 a=7 b=4\nitem id=1 name=Z1 sel=0 hid=0 lock=0 mute=1 group=1 kind=3 tag=3 x=0 y=1 a=7 b=4\n", "repeated item id"},
+     {'r', "flag sel is 2", " sel=0 ", " sel=2 ", "bad item flag"},
+     {'r', "flag sel is empty", " sel=0 ", " sel= ", "bad item flag"},
+     {'r', "flag hid is 2", " hid=0 ", " hid=2 ", "bad item flag"},
+     {'r', "flag hid is empty", " hid=0 ", " hid= ", "bad item flag"},
+     {'r', "flag lock is 2", " lock=0 ", " lock=2 ", "bad item flag"},
+     {'r', "flag lock is empty", " lock=0 ", " lock= ", "bad item flag"},
+     {'r', "flag mute is 2", " mute=1 ", " mute=2 ", "bad item flag"},
+     {'r', "flag mute is empty", " mute=1 ", " mute= ", "bad item flag"},
+     {'r', "flag sel has two digits", " sel=0 ", " sel=00 ", "bad item flag"},
+     {'r', "active names no item", "active=0", "active=99", "active id names no item"},
+     {'r', "next equals the largest id", "next=5", "next=4", "next id is not above every id"},
+     {'r', "next is 0", "next=5", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=5", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=5", "next=1000001", "bad collection header"},
+     {'r', "active is -1", "active=0", "active=-1", "bad collection header"},
+     {'r', "active is not a number", "active=0", "active=x", "bad collection header"},
+     {'r', "active is empty", "active=0", "active=", "bad collection header"},
+     {'r', "active is above the whole number limit", "active=0", "active=1000001", "bad collection header"},
+     {'e', "next at the whole number limit", "next=5", "next=1000000", ""},
+     {'r', "unknown line appended", "", "bogus\n", "unknown line"},
+     {'r', "a blank line appended", "", "\n", "unknown line"},
+     {'r', "item with the last field missing", " b=4", "", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=Z1 sel=0 hid=0 lock=0 mute=1 group=1 kind=3 tag=3 x=0 y=1 a=7 b=4", "item id=1 name=Z1 sel=0 hid=0 lock=0 mute=1 group=1 kind=3 tag=3 x=0 y=1 a=7 b=4 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=Z1 sel=0 hid=0 lock=0 mute=1 group=1 kind=3 tag=3 x=0 y=1 a=7 b=4", "\nitemx id=1 name=Z1 sel=0 hid=0 lock=0 mute=1 group=1 kind=3 tag=3 x=0 y=1 a=7 b=4", "unknown line"},
+     {'r', "item field id renamed", " id=", " zid=", "bad item field"},
+     {'r', "item field name renamed", " name=", " zname=", "bad item field"},
+     {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
+     {'r', "item field hid renamed", " hid=", " zhid=", "bad item field"},
+     {'r', "item field lock renamed", " lock=", " zlock=", "bad item field"},
+     {'r', "item field mute renamed", " mute=", " zmute=", "bad item field"},
+     {'r', "item field group renamed", " group=", " zgroup=", "bad item field"},
+     {'r', "item field kind renamed", " kind=", " zkind=", "bad item field"},
+     {'r', "item field tag renamed", " tag=", " ztag=", "bad item field"},
+     {'r', "item field x renamed", " x=", " zx=", "bad item field"},
+     {'r', "item field y renamed", " y=", " zy=", "bad item field"},
+     {'r', "item field a renamed", " a=", " za=", "bad item field"},
+     {'r', "item field b renamed", " b=", " zb=", "bad item field"},
+     {'r', "item id = '0'", " id=1", " id=0", "bad item value"},
+     {'r', "item id = '-3'", " id=1", " id=-3", "bad item value"},
+     {'r', "item id = '1000001'", " id=1", " id=1000001", "bad item value"},
+     {'r', "item id = 'abc'", " id=1", " id=abc", "bad item value"},
+     {'r', "item group = 'x'", " group=1", " group=x", "bad item value"},
+     {'r', "item group = '1000001'", " group=1", " group=1000001", "bad item value"},
+     {'r', "item group = '-1000001'", " group=1", " group=-1000001", "bad item value"},
+     {'r', "item kind = '2.5'", " kind=3", " kind=2.5", "bad item value"},
+     {'r', "item kind = '1000001'", " kind=3", " kind=1000001", "bad item value"},
+     {'r', "item tag = 'x'", " tag=3", " tag=x", "bad item value"},
+     {'r', "item tag = '-1000001'", " tag=3", " tag=-1000001", "bad item value"},
+     {'r', "item x = 'abc'", " x=0", " x=abc", "bad item value"},
+     {'r', "item x = 'inf'", " x=0", " x=inf", "bad item value"},
+     {'r', "item x = 'nan'", " x=0", " x=nan", "bad item value"},
+     {'r', "item x = '1e999'", " x=0", " x=1e999", "bad item value"},
+     {'r', "item x = '5x'", " x=0", " x=5x", "bad item value"},
+     {'r', "item y = 'abc'", " y=1", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=1", " y=inf", "bad item value"},
+     {'r', "item a = 'abc'", " a=7", " a=abc", "bad item value"},
+     {'r', "item a = 'nan'", " a=7", " a=nan", "bad item value"},
+     {'r', "item b = 'abc'", " b=4", " b=abc", "bad item value"},
+     {'r', "item b = '1e999'", " b=4", " b=1e999", "bad item value"},
+     {'r', "item name = ''", " name=Z1", " name=", "bad item value"},
+     {'r', "item name with an equals sign", " name=Z1 ", " name=a=b ", "bad item value"},
+     {'e', "item group = 1000000", " group=1", " group=1000000", ""},
+     {'e', "item group = -1000000", " group=1", " group=-1000000", ""},
+     {'e', "item kind = 1000000", " kind=3", " kind=1000000", ""},
+     {'e', "item tag = -1000000", " tag=3", " tag=-1000000", ""},
+     {'r', "collection line repeated", "collection strips active=0 next=5\n", "collection strips active=0 next=5\ncollection strips active=0 next=5\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection strips active=0 next=5", "collection strips active=0 next=5 extra", "unknown line"},
+     {'r', "collection words swapped", " active=0 next=5", " next=5 active=0", "unknown line"},
+     {'r', "collection line with a double space", "collection strips", "collection  strips", "unknown line"},
+     {'r', "collection name with an equals sign", "collection strips", "collection a=b", "bad collection name"},
+     {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
+     {'r', "setting with no equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting nokey\n", "bad setting line"},
+     {'r', "setting with a space in the value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b c\n", "unknown line"},
+     {'e', "setting with an empty value", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting k=\n", ""},
+     {'e', "setting value holding an equals sign", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting a=b=c\n", ""},
+     {'o', "no newline at the end", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0", ""},
+    }};
 
 }  // namespace fam_censusthirtyone

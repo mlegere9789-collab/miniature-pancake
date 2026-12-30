@@ -249,23 +249,20 @@ inline const std::string* ArgOf(const Args& a, const char* key) {
 
 // Region modes: SET replaces the selection by the hit items, EXTEND adds them, SUBTRACT removes them.
 inline Status ApplyRegion(Collection& c, const Args& args, bool (*hit)(const Item&, const std::vector<double>&), const std::vector<double>& shape) {
-  int mode = 0;
+  bool extend = false, subtract = false;
   if (const std::string* m = ArgOf(args, "mode")) {
-    if (*m == "SET") mode = 0;
-    else if (*m == "EXTEND") mode = 1;
-    else if (*m == "SUBTRACT") mode = 2;
-    else return Fail("unknown mode");
+    extend = *m == "EXTEND";
+    subtract = *m == "SUBTRACT";
+    if (!extend && !subtract && *m != "SET") return Fail("unknown mode");
   }
   for (Item& it : c.items) {
     const bool h = hit(it, shape);
-    it.sel = mode == 0 ? h : mode == 1 ? (it.sel || h) : (it.sel && !h);
+    it.sel = subtract ? (it.sel && !h) : extend ? (it.sel || h) : h;
   }
   return {};
 }
 inline bool InBox(const Item& it, const std::vector<double>& s) {
-  const double x0 = s[0] < s[2] ? s[0] : s[2], x1 = s[0] < s[2] ? s[2] : s[0];
-  const double y0 = s[1] < s[3] ? s[1] : s[3], y1 = s[1] < s[3] ? s[3] : s[1];
-  return it.x >= x0 && it.x <= x1 && it.y >= y0 && it.y <= y1;
+  return it.x >= std::min(s[0], s[2]) && it.x <= std::max(s[0], s[2]) && it.y >= std::min(s[1], s[3]) && it.y <= std::max(s[1], s[3]);
 }
 inline bool InCircle(const Item& it, const std::vector<double>& s) {
   const double dx = it.x - s[0], dy = it.y - s[1];
@@ -350,9 +347,9 @@ inline const std::vector<OperatorSpec>& Operators() {
   return table;
 }
 inline const OperatorSpec* FindOperator(const std::string& id) {
-  for (const OperatorSpec& o : Operators())
-    if (id == o.id) return &o;
-  return nullptr;
+  const std::vector<OperatorSpec>& all = Operators();
+  const auto at = std::find_if(all.begin(), all.end(), [&](const OperatorSpec& o) { return id == o.id; });
+  return at == all.end() ? nullptr : &*at;
 }
 
 inline Status ApplyToDocument(Document& d, const OperatorSpec& op, const Call& call) {
@@ -519,10 +516,9 @@ inline Status ApplyToDocument(Document& d, const OperatorSpec& op, const Call& c
       std::string dir = "UP";
       if (const std::string* s = ArgOf(args, "direction")) dir = *s;
       if (dir != "UP" && dir != "DOWN") return Fail("direction must be UP or DOWN");
-      std::size_t pos = c.items.size();
-      for (std::size_t i = 0; i < c.items.size(); ++i)
-        if (c.active != 0 && c.items[i].id == c.active) pos = i;
-      if (pos == c.items.size()) return Fail("no active item");
+      const auto at = std::find_if(c.items.begin(), c.items.end(), [&](const Item& it) { return c.active != 0 && it.id == c.active; });
+      if (at == c.items.end()) return Fail("no active item");
+      const std::size_t pos = static_cast<std::size_t>(at - c.items.begin());
       if ((dir == "UP" && pos == 0) || (dir == "DOWN" && pos + 1 == c.items.size())) return Fail("already at the end of the list");
       std::swap(c.items[pos], c.items[dir == "UP" ? pos - 1 : pos + 1]);
       return {};
@@ -573,18 +569,15 @@ inline Status ApplyToDocument(Document& d, const OperatorSpec& op, const Call& c
       return {};
     }
     case Kind::RangeToItems: {
-      const Item* first = nullptr;
-      for (const Item& it : c.items)
-        if (it.sel && !first) first = &it;
-      if (!first) return Fail("nothing selected");
-      double lo = first->a, hi = first->a + first->b;
+      std::vector<double> starts, ends;
       for (const Item& it : c.items)
         if (it.sel) {
-          lo = std::min(lo, it.a);
-          hi = std::max(hi, it.a + it.b);
+          starts.push_back(it.a);
+          ends.push_back(it.a + it.b);
         }
-      d.settings["range_start"] = Num(lo);
-      d.settings["range_end"] = Num(hi);
+      if (starts.empty()) return Fail("nothing selected");
+      d.settings["range_start"] = Num(*std::min_element(starts.begin(), starts.end()));
+      d.settings["range_end"] = Num(*std::max_element(ends.begin(), ends.end()));
       return {};
     }
     case Kind::SnapSelected: {
