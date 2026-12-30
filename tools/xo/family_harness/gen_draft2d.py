@@ -876,7 +876,8 @@ def extras():
     lc(2, "circle centre exactly 1e-9 beyond the contact distance: tangent", (0, 0), (1, 0), (0, cy), 1, 1)
     assert 2e-9 - 1e-9 == TOUCH and abs(1e-9 - 2e-9) == TOUCH
     cc(1, "|r - r1| exactly 1e-9 (r1 = 1e-9, r = 2e-9): the enclosing contact with the first circle is kept", (0, 0), 1e-9, (1, 0), 1.0 - 1e-9, 2e-9)
-    cc(1, "|r - r2| exactly 1e-9 (r2 = 1e-9, r = 2e-9): the enclosing contact with the second circle is kept", (1, 0), 1.0 - 1e-9, (0, 0), 1e-9, 2e-9)
+    assert 2e-9 - 1e-9 == TOUCH
+    cc(1, "|r - r2| exactly 1e-9 (r2 = 1e-9, r = 2e-9, all lengths of the order of 1e-9): the contact at |r - r2| is kept", (2.3e-9, 0), 5.3e-9, (0, 0), 1e-9, 2e-9)
     lc(2, "|r - rc| exactly 1e-9 (rc = 1e-9, r = 2e-9): the contact at |r - rc| is kept", (0, 0), (1, 0), (0.5, 3e-9), 1e-9, 2e-9)
 
     def find_exact(target, f):
