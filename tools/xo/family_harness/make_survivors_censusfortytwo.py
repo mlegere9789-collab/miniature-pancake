@@ -7,13 +7,13 @@ import sys
 
 EQ = "equivalent"
 R = {
-    ("parse", 142): (EQ, "PlainNumber: `i < t.size()` against `<=`: at i equal to size() the read t[i] of a std::string is the terminating null character (defined since C++11), which is not '-', so the sign test is false either way"),
-    ("parse", 144): (EQ, "PlainNumber: the digit loop with `<=` reads the terminating null at i == size(), which is not a digit, so the loop stops at the same place"),
-    ("parse", 150): (EQ, "PlainNumber: the fraction digit loop with `<=` reads the terminating null at i == size(), which is not a digit, so the loop stops at the same place"),
-    ("parse", 158): (EQ, "ShortestText: the search for the fewest places stops at the first count that reads back exactly; every value that reaches it comes from at most 15 digits after the point (the parser's limit) or from the angle rounded to 9 places, so a count of 15 always succeeds and the extra iteration of a bound of 16 is never reached"),
-    ("parse", 203): (EQ, "Canonicalise (angle): fmod(v, -360.0) equals fmod(v, 360.0) for every v, because the result takes the sign of v and its size depends only on the size of the divisor"),
-    ("parse", 204): (EQ, "Canonicalise (angle): `v < 0` against `v <= 0` differs only at v == 0 (a +0 or -0 after fmod), where the branch adds 360, the rounding keeps 360 and the next line sets values from 360 up to 0 again, so the stored value is 0 either way"),
-    ("models", 105): (EQ, "Store::Find: the value returned for an undeclared name is only compared with 0 by its callers (any negative number means not found)"),
+    ("models", 72): (EQ, "PlainNumber: `i < t.size()` against `<=`: at i equal to size() the read t[i] of a std::string is the terminating null character (defined since C++11), which is not '-', so the sign test is false either way"),
+    ("models", 74): (EQ, "PlainNumber: the digit loop with `<=` reads the terminating null at i == size(), which is not a digit, so the loop stops at the same place"),
+    ("models", 80): (EQ, "PlainNumber: the fraction digit loop with `<=` reads the terminating null at i == size(), which is not a digit, so the loop stops at the same place"),
+    ("models", 88): (EQ, "ShortestText: the search for the fewest places stops at the first count that reads back exactly; every value that reaches it comes from at most 15 digits after the point (the parser's limit) or from the angle rounded to 9 places, so a count of 15 always succeeds and the extra iteration of a bound of 16 is never reached"),
+    ("models", 133): (EQ, "Canonicalise (angle): fmod(v, -360.0) equals fmod(v, 360.0) for every v, because the result takes the sign of v and its size depends only on the size of the divisor"),
+    ("models", 134): (EQ, "Canonicalise (angle): `v < 0` against `v <= 0` differs only at v == 0 (a +0 or -0 after fmod), where the branch adds 360, the rounding keeps 360 and the next line sets values from 360 up to 0 again, so the stored value is 0 either way"),
+    ("models", 237): (EQ, "Store::Find: the value returned for an undeclared name is only compared with 0 by its callers (any negative number means not found)"),
 }
 out = []
 for spec in sys.argv[1:]:
