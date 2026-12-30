@@ -36,13 +36,13 @@
    "Integer Division",
    "Modulus"
   ],
-  "statement": "Integer Division, Modulus (Maths > Operators), modelled by the Dino Flow Integer Division and Modulus components: for whole numbers A and B the quotient is A divided by B truncated toward zero and the remainder is A minus quotient times B (so it takes the sign of A, -7 mod 2 = -1), both as whole numbers (whole numbers beyond plus or minus 2147483647 are outside this statement); a divisor of 0 is flagged and gives no output; an unwired A is 0 and an unwired B is 1, an input wired to nothing, or not a finite number, counting as 0; two lists of the same length are paired item by item.",
-  "corpus": "18 table cases (8 of them invalid inputs that must be refused) over the component(s) Integer Division, Modulus, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the value cases of the table give the truncated quotient and the remainder with the sign of A, for every sign combination; c2 a divisor of 0 is refused with an error and no output (both components), and an unwired A is 0 and an unwired B is 1 while an input wired to nothing or not a finite number counts as 0",
+  "statement": "Integer Division, Modulus (Maths > Operators), modelled by the Dino Flow Integer Division and Modulus components: for whole numbers A and B the quotient is A divided by B truncated toward zero and the remainder is A minus quotient times B (so it takes the sign of A, -7 mod 2 = -1), both as whole numbers (whole numbers beyond plus or minus 2147483647 are outside this statement); a divisor of 0 is flagged and gives no output; an unwired A is 0 and, for Integer Division, an unwired B is 1 (for Modulus the value of an unwired B is not pinned, since a remainder by 1 and by -1 are both 0), an input wired to nothing, or not a finite number, counting as 0; two lists of the same length are paired item by item.",
+  "corpus": "18 table cases (8 of them invalid inputs that must be refused) over the component(s) Integer Division, Modulus, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the value cases of the table give the truncated quotient and the remainder with the sign of A, for every sign combination; c2 a divisor of 0 is refused with an error and no output (both components), and an unwired A is 0 and (Integer Division only) an unwired B is 1 while an input wired to nothing or not a finite number counts as 0",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "absolute 1e-12 (1e-15 on the known-value cases) on every compared number; kinds, branch paths, counts and texts exact"
   },
-  "rest": "equality with the reference application's Integer Division and Modulus components, the behaviour on inputs that are not whole numbers, and the palette position and nickname",
+  "rest": "equality with the reference application's Integer Division and Modulus components, the behaviour on inputs that are not whole numbers, whole numbers beyond plus or minus 2147483647 (the whole-number input is limited to the 32-bit range, so larger values are not pinned), the default value of an unwired B of Modulus (not observable), and the palette position and nickname",
   "clauses": [
    {
     "id": "c1",
@@ -50,7 +50,7 @@
    },
    {
     "id": "c2",
-    "text": "a divisor of 0 is refused with an error and no output (both components), and an unwired A is 0 and an unwired B is 1 while an input wired to nothing or not a finite number counts as 0"
+    "text": "a divisor of 0 is refused with an error and no output (both components), and an unwired A is 0 and (Integer Division only) an unwired B is 1 while an input wired to nothing or not a finite number counts as 0"
    }
   ],
   "ncases": 18,
@@ -300,13 +300,13 @@
   "nodes": [
    "Modulus"
   ],
-  "statement": "Modulus (Maths > Operators), modelled by the Dino Flow Modulus component: for whole numbers A and B the result is A minus B times the quotient truncated toward zero, as a whole number (beyond plus or minus 2147483647 outside this statement), so it takes the sign of A (-7 mod 2 = -1, 7 mod -2 = 1); B = 0 is flagged and gives no output; an unwired A is 0 and an unwired B is 1, an input wired to nothing, or not a finite number, counting as 0; two lists of the same length are paired item by item.",
-  "corpus": "9 table cases (4 of them invalid inputs that must be refused) over the component(s) Modulus, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the value cases of the table give the remainder with the sign of A, for every sign combination; c2 a divisor of 0 is refused with an error and no output, and an unwired A is 0 and an unwired B is 1 while an input wired to nothing or not a finite number counts as 0",
+  "statement": "Modulus (Maths > Operators), modelled by the Dino Flow Modulus component: for whole numbers A and B the result is A minus B times the quotient truncated toward zero, as a whole number (beyond plus or minus 2147483647 outside this statement), so it takes the sign of A (-7 mod 2 = -1, 7 mod -2 = 1); B = 0 is flagged and gives no output; an unwired A is 0 (the value of an unwired B is not pinned, since a remainder by 1 and by -1 are both 0), an input wired to nothing, or not a finite number, counting as 0; two lists of the same length are paired item by item.",
+  "corpus": "9 table cases (4 of them invalid inputs that must be refused) over the component(s) Modulus, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the value cases of the table give the remainder with the sign of A, for every sign combination; c2 a divisor of 0 is refused with an error and no output, and an unwired A is 0 while an input wired to nothing or not a finite number counts as 0 (an unwired B gives remainder 0, which does not pin its default)",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "absolute 1e-12 (1e-15 on the known-value cases) on every compared number; kinds, branch paths, counts and texts exact"
   },
-  "rest": "equality with the reference application's Modulus component, the behaviour on inputs that are not whole numbers, and the palette position and nickname",
+  "rest": "equality with the reference application's Modulus component, the behaviour on inputs that are not whole numbers, whole numbers beyond plus or minus 2147483647 (the whole-number input is limited to the 32-bit range, so larger values are not pinned), the default value of an unwired B of Modulus (not observable), and the palette position and nickname",
   "clauses": [
    {
     "id": "c1",
@@ -314,7 +314,7 @@
    },
    {
     "id": "c2",
-    "text": "a divisor of 0 is refused with an error and no output, and an unwired A is 0 and an unwired B is 1 while an input wired to nothing or not a finite number counts as 0"
+    "text": "a divisor of 0 is refused with an error and no output, and an unwired A is 0 while an input wired to nothing or not a finite number counts as 0 (an unwired B gives remainder 0, which does not pin its default)"
    }
   ],
   "ncases": 9,
@@ -636,24 +636,24 @@
   "nodes": [
    "Sort List"
   ],
-  "statement": "Sort List (Sets > List), modelled by the Dino Flow Sort List component: the Keys come out ordered from smallest to largest, equal keys keeping their input order, and Sorted Values holds the value that sat at each key's position, items of any kind (a Values list shorter than Keys gives a shorter list, extra values are ignored, no Values gives none); a key that is not a number is flagged and gives no output.",
-  "corpus": "13 table cases (1 of them invalid inputs that must be refused) over the component(s) Sort List, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the value cases of the table give the keys in ascending order, ties stable, with the values carried along; c2 missing, short and long Values lists, one key, nearly equal keys, infinities and a not-a-number key (refused) give the stated results",
+  "statement": "Sort List (Sets > List), modelled by the Dino Flow Sort List component: the Keys come out ordered from smallest to largest, equal keys keeping their input order, and Sorted Values holds the value that sat at each key's position, items of any kind (a Values list shorter than Keys gives a shorter list, extra values are ignored, no Values gives none); a key that is not a number (text that does not start with a number, or not-a-number) is flagged and gives no output.",
+  "corpus": "16 table cases (2 of them invalid inputs that must be refused) over the component(s) Sort List, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the value cases of the table give the keys in ascending order, ties stable (also with 60 and 88 items in tied blocks), with the values carried along; c2 missing, short and long Values lists, one key, nearly equal keys, infinities, a not-a-number key and a text key that is not a number (both refused) give the stated results",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "absolute 1e-12 (1e-15 on the known-value cases) on every compared number; kinds, branch paths, counts and texts exact"
   },
-  "rest": "equality with the reference application's Sort List component, sorting of text or point keys, tree-aware sorting per branch, and the palette position and nickname",
+  "rest": "equality with the reference application's Sort List component, sorting of point keys, sorting of text keys that read as numbers, tree-aware sorting per branch, and the palette position and nickname",
   "clauses": [
    {
     "id": "c1",
-    "text": "the value cases of the table give the keys in ascending order, ties stable, with the values carried along"
+    "text": "the value cases of the table give the keys in ascending order, ties stable (also with 60 and 88 items in tied blocks), with the values carried along"
    },
    {
     "id": "c2",
-    "text": "missing, short and long Values lists, one key, nearly equal keys, infinities and a not-a-number key (refused) give the stated results"
+    "text": "missing, short and long Values lists, one key, nearly equal keys, infinities, a not-a-number key and a text key that is not a number (both refused) give the stated results"
    }
   ],
-  "ncases": 13,
+  "ncases": 16,
   "split_id": "D8-GH-SPLITB-6123"
  },
  {
@@ -670,7 +670,7 @@
    "class": "TOLERANCE",
    "threshold": "absolute 1e-12 (1e-15 on the known-value cases) on every compared number; kinds, branch paths, counts and texts exact"
   },
-  "rest": "equality with the reference application's Cull Index component, tree-aware culling per branch, and the palette position and nickname",
+  "rest": "equality with the reference application's Cull Index component, tree-aware culling per branch, indices larger in size than two thousand million (an overflow guard of the index clamp, not pinned), and the palette position and nickname",
   "clauses": [
    {
     "id": "c1",
@@ -758,7 +758,7 @@
    "class": "TOLERANCE",
    "threshold": "absolute 1e-12 (1e-15 on the known-value cases) on every compared number; kinds, branch paths, counts and texts exact"
   },
-  "rest": "equality with the reference application's Replace Items component, tree-aware replacement per branch, and the palette position and nickname",
+  "rest": "equality with the reference application's Replace Items component, tree-aware replacement per branch, indices larger in size than two thousand million (an overflow guard of the index clamp, not pinned), and the palette position and nickname",
   "clauses": [
    {
     "id": "c1",
@@ -786,7 +786,7 @@
    "class": "TOLERANCE",
    "threshold": "absolute 1e-12 (1e-15 on the known-value cases) on every compared number; kinds, branch paths, counts and texts exact"
   },
-  "rest": "equality with the reference application's Insert Items component, tree-aware insertion per branch, and the palette position and nickname",
+  "rest": "equality with the reference application's Insert Items component, tree-aware insertion per branch, indices larger in size than two thousand million (an overflow guard of the index clamp, not pinned), and the palette position and nickname",
   "clauses": [
    {
     "id": "c1",
@@ -809,7 +809,7 @@
    "Amplitude"
   ],
   "statement": "Amplitude (Vector > Vector), modelled by the Dino Flow Amplitude component: the result points the way the input vector points and has length Amplitude (a negative amplitude reverses it, 0 gives the zero vector), as a vector, item by item over lists of the same length; a vector no longer than 1e-12 has no direction and is flagged with no output; an unwired Vector, or one wired to nothing, is (0, 0, 1), an unwired Amplitude is 1 and an Amplitude wired to nothing is 0.",
-  "corpus": "16 table cases (3 of them invalid inputs that must be refused) over the component(s) Amplitude, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the value cases of the table give the vector in the input direction with the stated length, signs and lists included; c2 a vector of length 2e-12 is scaled while one of exactly 1e-12, one of 5e-13 and the zero vector are refused with an error and no output, and the unwired defaults are (0, 0, 1) and 1 while an Amplitude wired to nothing is 0",
+  "corpus": "18 table cases (3 of them invalid inputs that must be refused) over the component(s) Amplitude, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the value cases of the table give the vector in the input direction with the stated length, signs and lists included; c2 vectors of length 2e-12, 1.5e-12 and 1.00000001e-12 are scaled while one of exactly 1e-12, one of 5e-13 and the zero vector are refused with an error and no output, and the unwired defaults are (0, 0, 1) and 1 while an Amplitude wired to nothing is 0",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "absolute 1e-12 (1e-15 on the known-value cases) on every compared number; kinds, branch paths, counts and texts exact"
@@ -822,10 +822,10 @@
    },
    {
     "id": "c2",
-    "text": "a vector of length 2e-12 is scaled while one of exactly 1e-12, one of 5e-13 and the zero vector are refused with an error and no output, and the unwired defaults are (0, 0, 1) and 1 while an Amplitude wired to nothing is 0"
+    "text": "vectors of length 2e-12, 1.5e-12 and 1.00000001e-12 are scaled while one of exactly 1e-12, one of 5e-13 and the zero vector are refused with an error and no output, and the unwired defaults are (0, 0, 1) and 1 while an Amplitude wired to nothing is 0"
    }
   ],
-  "ncases": 16,
+  "ncases": 18,
   "split_id": "D8-GH-SPLITB-6129"
  }
 ]

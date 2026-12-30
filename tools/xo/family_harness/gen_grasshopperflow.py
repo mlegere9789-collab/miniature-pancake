@@ -102,21 +102,21 @@ def gen_intdiv():
             fn = (lambda a, b: tdiv(a, b)) if node == "Integer Division" else (lambda a, b: a - tdiv(a, b) * b)
             bb = -1 if node == "Integer Division" else 3
             case(key, "%s with A unwired takes A = 0" % node, 2, node, {1: L([I(bb)])}, {0: L([I(fn(0, bb))])})
-            case(key, "%s with B unwired takes B = 1" % node, 2, node, {0: L([I(7)])}, {0: L([I(fn(7, 1))])})
+            case(key, ("%s with B unwired takes B = 1" if node == "Integer Division" else "%s with B unwired gives the remainder 0 (the default of B is not pinned: a remainder by 1 and by -1 are both 0)") % node, 2, node, {0: L([I(7)])}, {0: L([I(fn(7, 1))])})
             case(key, "%s with A wired to nothing counts A as 0" % node, 2, node, {0: [], 1: L([I(bb)])}, {0: L([I(fn(0, bb))])})
             refuse(key, "%s with B wired to nothing counts B as 0 and is refused" % node, node, {0: L([I(7)]), 1: []})
             case(key, "%s with an infinite A counts A as 0" % node, 2, node, {0: L([N(INF)]), 1: L([I(bb)])}, {0: L([I(fn(0, bb))])})
             refuse(key, "%s with a not-a-number B counts B as 0 and is refused" % node, node, {0: L([I(7)]), 1: L([N(NAN)])})
         if key == "M0015":
             row(key, rid, nm, nodes,
-                "Integer Division, Modulus (Maths > Operators), modelled by the Dino Flow Integer Division and Modulus components: for whole numbers A and B the quotient is A divided by B truncated toward zero and the remainder is A minus quotient times B (so it takes the sign of A, -7 mod 2 = -1), both as whole numbers (whole numbers beyond plus or minus 2147483647 are outside this statement); a divisor of 0 is flagged and gives no output; an unwired A is 0 and an unwired B is 1, an input wired to nothing, or not a finite number, counting as 0; two lists of the same length are paired item by item.",
-                "equality with the reference application's Integer Division and Modulus components, the behaviour on inputs that are not whole numbers, and the palette position and nickname",
-                {1: "the value cases of the table give the truncated quotient and the remainder with the sign of A, for every sign combination", 2: "a divisor of 0 is refused with an error and no output (both components), and an unwired A is 0 and an unwired B is 1 while an input wired to nothing or not a finite number counts as 0"})
+                "Integer Division, Modulus (Maths > Operators), modelled by the Dino Flow Integer Division and Modulus components: for whole numbers A and B the quotient is A divided by B truncated toward zero and the remainder is A minus quotient times B (so it takes the sign of A, -7 mod 2 = -1), both as whole numbers (whole numbers beyond plus or minus 2147483647 are outside this statement); a divisor of 0 is flagged and gives no output; an unwired A is 0 and, for Integer Division, an unwired B is 1 (for Modulus the value of an unwired B is not pinned, since a remainder by 1 and by -1 are both 0), an input wired to nothing, or not a finite number, counting as 0; two lists of the same length are paired item by item.",
+                "equality with the reference application's Integer Division and Modulus components, the behaviour on inputs that are not whole numbers, whole numbers beyond plus or minus 2147483647 (the whole-number input is limited to the 32-bit range, so larger values are not pinned), the default value of an unwired B of Modulus (not observable), and the palette position and nickname",
+                {1: "the value cases of the table give the truncated quotient and the remainder with the sign of A, for every sign combination", 2: "a divisor of 0 is refused with an error and no output (both components), and an unwired A is 0 and (Integer Division only) an unwired B is 1 while an input wired to nothing or not a finite number counts as 0"})
         else:
             row(key, rid, nm, nodes,
-                "Modulus (Maths > Operators), modelled by the Dino Flow Modulus component: for whole numbers A and B the result is A minus B times the quotient truncated toward zero, as a whole number (beyond plus or minus 2147483647 outside this statement), so it takes the sign of A (-7 mod 2 = -1, 7 mod -2 = 1); B = 0 is flagged and gives no output; an unwired A is 0 and an unwired B is 1, an input wired to nothing, or not a finite number, counting as 0; two lists of the same length are paired item by item.",
-                "equality with the reference application's Modulus component, the behaviour on inputs that are not whole numbers, and the palette position and nickname",
-                {1: "the value cases of the table give the remainder with the sign of A, for every sign combination", 2: "a divisor of 0 is refused with an error and no output, and an unwired A is 0 and an unwired B is 1 while an input wired to nothing or not a finite number counts as 0"})
+                "Modulus (Maths > Operators), modelled by the Dino Flow Modulus component: for whole numbers A and B the result is A minus B times the quotient truncated toward zero, as a whole number (beyond plus or minus 2147483647 outside this statement), so it takes the sign of A (-7 mod 2 = -1, 7 mod -2 = 1); B = 0 is flagged and gives no output; an unwired A is 0 (the value of an unwired B is not pinned, since a remainder by 1 and by -1 are both 0), an input wired to nothing, or not a finite number, counting as 0; two lists of the same length are paired item by item.",
+                "equality with the reference application's Modulus component, the behaviour on inputs that are not whole numbers, whole numbers beyond plus or minus 2147483647 (the whole-number input is limited to the 32-bit range, so larger values are not pinned), the default value of an unwired B of Modulus (not observable), and the palette position and nickname",
+                {1: "the value cases of the table give the remainder with the sign of A, for every sign combination", 2: "a divisor of 0 is refused with an error and no output, and an unwired A is 0 while an input wired to nothing or not a finite number counts as 0 (an unwired B gives remainder 0, which does not pin its default)"})
 
 
 def gen_roots():
@@ -340,7 +340,7 @@ def gen_cull_index():
     add("a single-item list with wrap off and index 0", [N(7)], [0], False, 2)
     row(k, "D8-GH-SETS-0008", "Cull Index", ("Cull Index",),
         "Cull Index (Sets > List), modelled by the Dino Flow Cull Index component: the items at the listed indices are removed and the others keep their order and kind; with Wrap off an index below 0 or at least the list length is ignored, with Wrap on it wraps modulo the length (-1 is the last item); Wrap is off when unwired or given no value; an index that is not a finite number is skipped; a repeated index removes the item once. Indices larger in size than two thousand million are outside this statement.",
-        "equality with the reference application's Cull Index component, tree-aware culling per branch, and the palette position and nickname",
+        "equality with the reference application's Cull Index component, tree-aware culling per branch, indices larger in size than two thousand million (an overflow guard of the index clamp, not pinned), and the palette position and nickname",
         {1: "indices inside the list remove exactly those items, whatever their order or repetition, and items of any kind are carried through", 2: "with Wrap off (the unwired default, also when given no value) indices outside the list are ignored, with Wrap on they wrap modulo the length (including empty and one-item lists), and an index that is not a finite number is skipped"})
 
 
@@ -423,7 +423,7 @@ def gen_replace():
     add("an empty list stays empty", [], [T("a")], [0], True, 2)
     row(k, "D8-GH-SETS-0013", "Replace Items", ("Replace Items",),
         "Replace Items (Sets > List), modelled by the Dino Flow Replace Items component: the k-th Indices entry names the position that takes the k-th Item (a shorter Item list repeats its last item, extra items are unused); a repeated index keeps the later item; with Wrap off (the unwired default, also when given no value) an index outside the list is skipped (its item is still counted), with Wrap on it wraps modulo the length; an index that is not a finite number is skipped and counted likewise; no items or no indices leaves the list unchanged. Indices larger in size than two thousand million are outside this statement.",
-        "equality with the reference application's Replace Items component, tree-aware replacement per branch, and the palette position and nickname",
+        "equality with the reference application's Replace Items component, tree-aware replacement per branch, indices larger in size than two thousand million (an overflow guard of the index clamp, not pinned), and the palette position and nickname",
         {1: "the value cases of the table replace exactly the named positions by the matching items (last item repeated for short Item lists)", 2: "out-of-range, wrapping and non-finite indices, the unwired or empty Wrap, empty item or index lists and an empty list give the stated results"})
 
 
@@ -473,7 +473,7 @@ def gen_insert():
     add("no indices inserts nothing", base, [T("a")], [], False, 2)
     row(k, "D8-GH-SETS-0014", "Insert Items", ("Insert Items",),
         "Insert Items (Sets > List), modelled by the Dino Flow Insert Items component: the k-th Item goes directly in front of the original item at the k-th index (an index equal to the length appends; a shorter Item list repeats its last item; items sharing an index keep their order); with Wrap off (the unwired default, also when given no value) an index is limited to 0 .. length, with Wrap on it wraps modulo length + 1; an index that is not a finite number is skipped and counted; no items or no indices leaves the list unchanged. Indices larger in size than two thousand million are outside this statement.",
-        "equality with the reference application's Insert Items component, tree-aware insertion per branch, and the palette position and nickname",
+        "equality with the reference application's Insert Items component, tree-aware insertion per branch, indices larger in size than two thousand million (an overflow guard of the index clamp, not pinned), and the palette position and nickname",
         {1: "the value cases of the table insert every item in front of the stated original item, in the stated order", 2: "limited, wrapping and non-finite indices, the unwired or empty Wrap, the empty list and empty item or index lists give the stated results"})
 
 
@@ -501,10 +501,15 @@ def gen_sort():
     add("keys that differ by 1e-12 are ordered", [1.000000000001, 1.0], [T("a"), T("b")], 2)
     case(k, "a not-a-number key is refused", 2, "Sort List", {0: L([N(1), N(NAN), N(2)]), 1: L([T("a"), T("b"), T("c")])}, {}, refuse=True)
     case(k, "infinite keys are ordered at the ends", 2, "Sort List", {0: L([N(INF), N(0), N(-INF)]), 1: L([T("a"), T("b"), T("c")])}, {0: L([N(-INF), N(0), N(INF)]), 1: L([T("c"), T("b"), T("a")])})
+    blocks = [(b * 7) % 11 for b in range(11)]   # 11 distinct key values, each repeated 8 times in rotating order
+    tk = [blocks[i % 11] for i in range(88)]
+    add("88 keys in 11 tied blocks keep input order inside every tie", tk, [T("v%d" % i) for i in range(88)], 1)
+    add("60 equal keys keep their input order", [3] * 60, [T("w%d" % i) for i in range(60)], 1)
+    case(k, "a text key that is not a number is refused", 2, "Sort List", {0: L([N(1), T("abc"), N(2)]), 1: L([T("a"), T("b"), T("c")])}, {}, refuse=True)
     row(k, "D8-GH-SETS-0006", "Sort List", ("Sort List",),
-        "Sort List (Sets > List), modelled by the Dino Flow Sort List component: the Keys come out ordered from smallest to largest, equal keys keeping their input order, and Sorted Values holds the value that sat at each key's position, items of any kind (a Values list shorter than Keys gives a shorter list, extra values are ignored, no Values gives none); a key that is not a number is flagged and gives no output.",
-        "equality with the reference application's Sort List component, sorting of text or point keys, tree-aware sorting per branch, and the palette position and nickname",
-        {1: "the value cases of the table give the keys in ascending order, ties stable, with the values carried along", 2: "missing, short and long Values lists, one key, nearly equal keys, infinities and a not-a-number key (refused) give the stated results"})
+        "Sort List (Sets > List), modelled by the Dino Flow Sort List component: the Keys come out ordered from smallest to largest, equal keys keeping their input order, and Sorted Values holds the value that sat at each key's position, items of any kind (a Values list shorter than Keys gives a shorter list, extra values are ignored, no Values gives none); a key that is not a number (text that does not start with a number, or not-a-number) is flagged and gives no output.",
+        "equality with the reference application's Sort List component, sorting of point keys, sorting of text keys that read as numbers, tree-aware sorting per branch, and the palette position and nickname",
+        {1: "the value cases of the table give the keys in ascending order, ties stable (also with 60 and 88 items in tied blocks), with the values carried along", 2: "missing, short and long Values lists, one key, nearly equal keys, infinities, a not-a-number key and a text key that is not a number (both refused) give the stated results"})
 
 
 def gen_amplitude():
@@ -527,13 +532,15 @@ def gen_amplitude():
     case(k, "a Vector wired to nothing counts as (0, 0, 1)", 2, "Amplitude", {0: [], 1: L([N(2)])}, {0: L([V(0, 0, 2)])})
     case(k, "an Amplitude wired to nothing counts as 0 and gives the zero vector", 2, "Amplitude", {0: L([V(3, 4, 0)]), 1: []}, {0: L([V(0, 0, 0)])})
     add("a vector of length 2e-12 is accepted", (2e-12, 0, 0), 1, 2)
+    add("a vector of length 1.00000001e-12 (just above the threshold) is accepted", (1.00000001e-12, 0, 0), 1, 2)
+    add("a vector of length 1.5e-12 is accepted", (1.5e-12, 0, 0), 1, 2)
     refuse(k, "a vector of length exactly 1e-12 is treated as zero and refused", "Amplitude", {0: L([V(1e-12, 0, 0)]), 1: L([N(1)])})
     refuse(k, "a vector of length 5e-13 is treated as zero and refused", "Amplitude", {0: L([V(5e-13, 0, 0)]), 1: L([N(1)])})
     refuse(k, "the zero vector is refused", "Amplitude", {0: L([V(0, 0, 0)]), 1: L([N(1)])})
     row(k, "D8-GH-VECTOR-0005", "Amplitude", ("Amplitude",),
         "Amplitude (Vector > Vector), modelled by the Dino Flow Amplitude component: the result points the way the input vector points and has length Amplitude (a negative amplitude reverses it, 0 gives the zero vector), as a vector, item by item over lists of the same length; a vector no longer than 1e-12 has no direction and is flagged with no output; an unwired Vector, or one wired to nothing, is (0, 0, 1), an unwired Amplitude is 1 and an Amplitude wired to nothing is 0.",
         "equality with the reference application's Amplitude component, the exact length below which a vector counts as zero there, and the palette position and nickname",
-        {1: "the value cases of the table give the vector in the input direction with the stated length, signs and lists included", 2: "a vector of length 2e-12 is scaled while one of exactly 1e-12, one of 5e-13 and the zero vector are refused with an error and no output, and the unwired defaults are (0, 0, 1) and 1 while an Amplitude wired to nothing is 0"})
+        {1: "the value cases of the table give the vector in the input direction with the stated length, signs and lists included", 2: "vectors of length 2e-12, 1.5e-12 and 1.00000001e-12 are scaled while one of exactly 1e-12, one of 5e-13 and the zero vector are refused with an error and no output, and the unwired defaults are (0, 0, 1) and 1 while an Amplitude wired to nothing is 0"})
 
 
 # ================================================================================================ output

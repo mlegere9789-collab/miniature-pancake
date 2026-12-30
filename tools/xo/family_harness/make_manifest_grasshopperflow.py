@@ -84,6 +84,7 @@ def helper_ranges():
 ENGINE = {"FlowGraph.cpp": {"EvalContext::Out and OutList (without the list flag lines 30-31)": [[24, 29], [32, 33]], "Registry::Add and Registry::Find": [[42, 49]],
                             "Graph::Add (without the id, type name and position lines 68, 69, 71)": [[64, 67], [70, 70], [72, 77]]},
           "FlowData.cpp": {"Value::AsNumber (numeric kinds) and Value::AsBool (numeric part)": [[127, 129], [137, 139], [141, 141], [148, 152]]},
+          "FlowData.h": {"Value factories Number, Integer, Boolean and Vector (the kind of every output)": [[67, 69], [72, 72]]},
           "FlowGraph.h": {"EvalContext::In, List, Num, Int, Bool and Vec": [[59, 60], [62, 62], [70, 76], [79, 79]]}}
 H = helper_ranges()
 lines = []
