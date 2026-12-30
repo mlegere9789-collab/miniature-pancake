@@ -159,7 +159,7 @@ def flat(xs, depth):
 
 def numbers(xs):
     for i, x in enumerate(xs):
-        if kind(x) != "number":
+        if kind(x) != "number" or not math.isfinite(x):
             R("item %d is not a number" % i)
     return xs
 
@@ -216,7 +216,7 @@ def srt(xs):
     if not xs:
         return []
     ks = {kind(x) for x in xs}
-    if len(ks) != 1 or ks.pop() not in ("number", "string"):
+    if len(ks) != 1 or ks.pop() not in ("number", "string") or any(isinstance(x, float) and not math.isfinite(x) for x in xs):
         R("the items must all be numbers or all be strings")
     return sorted(xs, key=(lambda x: x.encode("utf-8")) if isinstance(xs[0], str) else (lambda x: x))
 
@@ -407,10 +407,10 @@ ORACLE = {
 def run(node, args):
     """the oracle of a node: type and arity checks from the spec table, then the closed form. Raises Refuse(message without the node prefix)."""
     ports, var, _ = SPEC[node]
-    if (len(args) + 1 < len(ports)) if var else (len(args) != len(ports)):
-        raise Refuse("expects %s%d inputs, got %d" % ("at least " if var else "", len(ports) - 1 if var else len(ports), len(args)))
+    if not var and len(args) != len(ports):
+        raise Refuse("expects %d inputs, got %d" % (len(ports), len(args)))
     for i, a in enumerate(args):
-        name, t = ports[min(i, len(ports) - 1)]
+        name, t = ports[0] if var else ports[i]
         if not accepts(t, a):
             raise Refuse("input '%s' expects %s" % (name, t))
     return ORACLE[node](*args)
@@ -441,7 +441,9 @@ def nest(vals, dims):
 
 def laced(node, args, mode):
     ports, var, _ = SPEC[node]
-    pos = [i for i, a in enumerate(args) if isinstance(a, list) and ports[min(i, len(ports) - 1)][1] not in ("list", "any")]
+    if not var and len(args) != len(ports):
+        return run(node, args)
+    pos = [i for i, a in enumerate(args) if isinstance(a, list) and (ports[0] if var else ports[i])[1] not in ("list", "any")]
     if not pos:
         return run(node, args)
     lens = [len(args[i]) for i in pos]
@@ -514,6 +516,9 @@ def standard(key, node, sample, clause_domain="c4"):
         add_err(key, node, bad, "c3", "%s input %s is not %s" % (node, name, t))
         if t == "int":
             bad = list(sample)
+            bad[i] = 1000000000000002.0
+            add_err(key, node, bad, "c3", "%s input %s is above 1e15" % (node, name))
+            bad = list(sample)
             bad[i] = 1.5
             add_err(key, node, bad, "c3", "%s input %s has a fraction" % (node, name))
         if t in ("number", "int"):
@@ -579,9 +584,9 @@ node("1400", "List.Insert", [[1], 1, 0], "gives the list with the item inserted 
 node("1402", "List.Join", [[[1]]], "concatenates the lists held in the input list into one list, one level only",
      [[[[1], [2, 3], []]], [[]], [[[[1]], [2]]], [[[1, 2]]], [[[], []]]], "an item that is not a list", [[[[1], 2]], [[None]], [[[1], [2], "x"]]])
 node("1405", "List.MaximumItem", [[1]], "gives the largest of a list of numbers; an empty list or an item that is not a number is refused",
-     [[[3, 9, 2]], [[-5, -2]], [[4]], [[1.5, 1.25]], [[2, 2]], [[9, 3, 2]], [[2, 3, 9]]], "an empty list, an item that is not a number", [[[]], [[1, "a"]], [[True]], [[1, [2]]]])
+     [[[3, 9, 2]], [[-5, -2]], [[4]], [[1.5, 1.25]], [[2, 2]], [[9, 3, 2]], [[2, 3, 9]], [[1e300, 1e299]]], "an empty list, an item that is not a finite number", [[[]], [[1, "a"]], [[True]], [[1, [2]]], [[1, NAN]], [[INF]]])
 node("1406", "List.MinimumItem", [[1]], "gives the smallest of a list of numbers; an empty list or an item that is not a number is refused",
-     [[[3, 9, 2]], [[-5, -2]], [[4]], [[1.5, 1.25]], [[2, 2]], [[2, 3, 9]], [[9, 3, 2]]], "an empty list, an item that is not a number", [[[]], [[1, "a"]], [[True]], [[1, [2]]]])
+     [[[3, 9, 2]], [[-5, -2]], [[4]], [[1.5, 1.25]], [[2, 2]], [[2, 3, 9]], [[9, 3, 2]], [[-1e300, -1e299]]], "an empty list, an item that is not a finite number", [[[]], [[1, "a"]], [[True]], [[1, [2]]], [[1, NAN]], [[-INF]]])
 node("1410", "List.RemoveItemAtIndex", [[1], [0]], "gives the list without the items at the listed indices (repeats are harmless, order is kept)",
      [[["a", "b", "c", "d"], [1, 3]], [[1, 2, 3], []], [[1, 2, 3], [0, 0]], [[1, 2, 3], [2, 1, 0]], [[1, 2], [1]], [[1, 2], [0]]], "an index that is not a whole number from 0 to length - 1",
      [[[1, 2], [2]], [[1, 2], [-1]], [[1, 2], [1.5]], [[1, 2], ["a"]], [[], [0]]])
@@ -596,13 +601,16 @@ node("1419", "List.ShiftIndices", [[1], 1], "moves every item amount places towa
      [[[1, 2, 3, 4], 1], [[1, 2, 3, 4], -1], [[1, 2, 3, 4], 4], [[1, 2, 3, 4], 5], [[1, 2, 3, 4], -5], [[1, 2, 3, 4], 0], [[], 3], [[1], 7], [[1, 2, 3, 4], 2], [[1, 2, 3, 4], -2]])
 node("1420", "List.Sort", [[1]], "gives the items in ascending order: numbers by value, strings by their UTF-8 bytes (capitals before lower case), equal items keeping their order; mixed kinds are refused",
      [[[3, 1, 2]], [[2, -1, 2, 0.5]], [["b", "a", "B"]], [["b", "ab", "a", ""]], [[]], [[1]], [["é", "z"]]], "items that are not all numbers or all strings",
-     [[[1, "a"]], [[True, False]], [[[1]]], [[None]]])
+     [[[1, "a"]], [[True, False]], [[[1]]], [[None]], [[1, NAN]], [[INF]], [["a", 1]]])
 node("1427", "List.UniqueItems", [[1]], "gives the items without repeats (structural equality), each kept at its first appearance",
      [[[1, 2, 1, 3, 2]], [[]], [[[1], [1], [2]]], [[1, "1", True, 1]], [[None, None]], [[1]], [[{"a": 1}, {"a": 1}]]])
 LST = list(range(10))
 node("1429", "List.Slice", [[1], 0, 1, 1], "gives the items from start up to but not including end, taking every step-th one; a negative start or end counts from the end and both are clamped to the list; start at or past end gives an empty list",
-     [[LST, 2, 5, 1], [LST, 0, 10, 3], [LST, -3, 10, 1], [LST, 0, -2, 1], [LST, 5, 2, 1], [LST, -20, 3, 1], [LST, 2, 100, 4], [LST, 0, 10, 1], [[], 0, 1, 1], [LST, 3, 3, 1], [LST, 9, 10, 5]],
+     [[LST, 2, 5, 1], [LST, 0, 10, 3], [LST, -3, 10, 1], [LST, 0, -2, 1], [LST, 5, 2, 1], [LST, -20, 3, 1], [LST, 2, 100, 4], [LST, 0, 10, 1], [[], 0, 1, 1], [LST, 3, 3, 1], [LST, 9, 10, 5], [LST, 0, 0, 1], [LST, 0, -10, 1], [LST, 0, -11, 1], [LST, -10, 3, 1], [LST, -11, 3, 1]],
      "a step below 1", [[LST, 0, 1, 0], [LST, 0, 1, -1]])
+
+add_ok("List.DropItems", "List.DropItems", [[1, 2, 3], 1e15], "c2", "amount 1e15 is a whole number")
+add_ok("List.DropItems", "List.DropItems", [[1, 2, 3], -1e15], "c2", "amount -1e15 is a whole number")
 
 # ---- math nodes
 node("1438", "Math.Acos", [0.5], "gives the angle in degrees, from 0 to 180, whose cosine is the input, which must be from -1 to 1",
@@ -614,7 +622,7 @@ node("1440", "Math.Atan", [1], "gives the angle in degrees, strictly between -90
 node("1441", "Math.Atan2", [1, 1], "gives the direction in degrees, from -180 to 180, of the point (x, y) seen from the origin, measured from the positive x axis (0 for a point on it, 180 for the negative axis, 0 for the origin)",
      [[1, 1], [1, -1], [-1, -1], [-1, 1], [0, 1], [0, -1], [1, 0], [-1, 0], [0, 0], [0, -0.0], [3, 4], [-4, -3]])
 node("1442", "Math.Average", [[1]], "gives the sum of the numbers divided by their count; an empty list or an item that is not a number is refused",
-     [[[1, 2, 3, 4]], [[5]], [[-1, 1]], [[0.1, 0.2, 0.3]], [[10, 20]], [[-2.5, -3.5]]], "an empty list, an item that is not a number", [[[]], [[1, "a"]], [[True]], [[None, 1]]])
+     [[[1, 2, 3, 4]], [[5]], [[-1, 1]], [[0.1, 0.2, 0.3]], [[10, 20]], [[-2.5, -3.5]]], "an empty list, an item that is not a number", [[[]], [[1, "a"]], [[True]], [[None, 1]], [[1, INF]]])
 node("1443", "Math.Ceiling", [1.5], "gives the smallest whole number not below the input", [[1.2], [-1.2], [3], [-0.5], [2.0000001], [0.0], [-2.9999999], [123456.5]])
 node("1448", "Math.Floor", [1.5], "gives the largest whole number not above the input", [[1.8], [-1.2], [-3], [0.9999999], [0.0], [-0.0000001], [2.5], [-2.5]])
 node("1446", "Math.Exp", [1], "gives e raised to the input; a result too large to be a finite number is refused",
@@ -680,6 +688,10 @@ for sfx, mode, key, camel, defn in LACING:
     add_ok(key, "String.Concat", [], "c4", "no input is not laced", mode=MODES[mode])
     add_err(key, "Math.Atan2", [[1, "x"], [1, 2]], "c5", "an item of the wrong type refuses the call", mode=MODES[mode])
     add_err(key, "Math.Atan2", [[1, 2], "q"], "c5", "a wrong scalar refuses the call", mode=MODES[mode])
+    CASES.append(dict(key=key, clause="c5", label="an unknown node is refused laced", kind="err", node="No.Such", args="[[1, 2]]", expect="No.Such: no such node", tol=0.0, mode=MODES[mode]))
+    CASES.append(dict(key=key, clause="c5", label="an unknown node is refused", kind="err", node="No.Such", args="[[1, 2]]", expect="No.Such: no such node", tol=0.0, mode=-1))
+    add_err(key, "Math.Atan2", [[1, 2]], "c5", "a laced call with one input too few", mode=MODES[mode])
+    add_err(key, "Math.Atan2", [[1, 2], [3, 4], [5]], "c5", "a laced call with one input too many", mode=MODES[mode])
 LAC_DEFS = {k: (s, c, d) for s, m, k, c, d in LACING}
 
 # ---------------------------------------------------------------------------------------------------------------- emit
@@ -707,7 +719,7 @@ def row_table():
               "c2": "index tuples for lists of different lengths (including 1, 0 and three or four lists): " + defn + "; an empty list gives no tuples",
               "c3": "applied to Math.Atan2 and String.Concat with list inputs, scalars repeating: the results equal the node applied tuple by tuple (nested once per laced list for the cross product)",
               "c4": "an input whose declared type is a list or any is not laced, and a call with nothing to lace is just the node call",
-              "c5": "an item of the wrong type inside a laced list refuses the whole call with the node's own message"}
+              "c5": "an item of the wrong type inside a laced list, a wrong count of inputs or an unknown node refuses the whole call with the node's own message"}
         rows.append(dict(id=P + sfx, key=key, node=key, test="FamCensusThirtyTwoLacing" + cm, statement_core=defn, clauses=[(c, ct[c]) for c in sorted({c["clause"] for c in CASES if c["key"] == key})], rest=None, kind="lacing", mode=mode))
     return rows
 

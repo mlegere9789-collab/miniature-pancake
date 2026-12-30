@@ -18,6 +18,13 @@ namespace fam_censusthirtytwo {
 
 namespace cn = dino8::kernel::corenodes;
 
+// the reader fills the fields itself: the expected values must not pass through the constructors of the code under test
+inline cn::Value Plain(cn::Kind k) {
+  cn::Value v;
+  v.kind = k;
+  return v;
+}
+
 struct Reader {
   const std::string& s;
   std::size_t i = 0;
@@ -76,22 +83,22 @@ struct Reader {
     Space();
     if (i >= s.size()) {
       bad = true;
-      return cn::MakeNull();
+      return Plain(cn::Kind::Null);
     }
-    if (Word("null")) return cn::MakeNull();
-    if (Word("true")) return cn::MakeBool(true);
-    if (Word("false")) return cn::MakeBool(false);
-    if (Word("NaN")) return cn::MakeNumber(std::nan(""));
-    if (Word("Infinity")) return cn::MakeNumber(HUGE_VAL);
-    if (Word("-Infinity")) return cn::MakeNumber(-HUGE_VAL);
-    if (s[i] == '"') return cn::MakeString(Str());
+    if (Word("null")) return Plain(cn::Kind::Null);
+    if (Word("true")) { cn::Value v = Plain(cn::Kind::Bool); v.flag = true; return v; }
+    if (Word("false")) return Plain(cn::Kind::Bool);
+    if (Word("NaN")) { cn::Value v = Plain(cn::Kind::Number); v.number = std::nan(""); return v; }
+    if (Word("Infinity")) { cn::Value v = Plain(cn::Kind::Number); v.number = HUGE_VAL; return v; }
+    if (Word("-Infinity")) { cn::Value v = Plain(cn::Kind::Number); v.number = -HUGE_VAL; return v; }
+    if (s[i] == '"') { cn::Value v = Plain(cn::Kind::String); v.text = Str(); return v; }
     if (s[i] == '[') {
       ++i;
       std::vector<cn::Value> items;
       Space();
       if (i < s.size() && s[i] == ']') {
         ++i;
-        return cn::MakeList(items);
+        { cn::Value v = Plain(cn::Kind::List); v.items = items; return v; }
       }
       while (!bad) {
         items.push_back(Val());
@@ -106,7 +113,7 @@ struct Reader {
         }
         bad = true;
       }
-      return cn::MakeList(items);
+      { cn::Value v = Plain(cn::Kind::List); v.items = items; return v; }
     }
     if (s[i] == '{') {
       ++i;
@@ -115,7 +122,7 @@ struct Reader {
       Space();
       if (i < s.size() && s[i] == '}') {
         ++i;
-        return cn::MakeDictionary(keys, items);
+        { cn::Value v = Plain(cn::Kind::Dictionary); v.keys = keys; v.items = items; return v; }
       }
       while (!bad) {
         Space();
@@ -142,13 +149,15 @@ struct Reader {
         }
         bad = true;
       }
-      return cn::MakeDictionary(keys, items);
+      { cn::Value v = Plain(cn::Kind::Dictionary); v.keys = keys; v.items = items; return v; }
     }
     char* end = nullptr;
     const double d = std::strtod(s.c_str() + i, &end);
     if (end == s.c_str() + i) bad = true;
     i = static_cast<std::size_t>(end - s.c_str());
-    return cn::MakeNumber(d);
+    cn::Value v = Plain(cn::Kind::Number);
+    v.number = d;
+    return v;
   }
 };
 
@@ -216,14 +225,18 @@ inline void RunCase(const char* row, const Case& c) {
     std::vector<std::size_t> lens;
     for (const cn::Value& v : args.items) lens.push_back(static_cast<std::size_t>(v.number));
     const std::vector<std::vector<std::size_t>> got = cn::LaceTuples(ModeOf(c.mode), lens);
-    std::vector<cn::Value> rows;
+    cn::Value all = Plain(cn::Kind::List);
     for (const std::vector<std::size_t>& t : got) {
-      std::vector<cn::Value> one;
-      for (std::size_t x : t) one.push_back(cn::MakeNumber(static_cast<double>(x)));
-      rows.push_back(cn::MakeList(one));
+      cn::Value one = Plain(cn::Kind::List);
+      for (std::size_t x : t) {
+        cn::Value n = Plain(cn::Kind::Number);
+        n.number = static_cast<double>(x);
+        one.items.push_back(n);
+      }
+      all.items.push_back(one);
     }
     const cn::Value want = Parse(row, c.label, c.expect);
-    Ck(Near(cn::MakeList(rows), want, 0.0), row, label, "index tuples: got " + Show(cn::MakeList(rows)) + ", want " + c.expect);
+    Ck(Near(all, want, 0.0), row, label, "index tuples: got " + Show(all) + ", want " + c.expect);
     return;
   }
   const cn::Result r = c.mode < 0 ? cn::Evaluate(c.node, args.items) : cn::EvaluateLaced(c.node, args.items, ModeOf(c.mode));

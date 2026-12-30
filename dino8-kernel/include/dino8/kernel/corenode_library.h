@@ -46,7 +46,6 @@ inline Result Good(Value v) {
 
 inline Result Bad(const std::string& why) {
   Result r;
-  r.ok = false;
   r.message = why;
   return r;
 }
@@ -57,7 +56,6 @@ inline long long Whole(const Value& v) { return static_cast<long long>(v.number)
 
 inline bool TypeAccepts(const std::string& type, const Value& v) {
   if (type == "any") return true;
-  if (type == "bool") return v.kind == Kind::Bool;
   if (type == "number") return v.kind == Kind::Number && std::isfinite(v.number);
   if (type == "int") return v.kind == Kind::Number && IsWhole(v.number);
   if (type == "string") return v.kind == Kind::String;
@@ -71,11 +69,11 @@ inline Value Numbers(const std::vector<double>& xs) {
   return MakeList(out);
 }
 
-// first index whose item equals `item`, or -1
-inline long long Find(const std::vector<Value>& items, const Value& item) {
-  for (std::size_t i = 0; i < items.size(); ++i)
-    if (DeepEqual(items[i], item)) return static_cast<long long>(i);
-  return -1;
+// true when some item equals `item` structurally
+inline bool Has(const std::vector<Value>& items, const Value& item) {
+  for (const Value& x : items)
+    if (DeepEqual(x, item)) return true;
+  return false;
 }
 
 inline void Flatten(const std::vector<Value>& in, long long depth, std::vector<Value>& out) {
@@ -102,8 +100,7 @@ inline Result Shifted(const Args& a) {
   const std::vector<Value>& src = a[0].items;
   const long long n = static_cast<long long>(src.size());
   if (n == 0) return Good(MakeList({}));
-  long long k = Whole(a[1]) % n;
-  if (k < 0) k += n;
+  const long long k = (Whole(a[1]) % n + n) % n;
   std::vector<Value> out(src.size());
   for (long long i = 0; i < n; ++i) out[static_cast<std::size_t>((i + k) % n)] = src[static_cast<std::size_t>(i)];
   return Good(MakeList(out));
@@ -112,7 +109,7 @@ inline Result Shifted(const Args& a) {
 inline std::vector<Value> Unique(const std::vector<Value>& in) {
   std::vector<Value> out;
   for (const Value& v : in)
-    if (Find(out, v) < 0) out.push_back(v);
+    if (!Has(out, v)) out.push_back(v);
   return out;
 }
 
@@ -165,7 +162,7 @@ inline Result Extreme(const Args& a, bool largest) {
   const Result r = NumberList(a[0], xs);
   if (!r.ok) return r;
   double best = xs[0];
-  for (double x : xs) best = largest ? (x > best ? x : best) : (x < best ? x : best);
+  for (double x : xs) best = largest ? std::max(best, x) : std::min(best, x);
   return Good(MakeNumber(best));
 }
 
@@ -238,7 +235,7 @@ inline Result SetOp(const Args& a, int which) {  // 0 difference, 1 intersection
   }
   std::vector<Value> out;
   for (const Value& v : Unique(a[0].items))
-    if ((Find(a[1].items, v) >= 0) == (which == 1)) out.push_back(v);
+    if (Has(a[1].items, v) == (which == 1)) out.push_back(v);
   return Good(MakeList(out));
 }
 
@@ -295,7 +292,7 @@ inline const std::vector<Entry>& Entries() {
         return Good(MakeBool(any));
       }),
       E("List.Chop", {{"list", "list"}, {"lengths", "list"}}, false, "list", Chopped),
-      E("List.Contains", {{"list", "list"}, {"item", "any"}}, false, "bool", [](const Args& a) { return Good(MakeBool(Find(a[0].items, a[1]) >= 0)); }),
+      E("List.Contains", {{"list", "list"}, {"item", "any"}}, false, "bool", [](const Args& a) { return Good(MakeBool(Has(a[0].items, a[1]))); }),
       E("List.Count", {{"list", "list"}}, false, "int", [](const Args& a) { return Good(MakeNumber(static_cast<double>(a[0].items.size()))); }),
       E("List.DropItems", {{"list", "list"}, {"amount", "int"}}, false, "list", [](const Args& a) {
         const std::vector<Value>& v = a[0].items;
@@ -442,6 +439,9 @@ inline const NodeSpec* FindSpec(const std::string& name) {
   return nullptr;
 }
 
+// the port that input number i is checked against: a variadic node has one port, which every input uses
+inline const Port& PortFor(const NodeSpec& s, std::size_t i) { return s.variadic ? s.ports[0] : s.ports[i]; }
+
 // "Name(port:type,port:type...)->output" ("..." after the last port of a variadic node)
 inline std::string Describe(const NodeSpec& s) {
   std::string out = s.name + "(";
@@ -457,13 +457,10 @@ inline std::string Describe(const NodeSpec& s) {
 inline Result Evaluate(const std::string& node, const Args& args) {
   for (const detail::Entry& e : detail::Entries()) {
     if (e.spec.name != node) continue;
-    const std::vector<Port>& ports = e.spec.ports;
-    const bool arityOk = e.spec.variadic ? args.size() + 1 >= ports.size() : args.size() == ports.size();
-    if (!arityOk)
-      return detail::Bad(node + ": expects " + std::string(e.spec.variadic ? "at least " : "") + std::to_string(e.spec.variadic ? ports.size() - 1 : ports.size()) + " inputs, got " +
-                         std::to_string(args.size()));
+    if (!e.spec.variadic && args.size() != e.spec.ports.size())
+      return detail::Bad(node + ": expects " + std::to_string(e.spec.ports.size()) + " inputs, got " + std::to_string(args.size()));
     for (std::size_t i = 0; i < args.size(); ++i) {
-      const Port& p = ports[std::min(i, ports.size() - 1)];
+      const Port& p = PortFor(e.spec, i);
       if (!detail::TypeAccepts(p.type, args[i])) return detail::Bad(node + ": input '" + p.name + "' expects " + p.type);
     }
     Result r = e.fn(args);
@@ -485,28 +482,24 @@ inline std::vector<std::vector<std::size_t>> LaceTuples(Lacing mode, const std::
   for (std::size_t len : lengths)
     if (len == 0) return out;
   if (mode == Lacing::CrossProduct) {
-    std::vector<std::size_t> cur(k, 0);
-    while (true) {
-      out.push_back(cur);
-      std::size_t d = k;
-      while (d > 0) {
-        --d;
-        if (++cur[d] < lengths[d]) break;
-        cur[d] = 0;
-        if (d == 0) return out;
+    std::size_t total = 1;
+    for (std::size_t len : lengths) total *= len;
+    for (std::size_t n = 0; n < total; ++n) {
+      std::vector<std::size_t> t(k);
+      std::size_t rest = n;
+      for (std::size_t j = k; j-- > 0;) {
+        t[j] = rest % lengths[j];
+        rest /= lengths[j];
       }
-      if (k == 0) return out;
+      out.push_back(t);
     }
+    return out;
   }
-  std::size_t count = 0;
-  bool first = true;
-  for (std::size_t len : lengths) {
-    if (mode == Lacing::Auto && len == 1) continue;
-    if (first) count = len;
-    else count = mode == Lacing::Longest ? std::max(count, len) : std::min(count, len);
-    first = false;
-  }
-  if (first) count = 1;
+  std::vector<std::size_t> paired;
+  for (std::size_t len : lengths)
+    if (mode != Lacing::Auto || len != 1) paired.push_back(len);
+  std::size_t count = 1;
+  if (!paired.empty()) count = mode == Lacing::Longest ? *std::max_element(paired.begin(), paired.end()) : *std::min_element(paired.begin(), paired.end());
   for (std::size_t i = 0; i < count; ++i) {
     std::vector<std::size_t> t(k);
     for (std::size_t j = 0; j < k; ++j) t[j] = std::min(i, lengths[j] - 1);
@@ -520,10 +513,11 @@ inline std::vector<std::vector<std::size_t>> LaceTuples(Lacing mode, const std::
 inline Result EvaluateLaced(const std::string& node, const Args& args, Lacing mode) {
   const NodeSpec* spec = FindSpec(node);
   if (spec == nullptr) return detail::Bad(node + ": no such node");
+  if (!spec->variadic && args.size() != spec->ports.size()) return Evaluate(node, args);  // the count refusal
   std::vector<std::size_t> laced;
   std::vector<std::size_t> lengths;
-  for (std::size_t i = 0; i < args.size() && !spec->ports.empty(); ++i) {
-    const std::string& type = spec->ports[std::min(i, spec->ports.size() - 1)].type;
+  for (std::size_t i = 0; i < args.size(); ++i) {
+    const std::string& type = PortFor(*spec, i).type;
     if (args[i].kind == Kind::List && type != "list" && type != "any") {
       laced.push_back(i);
       lengths.push_back(args[i].items.size());
