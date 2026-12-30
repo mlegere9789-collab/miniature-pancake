@@ -1,0 +1,307 @@
+[
+ {
+  "id": "D8-AUTOCAD-DRAW-0009",
+  "split_id": "D8-AUTOCAD-SPLITB-8101",
+  "test": "extra::FamCensus28PolygonCentre",
+  "program": "autocad",
+  "op": "the regular polygon vertices of RegularPolygon (centre method)",
+  "statement": "A regular polygon made from a centre, a radius and a number of sides between 3 and 1024 has that many vertices, counter-clockwise from a first vertex set by a start angle; inscribed, the vertices lie at the radius from the centre (a hexagon of radius 10 has side 10); circumscribed, the radius is the distance from the centre to the sides (the apothem) and the vertices lie at radius / cos(180 / sides) from the centre, with a side touched in the start direction; fewer than 3 or more than 1024 sides, and a radius that is zero or negative, are refused.",
+  "corpus": "fam_census28_tests.cpp with data/fam_census28_data.h (gen_census28.py): 18 cases in 3 clause groups (c1 5, c2 4, c3 9); expected values from closed forms and exact arithmetic in Python",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "vertex coordinates, side, apothem and circumradius within 1e-9 (relative or absolute, whichever is larger); counts and refusals exact"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "inscribed: all vertices at the radius from the centre, equal sides 2 R sin(pi / n), the first vertex in the start direction, for 3 to 12 sides and several centres and start angles"
+   },
+   {
+    "id": "c2",
+    "text": "circumscribed: the distance from the centre to every side is the radius (apothem), the vertices lie at radius / cos(pi / n), the first side is touched at the start angle"
+   },
+   {
+    "id": "c3",
+    "text": "the limits: 3 and 1024 sides are accepted (inscribed and circumscribed), 2, 1025 and negative counts are refused, a zero or negative radius is refused, a tiny radius is accepted"
+   }
+  ],
+  "rest": "the Edge option (a polygon from the two end points of one side), the polygon as a closed polyline object with its options, and the prompts of the command",
+  "notes": "P2 census28 2026-12-30: test extra::FamCensus28PolygonCentre in dino8-kernel/tests/extra/fam_census28_tests.cpp, tables from tools/xo/family_harness/gen_census28.py (oracle: closed-form plane geometry and exact arithmetic written in Python); clauses c1, c2, c3 all asserted; narrowed to the regular polygon vertices of RegularPolygon (centre method), remainder in open row D8-AUTOCAD-SPLITB-8101"
+ },
+ {
+  "id": "D8-AUTOCAD-DRAW-0010",
+  "split_id": "D8-AUTOCAD-SPLITB-8102",
+  "test": "extra::FamCensus28Donut",
+  "program": "autocad",
+  "op": "the donut rings of MakeDonuts",
+  "statement": "A donut from an inside and an outside diameter is a closed polyline of two half-circle arcs (bulge 1) through the points left and right of the centre at the middle radius (inside + outside) / 4, drawn with the constant width (outside - inside) / 2, so that it covers the ring between the two diameters (area pi (OD^2 - ID^2) / 4); an inside diameter of 0 gives a filled disc of diameter OD; one ring is made at each centre, in the order given; an outside diameter that is not positive, a negative inside diameter, an inside diameter not smaller than the outside one, and no centre are refused.",
+  "corpus": "fam_census28_tests.cpp with data/fam_census28_data.h (gen_census28.py): 13 cases in 4 clause groups (c1 3, c2 2, c3 2, c4 6); expected values from closed forms and exact arithmetic in Python",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "vertex coordinates, widths, middle radius and area within 1e-9 (relative or absolute); counts, flags and refusals exact"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the ring: two vertices at the middle radius left and right of the centre, bulge 1 at both, equal widths (OD - ID) / 2, closed, and the covered area pi (OD^2 - ID^2) / 4"
+   },
+   {
+    "id": "c2",
+    "text": "an inside diameter of 0 gives a solid disc: the same vertices with the width OD / 2 and the solid flag set, and a ring with a positive inside diameter does not set it"
+   },
+   {
+    "id": "c3",
+    "text": "one ring per centre, in the order of the centres, each placed at its own centre"
+   },
+   {
+    "id": "c4",
+    "text": "refusals: inside larger than or equal to outside, negative inside, outside zero or negative, no centre"
+   }
+  ],
+  "rest": "repeating the prompt until Enter, the fill display, the arcs as a wide polyline object in a drawing and its undo",
+  "notes": "P2 census28 2026-12-30: test extra::FamCensus28Donut in dino8-kernel/tests/extra/fam_census28_tests.cpp, tables from tools/xo/family_harness/gen_census28.py (oracle: closed-form plane geometry and exact arithmetic written in Python); clauses c1, c2, c3, c4 all asserted; narrowed to the donut rings of MakeDonuts, remainder in open row D8-AUTOCAD-SPLITB-8102"
+ },
+ {
+  "id": "D8-AUTOCAD-DRAW-0046",
+  "split_id": "D8-AUTOCAD-SPLITB-8103",
+  "test": "extra::FamCensus28MeasureGeom",
+  "program": "autocad",
+  "op": "the distance, polygon, circle and region measures of cad2d and sq19",
+  "statement": "The measure functions give the distance between two points (3-4-5 gives 5), the area, perimeter (closing side included) and centroid of the polygon through three or more points whichever way round they run (a 2 x 2 square has area 4 and perimeter 8), the area pi r^2 and perimeter 2 pi r of a circle, and the area, perimeter (every boundary) and centroid of a region with holes; fewer than 3 points, collinear points and a hole as large as or larger than the outer loop are refused.",
+  "corpus": "fam_census28_tests.cpp with data/fam_census28_data.h (gen_census28.py): 24 cases in 5 clause groups (c1 5, c2 8, c3 3, c4 4, c5 4); expected values from closed forms and exact arithmetic in Python",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "distances, areas, perimeters and centroids within 1e-9 (relative or absolute); acceptance flags exact"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "distance: the Euclidean distance between two points, zero for equal points, horizontal, vertical and negative-coordinate pairs"
+   },
+   {
+    "id": "c2",
+    "text": "polygon: area (shoelace), perimeter including the closing side and the area-weighted centroid, for counter-clockwise and clockwise point order, concave shapes and shapes far from the origin"
+   },
+   {
+    "id": "c3",
+    "text": "circle: area pi r^2, perimeter 2 pi r, centroid at the centre"
+   },
+   {
+    "id": "c4",
+    "text": "region with holes: area is the outer area less the holes, perimeter adds every hole, the centroid is area-weighted; a hole not smaller than the outer loop is refused"
+   },
+   {
+    "id": "c5",
+    "text": "refusals: fewer than three points, three collinear points; a thin triangle of area 1e-6 is still accepted"
+   }
+  ],
+  "rest": "the interactive MEASUREGEOM prompts, radius, angle and volume measures, the Quick mode and cumulative area",
+  "notes": "P2 census28 2026-12-30: test extra::FamCensus28MeasureGeom in dino8-kernel/tests/extra/fam_census28_tests.cpp, tables from tools/xo/family_harness/gen_census28.py (oracle: closed-form plane geometry and exact arithmetic written in Python); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the distance, polygon, circle and region measures of cad2d and sq19, remainder in open row D8-AUTOCAD-SPLITB-8103"
+ },
+ {
+  "id": "D8-AUTOCAD-MOBILE-0019",
+  "split_id": "D8-AUTOCAD-SPLITB-8104",
+  "test": "extra::FamCensus28MobileMeasure",
+  "program": "autocad",
+  "op": "the distance and area-by-points measures used by the mobile MEASURE",
+  "statement": "Measuring the distance between two points gives their Euclidean distance (3-4-5 gives 5, 5-12-13 gives 13), and measuring an area from a sequence of points gives the area and perimeter (closing side included) of the polygon through them in either point order (four corners of an 8 x 3 rectangle give area 24 and perimeter 22), including concave shapes; fewer than three points or three points on a line give no area.",
+  "corpus": "fam_census28_tests.cpp with data/fam_census28_data.h (gen_census28.py): 12 cases in 4 clause groups (c1 4, c2 3, c3 3, c4 2); expected values from closed forms and exact arithmetic in Python",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "distances, areas, perimeters and centroids within 1e-9 (relative or absolute); acceptance flags exact"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "distance between two snapped points, including equal points and the diagonal of a unit square"
+   },
+   {
+    "id": "c2",
+    "text": "area and perimeter from four rectangle corners tapped counter-clockwise or clockwise, and of a unit square"
+   },
+   {
+    "id": "c3",
+    "text": "area, perimeter and centroid of a trapezoid, a 3-4-5 triangle and a concave arrow"
+   },
+   {
+    "id": "c4",
+    "text": "two points, or three points on a line, give no area"
+   }
+  ],
+  "rest": "the angle measure between arcs, circles or two lines, the quick mode with rays, object-snap picking and the touch interface",
+  "notes": "P2 census28 2026-12-30: test extra::FamCensus28MobileMeasure in dino8-kernel/tests/extra/fam_census28_tests.cpp, tables from tools/xo/family_harness/gen_census28.py (oracle: closed-form plane geometry and exact arithmetic written in Python); clauses c1, c2, c3, c4 all asserted; narrowed to the distance and area-by-points measures used by the mobile MEASURE, remainder in open row D8-AUTOCAD-SPLITB-8104"
+ },
+ {
+  "id": "D8-AUTOCAD-WEB-0100",
+  "split_id": "D8-AUTOCAD-SPLITB-8105",
+  "test": "extra::FamCensus28WebUnitsArch",
+  "program": "autocad",
+  "op": "the drawing units display of FormatLength and FormatAngle (architectural and degrees-minutes-seconds)",
+  "statement": "With the linear format set to architectural with precision 1/16 a length of 10.5 displays as 0'-10 1/2\" (feet, inches and a reduced fraction of an inch with denominator 2^precision, nothing after the inches when the fraction is zero, a leading minus sign for a negative length, a value rounded to the nearest step, halves away from zero, with a carry into the next inch or foot); with the angular format degrees-minutes-seconds a value displays as degrees d, minutes ' and seconds \" (precision 0 degrees, 1 or 2 minutes, 3 or 4 whole seconds, 6 seconds with two decimals, a value rounding up to 360 degrees showing zero); the precision setting changes the displayed text of the same value.",
+  "corpus": "fam_census28_tests.cpp with data/fam_census28_data.h (gen_census28.py): 17 cases in 3 clause groups (c1 8, c2 5, c3 4); expected values from closed forms and exact arithmetic in Python",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "the displayed text equals exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "architectural lengths at precision 1/16, 1/2 and others: feet, inches, reduced fraction, carry, sign, half-step rounding"
+   },
+   {
+    "id": "c2",
+    "text": "degrees-minutes-seconds angles at precision 0, 2, 4 and 6, and a value just under a full turn"
+   },
+   {
+    "id": "c3",
+    "text": "the same value displays differently when the precision setting changes, for lengths and angles"
+   }
+  ],
+  "rest": "the web app settings dialog, the dimension-style precision that stays independent of the drawing precision, and the display of created objects in the web app",
+  "notes": "P2 census28 2026-12-30: test extra::FamCensus28WebUnitsArch in dino8-kernel/tests/extra/fam_census28_tests.cpp, tables from tools/xo/family_harness/gen_census28.py (oracle: closed-form plane geometry and exact arithmetic written in Python); clauses c1, c2, c3 all asserted; narrowed to the drawing units display of FormatLength and FormatAngle (architectural and degrees-minutes-seconds), remainder in open row D8-AUTOCAD-SPLITB-8105"
+ },
+ {
+  "id": "D8-AUTOCAD-SNAP-0033",
+  "split_id": "D8-AUTOCAD-SPLITB-8106",
+  "test": "extra::FamCensus28SnapUnits",
+  "program": "autocad",
+  "op": "the drawing units display of FormatLength and FormatAngle",
+  "statement": "The drawing units set the display of lengths (scientific, decimal, engineering = feet and decimal inches, architectural = feet, inches and a fraction, fractional = units and a fraction) with a precision 0 to 8 (fractions in steps of 1/2^precision), and of angles (decimal degrees, degrees-minutes-seconds, grads, radians, surveyor's bearings) with a precision, a clockwise or counter-clockwise direction and a base direction for zero; the input style writes engineering, architectural and fractional values without spaces and with a hyphen before the fraction, and surveyor's bearings without spaces.",
+  "corpus": "fam_census28_tests.cpp with data/fam_census28_data.h (gen_census28.py): 46 cases in 6 clause groups (c1 14, c2 4, c3 7, c4 10, c5 5, c6 6); expected values from closed forms and exact arithmetic in Python",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "the displayed text equals exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the five length formats at several precisions, including carry, sign, and never a negative zero"
+   },
+   {
+    "id": "c2",
+    "text": "the input style of the length formats"
+   },
+   {
+    "id": "c3",
+    "text": "decimal degrees, degrees-minutes-seconds, grads and radians, with wrap into 0 to 360 degrees"
+   },
+   {
+    "id": "c4",
+    "text": "surveyor's bearings: the four quadrants, the four axes, minutes and the input style"
+   },
+   {
+    "id": "c5",
+    "text": "clockwise direction and a base angle shift the displayed value"
+   },
+   {
+    "id": "c6",
+    "text": "precision extremes 0 and 8 and the matching steps"
+   }
+  ],
+  "rest": "the insertion scale of the drawing, the unit-system choice and the units dialog",
+  "notes": "P2 census28 2026-12-30: test extra::FamCensus28SnapUnits in dino8-kernel/tests/extra/fam_census28_tests.cpp, tables from tools/xo/family_harness/gen_census28.py (oracle: closed-form plane geometry and exact arithmetic written in Python); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the drawing units display of FormatLength and FormatAngle, remainder in open row D8-AUTOCAD-SPLITB-8106"
+ },
+ {
+  "id": "D8-AUTOCAD-MODIFY-0018",
+  "split_id": "D8-AUTOCAD-SPLITB-8107",
+  "test": "extra::FamCensus28AlignPairs",
+  "program": "autocad",
+  "op": "the ALIGN transform of AlignObjects",
+  "statement": "Aligning with one pair of points moves the source point onto the destination point; with two pairs it also turns the source edge so it lies along the destination edge (the points on the source edge land on the destination edge, at their distance from the first point unless scaling is chosen, in which case at distances multiplied by the destination edge length over the source edge length); with three pairs it turns the source plane onto the destination plane so that all three source points land on their destinations (a rigid motion); scaling is offered with two pairs only; none or more than three pairs, differing counts, coincident points of an edge and three collinear points are refused.",
+  "corpus": "fam_census28_tests.cpp with data/fam_census28_data.h (gen_census28.py): 19 cases in 5 clause groups (c1 2, c2 2, c3 3, c4 3, c5 9); expected values from closed forms and exact arithmetic in Python",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "mapped points within 1e-9 (relative or absolute); acceptance exact"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "one pair is a pure translation of every point"
+   },
+   {
+    "id": "c2",
+    "text": "two pairs without scaling: points on the source edge land on the destination edge keeping their distance from the first point"
+   },
+   {
+    "id": "c3",
+    "text": "two pairs with scaling: distances along the edge are multiplied by the destination over source edge length, the second point lands on the second destination"
+   },
+   {
+    "id": "c4",
+    "text": "three pairs: every point of the source set maps by the rigid motion that carries the three source points onto the three destinations"
+   },
+   {
+    "id": "c5",
+    "text": "refusals: no pair, four pairs, scaling with one or three pairs, coincident edge points, collinear triples; a very short valid edge is accepted"
+   }
+  ],
+  "rest": "the selection of objects, the command prompts, the object-by-object preview and the 2D rotation shortcut",
+  "notes": "P2 census28 2026-12-30: test extra::FamCensus28AlignPairs in dino8-kernel/tests/extra/fam_census28_tests.cpp, tables from tools/xo/family_harness/gen_census28.py (oracle: closed-form plane geometry and exact arithmetic written in Python); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the ALIGN transform of AlignObjects, remainder in open row D8-AUTOCAD-SPLITB-8107"
+ },
+ {
+  "id": "D8-AUTOCAD-DRAW-0061",
+  "split_id": "D8-AUTOCAD-SPLITB-8108",
+  "test": "extra::FamCensus28RegionMass",
+  "program": "autocad",
+  "op": "the region mass properties of RegionMassProperties",
+  "statement": "A closed loop of straight and arc (bulge) segments, with optional holes, has the mass properties of its region: area, perimeter (every loop), centroid, the moments of inertia about the X and Y axes through the origin (Ix = integral of y^2, Iy = integral of x^2) and the product Ixy, their radii of gyration, the same moments about the axes through the centroid, the polar moment (their sum) and the principal moments (the two roots of the centroidal tensor, larger first), whichever way round the loop runs; a loop with no area and a hole not smaller than the outer loop are refused.",
+  "corpus": "fam_census28_tests.cpp with data/fam_census28_data.h (gen_census28.py): 17 cases in 5 clause groups (c1 5, c2 3, c3 3, c4 3, c5 3); expected values from closed forms and exact arithmetic in Python",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "every property within 1e-9 (relative or absolute) of the closed form; acceptance exact"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "area, perimeter and centroid of a rectangle, a circle, a triangle, a D shape with an arc side and a rectangle given clockwise"
+   },
+   {
+    "id": "c2",
+    "text": "moments of inertia about the origin axes, the product of inertia and the radii of gyration"
+   },
+   {
+    "id": "c3",
+    "text": "centroidal moments and product, centroidal radii, polar moment and principal moments"
+   },
+   {
+    "id": "c4",
+    "text": "regions with holes: ring, square with a hole, disc with a rectangular hole"
+   },
+   {
+    "id": "c5",
+    "text": "refusals: two vertices, collinear vertices and a hole larger than the outer loop"
+   }
+  ],
+  "rest": "the union, subtract and intersect of regions, regions from spline and ellipse loops, and the region objects and commands",
+  "notes": "P2 census28 2026-12-30: test extra::FamCensus28RegionMass in dino8-kernel/tests/extra/fam_census28_tests.cpp, tables from tools/xo/family_harness/gen_census28.py (oracle: closed-form plane geometry and exact arithmetic written in Python); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the region mass properties of RegionMassProperties, remainder in open row D8-AUTOCAD-SPLITB-8108"
+ },
+ {
+  "id": "D8-AUTOCAD-DRAW-0002",
+  "split_id": "D8-AUTOCAD-SPLITB-8109",
+  "test": "extra::FamCensus28PolylineBulge",
+  "program": "autocad",
+  "op": "the bulge arcs of BulgeArc",
+  "statement": "A polyline segment from p to q with bulge b = tan(angle / 4) is a circular arc whose included angle is 4 atan(b) (positive counter-clockwise, negative clockwise; a bulge of 1 is a half circle), with radius chord / (2 sin(|angle| / 2)) and a centre on the left of p to q at distance sign(b) r cos(|angle| / 2) from the chord midpoint (on the right for a clockwise arc under 180 degrees, past the chord for a major arc); the arc is reported counter-clockwise from its start angle to its end angle in [0, 360), so a clockwise segment starts at q.",
+  "corpus": "fam_census28_tests.cpp with data/fam_census28_data.h (gen_census28.py): 11 cases in 3 clause groups (c1 4, c2 3, c3 4); expected values from closed forms and exact arithmetic in Python",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "radius, centre and angles within 1e-9 (relative or absolute)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "counter-clockwise arcs under 180 degrees: radius and centre from the bulge, start at p and end at q"
+   },
+   {
+    "id": "c2",
+    "text": "the half circle (bulge 1) and major arcs of more than 180 degrees"
+   },
+   {
+    "id": "c3",
+    "text": "clockwise (negative bulge) arcs: the same radius and centre, the counter-clockwise start and end angles swap"
+   }
+  ],
+  "rest": "widths and tapers, the arc sub-options of the polyline command (angle, centre, direction, radius, second point), the Length, Undo and Close options and the DXF LWPOLYLINE round trip",
+  "notes": "P2 census28 2026-12-30: test extra::FamCensus28PolylineBulge in dino8-kernel/tests/extra/fam_census28_tests.cpp, tables from tools/xo/family_harness/gen_census28.py (oracle: closed-form plane geometry and exact arithmetic written in Python); clauses c1, c2, c3 all asserted; narrowed to the bulge arcs of BulgeArc, remainder in open row D8-AUTOCAD-SPLITB-8109"
+ }
+]
