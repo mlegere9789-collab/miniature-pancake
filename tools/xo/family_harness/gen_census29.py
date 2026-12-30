@@ -142,7 +142,7 @@ def default_text():
 
 
 def load_cases(i, p, rows):
-    """mode 0 replace line i, 1 delete line i, 2 append; -> (mode, line text, accepted, line number, keyword, expected value)"""
+    """mode 0 replace line i, 1 delete line i, 2 append, 3 an empty line in front, 4 an empty line in front and line i replaced, 5 line i replaced and no final line feed; -> (mode, line text, accepted, line number, keyword, expected value)"""
     name = p.name
     out = []
     acc = [r for r in rows if r[1]]
@@ -158,6 +158,12 @@ def load_cases(i, p, rows):
     out.append((0, name, False, i + 1, "no equals sign", ""))
     out.append((2, name + "=" + p.default, False, len(PROPS) + 1, "repeated", ""))
     out.append((1, "", True, 0, "", p.default))
+    out.append((3, "", True, 0, "", p.default))
+    bad = [r for r in rows if not r[1] and "\n" not in r[0]]
+    if bad:
+        out.append((4, name + "=" + bad[0][0], False, i + 2, bad[0][2], ""))
+    if acc:
+        out.append((5, name + "=" + acc[-1][0], True, 0, "", check(p, acc[-1][0])[1]))
     return out
 
 
@@ -222,7 +228,7 @@ def emit_data():
          "// computed by the oracle in that script (not by the code under test).",
          "#pragma once", "", "#include <string>", "#include <vector>", "", "namespace %s {" % NS, "",
          "struct Probe {", "  std::string text;", "  bool ok;", "  std::string keyword;  // the reason a refusal must name", "  std::string after;   // the stored value after the probe", "  int depth;           // undo depth after the probe", "};",
-         "struct LoadCase {", "  int mode;            // 0 replace the line of the property, 1 delete it, 2 append a line", "  std::string line;", "  bool ok;", "  int number;          // line number a refusal names",
+         "struct LoadCase {", "  int mode;            // 0 replace the line of the property, 1 delete it, 2 append a line, 3 empty line in front, 4 empty line in front and replace, 5 replace and drop the final line feed", "  std::string line;", "  bool ok;", "  int number;          // line number a refusal names",
          "  std::string keyword;", "  std::string value;   // the stored value after an accepted load", "};",
          "struct ConvCase {", "  const char* from;", "  const char* to;", "  double value;", "  double want;", "};",
          "struct ScaleCase {", "  double value;", "  double scale;", "  const char* unit;", "  double want;", "};",

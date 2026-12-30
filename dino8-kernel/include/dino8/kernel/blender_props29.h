@@ -67,7 +67,7 @@ inline std::string Validate(const PropSpec& sp, const std::string& text, std::st
     case Kind::Int: {
       if (text.find('.') != std::string::npos) return "not a whole number";
       if (!NormaliseDecimal(text, &c, &v)) return "not a whole number";
-      if (c.size() > 12 || v < sp.lo || v > sp.hi) return "out of range";
+      if (v < sp.lo || v > sp.hi) return "out of range";
       *canon = c;
       return "";
     }

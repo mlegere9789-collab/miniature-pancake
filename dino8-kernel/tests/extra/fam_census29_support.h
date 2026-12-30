@@ -158,12 +158,19 @@ inline void CheckSaveLoad(const RowCase& r) {
     if (c.mode == 0) doc[static_cast<std::size_t>(r.spec)] = c.line;
     if (c.mode == 1) doc.erase(doc.begin() + r.spec);
     if (c.mode == 2) doc.push_back(c.line);
+    if (c.mode == 3 || c.mode == 4) {
+      if (c.mode == 4) doc[static_cast<std::size_t>(r.spec)] = c.line;
+      doc.insert(doc.begin(), "");
+    }
+    if (c.mode == 5) doc[static_cast<std::size_t>(r.spec)] = c.line;
     bp::Registry x;
     for (const Probe& p : r.probes) x.Set(r.name, p.text);
     const std::string before = x.ToText();
     const std::size_t depth = x.UndoDepth();
-    const bp::SetResult lr = bp::Registry::FromText(Join(doc), x);
-    const std::string lab = "load " + Shown(c.line);
+    std::string docText = Join(doc);
+    if (c.mode == 5) docText.pop_back();
+    const bp::SetResult lr = bp::Registry::FromText(docText, x);
+    const std::string lab = "load mode " + std::to_string(c.mode) + " " + Shown(c.line);
     if (c.ok) {
       Report(r, lab, lr.ok && x.Get(r.name) == c.value && x.UndoDepth() == 0 && x.RedoDepth() == 0, lr.message);
       std::vector<std::string> expect = defLines;
