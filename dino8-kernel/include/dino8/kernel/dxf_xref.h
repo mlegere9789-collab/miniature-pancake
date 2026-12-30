@@ -15,7 +15,7 @@ enum class PathKind { Full, Relative, NoPath };
 // The path written for a reference to the absolute file `target` from a drawing in the absolute folder `host_dir`: Full = the normalised absolute path; NoPath =
 // the file name; Relative = "./" or one or more "../" followed by the remaining folders and the file name; refused when the two roots (drive or "/") differ.
 bool SavedPathFor(const std::string& host_dir, const std::string& target, PathKind kind, std::string& out);
-// Finds the file of a saved path. Candidates, in this order: the saved path itself (only when it has a folder part; a relative one is taken from host_dir), the
+// Finds the file of a saved path. Candidates, in this order: the saved path itself (a relative one is taken from host_dir), the
 // file name in host_dir, in each project folder in order, in each support folder in order, in start_in (skipped when empty). The first candidate that is in
 // `existing` (normalised absolute paths) wins; `found` is empty when none exists (not found). False = invalid input (a path that does not normalise, a relative host
 // folder, a saved path without a file name).

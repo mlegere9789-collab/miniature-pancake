@@ -223,7 +223,7 @@ inline Texts RunXref(const Case& c) {
   }
   if (op == "resolve") {
     Texts existing(in.begin() + 6, in.end());
-    std::string found;
+    std::string found = "stale";
     Need(dx::ResolveReference(in.at(1), in.at(2), Split(in.at(3), ';'), Split(in.at(4), ';'), in.at(5), existing, found), "reference refused");
     return {found.empty() ? "NOTFOUND" : found};
   }
@@ -243,13 +243,25 @@ inline Texts RunXref(const Case& c) {
     return {x, n};
   }
   if (op == "tree") {
-    std::vector<dx::XrefUse> uses;
-    std::vector<std::string> dropped;
+    std::vector<dx::XrefUse> uses = {{9, "stale", true}};
+    std::vector<std::string> dropped = {"stale"};
     dx::LoadReferenceTree(Edges(in, 2), in.at(1), uses, &dropped);
     Texts out;
     for (const dx::XrefUse& u : uses) out.push_back(std::to_string(u.depth) + "\t" + u.name + "\t" + (u.overlay ? "o" : "a"));
     for (const std::string& d : dropped) out.push_back("D\t" + d);
     return out;
+  }
+  if (op == "treeuses") {
+    std::vector<dx::XrefUse> uses = {{9, "stale", true}};
+    dx::LoadReferenceTree(Edges(in, 2), in.at(1), uses, nullptr);
+    Texts out;
+    for (const dx::XrefUse& u : uses) out.push_back(std::to_string(u.depth) + "\t" + u.name + "\t" + (u.overlay ? "o" : "a"));
+    return out;
+  }
+  if (op == "normalize") {
+    std::string out;
+    Need(dx::NormalizePath(in.at(1), out), "path refused");
+    return {out};
   }
   if (op == "closes") return {dx::WouldCloseChain(Edges(in, 3), in.at(1), in.at(2)) ? "true" : "false"};
   if (op == "adjust") {

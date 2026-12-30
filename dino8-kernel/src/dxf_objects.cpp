@@ -293,7 +293,9 @@ bool CheckCounts(const Schema& schema, const std::vector<Group>& fields, std::st
   long long counted = 0;
   for (const Group& g : fields) {
     if (g.code != schema.counted_code) continue;
-    counted += schema.count_mode == 1 ? 1 : static_cast<long long>(g.value.size() / 2);
+    long long amount = 1;
+    if (schema.count_mode == 2) amount = static_cast<long long>(g.value.size() / 2);
+    counted += amount;
   }
   if (counted != declared) return Fail(error, "count does not match the groups that follow");
   return true;

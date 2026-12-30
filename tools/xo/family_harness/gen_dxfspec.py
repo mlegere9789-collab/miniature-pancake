@@ -676,6 +676,14 @@ def resolve(host, saved, proj, sup, startin, existing):
 def build_paths():
     # normalise: used by the row 0089-free rows through saved/resolve; pinned inside XREF-0003
     key = "xref0003"
+    for raw in ("C:\\Projects\\a\\..\\b\\x.dwg", "c:/x", "C:/", "c:\\", "/a/./b//c/", "/", "//", "../a/b", "a/../..", "a/..", "./", ".", "a", "a/b/../../c", "../../x", "/a/b/../../c", "C:/a/..",
+                "x:/y/./z", "Z:/Z", "a\\b\\c", "..", "./..", "/a/..", "/./a", "A/B", "c:/a/b/../c", "1:/a", ":/a", "ab:/c"):
+        want = norm_path(raw)
+        assert want is not None, raw
+        add(key, "normalise %s" % raw, 1, ["normalize", raw], [want])
+    for raw in ("", "/..", "C:/..", "C:", "C:x", "/a/../..", "C:/a/../..", "C:\\..\\x"):
+        assert norm_path(raw) is None, raw
+        add(key, "normalise refuses '%s'" % raw, 2, ["normalize", raw], refuse=True)
     for host, target in (("/proj/a", "/proj/a/x.dwg"), ("/proj/a", "/proj/a/sub/dir/x.dwg"), ("/proj/a/b/c", "/proj/a/x.dwg"), ("/proj/a/b", "/proj/z/x.dwg"),
                          ("/proj/a", "/other/x.dwg"), ("/proj/a", "/proj/ab/x.dwg"), ("/proj/ab", "/proj/a/x.dwg"), ("/a", "/x.dwg"), ("/", "/x.dwg"), ("/", "/q/x.dwg"),
                          ("C:\\Work\\Plans", "C:\\Work\\Plans\\Sub\\f.dwg"), ("C:\\Work\\Plans", "C:\\Work\\Lib\\f.dwg"), ("c:/w/p", "C:/w/p/../q/f.dwg"), ("/p/q", "/p/q/./r/../x.dwg")):
@@ -777,9 +785,11 @@ def build_names():
                           ("two names, one table", ["A$0$X"], ["A|X", "A|Y", "B|X"]), ("the same dependent name twice", [], ["A|X", "A|X", "A|X"]),
                           ("an earlier result is taken", [], ["A|X", "A|X"]), ("empty list", ["A$0$X"], [])):
         add(key, "Bind: " + lab, 1, ["bind", "bind", ";".join(ex)] + deps, bind("bind", ex, deps))
+    for lab, ex, deps in (("case is ignored for Z and A", ["xr$0$z", "xr$1$a"], ["XR|Z", "XR|A"]), ("case is ignored for the last letters", ["xr$0$z"], ["XR|z"]), ("the other way round", ["XR$0$Z"], ["xr|z"])):
+        add(key, "Bind: " + lab, 1, ["bind", "bind", ";".join(ex)] + deps, bind("bind", ex, deps))
     for lab, ex, deps in (("name free", [], ["STAIR|STEEL"]), ("name taken locally merges", ["STEEL"], ["STAIR|STEEL"]), ("several", ["Y"], ["A|X", "B|Y", "C|X"])):
         add(key, "Insert: " + lab, 1, ["bind", "insert", ";".join(ex)] + deps, bind("insert", ex, deps))
-    for lab, deps in (("no bar", ["PLAIN"]), ("two bars", ["A|B|C"]), ("leading bar", ["|X"]), ("trailing bar", ["X|"]), ("empty name", [""]), ("only a bar", ["|"]),
+    for lab, deps in (("no bar", ["PLAIN"]), ("two bars", ["A|B|C"]), ("leading bar", ["|X"]), ("trailing bar", ["X|"]), ("empty name", [""]), ("only a bar", ["|"]), ("two adjacent bars", ["A||C"]), ("two adjacent bars at the end", ["A||"]),
                       ("a bad name after good ones", ["A|X", "B"])):
         add(key, "a non-dependent name is refused (%s)" % lab, 2, ["bind", "bind", ""] + deps, refuse=True)
         add(key, "Insert refuses a non-dependent name too (%s)" % lab, 2, ["bind", "insert", ""] + deps, refuse=True)
@@ -804,7 +814,7 @@ def build_names():
         add(key, "split %s|%s" % (x, n), 1, ["split", "%s|%s" % (x, n)], [x, n])
     for lab, x, n in (("empty xref", "", "N"), ("empty name", "X", ""), ("bar in xref", "A|B", "N"), ("bar in name", "X", "A|B")):
         add(key, "make refuses " + lab, 2, ["make", x, n], refuse=True)
-    for lab, f in (("no bar", "PLAIN"), ("two bars", "A|B|C"), ("leading bar", "|N"), ("trailing bar", "X|"), ("empty", ""), ("only a bar", "|")):
+    for lab, f in (("no bar", "PLAIN"), ("two bars", "A|B|C"), ("leading bar", "|N"), ("trailing bar", "X|"), ("empty", ""), ("only a bar", "|"), ("two adjacent bars", "A||C"), ("two adjacent bars at the end", "A||")):
         add(key, "split refuses " + lab, 2, ["split", f], refuse=True)
     add(key, "split keeps $ characters", 1, ["split", "X$0$|N$1"], ["X$0$", "N$1"])
     add(key, "split keeps case and blanks", 1, ["split", "My Ref|Wall Layer"], ["My Ref", "Wall Layer"])
@@ -873,6 +883,8 @@ def build_tree():
         add(key, lab, 2 if lab in ("a root with no references", "edges of unrelated drawings are not followed", "overlay beside attach of the same name at the root") else 1,
             tree_in(root, edges), tree_out(root, edges))
     add(key, "no edges at all", 2, tree_in("H", []), [])
+    for lab, root, edges in (("without a list of dropped edges", "H", [("H", "A", A), ("A", "B", A), ("A", "C", O)]), ("a loop without a list of dropped edges", "H", [("H", "A", A), ("A", "H", A), ("A", "B", A)])):
+        add(key, "tree " + lab, 2, ["treeuses", root] + ["%s\t%s\t%s" % (h, r, "o" if o else "a") for h, r, o in edges], [x for x in tree_out(root, edges) if not x.startswith("D\t")])
     key = "xref0017"
     cases = [
         ("a two-drawing loop", "H", [("H", "A", A), ("A", "H", A)]),
@@ -967,6 +979,8 @@ def build_adjust():
     case(key, "raster", 1, [30, 101, 10, N], [N, N, N, N], "a current contrast of 101 is refused")
     case(key, "raster", 1, [30, 60, 101, N], [N, N, N, N], "a current fade of 101 is refused")
     case(key, "raster", 1, [-1, 60, 10, N], [N, N, N, N], "a current brightness that is not set is refused")
+    case(key, "raster", 1, [0, 0, 0, N], [N, N, N, N], "current values of 0 are values")
+    case(key, "raster", 1, [100, 100, 100, N], [N, N, N, N], "current values of 100 are values")
     case(key, "raster", 0, cur, [N, N, N, N], "no selected object")
     case(key, "bitonal", 1, cur, [N, N, N, N], "a bitonal image cannot be adjusted")
     case(key, "bitonal", 2, cur, [50, 50, 0, N], "a bitonal image cannot be adjusted (several)")
@@ -1008,6 +1022,9 @@ def build_adjust():
     case(key, "pdf", 1, [N, 40, 25, N], [N, N, N, N], "a current monochrome that is not set is refused")
     case(key, "pdf", 1, [N, -1, 25, 1], [N, N, N, N], "a current contrast that is not set is refused")
     case(key, "pdf", 1, [N, 40, -1, 1], [N, N, N, N], "a current fade that is not set is refused")
+    case(key, "pdf", 1, [N, 0, 0, 0], [N, N, N, N], "current values of 0 are values")
+    case(key, "pdf", 1, [N, 100, 100, 1], [N, N, N, N], "current values of 100 are values")
+    case(key, "pdf", 2, cur, [N, N, 0, 0], "several underlays: fade 0 and monochrome 0 are values")
     case(key, "pdf", 0, cur, [N, N, N, N], "no selected object")
     # 0020: all kinds
     key = "xref0020"
@@ -1030,6 +1047,7 @@ def build_adjust():
         case(key, kind, 2, [N, 40, 25, 0], [N, N, 10, 1], "%s: several, contrast defaults to 75" % kind)
     case(key, "raster", 1, [30, 60, 10, N], [N, N, N, 0], "raster: monochrome 0 does not apply")
     case(key, "bitonal", 1, [30, 60, 10, N], [N, N, N, N], "bitonal: nothing to adjust")
+    case(key, "raster", 2, [30, 60, 10, N], [N, N, 0, N], "raster several: fade 0 is a value")
     # XDWGFADECTL (0019)
     key = "xref0019"
     for s in (0, 1, 50, 89, 90, -1, -50, -89, -90):

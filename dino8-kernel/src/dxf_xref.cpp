@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cctype>
+#include <cstdlib>
 #include <set>
 #include <string>
 #include <vector>
@@ -32,31 +33,32 @@ bool Decompose(const std::string& path, std::string& root, std::vector<std::stri
   for (char& c : s) {
     if (c == '\\') c = '/';
   }
-  root.clear();
-  size_t from = 0;
-  if (s.size() >= 2 && s[1] == ':' && std::isalpha(static_cast<unsigned char>(s[0]))) {
-    if (s.size() < 3 || s[2] != '/') return false;
-    root = std::string(1, static_cast<char>(std::toupper(static_cast<unsigned char>(s[0])))) + ":/";
-    from = 3;
+  std::string rest = s;
+  std::string found_root;
+  if (s.find(':') == 1 && std::isalpha(static_cast<unsigned char>(s[0]))) {
+    if (s.substr(2, 1) != "/") return false;
+    found_root = std::string(1, static_cast<char>(std::toupper(static_cast<unsigned char>(s[0])))) + ":/";
+    rest = s.substr(s.find('/'));
   } else if (s[0] == '/') {
-    root = "/";
-    from = 1;
+    found_root = "/";
   }
-  segs.clear();
-  for (const std::string& part : SplitSegments(s.substr(from))) {
+  std::vector<std::string> found_segs;
+  for (const std::string& part : SplitSegments(rest)) {
     if (part.empty() || part == ".") continue;
     if (part == "..") {
-      if (!segs.empty() && segs.back() != "..") {
-        segs.pop_back();
-      } else if (!root.empty()) {
+      if (!found_segs.empty() && found_segs.back() != "..") {
+        found_segs.pop_back();
+      } else if (!found_root.empty()) {
         return false;
       } else {
-        segs.push_back("..");
+        found_segs.push_back("..");
       }
     } else {
-      segs.push_back(part);
+      found_segs.push_back(part);
     }
   }
+  root = found_root;
+  segs = found_segs;
   return true;
 }
 
@@ -105,7 +107,7 @@ bool SavedPathFor(const std::string& host_dir, const std::string& target, PathKi
   const std::string file = target_segs.back();
   target_segs.pop_back();
   size_t common = 0;
-  while (common < host_segs.size() && common < target_segs.size() && host_segs[common] == target_segs[common]) ++common;
+  while (common < host_segs.size() && common < target_segs.size() && host_segs.at(common) == target_segs.at(common)) ++common;
   std::vector<std::string> parts;
   if (common == host_segs.size()) parts.push_back(".");
   for (size_t i = common; i < host_segs.size(); ++i) parts.push_back("..");
@@ -134,15 +136,12 @@ bool ResolveReference(const std::string& host_dir, const std::string& saved, con
     if (NormalizePath(e, n)) have.insert(n);
   }
   std::vector<std::string> candidates;
-  const bool has_folder = !saved_root.empty() || saved_segs.size() > 1;
   std::string c;
-  if (has_folder) {
-    if (!saved_root.empty()) {
-      candidates.push_back(Join(saved_root, saved_segs));
-    } else {
-      if (!NormalizePath(host_dir + "/" + saved, c)) return false;
-      candidates.push_back(c);
-    }
+  if (!saved_root.empty()) {
+    candidates.push_back(Join(saved_root, saved_segs));
+  } else {
+    if (!NormalizePath(host_dir + "/" + saved, c)) return false;
+    candidates.push_back(c);
   }
   std::vector<std::string> dirs;
   dirs.push_back(host_dir);
@@ -265,7 +264,7 @@ bool AdjustMedia(MediaKind kind, int selected, const AdjustValues& current, cons
   } else if (raster) {
     r.brightness = requested.brightness >= 0 ? requested.brightness : 50;
     r.contrast = requested.contrast >= 0 ? requested.contrast : 50;
-    r.fade = requested.fade >= 0 ? requested.fade : 0;
+    r.fade = requested.fade == -1 ? 0 : requested.fade;
   } else {
     if (requested.fade < 0 || requested.monochrome < 0) return false;
     r.contrast = requested.contrast >= 0 ? requested.contrast : 75;
@@ -287,7 +286,7 @@ bool FadeBlendPlotted(double channel, int fade, double& out) { return FadeBlend(
 bool DimFromSetting(int setting, DimState& out) {
   if (setting < -90 || setting > 90) return false;
   out.enabled = setting > 0;
-  out.amount = setting < 0 ? -setting : setting;
+  out.amount = std::abs(setting);
   out.fraction = out.enabled ? setting / 100.0 : 0.0;
   return true;
 }
