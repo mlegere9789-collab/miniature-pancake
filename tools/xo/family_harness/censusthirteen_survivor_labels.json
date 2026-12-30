@@ -5,8 +5,8 @@
   "line": 33,
   "operator": "arith",
   "mutation": "+ -> -",
-  "label": "equivalent",
-  "reason": "the mutant pairs each vertex with the one before it instead of the one after it: for straight edges the same chords and the same area with the opposite sign (the area is taken as an absolute value), so rectangle outlines give identical results; edges with arcs are outside the claim"
+  "label": "outside the claim (rectangle outlines, four vertices)",
+  "reason": "the mutant pairs each vertex with the one before it: (i - 1) % n with the unsigned index i = 0 gives SIZE_MAX % n, which is n - 1 only when n divides 2^64, so for the four vertices of a rectangle the chords are the same and the area has the opposite sign (taken as an absolute value); for a triangle (n = 3) SIZE_MAX % 3 is 0 and the first vertex is paired with itself, so the result differs. The rows claim rectangle outlines of four vertices only, so this is outside the claim and not equivalent in general"
  },
  {
   "gate": "slab",
@@ -14,8 +14,8 @@
   "line": 33,
   "operator": "unary-minus",
   "mutation": "insert unary minus before 1",
-  "label": "equivalent",
-  "reason": "the mutant pairs each vertex with the one before it instead of the one after it: for straight edges the same chords and the same area with the opposite sign (the area is taken as an absolute value), so rectangle outlines give identical results; edges with arcs are outside the claim"
+  "label": "outside the claim (rectangle outlines, four vertices)",
+  "reason": "the mutant pairs each vertex with the one before it: (i - 1) % n with the unsigned index i = 0 gives SIZE_MAX % n, which is n - 1 only when n divides 2^64, so for the four vertices of a rectangle the chords are the same and the area has the opposite sign (taken as an absolute value); for a triangle (n = 3) SIZE_MAX % 3 is 0 and the first vertex is paired with itself, so the result differs. The rows claim rectangle outlines of four vertices only, so this is outside the claim and not equivalent in general"
  },
  {
   "gate": "slab",
@@ -33,7 +33,7 @@
   "operator": "unary-minus",
   "mutation": "insert unary minus before 0.5",
   "label": "equivalent",
-  "reason": "negating every term of the signed area negates the sum and the area is its absolute value, so straight-edge outlines give the same area; arc segments are outside the claim"
+  "reason": "negating every term of the signed area negates the sum, and the area is its absolute value, so every straight-edge outline (any number of vertices) gives the same area; arc segments are outside the claim"
  },
  {
   "gate": "slab",
@@ -42,7 +42,7 @@
   "operator": "arith",
   "mutation": "+= -> -=",
   "label": "equivalent",
-  "reason": "negating every term of the signed area negates the sum and the area is its absolute value, so straight-edge outlines give the same area; arc segments are outside the claim"
+  "reason": "negating every term of the signed area negates the sum, and the area is its absolute value, so every straight-edge outline (any number of vertices) gives the same area; arc segments are outside the claim"
  },
  {
   "gate": "slab",
@@ -205,5 +205,23 @@
   "mutation": "< -> <=",
   "label": "outside the claim",
   "reason": "a top thickness of exactly zero needs two tangents that cancel exactly, which depends on the last bit of the platform tan; the claim pins both sides at 26.5 and 26.6 degrees (a top of +0.0028 accepted and -0.0010 refused)"
+ },
+ {
+  "gate": "sun",
+  "file": "dino8-kernel/include/dino8/kernel/render_math.h",
+  "line": 22,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "equivalent",
+  "reason": "the comparison differs only when v equals the bound, and then the clamp returns the bound, which is v itself, so the result is the same value (a not-a-number input fails both comparisons in both versions)"
+ },
+ {
+  "gate": "sun",
+  "file": "dino8-kernel/include/dino8/kernel/render_math.h",
+  "line": 22,
+  "operator": "relational",
+  "mutation": "> -> >=",
+  "label": "equivalent",
+  "reason": "the comparison differs only when v equals the bound, and then the clamp returns the bound, which is v itself, so the result is the same value (a not-a-number input fails both comparisons in both versions)"
  }
 ]

@@ -39,7 +39,7 @@ struct SlabCase {
   double tol;
 };
 
-// One step of a composite script: kind 0 add (type -1 = leave the default type), 1 remove, 2 set skin type, 3 set separator line.
+// One step of a composite script: kind 0 add (type -1 = leave the default type), 1 remove, 2 set skin type, 3 set separator line, 4 add a skin whose thickness is left at its default.
 struct SkinOp {
   int kind;
   const char* material;

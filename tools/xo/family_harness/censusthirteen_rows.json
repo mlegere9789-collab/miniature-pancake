@@ -71,8 +71,8 @@
   "test": "extra::FamCensusThirteenSkinThickness",
   "program": "archicad",
   "op": "the skin list of the composite of bim8_misc.h",
-  "statement": "A composite's skins have thicknesses; a skin is accepted only with a thickness greater than zero (0, negative and not-a-number thicknesses are refused and leave the composite as it was); the total thickness is the sum of the skin thicknesses (0 for no skin), a skin can be inserted at a position of the list (the thicknesses keep their order), removing a skin takes its thickness out of the total (an index outside the list is refused), and a composite holds at most 48 skins, the 49th being refused until one is removed.",
-  "corpus": "fam_censusthirteen_tests.cpp with data/fam_censusthirteen_data.h (gen_censusthirteen.py): 15 skin scripts replayed on a Composite and compared with a Python list model: sums, insertion, refusals, removal and the 48 skin limit - 15 cases in 5 clause groups (c1 4, c2 2, c3 4, c4 3, c5 2)",
+  "statement": "A composite's skins have thicknesses; a skin is accepted only with a thickness greater than zero (0, negative, not-a-number and never set thicknesses are refused and leave the composite as it was); the total thickness is the sum of the skin thicknesses (0 for no skin), a skin can be inserted at a position of the list (the thicknesses keep their order), removing a skin takes its thickness out of the total (an index outside the list is refused), and a skin added carries no skin-end lines, a composite holds at most 48 skins, the 49th being refused until one is removed.",
+  "corpus": "fam_censusthirteen_tests.cpp with data/fam_censusthirteen_data.h (gen_censusthirteen.py): 16 skin scripts replayed on a Composite and compared with a Python list model: sums, insertion, refusals, removal and the 48 skin limit - 16 cases in 5 clause groups (c1 4, c2 2, c3 5, c4 3, c5 2)",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "thicknesses and totals within 1e-12 (metres); acceptance and refusal flags and counts equal exactly"
@@ -88,7 +88,7 @@
    },
    {
     "id": "c3",
-    "text": "thickness 0, negative and not-a-number are refused with no change; 1e-9 is accepted"
+    "text": "thickness 0, negative, not-a-number and never set (a skin left at its default thickness) are refused with no change; 1e-9 is accepted"
    },
    {
     "id": "c4",

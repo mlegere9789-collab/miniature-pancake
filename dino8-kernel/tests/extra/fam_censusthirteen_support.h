@@ -97,7 +97,11 @@ inline int CheckComposite(const char* row, const std::vector<CompositeCase>& cas
       ++step;
       const std::string at = "step " + std::to_string(step);
       bool got = false;
-      if (op.kind == 0) {
+      if (op.kind == 4) {
+        b8::Skin s;  // the thickness stays at its default
+        s.material = op.material;
+        got = comp.AddSkin(s);
+      } else if (op.kind == 0) {
         b8::Skin s;
         s.material = op.material;
         s.thickness = op.thickness;
@@ -122,6 +126,7 @@ inline int CheckComposite(const char* row, const std::vector<CompositeCase>& cas
       Ck(sk[i].material == c.skins[i].material, row, c.label, w + " material " + sk[i].material);
       CkNum(row, c.label, (w + " thickness").c_str(), sk[i].thickness, c.skins[i].thickness, 1e-12);
       Ck(static_cast<int>(sk[i].type) == c.skins[i].type, row, c.label, w + " type " + std::to_string(static_cast<int>(sk[i].type)));
+      Ck(!sk[i].end_lines, row, c.label, w + " carries no skin-end lines");
     }
     const auto& ln = comp.Lines();
     Ck(ln.size() == c.lines.size(), row, c.label, "line count " + std::to_string(ln.size()) + ", want " + std::to_string(c.lines.size()));

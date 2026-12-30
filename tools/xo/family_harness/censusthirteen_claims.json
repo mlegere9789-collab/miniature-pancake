@@ -1,6 +1,6 @@
 {
  "file": "four header files, see the groups",
- "note": "Claimed code: the slab rectangle outlines and slab quantities (bim10_slab.h), the Composite skin and separator line functions (bim8_misc.h), the pinhole field of view, the sun setting and the solar position series (outscape_view.h, outscape_sunpath.h, outscape_calc.h) and the leaning wall (sq30_bimarch2_calc.h). Each group is gated with every mutant the tool generates for the listed lines (--max-per-line 100, --max 3000, both above the candidate count, so nothing is sampled out), at the branch tip, seed 523. Only lines executed by the tests get a mutant.",
+ "note": "Claimed code: the slab rectangle outlines and slab quantities (bim10_slab.h), the Composite skin and separator line functions (bim8_misc.h), the pinhole field of view, the sun setting and the solar position series (outscape_view.h, outscape_sunpath.h, outscape_calc.h) and the leaning wall (sq30_bimarch2_calc.h), with the constants and the clamp they rely on (kPi, kDegToRad, kRadToDeg, rendermath::Clamp). Each group is gated with every mutant the tool generates for the listed lines (--max-per-line 100, --max 3000, both above the candidate count, so nothing is sampled out), at the branch tip, seed 733. Only lines executed by the tests get a mutant. Defaults and one-line readers that the tool does not mutate (lines 300-308 and 341-342 of bim8_misc.h) are covered by 10 hand-made mutants, all killed (own_mutants_*.json).",
  "tests_run": "all 11 tests of the family against every group",
  "groups": [
   {
@@ -17,9 +17,9 @@
   {
    "gate": "parity/qc/w0_p2_census13_gate/composite.json",
    "file": "dino8-kernel/include/dino8/kernel/bim8_misc.h",
-   "lines": "313-338,340",
-   "what": "Composite::AddSkin, RemoveSkin, SetLine, SetSkinType, TotalThickness and the Skins and Lines readers",
-   "excluded": "line 339 (SetEndLines, not claimed by any row), the private members",
+   "lines": "300-308,313-338,340-342",
+   "what": "the Skin and SepLine defaults (skin type Other, no skin-end lines, thickness 0, separator line solid with pen 1), Composite::AddSkin, RemoveSkin, SetLine, SetSkinType, TotalThickness and the Skins and Lines readers",
+   "excluded": "line 339 (SetEndLines, not claimed by any row), the private members; lines 300-308 and 341-342 hold only declarations with default values and one-line readers, so the tool generates no mutants there and they are covered by the 10 hand-made mutants",
    "rows": [
     "D8-ARCHICAD-CENSUS-0201",
     "D8-ARCHICAD-CENSUS-0202",
@@ -30,9 +30,9 @@
   },
   {
    "gate": "parity/qc/w0_p2_census13_gate/sun.json",
-   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h, dino8-kernel/include/dino8/kernel/outscape_sunpath.h, dino8-kernel/include/dino8/kernel/outscape_view.h",
-   "lines": "outscape_calc.h 101-148, outscape_sunpath.h 29-41, outscape_view.h 53-57",
-   "what": "JulianDay, ComputeSunPosition, SunPositionOf, SunDirection, HorizontalFov, VerticalFovFromHorizontal, HorizontalFovFromVertical, VerticalFov",
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h, dino8-kernel/include/dino8/kernel/outscape_sunpath.h, dino8-kernel/include/dino8/kernel/outscape_view.h, dino8-kernel/include/dino8/kernel/render_math.h",
+   "lines": "outscape_calc.h 25-27,101-148, outscape_sunpath.h 29-41, outscape_view.h 53-57, render_math.h 22",
+   "what": "the constants kPi, kDegToRad and kRadToDeg, rendermath::Clamp, JulianDay, ComputeSunPosition, SunPositionOf, SunDirection, HorizontalFov, VerticalFovFromHorizontal, HorizontalFovFromVertical, VerticalFov",
    "excluded": "nothing inside the listed functions",
    "rows": [
     "D8-ARCHICAD-CENSUS-0057",
@@ -43,8 +43,8 @@
   {
    "gate": "parity/qc/w0_p2_census13_gate/slant.json",
    "file": "dino8-kernel/include/dino8/kernel/sq30_bimarch2_calc.h",
-   "lines": "19,254-271",
-   "what": "the degree to radian helper Rad and DoubleSlantedWall",
+   "lines": "18-19,254-271",
+   "what": "the constant kPi, the degree to radian helper Rad and DoubleSlantedWall",
    "excluded": "nothing inside the listed functions",
    "rows": [
     "D8-ARCHICAD-CENSUS-0062"

@@ -176,6 +176,11 @@ def add(m, t, typ=-1, idx=-1):
     return (0, m, t, typ, idx, "", 0)
 
 
+def addunset(m):
+    """kind 4: a skin with a material whose thickness is left at its default"""
+    return (4, m, 0.0, -1, -1, "", 0)
+
+
 def rem(i):
     return (1, "", 0.0, 0, i, "", 0)
 
@@ -195,7 +200,9 @@ def run(ops):
     m = Model()
     res = []
     for k, mat, t, typ, idx, lt, pen in ops:
-        if k == 0:
+        if k == 4:
+            res.append(m.add(mat, 0.0, typ, idx))  # the default thickness is 0, so the skin is refused
+        elif k == 0:
             res.append(m.add(mat, t, typ, idx))
         elif k == 1:
             res.append(m.remove(idx))
@@ -212,6 +219,7 @@ COMPOSITES = {
         ("one skin", "c1", [add("plaster", 0.0125)]),
         ("five skins of different sizes", "c1", [add("a", 0.012), add("b", 0.1), add("c", 0.3), add("d", 0.0005), add("e", 2.5)]),
         ("an empty composite has thickness 0", "c1", []),
+        ("a skin whose thickness was never set is refused", "c3", [addunset("raw"), add("A", 0.1), addunset("raw2")]),
         ("a skin inserted at index 1 keeps the order", "c2", [add("A", 0.1), add("B", 0.2), add("C", 0.3, -1, 1)]),
         ("a skin inserted at the front", "c2", [add("A", 0.1), add("B", 0.2), add("C", 0.3, -1, 0)]),
         ("thickness 0 is refused and changes nothing", "c3", [add("A", 0.1), add("B", 0.0), add("C", 0.2)]),
@@ -503,12 +511,12 @@ row(A + "0088", test="FamCensusThirteenSlabRotatedRectangle", split="D8-ARCHICAD
     notes_oracle="complex rotation by exp(i angle) of the unrotated corners, w x h arithmetic")
 row(A + "0201", test="FamCensusThirteenSkinThickness", split="D8-ARCHICAD-SPLITB-7303", op="the skin list of the composite of bim8_misc.h",
     claims=["c1", "c2", "c3", "c4", "c5"],
-    statement="A composite's skins have thicknesses; a skin is accepted only with a thickness greater than zero (0, negative and not-a-number thicknesses are refused and leave the composite as it was); the total thickness is the sum of the skin thicknesses (0 for no skin), a skin can be inserted at a position of the list (the thicknesses keep their order), removing a skin takes its thickness out of the total (an index outside the list is refused), and a composite holds at most 48 skins, the 49th being refused until one is removed.",
-    corpus="fam_censusthirteen_tests.cpp with data/fam_censusthirteen_data.h (gen_censusthirteen.py): 15 skin scripts replayed on a Composite and compared with a Python list model: sums, insertion, refusals, removal and the 48 skin limit",
+    statement="A composite's skins have thicknesses; a skin is accepted only with a thickness greater than zero (0, negative, not-a-number and never set thicknesses are refused and leave the composite as it was); the total thickness is the sum of the skin thicknesses (0 for no skin), a skin can be inserted at a position of the list (the thicknesses keep their order), removing a skin takes its thickness out of the total (an index outside the list is refused), and a skin added carries no skin-end lines, a composite holds at most 48 skins, the 49th being refused until one is removed.",
+    corpus="fam_censusthirteen_tests.cpp with data/fam_censusthirteen_data.h (gen_censusthirteen.py): 16 skin scripts replayed on a Composite and compared with a Python list model: sums, insertion, refusals, removal and the 48 skin limit",
     tol="thicknesses and totals within 1e-12 (metres); acceptance and refusal flags and counts equal exactly",
     clauses={"c1": "the total thickness is the sum of the skin thicknesses, 0 for an empty composite",
              "c2": "a skin inserted at an index lands there with its thickness and the others keep their order",
-             "c3": "thickness 0, negative and not-a-number are refused with no change; 1e-9 is accepted",
+             "c3": "thickness 0, negative, not-a-number and never set (a skin left at its default thickness) are refused with no change; 1e-9 is accepted",
              "c4": "removing a skin takes its thickness out; an index outside the list is refused and changes nothing",
              "c5": "48 skins are accepted and the 49th refused; after a removal another one fits"},
     rest="skin thicknesses in the project's length units and their display, the maximum thickness of the wall that uses the composite, skin thickness changes on the wall in a section view, undo and redo",
