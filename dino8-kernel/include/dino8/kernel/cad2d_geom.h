@@ -360,7 +360,7 @@ struct Pline {
   Props props;
 };
 
-inline double NormDeg(double d) { d = std::fmod(d, 360.0); if (d < 0) d += 360.0; return d; }
+inline double NormDeg(double d) { d = std::fmod(d, 360.0); if (d < 0) d += 360.0; if (d >= 360.0) d = 0.0; return d; }  // [0, 360): a tiny negative angle folds to 0
 
 // An arc through p and q with the given bulge (non-zero), as a counter-clockwise arc.
 inline Ent BulgeArc(P2 p, P2 q, double bulge) {

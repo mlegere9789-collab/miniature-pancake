@@ -197,6 +197,7 @@ measure_poly("poly", "c5", "one point refused", [(2, 2)])
 measure_poly("poly", "c5", "a thin triangle of area 1e-6 is accepted", [(0, 0), (1, 0), (1, 2e-6)])
 measure_poly("poly", "c5", "a doubled area of exactly 1e-14 is accepted", [(0, 0), (1, 0), (1, 1e-14)])
 measure_poly("poly", "c5", "a doubled area just under 1e-14 is refused", [(0, 0), (1, 0), (1, 9e-15)])
+measure_poly("poly", "c5", "a doubled area of 9.99e-15 is refused", [(0, 0), (1, 0), (1, 9.99e-15)])
 measure_poly("poly", "c5", "two equal points and a third give no area", [(1, 1), (1, 1), (4, 5)])
 
 # mobile: its own corpus (distances between snapped points, rectangles and other point sequences)
@@ -497,10 +498,32 @@ def bulge(clause, label, p, q, ang_deg):
     lx, ly = -(q[1] - p[1]) / chord, (q[0] - p[0]) / chord
     d = (1 if theta > 0 else -1) * r * math.cos(abs(theta) / 2)  # signed distance of the centre to the left of p -> q
     c = (mx + d * lx, my + d * ly)
-    ap = math.degrees(math.atan2(p[1] - c[1], p[0] - c[0])) % 360
-    aq = math.degrees(math.atan2(q[1] - c[1], q[0] - c[0])) % 360
+    ap = wrap360(math.degrees(math.atan2(p[1] - c[1], p[0] - c[0])))
+    aq = wrap360(math.degrees(math.atan2(q[1] - c[1], q[0] - c[0])))
     s, e = (ap, aq) if theta > 0 else (aq, ap)
     add("bulge", clause, label, [p[0], p[1], q[0], q[1], b], [r, c[0], c[1], s, e, abs(ang_deg)], 1e-9)
+
+
+def bulge_raw(clause, label, p, q, b, start=None, end=None):
+    """a case given by its bulge; the exact start or end angle (known from exact rational arithmetic on the centre) may be pinned"""
+    theta = 4 * math.atan(b)
+    chord = math.hypot(q[0] - p[0], q[1] - p[1])
+    r = chord / (2 * math.sin(abs(theta) / 2))
+    mx, my = (p[0] + q[0]) / 2, (p[1] + q[1]) / 2
+    k = (1 - b * b) / (4 * b)
+    c = (mx - k * (q[1] - p[1]), my + k * (q[0] - p[0]))
+    ap = wrap360(math.degrees(math.atan2(p[1] - c[1], p[0] - c[0])))
+    aq = wrap360(math.degrees(math.atan2(q[1] - c[1], q[0] - c[0])))
+    s, e = (ap, aq) if b > 0 else (aq, ap)
+    s = s if start is None else start
+    e = e if end is None else end
+    add("bulge", clause, label, [p[0], p[1], q[0], q[1], b], [r, c[0], c[1], s, e, math.degrees(abs(theta))], 1e-9)
+
+
+def wrap360(x):
+    # the angle in [0, 360): Python's % gives exactly 360.0 for a tiny negative input, which is folded to 0 here
+    x = x % 360
+    return 0.0 if x >= 360 else x
 
 
 bulge("c1", "90 degrees counter-clockwise, bulge tan(22.5)", (0, 0), (2, 0), 90)
@@ -516,6 +539,8 @@ bulge("c3", "clockwise arc ending exactly to the right of the centre", (0, 4), (
 bulge("c3", "clockwise 90 degrees: negative bulge, counter-clockwise start and end swap", (0, 0), (2, 0), -90)
 bulge("c3", "clockwise 150 degrees", (3, -1), (5, 4), -150)
 bulge("c3", "clockwise half circle", (0, 0), (0, 8), -180)
+bulge_raw("c1", "start point exactly right of the centre (bulge 0.8): the start angle is 0, never 360", (3, 0), (5 / 3, 0.3), 0.8, start=0.0)
+bulge_raw("c1", "end point exactly right of the centre (bulge 0.5): the end angle is 0, never 360", (8 / 3, 0), (10 / 3, 0.5), 0.5, end=0.0)
 bulge("c3", "clockwise 300 degrees", (2, 2), (-1, 0), -300)
 
 
@@ -657,6 +682,10 @@ uang("web", "c2", "30.5 degrees in degrees minutes seconds, 4 digits", 30.5, 1, 
 uang("web", "c2", "45 degrees whole", 45.0, 1, 0)
 uang("web", "c2", "12.3456 degrees, 6 digits (seconds with 2 decimals)", 12.3456, 1, 6)
 uang("web", "c2", "minutes only at precision 2", 12.3456, 1, 2)
+uang("web", "c2", "precision 1 shows minutes: 12.5 degrees is 12d30'", 12.5, 1, 1)
+uang("web", "c2", "precision 1 rounds the minutes: 12.3456 degrees", 12.3456, 1, 1)
+uang("web", "c2", "precision 3 shows whole seconds: 12.5 degrees is 12d30'0\"", 12.5, 1, 3)
+uang("web", "c2", "precision 3 rounds the seconds: 12.3456 degrees", 12.3456, 1, 3)
 uang("web", "c2", "359.9999 degrees rounds to a full turn and shows zero", 359.9999, 1, 0)
 ulen("web", "c3", "the same 10.5 at 1/16 and at 1/2 differ", 10.5, 4, 3)
 ulen("web", "c3", "precision 0 shows whole inches", 10.5, 4, 0)
@@ -802,19 +831,19 @@ ROWS = [
     dict(id="D8-AUTOCAD-WEB-0100", split="D8-AUTOCAD-SPLITB-8105", test="FamCensus28WebUnitsArch", check="CheckUnits", table="web", op="the drawing units display of FormatLength and FormatAngle (architectural and degrees-minutes-seconds)",
          statement="With the linear format set to architectural with precision 1/16 a length of 10.5 displays as 0'-10 1/2\" (feet, inches and a reduced fraction of an inch with denominator 2^precision, nothing after the inches when the fraction is zero, a leading minus sign for a negative length, a value rounded to the nearest step, halves away from zero, with a carry into the next inch or foot); with the angular format degrees-minutes-seconds a value displays as degrees d, minutes ' and seconds \" (precision 0 degrees, 1 or 2 minutes, 3 or 4 whole seconds, 6 seconds with two decimals, a value rounding up to 360 degrees showing zero); the precision setting changes the displayed text of the same value.",
          clauses=[("c1", "architectural lengths at precision 1/16, 1/2 and others: feet, inches, reduced fraction, carry, sign, half-step rounding"),
-                  ("c2", "degrees-minutes-seconds angles at precision 0, 2, 4 and 6, and a value just under a full turn"),
+                  ("c2", "degrees-minutes-seconds angles at precision 0, 1, 2, 3, 4 and 6 (1 and 2 show minutes, 3 and 4 whole seconds), and a value just under a full turn"),
                   ("c3", "the same value displays differently when the precision setting changes, for lengths and angles")],
-         rest="the web app settings dialog, the dimension-style precision that stays independent of the drawing precision, and the display of created objects in the web app", tol="the displayed text equals exactly"),
+         rest="the web app settings dialog, the dimension-style precision that stays independent of the drawing precision, and the display of created objects in the web app; of the units display itself, not covered by this test: the scientific, decimal, engineering and fractional length formats (every precision), the grads, radians and surveyor's angle formats (every precision), degrees-minutes-seconds at precision 5, 7 and 8, the architectural precisions other than 0, 1, 3 and 4 (here 1/16, 1/2 and whole inches are pinned), and the clockwise direction, base angle and input style", tol="the displayed text equals exactly"),
     dict(id="D8-AUTOCAD-SNAP-0033", split="D8-AUTOCAD-SPLITB-8106", test="FamCensus28SnapUnits", check="CheckUnits", table="snap", op="the drawing units display of FormatLength and FormatAngle",
          statement="The drawing units set the display of lengths (scientific, decimal, engineering = feet and decimal inches, architectural = feet, inches and a fraction, fractional = units and a fraction) with a precision 0 to 8 (fractions in steps of 1/2^precision), and of angles (decimal degrees, degrees-minutes-seconds, grads, radians, surveyor's bearings) with a precision, a clockwise or counter-clockwise direction and a base direction for zero; the input style writes engineering, architectural and fractional values without spaces and with a hyphen before the fraction, and surveyor's bearings without spaces.",
-         clauses=[("c1", "the five length formats at several precisions, including carry, sign, and never a negative zero"),
+         clauses=[("c1", "the five length formats at several precisions, including carry and sign; the decimal format never shows a negative zero (a small negative value shows 0.00, without a minus sign)"),
                   ("c2", "the input style of the length formats"),
                   ("c3", "decimal degrees, degrees-minutes-seconds, grads and radians, with wrap into 0 to 360 degrees"),
                   ("c4", "surveyor's bearings: the four quadrants, the four axes, minutes and the input style"),
                   ("c5", "clockwise direction and a base angle shift the displayed value"),
                   ("c6", "precision extremes 0 and 8 and the matching steps"),
                   ("c7", "the unit settings are range checked: LUNITS 1 to 5, LUPREC 0 to 8, AUNITS 0 to 4, AUPREC 0 to 8, ANGDIR and UNITMODE 0 or 1, ANGBASE a finite number; a refused value leaves the setting as it was")],
-         rest="the insertion scale of the drawing, the unit-system choice and the units dialog", tol="the displayed text equals exactly"),
+         rest="the insertion scale of the drawing, the unit-system choice and the units dialog; and that the scientific, engineering, architectural and fractional length formats show no negative zero (a tiny negative value there still shows a minus sign before zero, which the test does not pin and which is not claimed)", tol="the displayed text equals exactly"),
     dict(id="D8-AUTOCAD-MODIFY-0018", split="D8-AUTOCAD-SPLITB-8107", test="FamCensus28AlignPairs", check="CheckAlign", table="align", op="the ALIGN transform of AlignObjects",
          statement="Aligning with one pair of points moves the source point onto the destination point; with two pairs it also turns the source edge so it lies along the destination edge (the points on the source edge land on the destination edge, at their distance from the first point unless scaling is chosen, in which case at distances multiplied by the destination edge length over the source edge length); with three pairs it turns the source plane onto the destination plane so that all three source points land on their destinations (a rigid motion); scaling is offered with two pairs only; none or more than three pairs, differing counts, coincident points of an edge and three collinear points are refused.",
          clauses=[("c1", "one pair is a pure translation of every point"),
@@ -825,7 +854,7 @@ ROWS = [
          rest="the selection of objects, the command prompts, the object-by-object preview and the 2D rotation shortcut", tol="mapped points within 1e-9 (relative or absolute); acceptance exact"),
     dict(id="D8-AUTOCAD-DRAW-0061", split="D8-AUTOCAD-SPLITB-8108", test="FamCensus28RegionMass", check="CheckMass", table="mass", op="the region mass properties of RegionMassProperties",
          statement="A closed loop of straight and arc (bulge) segments, with optional holes, has the mass properties of its region: area, perimeter (every loop), centroid, the moments of inertia about the X and Y axes through the origin (Ix = integral of y^2, Iy = integral of x^2) and the product Ixy, their radii of gyration, the same moments about the axes through the centroid, the polar moment (their sum) and the principal moments (the two roots of the centroidal tensor, larger first), whichever way round the loop runs; a loop with no area and a hole not smaller than the outer loop are refused.",
-         clauses=[("c1", "area, perimeter and centroid of a rectangle, a circle, a triangle, a D shape with an arc side and a rectangle given clockwise"),
+         clauses=[("c1", "area, perimeter and centroid of a rectangle, a circle, a triangle, a D shape with an arc side, a unit square, a small square and a repeated vertex"),
                   ("c2", "moments of inertia about the origin axes, the product of inertia and the radii of gyration"),
                   ("c3", "centroidal moments and product, centroidal radii, polar moment and principal moments"),
                   ("c4", "regions with holes: ring, square with a hole, disc with a rectangular hole"),

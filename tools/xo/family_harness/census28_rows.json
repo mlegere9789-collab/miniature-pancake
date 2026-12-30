@@ -68,7 +68,7 @@
   "program": "autocad",
   "op": "the distance, polygon, circle and region measures of cad2d and sq19",
   "statement": "The measure functions give the distance between two points (3-4-5 gives 5), the area, perimeter (closing side included) and centroid of the polygon through three or more points whichever way round they run (a 2 x 2 square has area 4 and perimeter 8), the area pi r^2 and perimeter 2 pi r of a circle, and the area, perimeter (every boundary) and centroid of a region with holes; fewer than 3 points, collinear points and a hole as large as or larger than the outer loop are refused.",
-  "corpus": "fam_census28_tests.cpp with data/fam_census28_data.h (gen_census28.py): 31 cases in 5 clause groups (c1 5, c2 8, c3 3, c4 8, c5 7); expected values from closed forms and exact arithmetic in Python",
+  "corpus": "fam_census28_tests.cpp with data/fam_census28_data.h (gen_census28.py): 32 cases in 5 clause groups (c1 5, c2 8, c3 3, c4 8, c5 8); expected values from closed forms and exact arithmetic in Python",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "distances, areas, perimeters and centroids within 1e-9 (relative or absolute); acceptance flags exact"
@@ -138,7 +138,7 @@
   "program": "autocad",
   "op": "the drawing units display of FormatLength and FormatAngle (architectural and degrees-minutes-seconds)",
   "statement": "With the linear format set to architectural with precision 1/16 a length of 10.5 displays as 0'-10 1/2\" (feet, inches and a reduced fraction of an inch with denominator 2^precision, nothing after the inches when the fraction is zero, a leading minus sign for a negative length, a value rounded to the nearest step, halves away from zero, with a carry into the next inch or foot); with the angular format degrees-minutes-seconds a value displays as degrees d, minutes ' and seconds \" (precision 0 degrees, 1 or 2 minutes, 3 or 4 whole seconds, 6 seconds with two decimals, a value rounding up to 360 degrees showing zero); the precision setting changes the displayed text of the same value.",
-  "corpus": "fam_census28_tests.cpp with data/fam_census28_data.h (gen_census28.py): 17 cases in 3 clause groups (c1 8, c2 5, c3 4); expected values from closed forms and exact arithmetic in Python",
+  "corpus": "fam_census28_tests.cpp with data/fam_census28_data.h (gen_census28.py): 21 cases in 3 clause groups (c1 8, c2 9, c3 4); expected values from closed forms and exact arithmetic in Python",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "the displayed text equals exactly"
@@ -150,14 +150,14 @@
    },
    {
     "id": "c2",
-    "text": "degrees-minutes-seconds angles at precision 0, 2, 4 and 6, and a value just under a full turn"
+    "text": "degrees-minutes-seconds angles at precision 0, 1, 2, 3, 4 and 6 (1 and 2 show minutes, 3 and 4 whole seconds), and a value just under a full turn"
    },
    {
     "id": "c3",
     "text": "the same value displays differently when the precision setting changes, for lengths and angles"
    }
   ],
-  "rest": "the web app settings dialog, the dimension-style precision that stays independent of the drawing precision, and the display of created objects in the web app",
+  "rest": "the web app settings dialog, the dimension-style precision that stays independent of the drawing precision, and the display of created objects in the web app; of the units display itself, not covered by this test: the scientific, decimal, engineering and fractional length formats (every precision), the grads, radians and surveyor's angle formats (every precision), degrees-minutes-seconds at precision 5, 7 and 8, the architectural precisions other than 0, 1, 3 and 4 (here 1/16, 1/2 and whole inches are pinned), and the clockwise direction, base angle and input style",
   "notes": "P2 census28 2026-12-30: test extra::FamCensus28WebUnitsArch in dino8-kernel/tests/extra/fam_census28_tests.cpp, tables from tools/xo/family_harness/gen_census28.py (oracle: closed-form plane geometry and exact arithmetic written in Python); clauses c1, c2, c3 all asserted; narrowed to the drawing units display of FormatLength and FormatAngle (architectural and degrees-minutes-seconds), remainder in open row D8-AUTOCAD-SPLITB-8105"
  },
  {
@@ -175,7 +175,7 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "the five length formats at several precisions, including carry, sign, and never a negative zero"
+    "text": "the five length formats at several precisions, including carry and sign; the decimal format never shows a negative zero (a small negative value shows 0.00, without a minus sign)"
    },
    {
     "id": "c2",
@@ -202,7 +202,7 @@
     "text": "the unit settings are range checked: LUNITS 1 to 5, LUPREC 0 to 8, AUNITS 0 to 4, AUPREC 0 to 8, ANGDIR and UNITMODE 0 or 1, ANGBASE a finite number; a refused value leaves the setting as it was"
    }
   ],
-  "rest": "the insertion scale of the drawing, the unit-system choice and the units dialog",
+  "rest": "the insertion scale of the drawing, the unit-system choice and the units dialog; and that the scientific, engineering, architectural and fractional length formats show no negative zero (a tiny negative value there still shows a minus sign before zero, which the test does not pin and which is not claimed)",
   "notes": "P2 census28 2026-12-30: test extra::FamCensus28SnapUnits in dino8-kernel/tests/extra/fam_census28_tests.cpp, tables from tools/xo/family_harness/gen_census28.py (oracle: closed-form plane geometry and exact arithmetic written in Python); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the drawing units display of FormatLength and FormatAngle, remainder in open row D8-AUTOCAD-SPLITB-8106"
  },
  {
@@ -257,7 +257,7 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "area, perimeter and centroid of a rectangle, a circle, a triangle, a D shape with an arc side and a rectangle given clockwise"
+    "text": "area, perimeter and centroid of a rectangle, a circle, a triangle, a D shape with an arc side, a unit square, a small square and a repeated vertex"
    },
    {
     "id": "c2",
@@ -298,7 +298,7 @@
   "program": "autocad",
   "op": "the bulge arcs of BulgeArc",
   "statement": "A polyline segment from p to q with bulge b = tan(angle / 4) is a circular arc whose included angle is 4 atan(b) (positive counter-clockwise, negative clockwise; a bulge of 1 is a half circle), with radius chord / (2 sin(|angle| / 2)) and a centre on the left of p to q at distance sign(b) r cos(|angle| / 2) from the chord midpoint (on the right for a clockwise arc under 180 degrees, past the chord for a major arc); the arc is reported counter-clockwise from its start angle to its end angle in [0, 360), so a clockwise segment starts at q.",
-  "corpus": "fam_census28_tests.cpp with data/fam_census28_data.h (gen_census28.py): 14 cases in 3 clause groups (c1 5, c2 4, c3 5); expected values from closed forms and exact arithmetic in Python",
+  "corpus": "fam_census28_tests.cpp with data/fam_census28_data.h (gen_census28.py): 16 cases in 3 clause groups (c1 7, c2 4, c3 5); expected values from closed forms and exact arithmetic in Python",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "radius, centre and angles within 1e-9 (relative or absolute)"
