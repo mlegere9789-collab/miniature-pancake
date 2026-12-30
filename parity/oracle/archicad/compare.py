@@ -17,6 +17,8 @@ REL = {"inside_skin_volume", "outside_skin_volume", "net_inside_area", "area", "
        "qto_volume", "surface_area", "profile_area", "area_top", "area_bottom", "edge_area", "holes_area", "volume_gross",
        "volume_net", "side_area_left", "side_area_right", "end_area"}
 ABS = {"length", "height", "end_thickness", "ridge_height", "inches", "thickness", "perimeter", "top_elev", "bottom_elev", "width"}
+REL |= {"area_net", "volume_net", "walls_area"}
+ABS |= {"perimeter_net", "walls_perimeter", "floor_thickness"}
 ALLOWED = EXACT | REL | ABS | {"value", "rounded", "parsed", "layer_volumes"}
 REL_TOL, ABS_TOL = 1e-6, 1e-6
 
@@ -36,7 +38,7 @@ def check_golden(golden, cases):
     for cid, r in golden.items():
         if cid not in cases:
             bad.append((cid, "unknown case id"))
-        extra = set(r.get("out", {})) - ALLOWED
+        extra = {k for k in r.get("out", {}) if base_key(k) not in ALLOWED}
         if extra:
             bad.append((cid, f"disallowed output keys {sorted(extra)}"))
         if isinstance(r.get("error"), str) and len(r["error"]) > 200:
@@ -46,7 +48,15 @@ def check_golden(golden, cases):
     return bad
 
 
+def base_key(key):
+    """w1_length -> length (per-wall keys of the room case)"""
+    if len(key) > 3 and key[0] == "w" and key[1].isdigit() and key[2] == "_":
+        return key[3:]
+    return key
+
+
 def same(key, g, d):
+    key = base_key(key)
     if g is None or d is None:
         return g is d
     if key in EXACT:

@@ -6,7 +6,7 @@ Observer machine, owner-authorised. Numbers, counts and flags only; no vendor ma
 
 | Program | Build | Cases generated | Golden records | Status |
 |---|---|---|---|---|
-| Archicad | 29.3000 INT (installed 29.0.0.3000) | 482 | **21** (9 wall lengths, 2 wall heights, 5 rectangular slabs, 5 beam lengths) | partial: elements drawn in the application window, quantities read over JSON |
+| Archicad | 29.3000 INT (installed 29.0.0.3000) | 485 | **24** (9 wall lengths, 3 wall heights, 5 rectangular slabs, 5 beam lengths, 1 closed room of 4 walls, 1 zone) | partial: elements drawn in the application window, quantities read over JSON |
 | SketchUp | 2026 (26.2.243) | 905 | **0** | not observed: the executable is no longer on disk (see below) |
 
 Nothing here reaches the "at least 600 / 500 cases" target in golden form. The generators and runners exist; the measurements do not.
@@ -20,6 +20,16 @@ Nothing here reaches the "at least 600 / 500 cases" target in golden form. The g
 * **Decision.** Elements are created by driving the application window (screen automation, authorised where no scripting route exists):
   Wall tool, first node by click, length typed into the tracker, Return, Escape. Quantities are then read back with the built-in
   property commands. This is slow, so only the wall length sweep was done.
+* **Measured, third tranche (3 more records).** A wall of 5.0 m at 0.1 m height (`ARC-WHGT-0003`). A closed 5 x 4 m room made with the rectangular wall method
+  (`ARC-ROOM-0001`, walls in drawing order): wall corner clean-up changes the inside-skin volume by wall, 3.75 / 2.8125 / 3.5625 / 2.625 m3 for walls of
+  5, 4, 5, 4 m (an isolated 5 m wall would give 3.75 and an isolated 4 m wall 3.0). A zone clicked inside that room (`ARC-ZROOM-0001`): calculated and net area
+  15.75 m2, perimeter 16.0 m, which equals the room measured to the inside of the 0.25 m core on every side (4.5 x 3.5 m); floor thickness 0.1 m.
+* **Driving Archicad: lessons for the next session.** The JSON port stops answering while a modal dialog is open, and keystrokes sent while one is open are lost.
+  Dialogs seen: an Information dialog about elements changed on unseen stories (Undo / Continue), a warning when deleting elevation markers, and "no closed
+  polygon" when a zone click lands outside the room. Typed tracker values work for the straight-wall chain only intermittently; the rectangular wall method
+  (`G` cycles the geometry method) and the slab tool take typed width, Tab, depth, Return reliably. The plan view is not visible in full-screen captures,
+  so positions on screen had to be checked through the window capture. The wall tool keeps its last bottom/top values between uses, which produced the
+  0.1 m wall and the unexpected heights above; reset them before drawing.
 * **Measured, second tranche (12 more records).** Rectangular slabs with the tool defaults (`ARC-SLABR-*`: 4x3, 2x3, 5x2, 1x1, 0.5x0.5 m; all 0.3 m thick,
   top elevation +0.1, bottom -0.2; top and bottom areas equal the rectangle area, edge area = perimeter x 0.3). Beams with the default 0.3 x 0.4 m section
   (`ARC-BEAMD-*`: 0.5, 1, 2, 6, 12 m; volume = length x 0.12, side areas = length x 0.4, end area 0.24). Two wall heights (`ARC-WHGT-*`: 2.4 and 5.5 m).

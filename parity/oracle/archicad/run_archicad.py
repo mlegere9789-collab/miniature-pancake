@@ -25,6 +25,11 @@ PROPS = {
         "volume_net": "General_NetVolume", "perimeter": "General_FloorPlanPerimeter", "top_elev": "Slab_TopElevation",
         "bottom_elev": "Slab_BottomElevation",
     },
+    "Zone": {
+        "area": "Zone_CalculatedArea", "area_net": "Zone_NetArea", "perimeter": "Zone_Perimeter", "perimeter_net": "Zone_NetPerimeter",
+        "walls_perimeter": "Zone_WallsPerimeter", "walls_area": "Zone_WallsSurfaceArea", "floor_thickness": "Zone_FloorThickness",
+        "volume_net": "General_NetVolume",
+    },
     "Beam": {
         "length": "Beam_LengthLeft", "side_area_left": "Beam_LeftSurfaceArea", "side_area_right": "Beam_RightSurfaceArea",
         "end_area": "Beam_EndSurfaceArea", "volume_gross": "General_GrossVolume", "volume_net": "General_NetVolume",
@@ -96,13 +101,30 @@ def main():
             t0 = time.time()
             op, g = case["op"], case["args"]
             if op == "wall_default":
-                hit = [e for e in data["Wall"] if close(e["length"], g["length"]) and close(e["height"], 3.0)]
+                # isolated wall: no junction clean-up, so the inside skin is exactly length x height x 0.25
+                hit = [e for e in data["Wall"] if close(e["length"], g["length"]) and close(e["height"], 3.0)
+                       and abs(e["inside_skin_volume"] - g["length"] * 3.0 * 0.25) < 1e-6]
             elif op == "wall_height_default":
-                hit = [e for e in data["Wall"] if close(e["length"], g["length"]) and close(e["height"], g["height"])]
+                hit = [e for e in data["Wall"] if close(e["length"], g["length"]) and close(e["height"], g["height"])
+                       and abs(e["inside_skin_volume"] - g["length"] * g["height"] * 0.25) < 1e-6]
             elif op == "slab_rect_default":
                 hit = [e for e in data["Slab"] if close(e["area_top"], g["w"] * g["h"]) and close(e["perimeter"], 2 * (g["w"] + g["h"]))]
             elif op == "beam_default":
                 hit = [e for e in data["Beam"] if close(e["length"], g["length"])]
+            elif op == "zone_in_room_rect":
+                hit = data["Zone"] if len(data["Zone"]) == 1 else []
+            elif op == "wall_room_rect":
+                # the room is the last four walls drawn (drawing order is preserved by GetElementsByType)
+                last4 = data["Wall"][-4:]
+                want = [g["w"], g["h"], g["w"], g["h"]]
+                if len(last4) == 4 and all(close(e["length"], x) and close(e["height"], 3.0) for e, x in zip(last4, want)):
+                    flat = {}
+                    for i, e in enumerate(last4, 1):
+                        for k in ("length", "inside_skin_volume", "outside_skin_volume", "net_inside_area"):
+                            flat[f"w{i}_{k}"] = e[k]
+                    hit = [flat]
+                else:
+                    hit = []
             else:
                 continue  # no element-creation route for the other ops: not measured
             if not hit or any(h != hit[0] for h in hit):

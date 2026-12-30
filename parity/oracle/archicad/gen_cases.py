@@ -39,9 +39,15 @@ def gen():
         add("WLEN", "wall_default", {"length": L}, F,
             ["length", "inside_skin_volume", "outside_skin_volume", "net_inside_area", "height", "end_thickness", "count"])
     # 4 m walls whose height was changed through the tool's top offset; the heights listed are the ones Archicad measured on the drawn walls.
-    for hgt in (2.4, 5.5):
-        add("WHGT", "wall_height_default", {"length": 4.0, "height": hgt}, F,
+    for ln, hgt in ((4.0, 2.4), (4.0, 5.5), (5.0, 0.1)):
+        add("WHGT", "wall_height_default", {"length": ln, "height": hgt}, F,
             ["length", "inside_skin_volume", "outside_skin_volume", "net_inside_area", "height", "end_thickness", "count"])
+    # A closed 5 x 4 m room drawn with the rectangular wall method (four walls, wall corner clean-up applied), and a zone placed inside it.
+    # wN_* = the N-th wall in drawing order (clockwise from the first corner).
+    room_m = [f"w{i}_{k}" for i in (1, 2, 3, 4) for k in ("length", "inside_skin_volume", "outside_skin_volume", "net_inside_area")] + ["count"]
+    add("ROOM", "wall_room_rect", {"w": 5.0, "h": 4.0}, "wall_junctions_solid_ops", room_m)
+    add("ZROOM", "zone_in_room_rect", {"w": 5.0, "h": 4.0}, "zones",
+        ["area", "area_net", "perimeter", "perimeter_net", "walls_perimeter", "walls_area", "floor_thickness", "volume_net", "count"])
     # Rectangular slabs drawn with the tool defaults (composite slab, 0.3 m thick), and beams with the default cross-section.
     for w, h in ((4.0, 3.0), (2.0, 3.0), (5.0, 2.0), (1.0, 1.0), (0.5, 0.5)):
         add("SLABR", "slab_rect_default", {"w": w, "h": h}, "slabs",
