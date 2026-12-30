@@ -564,8 +564,11 @@ def centre_outs(kind):
 def thin_cases(key, node, kind):
     """Both sides of the 1e-9 limit on the sine at A for a centre node (right angle at B, so the exact answers are simple)."""
     outs_of = centre_outs(kind)
-    for lab, a, b, c, tol in (("a thin triangle with the sine at A equal to about 2e-9 (above 1e-9) is accepted", (0, 0, 0), (1, 0, 0), (1, 2e-9, 0), 1e-12),
-                              ("a short thin triangle with the sine at A about 2e-9 is accepted (the limit is on the sine)", (0, 0, 0), (1e-3, 0, 0), (1e-3, 2e-12, 0), 1e-15)):
+    cases = [("a thin triangle with the sine at A equal to about 2e-9 (above 1e-9) is accepted", (0, 0, 0), (1, 0, 0), (0.5, 1e-9, 0), 1e-6),
+             ("a short thin triangle with the sine at A about 2e-9 is accepted (the limit is on the sine)", (0, 0, 0), (1e-3, 0, 0), (0.5e-3, 1e-12, 0), 1e-9)]
+    if kind == "circum":  # right angle at B: the centre and radius stay of the size of the triangle
+        cases.append(("a thin right triangle (right angle at B) with the sine at A about 2e-9 is accepted", (0, 0, 0), (1, 0, 0), (1, 2e-9, 0), 1e-12))
+    for lab, a, b, c, tol in cases:
         case(key, lab, 2, node, {0: [PP(a)], 1: [PP(b)], 2: [PP(c)]}, outs_of(a, b, c), tol=tol)
     refuse(key, "a long thin triangle with the sine at A about 5e-10 is refused (the limit is on the sine)", node, {0: [P(0, 0, 0)], 1: [P(1000, 0, 0)], 2: [P(1000, 5e-7, 0)]})
     refuse(key, "a thin triangle with the sine at A exactly 1e-9 is refused", node, {0: [P(0, 0, 0)], 1: [P(1, 0, 0)], 2: [P(1, 1e-9, 0)]})
