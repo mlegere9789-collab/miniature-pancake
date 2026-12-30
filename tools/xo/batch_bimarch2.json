@@ -1,7 +1,7 @@
 {
  "batch_id": "p2-bimarch2",
  "branch": "w0-p2-bimarch2",
- "scope_note": "exhaustive over every valid mutant of the claimed ranges, seed 11, run in the reduced gate project (tools/xo/family_harness/gate_trim_bimarch2.sh: the branch's own files copied byte for byte, the claimed translation unit as library and tests/extra/fam_bimarch2_tests.cpp with a small runner as test binary), the gate tree at the branch tip content: group 1 = dino8-kernel/include/dino8/kernel/sq30_bimarch2_calc.h lines 1-end (all new code: 1053 valid of 1054 candidates, 1 does not compile; 1038 killed, 15 survived, 98.6 percent; the survivor at line 616 (loop bound past the end) aborts under -fsanitize=address and counts as a kill, 1039/1053); group 2 = dino8-kernel/src/sq15_bim_layout.cpp lines 203-222 (SlantedWall, relied on by the single-slant clauses of D8-ARCHICAD-TOOLBOX-0007): 44 valid, 44 killed",
+ "scope_note": "exhaustive over every valid mutant of the claimed ranges, seed 23 (max-per-line 99, max 1064), run in the reduced gate project (tools/xo/family_harness/gate_trim_bimarch2.sh) at the branch content: group 1 = dino8-kernel/include/dino8/kernel/sq30_bimarch2_calc.h lines 1-end (1063 valid of 1064 candidates, 1 does not compile; 1048 killed, 15 survived, 98.6 percent; the survivor at line 619 (align loop bound past the end) aborts under -fsanitize=address and counts as a kill); group 2 = dino8-kernel/src/sq15_bim_layout.cpp lines 203-222 (SlantedWall, relied on by the single-slant clauses of D8-ARCHICAD-TOOLBOX-0007), seed 29: 44 valid, 44 killed",
  "legacy": false,
  "rows": [
   {
@@ -434,7 +434,11 @@
     },
     {
      "id": "c2",
-     "text": "a top not above the base and an opening outside or without height are refused"
+     "text": "a top not above the base (with or without an opening) and an opening outside or without height are refused"
+    },
+    {
+     "id": "c3",
+     "text": "the opening is optional: without one the offsets are zero and the member is still adjusted"
     }
    ],
    "gate_files": [
