@@ -4,7 +4,7 @@
  "scope_note": "These credits cover 25 Grasshopper rows (list arithmetic with broadcasting, trig functions with domain limits, majority, clamp, extremes, weighted mean, complex argument, triangle angles, domain division and search, set difference, disjointness, nearest member, ordinal text sort, stream selection, rotation of a direction), each rewritten into a measurable clause set and pinned by tables from independent Python oracles; none claims equality with the reference application output.",
  "claim_map": {
   "file": "dino8-kernel/src/gh_censustwentyfour.cpp",
-  "note": "Claimed code: every function of gh_censustwentyfour.cpp including the anonymous helpers (lines 11-213), gated in two ranges with every mutant the tool generates (--max-per-line 100, --max 3000, both above the candidate counts, so nothing is sampled out), at the branch tip 8c67c9161 (code and tests unchanged since), seed 303; tuning runs used seeds 101 and 202. Survivors are labelled in censustwentyfour_survivor_labels.json. The header declares the functions and result types and holds no logic.",
+  "note": "Claimed code: every function of gh_censustwentyfour.cpp including the anonymous helpers (lines 11-220), gated in two ranges with every mutant the tool generates (--max-per-line 100, --max 3000, both above the candidate counts, so nothing is sampled out), at the branch tip 613da9c7a (code and tests unchanged since), seed 505; tuning runs used seeds 101, 202, 303 and 404 (earlier tips). Survivors are labelled in censustwentyfour_survivor_labels.json. The header declares the functions and result types and holds no logic.",
   "tests_run": "all 25 tests of the family",
   "groups": [
    {
@@ -34,7 +34,7 @@
    {
     "gate": "parity/qc/w0_p2_census24_gate/shapes.json",
     "file": "dino8-kernel/src/gh_censustwentyfour.cpp",
-    "lines": "114-213",
+    "lines": "114-220",
     "what": "ComplexArgument, TriangleAngles, DivideDomain2, FindDomain, SetDifference, Disjoint, FindSimilar, SortText, StreamFilter, RotateDirection",
     "excluded": "nothing inside the listed functions",
     "rows": [

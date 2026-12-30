@@ -1,50 +1,5 @@
 [
  {
-  "gate": "numbers",
-  "file": "dino8-kernel/src/gh_censustwentyfour.cpp",
-  "line": 82,
-  "operator": "relational",
-  "mutation": "> -> >=",
-  "label": "equivalent",
-  "reason": "with lo equal to hi the swap exchanges two equal numbers"
- },
- {
-  "gate": "numbers",
-  "file": "dino8-kernel/src/gh_censustwentyfour.cpp",
-  "line": 83,
-  "operator": "relational",
-  "mutation": "< -> <=",
-  "label": "equivalent",
-  "reason": "with x equal to lo the result lo and the result x are the same number"
- },
- {
-  "gate": "numbers",
-  "file": "dino8-kernel/src/gh_censustwentyfour.cpp",
-  "line": 83,
-  "operator": "relational",
-  "mutation": "> -> >=",
-  "label": "equivalent",
-  "reason": "with x equal to hi the result hi and the result x are the same number"
- },
- {
-  "gate": "numbers",
-  "file": "dino8-kernel/src/gh_censustwentyfour.cpp",
-  "line": 92,
-  "operator": "relational",
-  "mutation": "< -> <=",
-  "label": "equivalent",
-  "reason": "with x equal to l the assignment stores the same number"
- },
- {
-  "gate": "numbers",
-  "file": "dino8-kernel/src/gh_censustwentyfour.cpp",
-  "line": 93,
-  "operator": "relational",
-  "mutation": "> -> >=",
-  "label": "equivalent",
-  "reason": "with x equal to h the assignment stores the same number"
- },
- {
   "gate": "shapes",
   "file": "dino8-kernel/src/gh_censustwentyfour.cpp",
   "line": 122,
@@ -74,19 +29,28 @@
  {
   "gate": "shapes",
   "file": "dino8-kernel/src/gh_censustwentyfour.cpp",
-  "line": 202,
+  "line": 172,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "label": "equivalent",
+  "reason": "starting the loop at index 1 only skips the comparison of member 0 with itself (best is 0 on entry), and a distance is never strictly less than itself, so best cannot change at i = 0"
+ },
+ {
+  "gate": "shapes",
+  "file": "dino8-kernel/src/gh_censustwentyfour.cpp",
+  "line": 174,
+  "operator": "logical",
+  "mutation": "|| -> &&",
+  "label": "equivalent",
+  "reason": "the half-distance branch matters only when both distances overflow; when exactly one overflows the other is finite and the direct comparison already orders them correctly (infinite is not below finite, finite is below infinite), and when neither does the branch is not taken in either version"
+ },
+ {
+  "gate": "shapes",
+  "file": "dino8-kernel/src/gh_censustwentyfour.cpp",
+  "line": 208,
   "operator": "relational",
   "mutation": "< -> <=",
   "label": "outside the claim",
-  "reason": "differs only for a sine of exactly 1e-12, which the pinned cases (1e-13 and 1e-7) do not reach; the statement does not claim the position of the limit"
- },
- {
-  "gate": "shapes",
-  "file": "dino8-kernel/src/gh_censustwentyfour.cpp",
-  "line": 202,
-  "operator": "literal-tolerance",
-  "mutation": "1e-12 -> 1e-9",
-  "label": "outside the claim",
-  "reason": "moves the parallel limit between the pinned sines 1e-13 and 1e-7 up to 1e-9, still between them; the statement says the position between the pinned values is not claimed (open remainder row)"
+  "reason": "differs only for a computed sine of exactly 1e-12, a value the pinned cases (5e-13 parallel, 2e-12 turned) do not reach; the row states the parallel limit only between those two sines and the exact position is in the open remainder row"
  }
 ]
