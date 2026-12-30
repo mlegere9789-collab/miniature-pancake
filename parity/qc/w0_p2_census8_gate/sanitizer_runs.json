@@ -1,0 +1,83 @@
+[
+ {
+  "file": "dino8-kernel/src/mesh_edit.cpp",
+  "line": 30,
+  "original": "  for (int i = 0; i < r.m_V.Count(); ++i) s.p.emplace_back(r.m_V[i].x, r.m_V[i].y, r.m_V[i].z);",
+  "mutated": "  for (int i = 0; i <= r.m_V.Count(); ++i) s.p.emplace_back(r.m_V[i].x, r.m_V[i].y, r.m_V[i].z);",
+  "operator": "relational",
+  "status": "killed (address sanitizer / libstdc++ bounds assertion)",
+  "asan": "mid redzone:       f2   Stack right redzone:     f3   Stack after return:      f5   Stack use after scope:   f8   Global redzone:          f9   Global init order:       f6   Poisoned by user:        f7   Container overflow:      fc   Array cookie:            ac   Intra object redzone:    bb   ASan i"
+ },
+ {
+  "file": "dino8-kernel/src/mesh_edit.cpp",
+  "line": 391,
+  "original": "    if (v >= 0 && v < static_cast<int>(s.p.size())) active[static_cast<size_t>(v)] = 1;",
+  "mutated": "    if (v >= 0 || v < static_cast<int>(s.p.size())) active[static_cast<size_t>(v)] = 1;",
+  "operator": "logical",
+  "status": "survived",
+  "asan": "not closed)] face centroids, vector areas and corner counts match (first unmatched expected face -1) ok: D8-BLENDER-CENSUS-0540 [zero repeat steps] the invalid input is refused with std::invalid_argument ok: D8-BLENDER-CENSUS-0540 [zero axis] the invalid input is refused with std::invalid_argument o"
+ },
+ {
+  "file": "dino8-kernel/src/mesh_edit.cpp",
+  "line": 391,
+  "original": "    if (v >= 0 && v < static_cast<int>(s.p.size())) active[static_cast<size_t>(v)] = 1;",
+  "mutated": "    if (v >= 0 && v <= static_cast<int>(s.p.size())) active[static_cast<size_t>(v)] = 1;",
+  "operator": "relational",
+  "status": "survived",
+  "asan": "not closed)] face centroids, vector areas and corner counts match (first unmatched expected face -1) ok: D8-BLENDER-CENSUS-0540 [zero repeat steps] the invalid input is refused with std::invalid_argument ok: D8-BLENDER-CENSUS-0540 [zero axis] the invalid input is refused with std::invalid_argument o"
+ },
+ {
+  "file": "dino8-kernel/src/mesh_edit.cpp",
+  "line": 937,
+  "original": "  for (size_t i = 0; i < seen.size(); ++i)",
+  "mutated": "  for (size_t i = 0; i <= seen.size(); ++i)",
+  "operator": "relational",
+  "status": "killed (address sanitizer / libstdc++ bounds assertion)",
+  "asan": "/usr/include/c++/13/bits/stl_vector.h:1128: std::vector<_Tp, _Alloc>::reference std::vector<_Tp, _Alloc>::operator[](size_type) [with _Tp = char; _Alloc = std::allocator<char>; reference = char&; size_type = long unsigned int]: Assertion '__n < this->size()' failed."
+ },
+ {
+  "file": "dino8-kernel/src/mesh_edit.cpp",
+  "line": 2127,
+  "original": "    for (int v = 0; v < nv; ++v) {",
+  "mutated": "    for (int v = 0; v <= nv; ++v) {",
+  "operator": "relational",
+  "status": "killed (address sanitizer / libstdc++ bounds assertion)",
+  "asan": "/usr/include/c++/13/bits/stl_vector.h:1128: std::vector<_Tp, _Alloc>::reference std::vector<_Tp, _Alloc>::operator[](size_type) [with _Tp = int; _Alloc = std::allocator<int>; reference = int&; size_type = long unsigned int]: Assertion '__n < this->size()' failed."
+ },
+ {
+  "file": "dino8-kernel/src/mesh_edit.cpp",
+  "line": 2133,
+  "original": "  for (int v = 0; v < nv; ++v) {",
+  "mutated": "  for (int v = 0; v <= nv; ++v) {",
+  "operator": "relational",
+  "status": "killed (address sanitizer / libstdc++ bounds assertion)",
+  "asan": "/usr/include/c++/13/bits/stl_vector.h:1128: std::vector<_Tp, _Alloc>::reference std::vector<_Tp, _Alloc>::operator[](size_type) [with _Tp = ON_3dVector; _Alloc = std::allocator<ON_3dVector>; reference = ON_3dVector&; size_type = long unsigned int]: Assertion '__n < this->size()' failed."
+ },
+ {
+  "file": "dino8-kernel/src/mesh_sq17.cpp",
+  "line": 270,
+  "original": "  for (int v = 0; v < nv; ++v) {",
+  "mutated": "  for (int v = 0; v <= nv; ++v) {",
+  "operator": "relational",
+  "status": "killed (address sanitizer / libstdc++ bounds assertion)",
+  "asan": "/usr/include/c++/13/bits/stl_vector.h:1128: std::vector<_Tp, _Alloc>::reference std::vector<_Tp, _Alloc>::operator[](size_type) [with _Tp = int; _Alloc = std::allocator<int>; reference = int&; size_type = long unsigned int]: Assertion '__n < this->size()' failed."
+ },
+ {
+  "file": "dino8-kernel/src/mesh_sq17.cpp",
+  "line": 288,
+  "original": "    for (int i = 1; i + 1 < k; ++i) n += ON_CrossProduct(ON_3dPoint(raw.m_V[face.vi[i]]) - p0, ON_3dPoint(raw.m_V[face.vi[i + 1]]) - p0);",
+  "mutated": "    for (int i = -1; i + 1 < k; ++i) n += ON_CrossProduct(ON_3dPoint(raw.m_V[face.vi[i]]) - p0, ON_3dPoint(raw.m_V[face.vi[i + 1]]) - p0);",
+  "operator": "unary-minus",
+  "status": "killed (address sanitizer / libstdc++ bounds assertion)",
+  "asan": "mid redzone:       f2   Stack right redzone:     f3   Stack after return:      f5   Stack use after scope:   f8   Global redzone:          f9   Global init order:       f6   Poisoned by user:        f7   Container overflow:      fc   Array cookie:            ac   Intra object redzone:    bb   ASan i"
+ },
+ {
+  "file": "dino8-kernel/src/mesh_sq17.cpp",
+  "line": 288,
+  "original": "    for (int i = 1; i + 1 < k; ++i) n += ON_CrossProduct(ON_3dPoint(raw.m_V[face.vi[i]]) - p0, ON_3dPoint(raw.m_V[face.vi[i + 1]]) - p0);",
+  "mutated": "    for (int i = 1; i + 1 < k; ++i) n += ON_CrossProduct(ON_3dPoint(raw.m_V[face.vi[i]]) - p0, ON_3dPoint(raw.m_V[face.vi[i + 1]]) + p0);",
+  "operator": "arith",
+  "status": "killed (a test failed)",
+  "asan": "ted 0.842106878757 FAILED: D8-BLENDER-CENSUS-0010 [bent quad sheet, gain 1.5] mask of vertex 5: got 0.270695149899, expected 0.148872837424 FAILED: D8-BLENDER-CENSUS-0010 [bent quad sheet, gain 1.5] mask of vertex 6: got 0.36927446723, expected 0.523114383221 FAILED: D8-BLENDER-CENSUS-0010 [bent qua"
+ }
+]

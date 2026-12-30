@@ -1,0 +1,29 @@
+[
+ {
+  "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+  "original": "if (!(v.Length() > 1e-12)) {",
+  "mutated": "if (!(v.Length() > 1.05e-12)) {",
+  "why": "unit vector threshold raised by 5 percent to 1.05e-12",
+  "test": "extra::FamCensusTenUnitVector",
+  "status": "killed",
+  "first_failing_check": "FAILED: D8-REVIT-CENSUS-1673 [small, 1.01e-12 long (just above the limit) [solved]] the node reports no error"
+ },
+ {
+  "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+  "original": "if (!(v.Length() > 1e-12)) {",
+  "mutated": "if (!(v.Length() >= 1e-12)) {",
+  "why": "unit vector threshold test made inclusive",
+  "test": "extra::FamCensusTenUnitVector",
+  "status": "killed",
+  "first_failing_check": "FAILED: D8-REVIT-CENSUS-1673 [exactly 1e-12 long [solved]] the node reports an error"
+ },
+ {
+  "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+  "original": "if (!(v.Length() > 1e-12)) {",
+  "mutated": "if (!(v.Length() > 1e-13)) {",
+  "why": "unit vector threshold lowered to 1e-13",
+  "test": "extra::FamCensusTenUnitVector",
+  "status": "killed",
+  "first_failing_check": "FAILED: D8-REVIT-CENSUS-1673 [exactly 1e-12 long [solved]] the node reports an error"
+ }
+]

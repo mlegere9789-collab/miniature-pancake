@@ -1,0 +1,951 @@
+{
+ "batch_id": "p2-renderanim2",
+ "branch": "w0-p2-renderanim2",
+ "scope_note": "These 30 credits cover closed-form timeline, marker, key-list, strip and output-size operations in the kernel's own render and animation settings model (renderanim2), pinned by Python-oracle tables; none claims equality with the reference application's result (that is in the open remainder rows D8-BLENDER-SPLITB-6001 to 6030).",
+ "claim_map": {
+  "source": "dino8-kernel/src/renderanim2_sq30.cpp",
+  "functions": {
+   "Refuse": {
+    "file": "dino8-kernel/src/renderanim2_sq30.cpp",
+    "lines": "13-13"
+   },
+   "ToInt": {
+    "file": "dino8-kernel/src/renderanim2_sq30.cpp",
+    "lines": "15-18"
+   },
+   "CheckStrip": {
+    "file": "dino8-kernel/src/renderanim2_sq30.cpp",
+    "lines": "20-24"
+   },
+   "FrameOffset": {
+    "file": "dino8-kernel/src/renderanim2_sq30.cpp",
+    "lines": "28-32"
+   },
+   "JumpTimeByDelta": {
+    "file": "dino8-kernel/src/renderanim2_sq30.cpp",
+    "lines": "34-38"
+   },
+   "JumpToEndpoint": {
+    "file": "dino8-kernel/src/renderanim2_sq30.cpp",
+    "lines": "40-45"
+   },
+   "AnimationStep": {
+    "file": "dino8-kernel/src/renderanim2_sq30.cpp",
+    "lines": "47-53"
+   },
+   "ChangeFrame": {
+    "file": "dino8-kernel/src/renderanim2_sq30.cpp",
+    "lines": "55-62"
+   },
+   "SetEndFrame": {
+    "file": "dino8-kernel/src/renderanim2_sq30.cpp",
+    "lines": "64-69"
+   },
+   "SetStartFrame": {
+    "file": "dino8-kernel/src/renderanim2_sq30.cpp",
+    "lines": "71-76"
+   },
+   "SetPreviewRange": {
+    "file": "dino8-kernel/src/renderanim2_sq30.cpp",
+    "lines": "78-78"
+   },
+   "ClearPreviewRange": {
+    "file": "dino8-kernel/src/renderanim2_sq30.cpp",
+    "lines": "80-83"
+   },
+   "JumpToKeyframe": {
+    "file": "dino8-kernel/src/renderanim2_sq30.cpp",
+    "lines": "85-95"
+   },
+   "JumpToMarker": {
+    "file": "dino8-kernel/src/renderanim2_sq30.cpp",
+    "lines": "97-107"
+   },
+   "JumpToSelectedMean": {
+    "file": "dino8-kernel/src/renderanim2_sq30.cpp",
+    "lines": "109-114"
+   },
+   "SelectMarkersAround": {
+    "file": "dino8-kernel/src/renderanim2_sq30.cpp",
+    "lines": "116-123"
+   },
+   "MoveSelectedMarkers": {
+    "file": "dino8-kernel/src/renderanim2_sq30.cpp",
+    "lines": "125-130"
+   },
+   "DuplicateSelectedMarkers": {
+    "file": "dino8-kernel/src/renderanim2_sq30.cpp",
+    "lines": "132-138"
+   },
+   "SetSelectedInterpolation": {
+    "file": "dino8-kernel/src/renderanim2_sq30.cpp",
+    "lines": "140-146"
+   },
+   "SetSelectedEasing": {
+    "file": "dino8-kernel/src/renderanim2_sq30.cpp",
+    "lines": "148-154"
+   },
+   "SetSelectedType": {
+    "file": "dino8-kernel/src/renderanim2_sq30.cpp",
+    "lines": "156-162"
+   },
+   "MirrorSelectedKeys": {
+    "file": "dino8-kernel/src/renderanim2_sq30.cpp",
+    "lines": "164-176"
+   },
+   "DeleteSelectedKeys": {
+    "file": "dino8-kernel/src/renderanim2_sq30.cpp",
+    "lines": "178-183"
+   },
+   "DuplicateSelectedKeys": {
+    "file": "dino8-kernel/src/renderanim2_sq30.cpp",
+    "lines": "185-197"
+   },
+   "PreviewRangeFromKeys": {
+    "file": "dino8-kernel/src/renderanim2_sq30.cpp",
+    "lines": "199-210"
+   },
+   "StripEnd": {
+    "file": "dino8-kernel/src/renderanim2_sq30.cpp",
+    "lines": "212-215"
+   },
+   "SyncActionLength": {
+    "file": "dino8-kernel/src/renderanim2_sq30.cpp",
+    "lines": "217-223"
+   },
+   "ApplyScale": {
+    "file": "dino8-kernel/src/renderanim2_sq30.cpp",
+    "lines": "225-232"
+   },
+   "ClearScale": {
+    "file": "dino8-kernel/src/renderanim2_sq30.cpp",
+    "lines": "234-240"
+   },
+   "SnapStrips": {
+    "file": "dino8-kernel/src/renderanim2_sq30.cpp",
+    "lines": "242-251"
+   },
+   "SplitStrip": {
+    "file": "dino8-kernel/src/renderanim2_sq30.cpp",
+    "lines": "253-265"
+   },
+   "SwapStrips": {
+    "file": "dino8-kernel/src/renderanim2_sq30.cpp",
+    "lines": "267-278"
+   },
+   "PreviewRangeFromStrips": {
+    "file": "dino8-kernel/src/renderanim2_sq30.cpp",
+    "lines": "280-291"
+   },
+   "SwapDimensions": {
+    "file": "dino8-kernel/src/renderanim2_sq30.cpp",
+    "lines": "293-296"
+   }
+  },
+  "test_file": "dino8-kernel/tests/extra/fam_renderanim2_tests.cpp",
+  "gate": "parity/qc/w0_p2_renderanim2_gate/renderanim2_family.json",
+  "gate_range": "13-296"
+ },
+ "rows": [
+  {
+   "id": "D8-BLENDER-SCREEN-0005",
+   "tests": [
+    "extra::FamRenderanim2AnimationStep"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Advancing playback by one step in the kernel's own timeline model: the current frame moves by the non-zero step; a step that would pass the scene end (or start) wraps to the first (or last) frame with playback still running when looping and otherwise stops on that end frame with playback stopped; a zero step or an empty range is refused"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_renderanim2_gate/renderanim2_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6001"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-SCREEN-0006",
+   "tests": [
+    "extra::FamRenderanim2JumpToEndpoint"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Jumping to an end of the timeline in the kernel's own model: the target is the first or last frame of the preview range when it is on and otherwise of the scene range; an empty effective range is refused"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_renderanim2_gate/renderanim2_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6002"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-SCREEN-0007",
+   "tests": [
+    "extra::FamRenderanim2FrameOffset"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Moving the current frame by a whole number of frames in the kernel's own model: the result is the current frame plus the offset, negative offsets allowed, and results beyond one billion frames either way are refused"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_renderanim2_gate/renderanim2_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6003"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-SCREEN-0010",
+   "tests": [
+    "extra::FamRenderanim2JumpTimeByDelta"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Jumping by a time delta in the kernel's own model: the delta in seconds is converted with frames per second = fps / base and rounded half away from zero, and added to the current frame; a non-positive fps or base is refused"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_renderanim2_gate/renderanim2_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6004"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-ANIM-0001",
+   "tests": [
+    "extra::FamRenderanim2ChangeFrame"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Setting the current frame from a number in the kernel's own model: with subframes on the whole part is the floor and the rest the subframe; with subframes off the number is rounded half up to a whole frame and the subframe is zero; a number that is not finite, or whose resulting whole frame is a billion or more in size, is refused"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_renderanim2_gate/renderanim2_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6005"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-ANIM-0028",
+   "tests": [
+    "extra::FamRenderanim2SetEndFrame"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Setting the scene end to the current frame in the kernel's own model: the end becomes the current frame and the start is pulled down to it when it would otherwise lie after the new end; nothing else changes"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_renderanim2_gate/renderanim2_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6006"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-ANIM-0064",
+   "tests": [
+    "extra::FamRenderanim2SetStartFrame"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Setting the scene start to the current frame in the kernel's own model: the start becomes the current frame and the end is pushed up to it when it would otherwise lie before the new start; nothing else changes"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_renderanim2_gate/renderanim2_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6007"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-ANIM-0052",
+   "tests": [
+    "extra::FamRenderanim2SetPreviewRange"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Setting the preview range from two frames in the kernel's own model: the smaller becomes its start, the larger its end, and the preview range is switched on"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_renderanim2_gate/renderanim2_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6008"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-ANIM-0051",
+   "tests": [
+    "extra::FamRenderanim2ClearPreviewRange"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Clearing the preview range in the kernel's own model: the preview range is switched off and its bounds are reset to the scene range; an empty scene range is refused"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_renderanim2_gate/renderanim2_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6009"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-SCREEN-0008",
+   "tests": [
+    "extra::FamRenderanim2JumpToKeyframe"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Jumping to a neighbouring key in the kernel's own model: forward gives the smallest key frame strictly after the current frame, backward the largest strictly before it, and the current frame is kept when there is none; duplicates and unordered input do not matter"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_renderanim2_gate/renderanim2_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6010"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-SCREEN-0009",
+   "tests": [
+    "extra::FamRenderanim2JumpToMarker"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Jumping to a neighbouring timeline marker in the kernel's own model: forward gives the smallest marker frame strictly after the current frame, backward the largest strictly before it, and the current frame is kept when there is none"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_renderanim2_gate/renderanim2_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6011"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-ACTION-0010",
+   "tests": [
+    "extra::FamRenderanim2JumpToSelectedMean"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Jumping to the selected keys in the kernel's own model: the current frame becomes the mean of the selected key frames rounded half away from zero; an empty selection is refused"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_renderanim2_gate/renderanim2_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6012"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MARKER-0011",
+   "tests": [
+    "extra::FamRenderanim2SelectMarkersAround"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Selecting markers around the current frame in the kernel's own model: markers strictly before (or strictly after) the current frame become selected; without extension all other markers are deselected, with extension existing selection is kept; marker frames never change"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_renderanim2_gate/renderanim2_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6013"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MARKER-0006",
+   "tests": [
+    "extra::FamRenderanim2MoveSelectedMarkers"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Moving markers in the kernel's own model: the frame of every selected marker changes by the offset, unselected markers and the selection flags stay; a result beyond one billion frames either way is refused"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_renderanim2_gate/renderanim2_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6014"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MARKER-0004",
+   "tests": [
+    "extra::FamRenderanim2DuplicateSelectedMarkers"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Duplicating markers in the kernel's own model: every marker is kept, selection is cleared on the originals, and one new selected marker per selected original is appended at the same frame in the original order"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_renderanim2_gate/renderanim2_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6015"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-ACTION-0012",
+   "tests": [
+    "extra::FamRenderanim2SetSelectedInterpolation"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Setting the interpolation of keys in the kernel's own model: the mode (0 constant, 1 linear, 2 Bezier, 3 to 12 the easing curves) is stored on every selected key and nothing else changes; a mode outside 0 to 12 is refused"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_renderanim2_gate/renderanim2_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6016"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-ACTION-0008",
+   "tests": [
+    "extra::FamRenderanim2SetSelectedEasing"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Setting the easing side of keys in the kernel's own model: the mode (0 automatic, 1 in, 2 out, 3 in and out) is stored on every selected key and nothing else changes; a mode outside 0 to 3 is refused"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_renderanim2_gate/renderanim2_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6017"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-ACTION-0014",
+   "tests": [
+    "extra::FamRenderanim2SetSelectedType"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Setting the key type in the kernel's own model: the type (0 to 5) is stored on every selected key and nothing else changes; a type outside 0 to 5 is refused"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_renderanim2_gate/renderanim2_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6018"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-ACTION-0016",
+   "tests": [
+    "extra::FamRenderanim2MirrorSelectedKeys"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Mirroring keys in the kernel's own model: mode 0 reflects the frames, mode 1 the values, of the selected keys about the pivot (new = 2 * pivot - old), the other fields are kept, and the list is ordered by frame with ties in their earlier order; any other mode is refused"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_renderanim2_gate/renderanim2_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6019"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-ACTION-0005",
+   "tests": [
+    "extra::FamRenderanim2DeleteSelectedKeys"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Deleting keys in the kernel's own model: every selected key is removed and the unselected keys remain in their order with all fields unchanged"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_renderanim2_gate/renderanim2_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6020"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-ACTION-0006",
+   "tests": [
+    "extra::FamRenderanim2DuplicateSelectedKeys"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Duplicating keys in the kernel's own model: each selected key is deselected and immediately followed by a selected copy with the same frame, value and modes; unselected keys are kept in place"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_renderanim2_gate/renderanim2_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6021"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-ACTION-0019",
+   "tests": [
+    "extra::FamRenderanim2PreviewRangeFromKeys"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Setting the preview range from the selected keys in the kernel's own model: the start is the lowest selected frame rounded down, the end the highest rounded up, and the preview range is switched on; no selected key is refused"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_renderanim2_gate/renderanim2_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6022"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-NLA-0002",
+   "tests": [
+    "extra::FamRenderanim2SyncActionLength"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Syncing a strip with its action in the kernel's own model: the strip takes the given action frame range and its end becomes start + (action end - action start) * scale * repeat; an empty or reversed action range or a non-positive scale or repeat is refused"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_renderanim2_gate/renderanim2_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6023"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-NLA-0005",
+   "tests": [
+    "extra::FamRenderanim2ApplyScale"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Applying a strip's scale in the kernel's own model: the scale is folded into the action range (action end = action start + (action end - action start) * scale), the scale becomes 1, and the end is recomputed as start + length * repeat; a non-positive scale or repeat or an empty action range is refused"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_renderanim2_gate/renderanim2_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6024"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-NLA-0008",
+   "tests": [
+    "extra::FamRenderanim2ClearScale"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Clearing a strip's scale in the kernel's own model: the scale becomes 1 with the action range kept, and the end is recomputed as start + (action end - action start) * repeat; a non-positive scale or repeat or an empty action range is refused"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_renderanim2_gate/renderanim2_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6025"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-NLA-0028",
+   "tests": [
+    "extra::FamRenderanim2SnapStrips"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Snapping strips in the kernel's own model: the start of every selected strip moves to the nearest whole frame (halves round up) and the end moves by the same amount, so the length is kept; unselected strips and all other fields are unchanged"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_renderanim2_gate/renderanim2_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6026"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-NLA-0030",
+   "tests": [
+    "extra::FamRenderanim2SplitStrip"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Splitting a strip in the kernel's own model: at a frame strictly inside a strip with repeat 1 it becomes two selected strips, the first ending and the second starting on that frame, and the action frame at the cut, action start + (cut - start) / scale, ends the first action range and starts the second; cuts on or outside the ends, a repeat other than 1 and invalid strips are refused"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_renderanim2_gate/renderanim2_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6027"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-NLA-0031",
+   "tests": [
+    "extra::FamRenderanim2SwapStrips"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Swapping two strips on one track in the kernel's own model: the second takes the first's start, the first follows it after the original gap, both keep their lengths and all other fields; strips that overlap, touch in the wrong order or have no length are refused"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_renderanim2_gate/renderanim2_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6028"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-NLA-0023",
+   "tests": [
+    "extra::FamRenderanim2PreviewRangeFromStrips"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Setting the preview range from the selected strips in the kernel's own model: the start is the lowest selected strip start rounded down, the end the highest selected strip end rounded up, and the preview range is switched on; no selected strip is refused"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_renderanim2_gate/renderanim2_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6029"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-RENDER-0014",
+   "tests": [
+    "extra::FamRenderanim2SwapDimensions"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Swapping the output orientation in the kernel's own model: the horizontal and vertical resolution exchange values and so do the horizontal and vertical pixel aspect; a non-positive resolution or aspect is refused"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule, empty and single-element inputs and ties in rounding"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_renderanim2_gate/renderanim2_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-6030"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "tool": "asan replay of mutgate2 survivors",
+ "driver": "asan_rh/dp_main.cpp (all DpCases)",
+ "flags": "-fsanitize=address,undefined -D_GLIBCXX_ASSERTIONS",
+ "gate": "sketch.json",
+ "results": [
+  {
+   "line": 58,
+   "operator": "arith",
+   "original": "  std::vector<std::pair<size_t, size_t>> todo = {{0, p.size() - 1}};",
+   "mutated": "  std::vector<std::pair<size_t, size_t>> todo = {{0, p.size() + 1}};",
+   "verdict": "killed",
+   "exit": -6,
+   "evidence": "/usr/include/c++/13/bits/stl_vector.h:1147: std::vector<_Tp, _Alloc>::const_reference std::vector<_Tp, _Alloc>::operator[](size_type) const [with _Tp = dino8::k"
+  },
+  {
+   "line": 58,
+   "operator": "literal-int",
+   "original": "  std::vector<std::pair<size_t, size_t>> todo = {{0, p.size() - 1}};",
+   "mutated": "  std::vector<std::pair<size_t, size_t>> todo = {{0, p.size() - 0}};",
+   "verdict": "killed",
+   "exit": -6,
+   "evidence": "/usr/include/c++/13/bits/stl_vector.h:1147: std::vector<_Tp, _Alloc>::const_reference std::vector<_Tp, _Alloc>::operator[](size_type) const [with _Tp = dino8::k"
+  },
+  {
+   "line": 64,
+   "operator": "relational",
+   "original": "    for (size_t i = a + 1; i < b; ++i) {",
+   "mutated": "    for (size_t i = a + 1; i <= b; ++i) {",
+   "verdict": "survived",
+   "exit": 0,
+   "evidence": "bad=0"
+  },
+  {
+   "line": 64,
+   "operator": "literal-int",
+   "original": "    for (size_t i = a + 1; i < b; ++i) {",
+   "mutated": "    for (size_t i = a + 0; i < b; ++i) {",
+   "verdict": "survived",
+   "exit": 0,
+   "evidence": "bad=0"
+  }
+ ]
+}

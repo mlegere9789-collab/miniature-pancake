@@ -1,0 +1,87 @@
+{
+ "files": [
+  "dino8-kernel/src/mesh_edit.cpp",
+  "dino8-kernel/src/mesh_edit_sq13.cpp",
+  "dino8-kernel/src/mesh_edit_sq13b.cpp"
+ ],
+ "note": "Claimed code: the functions named below and the helpers they rely on, in six gated ranges. Each range was gated with every mutant the tool generates for it (--max-per-line 30 and --max 3000, both above the candidate counts, so nothing is sampled out), seed 91, at the branch tip, with all nineteen FamMeshSubTwo tests. Not claimed and so outside every range: mesh_edit.cpp TriangulatePolygon (lines 64-78) and the more-than-four-corners branch of FromSoup (lines 104-108), which only outlines of five or more corners reach (named in the remainder rows), and every other function of the three files (SplitOffFaces, DissolveFaces, DeleteEdgeLoop, FlatLinkedFaces, StepFaceSelection and so on). One kernel fix is part of this branch: SimilarFaces compared corner counts with the numeric slack although its header says the threshold plays no part; the Sides case now compares counts exactly.",
+ "tests_run": "all nineteen FamMeshSubTwo tests against every range",
+ "groups": [
+  {
+   "name": "helpers_sharp_split",
+   "gate": "parity/qc/w0_p2_meshsubtwo_gate/helpers_sharp_split.json",
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "lines": "26-62,80-103,109-205",
+   "what": "shared helpers ToSoup, Newell, AddFace, FromSoup (up to the three-and-four-corner faces), Key, EdgeFaces, Dsu, CheckFaceIndex; SharpMeshEdges, SplitMeshEdges, EdgeSplitByAngle",
+   "relied_on_by": "every row",
+   "rows": [
+    "D8-BLENDER-MESH-0144",
+    "D8-RHINO-MESH-0090",
+    "D8-RHINO-MESH-0031"
+   ]
+  },
+  {
+   "name": "dissolve",
+   "gate": "parity/qc/w0_p2_meshsubtwo_gate/dissolve.json",
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "lines": "629-679,702-740",
+   "what": "DissolveGroups, GroupsOf, DissolveEdges, DissolveVertices",
+   "rows": [
+    "D8-BLENDER-MESH-0024",
+    "D8-BLENDER-MESH-0028"
+   ]
+  },
+  {
+   "name": "select",
+   "gate": "parity/qc/w0_p2_meshsubtwo_gate/select.json",
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "lines": "847-902,981-1137",
+   "what": "StepSelection, GrowVertexSelection, ShrinkVertexSelection, NonManifoldMeshEdges, ShadeSmoothByAngle, ShortestEdgePath, ShortestVertexPathAcrossFaces, EdgeLoopThrough",
+   "rows": [
+    "D8-BLENDER-UV-0041",
+    "D8-BLENDER-UV-0036",
+    "D8-RHINO-MESH-0026",
+    "D8-BLENDER-MESH-0144",
+    "D8-BLENDER-UV-0047",
+    "D8-BLENDER-UV-0048",
+    "D8-BLENDER-MESH-0123"
+   ]
+  },
+  {
+   "name": "misc",
+   "gate": "parity/qc/w0_p2_meshsubtwo_gate/misc.json",
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "lines": "1492-1511,1566-1621,1668-1690,1924-1975,2073-2085",
+   "what": "DuplicateFaces, FacePerimeter, SimilarFaces, LinkedFaces, TriangulateFaces, InteriorMeshFaces",
+   "rows": [
+    "D8-BLENDER-MESH-0030",
+    "D8-BLENDER-UV-0044",
+    "D8-BLENDER-UV-0038",
+    "D8-RHINO-MESH-0017",
+    "D8-RHINO-MESH-0087",
+    "D8-RHINO-MESH-0026"
+   ]
+  },
+  {
+   "name": "linked_sq13",
+   "gate": "parity/qc/w0_p2_meshsubtwo_gate/linked_sq13.json",
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "lines": "17-57,121-149",
+   "what": "FaceRings, Bad, CheckVertices, Sorted, Find, LinkedVerticesOf, LinkedFacesOf",
+   "rows": [
+    "D8-BLENDER-UV-0037"
+   ]
+  },
+  {
+   "name": "rings_sq13b",
+   "gate": "parity/qc/w0_p2_meshsubtwo_gate/rings_sq13b.json",
+   "file": "dino8-kernel/src/mesh_edit_sq13b.cpp",
+   "lines": "11-35,209-245",
+   "what": "Bad, Rings, Key, EdgeRingThrough",
+   "rows": [
+    "D8-BLENDER-UV-0034",
+    "D8-BLENDER-MESH-0124"
+   ]
+  }
+ ]
+}

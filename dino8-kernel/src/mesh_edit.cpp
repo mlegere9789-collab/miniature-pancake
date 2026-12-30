@@ -1601,7 +1601,7 @@ std::vector<int> SimilarFaces(const Mesh& mesh, const std::vector<int>& seeds, S
       switch (type) {
         case SimilarFace::Area: hit = compare_number(area[i], area[k]); break;
         case SimilarFace::Perimeter: hit = compare_number(perimeter[i], perimeter[k]); break;
-        case SimilarFace::Sides: hit = compare_number(static_cast<double>(s.f[i].size()), static_cast<double>(s.f[k].size())) && (compare != SimilarCompare::Equal || s.f[i].size() == s.f[k].size()); break;
+        case SimilarFace::Sides: hit = compare == SimilarCompare::Equal ? s.f[i].size() == s.f[k].size() : (compare == SimilarCompare::Greater ? s.f[i].size() >= s.f[k].size() : s.f[i].size() <= s.f[k].size()); break;
         case SimilarFace::Normal: {
           const double ang = std::acos(std::max(-1.0, std::min(1.0, normal[i] * normal[k]))) * 180.0 / ON_PI;
           hit = compare == SimilarCompare::Equal ? ang <= threshold + 1e-9 : (compare == SimilarCompare::Greater ? ang >= threshold - 1e-9 : ang <= threshold + 1e-9);

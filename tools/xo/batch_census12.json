@@ -1,0 +1,531 @@
+{
+ "batch_id": "p2-census12",
+ "branch": "w0-p2-census12",
+ "scope_note": "These credits cover 16 Blender census rows (node and modifier factories) whose maths the kernel now has as small closed-form functions (boolean math, compare, bit math, axis-angle, euler and quaternion rotations, rotate vector, align to vector, matrix product, transform split, sharp edges by angle and four stroke edits), each rewritten into a measurable clause set and pinned by tables from an independent Python oracle; none claims equality with the reference application's output data.",
+ "claim_map": {
+  "file": "dino8-kernel/include/dino8/kernel/nodemath_censustwelve.h",
+  "note": "Claimed code: the whole header nodemath_censustwelve.h except the three result-struct declarations at the top and the namespace end. Each group is gated with every mutant the tool generates for its lines (--max-per-line 100, above the largest per-line count, --max 3000, above the candidate count). All three groups were run at commit d8e895198 (the last commit that touches code or tests; later commits add only Register text, label and gate-record files): logic seed 811, rot seed 812, strokes seed 813. Counts: valid = tried minus compile_failed: logic 111 (111 killed, 0 survived), rot 451 (444, 7), strokes 295 (288, 7). Mutants that the tool does not generate (a removed fabs on the squareness test, a limit moved to 1.1e-9 or 0.9e-9 for squareness and for the align test, an angle + 1e-6 on the sharp-edge test) were tried by hand at commit aef22f2e (the later change only adds three stroke-simplify cases and so cannot let one of them survive); each fails at least one registered test.",
+  "tests_run": "extra::FamCensusTwelveBooleanMath, Compare, BitMath, AxisAngle, EulerToRotation, InvertRotation, RotateRotation, RotateVector, AlignRotation, MultiplyMatrices, SeparateTransform, SharpEdgesByAngle, StrokeSubdivide, StrokeArray, StrokeSmooth, StrokeSimplify",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census12_gate/logic.json",
+    "file": "dino8-kernel/include/dino8/kernel/nodemath_censustwelve.h",
+    "lines": "42-103",
+    "what": "the vector helpers (IsFinite3, Sub3, Add3, Mul3, Dot3, Cross3, Len3) that every row relies on, BooleanMath, CompareNumbers and BitMath",
+    "excluded": "the declarations of the structs V3, Quat, Edge (lines 22-40)",
+    "rows": [
+     "D8-BLENDER-CENSUS-0392",
+     "D8-BLENDER-CENSUS-0391",
+     "D8-BLENDER-CENSUS-0420",
+     "D8-BLENDER-CENSUS-0401",
+     "D8-BLENDER-CENSUS-0402",
+     "D8-BLENDER-CENSUS-0403",
+     "D8-BLENDER-CENSUS-0404",
+     "D8-BLENDER-CENSUS-0405",
+     "D8-BLENDER-CENSUS-0407",
+     "D8-BLENDER-CENSUS-0412",
+     "D8-BLENDER-CENSUS-0414",
+     "D8-BLENDER-CENSUS-0243",
+     "D8-BLENDER-CENSUS-0254",
+     "D8-BLENDER-CENSUS-0244",
+     "D8-BLENDER-CENSUS-0253",
+     "D8-BLENDER-CENSUS-0252"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census12_gate/rot.json",
+    "file": "dino8-kernel/include/dino8/kernel/nodemath_censustwelve.h",
+    "lines": "105-260",
+    "what": "Hamilton, Canonical, AxisAngleToRotation, EulerToRotation, Normalised, InvertRotation, RotateRotation, RotateVector, AlignRotationToVector, MultiplyMatrices and SeparateTransform (with the struct Parts declaration inside the range)",
+    "excluded": "none",
+    "rows": [
+     "D8-BLENDER-CENSUS-0401",
+     "D8-BLENDER-CENSUS-0402",
+     "D8-BLENDER-CENSUS-0403",
+     "D8-BLENDER-CENSUS-0404",
+     "D8-BLENDER-CENSUS-0405",
+     "D8-BLENDER-CENSUS-0407",
+     "D8-BLENDER-CENSUS-0412",
+     "D8-BLENDER-CENSUS-0414"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census12_gate/strokes.json",
+    "file": "dino8-kernel/include/dino8/kernel/nodemath_censustwelve.h",
+    "lines": "262-411",
+    "what": "SharpEdgesByAngle, SubdivideStroke, ArrayStroke, SmoothStroke, DistanceSquaredToSegment and SimplifyStroke",
+    "excluded": "none",
+    "rows": [
+     "D8-BLENDER-CENSUS-0243",
+     "D8-BLENDER-CENSUS-0254",
+     "D8-BLENDER-CENSUS-0244",
+     "D8-BLENDER-CENSUS-0253",
+     "D8-BLENDER-CENSUS-0252"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-BLENDER-CENSUS-0392",
+   "tests": [
+    "extra::FamCensusTwelveBooleanMath"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "operations 0 to 4 (and, or, not, nand, nor) give the truth table for all four value pairs, not ignoring a and ignoring b"
+    },
+    {
+     "id": "c2",
+     "text": "operations 5 to 8 (xnor, xor, imply, a and not b) give the truth table for all four value pairs"
+    },
+    {
+     "id": "c3",
+     "text": "operations -1, 9 and 100 are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census12_gate/logic.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7201"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0391",
+   "tests": [
+    "extra::FamCensusTwelveCompare"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the four ordering operations give the exact answer for a below, equal to and above b, negative operands and with a large eps that does not change the ordering"
+    },
+    {
+     "id": "c2",
+     "text": "equal and not equal at a distance exactly eps (equal), just inside and just outside eps, with eps 0 and either operand larger"
+    },
+    {
+     "id": "c3",
+     "text": "operation 6 and -1, a not a number, an infinite operand, a negative eps for equal and for less, and an eps that is not a number or infinite are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census12_gate/logic.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7202"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0420",
+   "tests": [
+    "extra::FamCensusTwelveBitMath"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "and, or, xor and not equal the masked Python results for positive, negative, extreme and zero values"
+    },
+    {
+     "id": "c2",
+     "text": "left shifts (into the sign bit and past the top) and right shifts (negative and positive values, counts 0 and 31) equal the closed form"
+    },
+    {
+     "id": "c3",
+     "text": "shift counts 32, -1 and 100 and operation numbers 6 and -1 are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census12_gate/logic.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7203"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0401",
+   "tests": [
+    "extra::FamCensusTwelveAxisAngle"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the quaternion equals the closed form for the three coordinate axes, slanted and non-unit axes, angles 0, pi, 2 pi, negative and above 2 pi"
+    },
+    {
+     "id": "c2",
+     "text": "an axis of length 2e-12 is accepted and one of 5e-13 and exactly 1e-12 is refused"
+    },
+    {
+     "id": "c3",
+     "text": "a zero axis, a non-finite axis coordinate and a non-finite angle are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census12_gate/logic.json",
+    "parity/qc/w0_p2_census12_gate/rot.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7204"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0402",
+   "tests": [
+    "extra::FamCensusTwelveEulerToRotation"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the quaternion equals the matrix route for no turn, quarter turns about each axis, mixed turns and a gimbal-lock pitch of 90 degrees"
+    },
+    {
+     "id": "c2",
+     "text": "turns whose half-angle products would give a negative w come back with w not negative (the opposite sign of the same rotation)"
+    },
+    {
+     "id": "c3",
+     "text": "a turn that is not a number or infinite is refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census12_gate/logic.json",
+    "parity/qc/w0_p2_census12_gate/rot.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7205"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0403",
+   "tests": [
+    "extra::FamCensusTwelveInvertRotation"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "unit quaternions of several axes and angles come back conjugated"
+    },
+    {
+     "id": "c2",
+     "text": "quaternions of length 4, 0.5 and 1e6 are turned to unit length first; length 2e-12 is accepted"
+    },
+    {
+     "id": "c3",
+     "text": "length 5e-13, exactly 1e-12, the zero quaternion and non-finite parts are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census12_gate/logic.json",
+    "parity/qc/w0_p2_census12_gate/rot.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7206"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0404",
+   "tests": [
+    "extra::FamCensusTwelveRotateRotation"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "fixed-frame and own-frame results equal the matrix route for quarter turns about x and y, a general pair in both orders and the identity"
+    },
+    {
+     "id": "c2",
+     "text": "a product with negative w is flipped, exact zero-w products take the sign that makes the first non-zero vector part positive, scaled inputs are normalised and a first input of length 2e-12 is accepted"
+    },
+    {
+     "id": "c3",
+     "text": "a zero first, a zero second, a first of length 5e-13 and non-finite parts are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census12_gate/logic.json",
+    "parity/qc/w0_p2_census12_gate/rot.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7207"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0405",
+   "tests": [
+    "extra::FamCensusTwelveRotateVector"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the Rodrigues result for a quarter turn, a half turn, slanted axes, a negative angle, a vector along the axis, the zero vector and the identity"
+    },
+    {
+     "id": "c2",
+     "text": "scaled quaternions (length 4 and 0.01), the opposite sign of a rotation and a large vector give the same results to rounding"
+    },
+    {
+     "id": "c3",
+     "text": "the zero quaternion, length 5e-13, a non-finite vector and a non-finite quaternion are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census12_gate/logic.json",
+    "parity/qc/w0_p2_census12_gate/rot.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7208"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0407",
+   "tests": [
+    "extra::FamCensusTwelveAlignRotation"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the quaternion equals the atan2 route for each axis onto coordinate and slanted targets, a target already on the axis (identity), scaled targets and a very short target"
+    },
+    {
+     "id": "c2",
+     "text": "a target exactly against the axis gives the half turn about the next axis for all three axes; directions 3e-5 and 4.36e-5 from the opposite (1 + cos at 0.45 and 0.95 times the limit) give the half turn and 4.58e-5 and 5e-5 (1.05 and 1.25 times) the ordinary rotation"
+    },
+    {
+     "id": "c3",
+     "text": "axis 3 and -1, the zero target, a target of 5e-13 and non-finite targets are refused; a target of length 2e-12 is accepted"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census12_gate/logic.json",
+    "parity/qc/w0_p2_census12_gate/rot.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7209"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0412",
+   "tests": [
+    "extra::FamCensusTwelveMultiplyMatrices"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "integer products are exact in both orders (which differ), the identity on either side, a zero matrix and translate-after-scale against scale-after-translate"
+    },
+    {
+     "id": "c2",
+     "text": "products of rotation transforms, of fractional entries and of large entries match to rounding"
+    },
+    {
+     "id": "c3",
+     "text": "a non-finite entry in a (first, middle and last diagonal positions) or in b (positions 7 and 15) is refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census12_gate/logic.json",
+    "parity/qc/w0_p2_census12_gate/rot.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7210"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0414",
+   "tests": [
+    "extra::FamCensusTwelveSeparateTransform"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "identity, translation only, scale only and rotations of every quaternion-recovery branch (small turn, turns of 3.1 about x, y and z and of 3 about three slanted axes) give back the parts that built the matrix"
+    },
+    {
+     "id": "c2",
+     "text": "scales 1e-6, 2e-12 and 1.05e-12 (each column) and columns at the squareness limit and at 0.95 times it, with either sign of the dot product (each pair, and with lengths 2 and 3), are accepted"
+    },
+    {
+     "id": "c3",
+     "text": "any last row other than exactly 0 0 0 1 (errors of 1e-13 in each place), scales 0.95e-12, 5e-13, exactly 1e-12 and 0 in each column, columns beyond the squareness limit (2e-9 and 1.05 times it, each pair, and with lengths 2 and 3, also with a negative dot product), shears of either sign, mirrored transforms and non-finite entries are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census12_gate/logic.json",
+    "parity/qc/w0_p2_census12_gate/rot.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7211"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0243",
+   "tests": [
+    "extra::FamCensusTwelveSharpEdgesByAngle"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "cube, tetrahedron, a two-quad roof and two coplanar triangles give the edge lists at thresholds below and above their dihedral angles"
+    },
+    {
+     "id": "c2",
+     "text": "a threshold of exactly 90 degrees leaves a cube's 90 degree edges not sharp, thresholds 1e-4 and 1e-9 either side flip them, boundary edges are never sharp, three faces on an edge are sharp at threshold pi, a wrongly wound face is not repaired, and a far-off or larger mesh gives the same list"
+    },
+    {
+     "id": "c3",
+     "text": "a threshold of -0.1, 3.15 or not a number, a 2-corner face, a vertex number out of range or negative, repeated corners, collinear corners, non-finite vertices a normal of length exactly 1e-12 and one of 2.5e-13 are refused; an empty mesh and a face with a normal of length 4e-12 are accepted and one of 2.5e-13 refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census12_gate/logic.json",
+    "parity/qc/w0_p2_census12_gate/strokes.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7212"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0254",
+   "tests": [
+    "extra::FamCensusTwelveStrokeSubdivide"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "open strokes of 1, 2 and 4 points with 0, 1, 2 and 3 cuts give the exact interpolated lists"
+    },
+    {
+     "id": "c2",
+     "text": "closed strokes of 2, 3 and 4 points with 0 to 4 cuts, 100 cuts and fractional points give the exact lists"
+    },
+    {
+     "id": "c3",
+     "text": "no points, 101 cuts, negative cuts, a closed single point and non-finite points are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census12_gate/logic.json",
+    "parity/qc/w0_p2_census12_gate/strokes.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7213"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0244",
+   "tests": [
+    "extra::FamCensusTwelveStrokeArray"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "1, 2, 3, 4 and 5 copies with constant offsets, zero offset and a single point stroke match the closed form"
+    },
+    {
+     "id": "c2",
+     "text": "relative offsets (unit, per axis, flat stroke, stroke off the origin) use the box size, and 1000 copies are accepted"
+    },
+    {
+     "id": "c3",
+     "text": "no points, counts 0, -2 and 1001, a non-finite offset and non-finite points are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census12_gate/logic.json",
+    "parity/qc/w0_p2_census12_gate/strokes.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7214"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0253",
+   "tests": [
+    "extra::FamCensusTwelveStrokeSmooth"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "open strokes with factors 0.25, 0.5, 0.7 and 1 and 1 to 4 passes equal the exact iteration, including the three-point case"
+    },
+    {
+     "id": "c2",
+     "text": "factor 0 and 0 passes change nothing, strokes of 1 and 2 points are unchanged, closed strokes of 2, 4 and 5 points follow the wrapped iteration and 1000 passes are accepted"
+    },
+    {
+     "id": "c3",
+     "text": "no points, factors -0.1, 1.1 and not a number, steps -1 and 1001 and non-finite points are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census12_gate/logic.json",
+    "parity/qc/w0_p2_census12_gate/strokes.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7215"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0252",
+   "tests": [
+    "extra::FamCensusTwelveStrokeSimplify"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "collinear points, a bump above and below the tolerance, a staircase, a two-sided recursion, a space path and tolerance 0 give the expected kept lists"
+    },
+    {
+     "id": "c2",
+     "text": "a point exactly the tolerance away is dropped and one just over is kept, tied points choose the first, points beyond either end of the chord are measured to the end point, closed loops measure to the repeated point, and 1 to 2 point strokes and repeated points are handled"
+    },
+    {
+     "id": "c3",
+     "text": "no points, negative, not-a-number and infinite tolerances and non-finite points are refused; tolerance 0 is accepted"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census12_gate/logic.json",
+    "parity/qc/w0_p2_census12_gate/strokes.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7216"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,517 @@
+{
+ "tool": "mutgate2 2.0",
+ "tests": [
+  "extra::FamGrasshopperFlowM0014",
+  "extra::FamGrasshopperFlowM0015",
+  "extra::FamGrasshopperFlowM0019",
+  "extra::FamGrasshopperFlowM0028",
+  "extra::FamGrasshopperFlowM0030",
+  "extra::FamGrasshopperFlowM0031",
+  "extra::FamGrasshopperFlowM0035",
+  "extra::FamGrasshopperFlowM0039",
+  "extra::FamGrasshopperFlowM0082",
+  "extra::FamGrasshopperFlowM0083",
+  "extra::FamGrasshopperFlowM0115",
+  "extra::FamGrasshopperFlowM0116",
+  "extra::FamGrasshopperFlowM0117",
+  "extra::FamGrasshopperFlowM0123",
+  "extra::FamGrasshopperFlowM0124",
+  "extra::FamGrasshopperFlowM0125",
+  "extra::FamGrasshopperFlowM0126",
+  "extra::FamGrasshopperFlowM0127",
+  "extra::FamGrasshopperFlowM0128",
+  "extra::FamGrasshopperFlowM0130",
+  "extra::FamGrasshopperFlowM0131",
+  "extra::FamGrasshopperFlowM0137",
+  "extra::FamGrasshopperFlowS0006",
+  "extra::FamGrasshopperFlowS0008",
+  "extra::FamGrasshopperFlowS0009",
+  "extra::FamGrasshopperFlowS0011",
+  "extra::FamGrasshopperFlowS0013",
+  "extra::FamGrasshopperFlowS0014",
+  "extra::FamGrasshopperFlowV0005"
+ ],
+ "control": null,
+ "lines": [
+  "dino8-app/src/flow/FlowData.h:67-69,72"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowData.h"
+ ],
+ "commit": "4071cb7f97141f83bbc22def466e187e6c086b72",
+ "seed": "91",
+ "executed_line_count": 4,
+ "candidate_mutants": 4,
+ "baseline": {
+  "extra::FamGrasshopperFlowM0014": {
+   "seconds": 0.02,
+   "checks_ok": 32,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0014"
+   ],
+   "ok_hash": "f0d1e61bb5748c9e"
+  },
+  "extra::FamGrasshopperFlowM0015": {
+   "seconds": 0.02,
+   "checks_ok": 84,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0015"
+   ],
+   "ok_hash": "1547557fb1a84bd8"
+  },
+  "extra::FamGrasshopperFlowM0019": {
+   "seconds": 0.02,
+   "checks_ok": 50,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0019"
+   ],
+   "ok_hash": "96c8ddb891349ddf"
+  },
+  "extra::FamGrasshopperFlowM0028": {
+   "seconds": 0.03,
+   "checks_ok": 202,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0028"
+   ],
+   "ok_hash": "cb1951333cb3652b"
+  },
+  "extra::FamGrasshopperFlowM0030": {
+   "seconds": 0.02,
+   "checks_ok": 62,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0030"
+   ],
+   "ok_hash": "6f26dbb5e8f729ba"
+  },
+  "extra::FamGrasshopperFlowM0031": {
+   "seconds": 0.02,
+   "checks_ok": 94,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0031"
+   ],
+   "ok_hash": "ba930352047b5a82"
+  },
+  "extra::FamGrasshopperFlowM0035": {
+   "seconds": 0.02,
+   "checks_ok": 42,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0035"
+   ],
+   "ok_hash": "3ca817052a2f38f7"
+  },
+  "extra::FamGrasshopperFlowM0039": {
+   "seconds": 0.02,
+   "checks_ok": 22,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0039"
+   ],
+   "ok_hash": "0b5603110076d7e8"
+  },
+  "extra::FamGrasshopperFlowM0082": {
+   "seconds": 0.03,
+   "checks_ok": 32,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0082"
+   ],
+   "ok_hash": "9ab8c8d6ae0ef48a"
+  },
+  "extra::FamGrasshopperFlowM0083": {
+   "seconds": 0.03,
+   "checks_ok": 32,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0083"
+   ],
+   "ok_hash": "97a3fbb48aa7eb5f"
+  },
+  "extra::FamGrasshopperFlowM0115": {
+   "seconds": 0.03,
+   "checks_ok": 43,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0115"
+   ],
+   "ok_hash": "cc3045bcadf79c99"
+  },
+  "extra::FamGrasshopperFlowM0116": {
+   "seconds": 0.02,
+   "checks_ok": 22,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0116"
+   ],
+   "ok_hash": "1a6200b365a92df4"
+  },
+  "extra::FamGrasshopperFlowM0117": {
+   "seconds": 0.02,
+   "checks_ok": 22,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0117"
+   ],
+   "ok_hash": "5b51bd278f2e1751"
+  },
+  "extra::FamGrasshopperFlowM0123": {
+   "seconds": 0.02,
+   "checks_ok": 32,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0123"
+   ],
+   "ok_hash": "80fa4ed1bc0b197d"
+  },
+  "extra::FamGrasshopperFlowM0124": {
+   "seconds": 0.02,
+   "checks_ok": 22,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0124"
+   ],
+   "ok_hash": "aa9101e8d518b19a"
+  },
+  "extra::FamGrasshopperFlowM0125": {
+   "seconds": 0.02,
+   "checks_ok": 32,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0125"
+   ],
+   "ok_hash": "21cdfc73332d1cd3"
+  },
+  "extra::FamGrasshopperFlowM0126": {
+   "seconds": 0.02,
+   "checks_ok": 32,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0126"
+   ],
+   "ok_hash": "4cccc5e685b4fff1"
+  },
+  "extra::FamGrasshopperFlowM0127": {
+   "seconds": 0.02,
+   "checks_ok": 32,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0127"
+   ],
+   "ok_hash": "02ee795c9596198a"
+  },
+  "extra::FamGrasshopperFlowM0128": {
+   "seconds": 0.02,
+   "checks_ok": 32,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0128"
+   ],
+   "ok_hash": "ffd4ca8e8043ce8a"
+  },
+  "extra::FamGrasshopperFlowM0130": {
+   "seconds": 0.02,
+   "checks_ok": 22,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0130"
+   ],
+   "ok_hash": "69ef7ef283696ab4"
+  },
+  "extra::FamGrasshopperFlowM0131": {
+   "seconds": 0.02,
+   "checks_ok": 22,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0131"
+   ],
+   "ok_hash": "63b39b49edbe9ce9"
+  },
+  "extra::FamGrasshopperFlowM0137": {
+   "seconds": 0.02,
+   "checks_ok": 22,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowM0137"
+   ],
+   "ok_hash": "efe3b0cf3b8be9f9"
+  },
+  "extra::FamGrasshopperFlowS0006": {
+   "seconds": 0.02,
+   "checks_ok": 94,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowS0006"
+   ],
+   "ok_hash": "881f28a6e5963680"
+  },
+  "extra::FamGrasshopperFlowS0008": {
+   "seconds": 0.02,
+   "checks_ok": 92,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowS0008"
+   ],
+   "ok_hash": "917f5433c3b0eebe"
+  },
+  "extra::FamGrasshopperFlowS0009": {
+   "seconds": 0.02,
+   "checks_ok": 42,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowS0009"
+   ],
+   "ok_hash": "513ca6cad1e82989"
+  },
+  "extra::FamGrasshopperFlowS0011": {
+   "seconds": 0.02,
+   "checks_ok": 56,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowS0011"
+   ],
+   "ok_hash": "b32e7f432a342d23"
+  },
+  "extra::FamGrasshopperFlowS0013": {
+   "seconds": 0.02,
+   "checks_ok": 82,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowS0013"
+   ],
+   "ok_hash": "2a76194fa92d7158"
+  },
+  "extra::FamGrasshopperFlowS0014": {
+   "seconds": 0.02,
+   "checks_ok": 92,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowS0014"
+   ],
+   "ok_hash": "19a66725e390ec96"
+  },
+  "extra::FamGrasshopperFlowV0005": {
+   "seconds": 0.02,
+   "checks_ok": 89,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGrasshopperFlowV0005"
+   ],
+   "ok_hash": "c4f85cb8d9de0fb6"
+  }
+ },
+ "mutants_tried": 4,
+ "killed": 4,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowData.h",
+   "line": 69,
+   "function": "dino8::flow::Value::Boolean(bool)",
+   "original": "  static Value Boolean(bool v) { Value r; r.kind = Kind::Boolean; r.num = v ? 1 : 0; return r; }",
+   "mutated": "  static Value Boolean(bool v) { Value r; r.kind = Kind::Boolean; r.num = v ? 2 : 0; return r; }",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-MATHS-0028 Gate And: Gate And truth table: output 0 item 3 is True, expected kind b value 1",
+   "killed_by": "extra::FamGrasshopperFlowM0028"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.h",
+   "line": 69,
+   "function": "dino8::flow::Value::Boolean(bool)",
+   "original": "  static Value Boolean(bool v) { Value r; r.kind = Kind::Boolean; r.num = v ? 1 : 0; return r; }",
+   "mutated": "  static Value Boolean(bool v) { Value r; r.kind = Kind::Boolean; r.num = v ? -1 : 0; return r; }",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-MATHS-0028 Gate And: Gate And truth table: output 0 item 3 is True, expected kind b value 1",
+   "killed_by": "extra::FamGrasshopperFlowM0028"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.h",
+   "line": 69,
+   "function": "dino8::flow::Value::Boolean(bool)",
+   "original": "  static Value Boolean(bool v) { Value r; r.kind = Kind::Boolean; r.num = v ? 1 : 0; return r; }",
+   "mutated": "  static Value Boolean(bool v) { Value r; r.kind = Kind::Boolean; r.num = v ? 1 : 1; return r; }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-MATHS-0028 Gate And: Gate And truth table: output 0 item 0 is True, expected kind b value 0",
+   "killed_by": "extra::FamGrasshopperFlowM0028"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.h",
+   "line": 69,
+   "function": "dino8::flow::Value::Boolean(bool)",
+   "original": "  static Value Boolean(bool v) { Value r; r.kind = Kind::Boolean; r.num = v ? 1 : 0; return r; }",
+   "mutated": "  static Value Boolean(bool v) { Value r; r.kind = Kind::Boolean; r.num = v ? 0 : 0; return r; }",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-MATHS-0028 Gate And: Gate And truth table: output 0 item 3 is False, expected kind b value 1",
+   "killed_by": "extra::FamGrasshopperFlowM0028"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-int": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowData.h :: dino8::flow::Value::Boolean(bool)": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 188.7,
+  "per_mutant_wall": 47.18,
+  "per_mutant_worker_mean": 0.08,
+  "build_mean": null,
+  "test_mean": 0.08,
+  "baseline_tests": 0.6,
+  "jobs": 2,
+  "schemata_build_total": 186.9,
+  "end_to_end": 318.6
+ },
+ "jobs": 2,
+ "max": 100000,
+ "paths": {
+  "schemata": 4,
+  "fallback_rebuild": 0,
+  "syntax_check_compile_failed": 0,
+  "fallback_compile_failed": 0,
+  "fallback_reasons": {}
+ },
+ "schemata": {
+  "enabled": true,
+  "generations": 1,
+  "builds": 1,
+  "planned_in_pool": 4,
+  "rejected_in_pool": 0
+ },
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowData.h",
+   "line": 69,
+   "function": "dino8::flow::Value::Boolean(bool)",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "  static Value Boolean(bool v) { Value r; r.kind = Kind::Boolean; r.num = v ? 1 : 0; return r; }",
+   "mutated": "  static Value Boolean(bool v) { Value r; r.kind = Kind::Boolean; r.num = v ? 2 : 0; return r; }",
+   "mutant_id": 1,
+   "path": "schemata",
+   "killed_by": "extra::FamGrasshopperFlowM0028",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-MATHS-0028 Gate And: Gate And truth table: output 0 item 3 is True, expected kind b value 1",
+   "test_seconds": 0.08,
+   "seconds": 0.08,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.h",
+   "line": 69,
+   "function": "dino8::flow::Value::Boolean(bool)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "  static Value Boolean(bool v) { Value r; r.kind = Kind::Boolean; r.num = v ? 1 : 0; return r; }",
+   "mutated": "  static Value Boolean(bool v) { Value r; r.kind = Kind::Boolean; r.num = v ? -1 : 0; return r; }",
+   "mutant_id": 2,
+   "path": "schemata",
+   "killed_by": "extra::FamGrasshopperFlowM0028",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-MATHS-0028 Gate And: Gate And truth table: output 0 item 3 is True, expected kind b value 1",
+   "test_seconds": 0.09,
+   "seconds": 0.09,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.h",
+   "line": 69,
+   "function": "dino8::flow::Value::Boolean(bool)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  static Value Boolean(bool v) { Value r; r.kind = Kind::Boolean; r.num = v ? 1 : 0; return r; }",
+   "mutated": "  static Value Boolean(bool v) { Value r; r.kind = Kind::Boolean; r.num = v ? 1 : 1; return r; }",
+   "mutant_id": 3,
+   "path": "schemata",
+   "killed_by": "extra::FamGrasshopperFlowM0028",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-MATHS-0028 Gate And: Gate And truth table: output 0 item 0 is True, expected kind b value 0",
+   "test_seconds": 0.08,
+   "seconds": 0.08,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.h",
+   "line": 69,
+   "function": "dino8::flow::Value::Boolean(bool)",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "  static Value Boolean(bool v) { Value r; r.kind = Kind::Boolean; r.num = v ? 1 : 0; return r; }",
+   "mutated": "  static Value Boolean(bool v) { Value r; r.kind = Kind::Boolean; r.num = v ? 0 : 0; return r; }",
+   "mutant_id": 4,
+   "path": "schemata",
+   "killed_by": "extra::FamGrasshopperFlowM0028",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-MATHS-0028 Gate And: Gate And truth table: output 0 item 3 is False, expected kind b value 1",
+   "test_seconds": 0.09,
+   "seconds": 0.09,
+   "confirmed_alone": true
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_sq29.h",
+  "line": 444,
+  "original": "  if (v.size() < at + 4) throw std::out_of_range(\"four bytes past the end\");",
+  "mutated": "  if (v.size() < at + 3) throw std::out_of_range(\"four bytes past the end\");",
+  "status": "killed (asan)",
+  "asan": "==1460==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x50800000c5f0 at pc 0x56177f31ab88 bp 0x7ffca207cb30 sp 0x7ffca207cb20"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_sq29.h",
+  "line": 444,
+  "original": "  if (v.size() < at + 4) throw std::out_of_range(\"four bytes past the end\");",
+  "mutated": "  if (v.size() < at + -4) throw std::out_of_range(\"four bytes past the end\");",
+  "status": "killed (asan)",
+  "asan": "==1670==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x50800000c5f0 at pc 0x5630af318b88 bp 0x7ffc02280530 sp 0x7ffc02280520"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_sq29.h",
+  "line": 444,
+  "original": "  if (v.size() < at + 4) throw std::out_of_range(\"four bytes past the end\");",
+  "mutated": "  if (v.size() < at - 4) throw std::out_of_range(\"four bytes past the end\");",
+  "status": "killed (asan)",
+  "asan": "==2365==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x50800000c5f0 at pc 0x55857af8ab88 bp 0x7fff63342260 sp 0x7fff63342250"
+ }
+]

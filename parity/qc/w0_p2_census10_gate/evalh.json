@@ -1,0 +1,988 @@
+{
+ "tool": "mutgate2 2.0",
+ "tests": [
+  "extra::FamCensusTenAbs",
+  "extra::FamCensusTenSine",
+  "extra::FamCensusTenCosine",
+  "extra::FamCensusTenTangent",
+  "extra::FamCensusTenSqrt",
+  "extra::FamCensusTenRadians",
+  "extra::FamCensusTenMax",
+  "extra::FamCensusTenMin",
+  "extra::FamCensusTenModulus",
+  "extra::FamCensusTenPower",
+  "extra::FamCensusTenFactorial",
+  "extra::FamCensusTenSeries",
+  "extra::FamCensusTenMassAddition",
+  "extra::FamCensusTenCross",
+  "extra::FamCensusTenDot",
+  "extra::FamCensusTenUnitVector",
+  "extra::FamCensusTenVectorReverse",
+  "extra::FamCensusTenVectorAdd",
+  "extra::FamCensusTenConstructPoint",
+  "extra::FamCensusTenPointX",
+  "extra::FamCensusTenPointY",
+  "extra::FamCensusTenPointZ"
+ ],
+ "control": null,
+ "lines": [
+  "dino8-app/src/flow/FlowGraph.h:59,62-79"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowGraph.h"
+ ],
+ "commit": "de7d96970db5a7f292cfe5e9127aac48215e7d0e",
+ "seed": "97",
+ "executed_line_count": 9,
+ "candidate_mutants": 20,
+ "baseline": {
+  "extra::FamCensusTenAbs": {
+   "seconds": 0.03,
+   "checks_ok": 74,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenAbs"
+   ],
+   "ok_hash": "0db9f720e27e7ebc"
+  },
+  "extra::FamCensusTenSine": {
+   "seconds": 0.03,
+   "checks_ok": 131,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenSine"
+   ],
+   "ok_hash": "7d70e4bbea30f3be"
+  },
+  "extra::FamCensusTenCosine": {
+   "seconds": 0.03,
+   "checks_ok": 131,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenCosine"
+   ],
+   "ok_hash": "e504a34c9a6d0017"
+  },
+  "extra::FamCensusTenTangent": {
+   "seconds": 0.03,
+   "checks_ok": 123,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenTangent"
+   ],
+   "ok_hash": "4a2c28a7d04f2f1f"
+  },
+  "extra::FamCensusTenSqrt": {
+   "seconds": 0.03,
+   "checks_ok": 75,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenSqrt"
+   ],
+   "ok_hash": "bf179af4793d1891"
+  },
+  "extra::FamCensusTenRadians": {
+   "seconds": 0.03,
+   "checks_ok": 67,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenRadians"
+   ],
+   "ok_hash": "c299a1fa7741303e"
+  },
+  "extra::FamCensusTenMax": {
+   "seconds": 0.03,
+   "checks_ok": 76,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenMax"
+   ],
+   "ok_hash": "8b4b8454a7d7ef43"
+  },
+  "extra::FamCensusTenMin": {
+   "seconds": 0.03,
+   "checks_ok": 76,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenMin"
+   ],
+   "ok_hash": "26856251b6d030cd"
+  },
+  "extra::FamCensusTenModulus": {
+   "seconds": 0.03,
+   "checks_ok": 102,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenModulus"
+   ],
+   "ok_hash": "99d6dd78fea01cbf"
+  },
+  "extra::FamCensusTenPower": {
+   "seconds": 0.03,
+   "checks_ok": 93,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenPower"
+   ],
+   "ok_hash": "b8f7a0741856cffb"
+  },
+  "extra::FamCensusTenFactorial": {
+   "seconds": 0.03,
+   "checks_ok": 180,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenFactorial"
+   ],
+   "ok_hash": "3724347be35b71a3"
+  },
+  "extra::FamCensusTenSeries": {
+   "seconds": 1.74,
+   "checks_ok": 189,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenSeries"
+   ],
+   "ok_hash": "5eef398dc72de369"
+  },
+  "extra::FamCensusTenMassAddition": {
+   "seconds": 0.02,
+   "checks_ok": 116,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenMassAddition"
+   ],
+   "ok_hash": "57b0b97a3a417e2d"
+  },
+  "extra::FamCensusTenCross": {
+   "seconds": 0.03,
+   "checks_ok": 304,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenCross"
+   ],
+   "ok_hash": "9be944428eda8640"
+  },
+  "extra::FamCensusTenDot": {
+   "seconds": 0.02,
+   "checks_ok": 95,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenDot"
+   ],
+   "ok_hash": "6e43700642792d47"
+  },
+  "extra::FamCensusTenUnitVector": {
+   "seconds": 0.02,
+   "checks_ok": 106,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenUnitVector"
+   ],
+   "ok_hash": "4d9c1622ad8b7771"
+  },
+  "extra::FamCensusTenVectorReverse": {
+   "seconds": 0.02,
+   "checks_ok": 61,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenVectorReverse"
+   ],
+   "ok_hash": "7688f65b964d63df"
+  },
+  "extra::FamCensusTenVectorAdd": {
+   "seconds": 0.02,
+   "checks_ok": 60,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenVectorAdd"
+   ],
+   "ok_hash": "4f6cd2da9c983efa"
+  },
+  "extra::FamCensusTenConstructPoint": {
+   "seconds": 0.02,
+   "checks_ok": 45,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenConstructPoint"
+   ],
+   "ok_hash": "6a93439cb0052ed5"
+  },
+  "extra::FamCensusTenPointX": {
+   "seconds": 0.02,
+   "checks_ok": 52,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenPointX"
+   ],
+   "ok_hash": "12f31fb8a1834aed"
+  },
+  "extra::FamCensusTenPointY": {
+   "seconds": 0.02,
+   "checks_ok": 52,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenPointY"
+   ],
+   "ok_hash": "cc4045806a0e7900"
+  },
+  "extra::FamCensusTenPointZ": {
+   "seconds": 0.02,
+   "checks_ok": 52,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensusTenPointZ"
+   ],
+   "ok_hash": "2146191c80c677e0"
+  }
+ },
+ "mutants_tried": 20,
+ "killed": 20,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 59,
+   "function": "dino8::flow::EvalContext::In(int) const",
+   "original": "  const Value& In(int i) const { return i < static_cast<int>(items.size()) ? items[i] : null_; }",
+   "mutated": "  const Value& In(int i) const { return i > static_cast<int>(items.size()) ? items[i] : null_; }",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1437 [negative integer [solved]] got 0, want 3, tolerance 0",
+   "killed_by": "extra::FamCensusTenAbs"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 59,
+   "function": "dino8::flow::EvalContext::In(int) const",
+   "original": "  const Value& In(int i) const { return i < static_cast<int>(items.size()) ? items[i] : null_; }",
+   "mutated": "  const Value& In(int i) const { return i <= static_cast<int>(items.size()) ? items[i] : null_; }",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1472 [c9] an input holding no value, a text and a missing input (also the one right after the last input) read as the fallback",
+   "killed_by": "extra::FamCensusTenSeries"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 62,
+   "function": "dino8::flow::EvalContext::Num(int, double) const",
+   "original": "  double Num(int i, double fallback = 0) const { double v; return In(i).AsNumber(v) ? v : fallback; }",
+   "mutated": "  double Num(int i, double fallback = 1) const { double v; return In(i).AsNumber(v) ? v : fallback; }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1437 [an input holding no value is read as 0 [solved]] got 1, want 0, tolerance 0",
+   "killed_by": "extra::FamCensusTenAbs"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 70,
+   "function": "dino8::flow::EvalContext::Int(int, int) const",
+   "original": "  int Int(int i, int fallback = 0) const {",
+   "mutated": "  int Int(int i, int fallback = 1) const {",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1472 [a count holding no value is 0 [solved]] item count 1, want 0",
+   "killed_by": "extra::FamCensusTenSeries"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 72,
+   "function": "dino8::flow::EvalContext::Int(int, int) const",
+   "original": "    if (!In(i).AsNumber(v) || !std::isfinite(v)) return fallback;",
+   "mutated": "    if (!In(i).AsNumber(v) && !std::isfinite(v)) return fallback;",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1472 [an infinite count is read as 0 [solved]] item count 100000, want 0",
+   "killed_by": "extra::FamCensusTenSeries"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 72,
+   "function": "dino8::flow::EvalContext::Int(int, int) const",
+   "original": "    if (!In(i).AsNumber(v) || !std::isfinite(v)) return fallback;",
+   "mutated": "    if (!(!In(i).AsNumber(v) || !std::isfinite(v))) return fallback;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1453 [7 by 3 [solved]] the node reports no error",
+   "killed_by": "extra::FamCensusTenModulus"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 72,
+   "function": "dino8::flow::EvalContext::Int(int, int) const",
+   "original": "    if (!In(i).AsNumber(v) || !std::isfinite(v)) return fallback;",
+   "mutated": "    if (!In(i).AsNumber(v) || !std::isfinite(v)) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1472 [c9] an infinite or not-a-number input reads as the fallback (0 unless given)",
+   "killed_by": "extra::FamCensusTenSeries"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 72,
+   "function": "dino8::flow::EvalContext::Int(int, int) const",
+   "original": "    if (!In(i).AsNumber(v) || !std::isfinite(v)) return fallback;",
+   "mutated": "    if (!In(i).AsNumber(v) || std::isfinite(v)) return fallback;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1453 [7 by 3 [solved]] the node reports no error",
+   "killed_by": "extra::FamCensusTenModulus"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 72,
+   "function": "dino8::flow::EvalContext::Int(int, int) const",
+   "original": "    if (!In(i).AsNumber(v) || !std::isfinite(v)) return fallback;",
+   "mutated": "    if (In(i).AsNumber(v) || !std::isfinite(v)) return fallback;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1453 [7 by 3 [solved]] the node reports no error",
+   "killed_by": "extra::FamCensusTenModulus"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 73,
+   "function": "dino8::flow::EvalContext::Int(int, int) const",
+   "original": "    v = std::clamp(v, static_cast<double>(std::numeric_limits<int>::min()), static_cast<double>(std::numeric_limits<int>::max()));",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1472 [a count of 1e300 is limited to 100000 items [solved]] item count 0, want 100000",
+   "killed_by": "extra::FamCensusTenSeries"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 74,
+   "function": "dino8::flow::EvalContext::Int(int, int) const",
+   "original": "    return static_cast<int>(std::llround(v));",
+   "mutated": "    return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1453 [7 by 3 [solved]] the node reports no error",
+   "killed_by": "extra::FamCensusTenModulus"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 76,
+   "function": "dino8::flow::EvalContext::Bool(int, bool) const",
+   "original": "  bool Bool(int i, bool fallback = false) const { bool v; return In(i).AsBool(v) ? v : fallback; }",
+   "mutated": "  bool Bool(int i, bool fallback = true) const { bool v; return In(i).AsBool(v) ? v : fallback; }",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1675 [c7] an input holding no value and a missing input (also the one right after the last input) read as the fallback (false unless given)",
+   "killed_by": "extra::FamCensusTenCross"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 78,
+   "function": "dino8::flow::EvalContext::Pt(int, ON_3dPoint) const",
+   "original": "  Point3d Pt(int i, Point3d fallback = Point3d(0, 0, 0)) const { Point3d p; return In(i).AsPoint(p) ? p : fallback; }",
+   "mutated": "  Point3d Pt(int i, Point3d fallback = Point3d(0, 1, 0)) const { Point3d p; return In(i).AsPoint(p) ? p : fallback; }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1549 [an input holding no value gives the origin [solved]] got 1, want 0, tolerance 0",
+   "killed_by": "extra::FamCensusTenPointY"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 78,
+   "function": "dino8::flow::EvalContext::Pt(int, ON_3dPoint) const",
+   "original": "  Point3d Pt(int i, Point3d fallback = Point3d(0, 0, 0)) const { Point3d p; return In(i).AsPoint(p) ? p : fallback; }",
+   "mutated": "  Point3d Pt(int i, Point3d fallback = Point3d(0, 0, 1)) const { Point3d p; return In(i).AsPoint(p) ? p : fallback; }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1550 [an input holding no value gives the origin [solved]] got 1, want 0, tolerance 0",
+   "killed_by": "extra::FamCensusTenPointZ"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 78,
+   "function": "dino8::flow::EvalContext::Pt(int, ON_3dPoint) const",
+   "original": "  Point3d Pt(int i, Point3d fallback = Point3d(0, 0, 0)) const { Point3d p; return In(i).AsPoint(p) ? p : fallback; }",
+   "mutated": "  Point3d Pt(int i, Point3d fallback = Point3d(1, 0, 0)) const { Point3d p; return In(i).AsPoint(p) ? p : fallback; }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1548 [an input holding no value gives the origin [solved]] got 1, want 0, tolerance 0",
+   "killed_by": "extra::FamCensusTenPointX"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 79,
+   "function": "dino8::flow::EvalContext::Vec(int, ON_3dVector) const",
+   "original": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 0, 1)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
+   "mutated": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 0, 2)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1678 [an input holding no value is the z axis [solved]] got (-0, -0, -2), want (0, 0, -1), tolerance 9.9999999999999998e-13",
+   "killed_by": "extra::FamCensusTenVectorReverse"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 79,
+   "function": "dino8::flow::EvalContext::Vec(int, ON_3dVector) const",
+   "original": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 0, 1)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
+   "mutated": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 0, -1)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1678 [an input holding no value is the z axis [solved]] got (-0, -0, 1), want (0, 0, -1), tolerance 9.9999999999999998e-13",
+   "killed_by": "extra::FamCensusTenVectorReverse"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 79,
+   "function": "dino8::flow::EvalContext::Vec(int, ON_3dVector) const",
+   "original": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 0, 1)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
+   "mutated": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 0, 0)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1678 [an input holding no value is the z axis [solved]] got (-0, -0, -0), want (0, 0, -1), tolerance 9.9999999999999998e-13",
+   "killed_by": "extra::FamCensusTenVectorReverse"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 79,
+   "function": "dino8::flow::EvalContext::Vec(int, ON_3dVector) const",
+   "original": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 0, 1)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
+   "mutated": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(1, 0, 1)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1678 [an input holding no value is the z axis [solved]] got (-1, -0, -1), want (0, 0, -1), tolerance 9.9999999999999998e-13",
+   "killed_by": "extra::FamCensusTenVectorReverse"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 79,
+   "function": "dino8::flow::EvalContext::Vec(int, ON_3dVector) const",
+   "original": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 0, 1)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
+   "mutated": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 1, 1)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1678 [an input holding no value is the z axis [solved]] got (-0, -1, -1), want (0, 0, -1), tolerance 9.9999999999999998e-13",
+   "killed_by": "extra::FamCensusTenVectorReverse"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "relational": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 9,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowGraph.h :: dino8::flow::EvalContext::In(int) const": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowGraph.h :: dino8::flow::EvalContext::Num(int, double) const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowGraph.h :: dino8::flow::EvalContext::Int(int, int) const": {
+   "killed": 8,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowGraph.h :: dino8::flow::EvalContext::Bool(int, bool) const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowGraph.h :: dino8::flow::EvalContext::Pt(int, ON_3dPoint) const": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowGraph.h :: dino8::flow::EvalContext::Vec(int, ON_3dVector) const": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 476.3,
+  "per_mutant_wall": 23.81,
+  "per_mutant_worker_mean": 5.61,
+  "build_mean": 8.1,
+  "test_mean": 1.11,
+  "baseline_tests": 2.3,
+  "jobs": 2,
+  "schemata_build_total": 407.4,
+  "end_to_end": 580.8
+ },
+ "jobs": 2,
+ "max": 3000,
+ "paths": {
+  "schemata": 9,
+  "fallback_rebuild": 11,
+  "syntax_check_compile_failed": 0,
+  "fallback_compile_failed": 0,
+  "fallback_reasons": {
+   "static scope": 11
+  }
+ },
+ "schemata": {
+  "enabled": true,
+  "generations": 1,
+  "builds": 1,
+  "planned_in_pool": 9,
+  "rejected_in_pool": 11
+ },
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 59,
+   "function": "dino8::flow::EvalContext::In(int) const",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "  const Value& In(int i) const { return i < static_cast<int>(items.size()) ? items[i] : null_; }",
+   "mutated": "  const Value& In(int i) const { return i > static_cast<int>(items.size()) ? items[i] : null_; }",
+   "mutant_id": 1,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenAbs",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1437 [negative integer [solved]] got 0, want 3, tolerance 0",
+   "test_seconds": 0.03,
+   "seconds": 0.03,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 59,
+   "function": "dino8::flow::EvalContext::In(int) const",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "  const Value& In(int i) const { return i < static_cast<int>(items.size()) ? items[i] : null_; }",
+   "mutated": "  const Value& In(int i) const { return i <= static_cast<int>(items.size()) ? items[i] : null_; }",
+   "mutant_id": 10,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenSeries",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1472 [c9] an input holding no value, a text and a missing input (also the one right after the last input) read as the fallback",
+   "test_seconds": 1.42,
+   "seconds": 1.42,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 62,
+   "function": "dino8::flow::EvalContext::Num(int, double) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  double Num(int i, double fallback = 0) const { double v; return In(i).AsNumber(v) ? v : fallback; }",
+   "mutated": "  double Num(int i, double fallback = 1) const { double v; return In(i).AsNumber(v) ? v : fallback; }",
+   "mutant_id": 6,
+   "path": "fallback",
+   "fallback_reason": "static scope",
+   "build_seconds": 7.65,
+   "killed_by": "extra::FamCensusTenAbs",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1437 [an input holding no value is read as 0 [solved]] got 1, want 0, tolerance 0",
+   "test_seconds": 0.03,
+   "seconds": 7.79
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 70,
+   "function": "dino8::flow::EvalContext::Int(int, int) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  int Int(int i, int fallback = 0) const {",
+   "mutated": "  int Int(int i, int fallback = 1) const {",
+   "mutant_id": 9,
+   "path": "fallback",
+   "fallback_reason": "static scope",
+   "build_seconds": 7.09,
+   "killed_by": "extra::FamCensusTenSeries",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1472 [a count holding no value is 0 [solved]] item count 1, want 0",
+   "test_seconds": 1.4,
+   "seconds": 8.57
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 72,
+   "function": "dino8::flow::EvalContext::Int(int, int) const",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "    if (!In(i).AsNumber(v) || !std::isfinite(v)) return fallback;",
+   "mutated": "    if (!In(i).AsNumber(v) && !std::isfinite(v)) return fallback;",
+   "mutant_id": 7,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenSeries",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1472 [an infinite count is read as 0 [solved]] item count 100000, want 0",
+   "test_seconds": 1.93,
+   "seconds": 1.93,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 72,
+   "function": "dino8::flow::EvalContext::Int(int, int) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (!In(i).AsNumber(v) || !std::isfinite(v)) return fallback;",
+   "mutated": "    if (!(!In(i).AsNumber(v) || !std::isfinite(v))) return fallback;",
+   "mutant_id": 12,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenModulus",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1453 [7 by 3 [solved]] the node reports no error",
+   "test_seconds": 0.25,
+   "seconds": 0.25,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 72,
+   "function": "dino8::flow::EvalContext::Int(int, int) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    if (!In(i).AsNumber(v) || !std::isfinite(v)) return fallback;",
+   "mutated": "    if (!In(i).AsNumber(v) || !std::isfinite(v)) return {};",
+   "mutant_id": 15,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenSeries",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1472 [c9] an infinite or not-a-number input reads as the fallback (0 unless given)",
+   "test_seconds": 1.2,
+   "seconds": 1.2,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 72,
+   "function": "dino8::flow::EvalContext::Int(int, int) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "    if (!In(i).AsNumber(v) || !std::isfinite(v)) return fallback;",
+   "mutated": "    if (!In(i).AsNumber(v) || std::isfinite(v)) return fallback;",
+   "mutant_id": 17,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenModulus",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1453 [7 by 3 [solved]] the node reports no error",
+   "test_seconds": 0.12,
+   "seconds": 0.12,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 72,
+   "function": "dino8::flow::EvalContext::Int(int, int) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "    if (!In(i).AsNumber(v) || !std::isfinite(v)) return fallback;",
+   "mutated": "    if (In(i).AsNumber(v) || !std::isfinite(v)) return fallback;",
+   "mutant_id": 19,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenModulus",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1453 [7 by 3 [solved]] the node reports no error",
+   "test_seconds": 0.12,
+   "seconds": 0.12,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 73,
+   "function": "dino8::flow::EvalContext::Int(int, int) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    v = std::clamp(v, static_cast<double>(std::numeric_limits<int>::min()), static_cast<double>(std::numeric_limits<int>::max()));",
+   "mutated": "    ;",
+   "mutant_id": 4,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenSeries",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1472 [a count of 1e300 is limited to 100000 items [solved]] item count 0, want 100000",
+   "test_seconds": 0.68,
+   "seconds": 0.68,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 74,
+   "function": "dino8::flow::EvalContext::Int(int, int) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    return static_cast<int>(std::llround(v));",
+   "mutated": "    return {};",
+   "mutant_id": 8,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenModulus",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1453 [7 by 3 [solved]] the node reports no error",
+   "test_seconds": 0.2,
+   "seconds": 0.2,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 76,
+   "function": "dino8::flow::EvalContext::Bool(int, bool) const",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "  bool Bool(int i, bool fallback = false) const { bool v; return In(i).AsBool(v) ? v : fallback; }",
+   "mutated": "  bool Bool(int i, bool fallback = true) const { bool v; return In(i).AsBool(v) ? v : fallback; }",
+   "mutant_id": 2,
+   "path": "fallback",
+   "fallback_reason": "static scope",
+   "build_seconds": 8.93,
+   "killed_by": "extra::FamCensusTenCross",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1675 [c7] an input holding no value and a missing input (also the one right after the last input) read as the fallback (false unless given)",
+   "test_seconds": 1.74,
+   "seconds": 10.68
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 78,
+   "function": "dino8::flow::EvalContext::Pt(int, ON_3dPoint) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  Point3d Pt(int i, Point3d fallback = Point3d(0, 0, 0)) const { Point3d p; return In(i).AsPoint(p) ? p : fallback; }",
+   "mutated": "  Point3d Pt(int i, Point3d fallback = Point3d(0, 1, 0)) const { Point3d p; return In(i).AsPoint(p) ? p : fallback; }",
+   "mutant_id": 3,
+   "path": "fallback",
+   "fallback_reason": "static scope",
+   "build_seconds": 8.51,
+   "killed_by": "extra::FamCensusTenPointY",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1549 [an input holding no value gives the origin [solved]] got 1, want 0, tolerance 0",
+   "test_seconds": 1.8,
+   "seconds": 10.34
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 78,
+   "function": "dino8::flow::EvalContext::Pt(int, ON_3dPoint) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  Point3d Pt(int i, Point3d fallback = Point3d(0, 0, 0)) const { Point3d p; return In(i).AsPoint(p) ? p : fallback; }",
+   "mutated": "  Point3d Pt(int i, Point3d fallback = Point3d(0, 0, 1)) const { Point3d p; return In(i).AsPoint(p) ? p : fallback; }",
+   "mutant_id": 11,
+   "path": "fallback",
+   "fallback_reason": "static scope",
+   "build_seconds": 8.21,
+   "killed_by": "extra::FamCensusTenPointZ",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1550 [an input holding no value gives the origin [solved]] got 1, want 0, tolerance 0",
+   "test_seconds": 1.96,
+   "seconds": 10.2
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 78,
+   "function": "dino8::flow::EvalContext::Pt(int, ON_3dPoint) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  Point3d Pt(int i, Point3d fallback = Point3d(0, 0, 0)) const { Point3d p; return In(i).AsPoint(p) ? p : fallback; }",
+   "mutated": "  Point3d Pt(int i, Point3d fallback = Point3d(1, 0, 0)) const { Point3d p; return In(i).AsPoint(p) ? p : fallback; }",
+   "mutant_id": 14,
+   "path": "fallback",
+   "fallback_reason": "static scope",
+   "build_seconds": 8.9,
+   "killed_by": "extra::FamCensusTenPointX",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1548 [an input holding no value gives the origin [solved]] got 1, want 0, tolerance 0",
+   "test_seconds": 1.98,
+   "seconds": 10.91
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 79,
+   "function": "dino8::flow::EvalContext::Vec(int, ON_3dVector) const",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 0, 1)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
+   "mutated": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 0, 2)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
+   "mutant_id": 5,
+   "path": "fallback",
+   "fallback_reason": "static scope",
+   "build_seconds": 7.93,
+   "killed_by": "extra::FamCensusTenVectorReverse",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1678 [an input holding no value is the z axis [solved]] got (-0, -0, -2), want (0, 0, -1), tolerance 9.9999999999999998e-13",
+   "test_seconds": 1.46,
+   "seconds": 9.41
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 79,
+   "function": "dino8::flow::EvalContext::Vec(int, ON_3dVector) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 0, 1)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
+   "mutated": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 0, -1)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
+   "mutant_id": 13,
+   "path": "fallback",
+   "fallback_reason": "static scope",
+   "build_seconds": 8.75,
+   "killed_by": "extra::FamCensusTenVectorReverse",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1678 [an input holding no value is the z axis [solved]] got (-0, -0, 1), want (0, 0, -1), tolerance 9.9999999999999998e-13",
+   "test_seconds": 1.49,
+   "seconds": 10.26
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 79,
+   "function": "dino8::flow::EvalContext::Vec(int, ON_3dVector) const",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 0, 1)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
+   "mutated": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 0, 0)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
+   "mutant_id": 16,
+   "path": "fallback",
+   "fallback_reason": "static scope",
+   "build_seconds": 8.32,
+   "killed_by": "extra::FamCensusTenVectorReverse",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1678 [an input holding no value is the z axis [solved]] got (-0, -0, -0), want (0, 0, -1), tolerance 9.9999999999999998e-13",
+   "test_seconds": 1.81,
+   "seconds": 10.15
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 79,
+   "function": "dino8::flow::EvalContext::Vec(int, ON_3dVector) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 0, 1)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
+   "mutated": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(1, 0, 1)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
+   "mutant_id": 18,
+   "path": "fallback",
+   "fallback_reason": "static scope",
+   "build_seconds": 8.54,
+   "killed_by": "extra::FamCensusTenVectorReverse",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1678 [an input holding no value is the z axis [solved]] got (-1, -0, -1), want (0, 0, -1), tolerance 9.9999999999999998e-13",
+   "test_seconds": 1.41,
+   "seconds": 9.98
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 79,
+   "function": "dino8::flow::EvalContext::Vec(int, ON_3dVector) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 0, 1)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
+   "mutated": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 1, 1)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
+   "mutant_id": 20,
+   "path": "fallback",
+   "fallback_reason": "static scope",
+   "build_seconds": 6.77,
+   "killed_by": "extra::FamCensusTenVectorReverse",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1678 [an input holding no value is the z axis [solved]] got (-0, -1, -1), want (0, 0, -1), tolerance 9.9999999999999998e-13",
+   "test_seconds": 1.2,
+   "seconds": 8.0
+  }
+ ]
+}

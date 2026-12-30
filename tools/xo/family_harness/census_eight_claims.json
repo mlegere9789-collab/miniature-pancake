@@ -1,0 +1,330 @@
+{
+ "file": "six groups, see the groups",
+ "note": "Claimed code: the kernel functions named in each group and the helpers they rely on, each gated with every mutant the tool generates for the listed lines (--max-per-line 100 and --max 3000, above the largest per-line count and the candidate count, so nothing is sampled out), at the code tip of the branch. Survivors are accounted for in parity/qc/w0_p2_census8_gate/survivors.json. The bisect operator was not delivered, so it is not claimed. Not claimed and therefore not gated: the ear-clipping triangulation of n-gon caps with more than 4 sides (TriangulatePolygon, the more-than-4-corner branch of FromSoup, detail::EarClipTriangulate); the table holds no such cap.",
+ "tests_run": "the tests of the rows listed for the group",
+ "groups": [
+  {
+   "gate": "parity/qc/w0_p2_census8_gate/A1.json",
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "lines": "26-62,80-103,108-123,1297-1306,1318-1362,1364-1407",
+   "what": "the shared soup helpers (ToSoup, Newell, AddFace, FromSoup for faces of 3 and 4 corners, Key, EdgeFaces) and MakeCubeMesh, MakeCylinderMesh with AddRing and AddCap, MakeIcoSphereMesh; not gated and not claimed: TriangulatePolygon (lines 64-78) and the branch of FromSoup for faces of more than 4 corners (lines 104-107), which reach the shared ear-clipping routine only for n-gon caps of cylinders with more than 4 sides (the remainder row of the cylinder row names them)",
+   "rows": [
+    "D8-BLENDER-CENSUS-0522",
+    "D8-BLENDER-CENSUS-0524",
+    "D8-BLENDER-CENSUS-0526",
+    "D8-BLENDER-CENSUS-0525",
+    "D8-BLENDER-CENSUS-0527",
+    "D8-BLENDER-CENSUS-0530",
+    "D8-BLENDER-CENSUS-0539",
+    "D8-BLENDER-CENSUS-0540",
+    "D8-BLENDER-CENSUS-0541",
+    "D8-BLENDER-CENSUS-0544",
+    "D8-BLENDER-CENSUS-0593",
+    "D8-BLENDER-CENSUS-1946",
+    "D8-BLENDER-CENSUS-1873"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_census8_gate/A2.json",
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "lines": "125-140,525-558,583-606,673-679,783-825",
+   "what": "Dsu, CheckFaceIndex, ScrewPolyline, ExtrudeIndividualFaces, GroupsOf, ExtrudeFaceRegion",
+   "rows": [
+    "D8-BLENDER-CENSUS-0527",
+    "D8-BLENDER-CENSUS-0530",
+    "D8-BLENDER-CENSUS-0539",
+    "D8-BLENDER-CENSUS-0540"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_census8_gate/B1.json",
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "lines": "143-162,378-405",
+   "what": "SharpMeshEdges and SmoothMeshVertices",
+   "rows": [
+    "D8-BLENDER-CENSUS-1946",
+    "D8-BLENDER-CENSUS-0541"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_census8_gate/B2.json",
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "lines": "26-54,113-123,904-940,2101-2141",
+   "what": "FlatLinkedFaces (used by InitFaceSets) and ShrinkFattenMesh, with the helpers they rely on (ToSoup, Newell, Key, EdgeFaces)",
+   "rows": [
+    "D8-BLENDER-CENSUS-1873",
+    "D8-BLENDER-CENSUS-0544"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_census8_gate/C1.json",
+   "file": "dino8-kernel/src/mesh_edit_sq13b.cpp, dino8-kernel/src/geom_ops.cpp",
+   "lines": "mesh_edit_sq13b.cpp 48-55, 185-207; geom_ops.cpp 23-65, 102-127, 1164-1178",
+   "what": "AddFace and MakeUvSphereMesh; the argument helpers, Soup, ToSoup and FromSoup of geom_ops.cpp, MakeConeMeshByCounts, InitFaceSets",
+   "rows": [
+    "D8-BLENDER-CENSUS-0525",
+    "D8-BLENDER-CENSUS-0523",
+    "D8-BLENDER-CENSUS-1873"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_census8_gate/C2.json",
+   "file": "dino8-kernel/src/mesh_sq17.cpp, dino8-kernel/src/mesh.cpp, dino8-kernel/src/mesh_edit.cpp",
+   "lines": "mesh_sq17.cpp 18-36, 235-306; mesh.cpp 1319-1351; mesh_edit.cpp 1737-1742",
+   "what": "the edge map and key helpers, MaskFromBoundary, MaskFromCavity, Mesh::ComputeVertexNormals and InflateMesh",
+   "rows": [
+    "D8-BLENDER-CENSUS-0010",
+    "D8-BLENDER-CENSUS-1880",
+    "D8-BLENDER-CENSUS-1878",
+    "D8-BLENDER-CENSUS-0593"
+   ]
+  }
+ ],
+ "own": {
+  "D8-BLENDER-CENSUS-0522": [
+   {
+    "gate": "A1",
+    "file": "mesh_edit.cpp",
+    "lines": [
+     [
+      1297,
+      1306
+     ]
+    ]
+   }
+  ],
+  "D8-BLENDER-CENSUS-0524": [
+   {
+    "gate": "A1",
+    "file": "mesh_edit.cpp",
+    "lines": [
+     [
+      1318,
+      1362
+     ]
+    ]
+   }
+  ],
+  "D8-BLENDER-CENSUS-0526": [
+   {
+    "gate": "A1",
+    "file": "mesh_edit.cpp",
+    "lines": [
+     [
+      1364,
+      1407
+     ]
+    ]
+   }
+  ],
+  "D8-BLENDER-CENSUS-0525": [
+   {
+    "gate": "C1",
+    "file": "mesh_edit_sq13b.cpp",
+    "lines": [
+     [
+      48,
+      55
+     ],
+     [
+      185,
+      207
+     ]
+    ]
+   }
+  ],
+  "D8-BLENDER-CENSUS-0523": [
+   {
+    "gate": "C1",
+    "file": "geom_ops.cpp",
+    "lines": [
+     [
+      23,
+      65
+     ],
+     [
+      102,
+      127
+     ]
+    ]
+   }
+  ],
+  "D8-BLENDER-CENSUS-0527": [
+   {
+    "gate": "A2",
+    "file": "mesh_edit.cpp",
+    "lines": [
+     [
+      125,
+      140
+     ],
+     [
+      673,
+      679
+     ],
+     [
+      783,
+      825
+     ]
+    ]
+   }
+  ],
+  "D8-BLENDER-CENSUS-0530": [
+   {
+    "gate": "A2",
+    "file": "mesh_edit.cpp",
+    "lines": [
+     [
+      583,
+      606
+     ]
+    ]
+   }
+  ],
+  "D8-BLENDER-CENSUS-0539": [
+   {
+    "gate": "A2",
+    "file": "mesh_edit.cpp",
+    "lines": [
+     [
+      525,
+      558
+     ]
+    ]
+   }
+  ],
+  "D8-BLENDER-CENSUS-0540": [
+   {
+    "gate": "A2",
+    "file": "mesh_edit.cpp",
+    "lines": [
+     [
+      525,
+      558
+     ]
+    ]
+   }
+  ],
+  "D8-BLENDER-CENSUS-0541": [
+   {
+    "gate": "B1",
+    "file": "mesh_edit.cpp",
+    "lines": [
+     [
+      378,
+      405
+     ]
+    ]
+   }
+  ],
+  "D8-BLENDER-CENSUS-0544": [
+   {
+    "gate": "B2",
+    "file": "mesh_edit.cpp",
+    "lines": [
+     [
+      2101,
+      2141
+     ]
+    ]
+   }
+  ],
+  "D8-BLENDER-CENSUS-1946": [
+   {
+    "gate": "B1",
+    "file": "mesh_edit.cpp",
+    "lines": [
+     [
+      143,
+      162
+     ]
+    ]
+   }
+  ],
+  "D8-BLENDER-CENSUS-1873": [
+   {
+    "gate": "B2",
+    "file": "mesh_edit.cpp",
+    "lines": [
+     [
+      904,
+      940
+     ]
+    ]
+   },
+   {
+    "gate": "C1",
+    "file": "geom_ops.cpp",
+    "lines": [
+     [
+      1164,
+      1178
+     ]
+    ]
+   }
+  ],
+  "D8-BLENDER-CENSUS-0593": [
+   {
+    "gate": "C2",
+    "file": "mesh.cpp",
+    "lines": [
+     [
+      1319,
+      1351
+     ]
+    ]
+   },
+   {
+    "gate": "C2",
+    "file": "mesh_edit.cpp",
+    "lines": [
+     [
+      1737,
+      1742
+     ]
+    ]
+   }
+  ],
+  "D8-BLENDER-CENSUS-0010": [
+   {
+    "gate": "C2",
+    "file": "mesh_sq17.cpp",
+    "lines": [
+     [
+      277,
+      306
+     ]
+    ]
+   }
+  ],
+  "D8-BLENDER-CENSUS-1880": [
+   {
+    "gate": "C2",
+    "file": "mesh_sq17.cpp",
+    "lines": [
+     [
+      277,
+      306
+     ]
+    ]
+   }
+  ],
+  "D8-BLENDER-CENSUS-1878": [
+   {
+    "gate": "C2",
+    "file": "mesh_sq17.cpp",
+    "lines": [
+     [
+      18,
+      36
+     ],
+     [
+      235,
+      275
+     ]
+    ]
+   }
+  ]
+ },
+ "own_note": "own mutants of a row = the valid mutants of the gate records that lie in the lines the row itself implements or relies on as its core (listed here); own_killed counts kills by any test of the family plus sanitizer kills of undefined-behaviour mutants; own_killed_by_own_test in the QC record counts those killed first by the row's own test."
+}

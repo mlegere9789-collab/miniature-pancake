@@ -1,0 +1,632 @@
+[
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 42,
+  "operator": "literal-int",
+  "mutation": "1 -> 2",
+  "label": "equivalent",
+  "reason": "HexDigit returns -1 or -2: every caller only tests the sign (< 0), never the value"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 47,
+  "operator": "loop-bound",
+  "mutation": "loop bound: last iteration dropped (i + 1 < n)",
+  "label": "equivalent",
+  "reason": "Trim: a < b reads s[b], which for b = size() is the terminating NUL (not blank); the dropped last iteration of the leading-blank loop leaves one blank that the trailing-blank loop removes; re-run under address and undefined-behaviour sanitizers: clean (tools/xo/family_harness/asan_mut_bimarch3.py)"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 47,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "equivalent",
+  "reason": "Trim: a < b reads s[b], which for b = size() is the terminating NUL (not blank); the dropped last iteration of the leading-blank loop leaves one blank that the trailing-blank loop removes; re-run under address and undefined-behaviour sanitizers: clean (tools/xo/family_harness/asan_mut_bimarch3.py)"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 48,
+  "operator": "relational",
+  "mutation": "> -> >=",
+  "label": "equivalent (undefined behaviour, killed under sanitizer)",
+  "reason": "b >= a reads s[-1] for an empty or all-blank text; under -fsanitize=address,undefined with _GLIBCXX_ASSERTIONS the run aborts, which counts as a kill (asan1.json); the plain build reads the high byte of the length, never a blank"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 177,
+  "operator": "bool-literal",
+  "mutation": "false -> true",
+  "label": "equivalent",
+  "reason": "EncodeBinaryValue is reached only from EmitGroup after ValueFits(kind, value), which applies the same parse and the same bounds (or tighter than the loosened ones); a refusal or a looser bound inside the encoder cannot change an outcome"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 184,
+  "operator": "bool-literal",
+  "mutation": "false -> true",
+  "label": "equivalent",
+  "reason": "EncodeBinaryValue is reached only from EmitGroup after ValueFits(kind, value), which applies the same parse and the same bounds (or tighter than the loosened ones); a refusal or a looser bound inside the encoder cannot change an outcome"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 184,
+  "operator": "literal-int",
+  "mutation": "32768 -> 32769",
+  "label": "equivalent",
+  "reason": "EncodeBinaryValue is reached only from EmitGroup after ValueFits(kind, value), which applies the same parse and the same bounds (or tighter than the loosened ones); a refusal or a looser bound inside the encoder cannot change an outcome"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 184,
+  "operator": "literal-int",
+  "mutation": "32767 -> 32768",
+  "label": "equivalent",
+  "reason": "EncodeBinaryValue is reached only from EmitGroup after ValueFits(kind, value), which applies the same parse and the same bounds (or tighter than the loosened ones); a refusal or a looser bound inside the encoder cannot change an outcome"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 188,
+  "operator": "bool-literal",
+  "mutation": "false -> true",
+  "label": "equivalent",
+  "reason": "EncodeBinaryValue is reached only from EmitGroup after ValueFits(kind, value), which applies the same parse and the same bounds (or tighter than the loosened ones); a refusal or a looser bound inside the encoder cannot change an outcome"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 192,
+  "operator": "bool-literal",
+  "mutation": "false -> true",
+  "label": "equivalent",
+  "reason": "EncodeBinaryValue is reached only from EmitGroup after ValueFits(kind, value), which applies the same parse and the same bounds (or tighter than the loosened ones); a refusal or a looser bound inside the encoder cannot change an outcome"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 196,
+  "operator": "bool-literal",
+  "mutation": "false -> true",
+  "label": "equivalent",
+  "reason": "EncodeBinaryValue is reached only from EmitGroup after ValueFits(kind, value), which applies the same parse and the same bounds (or tighter than the loosened ones); a refusal or a looser bound inside the encoder cannot change an outcome"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 196,
+  "operator": "literal-int",
+  "mutation": "1 -> 2",
+  "label": "equivalent",
+  "reason": "EncodeBinaryValue is reached only from EmitGroup after ValueFits(kind, value), which applies the same parse and the same bounds (or tighter than the loosened ones); a refusal or a looser bound inside the encoder cannot change an outcome"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 202,
+  "operator": "loop-bound",
+  "mutation": "loop bound: last iteration dropped (i + 1 < n)",
+  "label": "equivalent",
+  "reason": "the hexadecimal text has even length (ValueFits requires it), so i + 1 < n is the same test as i < n"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 224,
+  "operator": "literal-int",
+  "mutation": "255 -> 254",
+  "label": "equivalent",
+  "reason": "the codes 254, 255 and 256 have no value type, so binary writing of them fails in EncodeBinaryValue whichever escape form is chosen; codes from 270 on all take the escape"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 224,
+  "operator": "literal-int",
+  "mutation": "255 -> 256",
+  "label": "equivalent",
+  "reason": "the codes 254, 255 and 256 have no value type, so binary writing of them fails in EncodeBinaryValue whichever escape form is chosen; codes from 270 on all take the escape"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 224,
+  "operator": "relational",
+  "mutation": ">= -> >",
+  "label": "equivalent",
+  "reason": "the codes 254, 255 and 256 have no value type, so binary writing of them fails in EncodeBinaryValue whichever escape form is chosen; codes from 270 on all take the escape"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 389,
+  "operator": "literal-int",
+  "mutation": "10 -> 9",
+  "label": "equivalent",
+  "reason": "KindOfGroupCode is an ordered cascade of range tests; the lower bound shifted down by one only changes code (lower bound - 1), which the previous line already returned a type for, so no code changes type"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 390,
+  "operator": "literal-int",
+  "mutation": "60 -> 59",
+  "label": "equivalent",
+  "reason": "KindOfGroupCode is an ordered cascade of range tests; the lower bound shifted down by one only changes code (lower bound - 1), which the previous line already returned a type for, so no code changes type"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 392,
+  "operator": "literal-int",
+  "mutation": "100 -> 99",
+  "label": "equivalent",
+  "reason": "KindOfGroupCode is an ordered cascade of range tests; the lower bound shifted down by one only changes code (lower bound - 1), which the previous line already returned a type for, so no code changes type"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 396,
+  "operator": "literal-int",
+  "mutation": "170 -> 169",
+  "label": "equivalent",
+  "reason": "KindOfGroupCode is an ordered cascade of range tests; the lower bound shifted down by one only changes code (lower bound - 1), which the previous line already returned a type for, so no code changes type"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 399,
+  "operator": "literal-int",
+  "mutation": "290 -> 289",
+  "label": "equivalent",
+  "reason": "KindOfGroupCode is an ordered cascade of range tests; the lower bound shifted down by one only changes code (lower bound - 1), which the previous line already returned a type for, so no code changes type"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 400,
+  "operator": "literal-int",
+  "mutation": "300 -> 299",
+  "label": "equivalent",
+  "reason": "KindOfGroupCode is an ordered cascade of range tests; the lower bound shifted down by one only changes code (lower bound - 1), which the previous line already returned a type for, so no code changes type"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 401,
+  "operator": "literal-int",
+  "mutation": "310 -> 309",
+  "label": "equivalent",
+  "reason": "KindOfGroupCode is an ordered cascade of range tests; the lower bound shifted down by one only changes code (lower bound - 1), which the previous line already returned a type for, so no code changes type"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 402,
+  "operator": "literal-int",
+  "mutation": "320 -> 319",
+  "label": "equivalent",
+  "reason": "KindOfGroupCode is an ordered cascade of range tests; the lower bound shifted down by one only changes code (lower bound - 1), which the previous line already returned a type for, so no code changes type"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 403,
+  "operator": "literal-int",
+  "mutation": "370 -> 369",
+  "label": "equivalent",
+  "reason": "KindOfGroupCode is an ordered cascade of range tests; the lower bound shifted down by one only changes code (lower bound - 1), which the previous line already returned a type for, so no code changes type"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 404,
+  "operator": "literal-int",
+  "mutation": "390 -> 389",
+  "label": "equivalent",
+  "reason": "KindOfGroupCode is an ordered cascade of range tests; the lower bound shifted down by one only changes code (lower bound - 1), which the previous line already returned a type for, so no code changes type"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 405,
+  "operator": "literal-int",
+  "mutation": "400 -> 399",
+  "label": "equivalent",
+  "reason": "KindOfGroupCode is an ordered cascade of range tests; the lower bound shifted down by one only changes code (lower bound - 1), which the previous line already returned a type for, so no code changes type"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 406,
+  "operator": "literal-int",
+  "mutation": "410 -> 409",
+  "label": "equivalent",
+  "reason": "KindOfGroupCode is an ordered cascade of range tests; the lower bound shifted down by one only changes code (lower bound - 1), which the previous line already returned a type for, so no code changes type"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 407,
+  "operator": "literal-int",
+  "mutation": "420 -> 419",
+  "label": "equivalent",
+  "reason": "KindOfGroupCode is an ordered cascade of range tests; the lower bound shifted down by one only changes code (lower bound - 1), which the previous line already returned a type for, so no code changes type"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 408,
+  "operator": "literal-int",
+  "mutation": "430 -> 429",
+  "label": "equivalent",
+  "reason": "KindOfGroupCode is an ordered cascade of range tests; the lower bound shifted down by one only changes code (lower bound - 1), which the previous line already returned a type for, so no code changes type"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 409,
+  "operator": "literal-int",
+  "mutation": "440 -> 439",
+  "label": "equivalent",
+  "reason": "KindOfGroupCode is an ordered cascade of range tests; the lower bound shifted down by one only changes code (lower bound - 1), which the previous line already returned a type for, so no code changes type"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 410,
+  "operator": "literal-int",
+  "mutation": "460 -> 459",
+  "label": "equivalent",
+  "reason": "KindOfGroupCode is an ordered cascade of range tests; the lower bound shifted down by one only changes code (lower bound - 1), which the previous line already returned a type for, so no code changes type"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 411,
+  "operator": "literal-int",
+  "mutation": "470 -> 469",
+  "label": "equivalent",
+  "reason": "KindOfGroupCode is an ordered cascade of range tests; the lower bound shifted down by one only changes code (lower bound - 1), which the previous line already returned a type for, so no code changes type"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 413,
+  "operator": "literal-int",
+  "mutation": "1000 -> 999",
+  "label": "equivalent",
+  "reason": "KindOfGroupCode is an ordered cascade of range tests; the lower bound shifted down by one only changes code (lower bound - 1), which the previous line already returned a type for, so no code changes type"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 414,
+  "operator": "literal-int",
+  "mutation": "1010 -> 1009",
+  "label": "equivalent",
+  "reason": "KindOfGroupCode is an ordered cascade of range tests; the lower bound shifted down by one only changes code (lower bound - 1), which the previous line already returned a type for, so no code changes type"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 415,
+  "operator": "literal-int",
+  "mutation": "1060 -> 1059",
+  "label": "equivalent",
+  "reason": "KindOfGroupCode is an ordered cascade of range tests; the lower bound shifted down by one only changes code (lower bound - 1), which the previous line already returned a type for, so no code changes type"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 417,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "label": "equivalent",
+  "reason": "ValueKind{} is the first enumerator, Undefined, the value returned by the original"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 570,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "label": "outside the claim",
+  "reason": "the failure branch is reached only for a section name that cannot be written as a line (contains a line break); the rows do not claim section names"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 574,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "label": "equivalent",
+  "reason": "EmitGroup of the constant groups (0, ENDSEC) and (0, EOF) cannot fail, so the return value of the failure branch is never used"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 576,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "label": "equivalent",
+  "reason": "EmitGroup of the constant groups (0, ENDSEC) and (0, EOF) cannot fail, so the return value of the failure branch is never used"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 580,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "label": "outside the claim",
+  "reason": "the failure branch is reached only for an I/O error after the file was opened (disk full); it cannot be provoked in a test"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 681,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "label": "equivalent",
+  "reason": "size is overwritten by ParseInt before it is read; on a failed parse the function returns first"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 686,
+  "operator": "literal-int",
+  "mutation": "254 -> 255",
+  "label": "equivalent",
+  "reason": "chunk text has even length (ValueFits), so size() > 254 and size() > 255 refuse the same texts"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 687,
+  "operator": "loop-bound",
+  "mutation": "loop bound: last iteration dropped (i + 1 < n)",
+  "label": "equivalent",
+  "reason": "the hexadecimal text has even length (ValueFits requires it), so i + 1 < n is the same test as i < n"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 731,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "label": "equivalent",
+  "reason": "the changed index is inside the error message text only (head[1] in the message of a refusal that is taken either way)"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 733,
+  "operator": "literal-int",
+  "mutation": "2 -> 3",
+  "label": "equivalent",
+  "reason": "a TABLE record of exactly two groups holds no 70 count and is refused two lines later (\"has no 70 count\"), so the outcome is the same"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 733,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "equivalent",
+  "reason": "a TABLE record of exactly two groups holds no 70 count and is refused two lines later (\"has no 70 count\"), so the outcome is the same"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 733,
+  "operator": "literal-int",
+  "mutation": "2 -> 1",
+  "label": "equivalent (undefined behaviour, killed under sanitizer)",
+  "reason": "head.size() < 1 reads head[1] of a one-element record; under -fsanitize=address,undefined with _GLIBCXX_ASSERTIONS the run aborts (asan1.json)"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 735,
+  "operator": "literal-int",
+  "mutation": "1 -> 2",
+  "label": "equivalent",
+  "reason": "count is -1 or -2 until a 70 group sets it; only count < 0 and count >= 0 are tested"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 743,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "label": "equivalent",
+  "reason": "Fail returns false and return {} of a bool function is false: the same value"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 753,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "label": "equivalent",
+  "reason": "the changed index is inside the error message text only"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 848,
+  "operator": "delete-statement",
+  "mutation": "delete statement",
+  "label": "equivalent",
+  "reason": "BlockDef::layer defaults to \"0\" and an empty layer is set to \"0\" after the loop, so clearing first changes nothing"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 849,
+  "operator": "bool-literal",
+  "mutation": "false -> true",
+  "label": "outside the claim",
+  "reason": "the mutated flag is have_name3: a BLOCK without a group 3 is then refused; the consistency rule for group 3 is not claimed (remainder row)"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 851,
+  "operator": "literal-int",
+  "mutation": "1 -> 0",
+  "label": "equivalent",
+  "reason": "group 0 of the record (BLOCK) falls to the default branch of the switch"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 854,
+  "operator": "break-continue",
+  "mutation": "break -> continue",
+  "label": "equivalent",
+  "reason": "nothing follows the switch inside the loop body, so continue and break leave the loop body in the same way"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 855,
+  "operator": "break-continue",
+  "mutation": "break -> continue",
+  "label": "equivalent",
+  "reason": "nothing follows the switch inside the loop body, so continue and break leave the loop body in the same way"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 856,
+  "operator": "break-continue",
+  "mutation": "break -> continue",
+  "label": "equivalent",
+  "reason": "nothing follows the switch inside the loop body, so continue and break leave the loop body in the same way"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 861,
+  "operator": "break-continue",
+  "mutation": "break -> continue",
+  "label": "equivalent",
+  "reason": "nothing follows the switch inside the loop body, so continue and break leave the loop body in the same way"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 862,
+  "operator": "bool-literal",
+  "mutation": "true -> false",
+  "label": "outside the claim",
+  "reason": "group 3 (second name) consistency rule, not claimed (remainder row)"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 862,
+  "operator": "break-continue",
+  "mutation": "break -> continue",
+  "label": "equivalent",
+  "reason": "nothing follows the switch inside the loop body, so continue and break leave the loop body in the same way"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 864,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "label": "equivalent",
+  "reason": "the initial value is overwritten by ParseInt / ParseDouble before use, and a failed parse returns"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 868,
+  "operator": "break-continue",
+  "mutation": "break -> continue",
+  "label": "equivalent",
+  "reason": "nothing follows the switch inside the loop body, so continue and break leave the loop body in the same way"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 871,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "label": "equivalent",
+  "reason": "the initial value is overwritten by ParseInt / ParseDouble before use, and a failed parse returns"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 872,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "label": "equivalent",
+  "reason": "Fail returns false and return {} of a bool function is false: the same value"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 874,
+  "operator": "break-continue",
+  "mutation": "break -> continue",
+  "label": "equivalent",
+  "reason": "nothing follows the switch inside the loop body, so continue and break leave the loop body in the same way"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 876,
+  "operator": "break-continue",
+  "mutation": "break -> continue",
+  "label": "equivalent",
+  "reason": "nothing follows the switch inside the loop body, so continue and break leave the loop body in the same way"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 877,
+  "operator": "break-continue",
+  "mutation": "break -> continue",
+  "label": "equivalent",
+  "reason": "nothing follows the switch inside the loop body, so continue and break leave the loop body in the same way"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 880,
+  "operator": "logical",
+  "mutation": "|| -> &&",
+  "label": "outside the claim",
+  "reason": "block name validity rule (characters, length), not claimed (remainder row)"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 881,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "label": "equivalent",
+  "reason": "Fail returns false and return {} of a bool function is false: the same value"
+ },
+ {
+  "gate": "dxf",
+  "file": "dino8-kernel/src/dxf_doc.cpp",
+  "line": 884,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "label": "equivalent",
+  "reason": "Fail returns false and return {} of a bool function is false: the same value"
+ }
+]

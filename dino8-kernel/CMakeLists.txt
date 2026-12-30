@@ -109,9 +109,17 @@ add_library(dino8_kernel STATIC
   src/modifiers_sq29.cpp
   src/colornodes_sq29.cpp
   src/geonodes_sq29.cpp
+  src/geonodes_more_sq29.cpp
+  src/cad2d_draft2d.cpp
+  src/matrixnodes_sq30.cpp
+  src/shadernodes_more_sq29.cpp
   src/mesh_sq29.cpp
   src/constraints_sq29.cpp
+  src/animops_sq29.cpp
+  src/renderanim2_sq30.cpp
+  src/rigmath_sq31.cpp
   src/objops_sq29.cpp
+  src/meshobj_sq32.cpp
   src/select_sq17.cpp
   src/vertex_weights.cpp
   src/threemf.cpp
@@ -223,6 +231,8 @@ add_library(dino8_kernel STATIC
   src/link_paths.cpp
   src/point_text.cpp
   src/dxf_handles.cpp
+  src/dxf_objects.cpp
+  src/dxf_xref.cpp
   src/property_sheet.cpp
   src/dxf_layers.cpp
   src/ifc_export_filter.cpp
