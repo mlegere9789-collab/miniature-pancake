@@ -1,0 +1,209 @@
+[
+ {
+  "gate": "slab",
+  "file": "dino8-kernel/include/dino8/kernel/bim10_slab.h",
+  "line": 33,
+  "operator": "arith",
+  "mutation": "+ -> -",
+  "label": "equivalent",
+  "reason": "the mutant pairs each vertex with the one before it instead of the one after it: for straight edges the same chords and the same area with the opposite sign (the area is taken as an absolute value), so rectangle outlines give identical results; edges with arcs are outside the claim"
+ },
+ {
+  "gate": "slab",
+  "file": "dino8-kernel/include/dino8/kernel/bim10_slab.h",
+  "line": 33,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 1",
+  "label": "equivalent",
+  "reason": "the mutant pairs each vertex with the one before it instead of the one after it: for straight edges the same chords and the same area with the opposite sign (the area is taken as an absolute value), so rectangle outlines give identical results; edges with arcs are outside the claim"
+ },
+ {
+  "gate": "slab",
+  "file": "dino8-kernel/include/dino8/kernel/bim10_slab.h",
+  "line": 34,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "label": "equivalent",
+  "reason": "at this point the returned object is still the default-constructed result (ok is false), so return {} and return of that object are the same value"
+ },
+ {
+  "gate": "slab",
+  "file": "dino8-kernel/include/dino8/kernel/bim10_slab.h",
+  "line": 36,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 0.5",
+  "label": "equivalent",
+  "reason": "negating every term of the signed area negates the sum and the area is its absolute value, so straight-edge outlines give the same area; arc segments are outside the claim"
+ },
+ {
+  "gate": "slab",
+  "file": "dino8-kernel/include/dino8/kernel/bim10_slab.h",
+  "line": 36,
+  "operator": "arith",
+  "mutation": "+= -> -=",
+  "label": "equivalent",
+  "reason": "negating every term of the signed area negates the sum and the area is its absolute value, so straight-edge outlines give the same area; arc segments are outside the claim"
+ },
+ {
+  "gate": "slab",
+  "file": "dino8-kernel/include/dino8/kernel/bim10_slab.h",
+  "line": 78,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "label": "equivalent",
+  "reason": "at this point the returned object is still the default-constructed result (ok is false), so return {} and return of that object are the same value"
+ },
+ {
+  "gate": "composite",
+  "file": "dino8-kernel/include/dino8/kernel/bim8_misc.h",
+  "line": 315,
+  "operator": "literal-int",
+  "mutation": "1 -> 2",
+  "label": "equivalent",
+  "reason": "any negative index means append (at = n when index < 0), so -2 behaves exactly like -1; indexes 0 and 1 as defaults are killed"
+ },
+ {
+  "gate": "sun",
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "line": 135,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 360.0",
+  "label": "equivalent",
+  "reason": "fmod gives the sign of the dividend and ignores the sign of the divisor, so fmod(x, -360) equals fmod(x, 360)"
+ },
+ {
+  "gate": "sun",
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "line": 136,
+  "operator": "relational",
+  "mutation": "> -> >=",
+  "label": "equivalent",
+  "reason": "the equation of time in degrees of arc is within 4.3 degrees of 0 modulo 360 (at most 17 minutes), so e is never exactly 180 or -180 and the boundary operator cannot matter"
+ },
+ {
+  "gate": "sun",
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "line": 136,
+  "operator": "literal-float",
+  "mutation": "360.0 -> 720.0",
+  "label": "equivalent",
+  "reason": "the two wrap lines compose: the mutant wraps by a whole number of turns first and the next line wraps back (e - 720 then + 360, or e - 360 then + 360), so the final value equals the original for every e"
+ },
+ {
+  "gate": "sun",
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "line": 136,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 180.0",
+  "label": "equivalent",
+  "reason": "the two wrap lines compose: the mutant wraps by a whole number of turns first and the next line wraps back (e - 720 then + 360, or e - 360 then + 360), so the final value equals the original for every e"
+ },
+ {
+  "gate": "sun",
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "line": 137,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "equivalent",
+  "reason": "the equation of time in degrees of arc is within 4.3 degrees of 0 modulo 360 (at most 17 minutes), so e is never exactly 180 or -180 and the boundary operator cannot matter"
+ },
+ {
+  "gate": "sun",
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "line": 139,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 360.0",
+  "label": "equivalent",
+  "reason": "fmod gives the sign of the dividend and ignores the sign of the divisor, so fmod(x, -360) equals fmod(x, 360)"
+ },
+ {
+  "gate": "sun",
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "line": 140,
+  "operator": "relational",
+  "mutation": "> -> >=",
+  "label": "outside the claim",
+  "reason": "at an hour angle of exactly +-180 degrees the mutant returns the other sign of the same angle; the claim pins the hour angle modulo a turn and keeps it in the half turn, and the boundary value itself cannot be hit reliably"
+ },
+ {
+  "gate": "sun",
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "line": 140,
+  "operator": "literal-float",
+  "mutation": "360.0 -> 720.0",
+  "label": "equivalent",
+  "reason": "the two wrap lines compose: the mutant wraps by a whole number of turns first and the next line wraps back, so the final value equals the original for every hour angle"
+ },
+ {
+  "gate": "sun",
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "line": 140,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 180.0",
+  "label": "equivalent",
+  "reason": "the two wrap lines compose: the mutant wraps by a whole number of turns first and the next line wraps back, so the final value equals the original for every hour angle"
+ },
+ {
+  "gate": "sun",
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "line": 141,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "outside the claim",
+  "reason": "at an hour angle of exactly +-180 degrees the mutant returns the other sign of the same angle; the claim pins the hour angle modulo a turn and keeps it in the half turn, and the boundary value itself cannot be hit reliably"
+ },
+ {
+  "gate": "sun",
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "line": 143,
+  "operator": "literal-float",
+  "mutation": "1.0 -> 2.0",
+  "label": "outside the claim",
+  "reason": "the clamp only matters when sin(elevation) exceeds 1 by a rounding error of 1e-16 with the sun at the zenith or nadir to 1e-8 degrees; a case that lands there depends on the last bit of the platform sin and cos"
+ },
+ {
+  "gate": "sun",
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "line": 143,
+  "operator": "literal-float",
+  "mutation": "1.0 -> 2.0",
+  "label": "outside the claim",
+  "reason": "the clamp only matters when sin(elevation) exceeds 1 by a rounding error of 1e-16 with the sun at the zenith or nadir to 1e-8 degrees; a case that lands there depends on the last bit of the platform sin and cos"
+ },
+ {
+  "gate": "sun",
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "line": 146,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 360.0",
+  "label": "equivalent",
+  "reason": "fmod ignores the sign of the divisor, so fmod(x, -360) equals fmod(x, 360)"
+ },
+ {
+  "gate": "sun",
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "line": 146,
+  "operator": "literal-float",
+  "mutation": "360.0 -> 720.0",
+  "label": "equivalent",
+  "reason": "the mutant moves the argument by exactly one full turn (+-360 degrees, 2 pi, or 720 degrees) before the reduction modulo 360, which is the period of the result; only floating-point rounding of 1e-13 degrees differs"
+ },
+ {
+  "gate": "sun",
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "line": 146,
+  "operator": "arith",
+  "mutation": "+ -> -",
+  "label": "equivalent",
+  "reason": "the mutant moves the argument by exactly one full turn (+-360 degrees, 2 pi, or 720 degrees) before the reduction modulo 360, which is the period of the result; only floating-point rounding of 1e-13 degrees differs"
+ },
+ {
+  "gate": "slant",
+  "file": "dino8-kernel/include/dino8/kernel/sq30_bimarch2_calc.h",
+  "line": 259,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "outside the claim",
+  "reason": "a top thickness of exactly zero needs two tangents that cancel exactly, which depends on the last bit of the platform tan; the claim pins both sides at 26.5 and 26.6 degrees (a top of +0.0028 accepted and -0.0010 refused)"
+ }
+]
