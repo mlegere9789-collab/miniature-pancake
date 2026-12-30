@@ -1,6 +1,6 @@
 {
  "file": "two header files corenode_library.h and corenode_values.h, see the groups",
- "note": "every mutant of the listed lines, --max-per-line 100 --max 5000 (above the candidate counts, nothing sampled out), the whole family test filter FamCensusThirtyTwo, at the branch tip with seed 47; the test reader builds expected values by fields so they do not pass through the constructors under test",
+ "note": "every mutant of the listed lines, --max-per-line 100 --max 5000 (above the candidate counts, nothing sampled out), the whole family test filter FamCensusThirtyTwo, at the branch tip with seed 53; the test reader builds expected values by fields so they do not pass through the constructors under test",
  "tests_run": "all 60 tests of the family against every group",
  "groups": [
   {

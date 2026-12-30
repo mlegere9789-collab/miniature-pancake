@@ -4,7 +4,7 @@
  "scope_note": "These credits cover 60 Revit census rows (core list, math and text nodes and the four lacing modes) rewritten into clauses on Dino 8 own core-node value model (corenode_library.h): declared ports, closed-form results, refusals with a message, lacing as a Dino-defined rule; each is pinned by tables from an independent Python oracle; none claims equality with the vendor program.",
  "claim_map": {
   "file": "two header files corenode_library.h and corenode_values.h, see the groups",
-  "note": "every mutant of the listed lines, --max-per-line 100 --max 5000 (above the candidate counts, nothing sampled out), the whole family test filter FamCensusThirtyTwo, at the branch tip with seed 47; the test reader builds expected values by fields so they do not pass through the constructors under test",
+  "note": "every mutant of the listed lines, --max-per-line 100 --max 5000 (above the candidate counts, nothing sampled out), the whole family test filter FamCensusThirtyTwo, at the branch tip with seed 53; the test reader builds expected values by fields so they do not pass through the constructors under test",
   "tests_run": "all 60 tests of the family against every group",
   "groups": [
    {
