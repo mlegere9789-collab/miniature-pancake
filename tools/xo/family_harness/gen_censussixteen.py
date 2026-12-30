@@ -707,7 +707,7 @@ def emit():
             data.append("inline const std::vector<Case> %s = {" % var)
             for cs in c["cases"]:
                 data.append('    {"%s", {%s}, {%s}, %s%s},' % (cs.label, ", ".join(lit(x) for x in cs.inp), ", ".join(lit(x) for x in cs.want), lit(cs.tol),
-                                                  (", {%s}" % ", ".join(lit(x) for x in cs.tols)) if cs.tols else ""))
+                                                  (", {%s}" % ", ".join(lit(x) for x in cs.tols)) if cs.tols else ", {}"))
             data.append("};")
             data.append("")
             ncases += len(c["cases"])
