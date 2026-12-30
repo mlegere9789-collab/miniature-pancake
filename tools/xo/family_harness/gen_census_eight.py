@@ -467,6 +467,10 @@ def cavity_case(label, mesh, gain, throws=False, unused_tail=False):
     return dict(kind="cavity", label=label, lit='{"%s", %s, %s, %d, %s}' % (label, meshlit(P, F), f17(gain), b(throws), dbls(exp)))
 
 
+def moved_by(mesh, d):
+    return [add(p, d) for p in mesh[0]], mesh[1]
+
+
 def cavity_cases(first):
     base = tri_grid(4)
     dent = with_point(base, 12, -0.5)
@@ -480,6 +484,8 @@ def cavity_cases(first):
             cavity_case("crest in the middle: the crest vertex itself gets 0", crest, 1.0),
             cavity_case("flat sheet: everything 0", base, 3.0),
             cavity_case("three dents of different depth, gain 1", pit, 1.0),
+            cavity_case("the same dent with the sheet moved far from the origin (10, -7, 3)", moved_by(dent, (10.0, -7.0, 3.0)), 1.0),
+            cavity_case("the quad sheet dent moved far from the origin (-6, 9, 4)", moved_by(with_point(G.grid(4, 4), 12, -0.5), (-6.0, 9.0, 4.0)), 1.0),
             cavity_case("a vertex no face uses gets 0", dent, 1.0, unused_tail=True),
             cavity_case("a vertex no face uses in front of the others gets 0 and the others are unaffected", dent, 1.0, unused_tail="head"),
             cavity_case("dent in the middle of a 4x4 quad sheet, gain 1", with_point(G.grid(4, 4), 12, -0.5), 1.0),
@@ -637,6 +643,23 @@ def reversed_grid(n, rotate):
     return P, list(reversed(F))
 
 
+def tilted_flat_pair(n):
+    """two coplanar quads side by side in a plane with the integer normal n"""
+    a, b2, c = n
+    e1 = (b2, -a, 0.0) if (a or b2) else (1.0, 0.0, 0.0)
+    e2 = cross(n, e1)
+    P = [(0.0, 0.0, 0.0), e1, add(e1, e2), e2, mul(e1, 2.0), add(mul(e1, 2.0), e2)]
+    return P, [[0, 1, 2, 3], [1, 4, 5, 2]]
+
+
+TWO_QUADS_FIRST = ([(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (1.0, 1.0, 0.0), (0.0, 1.0, 0.0), (1.0, -1.0, 0.0), (0.0, -1.0, 0.0)], [[0, 1, 2, 3], [1, 0, 5, 4]])
+TWO_QUADS_LAST = (TWO_QUADS_FIRST[0], [[1, 2, 3, 0], [0, 5, 4, 1]])
+
+
+def shuffled(mesh, order):
+    return mesh[0], [mesh[1][i] for i in order]
+
+
 def faceset_cases():
     cube = G.cube()
     inter = two_cubes(2.0)
@@ -665,6 +688,12 @@ def faceset_cases():
         faceset_case("strip with a 120 degree fold, limit 121", hinge_strip([0.0, 0.0, 120.0]), 1, 121.0),
         faceset_case("cube, limit 1e-8 degrees under 90: the angle exceeds it by less than 1e-9 radian, one set", cube, 1, 90.0 - 1e-8),
         faceset_case("cube, limit 1e-6 degrees under 90: the angle exceeds it by about 1.7e-8 radian, six sets", cube, 1, 90.0 - 1e-6),
+        faceset_case("two quads whose shared edge is the first edge of both lists: one set", TWO_QUADS_FIRST, 1, 30.0),
+        faceset_case("two quads whose shared edge is the last edge of both lists: one set", TWO_QUADS_LAST, 1, 30.0),
+        faceset_case("two quads on a shared edge as loose parts: one set", TWO_QUADS_FIRST, 0, 30.0),
+        faceset_case("strip of three flat quads listed first, last, middle: one set (the middle one is reached from the first)", shuffled(hinge_strip([0.0, 0.0, 0.0]), [0, 2, 1]), 1, 30.0),
+        faceset_case("the same strip as loose parts: one set", shuffled(hinge_strip([0.0, 0.0, 0.0]), [0, 2, 1]), 0, 30.0),
+        *[faceset_case("two coplanar quads in a plane with normal (%g, %g, %g): one set" % n, tilted_flat_pair(n), 1, 1.0) for n in ((1.0, 2.0, 2.0), (2.0, 3.0, 6.0), (3.0, 4.0, 12.0), (1.0, 1.0, 1.0), (2.0, 2.0, 1.0), (5.0, 1.0, 7.0), (7.0, 11.0, 13.0), (3.0, 5.0, 8.0), (1.0, 3.0, 7.0), (9.0, 2.0, 4.0))],
         faceset_case("no faces: no ids", ([(0.0, 0.0, 0.0)], []), 1, 30.0),
         *([faceset_case("cube, limit chosen so that limit + 1e-9 radian equals the 90 degree angle exactly: one set", cube, 1, exact_limit_degrees())] if exact_limit_degrees() else []),
         faceset_case("negative angle", cube, 1, -1.0, throws=True),
