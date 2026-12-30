@@ -121,7 +121,7 @@
     },
     {
      "id": "c3",
-     "text": "a column mode of 2 and a not-a-number frame are refused"
+     "text": "column modes 2 and -1 and a not-a-number or infinite frame (in both column modes) are refused"
     }
    ],
    "gate_files": [
@@ -149,7 +149,7 @@
     },
     {
      "id": "c3",
-     "text": "a column mode of 2 and a not-a-number frame are refused"
+     "text": "column modes 2 and -1 and a not-a-number or infinite frame (in both column modes) are refused"
     }
    ],
    "gate_files": [
@@ -177,7 +177,7 @@
     },
     {
      "id": "c3",
-     "text": "inverted rectangles, not-a-number and infinite bounds, mode 3 and -1 and space 2 are refused"
+     "text": "inverted rectangles, not-a-number and plus or minus infinite bounds in each of the four positions, modes 3, 4 and -1 and spaces 2 and -1 are refused"
     }
    ],
    "gate_files": [
@@ -205,7 +205,7 @@
     },
     {
      "id": "c3",
-     "text": "inverted rectangles, not-a-number and infinite bounds, mode 3 and -1 and space 2 are refused"
+     "text": "inverted rectangles, not-a-number and plus or minus infinite bounds in each of the four positions, modes 3, 4 and -1 and spaces 2 and -1 are refused"
     }
    ],
    "gate_files": [
@@ -229,11 +229,11 @@
     },
     {
      "id": "c2",
-     "text": "radius zero, radii 0.1 percent either side of a key distance, offsets along one axis and the extend and subtract modes"
+     "text": "radius zero, radii 0.1 percent either side of a key distance (keys 5.003 and 4.997 away under radius 5), offsets along one axis and the extend and subtract modes"
     },
     {
      "id": "c3",
-     "text": "a negative or not-a-number radius, an infinite centre, mode 3 and space 2 are refused"
+     "text": "a negative or not-a-number radius, an infinite centre or radius of either sign, modes 3, 4 and -1 and spaces 2 and -1 are refused"
     }
    ],
    "gate_files": [
@@ -257,11 +257,11 @@
     },
     {
      "id": "c2",
-     "text": "radius zero, radii 0.1 percent either side of a key distance, offsets along one axis and the extend and subtract modes"
+     "text": "radius zero, radii 0.1 percent either side of a key distance (keys 5.003 and 4.997 away under radius 5), offsets along one axis and the extend and subtract modes"
     },
     {
      "id": "c3",
-     "text": "a negative or not-a-number radius, an infinite centre, mode 3 and space 2 are refused"
+     "text": "a negative or not-a-number radius, an infinite centre or radius of either sign, modes 3, 4 and -1 and spaces 2 and -1 are refused"
     }
    ],
    "gate_files": [
@@ -289,7 +289,7 @@
     },
     {
      "id": "c3",
-     "text": "two points, an odd coordinate count, a not-a-number coordinate, mode 3 and space 2 are refused"
+     "text": "two points, an odd coordinate count, a not-a-number or infinite coordinate of either sign at several positions, modes 3, 4 and -1 and spaces 2 and -1 are refused"
     }
    ],
    "gate_files": [
@@ -317,7 +317,7 @@
     },
     {
      "id": "c3",
-     "text": "two points, an odd coordinate count, a not-a-number coordinate, mode 3 and space 2 are refused"
+     "text": "two points, an odd coordinate count, a not-a-number or infinite coordinate of either sign at several positions, modes 3, 4 and -1 and spaces 2 and -1 are refused"
     }
    ],
    "gate_files": [
@@ -345,7 +345,7 @@
     },
     {
      "id": "c3",
-     "text": "a not-a-number frame, side 2 and mode 3 are refused"
+     "text": "a not-a-number or infinite frame, sides 2 and -1 and modes 3, 4 and -1 are refused"
     }
    ],
    "gate_files": [
@@ -373,7 +373,7 @@
     },
     {
      "id": "c3",
-     "text": "a not-a-number frame, side 2 and mode 3 are refused"
+     "text": "a not-a-number or infinite frame, sides 2 and -1 and modes 3, 4 and -1 are refused"
     }
    ],
    "gate_files": [
@@ -597,7 +597,7 @@
     },
     {
      "id": "c3",
-     "text": "inverted, negative and too long ranges, mode 3 and an empty list are refused"
+     "text": "inverted, negative and too long ranges, modes 3, 4 and -1 and an empty list are refused"
     }
    ],
    "gate_files": [
@@ -681,7 +681,7 @@
     },
     {
      "id": "c3",
-     "text": "setting 3, setting -1 and mode 3 are refused"
+     "text": "setting 3, setting -1 and modes -1, 3 and 4 are refused"
     }
    ],
    "gate_files": [
@@ -709,7 +709,7 @@
     },
     {
      "id": "c3",
-     "text": "setting 3, setting -1 and mode -1 are refused"
+     "text": "setting 3, setting -1 and modes -1, 3 and 4 are refused"
     }
    ],
    "gate_files": [
@@ -737,7 +737,7 @@
     },
     {
      "id": "c3",
-     "text": "setting 3, setting -1 and mode 4 are refused"
+     "text": "setting 3, setting -1 and modes -1, 3 and 4 are refused"
     }
    ],
    "gate_files": [
