@@ -44,3 +44,17 @@ The Observer decides and records; this file is that record. It contains no vendo
   refusals and failure types are data (the Rhino corpus produced 24 such refusals out of 200).
 * **Contamination rules**: no vendor strings, assets, sample files, help text, screenshots or identifiers that are not public API; option names
   may be recorded as identifiers only.
+
+## D7 (owner order, 2026-12-30): every observation must make Dino 8 coding faster
+The Observer's evidence is only worth the time it saves the implementers. Before a family counts as done it needs all of the following, and the REPORT says which are met:
+1. **Reproducible input.** Each case is described so that someone who reads only the repository can build the same input (no "drawn by hand" cases without exact inputs; if a
+   case cannot be described, it is not recorded).
+2. **Rule in our own words.** A short note under `<program>/specs/` states what the numbers show (formulas, priorities, boundaries, refusals), with the case ids as evidence and an
+   explicit "does not settle" list. No vendor strings, no code.
+3. **Closed-form check.** Where a closed form exists the note gives it and says whether the program matches it; deviations are the valuable part and are listed first.
+4. **Priority by implementer blockers.** Families are ordered by what blocks the most Register rows or the most other families (geometry kernel and junction rules before
+   rarely used settings), and the coordinator may reorder them through the repository.
+5. **Comparison-ready.** `compare.py` has fixed tolerance classes and accepts a Dino 8 result file with the same record shape, so the cloud side can credit a row with one command.
+6. **Honest coverage.** The REPORT states records against cases generated, and which Register rows are touched; the Observer does not map rows itself where it cannot see the
+   Register, and says so.
+The firewall is unchanged: the Observer still writes no Dino 8 implementation code.

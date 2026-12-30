@@ -50,3 +50,8 @@ Archicad installed (version), the Python package (free), and the development kit
 * Observer rules still apply: tour text, sample content and screenshots are vendor material and are never copied into the repository; only numbers read back
   over the JSON interface from elements built during a tour, plus our own notes on what was done, are recorded. Status: not started.
 
+
+## Task list addition (owner, 2026-12-30): usefulness to Dino 8 coding speed
+* Apply decision D7 (../OBSERVER_DECISIONS.md) to every family: reproducible input, own-words rule note in specs/, closed-form check, blocker-first order, comparison-ready, honest coverage.
+* Next families, blocker-first: more wall corner and junction cases (T, cross, different angles, different drawing order) to pin down the clean-up rule in
+  specs/archicad-observed-behaviour.md; wall thickness variants; slab and zone with openings; composite layer stacks.
