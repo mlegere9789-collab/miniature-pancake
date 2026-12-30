@@ -226,6 +226,19 @@ inline void RunGrid(const char* row, const char* clause, const std::vector<Case>
   }
 }
 
+// the same input as RunGrid; out = the number of interior lines only (for layouts too long to list)
+inline void RunGridcount(const char* row, const char* clause, const std::vector<Case>& cases) {
+  for (const Case& c : cases) {
+    s15::GridSpec spec;
+    const int rule = static_cast<int>(c.in[2]);
+    spec.rule = rule == 1 ? s15::GridRule::FixedDistance : rule == 2 ? s15::GridRule::FixedNumber : s15::GridRule::MaxSpacing;
+    spec.value = c.in[3];
+    spec.angle_deg = c.in[6];
+    const s15::GridResult g = s15::CurtainGridLines(c.in[0], c.in[1], spec);
+    Compare(row, clause, c, g.ok ? std::vector<double>{static_cast<double>(g.lines.size())} : std::vector<double>());
+  }
+}
+
 // in = length, height, minimum spacing, angle; out as RunGrid
 inline void RunMinspace(const char* row, const char* clause, const std::vector<Case>& cases) {
   for (const Case& c : cases) {

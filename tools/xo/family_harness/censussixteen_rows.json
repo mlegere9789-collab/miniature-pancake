@@ -495,7 +495,7 @@
   "id": "D8-REVIT-CENSUS-0131",
   "test": "extra::FamCensusSixteenGridLineAllSegments",
   "op": "CurtainGridLines",
-  "statement": "Curtain grid at a fixed distance (kernel CurtainGridLines, rule fixed distance): grid lines are placed across the whole length at the pattern reference plus whole multiples of the distance, the reference being the start plus the offset (beginning justification), the end less the offset (end) or the middle plus the offset (centre); only lines strictly inside the length are kept, each leans from base to top by height times tan of the angle, and the panels are the widths between the ends and the lines; a length, distance or angle outside range is refused.",
+  "statement": "Curtain grid at a fixed distance (kernel CurtainGridLines, rule fixed distance): grid lines are placed across the whole length at the pattern reference plus whole multiples of the distance, the reference being the start plus the offset (beginning justification), the end less the offset (end) or the middle plus the offset (centre); only lines strictly inside the length are kept, each leans from base to top by height times tan of the angle, and the panels are the widths between the ends and the lines; a length, distance or angle outside range is refused, as is a layout of more than a million segments (exactly a million is accepted).",
   "rest": "grid lines placed on picked segments only, the all-except-picked variants, the effect on mullions and the interface that places a line",
   "clauses": [
    {
@@ -513,10 +513,18 @@
    {
     "id": "c4",
     "text": "the lines at the ends are dropped (a line within 1e-9 of an end) and refusals: length 0, negative height, distance 0, angle 90 and -90"
+   },
+   {
+    "id": "c5",
+    "text": "a large length and distance: length 1e4 with distance 1e3"
+   },
+   {
+    "id": "c6",
+    "text": "the limit of a million segments (only the number of interior lines is compared)"
    }
   ],
-  "cases": 28,
-  "corpus": "tables of 28 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 4 clauses",
+  "cases": 32,
+  "corpus": "tables of 32 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 6 clauses",
   "tolerance": {
    "class": "ABS",
    "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"
@@ -528,7 +536,7 @@
   "id": "D8-ARCHICAD-CENSUS-0142",
   "test": "extra::FamCensusSixteenDivisionFrame",
   "op": "CurtainGridLines",
-  "statement": "Division frames of a curtain wall (kernel CurtainGridLines, rule largest spacing and rule number of panels): the interior frames are at the grid lines, a largest panel width m dividing a length L into the fewest equal panels no wider than m (a quotient within 1e-9 of a whole number counting as that number) and a panel count n into n equal panels, so n - 1 interior frames, none for one panel; a leaning grid shifts each frame top by height times tan of the angle; a spacing or count out of range is refused.",
+  "statement": "Division frames of a curtain wall (kernel CurtainGridLines, rule largest spacing and rule number of panels): the interior frames are at the grid lines, a largest panel width m dividing a length L into the fewest equal panels no wider than m (a quotient within 1e-9 of a whole number counting as that number) and a panel count n into n equal panels, so n - 1 interior frames, none for one panel; a leaning grid shifts each frame top by height times tan of the angle; a spacing or count out of range is refused, as is a layout of more than a million panels (exactly a million is accepted).",
   "rest": "frames at the outer edge, custom frames, frame profiles and the interface that defines the scheme",
   "clauses": [
    {
@@ -546,10 +554,18 @@
    {
     "id": "c4",
     "text": "refusals: a spacing of 0 and a negative spacing, a panel count of 0, 2.5 and negative"
+   },
+   {
+    "id": "c5",
+    "text": "large values: a length 1e4 with largest spacing 1e3, a length 1000.0000005 with spacing 1.0 (within the snap tolerance of 1000 panels)"
+   },
+   {
+    "id": "c6",
+    "text": "the documented limit of a million panels (only the number of interior lines is compared): a million panels from a spacing or from a count is accepted, more are refused"
    }
   ],
-  "cases": 22,
-  "corpus": "tables of 22 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 4 clauses",
+  "cases": 29,
+  "corpus": "tables of 29 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 6 clauses",
   "tolerance": {
    "class": "ABS",
    "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"

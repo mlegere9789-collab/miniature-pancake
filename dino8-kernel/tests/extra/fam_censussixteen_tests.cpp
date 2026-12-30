@@ -171,6 +171,10 @@ D8_EXTRA_TEST(FamCensusSixteenGridLineAllSegments) {
   fam_censussixteen::RunGrid("D8-REVIT-CENSUS-0131", "c3", fam_censussixteen::k_revit0131_c3);
   // clause: D8-REVIT-CENSUS-0131 c4
   fam_censussixteen::RunGrid("D8-REVIT-CENSUS-0131", "c4", fam_censussixteen::k_revit0131_c4);
+  // clause: D8-REVIT-CENSUS-0131 c5
+  fam_censussixteen::RunGrid("D8-REVIT-CENSUS-0131", "c5", fam_censussixteen::k_revit0131_c5);
+  // clause: D8-REVIT-CENSUS-0131 c6
+  fam_censussixteen::RunGridcount("D8-REVIT-CENSUS-0131", "c6", fam_censussixteen::k_revit0131_c6);
 }
 
 D8_EXTRA_TEST(FamCensusSixteenDivisionFrame) {
@@ -182,6 +186,10 @@ D8_EXTRA_TEST(FamCensusSixteenDivisionFrame) {
   fam_censussixteen::RunGrid("D8-ARCHICAD-CENSUS-0142", "c3", fam_censussixteen::k_archicad0142_c3);
   // clause: D8-ARCHICAD-CENSUS-0142 c4
   fam_censussixteen::RunGrid("D8-ARCHICAD-CENSUS-0142", "c4", fam_censussixteen::k_archicad0142_c4);
+  // clause: D8-ARCHICAD-CENSUS-0142 c5
+  fam_censussixteen::RunGrid("D8-ARCHICAD-CENSUS-0142", "c5", fam_censussixteen::k_archicad0142_c5);
+  // clause: D8-ARCHICAD-CENSUS-0142 c6
+  fam_censussixteen::RunGridcount("D8-ARCHICAD-CENSUS-0142", "c6", fam_censussixteen::k_archicad0142_c6);
 }
 
 D8_EXTRA_TEST(FamCensusSixteenMullionSpacing) {

@@ -248,17 +248,17 @@ def o_grid(i):
         return []
     bases = []
     if rule == 2:
-        if not (v >= 1 and v == math.floor(v)):
+        if not (v >= 1 and v == math.floor(v)) or v > 1e6:
             return []
         n = int(v)
         bases = [L * k / n for k in range(1, n)]
     elif rule == 3:
-        if not v > 0:
+        if not v > 0 or L / v > 1e6:
             return []
         n = int(math.ceil(snap(L / v)))
         bases = [L * k / n for k in range(1, n)]
     elif rule == 1:
-        if not v > 0:
+        if not v > 0 or L / v > 1e6:
             return []
         ref = off if just == 0 else (L - off if just == 2 else L / 2.0 + off)
         for k in range(int(math.ceil(-ref / v)) - 1, int(math.floor((L - ref) / v)) + 2):
@@ -305,7 +305,7 @@ class Case:
 
 ORACLE = {"check": o_check, "options": o_options, "sector": o_sector, "posts": o_posts, "baluster": o_baluster, "plan": o_plan, "profile": o_profile,
           "toprail": o_toprail, "roof": o_roof, "plane": o_plane, "lowceil": o_lowceil, "grid": o_grid, "minspace": o_minspace, "stack": o_stack,
-          "treads": lambda i: [float(max(0, int(i[0]) - 1))]}
+          "gridcount": lambda i: (lambda r: [r[0]] if r else [])(o_grid(i)), "treads": lambda i: [float(max(0, int(i[0]) - 1))]}
 
 
 def mk(kind, label, inp):
@@ -547,7 +547,7 @@ row("D8-ARCHICAD-CENSUS-0123", "ZoneReducedArea", "Zone Reduced Area", "ZoneArea
          mk("lowceil", "clockwise polygon", [1.0, 0.5, 0.0, 1.5, 0.5, 0, 0, 0, 0, 0, 0, 5, 4, 5, 4, 0])])])
 # ---- curtain
 row("D8-REVIT-CENSUS-0131", "GridLineAllSegments", "Place Grid Line: All Segments", "CurtainGridLines",
-    "Curtain grid at a fixed distance (kernel CurtainGridLines, rule fixed distance): grid lines are placed across the whole length at the pattern reference plus whole multiples of the distance, the reference being the start plus the offset (beginning justification), the end less the offset (end) or the middle plus the offset (centre); only lines strictly inside the length are kept, each leans from base to top by height times tan of the angle, and the panels are the widths between the ends and the lines; a length, distance or angle outside range is refused.",
+    "Curtain grid at a fixed distance (kernel CurtainGridLines, rule fixed distance): grid lines are placed across the whole length at the pattern reference plus whole multiples of the distance, the reference being the start plus the offset (beginning justification), the end less the offset (end) or the middle plus the offset (centre); only lines strictly inside the length are kept, each leans from base to top by height times tan of the angle, and the panels are the widths between the ends and the lines; a length, distance or angle outside range is refused, as is a layout of more than a million segments (exactly a million is accepted).",
     "grid lines placed on picked segments only, the all-except-picked variants, the effect on mullions and the interface that places a line",
     [cl("c1", "beginning justification: distance 1.0 on length 4.5, distance 1.5 on 4.5 (a line exactly one distance from the far end is not kept), offset 0.3 and 1.2", "grid",
         [mk("grid", "distance 1 length 4.5", [4.5, 3.0, 1, 1.0, 0, 0.0, 0.0]), mk("grid", "distance 1.5 length 4.5", [4.5, 3.0, 1, 1.5, 0, 0.0, 0.0]), mk("grid", "offset 0.3", [4.5, 3.0, 1, 1.0, 0, 0.3, 0.0]),
@@ -562,9 +562,14 @@ row("D8-REVIT-CENSUS-0131", "GridLineAllSegments", "Place Grid Line: All Segment
         [mk("grid", "line at 2e-9 from the end", [3.0 + 2e-9, 3.0, 1, 1.0, 0, 0.0, 0.0]), mk("grid", "line at 5e-10 from the end", [3.0 + 5e-10, 3.0, 1, 1.0, 0, 0.0, 0.0]), mk("grid", "line at 5e-10 before the end", [3.0 - 5e-10, 3.0, 1, 1.0, 0, 0.0, 0.0]),
          mk("grid", "offset exactly on the end tolerance", [3.0, 3.0, 1, 1.0, 0, 1e-9, 0.0]), mk("grid", "line exactly on the far end tolerance", [2.0 + 1e-9, 3.0, 1, 1.0, 0, 0.0, 0.0]),
          mk("grid", "length 0", [0.0, 3.0, 1, 1.0, 0, 0.0, 0.0]), mk("grid", "negative height", [4.5, -1.0, 1, 1.0, 0, 0.0, 0.0]), mk("grid", "distance 0", [4.5, 3.0, 1, 0.0, 0, 0.0, 0.0]), mk("grid", "distance negative", [4.5, 3.0, 1, -1.0, 0, 0.0, 0.0]),
-         mk("grid", "angle 90", [4.5, 3.0, 1, 1.0, 0, 0.0, 90.0]), mk("grid", "angle -90", [4.5, 3.0, 1, 1.0, 0, 0.0, -90.0])])])
+         mk("grid", "angle 90", [4.5, 3.0, 1, 1.0, 0, 0.0, 90.0]), mk("grid", "angle -90", [4.5, 3.0, 1, 1.0, 0, 0.0, -90.0])]),
+     cl("c5", "a large length and distance: length 1e4 with distance 1e3", "grid",
+        [mk("grid", "length 1e4 distance 1e3", [1e4, 3.0, 1, 1e3, 0, 0.0, 0.0])]),
+     cl("c6", "the limit of a million segments (only the number of interior lines is compared)", "gridcount",
+        [mk("gridcount", "exactly a million segments", [1e6, 0.0, 1, 1.0, 0, 0.0, 0.0]), mk("gridcount", "a million segments and one more length", [1e6 + 1.0, 0.0, 1, 1.0, 0, 0.0, 0.0]),
+         mk("gridcount", "one and a half million segments", [1.5e6, 0.0, 1, 1.0, 0, 0.0, 0.0])])])
 row("D8-ARCHICAD-CENSUS-0142", "DivisionFrame", "Division Frame", "CurtainGridLines",
-    "Division frames of a curtain wall (kernel CurtainGridLines, rule largest spacing and rule number of panels): the interior frames are at the grid lines, a largest panel width m dividing a length L into the fewest equal panels no wider than m (a quotient within 1e-9 of a whole number counting as that number) and a panel count n into n equal panels, so n - 1 interior frames, none for one panel; a leaning grid shifts each frame top by height times tan of the angle; a spacing or count out of range is refused.",
+    "Division frames of a curtain wall (kernel CurtainGridLines, rule largest spacing and rule number of panels): the interior frames are at the grid lines, a largest panel width m dividing a length L into the fewest equal panels no wider than m (a quotient within 1e-9 of a whole number counting as that number) and a panel count n into n equal panels, so n - 1 interior frames, none for one panel; a leaning grid shifts each frame top by height times tan of the angle; a spacing or count out of range is refused, as is a layout of more than a million panels (exactly a million is accepted).",
     "frames at the outer edge, custom frames, frame profiles and the interface that defines the scheme",
     [cl("c1", "largest spacing 1.2 on lengths 1.0, 1.2, 3.0, 3.6 and 6.1", "grid", [mk("grid", "length %g spacing 1.2" % L, [L, 3.0, 3, 1.2, 0, 0.0, 0.0]) for L in (1.0, 1.2, 3.0, 3.6, 6.1)]),
      cl("c2", "the quotient snap: 0.6 over 0.2 style quotients (length 0.6 spacing 0.2, 1.8 over 0.6, 3.3 over 1.1) and one clearly above a whole number", "grid",
@@ -574,7 +579,13 @@ row("D8-ARCHICAD-CENSUS-0142", "DivisionFrame", "Division Frame", "CurtainGridLi
         [mk("grid", "%d panels" % n, [5.0, 3.0, 2, n, 0, 0.0, 0.0]) for n in (1, 2, 3, 8)] + [mk("grid", "4 panels at 20 degrees", [5.0, 3.0, 2, 4, 0, 0.0, 20.0])]),
      cl("c4", "refusals: a spacing of 0 and a negative spacing, a panel count of 0, 2.5 and negative", "grid",
         [mk("grid", "spacing 0", [5.0, 3.0, 3, 0.0, 0, 0.0, 0.0]), mk("grid", "spacing negative", [5.0, 3.0, 3, -1.0, 0, 0.0, 0.0]), mk("grid", "count 0", [5.0, 3.0, 2, 0.0, 0, 0.0, 0.0]),
-         mk("grid", "count 2.5", [5.0, 3.0, 2, 2.5, 0, 0.0, 0.0]), mk("grid", "count negative", [5.0, 3.0, 2, -2.0, 0, 0.0, 0.0])])])
+         mk("grid", "count 2.5", [5.0, 3.0, 2, 2.5, 0, 0.0, 0.0]), mk("grid", "count negative", [5.0, 3.0, 2, -2.0, 0, 0.0, 0.0])]),
+     cl("c5", "large values: a length 1e4 with largest spacing 1e3, a length 1000.0000005 with spacing 1.0 (within the snap tolerance of 1000 panels)", "grid",
+        [mk("grid", "length 1e4 spacing 1e3", [1e4, 3.0, 3, 1e3, 0, 0.0, 0.0]), mk("grid", "length 1000.0000005 spacing 1", [1000.0000005, 3.0, 3, 1.0, 0, 0.0, 0.0])]),
+     cl("c6", "the documented limit of a million panels (only the number of interior lines is compared): a million panels from a spacing or from a count is accepted, more are refused", "gridcount",
+        [mk("gridcount", "a million panels by spacing", [1e6, 0.0, 3, 1.0, 0, 0.0, 0.0]), mk("gridcount", "one and a half million panels by spacing", [1.5e6, 0.0, 3, 1.0, 0, 0.0, 0.0]),
+         mk("gridcount", "a million panels by count", [5.0, 0.0, 2, 1e6, 0, 0.0, 0.0]), mk("gridcount", "a million and one panels by count", [5.0, 0.0, 2, 1000001.0, 0, 0.0, 0.0]),
+         mk("gridcount", "one and a half million panels by count", [5.0, 0.0, 2, 1.5e6, 0, 0.0, 0.0])])])
 row("D8-ARCHICAD-CENSUS-0139", "MullionSpacing", "Mullion", "CurtainGridMinSpacing",
     "Mullion layout of a curtain wall (kernel CurtainGridMinSpacing): the vertical frames divide the length into as many equal panels as fit with each panel at least the minimum spacing wide (never fewer than one panel; a quotient within 1e-9 of a whole number counting as that number), so the interior frames are at length times k over the count; a lean angle shifts the top of every frame by height times tan of the angle; a spacing that is not positive, a length that is not positive or an angle outside minus 90 to 90 is refused.",
     "the mullion profile, join conditions at corners, mullion type and the interface that sets the spacing",
@@ -607,7 +618,7 @@ row("D8-REVIT-CENSUS-0073", "CompoundCeiling", "Compound Ceiling", "StackAtPoint
 
 # ------------------------------------------------------------------------------------------------------------------------------ emit
 SLUG = {"check": "Stair", "options": "Stair", "sector": "Sector", "posts": "Posts", "baluster": "Baluster", "plan": "Plan", "profile": "Profile", "toprail": "TopRail", "roof": "Roof",
-        "plane": "Plane", "lowceil": "LowCeiling", "grid": "Grid", "minspace": "MinSpace", "stack": "Stack", "treads": "Treads"}
+        "plane": "Plane", "lowceil": "LowCeiling", "grid": "Grid", "minspace": "MinSpace",  "stack": "Stack", "treads": "Treads"}
 
 
 def kname(kind):
