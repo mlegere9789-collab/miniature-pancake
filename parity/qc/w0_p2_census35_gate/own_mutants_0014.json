@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 16,
+"original": "\"ATT, *ATTDEF\\n\"",
+"mutated": "\"ATT, *ATTDEFX\\n\"",
+"status": "killed",
+"round": "alias command lengthened"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 16,
+"original": "\"ATT, *ATTDEF\\n\"",
+"mutated": "\"ATT, *QTTDEF\\n\"",
+"status": "killed",
+"round": "alias command first letter changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 16,
+"original": "\"ATT, *ATTDEF\\n\"",
+"mutated": "\"ATQ, *ATTDEF\\n\"",
+"status": "killed",
+"round": "alias name last letter changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 16,
+"original": "\"ATT, *ATTDEF\\n\"",
+"mutated": "\"ATTQ, *ATTDEF\\n\"",
+"status": "killed",
+"round": "alias name lengthened"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 16,
+"original": "\"ATT, *ATTDEF\\n\"",
+"mutated": "\"\"",
+"status": "killed",
+"round": "alias definition removed"
+}
+]

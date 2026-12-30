@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_vars.h",
+"line": 45,
+"original": "MkInt(\"OLEHIDE\", 0).Min(0).Max(3),",
+"mutated": "MkInt(\"OLEHIDE\", 1).Min(0).Max(3),",
+"status": "killed",
+"round": "variable default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_vars.h",
+"line": 45,
+"original": "MkInt(\"OLEHIDE\", 0).Min(0).Max(3),",
+"mutated": "MkInt(\"OLEHIDE\", 0).Min(1).Max(3),",
+"status": "killed",
+"round": "variable lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_vars.h",
+"line": 45,
+"original": "MkInt(\"OLEHIDE\", 0).Min(0).Max(3),",
+"mutated": "MkInt(\"OLEHIDE\", 0).Min(-1).Max(3),",
+"status": "killed",
+"round": "variable lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_vars.h",
+"line": 45,
+"original": "MkInt(\"OLEHIDE\", 0).Min(0).Max(3),",
+"mutated": "MkInt(\"OLEHIDE\", 0).Min(0).Max(4),",
+"status": "killed",
+"round": "variable upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_vars.h",
+"line": 45,
+"original": "MkInt(\"OLEHIDE\", 0).Min(0).Max(3),",
+"mutated": "MkInt(\"OLEHIDE\", 0).Min(0).Max(2),",
+"status": "killed",
+"round": "variable upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_vars.h",
+"line": 45,
+"original": "MkInt(\"OLEHIDE\", 0).Min(0).Max(3),",
+"mutated": "MkInt(\"OLEHIDE\", 0).Min(0).Max(3).Saved(),",
+"status": "killed",
+"round": "variable saved flag flipped"
+}
+]

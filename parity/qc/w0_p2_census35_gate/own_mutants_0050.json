@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 31,
+"original": "\"HE, *HATCHEDIT\\n\"",
+"mutated": "\"HE, *HATCHEDITX\\n\"",
+"status": "killed",
+"round": "alias command lengthened"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 31,
+"original": "\"HE, *HATCHEDIT\\n\"",
+"mutated": "\"HE, *QATCHEDIT\\n\"",
+"status": "killed",
+"round": "alias command first letter changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 31,
+"original": "\"HE, *HATCHEDIT\\n\"",
+"mutated": "\"HQ, *HATCHEDIT\\n\"",
+"status": "killed",
+"round": "alias name last letter changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 31,
+"original": "\"HE, *HATCHEDIT\\n\"",
+"mutated": "\"HEQ, *HATCHEDIT\\n\"",
+"status": "killed",
+"round": "alias name lengthened"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 31,
+"original": "\"HE, *HATCHEDIT\\n\"",
+"mutated": "\"\"",
+"status": "killed",
+"round": "alias definition removed"
+}
+]

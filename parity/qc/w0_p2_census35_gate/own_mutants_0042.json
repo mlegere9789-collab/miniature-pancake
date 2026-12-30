@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 28,
+"original": "\"EL, *ELLIPSE\\n\"",
+"mutated": "\"EL, *ELLIPSEX\\n\"",
+"status": "killed",
+"round": "alias command lengthened"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 28,
+"original": "\"EL, *ELLIPSE\\n\"",
+"mutated": "\"EL, *QLLIPSE\\n\"",
+"status": "killed",
+"round": "alias command first letter changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 28,
+"original": "\"EL, *ELLIPSE\\n\"",
+"mutated": "\"EQ, *ELLIPSE\\n\"",
+"status": "killed",
+"round": "alias name last letter changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 28,
+"original": "\"EL, *ELLIPSE\\n\"",
+"mutated": "\"ELQ, *ELLIPSE\\n\"",
+"status": "killed",
+"round": "alias name lengthened"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 28,
+"original": "\"EL, *ELLIPSE\\n\"",
+"mutated": "\"\"",
+"status": "killed",
+"round": "alias definition removed"
+}
+]

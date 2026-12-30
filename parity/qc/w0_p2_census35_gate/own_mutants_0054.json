@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 33,
+"original": "\"IAT, *IMAGEATTACH\\n\"",
+"mutated": "\"IAT, *IMAGEATTACHX\\n\"",
+"status": "killed",
+"round": "alias command lengthened"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 33,
+"original": "\"IAT, *IMAGEATTACH\\n\"",
+"mutated": "\"IAT, *QMAGEATTACH\\n\"",
+"status": "killed",
+"round": "alias command first letter changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 33,
+"original": "\"IAT, *IMAGEATTACH\\n\"",
+"mutated": "\"IAQ, *IMAGEATTACH\\n\"",
+"status": "killed",
+"round": "alias name last letter changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 33,
+"original": "\"IAT, *IMAGEATTACH\\n\"",
+"mutated": "\"IATQ, *IMAGEATTACH\\n\"",
+"status": "killed",
+"round": "alias name lengthened"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 33,
+"original": "\"IAT, *IMAGEATTACH\\n\"",
+"mutated": "\"\"",
+"status": "killed",
+"round": "alias definition removed"
+}
+]

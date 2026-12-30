@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_vars.h",
+"line": 47,
+"original": "MkInt(\"GRIPSIZE\", 6).Min(1).Max(255),",
+"mutated": "MkInt(\"GRIPSIZE\", 7).Min(1).Max(255),",
+"status": "killed",
+"round": "variable default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_vars.h",
+"line": 47,
+"original": "MkInt(\"GRIPSIZE\", 6).Min(1).Max(255),",
+"mutated": "MkInt(\"GRIPSIZE\", 6).Min(2).Max(255),",
+"status": "killed",
+"round": "variable lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_vars.h",
+"line": 47,
+"original": "MkInt(\"GRIPSIZE\", 6).Min(1).Max(255),",
+"mutated": "MkInt(\"GRIPSIZE\", 6).Min(0).Max(255),",
+"status": "killed",
+"round": "variable lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_vars.h",
+"line": 47,
+"original": "MkInt(\"GRIPSIZE\", 6).Min(1).Max(255),",
+"mutated": "MkInt(\"GRIPSIZE\", 6).Min(1).Max(256),",
+"status": "killed",
+"round": "variable upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_vars.h",
+"line": 47,
+"original": "MkInt(\"GRIPSIZE\", 6).Min(1).Max(255),",
+"mutated": "MkInt(\"GRIPSIZE\", 6).Min(1).Max(254),",
+"status": "killed",
+"round": "variable upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_vars.h",
+"line": 47,
+"original": "MkInt(\"GRIPSIZE\", 6).Min(1).Max(255),",
+"mutated": "MkInt(\"GRIPSIZE\", 6).Min(1).Max(255).Saved(),",
+"status": "killed",
+"round": "variable saved flag flipped"
+}
+]

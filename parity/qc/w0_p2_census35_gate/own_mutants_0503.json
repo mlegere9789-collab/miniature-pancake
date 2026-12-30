@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_vars.h",
+"line": 48,
+"original": "MkInt(\"RASTERDPI\", 300).Min(100).Max(32767),",
+"mutated": "MkInt(\"RASTERDPI\", 301).Min(100).Max(32767),",
+"status": "killed",
+"round": "variable default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_vars.h",
+"line": 48,
+"original": "MkInt(\"RASTERDPI\", 300).Min(100).Max(32767),",
+"mutated": "MkInt(\"RASTERDPI\", 300).Min(101).Max(32767),",
+"status": "killed",
+"round": "variable lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_vars.h",
+"line": 48,
+"original": "MkInt(\"RASTERDPI\", 300).Min(100).Max(32767),",
+"mutated": "MkInt(\"RASTERDPI\", 300).Min(99).Max(32767),",
+"status": "killed",
+"round": "variable lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_vars.h",
+"line": 48,
+"original": "MkInt(\"RASTERDPI\", 300).Min(100).Max(32767),",
+"mutated": "MkInt(\"RASTERDPI\", 300).Min(100).Max(32768),",
+"status": "killed",
+"round": "variable upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_vars.h",
+"line": 48,
+"original": "MkInt(\"RASTERDPI\", 300).Min(100).Max(32767),",
+"mutated": "MkInt(\"RASTERDPI\", 300).Min(100).Max(32766),",
+"status": "killed",
+"round": "variable upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_vars.h",
+"line": 48,
+"original": "MkInt(\"RASTERDPI\", 300).Min(100).Max(32767),",
+"mutated": "MkInt(\"RASTERDPI\", 300).Min(100).Max(32767).Saved(),",
+"status": "killed",
+"round": "variable saved flag flipped"
+}
+]

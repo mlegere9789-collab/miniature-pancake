@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_vars.h",
+"line": 33,
+"original": "MkReal(\"LENSLENGTH\", 50).Min(1).Max(1000).Saved(),",
+"mutated": "MkReal(\"LENSLENGTH\", 51.0).Min(1).Max(1000).Saved(),",
+"status": "killed",
+"round": "variable default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_vars.h",
+"line": 33,
+"original": "MkReal(\"LENSLENGTH\", 50).Min(1).Max(1000).Saved(),",
+"mutated": "MkReal(\"LENSLENGTH\", 50).Min(1.5).Max(1000).Saved(),",
+"status": "killed",
+"round": "variable lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_vars.h",
+"line": 33,
+"original": "MkReal(\"LENSLENGTH\", 50).Min(1).Max(1000).Saved(),",
+"mutated": "MkReal(\"LENSLENGTH\", 50).Min(0.5).Max(1000).Saved(),",
+"status": "killed",
+"round": "variable lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_vars.h",
+"line": 33,
+"original": "MkReal(\"LENSLENGTH\", 50).Min(1).Max(1000).Saved(),",
+"mutated": "MkReal(\"LENSLENGTH\", 50).Min(1).Max(1000.5).Saved(),",
+"status": "killed",
+"round": "variable upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_vars.h",
+"line": 33,
+"original": "MkReal(\"LENSLENGTH\", 50).Min(1).Max(1000).Saved(),",
+"mutated": "MkReal(\"LENSLENGTH\", 50).Min(1).Max(999.5).Saved(),",
+"status": "killed",
+"round": "variable upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_vars.h",
+"line": 33,
+"original": "MkReal(\"LENSLENGTH\", 50).Min(1).Max(1000).Saved(),",
+"mutated": "MkReal(\"LENSLENGTH\", 50).Min(1).Max(1000),",
+"status": "killed",
+"round": "variable saved flag flipped"
+}
+]

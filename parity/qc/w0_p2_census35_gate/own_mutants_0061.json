@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 38,
+"original": "\"LA, *LAYER\\n\"",
+"mutated": "\"LA, *LAYERX\\n\"",
+"status": "killed",
+"round": "alias command lengthened"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 38,
+"original": "\"LA, *LAYER\\n\"",
+"mutated": "\"LA, *QAYER\\n\"",
+"status": "killed",
+"round": "alias command first letter changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 38,
+"original": "\"LA, *LAYER\\n\"",
+"mutated": "\"LQ, *LAYER\\n\"",
+"status": "killed",
+"round": "alias name last letter changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 38,
+"original": "\"LA, *LAYER\\n\"",
+"mutated": "\"LAQ, *LAYER\\n\"",
+"status": "killed",
+"round": "alias name lengthened"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 38,
+"original": "\"LA, *LAYER\\n\"",
+"mutated": "\"\"",
+"status": "killed",
+"round": "alias definition removed"
+}
+]

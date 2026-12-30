@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 25,
+"original": "\"DR, *DRAWORDER\\n\"",
+"mutated": "\"DR, *DRAWORDERX\\n\"",
+"status": "killed",
+"round": "alias command lengthened"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 25,
+"original": "\"DR, *DRAWORDER\\n\"",
+"mutated": "\"DR, *QRAWORDER\\n\"",
+"status": "killed",
+"round": "alias command first letter changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 25,
+"original": "\"DR, *DRAWORDER\\n\"",
+"mutated": "\"DQ, *DRAWORDER\\n\"",
+"status": "killed",
+"round": "alias name last letter changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 25,
+"original": "\"DR, *DRAWORDER\\n\"",
+"mutated": "\"DRQ, *DRAWORDER\\n\"",
+"status": "killed",
+"round": "alias name lengthened"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 25,
+"original": "\"DR, *DRAWORDER\\n\"",
+"mutated": "\"\"",
+"status": "killed",
+"round": "alias definition removed"
+}
+]

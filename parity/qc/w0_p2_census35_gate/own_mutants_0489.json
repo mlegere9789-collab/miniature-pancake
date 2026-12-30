@@ -1,0 +1,26 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_vars.h",
+"line": 53,
+"original": "MkText(\"PRODUCT\", \"Dino 8\").Ro(),",
+"mutated": "MkText(\"PRODUCT\", \"Dino 9\").Ro(),",
+"status": "killed",
+"round": "variable default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_vars.h",
+"line": 53,
+"original": "MkText(\"PRODUCT\", \"Dino 8\").Ro(),",
+"mutated": "MkText(\"PRODUCT\", \"Dino 8\"),",
+"status": "killed",
+"round": "variable saved flag flipped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_vars.h",
+"line": 53,
+"original": "MkText(\"PRODUCT\", \"Dino 8\").Ro(),",
+"mutated": "MkText(\"PRODUCT\", \"Dino 8\"),",
+"status": "killed",
+"round": "variable read-only flag removed"
+}
+]

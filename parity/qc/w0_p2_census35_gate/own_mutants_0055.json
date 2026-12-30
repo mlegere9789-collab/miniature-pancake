@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 34,
+"original": "\"ICL, *IMAGECLIP\\n\"",
+"mutated": "\"ICL, *IMAGECLIPX\\n\"",
+"status": "killed",
+"round": "alias command lengthened"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 34,
+"original": "\"ICL, *IMAGECLIP\\n\"",
+"mutated": "\"ICL, *QMAGECLIP\\n\"",
+"status": "killed",
+"round": "alias command first letter changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 34,
+"original": "\"ICL, *IMAGECLIP\\n\"",
+"mutated": "\"ICQ, *IMAGECLIP\\n\"",
+"status": "killed",
+"round": "alias name last letter changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 34,
+"original": "\"ICL, *IMAGECLIP\\n\"",
+"mutated": "\"ICLQ, *IMAGECLIP\\n\"",
+"status": "killed",
+"round": "alias name lengthened"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 34,
+"original": "\"ICL, *IMAGECLIP\\n\"",
+"mutated": "\"\"",
+"status": "killed",
+"round": "alias definition removed"
+}
+]

@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 30,
+"original": "\"GR, *DDGRIPS\\n\"",
+"mutated": "\"GR, *DDGRIPSX\\n\"",
+"status": "killed",
+"round": "alias command lengthened"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 30,
+"original": "\"GR, *DDGRIPS\\n\"",
+"mutated": "\"GR, *QDGRIPS\\n\"",
+"status": "killed",
+"round": "alias command first letter changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 30,
+"original": "\"GR, *DDGRIPS\\n\"",
+"mutated": "\"GQ, *DDGRIPS\\n\"",
+"status": "killed",
+"round": "alias name last letter changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 30,
+"original": "\"GR, *DDGRIPS\\n\"",
+"mutated": "\"GRQ, *DDGRIPS\\n\"",
+"status": "killed",
+"round": "alias name lengthened"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 30,
+"original": "\"GR, *DDGRIPS\\n\"",
+"mutated": "\"\"",
+"status": "killed",
+"round": "alias definition removed"
+}
+]

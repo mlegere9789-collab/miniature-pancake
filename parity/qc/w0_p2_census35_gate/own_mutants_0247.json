@@ -1,0 +1,26 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_vars.h",
+"line": 34,
+"original": "MkText(\"CMLSTYLE\", \"STANDARD\").TextRule(StyleName).Saved(),",
+"mutated": "MkText(\"CMLSTYLE\", \"STANDARDX\").TextRule(StyleName).Saved(),",
+"status": "killed",
+"round": "variable default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_vars.h",
+"line": 34,
+"original": "MkText(\"CMLSTYLE\", \"STANDARD\").TextRule(StyleName).Saved(),",
+"mutated": "MkText(\"CMLSTYLE\", \"STANDARD\").Saved(),",
+"status": "killed",
+"round": "variable lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_vars.h",
+"line": 34,
+"original": "MkText(\"CMLSTYLE\", \"STANDARD\").TextRule(StyleName).Saved(),",
+"mutated": "MkText(\"CMLSTYLE\", \"STANDARD\").TextRule(StyleName),",
+"status": "killed",
+"round": "variable saved flag flipped"
+}
+]

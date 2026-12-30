@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 43,
+"original": "\"MI, *MIRROR\\n\"",
+"mutated": "\"MI, *MIRRORX\\n\"",
+"status": "killed",
+"round": "alias command lengthened"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 43,
+"original": "\"MI, *MIRROR\\n\"",
+"mutated": "\"MI, *QIRROR\\n\"",
+"status": "killed",
+"round": "alias command first letter changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 43,
+"original": "\"MI, *MIRROR\\n\"",
+"mutated": "\"MQ, *MIRROR\\n\"",
+"status": "killed",
+"round": "alias name last letter changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 43,
+"original": "\"MI, *MIRROR\\n\"",
+"mutated": "\"MIQ, *MIRROR\\n\"",
+"status": "killed",
+"round": "alias name lengthened"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 43,
+"original": "\"MI, *MIRROR\\n\"",
+"mutated": "\"\"",
+"status": "killed",
+"round": "alias definition removed"
+}
+]

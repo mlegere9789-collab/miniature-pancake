@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 15,
+"original": "\"AR, *ARRAY\\n\"",
+"mutated": "\"AR, *ARRAYX\\n\"",
+"status": "killed",
+"round": "alias command lengthened"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 15,
+"original": "\"AR, *ARRAY\\n\"",
+"mutated": "\"AR, *QRRAY\\n\"",
+"status": "killed",
+"round": "alias command first letter changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 15,
+"original": "\"AR, *ARRAY\\n\"",
+"mutated": "\"AQ, *ARRAY\\n\"",
+"status": "killed",
+"round": "alias name last letter changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 15,
+"original": "\"AR, *ARRAY\\n\"",
+"mutated": "\"ARQ, *ARRAY\\n\"",
+"status": "killed",
+"round": "alias name lengthened"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 15,
+"original": "\"AR, *ARRAY\\n\"",
+"mutated": "\"\"",
+"status": "killed",
+"round": "alias definition removed"
+}
+]

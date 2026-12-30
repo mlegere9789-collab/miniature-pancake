@@ -1,0 +1,96 @@
+{
+ "note": "Survivors of the mutgate2 runs at the branch tip (seed 3541 and 3542). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
+ "gate_groups": {
+  "alias": {
+   "tried": 74,
+   "killed": 65,
+   "survived": 5,
+   "compile_failed": 4,
+   "kill_rate": 0.9286,
+   "seed": "3541"
+  },
+  "vars": {
+   "tried": 328,
+   "killed": 319,
+   "survived": 8,
+   "compile_failed": 1,
+   "kill_rate": 0.9755,
+   "seed": "3542"
+  }
+ },
+ "sanitizer_runs": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+   "line": 30,
+   "original": "  while (b > a && std::isspace(static_cast<unsigned char>(s[b - 1]))) --b;",
+   "mutated": "  while (b >= a && std::isspace(static_cast<unsigned char>(s[b - 1]))) --b;",
+   "operator": "relational",
+   "status": "killed (sanitizer or library assertion abort)",
+   "abort": "/usr/include/c++/13/bits/basic_string.h:1238: std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::const_reference std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::operator[](size_type) const [with _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>; const_reference = ",
+   "group": "alias",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 74,
+   "original": "  while (b > a && std::isspace(static_cast<unsigned char>(s[b - 1]))) --b;",
+   "mutated": "  while (b >= a && std::isspace(static_cast<unsigned char>(s[b - 1]))) --b;",
+   "operator": "relational",
+   "status": "killed (sanitizer or library assertion abort)",
+   "abort": "ok/usr/include/c++/13/bits/basic_string.h:1238: std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::const_reference std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::operator[](size_type) const [with _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>; const_reference ",
+   "group": "vars",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
+  }
+ ],
+ "equivalent": [
+  {
+   "file": "cad2d_sq11_text.h",
+   "line": 29,
+   "mutants": 2,
+   "reason": "AliasTrim/Trim leading-blank loop: the alternative bounds change nothing observable. With 'a <= b' the extra step is at a == b, where s[a] is the terminating NUL of the string (always valid for a std::string, and not a blank), so the loop stops there as before. With 'a + 1 < b' the loop stops one blank early only when the single remaining position is a blank that is also the last character; the trailing-blank loop that follows then removes it, so the returned text is the same (an all-blank text gives the empty text either way)"
+  },
+  {
+   "file": "cad2d_sq11_text.h",
+   "line": 42,
+   "mutants": 2,
+   "reason": "the reader loop: the alternative bounds (pos < size, pos + 1 <= size) only drop the extra pass at pos == size, which reads the empty line text.substr(size, 0); an empty line is skipped (continue) before anything is counted or stored, so the result and the malformed count are the same"
+  },
+  {
+   "file": "cad2d_sysvars.h",
+   "line": 73,
+   "mutants": 2,
+   "reason": "AliasTrim/Trim leading-blank loop: the alternative bounds change nothing observable. With 'a <= b' the extra step is at a == b, where s[a] is the terminating NUL of the string (always valid for a std::string, and not a blank), so the loop stops there as before. With 'a + 1 < b' the loop stops one blank early only when the single remaining position is a blank that is also the last character; the trailing-blank loop that follows then removes it, so the returned text is the same (an all-blank text gives the empty text either way)"
+  },
+  {
+   "file": "cad2d_sysvars.h",
+   "line": 318,
+   "mutants": 1,
+   "reason": "Find returns a pointer; 'return {}' for a pointer is the null pointer, the same value as 'return nullptr'"
+  },
+  {
+   "file": "cad2d_sysvars.h",
+   "line": 427,
+   "mutants": 1,
+   "reason": "the index idx is only used when a '@' or '#' key was parsed, and then it is assigned from the parsed number first; for a plain key it is never read"
+  },
+  {
+   "file": "cad2d_sysvars.h",
+   "line": 428,
+   "mutants": 1,
+   "reason": "sep only matters when it equals '@' or '#' (the following comparisons); the initial 0 and 1 are both neither, so a plain key behaves the same"
+  },
+  {
+   "file": "cad2d_sysvars.h",
+   "line": 485,
+   "mutants": 1,
+   "reason": "n is the output of ParseInt, read only after ParseInt returned true, which assigns it first (a failed parse returns before the read)"
+  },
+  {
+   "file": "cad2d_sysvars.h",
+   "line": 494,
+   "mutants": 1,
+   "reason": "'return {}' of the status enum is its value-initialised enumerator 0, which is Res::Ok (the first enumerator)"
+  }
+ ],
+ "outside_claim": []
+}

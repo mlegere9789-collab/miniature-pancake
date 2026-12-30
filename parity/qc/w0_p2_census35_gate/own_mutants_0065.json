@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 39,
+"original": "\"LT, *LINETYPE\\n\"",
+"mutated": "\"LT, *LINETYPEX\\n\"",
+"status": "killed",
+"round": "alias command lengthened"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 39,
+"original": "\"LT, *LINETYPE\\n\"",
+"mutated": "\"LT, *QINETYPE\\n\"",
+"status": "killed",
+"round": "alias command first letter changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 39,
+"original": "\"LT, *LINETYPE\\n\"",
+"mutated": "\"LQ, *LINETYPE\\n\"",
+"status": "killed",
+"round": "alias name last letter changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 39,
+"original": "\"LT, *LINETYPE\\n\"",
+"mutated": "\"LTQ, *LINETYPE\\n\"",
+"status": "killed",
+"round": "alias name lengthened"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 39,
+"original": "\"LT, *LINETYPE\\n\"",
+"mutated": "\"\"",
+"status": "killed",
+"round": "alias definition removed"
+}
+]

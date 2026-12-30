@@ -37,12 +37,6 @@
  },
  {
   "file": "cad2d_sysvars.h",
-  "line": 433,
-  "kind": "equivalent",
-  "reason": "n is the output of ParseInt; it is read only after ParseInt returned true, which assigns it first (a failed parse continues before the read)"
- },
- {
-  "file": "cad2d_sysvars.h",
   "line": 485,
   "kind": "equivalent",
   "reason": "n is the output of ParseInt, read only after ParseInt returned true, which assigns it first (a failed parse returns before the read)"

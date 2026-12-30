@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_vars.h",
+"line": 31,
+"original": "MkInt(\"HALOGAP\", 1).Min(0).Max(100).Saved(),",
+"mutated": "MkInt(\"HALOGAP\", 2).Min(0).Max(100).Saved(),",
+"status": "killed",
+"round": "variable default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_vars.h",
+"line": 31,
+"original": "MkInt(\"HALOGAP\", 1).Min(0).Max(100).Saved(),",
+"mutated": "MkInt(\"HALOGAP\", 1).Min(1).Max(100).Saved(),",
+"status": "killed",
+"round": "variable lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_vars.h",
+"line": 31,
+"original": "MkInt(\"HALOGAP\", 1).Min(0).Max(100).Saved(),",
+"mutated": "MkInt(\"HALOGAP\", 1).Min(-1).Max(100).Saved(),",
+"status": "killed",
+"round": "variable lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_vars.h",
+"line": 31,
+"original": "MkInt(\"HALOGAP\", 1).Min(0).Max(100).Saved(),",
+"mutated": "MkInt(\"HALOGAP\", 1).Min(0).Max(101).Saved(),",
+"status": "killed",
+"round": "variable upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_vars.h",
+"line": 31,
+"original": "MkInt(\"HALOGAP\", 1).Min(0).Max(100).Saved(),",
+"mutated": "MkInt(\"HALOGAP\", 1).Min(0).Max(99).Saved(),",
+"status": "killed",
+"round": "variable upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_vars.h",
+"line": 31,
+"original": "MkInt(\"HALOGAP\", 1).Min(0).Max(100).Saved(),",
+"mutated": "MkInt(\"HALOGAP\", 1).Min(0).Max(100),",
+"status": "killed",
+"round": "variable saved flag flipped"
+}
+]

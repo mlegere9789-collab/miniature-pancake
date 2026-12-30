@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 24,
+"original": "\"DO, *DONUT\\n\"",
+"mutated": "\"DO, *DONUTX\\n\"",
+"status": "killed",
+"round": "alias command lengthened"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 24,
+"original": "\"DO, *DONUT\\n\"",
+"mutated": "\"DO, *QONUT\\n\"",
+"status": "killed",
+"round": "alias command first letter changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 24,
+"original": "\"DO, *DONUT\\n\"",
+"mutated": "\"DQ, *DONUT\\n\"",
+"status": "killed",
+"round": "alias name last letter changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 24,
+"original": "\"DO, *DONUT\\n\"",
+"mutated": "\"DOQ, *DONUT\\n\"",
+"status": "killed",
+"round": "alias name lengthened"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 24,
+"original": "\"DO, *DONUT\\n\"",
+"mutated": "\"\"",
+"status": "killed",
+"round": "alias definition removed"
+}
+]

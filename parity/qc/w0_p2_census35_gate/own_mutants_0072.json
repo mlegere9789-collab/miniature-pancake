@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 44,
+"original": "\"MO, *PROPERTIES\\n\";",
+"mutated": "\"MO, *PROPERTIESX\\n\";",
+"status": "killed",
+"round": "alias command lengthened"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 44,
+"original": "\"MO, *PROPERTIES\\n\";",
+"mutated": "\"MO, *QROPERTIES\\n\";",
+"status": "killed",
+"round": "alias command first letter changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 44,
+"original": "\"MO, *PROPERTIES\\n\";",
+"mutated": "\"MQ, *PROPERTIES\\n\";",
+"status": "killed",
+"round": "alias name last letter changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 44,
+"original": "\"MO, *PROPERTIES\\n\";",
+"mutated": "\"MOQ, *PROPERTIES\\n\";",
+"status": "killed",
+"round": "alias name lengthened"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census35_alias.h",
+"line": 44,
+"original": "\"MO, *PROPERTIES\\n\";",
+"mutated": "\"\";",
+"status": "killed",
+"round": "alias definition removed"
+}
+]
