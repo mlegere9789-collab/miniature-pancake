@@ -24,7 +24,15 @@ using Vec = std::vector<double>;
 inline Vec DoublesOf(const std::vector<int>& v) { return Vec(v.begin(), v.end()); }
 inline Vec DoublesOfFlags(const std::vector<char>& v) { return Vec(v.begin(), v.end()); }
 
-// Strings are written as their character codes, each followed by a 0.
+// Flag lists are passed to the code under test as the raw table numbers (a char cast of each number, so 2, 3 and -1 reach the code unchanged).
+inline std::vector<char> RawFlags(const Vec& v) {
+  std::vector<char> r;
+  for (double x : v) r.push_back(static_cast<char>(static_cast<int>(x)));
+  return r;
+}
+
+// Strings are written as their character codes, each followed by a 0; the code 256 stands for a NUL character inside a string.
+inline char CharOfCode(double x) { return x == 256.0 ? '\0' : static_cast<char>(static_cast<int>(x)); }
 inline std::vector<std::string> StringsOf(const Vec& v) {
   std::vector<std::string> out;
   std::string cur;
@@ -33,20 +41,20 @@ inline std::vector<std::string> StringsOf(const Vec& v) {
       out.push_back(cur);
       cur.clear();
     } else {
-      cur += static_cast<char>(static_cast<int>(x));
+      cur += CharOfCode(x);
     }
   }
   return out;
 }
 inline std::string StringOf(const Vec& v) {
   std::string s;
-  for (double x : v) s += static_cast<char>(static_cast<int>(x));
+  for (double x : v) s += CharOfCode(x);
   return s;
 }
 inline Vec CodesOfStrings(const std::vector<std::string>& v) {
   Vec out;
   for (const std::string& s : v) {
-    for (char ch : s) out.push_back(static_cast<unsigned char>(ch));
+    for (char ch : s) out.push_back(ch == '\0' ? 256.0 : static_cast<double>(static_cast<unsigned char>(ch)));
     out.push_back(0.0);
   }
   return out;
@@ -118,9 +126,9 @@ inline Vec RunG0179(const Case& c) { return DoublesOf(gc::NurbsOrderField(c.p.at
 inline Vec RunG0147(const Case& c) { return DoublesOf(gc::SplineResolutionField(c.p.at(0) != 0.0, Ints(c.a), static_cast<std::size_t>(c.p.at(1)))); }
 inline Vec RunG0226(const Case& c) { return gc::SetCurveTilt(c.p.at(0) != 0.0, c.a, Mask(c.b), c.c); }
 inline Vec RunG0240(const Case& c) { return gc::SetNurbsWeight(c.p.at(0) != 0.0, c.a, Mask(c.b), c.c); }
-inline Vec RunG0144(const Case& c) { return DoublesOfFlags(gc::SmoothField(c.p.at(0) != 0.0, Mask(c.a), static_cast<std::size_t>(c.p.at(1)))); }
+inline Vec RunG0144(const Case& c) { return DoublesOfFlags(gc::SmoothField(c.p.at(0) != 0.0, RawFlags(c.a), static_cast<std::size_t>(c.p.at(1)))); }
 inline Vec RunG0118(const Case& c) { return RunG0144(c); }
-inline Vec RunG0243(const Case& c) { return DoublesOfFlags(gc::SetShadeSmooth(c.p.at(0) != 0.0, Mask(c.a), Mask(c.b), Mask(c.c))); }
+inline Vec RunG0243(const Case& c) { return DoublesOfFlags(gc::SetShadeSmooth(c.p.at(0) != 0.0, RawFlags(c.a), RawFlags(c.b), RawFlags(c.c))); }
 
 inline Vec RunG0105(const Case& c) {
   const gc::CsvTable t = gc::ImportCsv(StringOf(c.a), static_cast<char>(static_cast<int>(c.p.at(0))));

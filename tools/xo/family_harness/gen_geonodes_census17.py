@@ -29,7 +29,8 @@ def case(row, label, group, tol, want=None, refuse=False, p=(), a=(), b=(), c=()
 
 
 def codes(s):
-    return [float(ord(ch)) for ch in s]
+    # a NUL character is written as 256 (0 is the string separator of enc_strs)
+    return [256.0 if ch == "\0" else float(ord(ch)) for ch in s]
 
 
 def enc_strs(lst):
@@ -238,6 +239,13 @@ def gen_g0195():
     add("a leading star needs the fragment at the end", ["ab", "ba", "aab", "bab"], "*a")
     add("a star only pattern on no names", [], "*", group=2)
     add("a pattern on no names", [], "a", group=2)
+    add("a star matches a name that holds a NUL character", ["\0", "a\0b", "ab"], "*")
+    add("a fragment pattern against names holding NUL characters", ["a\0b", "a\0", "\0b", "ab"], "a*b")
+    add("a pattern holding a NUL character is an ordinary character", ["a\0b", "a\0", "ab"], "a\0*")
+    add("a name that is only a NUL character against a literal pattern", ["\0", "a"], "\0")
+    add("the empty pattern removes no name, also an empty one", ["", "a", ""], "")
+    add("a star removes an empty name", ["", "a"], "*")
+    add("a non-empty pattern keeps an empty name", ["", "a"], "a")
     add("a long name against stars", ["a" * 40 + "b"], "*a*b")
     add("a long name that almost matches", ["a" * 40], "a*b")
     ROWS[r] = dict(id="D8-BLENDER-GEONODE-0195", op="geonodes_census17::RemoveNamedAttributes", name="Remove Named Attribute", test="FamGeoNodesCensus0195", tol="exact", kind="map",
@@ -431,12 +439,13 @@ def gen_g0240():
 def gen_smooth(r, rid, name, test, count_a, count_b, domain):
     def add(label, present, sharp, count, group=1):
         want = [1.0 - (1.0 if x else 0.0) for x in sharp] if present else [1.0] * count
-        case(r, label, group, 0.0, want, p=[1.0 if present else 0.0, float(count)], a=[float(x) for x in sharp])
+        case(r, label, group, 0.0, want, p=[1.0 if present else 0.0, float(count)], a=[float(x) for x in sharp])  # flags are passed raw (not normalised)
     add("absent: every %s is smooth" % domain, False, [], count_a)
     add("present, nothing sharp", True, [0] * count_b, count_b)
     add("present, everything sharp", True, [1] * count_b, count_b)
     add("present, a mix", True, ([1, 0, 0, 1, 0, 1] * 3)[:count_b], count_b)
     add("a non-zero flag other than 1 counts as sharp", True, [2, 0, 5], 3)
+    add("a negative flag counts as sharp", True, [-1, 0, 3, 127], 4)
     add("present on one element", True, [1], 1)
     add("absent on one element", False, [], 1)
     add("absent on no elements", False, [], 0, group=2)
@@ -473,6 +482,9 @@ def gen_g0243():
     add("absent flags and nothing selected stay 0", False, [], [0, 0], [0, 0])
     add("a stored flag other than 1 is reported as 1 for unselected elements", True, [3, 0], [0, 0], [1, 1])
     add("a smooth value other than 1 counts as smooth", True, [1, 1], [1, 1], [4, 0])
+    add("a smooth value of minus one or two counts as smooth", True, [0, 0, 0], [1, 1, 1], [-1, 2, 0])
+    add("stored flags 2, -1 and 0 are reported as 1, 1 and 0 for unselected elements", True, [2, -1, 0], [0, 0, 0], [1, 1, 1])
+    add("stored flags of other values keep a selected element's new value only", True, [5, -1, 3], [1, 0, 1], [3, 1, 0])
     add("a selection on one element", True, [0], [1], [0])
     add("no elements", True, [], [], [], group=2)
     case(r, "smooth values fewer than the selection are refused", 2, 0.0, refuse=True, p=[1.0], a=[0.0, 0.0], b=[1.0, 1.0], c=[1.0])
@@ -580,6 +592,8 @@ def gen_g0105():
     add("a single delimiter is two empty fields", ",\n,\n", group=2)
     for bad, label in [("a,b\n1\n", "a record shorter than the header"), ("a,b\n1,2,3\n", "a record longer than the header"),
                        ('a,b\n"x,y\n', "a quote left open"), ('a,b\nx"y,z\n', "a quote inside a bare field"),
+                       ('a,b\nx"y",z\n', "a quote inside a bare field that later closes"), ('a\nx"y"\n', "a quote pair inside the only bare field"),
+                       ('a,b\n1,x"y"\n', "a quote pair inside a bare last field after a delimiter"), ('a,b\nx"y"\n', "a quote pair inside a bare field of a short record"),
                        ('a,b\n"x"y,z\n', "text after a closing quote"), ('a,b\n"x" ,z\n', "a space after a closing quote"),
                        ('a,b\n1,"2"3\n', "text after the closing quote of the last field"), ('"a\n', "a quote left open in the header"),
                        ('a,b\nx,y"\n', "a quote at the end of a bare field")]:
