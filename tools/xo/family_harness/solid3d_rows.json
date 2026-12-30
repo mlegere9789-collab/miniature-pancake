@@ -34,7 +34,9 @@
    "class": "ABSOLUTE",
    "threshold": "volume, area, centroid and every moment 1e-6 relative to the value (centroid relative to 1 + its size, moments to the largest diagonal moment, origin and principal moments with twice that), so an error of 0.1 percent in any term is caught"
   },
-  "cases": 14
+  "cases": 14,
+  "split_id": "D8-AUTOCAD-SPLITB-6701",
+  "statement": "The measured properties of the capped mesh solid made by pushing a flat closed polygon along a direction, built by the kernel (Mesh::ExtrudeCappedSolid with Mesh::Volume, Area and VolumeMassProperties): volume equals the shoelace area of the polygon times the height along z, and the surface area is the two caps plus the parallelogram walls, whatever the slant of the direction or the convexity of the polygon; the capped solid has twice the vertices of the cap and, as faces, two per cap face plus two per outline edge; centroid is the polygon centroid shifted by half the direction vector; origin moments, centroidal moments and products of inertia, principal moments and radii of gyration from the exact polygon second moments; a cap whose outline touches itself, a cap whose triangles disagree about their winding, or a cap that has no outline at all, is refused."
  },
  {
   "test": "FamSolid3dUnionBoxesMassProperties",
@@ -61,7 +63,9 @@
    "class": "ABSOLUTE",
    "threshold": "volume, area, centroid and every moment 1e-6 relative to the value (centroid relative to 1 + its size, moments to the largest diagonal moment, origin and principal moments with twice that), so an error of 0.1 percent in any term is caught"
   },
-  "cases": 9
+  "cases": 9,
+  "split_id": "D8-AUTOCAD-SPLITB-6702",
+  "statement": "The measured properties of the union of two or three closed box meshes, built by the kernel (BooleanCombine (Union) of closed meshes with Mesh::Volume, Area and VolumeMassProperties): volume and surface area of the union of overlapping, nested, face-touching and separate boxes equal the exact unit-cell count; centroid and centroidal moments and products of inertia of the union equal the exact values; the union does not depend on operand order."
  },
  {
   "test": "FamSolid3dSubtractBoxesMassProperties",
@@ -88,7 +92,9 @@
    "class": "ABSOLUTE",
    "threshold": "volume, area, centroid and every moment 1e-6 relative to the value (centroid relative to 1 + its size, moments to the largest diagonal moment, origin and principal moments with twice that), so an error of 0.1 percent in any term is caught"
   },
-  "cases": 10
+  "cases": 10,
+  "split_id": "D8-AUTOCAD-SPLITB-6703",
+  "statement": "The measured properties of the difference of closed box meshes, built by the kernel (BooleanCombine (Difference) of closed meshes with Mesh::Volume, Area and VolumeMassProperties): volume and surface area of A minus B (corner overlap, pocket, through hole, internal cavity, separate, fully removed) equal the exact unit-cell count; a fully removed target leaves nothing; centroid and centroidal moments and products of inertia of the difference equal the exact values; the operand order matters; two tools in turn."
  },
  {
   "test": "FamSolid3dIntersectBoxesMassProperties",
@@ -115,7 +121,9 @@
    "class": "ABSOLUTE",
    "threshold": "volume, area, centroid and every moment 1e-6 relative to the value (centroid relative to 1 + its size, moments to the largest diagonal moment, origin and principal moments with twice that), so an error of 0.1 percent in any term is caught"
   },
-  "cases": 8
+  "cases": 8,
+  "split_id": "D8-AUTOCAD-SPLITB-6704",
+  "statement": "The measured properties of the common part of closed box meshes, built by the kernel (BooleanCombine (Intersection) of closed meshes with Mesh::Volume, Area and VolumeMassProperties): volume and surface area of the intersection equal the exact unit-cell count; separate boxes and boxes sharing only a face leave nothing; centroid and centroidal moments and products of inertia of the common part equal the exact values, also for three operands."
  },
  {
   "test": "FamSolid3dSlicePlaneMassProperties",
@@ -142,7 +150,9 @@
    "class": "ABSOLUTE",
    "threshold": "volume, area, centroid and every moment 1e-6 relative to the value (centroid relative to 1 + its size, moments to the largest diagonal moment, origin and principal moments with twice that), so an error of 0.1 percent in any term is caught"
   },
-  "cases": 9
+  "cases": 9,
+  "split_id": "D8-AUTOCAD-SPLITB-6705",
+  "statement": "The measured properties of the two parts of a box cut by a plane given by a normal direction and a signed offset along the unit normal, built by the kernel (SplitByPlane of a closed mesh with Mesh::Volume, Area and VolumeMassProperties): volume and surface area (including the new cut face) of the part on the normal side and of the part on the other side; centroids and centroidal moments and products of inertia of both parts; a plane missing the solid gives the whole box on one side and nothing on the other."
  },
  {
   "test": "FamSolid3dSeparateBodiesMassProperties",
@@ -169,6 +179,8 @@
    "class": "ABSOLUTE",
    "threshold": "volume, area, centroid and every moment 1e-6 relative to the value (centroid relative to 1 + its size, moments to the largest diagonal moment, origin and principal moments with twice that), so an error of 0.1 percent in any term is caught"
   },
-  "cases": 6
+  "cases": 6,
+  "split_id": "D8-AUTOCAD-SPLITB-6706",
+  "statement": "The measured properties of the splitting of a mesh made of disjoint closed volumes into one mesh per volume, built by the kernel (Decompose of a closed mesh): number of separate bodies of a union of separate boxes, of a bar cut across, of overlapping boxes; volume and centroid of every separated body, compared as a set sorted by centroid (the order of the pieces is not specified)."
  }
 ]
