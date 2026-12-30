@@ -464,6 +464,25 @@ def gen_m0406():
     # rotations that are not axis-aligned, for every branch of the extraction, with every entry non-zero
     for k, q in enumerate(((0.6, 0.48, 0.64, 0.0), (0.1, 0.8, -0.3, 0.5), (0.1, -0.3, 0.8, 0.5), (0.1, 0.5, -0.3, 0.8), (0.05, 0.2, 0.3, -0.9), (0.2, 0.9, 0.1, 0.1))):
         add("dense rotation %d" % k, q)
+    # every quaternion whose components are 0 or +-1 (80 of them, each rotation twice) and every half turn with components in -2..2, matrices built with exact fractions
+    def exact_rot(q):
+        w, x, y, z = (Fraction(c) for c in q)
+        d = w * w + x * x + y * y + z * z
+        R = [[w * w + x * x - y * y - z * z, 2 * (x * y - z * w), 2 * (x * z + y * w)],
+             [2 * (x * y + z * w), w * w - x * x + y * y - z * z, 2 * (y * z - x * w)],
+             [2 * (x * z - y * w), 2 * (y * z + x * w), w * w - x * x - y * y + z * z]]
+        return [float(R[i][j] / d) for i in range(3) for j in range(3)]
+
+    def canon_exact(q):
+        n = math.sqrt(sum(c * c for c in q))
+        v = [c / n for c in q]
+        neg = v[0] < 0 or (v[0] == 0 and (v[1] < 0 or (v[1] == 0 and (v[2] < 0 or (v[2] == 0 and v[3] < 0)))))
+        return [-c if neg else c for c in v]
+    combos = [(w, x, y, z) for w in (-1, 0, 1) for x in (-1, 0, 1) for y in (-1, 0, 1) for z in (-1, 0, 1) if (w, x, y, z) != (0, 0, 0, 0)]
+    for q in combos:
+        case(r, "the rotation of the quaternion %s with components 0 or 1 in size" % (q,), 1 if q[0] != 0 else 2, 1e-12, canon_exact(q), a=exact_rot(q))
+    for q in [(0, x, y, z) for x in range(-2, 3) for y in range(-2, 3) for z in range(-2, 3) if (x, y, z) != (0, 0, 0) and max(abs(x), abs(y), abs(z)) == 2]:
+        case(r, "the half turn of the quaternion %s" % (q,), 2, 1e-12, canon_exact(q), a=exact_rot(q))
     R0 = mat9(rot_columns((s2, 0, 0, s2)))
     # one defect at a time, in every row and every pair of rows
     for row in range(3):
@@ -481,6 +500,20 @@ def gen_m0406():
     case(r, "rows 0 and 2 with a dot product of 1.5e-9 are refused", 2, 0.0, refuse=True, a=[1, 0, 0, 0, 1, 0, 1.5e-9, 0, 1])
     case(r, "rows 1 and 2 with a dot product of 1.5e-9 are refused", 2, 0.0, refuse=True, a=[1, 0, 0, 0, 1, 1.5e-9, 0, 0, 1])
     case(r, "rows 0 and 1 with a dot product of -1.5e-9 are refused", 2, 0.0, refuse=True, a=[1, -1.5e-9, 0, 0, 1, 0, 0, 0, 1])
+    rr = Rng(4060)
+    for k in range(16):
+        Mq = mat9(rot_columns((rr.r(-1, 1), rr.r(-1, 1), rr.r(-1, 1), rr.r(-1, 1))))
+        if k % 2:
+            for row in range(3):
+                if row == k % 3:
+                    Mq[3 * row:3 * row + 3] = [-x for x in Mq[3 * row:3 * row + 3]]
+        else:
+            col = k % 3
+            for rw in range(3):
+                Mq[3 * rw + col] = -Mq[3 * rw + col]
+        case(r, "a pseudo-random rotation with a row or a column negated %d (determinant -1) is refused" % k, 2, 0.0, refuse=True, a=Mq)
+    for k in range(16):
+        add("pseudo-random rotation, second series %d" % (k), (rr.r(-1, 1), rr.r(-1, 1), rr.r(-1, 1), rr.r(-1, 1)))
     # reflections with every entry non-zero: a dense rotation with one row negated
     Rd = mat9(rot_columns((0.1, 0.8, -0.3, 0.5)))
     for row in range(3):
