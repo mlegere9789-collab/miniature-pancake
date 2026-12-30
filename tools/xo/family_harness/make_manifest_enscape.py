@@ -3,7 +3,7 @@
 
     python3 tools/xo/family_harness/make_manifest_enscape.py --gatedir DIR --seed N [--survivors survivors.json]
 
-DIR holds <tag>_<group>_<seed>.json for the groups sq29, sq21, calc, post, small, out, cam, grade, rm, anim (see the claims table below).
+DIR holds <tag>_<group>_<seed>.json for the groups sq29, sq21, calc, ies, post, small, out, cam, grade, rm, anim (see the claims table below).
 Outputs: tools/xo/batch_enscape.json, parity/qc/w0_p2_enscape_gate/<group>.json (copies of the gate JSONs, byte for byte) and parity/qc/w0_p2_enscape_mutants.jsonl."""
 import argparse
 import json
@@ -23,7 +23,8 @@ K = "dino8-kernel/include/dino8/kernel/"
 GROUPS = {
     "sq29": (K + "outscape_sq29.h", "all code of the header, lines 28 to the end"),
     "sq21": (K + "outscape_sq21.h", "DecalProject, DecalSizeFromImage, Clamp01OrZero, DecalComposite, CameraSpaceDepth, MetresPerUnit, LengthToMetres, PointToMetres, the Reinhard case of ApplyToneChoice, RunGrade, HenyeyGreenstein, LitThroughSlit, IesOpeningMetres, FoggedRadiance, ClearAirExtinction"),
-    "calc": (K + "outscape_calc.h", "LogAverageLuminance, AutoExposureScale, LinearToSrgb8, ToneReinhard and the table read of IesProfile::CandelaAt (the guards, the fold of the horizontal angle, the search over the angles and the bilinear read); the Layout() classification and the symmetric horizontal layouts are outside the claim, since a table that is none of them is read as it stands"),
+    "calc": (K + "outscape_calc.h", "LogAverageLuminance, AutoExposureScale, LinearToSrgb8, ToneReinhard (lines 48-71)"),
+    "ies": (K + "outscape_calc.h", "the table read of IesProfile::CandelaAt: the guards, the fold of the horizontal angle into one turn, the hold between the first and last angle, the search over the angles and the bilinear read (lines 339-342, 349-351, 362-376); the Layout() classification, the front-mirrored and front-signed reads of lines 343-348 and the symmetric-layout folds of lines 352-361 are outside the claim and left to the remainder row of the opening row"),
     "post": (K + "outscape_post.h", "WhiteBalanceGains, ApplyWhiteBalance, ArtisticVignetteGain, ApplyArtisticVignette, ApplyLensStage"),
     "small": (K + "outscape_sq24.h", "CosSinDeg, InverseTransformTexCoord, BumpNormalFromHeightMap, TwoSidedNormal"),
     "out": (K + "outscape_sq26_out.h", "SampleTextureBilinear"),
@@ -34,7 +35,7 @@ GROUPS = {
 }
 ROWGROUPS = {
     "0601": ["sq29", "sq21", "anim"], "0610": ["sq29", "sq21", "anim"], "0617": ["sq29", "sq21", "anim"], "0611": ["sq29", "sq21"], "0603": ["sq29", "sq21", "anim"],
-    "0606": ["sq29", "sq21", "calc"], "0607": ["sq29", "calc", "small", "anim"], "0608": ["sq29", "sq21"], "0620": ["sq29", "sq21", "anim"],
+    "0606": ["sq29", "sq21", "ies"], "0607": ["sq29", "ies", "small", "anim"], "0608": ["sq29", "sq21"], "0620": ["sq29", "sq21", "anim"],
     "1803": ["sq29", "sq21", "post", "calc", "grade", "rm"], "1804": ["sq29", "calc"], "1807": ["sq29", "small", "out"], "1808": ["sq29", "small"],
     "1809": ["sq29", "small", "sq21", "anim"], "2601": ["sq29", "cam"], "2603": ["sq29"],
 }
@@ -62,7 +63,7 @@ for r in rows:
     manifest["rows"].append({"id": r["id"], "tests": [r["test"]], "clauses": r["clauses"], "gate_files": gfiles, "own_mutants": 0, "own_killed": 0, "split_rows": [r["split_id"]],
                              "claim_map": {GROUPS[g][0]: GROUPS[g][1] for g in gs}})
     lines.append(json.dumps({"row": r["id"], "tests": [r["test"]], "files": [GROUPS[g][0] for g in gs], "gate_files": gfiles, "gate_kill_rate": round(killed / float(killed + survived), 4),
-                             "gate_mutants": valid, "gate_group": "enscape_family", "gate_scope": "; ".join("%s: %s" % (GROUPS[g][0].split("/")[-1], GROUPS[g][1]) for g in gs) + "; every mutant of the ranges, seed %s, branch tip" % a.seed,
+                             "gate_mutants": valid, "gate_group": "enscape_family", "gate_scope": "; ".join("%s: %s" % (GROUPS[g][0].split("/")[-1], GROUPS[g][1]) for g in gs) + "; every mutant of the ranges, gated at the branch tip %s (seeds " % gate[gs[0]]["commit"][:8] + ", ".join("%s %s" % (g, gate[g]["seed"]) for g in gs) + ")",
                              "survivors_justified": surv.get("justified", []), "own_mutants": 0, "own_killed": 0}))
 json.dump(manifest, open(os.path.join(ROOT, "tools", "xo", "batch_enscape.json"), "w"), indent=1)
 open(os.path.join(ROOT, "parity", "qc", "w0_p2_enscape_mutants.jsonl"), "w").write("\n".join(lines) + "\n")

@@ -69,6 +69,9 @@ inline Vec RunDecal(const Case& c) {
   }
   if (c.p.size() > 3 && c.p[3] > 0.0 && !img.alpha.empty()) img.alpha.resize(img.alpha.size() - static_cast<std::size_t>(c.p[3]));
   if (c.p.size() > 4 && c.p[4] > 0.0 && !img.colour.empty()) img.colour.resize(img.colour.size() - static_cast<std::size_t>(c.p[4]));
+  // a negative count makes the plane longer than width x height by that many entries
+  if (c.p.size() > 3 && c.p[3] < 0.0 && !img.alpha.empty()) img.alpha.resize(img.alpha.size() + static_cast<std::size_t>(-c.p[3]), 0.5);
+  if (c.p.size() > 4 && c.p[4] < 0.0 && !img.colour.empty()) img.colour.resize(img.colour.size() + static_cast<std::size_t>(-c.p[4]), os::Rgb3{0.5, 0.5, 0.5});
   std::vector<os::DecalPixel> buf;
   for (std::size_t i = 0; i + 6 < c.d.size(); i += 7) {
     os::DecalPixel px;
