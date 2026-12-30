@@ -1144,7 +1144,7 @@ std::vector<ContourPoint> ContourCurvePoints(const NurbsCurve& curve, const ON_P
     plane.origin = base_plane.origin + offset * n;
     plane.UpdateEquation();
     std::vector<CurvePlaneHit> hits = IntersectCurvePlane(curve.raw(), plane, opt);
-    std::sort(hits.begin(), hits.end(), [](const CurvePlaneHit& a, const CurvePlaneHit& b) { return a.t < b.t; });
+    // IntersectCurvePlane returns its hits in increasing parameter order, with no two at the same parameter, so no sort is needed here.
     for (const CurvePlaneHit& h : hits) {
       ContourPoint cp;
       cp.offset = offset;

@@ -536,6 +536,10 @@ def foot_cases():
     add("ellipse 4 by 2 turned 30 degrees from (3,5)", "c3", 1, (1.0, 2.0), 4.0, 2.0, 30.0, (3.0, 5.0), ell((1.0, 2.0), 4.0, 2.0, 30.0, (3.0, 5.0)))
     add("ellipse 3 by 5 turned -70 degrees from a point inside", "c3", 1, (0.5, 0.5), 3.0, 5.0, -70.0, (1.0, 0.7), ell((0.5, 0.5), 3.0, 5.0, -70.0, (1.0, 0.7)))
     add("a point 5e-10 off a short segment still gets a line", "c2", 2, (0.0, 0.0), 1.0, 0.0, 0.0, (0.5, 5e-10), (0.5, 0.0))
+    add("a point 2e-12 off a short segment (just above the 1e-12 limit) gets a line", "c2", 2, (0.0, 0.0), 1.0, 0.0, 0.0, (0.5, 2e-12), (0.5, 0.0))
+    add("a point 5e-11 off a short segment gets a line", "c2", 2, (0.0, 0.0), 1.0, 0.0, 0.0, (0.5, 5e-11), (0.5, 0.0))
+    add("a point square to the end to within a dot product of 9e-7 is accepted", "c2", 2, (-10.0, 0.0), 10.0, 0.0, 0.0, (10.0000045, 5.0), (10.0, 0.0))
+    no("a point square to the end only to a dot product of 1.5e-6 is refused", "c4", 2, (-10.0, 0.0), 10.0, 0.0, 0.0, (10.0000075, 5.0))
     no("a point exactly 1e-12 from a short segment", "c4", 2, (0.0, 0.0), 1.0, 0.0, 0.0, (0.5, 1e-12))
     no("a point on the segment", "c4", 2, (-10.0, 0.0), 10.0, 0.0, 0.0, (3.0, 0.0))
     no("a point on the circle", "c4", 0, (0.0, 0.0), 2.0, 2.0, 0.0, (2.0, 0.0))
@@ -611,6 +615,9 @@ def contour_cases():
     line("a line parallel to the planes and off them gives nothing", "c1", (0.0, 0.0, 1.0), (5.0, 0.0, 1.0), (0.0, 0.0, 0.0), up, 2.0, [])
     line("spacing 0.5 over a short line", "c2", (0.0, 0.0, 0.0), (1.0, 2.0, 1.0), (0.0, 0.0, 0.0), up, 0.5, [(0.5 * k, 0.5 * k) for k in range(0, 3)])
     line("spacing 0.5 over a line that runs below the base plane", "c2", (0.0, 0.0, -2.0), (1.0, 2.0, 1.0), (0.0, 0.0, 0.0), up, 0.5, [(0.5 * k, 0.5 * k) for k in range(-4, 3)])
+    out.append(case("a line split in two spans by a middle control point gives one point, not two, on the plane through the middle", "c2",
+                    [2, 0, 0, 0, 4, 0, 4, 0, 0, 0, 0, 0, 1, 2.0, 1e-9],
+                    [0.0, 0.0, 0.0, 0.0, 0.0, 2.0, 2.0, 0.0, 2.0, 0.5, 4.0, 4.0, 0.0, 4.0, 1.0], count=3, tol=1e-8))
     out.append(case("a curve without control points gives no points", "c4", [3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2.0, 1e-9], [], count=0))
     # circle of radius 5 about (1, 2, 0.5) in the xz plane (parameter runs from the x direction towards z): two points on every level that cuts it;
     # above the centre the right-hand point comes first, below it the left-hand one
@@ -700,12 +707,12 @@ ROWS_DEF = [
          rest="picking the end points and the radius on screen, the choice of the longer arc, the live preview, making the arc curve object, the direction option and the construction plane",
          ),
     dict(id="D8-RHINO-CENSUS-0426", split="D8-RHINO-SPLITB-5908", test="extra::FamCensusNineLinePerpendicular", op="foot", fn="LinePerpendicularToCurve", cases=foot_cases,
-         statement="The kernel gives the line from a point to the foot of the perpendicular on a curve (kernel LinePerpendicularToCurve): the foot is the nearest point of the curve and must be square to the curve there (the unit vector from the point to it makes a dot product of at most 1e-6 with the unit tangent); for a circle, a straight segment and an ellipse the foot equals the closed form; a point within 1e-12 of the curve and a nearest point that is an end of the curve with a non-square tangent give no line.",
+         statement="The kernel gives the line from a point to the foot of the perpendicular on a curve (kernel LinePerpendicularToCurve): the foot is the nearest point of the curve and must be square to the curve there (the unit vector from the point to it makes a dot product of at most 1e-6 with the unit tangent; 9e-7 is accepted and 1.5e-6 refused); for a circle, a straight segment and an ellipse the foot equals the closed form; a point 1e-12 or less from the curve (2e-12 is accepted) and a nearest point that is an end of the curve with a non-square tangent give no line.",
          oracle="circle projection, segment projection and a dense scan with Newton refinement for the ellipse",
          clauses=[("c1", "circles (from outside and inside) and straight segments give the foot of the closed form"),
-                  ("c2", "a point square to the segment end gives the end; one 2e-6 off square is still accepted (dot product 4e-7), and a point 5e-10 off a short segment gets a line"),
+                  ("c2", "a point square to the segment end gives the end; one 2e-6 off square is still accepted (dot product 4e-7), and points 5e-10, 5e-11 and 2e-12 off a short segment get a line; one 4.5e-6 off square (dot product 9e-7) is accepted"),
                   ("c3", "ellipses (axis-aligned, turned 30 and -70 degrees, from outside and inside) give the dense-scan foot, perpendicular to 1e-6"),
-                  ("c4", "a point on a segment or a circle, exactly 1e-12 from a short segment, beyond either end of a segment and a point 2e-5 off square to the end (dot product 4e-6) give no line")],
+                  ("c4", "a point on a segment or a circle, exactly 1e-12 from a short segment, beyond either end of a segment and points 7.5e-6 and 2e-5 off square to the end (dot products 1.5e-6 and 4e-6) give no line")],
          rest="the nearest-point search of the curve itself, curves other than circles, ellipses and straight segments, points within 1e-11 of the curve, several perpendiculars from one point and the live preview",
          ),
     dict(id="D8-RHINO-CENSUS-0443", split="D8-RHINO-SPLITB-5909", test="extra::FamCensusNineChamferCorner", op="chamfer", fn="NurbsCurve::ChamferCorner", cases=chamfer_cases,
@@ -717,13 +724,13 @@ ROWS_DEF = [
          rest="trimming or extending real curves and joining the pieces into one curve object, chamfer between curves that are not straight, the live preview and picking the legs on screen",
          ),
     dict(id="D8-RHINO-CENSUS-0480", split="D8-RHINO-SPLITB-5910", test="extra::FamCensusNineContourSpacing", op="contour", fn="ContourCurvePoints", cases=contour_cases,
-         statement="The kernel gives the points where evenly spaced parallel planes cut a curve (kernel ContourCurvePoints): the planes are the base plane moved along its unit normal by whole multiples of the spacing (offsets are signed multiples along that normal, so a downward normal gives negative offsets for planes above); the points come back in order of offset, then curve parameter, and each carries its curve parameter (for a straight line the fraction of the way along it), every plane that meets the curve (including one through an end point) gives its points, and they come back with their offset; a spacing or tolerance that is zero, negative or not finite and a spacing so small that more than 100000 planes would be needed are refused with an exception, a zero normal and a curve without control points give no points.",
+         statement="The kernel gives the points where evenly spaced parallel planes cut a curve (kernel ContourCurvePoints): the planes are the base plane moved along its unit normal by whole multiples of the spacing (offsets are signed multiples along that normal, so a downward normal gives negative offsets for planes above); the points come back in order of offset, then increasing curve parameter within a plane (that order within a plane is produced by the plane-intersection routine the function calls, which is not claimed code), and each carries its curve parameter (for a straight line the fraction of the way along it), every plane that meets the curve (including one through an end point) gives its points, and they come back with their offset; a point where a plane meets the curve at a join between two spans comes back once; a spacing or tolerance that is zero, negative or not finite and a spacing so small that the last plane number minus the first exceeds 100000 (so a line crossing 100001 planes is accepted and one crossing 100002 is refused) are refused with an exception, a zero normal and a curve without control points give no points.",
          oracle="plane and straight-line / circle closed forms",
          clauses=[("c1", "straight lines cut by spacing-2 planes (rising, ending on a plane, offset base plane, long and downward normals, large spacing, below the base, parallel to the planes) give the closed-form points and offsets"),
-                  ("c2", "a spacing of 0.5 over a short line gives the closed-form points"),
+                  ("c2", "a spacing of 0.5 over a short line gives the closed-form points; a plane through the join of two spans of one line gives one point, not two"),
                   ("c3", "a circle cut by spacing-2 planes gives two points per level in the closed form and in parameter order (right-hand point first above the centre, left-hand first below it), with the base plane at the origin and at height 0.75"),
-                  ("c4", "a line crossing exactly 100001 planes (from 0 to 100000, or from -50000 to 50000) is accepted and ones crossing 100002 and 100003 planes are refused with an exception; a spacing or tolerance of 0, negative, NaN or infinite and a spacing of 1e-6 over this extent throw; a zero plane normal gives no points")],
-         rest="the choice of the spacing from a count of contours, the direction of the cutting planes from a picked line, contours of surfaces, solids and meshes (the object-based command), the live preview and grouping the points into curves",
+                  ("c4", "a line crossing exactly 100001 planes (from 0 to 100000, or from -50000 to 50000; last plane number minus first = 100000) is accepted and ones crossing 100002 and 100003 planes (difference above 100000) are refused with an exception; a spacing or tolerance of 0, negative, NaN or infinite and a spacing of 1e-6 over this extent throw; a zero plane normal gives no points")],
+         rest="the order of the points within one plane (it comes from the plane-intersection routine, not from this function), the choice of the spacing from a count of contours, the direction of the cutting planes from a picked line, contours of surfaces, solids and meshes (the object-based command), the live preview and grouping the points into curves",
          ),
 ]
 
