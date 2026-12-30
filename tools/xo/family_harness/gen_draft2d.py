@@ -736,7 +736,7 @@ def build_1016():
                                   ("leading zero suppressed and the separator replaced", 0.75, 2, ",", 4), ("trailing zeros suppressed and the separator replaced", 2.5, 3, ",", 8), ("trailing zeros suppressed leave a whole number without a separator", 4.0, 3, ",", 8),
                                   ("both suppressions on 0.50", 0.5, 2, ",", 12), ("a value of 1.05 keeps its interior zero", 1.05, 2, ",", 12), ("large value", 123456789.987, 1, ",", 0)]:
         case(R, 1, lab, 0, enc(dimnum_py(v, dec, sep, zin)), p=[v, dec, zin], a=enc(sep))
-    for lab, v, dec, zin in [("9 places are cut to 8", 1.0 / 3.0, 9, 0), ("trailing zeros are kept when only bit 1 of the suppression value is set", 2.5, 3, 1), ("trailing zeros are kept when only bit 2 is set", 2.5, 3, 2), ("trailing zeros are kept when only bit 16 is set", 2.5, 3, 16),
+    for lab, v, dec, zin in [("9 places are cut to 8", 1.0 / 3.0, 9, 0), ("trailing zeros are kept when only bit 1 of the suppression value is set", 2.5, 3, 1), ("trailing zeros are kept when only bit 2 is set", 2.5, 3, 2), ("trailing zeros are kept when only bit 16 is set", 2.5, 3, 16), ("a leading zero is kept when only bit 8 is set", 0.5, 2, 8), ("a leading zero is kept when no bit is set", 0.5, 2, 0), ("a leading zero is dropped when bit 4 is set", 0.5, 2, 4),
                              ("bits other than 4 and 8 do nothing together with them", 0.5, 2, 4 + 8 + 16 + 1), ("whole-number value, 2 places", 100.0, 2, 0), ("0.999 to 2 places rounds up to 1.00", 0.999, 2, 0), ("-1234.5 to 0 places (half to even: 1234 is even... the stored value is exact)", -1234.5, 0, 0)]:
         case(R, 2, lab + ": comma is the separator", 0, enc(dimnum_py(v, dec, ",", zin)), p=[v, dec, zin], a=enc(","))
 
@@ -872,6 +872,7 @@ def extras():
     case(R, 3, "a first circle of radius 0 is refused", 0, refuse=True, p=[0, 1.0], a=[0, 0, 0, 5, 0, 1])
     cc(1, "radius equal to the second circle's radius, first circle larger: the coincident circle is not a solution", (0, 0), 2, (3, 0), 1, 1)
     cy = 3.0 + TOUCH
+    lc(2, "radius equal to the circle's and the circle centred on an offset line: the coincident circle is not a solution", (0, 0), (2, 0), (1, 1), 1, 1)
     lc(2, "circle centre exactly 1e-9 beyond the contact distance: tangent", (0, 0), (1, 0), (0, cy), 1, 1)
 
     def find_exact(target, f):

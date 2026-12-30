@@ -280,7 +280,7 @@ std::vector<Vertex> ReversePolyline(const std::vector<Vertex>& v, bool closed) {
   if (!closed) {
     for (std::size_t j = 0; j < n; ++j) {
       const Vertex& src = v[n - 1 - j];
-      out.push_back({src.x, src.y, j + 1 < n ? -v[n - 2 - j].bulge : 0.0});
+      out.push_back({src.x, src.y, j + 1 < n ? -v.at(n - 2 - j).bulge : 0.0});
     }
     return out;
   }
