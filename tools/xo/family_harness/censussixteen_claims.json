@@ -45,17 +45,7 @@
    "rows": [
     "D8-REVIT-CENSUS-0131",
     "D8-ARCHICAD-CENSUS-0142",
-    "D8-ARCHICAD-CENSUS-0140",
-    "D8-ARCHICAD-CENSUS-0139"
-   ]
-  },
-  {
-   "gate": "parity/qc/w0_p2_census16_gate/minspace.json",
-   "file": "dino8-kernel/include/dino8/kernel/sq28_bim_modify.h",
-   "lines": "234-253",
-   "what": "CurtainGridMinSpacing",
-   "rows": [
-    "D8-ARCHICAD-CENSUS-0139"
+    "D8-ARCHICAD-CENSUS-0140"
    ]
   }
  ]

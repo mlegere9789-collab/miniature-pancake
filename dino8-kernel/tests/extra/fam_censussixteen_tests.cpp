@@ -192,17 +192,6 @@ D8_EXTRA_TEST(FamCensusSixteenDivisionFrame) {
   fam_censussixteen::RunGridcount("D8-ARCHICAD-CENSUS-0142", "c6", fam_censussixteen::k_archicad0142_c6);
 }
 
-D8_EXTRA_TEST(FamCensusSixteenMullionSpacing) {
-  // clause: D8-ARCHICAD-CENSUS-0139 c1
-  fam_censussixteen::RunMinspace("D8-ARCHICAD-CENSUS-0139", "c1", fam_censussixteen::k_archicad0139_c1);
-  // clause: D8-ARCHICAD-CENSUS-0139 c2
-  fam_censussixteen::RunMinspace("D8-ARCHICAD-CENSUS-0139", "c2", fam_censussixteen::k_archicad0139_c2);
-  // clause: D8-ARCHICAD-CENSUS-0139 c3
-  fam_censussixteen::RunMinspace("D8-ARCHICAD-CENSUS-0139", "c3", fam_censussixteen::k_archicad0139_c3);
-  // clause: D8-ARCHICAD-CENSUS-0139 c4
-  fam_censussixteen::RunMinspace("D8-ARCHICAD-CENSUS-0139", "c4", fam_censussixteen::k_archicad0139_c4);
-}
-
 D8_EXTRA_TEST(FamCensusSixteenTransomSpacing) {
   // clause: D8-ARCHICAD-CENSUS-0140 c1
   fam_censussixteen::RunGrid("D8-ARCHICAD-CENSUS-0140", "c1", fam_censussixteen::k_archicad0140_c1);

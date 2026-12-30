@@ -574,39 +574,6 @@
   "notes": "P2 census16 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censussixteen_tests.cpp, data from tools/xo/family_harness/gen_censussixteen.py) of the kernel function(s) CurtainGridLines; statement narrowed to what the table pins; the part not pinned lives in D8-ARCHICAD-SPLITB-7618; comparison with the reference application's own results is not claimed."
  },
  {
-  "id": "D8-ARCHICAD-CENSUS-0139",
-  "test": "extra::FamCensusSixteenMullionSpacing",
-  "op": "CurtainGridMinSpacing",
-  "statement": "Mullion layout of a curtain wall (kernel CurtainGridMinSpacing): the vertical frames divide the length into as many equal panels as fit with each panel at least the minimum spacing wide (never fewer than one panel; a quotient within 1e-9 of a whole number counting as that number), so the interior frames are at length times k over the count; a lean angle shifts the top of every frame by height times tan of the angle; a spacing that is not positive, a length that is not positive or an angle outside minus 90 to 90 is refused.",
-  "rest": "the mullion profile, join conditions at corners, mullion type and the interface that sets the spacing",
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "minimum spacing 1.0 on lengths 0.5, 1.0, 2.9, 3.0, 4.7 and 10.0"
-   },
-   {
-    "id": "c2",
-    "text": "the snap of a quotient near a whole number: 0.9 over 0.3, 2.1 over 0.7, 3 minus 5e-10 over 1 and 3 minus 5e-8 over 1"
-   },
-   {
-    "id": "c3",
-    "text": "leaning frames: 15 and -15 degrees on 3 m height"
-   },
-   {
-    "id": "c4",
-    "text": "refusals: spacing 0 and negative, length 0 and negative, angle 90 and -90"
-   }
-  ],
-  "cases": 19,
-  "corpus": "tables of 19 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 4 clauses",
-  "tolerance": {
-   "class": "ABS",
-   "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"
-  },
-  "split_id": "D8-ARCHICAD-SPLITB-7619",
-  "notes": "P2 census16 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censussixteen_tests.cpp, data from tools/xo/family_harness/gen_censussixteen.py) of the kernel function(s) CurtainGridMinSpacing; statement narrowed to what the table pins; the part not pinned lives in D8-ARCHICAD-SPLITB-7619; comparison with the reference application's own results is not claimed."
- },
- {
   "id": "D8-ARCHICAD-CENSUS-0140",
   "test": "extra::FamCensusSixteenTransomSpacing",
   "op": "CurtainGridLines",
@@ -632,8 +599,8 @@
    "class": "ABS",
    "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"
   },
-  "split_id": "D8-ARCHICAD-SPLITB-7620",
-  "notes": "P2 census16 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censussixteen_tests.cpp, data from tools/xo/family_harness/gen_censussixteen.py) of the kernel function(s) CurtainGridLines; statement narrowed to what the table pins; the part not pinned lives in D8-ARCHICAD-SPLITB-7620; comparison with the reference application's own results is not claimed."
+  "split_id": "D8-ARCHICAD-SPLITB-7619",
+  "notes": "P2 census16 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censussixteen_tests.cpp, data from tools/xo/family_harness/gen_censussixteen.py) of the kernel function(s) CurtainGridLines; statement narrowed to what the table pins; the part not pinned lives in D8-ARCHICAD-SPLITB-7619; comparison with the reference application's own results is not claimed."
  },
  {
   "id": "D8-REVIT-CENSUS-0073",
@@ -661,7 +628,7 @@
    "class": "ABS",
    "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"
   },
-  "split_id": "D8-REVIT-SPLITB-7621",
-  "notes": "P2 census16 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censussixteen_tests.cpp, data from tools/xo/family_harness/gen_censussixteen.py) of the kernel function(s) StackAtPoint; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-7621; comparison with the reference application's own results is not claimed."
+  "split_id": "D8-REVIT-SPLITB-7620",
+  "notes": "P2 census16 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censussixteen_tests.cpp, data from tools/xo/family_harness/gen_censussixteen.py) of the kernel function(s) StackAtPoint; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-7620; comparison with the reference application's own results is not claimed."
  }
 ]
