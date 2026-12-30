@@ -18,15 +18,6 @@
   "reason": "the two forms differ only at an input of negative zero (sqrt gives -0, the else branch +0); the tables compare numbers, which cannot tell the sign of a zero, and the row names the sign of a zero result in its remainder"
  },
  {
-  "gate": "data",
-  "file": "dino8-app/src/flow/FlowData.cpp",
-  "line": 173,
-  "operator": "bool-literal",
-  "mutation": "false -> true",
-  "label": "outside the claim",
-  "reason": "AsVector for a value that is not a point or vector (the text, curve and wrong-kind inputs): the rows feed vectors and points only"
- },
- {
   "gate": "rows",
   "file": "dino8-app/src/flow/FlowNodesRows.cpp",
   "line": 61,

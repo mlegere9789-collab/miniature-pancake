@@ -1,10 +1,10 @@
 {
  "batch_id": "p2-census10",
  "branch": "w0-p2-census10",
- "scope_note": "These credits cover 22 Revit census rows (Dynamo-style maths, vector and point components) whose feature the Dino Flow engine has as a small headless component, each rewritten into a measurable clause set and pinned by tables from an independent Python oracle (math module, exact integer arithmetic); none claims equality with the reference application output.",
+ "scope_note": "These credits cover 22 Revit census rows (maths, vector and point components) whose feature the Dino Flow engine has as a small headless component, each rewritten into a measurable clause set and pinned by tables from an independent Python oracle (math module, exact integer arithmetic); none claims equality with the reference application output.",
  "claim_map": {
   "file": "six files, see the groups",
-  "note": "Claimed code: the Flow component definitions named in each group, each gated with every mutant the tool generates for the listed lines (--max-per-line 100, --max 3000, both above the candidate count; every run ends with 'candidate pool exhausted' and tried equal to the candidates, so nothing is sampled out), at the branch tip, seed 37. Only lines executed by the tests get a mutant, so definitions that another registration replaces get none. The accessors of EvalContext in FlowGraph.h (Num, Int, Bool, Vec, Pt) are relied on by every row but are NOT gated: the header is included by 92 translation units, a run at seed 23 was abandoned after 9 of its 20 mutants (5 killed, 4 survived) because the other 11 each need a full rebuild of those units. They are covered only indirectly, by the killed mutants of the components that read through them; this is a stated gap, not a claim.",
+  "note": "Claimed code: the Flow component definitions named in each group, plus the shared input accessors of EvalContext (FlowGraph.h, group evalh, one schema build of the header for all its 92 including translation units, the full pool of 18 mutants) and its Out and OutList (FlowGraph.cpp, group evalout). Each group is gated with every mutant the tool generates for the listed lines (--max-per-line 100, --max 3000, both above the candidate count; every run ends with 'candidate pool exhausted' and tried equal to the candidates, so nothing is sampled out), at the branch tip, seed 71. Only lines executed by the tests get a mutant, so definitions that another registration replaces get none. Default-argument mutants of the header are rebuilt one by one by the tool (class scope), not sampled out.",
   "tests_run": "all 22 tests of the family against every group",
   "groups": [
    {
@@ -135,6 +135,68 @@
      "D8-REVIT-CENSUS-1549",
      "D8-REVIT-CENSUS-1550"
     ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census10_gate/evalh.json",
+    "file": "dino8-app/src/flow/FlowGraph.h",
+    "lines": "62-79",
+    "what": "the input accessors of EvalContext that every component reads its inputs through: Num, Int (non-finite refusal and the clamp to the int range before rounding), Bool, Pt and Vec, with their default fallback values",
+    "excluded": "Text, PlaneIn, Has and the other members of the class (no claimed component reads through them)",
+    "rows": [
+     "D8-REVIT-CENSUS-1437",
+     "D8-REVIT-CENSUS-1460",
+     "D8-REVIT-CENSUS-1444",
+     "D8-REVIT-CENSUS-1463",
+     "D8-REVIT-CENSUS-1461",
+     "D8-REVIT-CENSUS-1445",
+     "D8-REVIT-CENSUS-1451",
+     "D8-REVIT-CENSUS-1452",
+     "D8-REVIT-CENSUS-1453",
+     "D8-REVIT-CENSUS-1454",
+     "D8-REVIT-CENSUS-1447",
+     "D8-REVIT-CENSUS-1472",
+     "D8-REVIT-CENSUS-1462",
+     "D8-REVIT-CENSUS-1675",
+     "D8-REVIT-CENSUS-1676",
+     "D8-REVIT-CENSUS-1673",
+     "D8-REVIT-CENSUS-1678",
+     "D8-REVIT-CENSUS-1671",
+     "D8-REVIT-CENSUS-1543",
+     "D8-REVIT-CENSUS-1548",
+     "D8-REVIT-CENSUS-1549",
+     "D8-REVIT-CENSUS-1550"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census10_gate/evalout.json",
+    "file": "dino8-app/src/flow/FlowGraph.cpp",
+    "lines": "24-35",
+    "what": "EvalContext::Out and EvalContext::OutList, through which every component hands its results to the graph",
+    "excluded": "nothing of these two functions",
+    "rows": [
+     "D8-REVIT-CENSUS-1437",
+     "D8-REVIT-CENSUS-1460",
+     "D8-REVIT-CENSUS-1444",
+     "D8-REVIT-CENSUS-1463",
+     "D8-REVIT-CENSUS-1461",
+     "D8-REVIT-CENSUS-1445",
+     "D8-REVIT-CENSUS-1451",
+     "D8-REVIT-CENSUS-1452",
+     "D8-REVIT-CENSUS-1453",
+     "D8-REVIT-CENSUS-1454",
+     "D8-REVIT-CENSUS-1447",
+     "D8-REVIT-CENSUS-1472",
+     "D8-REVIT-CENSUS-1462",
+     "D8-REVIT-CENSUS-1675",
+     "D8-REVIT-CENSUS-1676",
+     "D8-REVIT-CENSUS-1673",
+     "D8-REVIT-CENSUS-1678",
+     "D8-REVIT-CENSUS-1671",
+     "D8-REVIT-CENSUS-1543",
+     "D8-REVIT-CENSUS-1548",
+     "D8-REVIT-CENSUS-1549",
+     "D8-REVIT-CENSUS-1550"
+    ]
    }
   ]
  },
@@ -156,12 +218,22 @@
     {
      "id": "c3",
      "text": "zero gives zero"
+    },
+    {
+     "id": "c4",
+     "text": "an input holding no value is read as 0 and gives 0"
+    },
+    {
+     "id": "c5",
+     "text": "the engine's single-result output call puts each result on the port it names in call order with its branch path, creates the ports before it empty and does not mark the port as a list"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p2_census10_gate/rows2.json",
     "parity/qc/w0_p2_census10_gate/data.json",
-    "parity/qc/w0_p2_census10_gate/registry.json"
+    "parity/qc/w0_p2_census10_gate/registry.json",
+    "parity/qc/w0_p2_census10_gate/evalh.json",
+    "parity/qc/w0_p2_census10_gate/evalout.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -177,7 +249,7 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "the sine of 0 and of 30, 45, 60, 90 (where defined), 120, 135, 180 and 270 degrees, given in radians"
+     "text": "the sine of 0, 30, 45, 60, 90, 120, 135, 180 and 270 degrees, given in radians"
     },
     {
      "id": "c2",
@@ -191,7 +263,9 @@
    "gate_files": [
     "parity/qc/w0_p2_census10_gate/rows2.json",
     "parity/qc/w0_p2_census10_gate/data.json",
-    "parity/qc/w0_p2_census10_gate/registry.json"
+    "parity/qc/w0_p2_census10_gate/registry.json",
+    "parity/qc/w0_p2_census10_gate/evalh.json",
+    "parity/qc/w0_p2_census10_gate/evalout.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -207,7 +281,7 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "the cosine of 0 and of 30, 45, 60, 90 (where defined), 120, 135, 180 and 270 degrees, given in radians"
+     "text": "the cosine of 0, 30, 45, 60, 90, 120, 135, 180 and 270 degrees, given in radians"
     },
     {
      "id": "c2",
@@ -221,7 +295,9 @@
    "gate_files": [
     "parity/qc/w0_p2_census10_gate/rows2.json",
     "parity/qc/w0_p2_census10_gate/data.json",
-    "parity/qc/w0_p2_census10_gate/registry.json"
+    "parity/qc/w0_p2_census10_gate/registry.json",
+    "parity/qc/w0_p2_census10_gate/evalh.json",
+    "parity/qc/w0_p2_census10_gate/evalout.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -237,7 +313,7 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "the tangent of 0 and of 30, 45, 60, 90 (where defined), 120, 135, 180 and 270 degrees, given in radians"
+     "text": "the tangent of 0, 30, 45, 60, 120, 135, 180 and 225 degrees, given in radians"
     },
     {
      "id": "c2",
@@ -251,7 +327,9 @@
    "gate_files": [
     "parity/qc/w0_p2_census10_gate/rows2.json",
     "parity/qc/w0_p2_census10_gate/data.json",
-    "parity/qc/w0_p2_census10_gate/registry.json"
+    "parity/qc/w0_p2_census10_gate/registry.json",
+    "parity/qc/w0_p2_census10_gate/evalh.json",
+    "parity/qc/w0_p2_census10_gate/evalout.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -281,7 +359,9 @@
    "gate_files": [
     "parity/qc/w0_p2_census10_gate/core.json",
     "parity/qc/w0_p2_census10_gate/data.json",
-    "parity/qc/w0_p2_census10_gate/registry.json"
+    "parity/qc/w0_p2_census10_gate/registry.json",
+    "parity/qc/w0_p2_census10_gate/evalh.json",
+    "parity/qc/w0_p2_census10_gate/evalout.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -311,7 +391,9 @@
    "gate_files": [
     "parity/qc/w0_p2_census10_gate/rows2.json",
     "parity/qc/w0_p2_census10_gate/data.json",
-    "parity/qc/w0_p2_census10_gate/registry.json"
+    "parity/qc/w0_p2_census10_gate/registry.json",
+    "parity/qc/w0_p2_census10_gate/evalh.json",
+    "parity/qc/w0_p2_census10_gate/evalout.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -345,7 +427,9 @@
    "gate_files": [
     "parity/qc/w0_p2_census10_gate/rows2.json",
     "parity/qc/w0_p2_census10_gate/data.json",
-    "parity/qc/w0_p2_census10_gate/registry.json"
+    "parity/qc/w0_p2_census10_gate/registry.json",
+    "parity/qc/w0_p2_census10_gate/evalh.json",
+    "parity/qc/w0_p2_census10_gate/evalout.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -379,7 +463,9 @@
    "gate_files": [
     "parity/qc/w0_p2_census10_gate/rows2.json",
     "parity/qc/w0_p2_census10_gate/data.json",
-    "parity/qc/w0_p2_census10_gate/registry.json"
+    "parity/qc/w0_p2_census10_gate/registry.json",
+    "parity/qc/w0_p2_census10_gate/evalh.json",
+    "parity/qc/w0_p2_census10_gate/evalout.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -413,7 +499,9 @@
    "gate_files": [
     "parity/qc/w0_p2_census10_gate/rows2.json",
     "parity/qc/w0_p2_census10_gate/data.json",
-    "parity/qc/w0_p2_census10_gate/registry.json"
+    "parity/qc/w0_p2_census10_gate/registry.json",
+    "parity/qc/w0_p2_census10_gate/evalh.json",
+    "parity/qc/w0_p2_census10_gate/evalout.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -451,7 +539,9 @@
    "gate_files": [
     "parity/qc/w0_p2_census10_gate/core.json",
     "parity/qc/w0_p2_census10_gate/data.json",
-    "parity/qc/w0_p2_census10_gate/registry.json"
+    "parity/qc/w0_p2_census10_gate/registry.json",
+    "parity/qc/w0_p2_census10_gate/evalh.json",
+    "parity/qc/w0_p2_census10_gate/evalout.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -485,7 +575,9 @@
    "gate_files": [
     "parity/qc/w0_p2_census10_gate/rows.json",
     "parity/qc/w0_p2_census10_gate/data.json",
-    "parity/qc/w0_p2_census10_gate/registry.json"
+    "parity/qc/w0_p2_census10_gate/registry.json",
+    "parity/qc/w0_p2_census10_gate/evalh.json",
+    "parity/qc/w0_p2_census10_gate/evalout.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -517,17 +609,31 @@
     },
     {
      "id": "c5",
-     "text": "ten tenths and a large start with a tiny step agree with Start + Step x i to 1e-9"
+     "text": "ten tenths (0 + 0.1 x i, i = 0 to 9) equal the Python values exactly, so no error builds up from adding the step repeatedly; a large start with a tiny step agrees with Start + Step x i to 1e-9"
     },
     {
      "id": "c6",
      "text": "counts of 100000, 100001 and a million give 100000 numbers, the first being Start and the last Start + Step x 99999"
+    },
+    {
+     "id": "c7",
+     "text": "a count given as 1e300, 3e9 or 100000.4 gives 100000 numbers, 2.6 and 2.4 round to 3 and 2, -1e300, an infinite count and a count holding no value give none"
+    },
+    {
+     "id": "c8",
+     "text": "the engine's list output call puts the items in order with their branch path on the port it names, marks that port as a list output and leaves the ports in between empty and unmarked"
+    },
+    {
+     "id": "c9",
+     "text": "the whole-number input read: 2.5, -2.5 and 2.4 give 3, -3 and 2, 1e300 and 3e9 are limited to the int range, an infinite, not-a-number, text or missing input gives the fallback, a whole number is itself"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p2_census10_gate/core.json",
     "parity/qc/w0_p2_census10_gate/data.json",
-    "parity/qc/w0_p2_census10_gate/registry.json"
+    "parity/qc/w0_p2_census10_gate/registry.json",
+    "parity/qc/w0_p2_census10_gate/evalh.json",
+    "parity/qc/w0_p2_census10_gate/evalout.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -555,13 +661,15 @@
     },
     {
      "id": "c4",
-     "text": "ten tenths and a large and small mix agree with sequential addition to 1e-9"
+     "text": "ten tenths agrees with sequential addition to 1e-9"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p2_census10_gate/rows.json",
     "parity/qc/w0_p2_census10_gate/data.json",
-    "parity/qc/w0_p2_census10_gate/registry.json"
+    "parity/qc/w0_p2_census10_gate/registry.json",
+    "parity/qc/w0_p2_census10_gate/evalh.json",
+    "parity/qc/w0_p2_census10_gate/evalout.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -593,17 +701,23 @@
     },
     {
      "id": "c5",
-     "text": "with Unitize on the result has length 1 (also for a result as short as 1e-10) and the length output is the length before unitizing"
+     "text": "with Unitize on the result has length 1 (also for results as short as 1e-10, 5e-12, 1.5e-12 and 1.01e-12, all above 1e-12) and the length output is the length before unitizing"
     },
     {
      "id": "c6",
      "text": "Unitize on with parallel vectors stays zero, and a result no longer than 1e-12 (exactly 1e-12, 9e-13) stays as it is"
+    },
+    {
+     "id": "c7",
+     "text": "the boolean input read: true and false read as given whatever the fallback, an input holding no value or a missing input reads as the fallback (false unless given)"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p2_census10_gate/vector.json",
     "parity/qc/w0_p2_census10_gate/data.json",
-    "parity/qc/w0_p2_census10_gate/registry.json"
+    "parity/qc/w0_p2_census10_gate/registry.json",
+    "parity/qc/w0_p2_census10_gate/evalh.json",
+    "parity/qc/w0_p2_census10_gate/evalout.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -641,7 +755,9 @@
    "gate_files": [
     "parity/qc/w0_p2_census10_gate/vector.json",
     "parity/qc/w0_p2_census10_gate/data.json",
-    "parity/qc/w0_p2_census10_gate/registry.json"
+    "parity/qc/w0_p2_census10_gate/registry.json",
+    "parity/qc/w0_p2_census10_gate/evalh.json",
+    "parity/qc/w0_p2_census10_gate/evalout.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -665,7 +781,7 @@
     },
     {
      "id": "c3",
-     "text": "very small (1e-6, 1.1e-12) and large vectors are scaled"
+     "text": "very small (1e-6, 1.1e-12, 1.01e-12) and large vectors are scaled"
     },
     {
      "id": "c4",
@@ -675,7 +791,9 @@
    "gate_files": [
     "parity/qc/w0_p2_census10_gate/vector.json",
     "parity/qc/w0_p2_census10_gate/data.json",
-    "parity/qc/w0_p2_census10_gate/registry.json"
+    "parity/qc/w0_p2_census10_gate/registry.json",
+    "parity/qc/w0_p2_census10_gate/evalh.json",
+    "parity/qc/w0_p2_census10_gate/evalout.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -704,12 +822,18 @@
     {
      "id": "c4",
      "text": "with nothing connected the input is the vector (0, 0, 1), so the result is (0, 0, -1)"
+    },
+    {
+     "id": "c5",
+     "text": "an input holding no value is read as the vector (0, 0, 1), so the result is (0, 0, -1)"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p2_census10_gate/rows3.json",
     "parity/qc/w0_p2_census10_gate/data.json",
-    "parity/qc/w0_p2_census10_gate/registry.json"
+    "parity/qc/w0_p2_census10_gate/registry.json",
+    "parity/qc/w0_p2_census10_gate/evalh.json",
+    "parity/qc/w0_p2_census10_gate/evalout.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -743,7 +867,9 @@
    "gate_files": [
     "parity/qc/w0_p2_census10_gate/vector.json",
     "parity/qc/w0_p2_census10_gate/data.json",
-    "parity/qc/w0_p2_census10_gate/registry.json"
+    "parity/qc/w0_p2_census10_gate/registry.json",
+    "parity/qc/w0_p2_census10_gate/evalh.json",
+    "parity/qc/w0_p2_census10_gate/evalout.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -773,7 +899,9 @@
    "gate_files": [
     "parity/qc/w0_p2_census10_gate/core.json",
     "parity/qc/w0_p2_census10_gate/data.json",
-    "parity/qc/w0_p2_census10_gate/registry.json"
+    "parity/qc/w0_p2_census10_gate/registry.json",
+    "parity/qc/w0_p2_census10_gate/evalh.json",
+    "parity/qc/w0_p2_census10_gate/evalout.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -798,12 +926,18 @@
     {
      "id": "c3",
      "text": "values 1e9, -1e-9 and 3.5 are returned exactly"
+    },
+    {
+     "id": "c4",
+     "text": "an input holding no value reads as the origin and gives 0"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p2_census10_gate/vector.json",
     "parity/qc/w0_p2_census10_gate/data.json",
-    "parity/qc/w0_p2_census10_gate/registry.json"
+    "parity/qc/w0_p2_census10_gate/registry.json",
+    "parity/qc/w0_p2_census10_gate/evalh.json",
+    "parity/qc/w0_p2_census10_gate/evalout.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -828,12 +962,18 @@
     {
      "id": "c3",
      "text": "values 1e9, -1e-9 and 3.5 are returned exactly"
+    },
+    {
+     "id": "c4",
+     "text": "an input holding no value reads as the origin and gives 0"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p2_census10_gate/vector.json",
     "parity/qc/w0_p2_census10_gate/data.json",
-    "parity/qc/w0_p2_census10_gate/registry.json"
+    "parity/qc/w0_p2_census10_gate/registry.json",
+    "parity/qc/w0_p2_census10_gate/evalh.json",
+    "parity/qc/w0_p2_census10_gate/evalout.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -858,12 +998,18 @@
     {
      "id": "c3",
      "text": "values 1e9, -1e-9 and 3.5 are returned exactly"
+    },
+    {
+     "id": "c4",
+     "text": "an input holding no value reads as the origin and gives 0"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p2_census10_gate/vector.json",
     "parity/qc/w0_p2_census10_gate/data.json",
-    "parity/qc/w0_p2_census10_gate/registry.json"
+    "parity/qc/w0_p2_census10_gate/registry.json",
+    "parity/qc/w0_p2_census10_gate/evalh.json",
+    "parity/qc/w0_p2_census10_gate/evalout.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,

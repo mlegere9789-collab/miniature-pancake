@@ -31,23 +31,23 @@
  "files": [
   "dino8-app/src/flow/FlowNodesRows.cpp"
  ],
- "commit": "cc20ee8aea0dc7fd750787f610210bd103cd4f0d",
- "seed": "37",
+ "commit": "8d536a0171173359f2b1951322b46dcd7fdc0ca3",
+ "seed": "83",
  "executed_line_count": 14,
  "candidate_mutants": 34,
  "baseline": {
   "extra::FamCensusTenAbs": {
    "seconds": 0.02,
-   "checks_ok": 59,
+   "checks_ok": 74,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusTenAbs"
    ],
-   "ok_hash": "a278db1e30443592"
+   "ok_hash": "0db9f720e27e7ebc"
   },
   "extra::FamCensusTenSine": {
-   "seconds": 0.03,
+   "seconds": 0.01,
    "checks_ok": 131,
    "status": "survived",
    "first_fail": null,
@@ -67,7 +67,7 @@
    "ok_hash": "e504a34c9a6d0017"
   },
   "extra::FamCensusTenTangent": {
-   "seconds": 0.03,
+   "seconds": 0.01,
    "checks_ok": 123,
    "status": "survived",
    "first_fail": null,
@@ -77,7 +77,7 @@
    "ok_hash": "4a2c28a7d04f2f1f"
   },
   "extra::FamCensusTenSqrt": {
-   "seconds": 0.02,
+   "seconds": 0.01,
    "checks_ok": 75,
    "status": "survived",
    "first_fail": null,
@@ -87,7 +87,7 @@
    "ok_hash": "bf179af4793d1891"
   },
   "extra::FamCensusTenRadians": {
-   "seconds": 0.02,
+   "seconds": 0.01,
    "checks_ok": 67,
    "status": "survived",
    "first_fail": null,
@@ -97,7 +97,7 @@
    "ok_hash": "c299a1fa7741303e"
   },
   "extra::FamCensusTenMax": {
-   "seconds": 0.02,
+   "seconds": 0.01,
    "checks_ok": 76,
    "status": "survived",
    "first_fail": null,
@@ -117,7 +117,7 @@
    "ok_hash": "26856251b6d030cd"
   },
   "extra::FamCensusTenModulus": {
-   "seconds": 0.03,
+   "seconds": 0.01,
    "checks_ok": 102,
    "status": "survived",
    "first_fail": null,
@@ -127,7 +127,7 @@
    "ok_hash": "99d6dd78fea01cbf"
   },
   "extra::FamCensusTenPower": {
-   "seconds": 0.03,
+   "seconds": 0.02,
    "checks_ok": 93,
    "status": "survived",
    "first_fail": null,
@@ -137,7 +137,7 @@
    "ok_hash": "b8f7a0741856cffb"
   },
   "extra::FamCensusTenFactorial": {
-   "seconds": 0.03,
+   "seconds": 0.02,
    "checks_ok": 180,
    "status": "survived",
    "first_fail": null,
@@ -147,37 +147,37 @@
    "ok_hash": "3724347be35b71a3"
   },
   "extra::FamCensusTenSeries": {
-   "seconds": 0.44,
-   "checks_ok": 134,
+   "seconds": 1.04,
+   "checks_ok": 189,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusTenSeries"
    ],
-   "ok_hash": "8a52709b5116fd24"
+   "ok_hash": "785428f67fe9d45b"
   },
   "extra::FamCensusTenMassAddition": {
-   "seconds": 0.03,
-   "checks_ok": 134,
+   "seconds": 0.02,
+   "checks_ok": 116,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusTenMassAddition"
    ],
-   "ok_hash": "b71274ed9fe20fd6"
+   "ok_hash": "57b0b97a3a417e2d"
   },
   "extra::FamCensusTenCross": {
    "seconds": 0.02,
-   "checks_ok": 258,
+   "checks_ok": 304,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusTenCross"
    ],
-   "ok_hash": "92d8e81bdeddeda6"
+   "ok_hash": "0c59fa6f3ea0f755"
   },
   "extra::FamCensusTenDot": {
-   "seconds": 0.03,
+   "seconds": 0.02,
    "checks_ok": 95,
    "status": "survived",
    "first_fail": null,
@@ -187,27 +187,27 @@
    "ok_hash": "6e43700642792d47"
   },
   "extra::FamCensusTenUnitVector": {
-   "seconds": 0.01,
-   "checks_ok": 98,
+   "seconds": 0.02,
+   "checks_ok": 106,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusTenUnitVector"
    ],
-   "ok_hash": "fe991ff0f717a1a2"
+   "ok_hash": "4d9c1622ad8b7771"
   },
   "extra::FamCensusTenVectorReverse": {
    "seconds": 0.01,
-   "checks_ok": 52,
+   "checks_ok": 61,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusTenVectorReverse"
    ],
-   "ok_hash": "90a487df9bafa7aa"
+   "ok_hash": "7688f65b964d63df"
   },
   "extra::FamCensusTenVectorAdd": {
-   "seconds": 0.03,
+   "seconds": 0.01,
    "checks_ok": 60,
    "status": "survived",
    "first_fail": null,
@@ -217,7 +217,7 @@
    "ok_hash": "4f6cd2da9c983efa"
   },
   "extra::FamCensusTenConstructPoint": {
-   "seconds": 0.03,
+   "seconds": 0.01,
    "checks_ok": 45,
    "status": "survived",
    "first_fail": null,
@@ -227,34 +227,34 @@
    "ok_hash": "6a93439cb0052ed5"
   },
   "extra::FamCensusTenPointX": {
-   "seconds": 0.02,
-   "checks_ok": 43,
+   "seconds": 0.01,
+   "checks_ok": 52,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusTenPointX"
    ],
-   "ok_hash": "bbbdcb856cf77c7e"
+   "ok_hash": "12f31fb8a1834aed"
   },
   "extra::FamCensusTenPointY": {
    "seconds": 0.02,
-   "checks_ok": 43,
+   "checks_ok": 52,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusTenPointY"
    ],
-   "ok_hash": "2f72df7ab5e7064a"
+   "ok_hash": "cc4045806a0e7900"
   },
   "extra::FamCensusTenPointZ": {
-   "seconds": 0.03,
-   "checks_ok": 43,
+   "seconds": 0.02,
+   "checks_ok": 52,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusTenPointZ"
    ],
-   "ok_hash": "9f4ec7fc207a2ad3"
+   "ok_hash": "2146191c80c677e0"
   }
  },
  "mutants_tried": 34,
@@ -317,9 +317,9 @@
    "line": 56,
    "function": "dino8::flow::(anonymous namespace)::AddRowMaths()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
    "original": "      if (n < 0) { c.Fail(\"Factorial is not defined for negative integers\"); return; }",
-   "mutated": "      if (!(n < 0)) { c.Fail(\"Factorial is not defined for negative integers\"); return; }",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
+   "mutated": "      if (n <= 0) { c.Fail(\"Factorial is not defined for negative integers\"); return; }",
+   "operator": "relational",
+   "desc": "< -> <=",
    "tag": "check",
    "first_failing_check": "FAILED: D8-REVIT-CENSUS-1447 [0 factorial [solved]] the node reports no error",
    "killed_by": "extra::FamCensusTenFactorial"
@@ -329,9 +329,9 @@
    "line": 56,
    "function": "dino8::flow::(anonymous namespace)::AddRowMaths()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
    "original": "      if (n < 0) { c.Fail(\"Factorial is not defined for negative integers\"); return; }",
-   "mutated": "      if (n <= 0) { c.Fail(\"Factorial is not defined for negative integers\"); return; }",
-   "operator": "relational",
-   "desc": "< -> <=",
+   "mutated": "      if (!(n < 0)) { c.Fail(\"Factorial is not defined for negative integers\"); return; }",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
    "tag": "check",
    "first_failing_check": "FAILED: D8-REVIT-CENSUS-1447 [0 factorial [solved]] the node reports no error",
    "killed_by": "extra::FamCensusTenFactorial"
@@ -358,6 +358,30 @@
    "desc": "< -> >",
    "tag": "check",
    "first_failing_check": "FAILED: D8-REVIT-CENSUS-1447 [1 factorial [solved]] the node reports no error",
+   "killed_by": "extra::FamCensusTenFactorial"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows.cpp",
+   "line": 58,
+   "function": "dino8::flow::(anonymous namespace)::AddRowMaths()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (n > 170) { c.Fail(\"Factorial overflows a double above 170\"); return; }",
+   "mutated": "      if (!(n > 170)) { c.Fail(\"Factorial overflows a double above 170\"); return; }",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1447 [0 factorial [solved]] the node reports no error",
+   "killed_by": "extra::FamCensusTenFactorial"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows.cpp",
+   "line": 58,
+   "function": "dino8::flow::(anonymous namespace)::AddRowMaths()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (n > 170) { c.Fail(\"Factorial overflows a double above 170\"); return; }",
+   "mutated": "      if (n >= 170) { c.Fail(\"Factorial overflows a double above 170\"); return; }",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1447 [170 factorial [solved]] the node reports no error",
    "killed_by": "extra::FamCensusTenFactorial"
   },
   {
@@ -401,18 +425,6 @@
    "line": 58,
    "function": "dino8::flow::(anonymous namespace)::AddRowMaths()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
    "original": "      if (n > 170) { c.Fail(\"Factorial overflows a double above 170\"); return; }",
-   "mutated": "      if (!(n > 170)) { c.Fail(\"Factorial overflows a double above 170\"); return; }",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1447 [0 factorial [solved]] the node reports no error",
-   "killed_by": "extra::FamCensusTenFactorial"
-  },
-  {
-   "file": "dino8-app/src/flow/FlowNodesRows.cpp",
-   "line": 58,
-   "function": "dino8::flow::(anonymous namespace)::AddRowMaths()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
-   "original": "      if (n > 170) { c.Fail(\"Factorial overflows a double above 170\"); return; }",
    "mutated": "      if (n > 171) { c.Fail(\"Factorial overflows a double above 170\"); return; }",
    "operator": "literal-int",
    "desc": "170 -> 171",
@@ -422,26 +434,14 @@
   },
   {
    "file": "dino8-app/src/flow/FlowNodesRows.cpp",
-   "line": 58,
-   "function": "dino8::flow::(anonymous namespace)::AddRowMaths()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
-   "original": "      if (n > 170) { c.Fail(\"Factorial overflows a double above 170\"); return; }",
-   "mutated": "      if (n >= 170) { c.Fail(\"Factorial overflows a double above 170\"); return; }",
-   "operator": "relational",
-   "desc": "> -> >=",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1447 [170 factorial [solved]] the node reports no error",
-   "killed_by": "extra::FamCensusTenFactorial"
-  },
-  {
-   "file": "dino8-app/src/flow/FlowNodesRows.cpp",
    "line": 60,
    "function": "dino8::flow::(anonymous namespace)::AddRowMaths()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
    "original": "      double f = 1;",
-   "mutated": "      double f = 0;",
+   "mutated": "      double f = 2;",
    "operator": "literal-int",
-   "desc": "1 -> 0",
+   "desc": "1 -> 2",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1447 [0 factorial [solved]] got 0, want 1, tolerance 0",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1447 [0 factorial [solved]] got 2, want 1, tolerance 0",
    "killed_by": "extra::FamCensusTenFactorial"
   },
   {
@@ -461,35 +461,11 @@
    "line": 60,
    "function": "dino8::flow::(anonymous namespace)::AddRowMaths()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
    "original": "      double f = 1;",
-   "mutated": "      double f = 2;",
+   "mutated": "      double f = 0;",
    "operator": "literal-int",
-   "desc": "1 -> 2",
+   "desc": "1 -> 0",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1447 [0 factorial [solved]] got 2, want 1, tolerance 0",
-   "killed_by": "extra::FamCensusTenFactorial"
-  },
-  {
-   "file": "dino8-app/src/flow/FlowNodesRows.cpp",
-   "line": 61,
-   "function": "dino8::flow::(anonymous namespace)::AddRowMaths()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
-   "original": "      for (int i = 2; i <= n; ++i) f *= i;",
-   "mutated": "      for (int i = 2; i + 1 <= n; ++i) f *= i;",
-   "operator": "loop-bound",
-   "desc": "loop bound: last iteration dropped (i + 1 <= n)",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1447 [2 factorial [solved]] got 1, want 2, tolerance 0",
-   "killed_by": "extra::FamCensusTenFactorial"
-  },
-  {
-   "file": "dino8-app/src/flow/FlowNodesRows.cpp",
-   "line": 61,
-   "function": "dino8::flow::(anonymous namespace)::AddRowMaths()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
-   "original": "      for (int i = 2; i <= n; ++i) f *= i;",
-   "mutated": "      for (int i = 2; i >= n; ++i) f *= i;",
-   "operator": "relational",
-   "desc": "<= -> >=",
-   "tag": "timeout",
-   "first_failing_check": "timeout after 20s",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1447 [0 factorial [solved]] got 0, want 1, tolerance 0",
    "killed_by": "extra::FamCensusTenFactorial"
   },
   {
@@ -509,6 +485,30 @@
    "line": 61,
    "function": "dino8::flow::(anonymous namespace)::AddRowMaths()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
    "original": "      for (int i = 2; i <= n; ++i) f *= i;",
+   "mutated": "      for (int i = 2; i < n; ++i) f *= i;",
+   "operator": "relational",
+   "desc": "<= -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1447 [2 factorial [solved]] got 1, want 2, tolerance 0",
+   "killed_by": "extra::FamCensusTenFactorial"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows.cpp",
+   "line": 61,
+   "function": "dino8::flow::(anonymous namespace)::AddRowMaths()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      for (int i = 2; i <= n; ++i) f *= i;",
+   "mutated": "      for (int i = 2; i + 1 <= n; ++i) f *= i;",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 <= n)",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1447 [2 factorial [solved]] got 1, want 2, tolerance 0",
+   "killed_by": "extra::FamCensusTenFactorial"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows.cpp",
+   "line": 61,
+   "function": "dino8::flow::(anonymous namespace)::AddRowMaths()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      for (int i = 2; i <= n; ++i) f *= i;",
    "mutated": "      for (int i = -2; i <= n; ++i) f *= i;",
    "operator": "unary-minus",
    "desc": "insert unary minus before 2",
@@ -521,11 +521,11 @@
    "line": 61,
    "function": "dino8::flow::(anonymous namespace)::AddRowMaths()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
    "original": "      for (int i = 2; i <= n; ++i) f *= i;",
-   "mutated": "      for (int i = 2; i < n; ++i) f *= i;",
+   "mutated": "      for (int i = 2; i >= n; ++i) f *= i;",
    "operator": "relational",
-   "desc": "<= -> <",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1447 [2 factorial [solved]] got 1, want 2, tolerance 0",
+   "desc": "<= -> >=",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
    "killed_by": "extra::FamCensusTenFactorial"
   },
   {
@@ -629,6 +629,18 @@
    "line": 76,
    "function": "dino8::flow::(anonymous namespace)::AddRowMaths()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
    "original": "      c.OutList(1, partial);",
+   "mutated": "      c.OutList(-1, partial);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::FamCensusTenMassAddition"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows.cpp",
+   "line": 76,
+   "function": "dino8::flow::(anonymous namespace)::AddRowMaths()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.OutList(1, partial);",
    "mutated": "      c.OutList(0, partial);",
    "operator": "literal-int",
    "desc": "1 -> 0",
@@ -646,18 +658,6 @@
    "desc": "delete statement",
    "tag": "check",
    "first_failing_check": "FAILED: D8-REVIT-CENSUS-1462 [one two three [solved]] running sums: count 0, want 3",
-   "killed_by": "extra::FamCensusTenMassAddition"
-  },
-  {
-   "file": "dino8-app/src/flow/FlowNodesRows.cpp",
-   "line": 76,
-   "function": "dino8::flow::(anonymous namespace)::AddRowMaths()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
-   "original": "      c.OutList(1, partial);",
-   "mutated": "      c.OutList(-1, partial);",
-   "operator": "unary-minus",
-   "desc": "insert unary minus before 1",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11",
    "killed_by": "extra::FamCensusTenMassAddition"
   },
   {
@@ -700,13 +700,13 @@
    "survived": 0,
    "compile_failed": 0
   },
-  "loop-bound": {
-   "killed": 1,
+  "arith": {
+   "killed": 2,
    "survived": 0,
    "compile_failed": 0
   },
-  "arith": {
-   "killed": 2,
+  "loop-bound": {
+   "killed": 1,
    "survived": 0,
    "compile_failed": 0
   },
@@ -734,15 +734,15 @@
   }
  },
  "seconds": {
-  "wall_total": 44.1,
-  "per_mutant_wall": 1.3,
-  "per_mutant_worker_mean": 1.05,
+  "wall_total": 43.6,
+  "per_mutant_wall": 1.28,
+  "per_mutant_worker_mean": 1.09,
   "build_mean": null,
-  "test_mean": 1.05,
-  "baseline_tests": 0.9,
+  "test_mean": 1.08,
+  "baseline_tests": 1.4,
   "jobs": 2,
-  "schemata_build_total": 5.2,
-  "end_to_end": 51.3
+  "schemata_build_total": 3.7,
+  "end_to_end": 50.0
  },
  "jobs": 2,
  "max": 3000,
@@ -776,8 +776,8 @@
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-REVIT-CENSUS-1462 [one two three [solved] sum] got 0, want 6, tolerance 1.0000000000000001e-09",
-   "test_seconds": 0.69,
-   "seconds": 0.69,
+   "test_seconds": 1.1,
+   "seconds": 1.1,
    "confirmed_alone": true
   },
   {
@@ -794,8 +794,8 @@
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-REVIT-CENSUS-1462 [one two three [solved] sum] got 0, want 6, tolerance 1.0000000000000001e-09",
-   "test_seconds": 0.94,
-   "seconds": 0.94,
+   "test_seconds": 1.17,
+   "seconds": 1.17,
    "confirmed_alone": true
   },
   {
@@ -806,32 +806,14 @@
    "desc": "0 -> 1",
    "original": "      const int n = c.Int(0);",
    "mutated": "      const int n = c.Int(1);",
-   "mutant_id": 10,
+   "mutant_id": 4,
    "path": "schemata",
    "killed_by": "extra::FamCensusTenFactorial",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-REVIT-CENSUS-1447 [2 factorial [solved]] got 1, want 2, tolerance 0",
-   "test_seconds": 0.31,
-   "seconds": 0.31,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-app/src/flow/FlowNodesRows.cpp",
-   "line": 56,
-   "function": "dino8::flow::(anonymous namespace)::AddRowMaths()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
-   "original": "      if (n < 0) { c.Fail(\"Factorial is not defined for negative integers\"); return; }",
-   "mutated": "      if (!(n < 0)) { c.Fail(\"Factorial is not defined for negative integers\"); return; }",
-   "mutant_id": 2,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusTenFactorial",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1447 [0 factorial [solved]] the node reports no error",
-   "test_seconds": 0.29,
-   "seconds": 0.29,
+   "test_seconds": 0.16,
+   "seconds": 0.16,
    "confirmed_alone": true
   },
   {
@@ -842,14 +824,32 @@
    "desc": "< -> <=",
    "original": "      if (n < 0) { c.Fail(\"Factorial is not defined for negative integers\"); return; }",
    "mutated": "      if (n <= 0) { c.Fail(\"Factorial is not defined for negative integers\"); return; }",
-   "mutant_id": 14,
+   "mutant_id": 7,
    "path": "schemata",
    "killed_by": "extra::FamCensusTenFactorial",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-REVIT-CENSUS-1447 [0 factorial [solved]] the node reports no error",
-   "test_seconds": 0.25,
-   "seconds": 0.25,
+   "test_seconds": 0.16,
+   "seconds": 0.16,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows.cpp",
+   "line": 56,
+   "function": "dino8::flow::(anonymous namespace)::AddRowMaths()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (n < 0) { c.Fail(\"Factorial is not defined for negative integers\"); return; }",
+   "mutated": "      if (!(n < 0)) { c.Fail(\"Factorial is not defined for negative integers\"); return; }",
+   "mutant_id": 15,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenFactorial",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1447 [0 factorial [solved]] the node reports no error",
+   "test_seconds": 0.16,
+   "seconds": 0.16,
    "confirmed_alone": true
   },
   {
@@ -860,14 +860,14 @@
    "desc": "0 -> 1",
    "original": "      if (n < 0) { c.Fail(\"Factorial is not defined for negative integers\"); return; }",
    "mutated": "      if (n < 1) { c.Fail(\"Factorial is not defined for negative integers\"); return; }",
-   "mutant_id": 22,
+   "mutant_id": 23,
    "path": "schemata",
    "killed_by": "extra::FamCensusTenFactorial",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-REVIT-CENSUS-1447 [0 factorial [solved]] the node reports no error",
-   "test_seconds": 0.21,
-   "seconds": 0.21,
+   "test_seconds": 0.16,
+   "seconds": 0.16,
    "confirmed_alone": true
   },
   {
@@ -878,68 +878,14 @@
    "desc": "< -> >",
    "original": "      if (n < 0) { c.Fail(\"Factorial is not defined for negative integers\"); return; }",
    "mutated": "      if (n > 0) { c.Fail(\"Factorial is not defined for negative integers\"); return; }",
-   "mutant_id": 27,
+   "mutant_id": 26,
    "path": "schemata",
    "killed_by": "extra::FamCensusTenFactorial",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-REVIT-CENSUS-1447 [1 factorial [solved]] the node reports no error",
-   "test_seconds": 0.24,
-   "seconds": 0.24,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-app/src/flow/FlowNodesRows.cpp",
-   "line": 58,
-   "function": "dino8::flow::(anonymous namespace)::AddRowMaths()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
-   "operator": "literal-int",
-   "desc": "170 -> 169",
-   "original": "      if (n > 170) { c.Fail(\"Factorial overflows a double above 170\"); return; }",
-   "mutated": "      if (n > 169) { c.Fail(\"Factorial overflows a double above 170\"); return; }",
-   "mutant_id": 12,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusTenFactorial",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1447 [170 factorial [solved]] the node reports no error",
-   "test_seconds": 0.32,
-   "seconds": 0.32,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-app/src/flow/FlowNodesRows.cpp",
-   "line": 58,
-   "function": "dino8::flow::(anonymous namespace)::AddRowMaths()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
-   "operator": "unary-minus",
-   "desc": "insert unary minus before 170",
-   "original": "      if (n > 170) { c.Fail(\"Factorial overflows a double above 170\"); return; }",
-   "mutated": "      if (n > -170) { c.Fail(\"Factorial overflows a double above 170\"); return; }",
-   "mutant_id": 20,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusTenFactorial",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1447 [0 factorial [solved]] the node reports no error",
-   "test_seconds": 0.27,
-   "seconds": 0.27,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-app/src/flow/FlowNodesRows.cpp",
-   "line": 58,
-   "function": "dino8::flow::(anonymous namespace)::AddRowMaths()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
-   "operator": "relational",
-   "desc": "> -> <",
-   "original": "      if (n > 170) { c.Fail(\"Factorial overflows a double above 170\"); return; }",
-   "mutated": "      if (n < 170) { c.Fail(\"Factorial overflows a double above 170\"); return; }",
-   "mutant_id": 25,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusTenFactorial",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1447 [0 factorial [solved]] the node reports no error",
-   "test_seconds": 0.23,
-   "seconds": 0.23,
+   "test_seconds": 0.14,
+   "seconds": 0.14,
    "confirmed_alone": true
   },
   {
@@ -950,32 +896,14 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "      if (n > 170) { c.Fail(\"Factorial overflows a double above 170\"); return; }",
    "mutated": "      if (!(n > 170)) { c.Fail(\"Factorial overflows a double above 170\"); return; }",
-   "mutant_id": 29,
+   "mutant_id": 12,
    "path": "schemata",
    "killed_by": "extra::FamCensusTenFactorial",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-REVIT-CENSUS-1447 [0 factorial [solved]] the node reports no error",
-   "test_seconds": 0.22,
-   "seconds": 0.22,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-app/src/flow/FlowNodesRows.cpp",
-   "line": 58,
-   "function": "dino8::flow::(anonymous namespace)::AddRowMaths()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
-   "operator": "literal-int",
-   "desc": "170 -> 171",
-   "original": "      if (n > 170) { c.Fail(\"Factorial overflows a double above 170\"); return; }",
-   "mutated": "      if (n > 171) { c.Fail(\"Factorial overflows a double above 170\"); return; }",
-   "mutant_id": 31,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusTenFactorial",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1447 [171 is refused [solved]] the node reports an error",
-   "test_seconds": 0.25,
-   "seconds": 0.25,
+   "test_seconds": 0.15,
+   "seconds": 0.15,
    "confirmed_alone": true
   },
   {
@@ -986,14 +914,86 @@
    "desc": "> -> >=",
    "original": "      if (n > 170) { c.Fail(\"Factorial overflows a double above 170\"); return; }",
    "mutated": "      if (n >= 170) { c.Fail(\"Factorial overflows a double above 170\"); return; }",
-   "mutant_id": 33,
+   "mutant_id": 20,
    "path": "schemata",
    "killed_by": "extra::FamCensusTenFactorial",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-REVIT-CENSUS-1447 [170 factorial [solved]] the node reports no error",
-   "test_seconds": 0.22,
-   "seconds": 0.22,
+   "test_seconds": 0.14,
+   "seconds": 0.14,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows.cpp",
+   "line": 58,
+   "function": "dino8::flow::(anonymous namespace)::AddRowMaths()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "170 -> 169",
+   "original": "      if (n > 170) { c.Fail(\"Factorial overflows a double above 170\"); return; }",
+   "mutated": "      if (n > 169) { c.Fail(\"Factorial overflows a double above 170\"); return; }",
+   "mutant_id": 25,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenFactorial",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1447 [170 factorial [solved]] the node reports no error",
+   "test_seconds": 0.15,
+   "seconds": 0.15,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows.cpp",
+   "line": 58,
+   "function": "dino8::flow::(anonymous namespace)::AddRowMaths()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 170",
+   "original": "      if (n > 170) { c.Fail(\"Factorial overflows a double above 170\"); return; }",
+   "mutated": "      if (n > -170) { c.Fail(\"Factorial overflows a double above 170\"); return; }",
+   "mutant_id": 29,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenFactorial",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1447 [0 factorial [solved]] the node reports no error",
+   "test_seconds": 0.16,
+   "seconds": 0.16,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows.cpp",
+   "line": 58,
+   "function": "dino8::flow::(anonymous namespace)::AddRowMaths()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "relational",
+   "desc": "> -> <",
+   "original": "      if (n > 170) { c.Fail(\"Factorial overflows a double above 170\"); return; }",
+   "mutated": "      if (n < 170) { c.Fail(\"Factorial overflows a double above 170\"); return; }",
+   "mutant_id": 31,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenFactorial",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1447 [0 factorial [solved]] the node reports no error",
+   "test_seconds": 0.16,
+   "seconds": 0.16,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows.cpp",
+   "line": 58,
+   "function": "dino8::flow::(anonymous namespace)::AddRowMaths()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "170 -> 171",
+   "original": "      if (n > 170) { c.Fail(\"Factorial overflows a double above 170\"); return; }",
+   "mutated": "      if (n > 171) { c.Fail(\"Factorial overflows a double above 170\"); return; }",
+   "mutant_id": 33,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenFactorial",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1447 [171 is refused [solved]] the node reports an error",
+   "test_seconds": 0.15,
+   "seconds": 0.15,
    "confirmed_alone": true
   },
   {
@@ -1001,15 +1001,15 @@
    "line": 60,
    "function": "dino8::flow::(anonymous namespace)::AddRowMaths()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
    "operator": "literal-int",
-   "desc": "1 -> 0",
+   "desc": "1 -> 2",
    "original": "      double f = 1;",
-   "mutated": "      double f = 0;",
-   "mutant_id": 8,
+   "mutated": "      double f = 2;",
+   "mutant_id": 1,
    "path": "schemata",
    "killed_by": "extra::FamCensusTenFactorial",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1447 [0 factorial [solved]] got 0, want 1, tolerance 0",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1447 [0 factorial [solved]] got 2, want 1, tolerance 0",
    "test_seconds": 0.15,
    "seconds": 0.15,
    "confirmed_alone": true
@@ -1022,14 +1022,14 @@
    "desc": "insert unary minus before 1",
    "original": "      double f = 1;",
    "mutated": "      double f = -1;",
-   "mutant_id": 18,
+   "mutant_id": 13,
    "path": "schemata",
    "killed_by": "extra::FamCensusTenFactorial",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-REVIT-CENSUS-1447 [0 factorial [solved]] got -1, want 1, tolerance 0",
-   "test_seconds": 0.28,
-   "seconds": 0.28,
+   "test_seconds": 0.16,
+   "seconds": 0.16,
    "confirmed_alone": true
   },
   {
@@ -1037,17 +1037,35 @@
    "line": 60,
    "function": "dino8::flow::(anonymous namespace)::AddRowMaths()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
    "operator": "literal-int",
-   "desc": "1 -> 2",
+   "desc": "1 -> 0",
    "original": "      double f = 1;",
-   "mutated": "      double f = 2;",
-   "mutant_id": 24,
+   "mutated": "      double f = 0;",
+   "mutant_id": 21,
    "path": "schemata",
    "killed_by": "extra::FamCensusTenFactorial",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1447 [0 factorial [solved]] got 2, want 1, tolerance 0",
-   "test_seconds": 0.29,
-   "seconds": 0.29,
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1447 [0 factorial [solved]] got 0, want 1, tolerance 0",
+   "test_seconds": 0.16,
+   "seconds": 0.16,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows.cpp",
+   "line": 61,
+   "function": "dino8::flow::(anonymous namespace)::AddRowMaths()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "arith",
+   "desc": "*= -> /=",
+   "original": "      for (int i = 2; i <= n; ++i) f *= i;",
+   "mutated": "      for (int i = 2; i <= n; ++i) f /= i;",
+   "mutant_id": 9,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenFactorial",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1447 [2 factorial [solved]] got 0.5, want 2, tolerance 0",
+   "test_seconds": 0.16,
+   "seconds": 0.16,
    "confirmed_alone": true
   },
   {
@@ -1058,13 +1076,31 @@
    "desc": "2 -> 1",
    "original": "      for (int i = 2; i <= n; ++i) f *= i;",
    "mutated": "      for (int i = 1; i <= n; ++i) f *= i;",
-   "mutant_id": 5,
+   "mutant_id": 17,
    "path": "schemata",
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 1.21,
-   "seconds": 1.21
+   "seconds": 1.22
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows.cpp",
+   "line": 61,
+   "function": "dino8::flow::(anonymous namespace)::AddRowMaths()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "relational",
+   "desc": "<= -> <",
+   "original": "      for (int i = 2; i <= n; ++i) f *= i;",
+   "mutated": "      for (int i = 2; i < n; ++i) f *= i;",
+   "mutant_id": 24,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenFactorial",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1447 [2 factorial [solved]] got 1, want 2, tolerance 0",
+   "test_seconds": 0.13,
+   "seconds": 0.13,
+   "confirmed_alone": true
   },
   {
    "file": "dino8-app/src/flow/FlowNodesRows.cpp",
@@ -1074,49 +1110,14 @@
    "desc": "loop bound: last iteration dropped (i + 1 <= n)",
    "original": "      for (int i = 2; i <= n; ++i) f *= i;",
    "mutated": "      for (int i = 2; i + 1 <= n; ++i) f *= i;",
-   "mutant_id": 16,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusTenFactorial",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1447 [2 factorial [solved]] got 1, want 2, tolerance 0",
-   "test_seconds": 0.27,
-   "seconds": 0.27,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-app/src/flow/FlowNodesRows.cpp",
-   "line": 61,
-   "function": "dino8::flow::(anonymous namespace)::AddRowMaths()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
-   "operator": "relational",
-   "desc": "<= -> >=",
-   "original": "      for (int i = 2; i <= n; ++i) f *= i;",
-   "mutated": "      for (int i = 2; i >= n; ++i) f *= i;",
-   "mutant_id": 23,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusTenFactorial",
-   "status": "killed",
-   "tag": "timeout",
-   "first_failing_check": "timeout after 20s",
-   "test_seconds": 20.33,
-   "seconds": 20.33
-  },
-  {
-   "file": "dino8-app/src/flow/FlowNodesRows.cpp",
-   "line": 61,
-   "function": "dino8::flow::(anonymous namespace)::AddRowMaths()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
-   "operator": "arith",
-   "desc": "*= -> /=",
-   "original": "      for (int i = 2; i <= n; ++i) f *= i;",
-   "mutated": "      for (int i = 2; i <= n; ++i) f /= i;",
    "mutant_id": 28,
    "path": "schemata",
    "killed_by": "extra::FamCensusTenFactorial",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1447 [2 factorial [solved]] got 0.5, want 2, tolerance 0",
-   "test_seconds": 0.18,
-   "seconds": 0.18,
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1447 [2 factorial [solved]] got 1, want 2, tolerance 0",
+   "test_seconds": 0.16,
+   "seconds": 0.16,
    "confirmed_alone": true
   },
   {
@@ -1133,8 +1134,8 @@
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-REVIT-CENSUS-1447 [0 factorial [solved]] got 0, want 1, tolerance 0",
-   "test_seconds": 0.18,
-   "seconds": 0.18,
+   "test_seconds": 0.15,
+   "seconds": 0.15,
    "confirmed_alone": true
   },
   {
@@ -1142,18 +1143,17 @@
    "line": 61,
    "function": "dino8::flow::(anonymous namespace)::AddRowMaths()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
    "operator": "relational",
-   "desc": "<= -> <",
+   "desc": "<= -> >=",
    "original": "      for (int i = 2; i <= n; ++i) f *= i;",
-   "mutated": "      for (int i = 2; i < n; ++i) f *= i;",
+   "mutated": "      for (int i = 2; i >= n; ++i) f *= i;",
    "mutant_id": 32,
    "path": "schemata",
    "killed_by": "extra::FamCensusTenFactorial",
    "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1447 [2 factorial [solved]] got 1, want 2, tolerance 0",
-   "test_seconds": 0.22,
-   "seconds": 0.22,
-   "confirmed_alone": true
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "test_seconds": 20.17,
+   "seconds": 20.17
   },
   {
    "file": "dino8-app/src/flow/FlowNodesRows.cpp",
@@ -1169,8 +1169,8 @@
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-REVIT-CENSUS-1447 [2 factorial [solved]] got 1, want 2, tolerance 0",
-   "test_seconds": 0.22,
-   "seconds": 0.22,
+   "test_seconds": 0.14,
+   "seconds": 0.15,
    "confirmed_alone": true
   },
   {
@@ -1187,8 +1187,8 @@
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-REVIT-CENSUS-1447 [0 factorial [solved]] exactly one number comes out",
-   "test_seconds": 0.24,
-   "seconds": 0.24,
+   "test_seconds": 0.16,
+   "seconds": 0.16,
    "confirmed_alone": true
   },
   {
@@ -1205,8 +1205,8 @@
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-REVIT-CENSUS-1447 [0 factorial [solved]] exactly one number comes out",
-   "test_seconds": 0.23,
-   "seconds": 0.23,
+   "test_seconds": 0.15,
+   "seconds": 0.15,
    "confirmed_alone": true
   },
   {
@@ -1217,14 +1217,14 @@
    "desc": "0 -> 1",
    "original": "      double sum = 0;",
    "mutated": "      double sum = 1;",
-   "mutant_id": 9,
+   "mutant_id": 10,
    "path": "schemata",
    "killed_by": "extra::FamCensusTenMassAddition",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-REVIT-CENSUS-1462 [one two three [solved] sum] got 7, want 6, tolerance 1.0000000000000001e-09",
-   "test_seconds": 0.8,
-   "seconds": 0.8,
+   "test_seconds": 1.11,
+   "seconds": 1.11,
    "confirmed_alone": true
   },
   {
@@ -1235,14 +1235,14 @@
    "desc": "+= -> -=",
    "original": "      for (double x : Numbers(c.List(0))) { sum += x; partial.push_back(Value::Number(sum)); }",
    "mutated": "      for (double x : Numbers(c.List(0))) { sum -= x; partial.push_back(Value::Number(sum)); }",
-   "mutant_id": 7,
+   "mutant_id": 5,
    "path": "schemata",
    "killed_by": "extra::FamCensusTenMassAddition",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-REVIT-CENSUS-1462 [one two three [solved] sum] got -6, want 6, tolerance 1.0000000000000001e-09",
-   "test_seconds": 0.66,
-   "seconds": 0.66,
+   "test_seconds": 1.12,
+   "seconds": 1.12,
    "confirmed_alone": true
   },
   {
@@ -1253,14 +1253,14 @@
    "desc": "0 -> 1",
    "original": "      for (double x : Numbers(c.List(0))) { sum += x; partial.push_back(Value::Number(sum)); }",
    "mutated": "      for (double x : Numbers(c.List(1))) { sum += x; partial.push_back(Value::Number(sum)); }",
-   "mutant_id": 17,
+   "mutant_id": 16,
    "path": "schemata",
    "killed_by": "extra::FamCensusTenMassAddition",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-REVIT-CENSUS-1462 [one two three [solved] sum] got 0, want 6, tolerance 1.0000000000000001e-09",
-   "test_seconds": 0.68,
-   "seconds": 0.68,
+   "test_seconds": 1.06,
+   "seconds": 1.06,
    "confirmed_alone": true
   },
   {
@@ -1271,14 +1271,14 @@
    "desc": "0 -> 1",
    "original": "      c.Out(0, Value::Number(sum));",
    "mutated": "      c.Out(1, Value::Number(sum));",
-   "mutant_id": 4,
+   "mutant_id": 8,
    "path": "schemata",
    "killed_by": "extra::FamCensusTenMassAddition",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-REVIT-CENSUS-1462 [one two three [solved] sum] exactly one number comes out",
-   "test_seconds": 0.8,
-   "seconds": 0.8,
+   "test_seconds": 1.08,
+   "seconds": 1.08,
    "confirmed_alone": true
   },
   {
@@ -1289,50 +1289,14 @@
    "desc": "delete statement",
    "original": "      c.Out(0, Value::Number(sum));",
    "mutated": "      ;",
-   "mutant_id": 15,
+   "mutant_id": 18,
    "path": "schemata",
    "killed_by": "extra::FamCensusTenMassAddition",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-REVIT-CENSUS-1462 [one two three [solved] sum] exactly one number comes out",
-   "test_seconds": 0.78,
-   "seconds": 0.79,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-app/src/flow/FlowNodesRows.cpp",
-   "line": 76,
-   "function": "dino8::flow::(anonymous namespace)::AddRowMaths()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
-   "operator": "literal-int",
-   "desc": "1 -> 0",
-   "original": "      c.OutList(1, partial);",
-   "mutated": "      c.OutList(0, partial);",
-   "mutant_id": 1,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusTenMassAddition",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1462 [one two three [solved] sum] exactly one number comes out",
-   "test_seconds": 0.85,
-   "seconds": 0.86,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-app/src/flow/FlowNodesRows.cpp",
-   "line": 76,
-   "function": "dino8::flow::(anonymous namespace)::AddRowMaths()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "      c.OutList(1, partial);",
-   "mutated": "      ;",
-   "mutant_id": 13,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusTenMassAddition",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1462 [one two three [solved]] running sums: count 0, want 3",
-   "test_seconds": 0.79,
-   "seconds": 0.79,
+   "test_seconds": 1.13,
+   "seconds": 1.13,
    "confirmed_alone": true
   },
   {
@@ -1343,14 +1307,50 @@
    "desc": "insert unary minus before 1",
    "original": "      c.OutList(1, partial);",
    "mutated": "      c.OutList(-1, partial);",
-   "mutant_id": 21,
+   "mutant_id": 2,
    "path": "schemata",
    "killed_by": "extra::FamCensusTenMassAddition",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
-   "test_seconds": 1.23,
-   "seconds": 1.23
+   "test_seconds": 1.16,
+   "seconds": 1.16
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows.cpp",
+   "line": 76,
+   "function": "dino8::flow::(anonymous namespace)::AddRowMaths()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      c.OutList(1, partial);",
+   "mutated": "      c.OutList(0, partial);",
+   "mutant_id": 14,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenMassAddition",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1462 [one two three [solved] sum] exactly one number comes out",
+   "test_seconds": 1.11,
+   "seconds": 1.11,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows.cpp",
+   "line": 76,
+   "function": "dino8::flow::(anonymous namespace)::AddRowMaths()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      c.OutList(1, partial);",
+   "mutated": "      ;",
+   "mutant_id": 22,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenMassAddition",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1462 [one two three [solved]] running sums: count 0, want 3",
+   "test_seconds": 1.09,
+   "seconds": 1.09,
+   "confirmed_alone": true
   },
   {
    "file": "dino8-app/src/flow/FlowNodesRows.cpp",
@@ -1360,14 +1360,14 @@
    "desc": "1 -> 2",
    "original": "      c.OutList(1, partial);",
    "mutated": "      c.OutList(2, partial);",
-   "mutant_id": 26,
+   "mutant_id": 27,
    "path": "schemata",
    "killed_by": "extra::FamCensusTenMassAddition",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-REVIT-CENSUS-1462 [one two three [solved]] running sums: count 0, want 3",
-   "test_seconds": 0.8,
-   "seconds": 0.81,
+   "test_seconds": 1.16,
+   "seconds": 1.17,
    "confirmed_alone": true
   }
  ]

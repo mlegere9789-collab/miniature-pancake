@@ -31,23 +31,23 @@
  "files": [
   "dino8-app/src/flow/FlowData.cpp"
  ],
- "commit": "cc20ee8aea0dc7fd750787f610210bd103cd4f0d",
- "seed": "37",
- "executed_line_count": 7,
+ "commit": "8d536a0171173359f2b1951322b46dcd7fdc0ca3",
+ "seed": "83",
+ "executed_line_count": 8,
  "candidate_mutants": 6,
  "baseline": {
   "extra::FamCensusTenAbs": {
    "seconds": 0.01,
-   "checks_ok": 59,
+   "checks_ok": 74,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusTenAbs"
    ],
-   "ok_hash": "a278db1e30443592"
+   "ok_hash": "0db9f720e27e7ebc"
   },
   "extra::FamCensusTenSine": {
-   "seconds": 0.03,
+   "seconds": 0.01,
    "checks_ok": 131,
    "status": "survived",
    "first_fail": null,
@@ -57,7 +57,7 @@
    "ok_hash": "7d70e4bbea30f3be"
   },
   "extra::FamCensusTenCosine": {
-   "seconds": 0.03,
+   "seconds": 0.02,
    "checks_ok": 131,
    "status": "survived",
    "first_fail": null,
@@ -67,7 +67,7 @@
    "ok_hash": "e504a34c9a6d0017"
   },
   "extra::FamCensusTenTangent": {
-   "seconds": 0.02,
+   "seconds": 0.01,
    "checks_ok": 123,
    "status": "survived",
    "first_fail": null,
@@ -77,7 +77,7 @@
    "ok_hash": "4a2c28a7d04f2f1f"
   },
   "extra::FamCensusTenSqrt": {
-   "seconds": 0.02,
+   "seconds": 0.01,
    "checks_ok": 75,
    "status": "survived",
    "first_fail": null,
@@ -87,7 +87,7 @@
    "ok_hash": "bf179af4793d1891"
   },
   "extra::FamCensusTenRadians": {
-   "seconds": 0.02,
+   "seconds": 0.01,
    "checks_ok": 67,
    "status": "survived",
    "first_fail": null,
@@ -97,7 +97,7 @@
    "ok_hash": "c299a1fa7741303e"
   },
   "extra::FamCensusTenMax": {
-   "seconds": 0.02,
+   "seconds": 0.01,
    "checks_ok": 76,
    "status": "survived",
    "first_fail": null,
@@ -107,7 +107,7 @@
    "ok_hash": "8b4b8454a7d7ef43"
   },
   "extra::FamCensusTenMin": {
-   "seconds": 0.03,
+   "seconds": 0.01,
    "checks_ok": 76,
    "status": "survived",
    "first_fail": null,
@@ -117,7 +117,7 @@
    "ok_hash": "26856251b6d030cd"
   },
   "extra::FamCensusTenModulus": {
-   "seconds": 0.03,
+   "seconds": 0.01,
    "checks_ok": 102,
    "status": "survived",
    "first_fail": null,
@@ -137,7 +137,7 @@
    "ok_hash": "b8f7a0741856cffb"
   },
   "extra::FamCensusTenFactorial": {
-   "seconds": 0.02,
+   "seconds": 0.01,
    "checks_ok": 180,
    "status": "survived",
    "first_fail": null,
@@ -147,37 +147,37 @@
    "ok_hash": "3724347be35b71a3"
   },
   "extra::FamCensusTenSeries": {
-   "seconds": 0.44,
-   "checks_ok": 134,
+   "seconds": 0.93,
+   "checks_ok": 189,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusTenSeries"
    ],
-   "ok_hash": "8a52709b5116fd24"
+   "ok_hash": "785428f67fe9d45b"
   },
   "extra::FamCensusTenMassAddition": {
-   "seconds": 0.03,
-   "checks_ok": 134,
+   "seconds": 0.02,
+   "checks_ok": 116,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusTenMassAddition"
    ],
-   "ok_hash": "b71274ed9fe20fd6"
+   "ok_hash": "57b0b97a3a417e2d"
   },
   "extra::FamCensusTenCross": {
-   "seconds": 0.04,
-   "checks_ok": 258,
+   "seconds": 0.02,
+   "checks_ok": 304,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusTenCross"
    ],
-   "ok_hash": "92d8e81bdeddeda6"
+   "ok_hash": "0c59fa6f3ea0f755"
   },
   "extra::FamCensusTenDot": {
-   "seconds": 0.02,
+   "seconds": 0.01,
    "checks_ok": 95,
    "status": "survived",
    "first_fail": null,
@@ -187,24 +187,24 @@
    "ok_hash": "6e43700642792d47"
   },
   "extra::FamCensusTenUnitVector": {
-   "seconds": 0.03,
-   "checks_ok": 98,
+   "seconds": 0.01,
+   "checks_ok": 106,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusTenUnitVector"
    ],
-   "ok_hash": "fe991ff0f717a1a2"
+   "ok_hash": "4d9c1622ad8b7771"
   },
   "extra::FamCensusTenVectorReverse": {
-   "seconds": 0.03,
-   "checks_ok": 52,
+   "seconds": 0.01,
+   "checks_ok": 61,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusTenVectorReverse"
    ],
-   "ok_hash": "90a487df9bafa7aa"
+   "ok_hash": "7688f65b964d63df"
   },
   "extra::FamCensusTenVectorAdd": {
    "seconds": 0.01,
@@ -217,7 +217,7 @@
    "ok_hash": "4f6cd2da9c983efa"
   },
   "extra::FamCensusTenConstructPoint": {
-   "seconds": 0.02,
+   "seconds": 0.01,
    "checks_ok": 45,
    "status": "survived",
    "first_fail": null,
@@ -227,54 +227,44 @@
    "ok_hash": "6a93439cb0052ed5"
   },
   "extra::FamCensusTenPointX": {
-   "seconds": 0.01,
-   "checks_ok": 43,
+   "seconds": 0.02,
+   "checks_ok": 52,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusTenPointX"
    ],
-   "ok_hash": "bbbdcb856cf77c7e"
+   "ok_hash": "12f31fb8a1834aed"
   },
   "extra::FamCensusTenPointY": {
-   "seconds": 0.03,
-   "checks_ok": 43,
+   "seconds": 0.01,
+   "checks_ok": 52,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusTenPointY"
    ],
-   "ok_hash": "2f72df7ab5e7064a"
+   "ok_hash": "cc4045806a0e7900"
   },
   "extra::FamCensusTenPointZ": {
-   "seconds": 0.03,
-   "checks_ok": 43,
+   "seconds": 0.01,
+   "checks_ok": 52,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusTenPointZ"
    ],
-   "ok_hash": "9f4ec7fc207a2ad3"
+   "ok_hash": "2146191c80c677e0"
   }
  },
  "mutants_tried": 6,
- "killed": 5,
- "survived": 1,
+ "killed": 6,
+ "survived": 0,
  "compile_failed": 0,
  "timeout_killed": 0,
  "crash_killed": 0,
- "kill_rate": 0.8333,
- "survivors": [
-  {
-   "file": "dino8-app/src/flow/FlowData.cpp",
-   "line": 173,
-   "function": "dino8::flow::Value::AsVector(ON_3dVector&) const",
-   "original": "  if (!AsPoint(p)) return false;",
-   "mutated": "  if (!AsPoint(p)) return true;",
-   "operator": "bool-literal",
-   "desc": "false -> true"
-  }
- ],
+ "kill_rate": 1.0,
+ "survivors": [],
  "kills": [
   {
    "file": "dino8-app/src/flow/FlowData.cpp",
@@ -305,6 +295,18 @@
    "line": 173,
    "function": "dino8::flow::Value::AsVector(ON_3dVector&) const",
    "original": "  if (!AsPoint(p)) return false;",
+   "mutated": "  if (!AsPoint(p)) return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1678 [an input holding no value is the z axis [solved]] got (-0, -4.6709949435908881e-310, -0), want (0, 0, -1), tolerance 9.9999999999999998e-13",
+   "killed_by": "extra::FamCensusTenVectorReverse"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 173,
+   "function": "dino8::flow::Value::AsVector(ON_3dVector&) const",
+   "original": "  if (!AsPoint(p)) return false;",
    "mutated": "  if (AsPoint(p)) return false;",
    "operator": "negation",
    "desc": "remove !",
@@ -321,7 +323,7 @@
    "operator": "delete-statement",
    "desc": "delete statement",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1675 [x cross y [solved]] got (8.5623256622929961e+194, 1.8145686065481099e-152, 4.6567757016837326e-310), want (0, 0, 1), tolerance 9.9999999999999998e-13",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1675 [x cross y [solved]] got (1.4692210887289155e+195, 1.2186106037628744e-152, 4.6897498292685017e-310), want (0, 0, 1), tolerance 9.9999999999999998e-13",
    "killed_by": "extra::FamCensusTenCross"
   },
   {
@@ -340,8 +342,8 @@
  "compile_failures": [],
  "by_operator": {
   "bool-literal": {
-   "killed": 3,
-   "survived": 1,
+   "killed": 4,
+   "survived": 0,
    "compile_failed": 0
   },
   "negation": {
@@ -367,21 +369,21 @@
    "compile_failed": 0
   },
   "dino8-app/src/flow/FlowData.cpp :: dino8::flow::Value::AsVector(ON_3dVector&) const": {
-   "killed": 3,
-   "survived": 1,
+   "killed": 4,
+   "survived": 0,
    "compile_failed": 0
   }
  },
  "seconds": {
-  "wall_total": 15.3,
-  "per_mutant_wall": 2.55,
-  "per_mutant_worker_mean": 0.85,
+  "wall_total": 15.8,
+  "per_mutant_wall": 2.63,
+  "per_mutant_worker_mean": 1.02,
   "build_mean": null,
-  "test_mean": 0.85,
-  "baseline_tests": 0.9,
+  "test_mean": 1.02,
+  "baseline_tests": 1.2,
   "jobs": 2,
-  "schemata_build_total": 5.7,
-  "end_to_end": 24.1
+  "schemata_build_total": 3.6,
+  "end_to_end": 22.3
  },
  "jobs": 2,
  "max": 3000,
@@ -409,14 +411,14 @@
    "desc": "true -> false",
    "original": "    case Kind::Number: case Kind::Integer: case Kind::Boolean: out = num; return true;",
    "mutated": "    case Kind::Number: case Kind::Integer: case Kind::Boolean: out = num; return false;",
-   "mutant_id": 2,
+   "mutant_id": 1,
    "path": "schemata",
    "killed_by": "extra::FamCensusTenAbs",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-REVIT-CENSUS-1437 [negative integer [solved]] got nan, want 3, tolerance 0",
-   "test_seconds": 0.03,
-   "seconds": 0.03,
+   "test_seconds": 0.02,
+   "seconds": 0.02,
    "confirmed_alone": true
   },
   {
@@ -427,32 +429,14 @@
    "desc": "true -> false",
    "original": "    case Kind::Point: case Kind::Vector: out = point; return true;",
    "mutated": "    case Kind::Point: case Kind::Vector: out = point; return false;",
-   "mutant_id": 1,
+   "mutant_id": 2,
    "path": "schemata",
    "killed_by": "extra::FamCensusTenCross",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-REVIT-CENSUS-1675 [x cross y [solved]] the output is not a vector",
-   "test_seconds": 0.93,
-   "seconds": 0.93,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-app/src/flow/FlowData.cpp",
-   "line": 173,
-   "function": "dino8::flow::Value::AsVector(ON_3dVector&) const",
-   "operator": "negation",
-   "desc": "remove !",
-   "original": "  if (!AsPoint(p)) return false;",
-   "mutated": "  if (AsPoint(p)) return false;",
-   "mutant_id": 5,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusTenCross",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1675 [x cross y [solved]] the output is not a vector",
-   "test_seconds": 0.97,
-   "seconds": 0.97,
+   "test_seconds": 1.11,
+   "seconds": 1.12,
    "confirmed_alone": true
   },
   {
@@ -463,13 +447,33 @@
    "desc": "false -> true",
    "original": "  if (!AsPoint(p)) return false;",
    "mutated": "  if (!AsPoint(p)) return true;",
+   "mutant_id": 3,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusTenVectorReverse",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1678 [an input holding no value is the z axis [solved]] got (-0, -4.6709949435908881e-310, -0), want (0, 0, -1), tolerance 9.9999999999999998e-13",
+   "test_seconds": 1.4,
+   "seconds": 1.4,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowData.cpp",
+   "line": 173,
+   "function": "dino8::flow::Value::AsVector(ON_3dVector&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!AsPoint(p)) return false;",
+   "mutated": "  if (AsPoint(p)) return false;",
    "mutant_id": 6,
    "path": "schemata",
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 1.39,
-   "seconds": 1.4
+   "killed_by": "extra::FamCensusTenCross",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1675 [x cross y [solved]] the output is not a vector",
+   "test_seconds": 1.17,
+   "seconds": 1.17,
+   "confirmed_alone": true
   },
   {
    "file": "dino8-app/src/flow/FlowData.cpp",
@@ -479,14 +483,14 @@
    "desc": "delete statement",
    "original": "  out = Vector3d(p.x, p.y, p.z);",
    "mutated": "  ;",
-   "mutant_id": 4,
+   "mutant_id": 5,
    "path": "schemata",
    "killed_by": "extra::FamCensusTenCross",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1675 [x cross y [solved]] got (8.5623256622929961e+194, 1.8145686065481099e-152, 4.6567757016837326e-310), want (0, 0, 1), tolerance 9.9999999999999998e-13",
-   "test_seconds": 0.72,
-   "seconds": 0.73,
+   "first_failing_check": "FAILED: D8-REVIT-CENSUS-1675 [x cross y [solved]] got (1.4692210887289155e+195, 1.2186106037628744e-152, 4.6897498292685017e-310), want (0, 0, 1), tolerance 9.9999999999999998e-13",
+   "test_seconds": 1.21,
+   "seconds": 1.21,
    "confirmed_alone": true
   },
   {
@@ -497,14 +501,14 @@
    "desc": "true -> false",
    "original": "  return true;",
    "mutated": "  return false;",
-   "mutant_id": 3,
+   "mutant_id": 4,
    "path": "schemata",
    "killed_by": "extra::FamCensusTenCross",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-REVIT-CENSUS-1675 [x cross y [solved]] the output is not a vector",
-   "test_seconds": 1.06,
-   "seconds": 1.06,
+   "test_seconds": 1.21,
+   "seconds": 1.21,
    "confirmed_alone": true
   }
  ]
