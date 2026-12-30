@@ -215,7 +215,7 @@
     "text": "in the marked variant of the evaluator a call with bad arguments becomes $(name,??) with the name as typed, an unknown function $(name)?? and a nameless call $?"
    }
   ],
-  "rest": "the status line's own error marker format, counting of non-ASCII characters and the vendor program's results",
+  "rest": "the status line's own error marker format, the cut of over-long marked output, counting of non-ASCII characters and the vendor program's results",
   "notes": "P2 census36 2026-12-30: test extra::FamCensusThirtySixDieselStrlen in dino8-kernel/tests/extra/fam_censusthirtysix_tests.cpp, script tables from tools/xo/family_harness/gen_censusthirtysix.py (oracle: that generator alone, closed-form mathematics and plain definitions); clauses c1, c2 all asserted; narrowed as in the statement, remainder in open row D8-AUTOCAD-SPLITB-9007"
  },
  {

@@ -1,5 +1,5 @@
 {
- "note": "Survivors of the mutgate2 runs at the branch tip 30599f517 (seeds 3631 lists, 3632 diesel, 3633 apiget, 3634 apiput). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or undefined behaviour (a read past the end) that was killed in a sanitizer run (AddressSanitizer plus undefined-behaviour and return checks, abort = kill; tools/xo/family_harness/asan_mutants_censusthirtysix.py). Nothing is excluded from the gated ranges.",
+ "note": "Survivors of the mutgate2 runs at the branch tip 8040a98c8 (seeds 3651, 3652, 3653, 3654). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or undefined behaviour (a read past the end) that was killed in a sanitizer run (AddressSanitizer plus undefined-behaviour and return checks, abort = kill; tools/xo/family_harness/asan_mutants_censusthirtysix.py). Nothing is excluded from the gated ranges.",
  "gate_groups": {
   "lists": {
    "tried": 58,
@@ -7,23 +7,26 @@
    "survived": 2,
    "compile_failed": 9,
    "kill_rate": 0.9592,
-   "seed": "3631"
+   "seed": "3651",
+   "commit": "8040a98c8d95eff9e786245cdcbe4f3477ce44f7"
   },
   "diesel": {
-   "tried": 288,
-   "killed": 253,
-   "survived": 21,
+   "tried": 299,
+   "killed": 259,
+   "survived": 26,
    "compile_failed": 14,
-   "kill_rate": 0.9234,
-   "seed": "3632"
+   "kill_rate": 0.9088,
+   "seed": "3652",
+   "commit": "8040a98c8d95eff9e786245cdcbe4f3477ce44f7"
   },
   "apiget": {
-   "tried": 461,
-   "killed": 436,
-   "survived": 13,
+   "tried": 476,
+   "killed": 450,
+   "survived": 14,
    "compile_failed": 12,
-   "kill_rate": 0.971,
-   "seed": "3633"
+   "kill_rate": 0.9698,
+   "seed": "3653",
+   "commit": "8040a98c8d95eff9e786245cdcbe4f3477ce44f7"
   },
   "apiput": {
    "tried": 739,
@@ -31,10 +34,21 @@
    "survived": 14,
    "compile_failed": 36,
    "kill_rate": 0.9801,
-   "seed": "3634"
+   "seed": "3654",
+   "commit": "8040a98c8d95eff9e786245cdcbe4f3477ce44f7"
   }
  },
  "sanitizer_runs": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 382,
+   "original": "  while (b > a && std::isspace(static_cast<unsigned char>(s[b - 1]))) --b;",
+   "mutated": "  while (b >= a && std::isspace(static_cast<unsigned char>(s[b - 1]))) --b;",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "status": "killed (sanitizer or library assertion abort)",
+   "abort": "==29313==ERROR: AddressSanitizer: heap-use-after-free on address 0x50b000121f18 at pc 0x5630376ff9bd bp 0x7fffb2943450 sp 0x7fffb2943440"
+  },
   {
    "file": "dino8-app/src/script/Lisp.cpp",
    "line": 832,
@@ -44,16 +58,6 @@
    "desc": "0 -> 1",
    "status": "killed (sanitizer or library assertion abort)",
    "abort": "ok/usr/include/c++/13/bits/stl_vector.h:1147: std::vector<_Tp, _Alloc>::const_reference std::vector<_Tp, _Alloc>::operator[](size_type) const [with _Tp = dino8::lisp::Value; _Alloc = std::allocator<dino8::lisp::Value>; const_reference = const dino8::lisp::Value&; size_type = long unsigned int]: Asse"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
-   "line": 382,
-   "original": "  while (b > a && std::isspace(static_cast<unsigned char>(s[b - 1]))) --b;",
-   "mutated": "  while (b >= a && std::isspace(static_cast<unsigned char>(s[b - 1]))) --b;",
-   "operator": "relational",
-   "desc": "> -> >=",
-   "status": "killed (sanitizer or library assertion abort)",
-   "abort": "==10157==ERROR: AddressSanitizer: heap-use-after-free on address 0x50b0000bd868 at pc 0x56408b7339bd bp 0x7ffe1ebfa270 sp 0x7ffe1ebfa260"
   }
  ],
  "survivors": [
@@ -100,6 +104,22 @@
   {
    "gate": "diesel",
    "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 394,
+   "desc": "< -> <=",
+   "label": "outside the claim",
+   "reason": "the written form of whole numbers of magnitude 1e15 and above is not claimed (the fix row states whole numbers below 1e15 only; remainder row names it); the mutant changes the result only at exactly 1e15"
+  },
+  {
+   "gate": "diesel",
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 394,
+   "desc": "1e15 -> 2000000000000000.0",
+   "label": "outside the claim",
+   "reason": "the written form of whole numbers of magnitude 1e15 and above is not claimed (the fix row states whole numbers below 1e15 only; remainder row names it); the mutant changes the result only between 1e15 and 2e15"
+  },
+  {
+   "gate": "diesel",
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
    "line": 413,
    "desc": "< -> <=",
    "label": "equivalent",
@@ -141,31 +161,7 @@
    "gate": "diesel",
    "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
    "line": 436,
-   "desc": "1 -> 2",
-   "label": "equivalent",
-   "reason": "the branch for a dollar followed by a bracket does exactly what the generic bracket line 437 plus the final append do for the same two characters; every guard mutant only disables that duplicate branch or reads at most the terminating character"
-  },
-  {
-   "gate": "diesel",
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
-   "line": 436,
    "desc": "+ -> -",
-   "label": "equivalent",
-   "reason": "the branch for a dollar followed by a bracket does exactly what the generic bracket line 437 plus the final append do for the same two characters; every guard mutant only disables that duplicate branch or reads at most the terminating character"
-  },
-  {
-   "gate": "diesel",
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
-   "line": 436,
-   "desc": "< -> <=",
-   "label": "equivalent",
-   "reason": "the branch for a dollar followed by a bracket does exactly what the generic bracket line 437 plus the final append do for the same two characters; every guard mutant only disables that duplicate branch or reads at most the terminating character"
-  },
-  {
-   "gate": "diesel",
-   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
-   "line": 436,
-   "desc": "< -> >",
    "label": "equivalent",
    "reason": "the branch for a dollar followed by a bracket does exactly what the generic bracket line 437 plus the final append do for the same two characters; every guard mutant only disables that duplicate branch or reads at most the terminating character"
   },
@@ -181,7 +177,31 @@
    "gate": "diesel",
    "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
    "line": 436,
+   "desc": "1 -> 2",
+   "label": "equivalent",
+   "reason": "the branch for a dollar followed by a bracket does exactly what the generic bracket line 437 plus the final append do for the same two characters; every guard mutant only disables that duplicate branch or reads at most the terminating character"
+  },
+  {
+   "gate": "diesel",
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 436,
    "desc": "insert unary minus before 1",
+   "label": "equivalent",
+   "reason": "the branch for a dollar followed by a bracket does exactly what the generic bracket line 437 plus the final append do for the same two characters; every guard mutant only disables that duplicate branch or reads at most the terminating character"
+  },
+  {
+   "gate": "diesel",
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 436,
+   "desc": "< -> >",
+   "label": "equivalent",
+   "reason": "the branch for a dollar followed by a bracket does exactly what the generic bracket line 437 plus the final append do for the same two characters; every guard mutant only disables that duplicate branch or reads at most the terminating character"
+  },
+  {
+   "gate": "diesel",
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 436,
+   "desc": "< -> <=",
    "label": "equivalent",
    "reason": "the branch for a dollar followed by a bracket does exactly what the generic bracket line 437 plus the final append do for the same two characters; every guard mutant only disables that duplicate branch or reads at most the terminating character"
   },
@@ -205,7 +225,7 @@
    "gate": "diesel",
    "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
    "line": 456,
-   "desc": "false -> true",
+   "desc": ">= -> >",
    "label": "equivalent",
    "reason": "the index guard is never reached (every caller passes k <= the argument count) and every caller calls Bad(), which sets ok to false"
   },
@@ -213,7 +233,7 @@
    "gate": "diesel",
    "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
    "line": 456,
-   "desc": ">= -> >",
+   "desc": "false -> true",
    "label": "equivalent",
    "reason": "the index guard is never reached (every caller passes k <= the argument count) and every caller calls Bad(), which sets ok to false"
   },
@@ -240,6 +260,38 @@
    "desc": "0 -> 1",
    "label": "equivalent",
    "reason": "d is written by Num before any read"
+  },
+  {
+   "gate": "diesel",
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 561,
+   "desc": "2048 -> 2047",
+   "label": "outside the claim",
+   "reason": "default of the output-length cut of the marked evaluator (an implementation limit); no row claims the cut, the remainder row of the strlen row names it"
+  },
+  {
+   "gate": "diesel",
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 561,
+   "desc": "insert unary minus before 2048",
+   "label": "outside the claim",
+   "reason": "default of the output-length cut of the marked evaluator (an implementation limit); no row claims the cut, the remainder row of the strlen row names it"
+  },
+  {
+   "gate": "diesel",
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 561,
+   "desc": "2048 -> 2049",
+   "label": "outside the claim",
+   "reason": "default of the output-length cut of the marked evaluator (an implementation limit); no row claims the cut, the remainder row of the strlen row names it"
+  },
+  {
+   "gate": "apiget",
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 135,
+   "desc": "0 -> 1",
+   "label": "outside the claim",
+   "reason": "default fuzz of Equal: it is read only when both values are numbers, which no automation-object row claims (the identity claims use object values)"
   },
   {
    "gate": "apiget",
@@ -309,7 +361,7 @@
    "gate": "apiget",
    "file": "dino8-app/src/script/Lisp.cpp",
    "line": 706,
-   "desc": "1 -> 2",
+   "desc": "1 -> 0",
    "label": "equivalent",
    "reason": "a polyline always has at least three vertices (creation and replacing refuse fewer), so the vertex-count guard is true either way"
   },
@@ -317,7 +369,7 @@
    "gate": "apiget",
    "file": "dino8-app/src/script/Lisp.cpp",
    "line": 706,
-   "desc": "1 -> 0",
+   "desc": "1 -> 2",
    "label": "equivalent",
    "reason": "a polyline always has at least three vertices (creation and replacing refuse fewer), so the vertex-count guard is true either way"
   },
@@ -429,7 +481,7 @@
    "gate": "apiput",
    "file": "dino8-app/src/script/Lisp.cpp",
    "line": 908,
-   "desc": "< -> <=",
+   "desc": "2 -> 3",
    "label": "equivalent",
    "reason": "rfind(prefix, 1) == 0 holds exactly when the prefix occurs at 0; the count tests there choose the same word for every count other than 2"
   },
@@ -445,7 +497,7 @@
    "gate": "apiput",
    "file": "dino8-app/src/script/Lisp.cpp",
    "line": 908,
-   "desc": "2 -> 3",
+   "desc": "< -> <=",
    "label": "equivalent",
    "reason": "rfind(prefix, 1) == 0 holds exactly when the prefix occurs at 0; the count tests there choose the same word for every count other than 2"
   },

@@ -4,7 +4,7 @@
  "scope_note": "These credits cover 24 AutoCAD census rows (6 AutoLISP-style list and number functions, 6 DIESEL string functions, 12 automation object kinds of the vla- layer); each row is rewritten into a measurable clause set and pinned by script tables from a Python generator (car/cdr algebra, closed-form geometry, plain definitions of the string functions); none claims equality with the reference application.",
  "claim_map": {
   "file": "Lisp.cpp, cad2d_expr.h",
-  "note": "Claimed code and gate scope. Each group is gated with every mutant the tool generates for the listed lines (--max-per-line 100, --max 3000, above the candidate count, nothing sampled out), at the branch tip 30599f517, one new seed per group. Hand-written data tables of the implementation are not part of the claim: the claim is functions only.",
+  "note": "Claimed code and gate scope. Each group is gated with every mutant the tool generates for the listed lines (--max-per-line 100, --max 3000, above the candidate count, nothing sampled out), at the branch tip (recorded in each gate JSON as commit), one new seed per group. Hand-written data tables of the implementation are not part of the claim: the claim is functions only.",
   "tests_run": "the tests of the rows of each group (see the groups)",
   "groups": [
    {
@@ -25,9 +25,9 @@
    {
     "gate": "parity/qc/w0_p2_census36_gate/diesel.json",
     "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
-    "lines": "379-397,410-448,450-481,499-511,519-533",
-    "what": "the DIESEL helpers Trim, ToNum, NumText, Ev::Eval (from the first statement after the depth guard), ParseCall, Unquote, Arg, Num, Bad, Unknown, Apply, the head of ApplyBody and the branches and/or/xor, eq, eval, fix, getvar, strlen, upper/lower",
-    "excluded": "line 409 (the nesting-depth guard) and the other ApplyBody branches (+ - * /, comparisons, if, substr) are not claimed",
+    "lines": "379-397,410-448,450-481,499-511,519-533,550-556,561-566,571-571",
+    "what": "the DIESEL helpers Trim, ToNum, NumText, Ev::Eval (from the first statement after the depth guard), ParseCall, Unquote, Arg, Num, Bad, Unknown, Apply, the head of ApplyBody and the branches and/or/xor, eq, eval, fix, getvar, strlen, upper/lower, and the two entry functions DieselEval and DieselEvalMarked (the marked flag is set there; the output-length cut at lines 567-570 is not claimed)",
+    "excluded": "line 409 (the nesting-depth guard) and the other ApplyBody branches (+ - * /, comparisons, if, substr) are not claimed; the output-length cut of DieselEvalMarked (567-570) is not claimed (remainder rows)",
     "rows": [
      "D8-AUTOCAD-CENSUS-0684",
      "D8-AUTOCAD-CENSUS-0685",
@@ -40,9 +40,9 @@
    {
     "gate": "parity/qc/w0_p2_census36_gate/apiget.json",
     "file": "dino8-app/src/script/Lisp.cpp",
-    "lines": "62-65,579-600,607-612,640-666,668-731",
-    "what": "Lower, MakeVla, Pt3Value, NeedP3, GroupOf, GroupPt, GroupReal, GroupStr, GroupPts, LoadEnt, ReadOnly, NoProp, Canon and VlaGetProperty",
-    "excluded": "NeedEntId (601-606, used by the curve functions), the class-name tables AcDbName and IAcadName (613-639) and the ObjectName line 667 are not claimed (messages are checked by the words no property and the property name only)",
+    "lines": "62-65,135-138,147-147,579-600,607-612,640-666,668-731",
+    "what": "Lower, MakeVla, Pt3Value, NeedP3, GroupOf, GroupPt, GroupReal, GroupStr, GroupPts, LoadEnt, ReadOnly, NoProp, Canon and VlaGetProperty, and the Equal dispatch (135-138) with its object case (147) that the identity claims of the application, document, model space and object rows rely on",
+    "excluded": "NeedEntId (601-606, used by the curve functions), the class-name tables AcDbName and IAcadName (613-639) and the ObjectName line 667 are not claimed (messages are checked by the words no property and the property name only); the other cases of Equal (numbers, lists, text, files) are not claimed here",
     "rows": [
      "D8-AUTOCAD-CENSUS-0692",
      "D8-AUTOCAD-CENSUS-0694",
@@ -572,7 +572,7 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "coordinates of 12 points, written and read back"
+     "text": "coordinates of 11 points, written and read back"
     },
     {
      "id": "c2",
@@ -626,7 +626,7 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "values of 11 ellipses"
+     "text": "values of 12 ellipses"
     },
     {
      "id": "c2",
@@ -651,7 +651,7 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "degree, count and control points of three splines"
+     "text": "degree, count and control points of 3 splines"
     },
     {
      "id": "c2",
