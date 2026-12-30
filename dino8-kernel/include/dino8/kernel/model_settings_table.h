@@ -209,10 +209,13 @@ inline bool Canonical(const Spec& sp, const std::string& raw, std::string& canon
     case Kind::Whole: {
       const size_t from = (!t.empty() && (t[0] == '+' || t[0] == '-')) ? 1 : 0;
       if (!AllDigits(t, from)) { msg = sp.key + ": expected a whole number"; return false; }
-      size_t z = from;
-      while (z + 1 < t.size() && t[z] == '0') ++z;
-      if (t.size() - z > 9) { msg = sp.key + ": outside the allowed range"; return false; }
-      long v = std::strtol(t.c_str() + z, nullptr, 10);
+      // accumulate the digits; a magnitude above both bounds is refused at once, so the sum cannot overflow
+      const long long lim = static_cast<long long>(std::max(std::fabs(sp.lo), std::fabs(sp.hi)));
+      long long v = 0;
+      for (size_t i = from; i < t.size(); ++i) {
+        v = v * 10 + (t[i] - '0');
+        if (v > lim) { msg = sp.key + ": outside the allowed range"; return false; }
+      }
       if (t[0] == '-') v = -v;
       if (v < sp.lo || v > sp.hi) { msg = sp.key + ": outside the allowed range"; return false; }
       canon = std::to_string(v);
@@ -339,7 +342,6 @@ class Model {
     std::string key, before, after;
   };
   void Reset() {
-    values_.clear();
     for (const Spec& s : Registry()) values_[s.key] = s.def;
     journal_.clear();
     cursor_ = 0;
