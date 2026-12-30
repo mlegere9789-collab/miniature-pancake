@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Apply census16_rows.json (made by gen_census16.py) to the Register: narrowed statement, acceptance (real registered test id, corpus, tolerance
+"""Apply censussixteen_rows.json (made by gen_census16.py) to the Register: narrowed statement, acceptance (real registered test id, corpus, tolerance
 object) and one 'P2 census16' notes line on each parent row, plus one open remainder row D8-REVIT-SPLITB-71nn per narrowed row in
 parity/register/revit/SPLIT.jsonl. Every other line stays byte for byte. Run from the repository root, then parity/tools/normalize_register.py and
 validate_register.py --strict."""
@@ -9,7 +9,7 @@ import os
 import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
-rows = {r["id"]: r for r in json.load(open(os.path.join(ROOT, "tools", "xo", "family_harness", "census16_rows.json"), encoding="utf-8"))}
+rows = {r["id"]: r for r in json.load(open(os.path.join(ROOT, "tools", "xo", "family_harness", "censussixteen_rows.json"), encoding="utf-8"))}
 done = set()
 parents = {}
 for path in sorted(glob.glob(os.path.join(ROOT, "parity", "register", "*", "*.jsonl"))):

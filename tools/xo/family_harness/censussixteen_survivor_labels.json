@@ -1,0 +1,542 @@
+[
+ {
+  "gate": "arch",
+  "file": "dino8-kernel/src/arch_calc.cpp",
+  "line": 50,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "label": "equivalent",
+  "reason": "ProposeStairOptions: with `return {}` the vector `out` is still empty at that point, so the same value is returned; with `total_rise >= 0` a rise of 0 gives n_max = floor(0 + 1e-9) = 0 and the loop body never runs, the same empty list"
+ },
+ {
+  "gate": "arch",
+  "file": "dino8-kernel/src/arch_calc.cpp",
+  "line": 50,
+  "operator": "logical",
+  "mutation": "|| -> &&",
+  "label": "outside the claim",
+  "reason": "the guard on the minimum riser (a minimum riser that is not positive): it is not claimed here (with a minimum of 0 the next line would convert an infinite quotient to an integer, which is undefined), the rows claim a positive minimum riser; the rise guard of the same line is covered by the rise cases"
+ },
+ {
+  "gate": "arch",
+  "file": "dino8-kernel/src/arch_calc.cpp",
+  "line": 50,
+  "operator": "relational",
+  "mutation": "> -> >=",
+  "label": "outside the claim",
+  "reason": "the guard on the minimum riser (a minimum riser that is not positive): it is not claimed here (with a minimum of 0 the next line would convert an infinite quotient to an integer, which is undefined), the rows claim a positive minimum riser; the rise guard of the same line is covered by the rise cases"
+ },
+ {
+  "gate": "arch",
+  "file": "dino8-kernel/src/arch_calc.cpp",
+  "line": 50,
+  "operator": "relational",
+  "mutation": "> -> >=",
+  "label": "outside the claim",
+  "reason": "the guard on the minimum riser (a minimum riser that is not positive): it is not claimed here (with a minimum of 0 the next line would convert an infinite quotient to an integer, which is undefined), the rows claim a positive minimum riser; the rise guard of the same line is covered by the rise cases"
+ },
+ {
+  "gate": "arch",
+  "file": "dino8-kernel/src/arch_calc.cpp",
+  "line": 53,
+  "operator": "literal-int",
+  "mutation": "1 -> 0",
+  "label": "equivalent",
+  "reason": "ProposeStairOptions: counts 0 and -1 give a riser of infinity or of -rise, which the next line rejects (above the maximum, below the minimum), so the list is the same"
+ },
+ {
+  "gate": "arch",
+  "file": "dino8-kernel/src/arch_calc.cpp",
+  "line": 53,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 1",
+  "label": "equivalent",
+  "reason": "ProposeStairOptions: counts 0 and -1 give a riser of infinity or of -rise, which the next line rejects (above the maximum, below the minimum), so the list is the same"
+ },
+ {
+  "gate": "arch",
+  "file": "dino8-kernel/src/arch_calc.cpp",
+  "line": 71,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "label": "equivalent",
+  "reason": "ProposeStairOptions: a reference count of 1 (or of 0 with >=) orders the options by |n - 1| = n - 1 (or by n), which is the plain order by n, so the list is the same"
+ },
+ {
+  "gate": "arch",
+  "file": "dino8-kernel/src/arch_calc.cpp",
+  "line": 71,
+  "operator": "relational",
+  "mutation": "> -> >=",
+  "label": "equivalent",
+  "reason": "ProposeStairOptions: a reference count of 1 (or of 0 with >=) orders the options by |n - 1| = n - 1 (or by n), which is the plain order by n, so the list is the same"
+ },
+ {
+  "gate": "arch",
+  "file": "dino8-kernel/src/arch_calc.cpp",
+  "line": 73,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "equivalent",
+  "reason": "the comparator: this return is only reached when da != db, so da < db and da <= db agree"
+ },
+ {
+  "gate": "arch",
+  "file": "dino8-kernel/src/arch_calc.cpp",
+  "line": 74,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "equivalent",
+  "reason": "the comparator: the offered riser counts are all different, so a.risers < b.risers and a.risers <= b.risers agree on every pair that is compared"
+ },
+ {
+  "gate": "arch",
+  "file": "dino8-kernel/src/arch_calc.cpp",
+  "line": 76,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "equivalent",
+  "reason": "the comparator: the offered riser counts are all different, so a.risers < b.risers and a.risers <= b.risers agree on every pair that is compared"
+ },
+ {
+  "gate": "arch",
+  "file": "dino8-kernel/src/arch_calc.cpp",
+  "line": 137,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "outside the claim",
+  "reason": "a pitch exactly equal to the double nearest 0.5 pi - 1e-12 is a single value that no stated input reaches (the claim is that 90 degrees is refused and 5e-10 and 5e-12 under it are accepted, which the table pins)"
+ },
+ {
+  "gate": "arch",
+  "file": "dino8-kernel/src/arch_calc.cpp",
+  "line": 138,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "label": "equivalent",
+  "reason": "FromRadians: p is the default pitch (valid false, zeros) when `return p` is reached, so `return {}` is the same value"
+ },
+ {
+  "gate": "arch",
+  "file": "dino8-kernel/src/arch_calc.cpp",
+  "line": 149,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "label": "equivalent",
+  "reason": "PitchFromRiseRun: `return {}` and `return RoofPitch{}` are the same default value"
+ },
+ {
+  "gate": "arch",
+  "file": "dino8-kernel/src/arch_calc.cpp",
+  "line": 157,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "label": "equivalent",
+  "reason": "RoofPlaneFromPitch: p is still the default plane at that return, so `return {}` is the same value"
+ },
+ {
+  "gate": "arch",
+  "file": "dino8-kernel/src/arch_calc.cpp",
+  "line": 171,
+  "operator": "literal-int",
+  "mutation": "3 -> 2",
+  "label": "equivalent",
+  "reason": "the array bound in a parameter `double out[3]` is ignored by the language (the parameter is a pointer), so changing it changes no behaviour"
+ },
+ {
+  "gate": "arch",
+  "file": "dino8-kernel/src/arch_calc.cpp",
+  "line": 171,
+  "operator": "literal-int",
+  "mutation": "3 -> 4",
+  "label": "equivalent",
+  "reason": "the array bound in a parameter `double out[3]` is ignored by the language (the parameter is a pointer), so changing it changes no behaviour"
+ },
+ {
+  "gate": "arch",
+  "file": "dino8-kernel/src/arch_calc.cpp",
+  "line": 188,
+  "operator": "arith",
+  "mutation": "+= -> -=",
+  "label": "equivalent",
+  "reason": "PolygonAreaSigned: the sign of the sum only flips the sign of the signed area; the claim uses PolygonArea, the absolute value"
+ },
+ {
+  "gate": "arch",
+  "file": "dino8-kernel/src/arch_calc.cpp",
+  "line": 190,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 0.5",
+  "label": "equivalent",
+  "reason": "PolygonAreaSigned: a minus sign before 0.5 only flips the sign of the signed area; the claim uses PolygonArea, the absolute value"
+ },
+ {
+  "gate": "bim3",
+  "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+  "line": 93,
+  "operator": "literal-int",
+  "mutation": "1 -> 2",
+  "label": "outside the claim",
+  "reason": "tool artifact: the schema form of this loop body statement was not exercised; the same edit made by hand (`? 1 : 0` to `? 0 : 0`) fails 9 checks of FamCensusSixteenCompoundCeiling, and every other value (2, -1, or counting the layers that are not variable) makes a single variable layer give nvar != 1 and the accepting cases fail the same way"
+ },
+ {
+  "gate": "bim3",
+  "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+  "line": 93,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 1",
+  "label": "outside the claim",
+  "reason": "tool artifact: the schema form of this loop body statement was not exercised; the same edit made by hand (`? 1 : 0` to `? 0 : 0`) fails 9 checks of FamCensusSixteenCompoundCeiling, and every other value (2, -1, or counting the layers that are not variable) makes a single variable layer give nvar != 1 and the accepting cases fail the same way"
+ },
+ {
+  "gate": "bim3",
+  "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+  "line": 93,
+  "operator": "literal-int",
+  "mutation": "1 -> 0",
+  "label": "outside the claim",
+  "reason": "tool artifact: the schema form of this loop body statement was not exercised; the same edit made by hand (`? 1 : 0` to `? 0 : 0`) fails 9 checks of FamCensusSixteenCompoundCeiling, and every other value (2, -1, or counting the layers that are not variable) makes a single variable layer give nvar != 1 and the accepting cases fail the same way"
+ },
+ {
+  "gate": "bim3",
+  "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+  "line": 93,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "label": "outside the claim",
+  "reason": "tool artifact: the schema form of this loop body statement was not exercised; the same edit made by hand (`? 1 : 0` to `? 0 : 0`) fails 9 checks of FamCensusSixteenCompoundCeiling, and every other value (2, -1, or counting the layers that are not variable) makes a single variable layer give nvar != 1 and the accepting cases fail the same way"
+ },
+ {
+  "gate": "bim3",
+  "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+  "line": 101,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "outside the claim",
+  "reason": "a thickness of exactly -1e-12 is a single double that the sum of two chosen doubles cannot reach (cases 5e-13 and 5e-12 below zero bracket it)"
+ },
+ {
+  "gate": "bim3",
+  "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+  "line": 184,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "label": "outside the claim",
+  "reason": "values other than `valid` of an invalid roof result (the surface and the drop that are set before the refusal) are not claimed"
+ },
+ {
+  "gate": "bim3",
+  "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+  "line": 205,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "label": "equivalent",
+  "reason": "AnalyseRoof: a three sloped edge roof has exactly one unsloped edge and the loop sets gable_edge to it, so the starting value is overwritten"
+ },
+ {
+  "gate": "bim3",
+  "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+  "line": 206,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "label": "equivalent",
+  "reason": "AnalyseRoof: gable_edge starts at 0, so a loop that starts at 1 still finds an unsloped edge 0 by the starting value"
+ },
+ {
+  "gate": "bim3",
+  "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+  "line": 210,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "label": "outside the claim",
+  "reason": "values other than `valid` of an invalid roof result are not claimed"
+ },
+ {
+  "gate": "bim3",
+  "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+  "line": 217,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "label": "outside the claim",
+  "reason": "values other than `valid` of an invalid roof result are not claimed"
+ },
+ {
+  "gate": "bim3",
+  "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+  "line": 229,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "label": "equivalent",
+  "reason": "PostStations: s is empty at that return, so `return {}` is the same value"
+ },
+ {
+  "gate": "bim3",
+  "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+  "line": 237,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "label": "equivalent",
+  "reason": "BalustersPerBay: `return {}` of an int is 0; and for bay equal to the largest gap the formula gives ceil(0 / w - 1e-12) = 0, the same as the early return"
+ },
+ {
+  "gate": "bim3",
+  "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+  "line": 237,
+  "operator": "relational",
+  "mutation": "<= -> <",
+  "label": "equivalent",
+  "reason": "BalustersPerBay: `return {}` of an int is 0; and for bay equal to the largest gap the formula gives ceil(0 / w - 1e-12) = 0, the same as the early return"
+ },
+ {
+  "gate": "bim3",
+  "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+  "line": 298,
+  "operator": "relational",
+  "mutation": "<= -> <",
+  "label": "equivalent",
+  "reason": "TopRailElevation: at s equal to the first station the loop's first segment gives t = 0 (or the zero length branch) and the same elevation as the early return"
+ },
+ {
+  "gate": "bim3",
+  "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+  "line": 299,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "outside the claim",
+  "reason": "undefined behaviour: the mutant reads one element past the end of the profile vector when the station lies beyond the end; the value test cannot detect it (the memory read lies in the vector's allocation); not run under AddressSanitizer in this lane"
+ },
+ {
+  "gate": "bim3",
+  "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+  "line": 299,
+  "operator": "literal-int",
+  "mutation": "1 -> 0",
+  "label": "outside the claim",
+  "reason": "undefined behaviour: the mutant reads one element past the end of the profile vector when the station lies beyond the end; the value test cannot detect it (the memory read lies in the vector's allocation); not run under AddressSanitizer in this lane"
+ },
+ {
+  "gate": "bim3",
+  "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+  "line": 300,
+  "operator": "relational",
+  "mutation": "<= -> <",
+  "label": "outside the claim",
+  "reason": "needs a station exactly 1e-12 beyond a profile point, a single double that the table does not name; the 1e-12 and 1e-9 tolerances are separated by the case 9e-10 past the landing end"
+ },
+ {
+  "gate": "bim3",
+  "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+  "line": 302,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "outside the claim",
+  "reason": "needs a segment length of exactly 1e-12, a single double; the lengths 1e-10 (case very short first flight) and 0 are pinned"
+ },
+ {
+  "gate": "bim3",
+  "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+  "line": 346,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "label": "equivalent",
+  "reason": "SectorTreadGeometry: t is the default value (zeros) at that return, so `return {}` is the same value"
+ },
+ {
+  "gate": "grid",
+  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+  "line": 15,
+  "operator": "literal-float",
+  "mutation": "1.0 -> 0.0",
+  "label": "equivalent",
+  "reason": "Snap: for q below 1 the result n = ceil(...) is 1 or 0 panels either way (no interior line); the exact-equality case |q - r| = 1e-9 max(1, |q|) is a single double"
+ },
+ {
+  "gate": "grid",
+  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+  "line": 15,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 1.0",
+  "label": "equivalent",
+  "reason": "Snap: for q below 1 the result n = ceil(...) is 1 or 0 panels either way (no interior line); the exact-equality case |q - r| = 1e-9 max(1, |q|) is a single double"
+ },
+ {
+  "gate": "grid",
+  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+  "line": 15,
+  "operator": "relational",
+  "mutation": "<= -> <",
+  "label": "outside the claim",
+  "reason": "needs |q - r| equal to 1e-9 times max(1, q) exactly, a single double"
+ },
+ {
+  "gate": "grid",
+  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+  "line": 34,
+  "operator": "relational",
+  "mutation": "> -> >=",
+  "label": "equivalent",
+  "reason": "CurtainGridLines: for a spacing of exactly 0 the quotient length / 0 is infinity, which the second operand refuses anyway, so the refusal is the same"
+ },
+ {
+  "gate": "grid",
+  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+  "line": 40,
+  "operator": "relational",
+  "mutation": "> -> >=",
+  "label": "equivalent",
+  "reason": "CurtainGridLines: for a distance of exactly 0 the quotient length / 0 is infinity, which the second operand refuses anyway, so the refusal is the same"
+ },
+ {
+  "gate": "grid",
+  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+  "line": 43,
+  "operator": "arith",
+  "mutation": "- -> +",
+  "label": "equivalent",
+  "reason": "CurtainGridLines: the integer range of the loop is a superset of the needed k (k0 - 1 and kmax + 1 give positions outside (0, length)); changing these by one or the sign of the added term only widens or narrows the part that is outside (0, length) and filtered out by the next line"
+ },
+ {
+  "gate": "grid",
+  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+  "line": 43,
+  "operator": "literal-int",
+  "mutation": "1 -> 2",
+  "label": "equivalent",
+  "reason": "CurtainGridLines: the integer range of the loop is a superset of the needed k (k0 - 1 and kmax + 1 give positions outside (0, length)); changing these by one or the sign of the added term only widens or narrows the part that is outside (0, length) and filtered out by the next line"
+ },
+ {
+  "gate": "grid",
+  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+  "line": 43,
+  "operator": "literal-int",
+  "mutation": "1 -> 0",
+  "label": "equivalent",
+  "reason": "CurtainGridLines: the integer range of the loop is a superset of the needed k (k0 - 1 and kmax + 1 give positions outside (0, length)); changing these by one or the sign of the added term only widens or narrows the part that is outside (0, length) and filtered out by the next line"
+ },
+ {
+  "gate": "grid",
+  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+  "line": 43,
+  "operator": "literal-int",
+  "mutation": "1 -> 2",
+  "label": "equivalent",
+  "reason": "CurtainGridLines: the integer range of the loop is a superset of the needed k (k0 - 1 and kmax + 1 give positions outside (0, length)); changing these by one or the sign of the added term only widens or narrows the part that is outside (0, length) and filtered out by the next line"
+ },
+ {
+  "gate": "grid",
+  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+  "line": 43,
+  "operator": "literal-int",
+  "mutation": "1 -> 0",
+  "label": "equivalent",
+  "reason": "CurtainGridLines: the integer range of the loop is a superset of the needed k (k0 - 1 and kmax + 1 give positions outside (0, length)); changing these by one or the sign of the added term only widens or narrows the part that is outside (0, length) and filtered out by the next line"
+ },
+ {
+  "gate": "grid",
+  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+  "line": 44,
+  "operator": "relational",
+  "mutation": "<= -> <",
+  "label": "equivalent",
+  "reason": "CurtainGridLines: the last iteration k = kmax = floor((length - ref) / d) + 1 lies beyond the length and is filtered out by the position test"
+ },
+ {
+  "gate": "grid",
+  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+  "line": 44,
+  "operator": "loop-bound",
+  "mutation": "loop bound: last iteration dropped (i + 1 <= n)",
+  "label": "equivalent",
+  "reason": "CurtainGridLines: the last iteration k = kmax = floor((length - ref) / d) + 1 lies beyond the length and is filtered out by the position test"
+ },
+ {
+  "gate": "minspace",
+  "file": "dino8-kernel/include/dino8/kernel/sq28_bim_modify.h",
+  "line": 242,
+  "operator": "relational",
+  "mutation": "> -> >=",
+  "label": "equivalent",
+  "reason": "CurtainGridMinSpacing: a spacing of exactly 0 gives an infinite quotient, which CurtainGridLines then refuses as well"
+ },
+ {
+  "gate": "minspace",
+  "file": "dino8-kernel/include/dino8/kernel/sq28_bim_modify.h",
+  "line": 249,
+  "operator": "literal-float",
+  "mutation": "1.0 -> 0.0",
+  "label": "equivalent",
+  "reason": "CurtainGridMinSpacing: the snap tolerance is only meaningful for q above 1; for q at most 1 the panel count is 1 whether or not q is snapped (n = max(1, floor(q)))"
+ },
+ {
+  "gate": "minspace",
+  "file": "dino8-kernel/include/dino8/kernel/sq28_bim_modify.h",
+  "line": 249,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 1.0",
+  "label": "equivalent",
+  "reason": "CurtainGridMinSpacing: the snap tolerance is only meaningful for q above 1; for q at most 1 the panel count is 1 whether or not q is snapped (n = max(1, floor(q)))"
+ },
+ {
+  "gate": "minspace",
+  "file": "dino8-kernel/include/dino8/kernel/sq28_bim_modify.h",
+  "line": 249,
+  "operator": "literal-float",
+  "mutation": "1.0 -> 2.0",
+  "label": "equivalent",
+  "reason": "CurtainGridMinSpacing: the snap tolerance is only meaningful for q above 1; for q at most 1 the panel count is 1 whether or not q is snapped (n = max(1, floor(q)))"
+ },
+ {
+  "gate": "minspace",
+  "file": "dino8-kernel/include/dino8/kernel/sq28_bim_modify.h",
+  "line": 249,
+  "operator": "literal-float",
+  "mutation": "1.0 -> 2.0",
+  "label": "equivalent",
+  "reason": "CurtainGridMinSpacing: the snap tolerance is only meaningful for q above 1; for q at most 1 the panel count is 1 whether or not q is snapped (n = max(1, floor(q)))"
+ },
+ {
+  "gate": "minspace",
+  "file": "dino8-kernel/include/dino8/kernel/sq28_bim_modify.h",
+  "line": 249,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 1.0",
+  "label": "equivalent",
+  "reason": "CurtainGridMinSpacing: the snap tolerance is only meaningful for q above 1; for q at most 1 the panel count is 1 whether or not q is snapped (n = max(1, floor(q)))"
+ },
+ {
+  "gate": "minspace",
+  "file": "dino8-kernel/include/dino8/kernel/sq28_bim_modify.h",
+  "line": 249,
+  "operator": "relational",
+  "mutation": "> -> >=",
+  "label": "equivalent",
+  "reason": "CurtainGridMinSpacing: the snap tolerance is only meaningful for q above 1; for q at most 1 the panel count is 1 whether or not q is snapped (n = max(1, floor(q)))"
+ },
+ {
+  "gate": "minspace",
+  "file": "dino8-kernel/include/dino8/kernel/sq28_bim_modify.h",
+  "line": 249,
+  "operator": "relational",
+  "mutation": "<= -> <",
+  "label": "outside the claim",
+  "reason": "needs |q - round(q)| equal to 1e-9 times max(1, q) exactly, a single double"
+ },
+ {
+  "gate": "minspace",
+  "file": "dino8-kernel/include/dino8/kernel/sq28_bim_modify.h",
+  "line": 251,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "equivalent",
+  "reason": "CurtainGridMinSpacing: n < 2 and n <= 1 and n < 1 all give the value 1.0 for n = 1 and for n = 0, the same panel count"
+ },
+ {
+  "gate": "minspace",
+  "file": "dino8-kernel/include/dino8/kernel/sq28_bim_modify.h",
+  "line": 251,
+  "operator": "literal-float",
+  "mutation": "1.0 -> 2.0",
+  "label": "equivalent",
+  "reason": "CurtainGridMinSpacing: n < 2 and n <= 1 and n < 1 all give the value 1.0 for n = 1 and for n = 0, the same panel count"
+ }
+]

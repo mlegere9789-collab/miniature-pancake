@@ -1,0 +1,715 @@
+{
+ "batch_id": "p2-census16",
+ "branch": "w0-p2-census16",
+ "scope_note": "These credits cover 21 Revit and Archicad bim-arch census rows (stair rule verdicts and riser lists, spiral and winder treads, railing posts and balusters, roof overhang and pitch planes, curtain grid lines, a layered ceiling build-up and a zone reduced under low ceilings) whose feature the kernel has as a small headless function, each rewritten into a measurable clause set and pinned by tables from independent Python oracles (closed forms); none claims equality with the reference application output.",
+ "claim_map": {
+  "file": "four files, see the groups",
+  "note": "Claimed code: the kernel functions named in each group, gated with every mutant the tool generates (max per line 12) for the listed lines; no claimed line is excluded; the survivors are labelled in tools/xo/family_harness/censussixteen_survivor_labels.json.",
+  "tests_run": "all 21 tests of the family against every group",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census16_gate/arch.json",
+    "file": "dino8-kernel/src/arch_calc.cpp",
+    "lines": "21-80,133-192,220-250",
+    "what": "CheckStair, ProposeStairOptions, the pitch conversions, RoofPlaneFromPitch, RoofPlaneElevationAt, RoofPlaneNormal, PolygonArea (and the signed area it uses), ClipPolygonHalfPlane, ZoneAreaUnderLowCeilings",
+    "rows": [
+     "D8-REVIT-CENSUS-0080",
+     "D8-ARCHICAD-CENSUS-0132",
+     "D8-ARCHICAD-CENSUS-0130",
+     "D8-ARCHICAD-CENSUS-0129",
+     "D8-ARCHICAD-CENSUS-0131",
+     "D8-REVIT-CENSUS-0083",
+     "D8-ARCHICAD-CENSUS-0096",
+     "D8-ARCHICAD-CENSUS-0123"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census16_gate/bim3.json",
+    "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+    "lines": "90-114,178-221,227-307,344-355",
+    "what": "StackAtPoint, AnalyseRoof, PostStations, BalustersPerBay, BalusterGap, PlanRailing, StairNosingProfile, TopRailElevation, SectorTreadGeometry, StraightRunTreads",
+    "rows": [
+     "D8-REVIT-CENSUS-0083",
+     "D8-REVIT-CENSUS-0084",
+     "D8-REVIT-CENSUS-0111",
+     "D8-REVIT-CENSUS-0112",
+     "D8-ARCHICAD-CENSUS-0136",
+     "D8-REVIT-CENSUS-0092",
+     "D8-ARCHICAD-CENSUS-0138",
+     "D8-ARCHICAD-CENSUS-0137",
+     "D8-REVIT-CENSUS-0064",
+     "D8-REVIT-CENSUS-0073"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census16_gate/grid.json",
+    "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+    "lines": "13-61",
+    "what": "Snap and CurtainGridLines (the three layout rules, the refusals, the lean of the lines and the limit of a million segments)",
+    "rows": [
+     "D8-REVIT-CENSUS-0131",
+     "D8-ARCHICAD-CENSUS-0142",
+     "D8-ARCHICAD-CENSUS-0140",
+     "D8-ARCHICAD-CENSUS-0139"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census16_gate/minspace.json",
+    "file": "dino8-kernel/include/dino8/kernel/sq28_bim_modify.h",
+    "lines": "234-253",
+    "what": "CurtainGridMinSpacing",
+    "rows": [
+     "D8-ARCHICAD-CENSUS-0139"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-REVIT-CENSUS-0080",
+   "tests": [
+    "extra::FamCensusSixteenMinimumTreadDepth"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a tread at, above and just below the default minimum 0.25: exactly 0.25, 0.26, 0.25 less 5e-10 (inside the 1e-9 slack), 0.25 less 2e-9 (outside), 0.2, 0.249, 0.5 (every verdict from the independent rule)"
+    },
+    {
+     "id": "c2",
+     "text": "a different minimum tread (0.3 and 0.2) moves the pass line with it: 0.29 fails and 0.3 passes under 0.3, 0.2 passes under 0.2, 0.19 fails"
+    },
+    {
+     "id": "c3",
+     "text": "the tread verdict is independent of the other rules: a tread that passes beside a too high riser, a too narrow run and a step formula out of range, and a tread that fails beside otherwise passing values"
+    },
+    {
+     "id": "c4",
+     "text": "the step formula edges (the verdict is not claimed for this row but must not move the tread verdict): 2 * riser + tread exactly on the lower and upper slack edge of the band"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census16_gate/arch.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7601"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0132",
+   "tests": [
+    "extra::FamCensusSixteenStairWidth"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "widths around the default minimum 1.0: 1.0, 1.2, 1.0 less 5e-10 (inside the slack), 1.0 less 2e-9 (outside), 0.9, 0.99"
+    },
+    {
+     "id": "c2",
+     "text": "another minimum width (0.8 and 1.2) moves the pass line: 0.79 fails and 0.8 passes under 0.8, 1.19 fails and 1.2 passes under 1.2"
+    },
+    {
+     "id": "c3",
+     "text": "the width verdict is independent of the other rules: a good width beside a too high riser, a short tread and a step formula out of range; a narrow width beside passing values"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census16_gate/arch.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7602"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0130",
+   "tests": [
+    "extra::FamCensusSixteenStairRiserHeight"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "riser heights of the offered options are rise / n: rises 2.8, 3.0, 2.4 and 1.0 with the default range, in the order of the option list (fewest risers first)"
+    },
+    {
+     "id": "c2",
+     "text": "range edges: a rise that needs exactly the maximum riser (n * 0.19), one 5e-10 over the maximum for that count (inside the slack), 2e-9 over (outside, that count dropped), and the minimum edge n * 0.1 and 2e-9 under it"
+    },
+    {
+     "id": "c3",
+     "text": "a total rise that is not positive offers nothing"
+    },
+    {
+     "id": "c4",
+     "text": "the riser check: 0.19 and 0.10 pass, 0.19 plus 5e-10 and 0.10 less 5e-10 pass, 0.19 plus 2e-9 and 0.10 less 2e-9 fail, 0.25 and 0.05 fail, the verdict independent of the tread and width"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census16_gate/arch.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7603"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0129",
+   "tests": [
+    "extra::FamCensusSixteenStairNumberOfRisers"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "riser counts for rises 2.8, 3.0, 2.4, 1.0 and 5.0 under the default range"
+    },
+    {
+     "id": "c2",
+     "text": "the range limits inclusive: rise 1.9 (10 risers at exactly 0.19), 1.9 plus 5e-10 and 2e-9, rise 0.1 and 0.1 less 2e-9 (one riser at the minimum)"
+    },
+    {
+     "id": "c3",
+     "text": "a reference count orders the list by distance from it, ties to the smaller count: reference 15, 17, 1 and 40 for rise 2.8, and a negative or zero reference leaves the plain order"
+    },
+    {
+     "id": "c4",
+     "text": "a count whose tread cannot fit is dropped: a large minimum tread 0.35 drops the high counts (0.35 tread needs a riser of at most 0.155 to keep the formula) and a minimum tread 0.45 leaves none"
+    },
+    {
+     "id": "c5",
+     "text": "a rise that is not positive offers no count; other limits (range 0.15 to 0.2, minimum 0.12) change the list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census16_gate/arch.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7604"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0131",
+   "tests": [
+    "extra::FamCensusSixteenStairTreadDepth"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "formula treads for rises 2.8, 2.4 and 3.0 (centre of the 0.60 to 0.66 band less twice the riser)"
+    },
+    {
+     "id": "c2",
+     "text": "the minimum tread floors the formula tread: minimum 0.3 and 0.33 and 0.35 on rise 2.8"
+    },
+    {
+     "id": "c3",
+     "text": "a preferred tread that fits replaces the formula tread: 0.27 and 0.29 and 0.25 (the minimum) for rise 2.8"
+    },
+    {
+     "id": "c4",
+     "text": "a preferred tread that does not fit is ignored: 0.2 under the minimum, 0.40 over the band for the small risers, 0.249 just under the minimum, and 0.25 less 5e-10 inside the slack"
+    },
+    {
+     "id": "c5",
+     "text": "a preferred tread that sits on a band edge: the lower edge with 2 * riser + tread = 0.60 and the upper edge 0.66 within the slack, and the band edge plus 2e-9 refused for that count"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census16_gate/arch.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7605"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0083",
+   "tests": [
+    "extra::FamCensusSixteenStraightRun"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "tread count of a run of n risers: 0, 1, 2, 10 and 17 risers (0 and negative give none)"
+    },
+    {
+     "id": "c2",
+     "text": "horizontal run lengths (n - 1) * tread of the offered options for rises 2.8, 2.4 and 3.0"
+    },
+    {
+     "id": "c3",
+     "text": "the run follows a preferred tread: 0.27 on rise 2.8 and 0.30 on rise 2.4"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census16_gate/arch.json",
+    "parity/qc/w0_p2_census16_gate/bim3.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7606"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0084",
+   "tests": [
+    "extra::FamCensusSixteenFullStepSpiral"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a full turn: 12, 14, 16 and 18 treads between radii 0.1 and 1.0 with the walking line at 0.55"
+    },
+    {
+     "id": "c2",
+     "text": "other sweeps and radii: 270 degrees with 10 treads, 540 degrees with 24, a radius pair 0.0 to 0.9 and 0.2 to 1.5"
+    },
+    {
+     "id": "c3",
+     "text": "no treads gives all zero values (0 and negative treads)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census16_gate/bim3.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7607"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0111",
+   "tests": [
+    "extra::FamCensusSixteenLShapeWinderRun"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "three, four, five and six winders on a quarter turn between radii 0.0 and 1.0 (walking line 0.5), and between 0.05 and 1.2"
+    },
+    {
+     "id": "c2",
+     "text": "one winder takes the whole quarter turn and no winder gives zero values"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census16_gate/bim3.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7608"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0112",
+   "tests": [
+    "extra::FamCensusSixteenUShapeWinderRun"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "six, seven, eight and nine winders on a half turn between radii 0.0 and 1.0 (walking line 0.5), and between 0.1 and 0.9"
+    },
+    {
+     "id": "c2",
+     "text": "no winder gives zero values and a negative count gives zero values"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census16_gate/bim3.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7609"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0136",
+   "tests": [
+    "extra::FamCensusSixteenRailingInnerPost"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "stations for lengths 1.0, 2.5, 3.0, 4.2 and 10.0 with spacing 1.0 and 1.2"
+    },
+    {
+     "id": "c2",
+     "text": "bay count edges: a length exactly a multiple of the spacing, the spacing larger than the length (one bay), the length 5e-10 over a multiple (still that many bays) and 2e-9 over (one more bay)"
+    },
+    {
+     "id": "c3",
+     "text": "no length or no spacing gives no post (zero and negative values)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census16_gate/bim3.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7610"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0092",
+   "tests": [
+    "extra::FamCensusSixteenBalusterPlacement"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "baluster count and gap for bays 0.5, 0.9, 1.0, 1.2 and 1.5 with a baluster 0.04 wide and a largest gap 0.1"
+    },
+    {
+     "id": "c2",
+     "text": "gap edges: a bay equal to the largest gap needs none, a bay slightly over it needs one, and the bay at which a count adds a baluster (n widths plus (n + 1) gaps)"
+    },
+    {
+     "id": "c3",
+     "text": "a railing on a path: one straight segment, a path with a corner and a three segment path give the length, the bay count, the post and the baluster centres"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census16_gate/bim3.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7611"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0138",
+   "tests": [
+    "extra::FamCensusSixteenRailingAlongStair"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "one flight of 16 risers of 0.175 with tread 0.28, from elevation 0 and from 3.0"
+    },
+    {
+     "id": "c2",
+     "text": "two and three flights joined by landings of 1.0, 0.0 and a negative length"
+    },
+    {
+     "id": "c3",
+     "text": "no flight gives the single start point"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census16_gate/bim3.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7612"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0137",
+   "tests": [
+    "extra::FamCensusSixteenRailingHeight"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "following the host: stations on the first flight, at the end of the first flight, on the landing, on the second flight and beyond the end, with a height 0.9"
+    },
+    {
+     "id": "c2",
+     "text": "not following the host: the height above the start elevation at every station (starting from 0 and from 2.0), heights 0.9 and 1.1"
+    },
+    {
+     "id": "c3",
+     "text": "an empty profile gives the height alone, and heights 0.8 and 1.0 on one flight"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census16_gate/bim3.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7613"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0064",
+   "tests": [
+    "extra::FamCensusSixteenRoofOverhang"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the eave drop and surface area for overhangs 0, 0.3, 0.6 and 1.0 on a hipped roof 6 by 8 with slope 0.5"
+    },
+    {
+     "id": "c2",
+     "text": "gable roofs (ridge along x, ridge along y): the ridge length grows by twice the overhang, the volume does not change"
+    },
+    {
+     "id": "c3",
+     "text": "half hip roofs (three sloped edges, each of the four gable edges): the ridge length grows by one overhang"
+    },
+    {
+     "id": "c4",
+     "text": "refusals: a negative overhang, a footprint with no width or length, and a pattern of sloped edges that is no roof (two adjacent edges, one edge, none)"
+    },
+    {
+     "id": "c5",
+     "text": "a flat roof (slope 0) drops nothing and has the plan area, and a steeper slope scales the drop (0.1 percent steps in the slope change the drop by that step)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census16_gate/bim3.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7614"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0096",
+   "tests": [
+    "extra::FamCensusSixteenPitchedRoof"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "pitch in degrees (0, 15, 30, 45, -20 and 60) on an eave along the x axis, rising to the left, with the elevation at a point 3 m in from the eave and the normal"
+    },
+    {
+     "id": "c2",
+     "text": "pitch in percent (0, 25, 100 and -50) and as rise over run (1 over 2, 3 over 4, -1 over 4) with the same eave"
+    },
+    {
+     "id": "c3",
+     "text": "pitch from two elevations: the eave height and a clicked height 1.2 higher at 2.4 m, one lower, and rising to the right of a slanted eave"
+    },
+    {
+     "id": "c4",
+     "text": "refusals: a pitch of 90 degrees, one of 89.9 degrees accepted, a run of 0 or less, and coincident eave points"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census16_gate/arch.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7615"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0123",
+   "tests": [
+    "extra::FamCensusSixteenZoneReducedArea"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a 4 by 5 rectangle under a ceiling rising along x from 1.0 at the first edge by 0.5 per metre, with one limit 1.5 and a reduction of 0.5, then 1.0 and 0.0, 2.0 and 1.0, 0.9 (none low) and 10 (all low)"
+    },
+    {
+     "id": "c2",
+     "text": "two limits (1.5 with 0.5 and 1.2 with 1.0), the limits given in the opposite order, and a lower limit equal to the upper"
+    },
+    {
+     "id": "c3",
+     "text": "a ceiling that falls in both directions over a triangle and a pentagon, and a flat ceiling below and above the limit"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census16_gate/arch.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7616"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0131",
+   "tests": [
+    "extra::FamCensusSixteenGridLineAllSegments"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "beginning justification: distance 1.0 on length 4.5, distance 1.5 on 4.5 (a line exactly one distance from the far end is not kept), offset 0.3 and 1.2"
+    },
+    {
+     "id": "c2",
+     "text": "end and centre justification: distance 1.0 with offsets 0 and 0.3 from the end, and from the middle of lengths 4.5 and 5.0"
+    },
+    {
+     "id": "c3",
+     "text": "leaning lines: angle 10, -10 and 45 degrees with height 3, and a height of 0"
+    },
+    {
+     "id": "c4",
+     "text": "the lines at the ends are dropped (a line within 1e-9 of an end) and refusals: length 0, negative height, distance 0, angle 90 and -90"
+    },
+    {
+     "id": "c5",
+     "text": "a large length and distance: length 1e4 with distance 1e3"
+    },
+    {
+     "id": "c6",
+     "text": "the limit of a million segments (only the number of interior lines is compared)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census16_gate/grid.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7617"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0142",
+   "tests": [
+    "extra::FamCensusSixteenDivisionFrame"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "largest spacing 1.2 on lengths 1.0, 1.2, 3.0, 3.6 and 6.1"
+    },
+    {
+     "id": "c2",
+     "text": "the quotient snap: 0.6 over 0.2 style quotients (length 0.6 spacing 0.2, 1.8 over 0.6, 3.3 over 1.1) and one clearly above a whole number"
+    },
+    {
+     "id": "c3",
+     "text": "a number of panels: 1, 2, 3 and 8 on length 5.0, and a leaning grid of 4 panels at 20 degrees"
+    },
+    {
+     "id": "c4",
+     "text": "refusals: a spacing of 0 and a negative spacing, a panel count of 0, 2.5 and negative"
+    },
+    {
+     "id": "c5",
+     "text": "large values: a length 1e4 with largest spacing 1e3, a length 1000.0000005 with spacing 1.0 (within the snap tolerance of 1000 panels)"
+    },
+    {
+     "id": "c6",
+     "text": "the documented limit of a million panels (only the number of interior lines is compared): a million panels from a spacing or from a count is accepted, more are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census16_gate/grid.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7618"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0139",
+   "tests": [
+    "extra::FamCensusSixteenMullionSpacing"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "minimum spacing 1.0 on lengths 0.5, 1.0, 2.9, 3.0, 4.7 and 10.0"
+    },
+    {
+     "id": "c2",
+     "text": "the snap of a quotient near a whole number: 0.9 over 0.3, 2.1 over 0.7, 3 minus 5e-10 over 1 and 3 minus 5e-8 over 1"
+    },
+    {
+     "id": "c3",
+     "text": "leaning frames: 15 and -15 degrees on 3 m height"
+    },
+    {
+     "id": "c4",
+     "text": "refusals: spacing 0 and negative, length 0 and negative, angle 90 and -90"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census16_gate/grid.json",
+    "parity/qc/w0_p2_census16_gate/minspace.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7619"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0140",
+   "tests": [
+    "extra::FamCensusSixteenTransomSpacing"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a wall 3.6 high divided into 2, 3 and 4 bands"
+    },
+    {
+     "id": "c2",
+     "text": "a largest band 1.0 on heights 2.0, 2.5, 3.0 and 3.7, and 0.9 over 0.3 style quotients"
+    },
+    {
+     "id": "c3",
+     "text": "a band wider than the wall leaves one band and no frame; a band of 0 is refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census16_gate/grid.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7620"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0073",
+   "tests": [
+    "extra::FamCensusSixteenCompoundCeiling"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "three layers 0.0125, 0.05 and 0.02 with the middle one variable: zero shift and shifts 0.01, -0.02 and 0.2, from the base elevations 2.4 and 0"
+    },
+    {
+     "id": "c2",
+     "text": "the variable layer reaching zero thickness exactly, 5e-13 below and 5e-12 below (refused)"
+    },
+    {
+     "id": "c3",
+     "text": "no variable layer, two variable layers and an empty build-up are refused; a single layer that is variable is accepted"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census16_gate/bim3.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7621"
+   ]
+  }
+ ]
+}
