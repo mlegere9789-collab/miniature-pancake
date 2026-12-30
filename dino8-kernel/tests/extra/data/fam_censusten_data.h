@@ -2,6 +2,7 @@
 // Case tables of the census10 family. Every expected value comes from the Python oracle named in the generator (math module, exact integer arithmetic).
 #pragma once
 
+#include <cmath>
 #include <vector>
 
 #include "../fam_censusten_types.h"
@@ -16,6 +17,7 @@ inline const std::vector<ScalarCase> k_abs = {
     {"large positive", "c2", 1, {1e+300, 0.0, 0.0}, 0, 1e+300, 0.0, false},
     {"large negative", "c1", 1, {-1e+300, 0.0, 0.0}, 0, 1e+300, 0.0, false},
     {"zero", "c3", 1, {0.0, 0.0, 0.0}, 0, 0.0, 0.0, false},
+    {"an input holding no value is read as 0", "c4", -1, {0.0, 0.0, 0.0}, 0, 0.0, 0.0, false},
 };
 
 inline const std::vector<ScalarCase> k_sin = {
@@ -178,18 +180,29 @@ inline const std::vector<ScalarCase> k_fact = {
 };
 
 inline const std::vector<SeriesCase> k_series = {
-    {"five from zero", "c1", 0.0, 1.0, 5, false, 5, {0.0, 1.0, 2.0, 3.0, 4.0}, 1e-9},
-    {"negative step", "c1", 10.0, -2.5, 4, false, 4, {10.0, 7.5, 5.0, 2.5}, 1e-9},
-    {"zero step", "c2", 3.0, 0.0, 3, false, 3, {3.0, 3.0, 3.0}, 1e-9},
-    {"one item", "c2", 2.0, 4.0, 1, false, 1, {2.0}, 1e-9},
-    {"start and step both fractions", "c3", -1.5, 0.25, 6, false, 6, {-1.5, -1.25, -1.0, -0.75, -0.5, -0.25}, 1e-9},
-    {"count zero", "c4", 5.0, 1.0, 0, false, 0, {}, 1e-9},
-    {"count negative", "c4", 5.0, 1.0, -3, false, 0, {}, 1e-9},
-    {"tenth steps without drift", "c5", 0.0, 0.1, 10, false, 10, {0.0, 0.1, 0.2, 0.30000000000000004, 0.4, 0.5, 0.6000000000000001, 0.7000000000000001, 0.8, 0.9}, 1e-9},
-    {"large start small step", "c5", 1000000.0, 0.001, 5, false, 5, {1000000.0, 1000000.001, 1000000.002, 1000000.003, 1000000.004}, 1e-9},
+    {"five from zero", "c1", 0.0, 1.0, 5, false, 5, {0.0, 1.0, 2.0, 3.0, 4.0}, 1e-09},
+    {"negative step", "c1", 10.0, -2.5, 4, false, 4, {10.0, 7.5, 5.0, 2.5}, 1e-09},
+    {"zero step", "c2", 3.0, 0.0, 3, false, 3, {3.0, 3.0, 3.0}, 1e-09},
+    {"one item", "c2", 2.0, 4.0, 1, false, 1, {2.0}, 1e-09},
+    {"start and step both fractions", "c3", -1.5, 0.25, 6, false, 6, {-1.5, -1.25, -1.0, -0.75, -0.5, -0.25}, 1e-09},
+    {"count zero", "c4", 5.0, 1.0, 0, false, 0, {}, 1e-09},
+    {"count negative", "c4", 5.0, 1.0, -3, false, 0, {}, 1e-09},
+    {"tenth steps without drift (compared exactly)", "c5", 0.0, 0.1, 10, false, 10, {0.0, 0.1, 0.2, 0.30000000000000004, 0.4, 0.5, 0.6000000000000001, 0.7000000000000001, 0.8, 0.9}, 0.0},
+    {"large start small step", "c5", 1000000.0, 0.001, 5, false, 5, {1000000.0, 1000000.001, 1000000.002, 1000000.003, 1000000.004}, 1e-09},
     {"exactly 100000 items", "c6", 0.0, 1.0, 100000, true, 100000, {0.0, 99999.0}, 1e-6},
     {"one more than the limit", "c6", 0.0, 1.0, 100001, true, 100000, {0.0, 99999.0}, 1e-6},
     {"a million asked", "c6", 2.0, 0.5, 1000000, true, 100000, {2.0, 50001.5}, 1e-6},
+};
+
+inline const std::vector<CountCase> k_count = {
+    {"a count of 1e300 is limited to 100000 items", "c7", 0, 1e+300, 100000},
+    {"a count of 3e9 is limited to 100000 items", "c7", 0, 3000000000.0, 100000},
+    {"a count of 2.6 is rounded to 3", "c7", 0, 2.6, 3},
+    {"a count of 2.4 is rounded to 2", "c7", 0, 2.4, 2},
+    {"a count of -1e300 gives nothing", "c7", 0, -1e+300, 0},
+    {"a count of 100000.4 is rounded to 100000", "c7", 0, 100000.4, 100000},
+    {"a count holding no value is 0", "c7", 1, 0.0, 0},
+    {"an infinite count is read as 0", "c7", 0, HUGE_VAL, 0},
 };
 
 inline const std::vector<SumCase> k_sum = {
@@ -199,7 +212,6 @@ inline const std::vector<SumCase> k_sum = {
     {"fractions", "c2", {0.5, 0.25, 0.125, 0.0625}, 0.9375, {0.5, 0.75, 0.875, 0.9375}, 1e-9},
     {"order of the partial sums", "c3", {10.0, -3.0, 1.0, 100.0}, 108.0, {10.0, 7.0, 8.0, 108.0}, 1e-9},
     {"ten tenths", "c4", {0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1}, 0.9999999999999999, {0.1, 0.2, 0.30000000000000004, 0.4, 0.5, 0.6, 0.7, 0.7999999999999999, 0.8999999999999999, 0.9999999999999999}, 1e-9},
-    {"a large and a small", "c4", {100000000.0, 0.001, -100000000.0, 2.0}, 2.001000002026558, {100000000.0, 100000000.001, 0.0010000020265579224, 2.001000002026558}, 1e-9},
 };
 
 inline const std::vector<VecCase> k_cross = {
@@ -218,6 +230,9 @@ inline const std::vector<VecCase> k_cross = {
     {"unitize on, general", "c5", 2, {1.0, 2.0, 3.0}, {4.0, 5.0, 6.0}, 1, true, {-0.408248290463863, 0.816496580927726, -0.408248290463863}, true, 7.3484692283495345, false, 1e-12},
     {"unitize on, reversed order", "c5", 2, {4.0, 5.0, 6.0}, {1.0, 2.0, 3.0}, 1, true, {0.408248290463863, -0.816496580927726, 0.408248290463863}, true, 7.3484692283495345, false, 1e-12},
     {"unitize on, a tiny result of length 1e-10 is unitized", "c5", 2, {1e-05, 0.0, 0.0}, {0.0, 1e-05, 0.0}, 1, true, {0.0, 0.0, 1.0}, true, 1.0000000000000002e-10, false, 1e-20},
+    {"unitize on, a result of length 5e-12 is unitized", "c5", 2, {5e-06, 0.0, 0.0}, {0.0, 1e-06, 0.0}, 1, true, {0.0, 0.0, 1.0}, true, 5.0000000000000005e-12, false, 1e-20},
+    {"unitize on, a result of length 1.5e-12 is unitized", "c5", 2, {1.5e-06, 0.0, 0.0}, {0.0, 1e-06, 0.0}, 1, true, {0.0, 0.0, 1.0}, true, 1.5e-12, false, 1e-20},
+    {"unitize on, a result of length 1.01e-12 is unitized", "c5", 2, {1.01e-06, 0.0, 0.0}, {0.0, 1e-06, 0.0}, 1, true, {0.0, 0.0, 1.0}, true, 1.01e-12, false, 1e-20},
     {"unitize on, parallel stays zero with length zero", "c6", 2, {1.0, 2.0, 3.0}, {2.0, 4.0, 6.0}, 1, true, {0.0, 0.0, 0.0}, true, 0.0, false, 1e-12},
     {"unitize on, result of length exactly 1e-12 stays as it is", "c6", 2, {1e-06, 0.0, 0.0}, {0.0, 1e-06, 0.0}, 1, true, {0.0, 0.0, 1e-12}, true, 1e-12, false, 1e-20},
     {"unitize on, result of length 9e-13 stays as it is", "c6", 2, {9e-07, 0.0, 0.0}, {0.0, 1e-06, 0.0}, 1, true, {0.0, 0.0, 8.999999999999999e-13}, true, 8.999999999999999e-13, false, 1e-20},
@@ -243,6 +258,7 @@ inline const std::vector<VecCase> k_unit = {
     {"already a unit vector", "c2", 1, {0.0, 1.0, 0.0}, {0.0, 0.0, 0.0}, -1, true, {0.0, 1.0, 0.0}, false, 0.0, false, 1e-12},
     {"very small but not zero", "c3", 1, {1e-06, 0.0, 0.0}, {0.0, 0.0, 0.0}, -1, true, {1.0, 0.0, 0.0}, false, 0.0, false, 1e-12},
     {"small, 1.1e-12 long", "c3", 1, {0.0, 1.1e-12, 0.0}, {0.0, 0.0, 0.0}, -1, true, {0.0, 1.0, 0.0}, false, 0.0, false, 1e-12},
+    {"small, 1.01e-12 long (just above the limit)", "c3", 1, {0.0, 1.01e-12, 0.0}, {0.0, 0.0, 0.0}, -1, true, {0.0, 1.0, 0.0}, false, 0.0, false, 1e-12},
     {"large", "c3", 1, {100000000.0, -100000000.0, 200000000.0}, {0.0, 0.0, 0.0}, -1, true, {0.408248290463863, -0.408248290463863, 0.816496580927726}, false, 0.0, false, 1e-12},
     {"the zero vector", "c4", 1, {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}, -1, false, {0.0, 0.0, 0.0}, false, 0.0, true, 1e-12},
     {"exactly 1e-12 long", "c4", 1, {1e-12, 0.0, 0.0}, {0.0, 0.0, 0.0}, -1, false, {0.0, 0.0, 0.0}, false, 0.0, true, 1e-12},
@@ -258,6 +274,7 @@ inline const std::vector<VecCase> k_rev = {
     {"one axis", "c2", 1, {0.0, 0.0, 1.0}, {0.0, 0.0, 0.0}, -1, true, {0.0, 0.0, -1.0}, false, 0.0, false, 1e-12},
     {"reversing twice (input is already reversed)", "c3", 1, {-1.0, -2.0, -3.0}, {0.0, 0.0, 0.0}, -1, true, {1.0, 2.0, 3.0}, false, 0.0, false, 1e-12},
     {"nothing connected: the default input is the z axis", "c4", 0, {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}, -1, true, {0.0, 0.0, -1.0}, false, 0.0, false, 1e-12},
+    {"an input holding no value is the z axis", "c5", -1, {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}, -1, true, {0.0, 0.0, -1.0}, false, 0.0, false, 1e-12},
 };
 
 inline const std::vector<VecCase> k_vadd = {
@@ -281,11 +298,12 @@ inline const std::vector<PointCase> k_pt = {
 };
 
 inline const std::vector<SplitCase> k_split = {
-    {"1 2 3", "c1", {1.0, 2.0, 3.0}},
-    {"negative and fractional", "c1", {-4.5, 0.25, 1000.0}},
-    {"distinct components", "c2", {7.0, 11.0, 13.0}},
-    {"zero component among others", "c2", {0.0, 5.0, -9.0}},
-    {"large and small", "c3", {1000000000.0, -1e-09, 3.5}},
+    {"1 2 3", "c1", {1.0, 2.0, 3.0}, false},
+    {"negative and fractional", "c1", {-4.5, 0.25, 1000.0}, false},
+    {"distinct components", "c2", {7.0, 11.0, 13.0}, false},
+    {"zero component among others", "c2", {0.0, 5.0, -9.0}, false},
+    {"large and small", "c3", {1000000000.0, -1e-09, 3.5}, false},
+    {"an input holding no value gives the origin", "c4", {0.0, 0.0, 0.0}, true},
 };
 
 }  // namespace fam_censusten

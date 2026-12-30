@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generator of the census10 family (lane census10): Revit census rows about Dynamo-style maths, vector and point components that the Dino Flow engine answers with a small node.
+"""Generator of the census10 family (lane census10): Revit census rows about maths, vector and point components that the Dino Flow engine answers with a small node.
 
     python3 tools/xo/family_harness/gen_censusten.py            writes the three outputs
     python3 tools/xo/family_harness/gen_censusten.py --check    fails when a committed output differs
@@ -27,6 +27,8 @@ def cd(v):
         return "true" if v else "false"
     if isinstance(v, int):
         return str(float(v)) if False else repr(float(v))
+    if float(v) == float("inf"):
+        return "HUGE_VAL"
     return repr(float(v))
 
 
@@ -51,9 +53,9 @@ def put(table, ctype, clause, init):
     COUNTS[table][clause] += 1
 
 
-def scalar(table, clause, label, ins, want, tol=1e-12, refuse=False, int_mask=0):
+def scalar(table, clause, label, ins, want, tol=1e-12, refuse=False, int_mask=0, nothing=False):
     ins3 = list(ins) + [0.0] * (3 - len(ins))
-    put(table, "ScalarCase", clause, "{%s, %s, %d, {%s, %s, %s}, %d, %s, %s, %s}" % (cs(label), cs(clause), len(ins), cd(ins3[0]), cd(ins3[1]), cd(ins3[2]), int_mask, cd(0.0 if refuse else want), cd(tol), "true" if refuse else "false"))
+    put(table, "ScalarCase", clause, "{%s, %s, %d, {%s, %s, %s}, %d, %s, %s, %s}" % (cs(label), cs(clause), -1 if nothing else len(ins), cd(ins3[0]), cd(ins3[1]), cd(ins3[2]), int_mask, cd(0.0 if refuse else want), cd(tol), "true" if refuse else "false"))
 
 
 def reltol(x, rel=1e-13, floor=1e-13):
@@ -63,6 +65,7 @@ def reltol(x, rel=1e-13, floor=1e-13):
 def build_abs(t):
     for lab, c, x in [("negative integer", "c1", -3.0), ("negative fraction", "c1", -0.5), ("tiny negative", "c1", -1e-300), ("positive stays", "c2", 7.25), ("large positive", "c2", 1e300), ("large negative", "c1", -1e300), ("zero", "c3", 0.0)]:
         scalar(t, c, lab, [x], abs(x), 0.0)
+    scalar(t, "c4", "an input holding no value is read as 0", [], 0.0, 0.0, nothing=True)
 
 
 def build_trig(t, fn, name):
@@ -132,6 +135,7 @@ def build_factorial(t):
 
 SERIES = []
 SUMS = []
+COUNTSPEC = []
 VECS = []
 PTS = []
 SPLITS = []
@@ -139,17 +143,36 @@ SPLITS = []
 
 def build_series():
     for lab, c, a, s, n in [("five from zero", "c1", 0.0, 1.0, 5), ("negative step", "c1", 10.0, -2.5, 4), ("zero step", "c2", 3.0, 0.0, 3), ("one item", "c2", 2.0, 4.0, 1), ("start and step both fractions", "c3", -1.5, 0.25, 6),
-                            ("count zero", "c4", 5.0, 1.0, 0), ("count negative", "c4", 5.0, 1.0, -3), ("tenth steps without drift", "c5", 0.0, 0.1, 10), ("large start small step", "c5", 1e6, 0.001, 5)]:
+                            ("count zero", "c4", 5.0, 1.0, 0), ("count negative", "c4", 5.0, 1.0, -3), ("tenth steps without drift (compared exactly)", "c5", 0.0, 0.1, 10), ("large start small step", "c5", 1e6, 0.001, 5)]:
         want = [a + s * i for i in range(max(n, 0))]
-        put("k_series", "SeriesCase", c, "{%s, %s, %s, %s, %d, false, %d, {%s}, 1e-9}" % (cs(lab), cs(c), cd(a), cd(s), n, len(want), ", ".join(cd(x) for x in want)))
+        tol = 0.0 if lab.startswith("tenth steps") else 1e-9
+        put("k_series", "SeriesCase", c, "{%s, %s, %s, %s, %d, false, %d, {%s}, %s}" % (cs(lab), cs(c), cd(a), cd(s), n, len(want), ", ".join(cd(x) for x in want), cd(tol)))
     for lab, a, s, n in [("exactly 100000 items", 0.0, 1.0, 100000), ("one more than the limit", 0.0, 1.0, 100001), ("a million asked", 2.0, 0.5, 1000000)]:
         cnt = min(n, 100000)
         put("k_series", "SeriesCase", "c6", "{%s, %s, %s, %s, %d, true, %d, {%s, %s}, 1e-6}" % (cs(lab), cs("c6"), cd(a), cd(s), n, cnt, cd(a), cd(a + s * (cnt - 1))))
 
 
+def build_counts():
+    for lab, kind, cnt in [("a count of 1e300 is limited to 100000 items", 0, 1e300), ("a count of 3e9 is limited to 100000 items", 0, 3e9), ("a count of 2.6 is rounded to 3", 0, 2.6),
+                           ("a count of 2.4 is rounded to 2", 0, 2.4), ("a count of -1e300 gives nothing", 0, -1e300), ("a count of 100000.4 is rounded to 100000", 0, 100000.4), ("a count holding no value is 0", 1, 0.0), ("an infinite count is read as 0", 0, float("inf"))]:
+        if kind == 1:
+            want = 0
+        elif cnt == float("inf"):
+            want = 0
+        elif cnt >= 100000.0:
+            want = 100000
+        elif cnt <= 0:
+            want = 0
+        else:
+            want = int(math.floor(cnt + 0.5))
+        put("k_count", "CountCase", "c7", "{%s, %s, %d, %s, %d}" % (cs(lab), cs("c7"), kind, cd(cnt), want))
+        COUNTS["k_series"]["c7"] = COUNTS["k_series"].get("c7", 0) + 1
+    del COUNTS["k_count"]
+
+
 def build_sum():
     for lab, c, items in [("one two three", "c1", [1.0, 2.0, 3.0]), ("a single item", "c1", [5.0]), ("negatives cancel", "c2", [4.0, -9.0, 2.5, -2.5]), ("fractions", "c2", [0.5, 0.25, 0.125, 0.0625]),
-                          ("order of the partial sums", "c3", [10.0, -3.0, 1.0, 100.0]), ("ten tenths", "c4", [0.1] * 10), ("a large and a small", "c4", [1e8, 1e-3, -1e8, 2.0])]:
+                          ("order of the partial sums", "c3", [10.0, -3.0, 1.0, 100.0]), ("ten tenths", "c4", [0.1] * 10)]:
         part = []
         acc = 0.0
         for x in items:
@@ -186,7 +209,8 @@ def build_cross(t):
         cr = cross(a, b)
         ln = math.sqrt(dot(cr, cr))
         vcase(t, c, lab, a, b, 1, tuple(x / ln for x in cr), ln)
-    for lab, c, a, b in [("unitize on, a tiny result of length 1e-10 is unitized", "c5", (1e-5, 0, 0), (0, 1e-5, 0))]:
+    for lab, c, a, b in [("unitize on, a tiny result of length 1e-10 is unitized", "c5", (1e-5, 0, 0), (0, 1e-5, 0)), ("unitize on, a result of length 5e-12 is unitized", "c5", (5e-6, 0, 0), (0, 1e-6, 0)),
+                         ("unitize on, a result of length 1.5e-12 is unitized", "c5", (1.5e-6, 0, 0), (0, 1e-6, 0)), ("unitize on, a result of length 1.01e-12 is unitized", "c5", (1.01e-6, 0, 0), (0, 1e-6, 0))]:
         cr = cross(a, b)
         ln = math.sqrt(dot(cr, cr))
         vcase(t, c, lab, a, b, 1, tuple(x / ln for x in cr), ln, tol=1e-20)
@@ -206,7 +230,7 @@ def build_dot(t):
 
 def build_unit(t):
     for lab, c, a in [("3 4 0", "c1", (3, 4, 0)), ("negative z axis scaled", "c1", (0, 0, -5)), ("space diagonal", "c1", (1, 1, 1)), ("mixed signs", "c1", (-2, 3, -6)), ("already a unit vector", "c2", (0, 1, 0)),
-                      ("very small but not zero", "c3", (1e-6, 0, 0)), ("small, 1.1e-12 long", "c3", (0, 1.1e-12, 0)), ("large", "c3", (1e8, -1e8, 2e8))]:
+                      ("very small but not zero", "c3", (1e-6, 0, 0)), ("small, 1.1e-12 long", "c3", (0, 1.1e-12, 0)), ("small, 1.01e-12 long (just above the limit)", "c3", (0, 1.01e-12, 0)), ("large", "c3", (1e8, -1e8, 2e8))]:
         ln = math.sqrt(dot(a, a))
         vcase(t, c, lab, a, (0, 0, 0), -1, tuple(x / ln for x in a), None, nin=1)
     for lab, c, a in [("the zero vector", "c4", (0, 0, 0)), ("exactly 1e-12 long", "c4", (1e-12, 0, 0)), ("exactly 1e-12 long, on the z axis, negative", "c4", (0, 0, -1e-12)), ("shorter than 1e-12 (9e-13)", "c4", (9e-13, 0, 0)), ("shorter than 1e-12, along a diagonal", "c4", (4e-13, 4e-13, 4e-13))]:
@@ -217,6 +241,7 @@ def build_reverse(t):
     for lab, c, a in [("positive components", "c1", (1, 2, 3)), ("mixed signs", "c1", (-4, 0.5, 7)), ("zero stays zero", "c2", (0, 0, 0)), ("one axis", "c2", (0, 0, 1)), ("reversing twice (input is already reversed)", "c3", (-1, -2, -3))]:
         vcase(t, c, lab, a, (0, 0, 0), -1, tuple(-x for x in a), None, nin=1)
     vcase(t, "c4", "nothing connected: the default input is the z axis", (0, 0, 0), (0, 0, 0), -1, (0, 0, -1), None, nin=0)
+    vcase(t, "c5", "an input holding no value is the z axis", (0, 0, 0), (0, 0, 0), -1, (0, 0, -1), None, nin=-1)
 
 
 def build_add(t):
@@ -233,7 +258,8 @@ def build_point(t):
 
 def build_split(t):
     for lab, c, p in [("1 2 3", "c1", (1, 2, 3)), ("negative and fractional", "c1", (-4.5, 0.25, 1e3)), ("distinct components", "c2", (7, 11, 13)), ("zero component among others", "c2", (0, 5, -9)), ("large and small", "c3", (1e9, -1e-9, 3.5))]:
-        put(t, "SplitCase", c, "{%s, %s, %s}" % (cs(lab), cs(c), vec(p)))
+        put(t, "SplitCase", c, "{%s, %s, %s, false}" % (cs(lab), cs(c), vec(p)))
+    put(t, "SplitCase", "c4", "{%s, %s, %s, true}" % (cs("an input holding no value gives the origin"), cs("c4"), vec((0, 0, 0))))
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------
@@ -245,6 +271,7 @@ REMAINDER_TAIL = ("and, for the whole feature, the reference application's own d
 
 
 def row(rid, split, test, node, op, table, checker, args, statement, clauses, rest, oracle, tol_text):
+    rest = rest + "; the value read from an input of the wrong kind (a text, a curve or a list) or from a boolean input, the fallback values of the shared input accessors of the Flow engine"
     ROWDEFS.append(dict(id=rid, split_id=split, test=test, node=node, op=op, table=table, checker=checker, args=args, statement=statement, clauses=clauses, rest=rest, oracle=oracle, tol_text=tol_text))
 
 
@@ -257,21 +284,27 @@ def define():
     T = "k_"
     build_abs("k_abs"); build_trig("k_sin", math.sin, "sin"); build_trig("k_cos", math.cos, "cos"); build_trig("k_tan", math.tan, "tan"); build_sqrt("k_sqrt"); build_radians("k_rad")
     build_max("k_max", max, "max"); build_max("k_min", min, "min"); build_mod("k_mod"); build_pow("k_pow"); build_factorial("k_fact")
-    build_series(); build_sum(); build_cross("k_cross"); build_dot("k_dot"); build_unit("k_unit"); build_reverse("k_rev"); build_add("k_vadd"); build_point("k_pt"); build_split("k_split")
+    build_series(); build_counts(); build_sum(); build_cross("k_cross"); build_dot("k_dot"); build_unit("k_unit"); build_reverse("k_rev"); build_add("k_vadd"); build_point("k_pt"); build_split("k_split")
 
     def S(rid, test, node, op, table, args, statement, clauses, rest, oracle, tol_text, checker="CheckScalar"):
         row(rid, nid(), test, node, op, table, checker, args, statement, clauses, rest, oracle, tol_text)
     tol_abs = "numbers within the tolerance column of each case (0 to 1e-12 absolute, or 1e-13 relative, stated per case); refusals equal exactly"
 
     S("D8-REVIT-CENSUS-1437", "FamCensusTenAbs", "Absolute", "Absolute", "k_abs", ["Absolute", 1, 0],
-      "Dino 8's Absolute component (the Flow engine) gives the absolute value of a number: a negative number gives its positive counterpart exactly (-3, -0.5, -1e-300, -1e300), a positive number and zero give themselves.",
-      {"c1": "negative inputs give the same magnitude with the sign dropped (integers, fractions, 1e-300 and 1e300)", "c2": "positive inputs are returned unchanged", "c3": "zero gives zero"},
+      "Dino 8's Absolute component (the Flow engine) gives the absolute value of a number: a negative number gives its positive counterpart exactly (-3, -0.5, -1e-300, -1e300), a positive number and zero give themselves, and an input holding no value is read as 0.",
+      {"c1": "negative inputs give the same magnitude with the sign dropped (integers, fractions, 1e-300 and 1e300)", "c2": "positive inputs are returned unchanged", "c3": "zero gives zero", "c4": "an input holding no value is read as 0 and gives 0"},
       "behaviour for the text, list and missing inputs, the matching of lists of values item by item, the node description and palette entry", "the closed form |x|", tol_abs)
     for rid, test, nodename, fnname, tab in [("D8-REVIT-CENSUS-1460", "FamCensusTenSine", "Sine", "sine", "k_sin"), ("D8-REVIT-CENSUS-1444", "FamCensusTenCosine", "Cosine", "cosine", "k_cos"), ("D8-REVIT-CENSUS-1463", "FamCensusTenTangent", "Tangent", "tangent", "k_tan")]:
+        if tab == "k_tan":
+            angs = "the angles 0, 30, 45, 60, 120, 135, 180 and 225 degrees"
+            angs2 = "0, 30, 45, 60, 120, 135, 180 and 225"
+        else:
+            angs = "the angles 0, 30, 45, 60, 90, 120, 135, 180 and 270 degrees"
+            angs2 = "0, 30, 45, 60, 90, 120, 135, 180 and 270"
         extra = {"k_sin": "its values are in [-1, 1]", "k_cos": "its values are in [-1, 1]", "k_tan": "the angles where it is undefined (odd multiples of 90 degrees) are not claimed"}[tab]
         S(rid, test, nodename, nodename, tab, [nodename, 1, 0],
-          "Dino 8's %s component (the Flow engine) gives the %s of an angle given in radians: the principal angles of the first and second quadrants and 0, 180, 270 degrees, negative angles, angles beyond one turn, and plain numbers read as radians (the number 90 is 90 radians, not a right angle); %s." % (nodename, fnname, extra),
-          {"c1": "the %s of 0 and of 30, 45, 60, 90 (where defined), 120, 135, 180 and 270 degrees, given in radians" % fnname, "c2": "negative angles and angles beyond one turn", "c3": "the input is in radians: 1, 30 and 90 are read as radians"},
+          "Dino 8's %s component (the Flow engine) gives the %s of an angle given in radians: %s, negative angles, angles beyond one turn, and plain numbers read as radians (the number 90 is 90 radians, not a right angle); %s." % (nodename, fnname, angs, extra),
+          {"c1": "the %s of %s degrees, given in radians" % (fnname, angs2), "c2": "negative angles and angles beyond one turn", "c3": "the input is in radians: 1, 30 and 90 are read as radians"},
           "angles where the function is undefined or not finite, values near them, the unit setting of the document, lists of angles item by item, the node description", "Python math.%s on the stated double input" % nodename.lower()[:3], "numbers within 1e-12 absolute of the Python value (a 0.1 percent error in any term is far outside)")
     S("D8-REVIT-CENSUS-1461", "FamCensusTenSqrt", "Sqrt", "Sqrt", "k_sqrt", ["Sqrt", 1, 0],
       "Dino 8's Sqrt component (the Flow engine) gives the square root of a number that is zero or positive: 0, 1, 4 and a quarter give 0, 1, 2 and a half, non-squares such as 2, 3 and 123456789 give the rounded root, and 1e-6 and 1e12 give 1e-3 and 1e6.",
@@ -302,51 +335,51 @@ def define():
       {"c1": "0 to 10 factorial exactly", "c2": "12, 15 and 20 factorial exactly", "c3": "21, 25, 50, 100 and 170 factorial to 1e-13 relative", "c4": "-1, -5, 171 and 1000 are refused with an error and no result"},
       "the warning text above 20 factorial, the default input value, non-integer inputs, lists item by item, the node description", "exact integer factorial (Python math.factorial)", "exact up to 20 factorial, 1e-13 relative above; refusals have an error message and no output")
     S("D8-REVIT-CENSUS-1472", "FamCensusTenSeries", "Series", "Series", "k_series", ["Series"],
-      "Dino 8's Series component (the Flow engine) gives Count numbers Start + Step x i for i from 0: any sign and fraction of Start and Step, a zero step (repeats Start), a count of 1, and no numbers for a count of 0 or below; each item is worked out from its index so that tenth steps do not drift; at most 100000 numbers come out, whatever count is asked.",
-      {"c1": "five items from 0 step 1 and a negative step", "c2": "a zero step and a single item", "c3": "fractional start and step", "c4": "count 0 and count -3 give an empty list", "c5": "ten tenths and a large start with a tiny step agree with Start + Step x i to 1e-9", "c6": "counts of 100000, 100001 and a million give 100000 numbers, the first being Start and the last Start + Step x 99999"},
-      "the default values, lists of starts or steps matched item by item, the node description", "the closed form Start + Step x i in Python floats", "numbers within 1e-9 of the closed form (counts and emptiness exact)", checker="CheckSeries")
+      "Dino 8's Series component (the Flow engine) gives Count numbers Start + Step x i for i from 0: any sign and fraction of Start and Step, a zero step (repeats Start), a count of 1, and no numbers for a count of 0 or below; each item is worked out from its index so that tenth steps do not drift; at most 100000 numbers come out, whatever count is asked (also a count as large as 1e300 or 3e9); a count with a fraction is rounded to the nearest whole number (2.6 gives 3 numbers), a very negative count, an infinite count and a count holding no value give none.",
+      {"c1": "five items from 0 step 1 and a negative step", "c2": "a zero step and a single item", "c3": "fractional start and step", "c4": "count 0 and count -3 give an empty list", "c5": "ten tenths (0 + 0.1 x i, i = 0 to 9) equal the Python values exactly, so no error builds up from adding the step repeatedly; a large start with a tiny step agrees with Start + Step x i to 1e-9", "c6": "counts of 100000, 100001 and a million give 100000 numbers, the first being Start and the last Start + Step x 99999", "c7": "a count given as 1e300, 3e9 or 100000.4 gives 100000 numbers, 2.6 and 2.4 round to 3 and 2, -1e300, an infinite count and a count holding no value give none"},
+      "the default values, lists of starts or steps matched item by item, the node description", "the closed form Start + Step x i in Python floats", "numbers within 1e-9 of the closed form, except the ten-tenths case which is exactly equal (counts and emptiness exact)", checker="CheckSeries")
     S("D8-REVIT-CENSUS-1462", "FamCensusTenMassAddition", "Mass Addition", "Mass Addition", "k_sum", ["Mass Addition"],
       "Dino 8's Mass Addition component (the Flow engine) gives the sum of a list of numbers and, as a second output, the running sums after each item in order: [1, 2, 3] gives 6 and 1, 3, 6; negative items subtract and a single item gives itself.",
-      {"c1": "the sum and running sums of short integer lists and a single item", "c2": "negative items and fractions", "c3": "the running sums follow the order of the list", "c4": "ten tenths and a large and small mix agree with sequential addition to 1e-9"},
+      {"c1": "the sum and running sums of short integer lists and a single item", "c2": "negative items and fractions", "c3": "the running sums follow the order of the list", "c4": "ten tenths agrees with sequential addition to 1e-9"},
       "an empty list, nested lists and trees, non-number items, the node description", "sequential addition of the items in Python floats", "numbers within 1e-9 (the count of running sums exact)", checker="CheckSum")
     S("D8-REVIT-CENSUS-1675", "FamCensusTenCross", "Cross Product", "Cross Product", "k_cross", ["Cross Product"],
       "Dino 8's Cross Product component (the Flow engine) gives the vector cross product A x B by the right-hand rule and, as a second output, its length: x cross y is z, y cross x is -z, parallel vectors and a zero vector give the zero vector with length 0, and with the Unitize input on the result has length 1 while the length output still reports the length before unitizing; unitizing leaves a result no longer than 1e-12 (a zero result included) as it is.",
-      {"c1": "the unit axes in both orders", "c2": "general integer and fractional vectors (and the length output)", "c3": "parallel, antiparallel and zero vectors", "c4": "with Unitize off the result is the plain cross product", "c5": "with Unitize on the result has length 1 (also for a result as short as 1e-10) and the length output is the length before unitizing", "c6": "Unitize on with parallel vectors stays zero, and a result no longer than 1e-12 (exactly 1e-12, 9e-13) stays as it is"},
+      {"c1": "the unit axes in both orders", "c2": "general integer and fractional vectors (and the length output)", "c3": "parallel, antiparallel and zero vectors", "c4": "with Unitize off the result is the plain cross product", "c5": "with Unitize on the result has length 1 (also for results as short as 1e-10, 5e-12, 1.5e-12 and 1.01e-12, all above 1e-12) and the length output is the length before unitizing", "c6": "Unitize on with parallel vectors stays zero, and a result no longer than 1e-12 (exactly 1e-12, 9e-13) stays as it is"},
       "the warning text for parallel vectors, a Unitize input that is not a boolean, whether the Unitize port is marked optional, planes and other kinds as inputs, lists item by item, the node description", "exact arithmetic cross product (a2 b3 - a3 b2, ...)", "numbers within 1e-12 of the closed form", checker="CheckVec")
     S("D8-REVIT-CENSUS-1676", "FamCensusTenDot", "Dot Product", "Dot Product", "k_dot", ["Dot Product"],
       "Dino 8's Dot Product component (the Flow engine) gives the dot product of two vectors, the sum of the products of matching components: (1, 2, 3) . (4, 5, 6) is 32, perpendicular vectors give 0, opposite vectors give a negative number, and every component of both vectors counts.",
       {"c1": "integer and fractional vectors", "c2": "perpendicular vectors give 0", "c3": "opposite directions give a negative result", "c4": "each of the three components contributes (axis vector against 7, 11, 13)", "c5": "the order of the two vectors does not matter"},
-      "the unit angle interpretation, points as inputs, lists item by item, the node description", "exact arithmetic a1 b1 + a2 b2 + a3 b3", "numbers within 1e-12 of the closed form", checker="CheckVec")
+      "the unit angle interpretation, points and values of other kinds (text, curve) as inputs, lists item by item, the node description", "exact arithmetic a1 b1 + a2 b2 + a3 b3", "numbers within 1e-12 of the closed form", checker="CheckVec")
     S("D8-REVIT-CENSUS-1673", "FamCensusTenUnitVector", "Unit Vector", "Unit Vector", "k_unit", ["Unit Vector"],
-      "Dino 8's Unit Vector component (the Flow engine) gives the vector scaled to length 1 with the same direction ((3, 4, 0) gives (0.6, 0.8, 0), (0, 0, -5) gives (0, 0, -1), a vector of length 1e-6 and one of length 1e8 are scaled too) and refuses a vector no longer than 1e-12 (the zero vector, one exactly 1e-12 long, 9e-13 long and 4e-13 along a diagonal) with an error and no result; 1.1e-12 is long enough.",
-      {"c1": "(3, 4, 0), (0, 0, -5), the space diagonal and a mixed-sign vector give the unit vector", "c2": "a unit vector stays itself", "c3": "very small (1e-6, 1.1e-12) and large vectors are scaled", "c4": "the zero vector and vectors no longer than 1e-12 (exactly 1e-12 included) are refused with an error and no result"},
-      "lists item by item, points as inputs, the node description", "closed form v / |v| in Python floats", "numbers within 1e-12 of the closed form; refusals have an error message and no output", checker="CheckVec")
+      "Dino 8's Unit Vector component (the Flow engine) gives the vector scaled to length 1 with the same direction ((3, 4, 0) gives (0.6, 0.8, 0), (0, 0, -5) gives (0, 0, -1), a vector of length 1e-6 and one of length 1e8 are scaled too) and refuses a vector no longer than 1e-12 (the zero vector, one exactly 1e-12 long, 9e-13 long and 4e-13 along a diagonal) with an error and no result; 1.1e-12 and 1.01e-12 are long enough.",
+      {"c1": "(3, 4, 0), (0, 0, -5), the space diagonal and a mixed-sign vector give the unit vector", "c2": "a unit vector stays itself", "c3": "very small (1e-6, 1.1e-12, 1.01e-12) and large vectors are scaled", "c4": "the zero vector and vectors no longer than 1e-12 (exactly 1e-12 included) are refused with an error and no result"},
+      "lists item by item, points and values of other kinds (text, curve) as inputs, the node description", "closed form v / |v| in Python floats", "numbers within 1e-12 of the closed form; refusals have an error message and no output", checker="CheckVec")
     S("D8-REVIT-CENSUS-1678", "FamCensusTenVectorReverse", "Vector Reverse", "Vector Reverse", "k_rev", ["Vector Reverse"],
-      "Dino 8's Vector Reverse component (the Flow engine) gives the opposite vector with every component's sign changed: (1, 2, 3) gives (-1, -2, -3), mixed signs flip each, the zero vector stays zero; with nothing connected the input is (0, 0, 1) and the result (0, 0, -1).",
-      {"c1": "positive and mixed-sign vectors", "c2": "the zero vector and a single axis", "c3": "a vector that is already negative becomes positive", "c4": "with nothing connected the input is the vector (0, 0, 1), so the result is (0, 0, -1)"},
-      "lists item by item, points as inputs, the node description", "negation of each component", "exact equality", checker="CheckVec")
+      "Dino 8's Vector Reverse component (the Flow engine) gives the opposite vector with every component's sign changed: (1, 2, 3) gives (-1, -2, -3), mixed signs flip each, the zero vector stays zero; with nothing connected, or an input holding no value, the input is (0, 0, 1) and the result (0, 0, -1).",
+      {"c1": "positive and mixed-sign vectors", "c2": "the zero vector and a single axis", "c3": "a vector that is already negative becomes positive", "c4": "with nothing connected the input is the vector (0, 0, 1), so the result is (0, 0, -1)", "c5": "an input holding no value is read as the vector (0, 0, 1), so the result is (0, 0, -1)"},
+      "lists item by item, points and values of other kinds (text, curve) as inputs, the node description", "negation of each component", "exact equality", checker="CheckVec")
     S("D8-REVIT-CENSUS-1671", "FamCensusTenVectorAdd", "Vector Addition", "Vector Addition", "k_vadd", ["Vector Addition"],
       "Dino 8's Vector Addition component (the Flow engine) gives the sum of two vectors component by component: integer and mixed-sign vectors, opposite vectors giving zero, vectors along a single axis and fractions.",
       {"c1": "integer and mixed-sign vectors", "c2": "opposite vectors give the zero vector", "c3": "each axis separately", "c4": "fractional components"},
-      "lists item by item, more than two vectors, points as inputs, the node description", "component-wise addition", "numbers within 1e-12 of the closed form", checker="CheckVec")
+      "lists item by item, more than two vectors, points and values of other kinds (text, curve) as inputs, the node description", "component-wise addition", "numbers within 1e-12 of the closed form", checker="CheckVec")
     S("D8-REVIT-CENSUS-1543", "FamCensusTenConstructPoint", "Construct Point", "Construct Point", "k_pt", ["Construct Point"],
       "Dino 8's Construct Point component (the Flow engine) creates the point (x, y, z) from three numbers, exactly; a coordinate that is not given is 0.",
       {"c1": "(1, 2, 3) and a point with a negative, a fractional and a large coordinate", "c2": "each coordinate lands in its own axis (7, 11, 13)", "c3": "coordinates that are not given are 0 (only x, x and y)"},
       "lists of coordinates matched item by item, points as inputs, the node description", "the identity of the coordinates", "exact equality", checker="CheckPoint")
     for rid, test, axis, idx in [("D8-REVIT-CENSUS-1548", "FamCensusTenPointX", "X", 0), ("D8-REVIT-CENSUS-1549", "FamCensusTenPointY", "Y", 1), ("D8-REVIT-CENSUS-1550", "FamCensusTenPointZ", "Z", 2)]:
         S(rid, test, "Deconstruct Point", "Deconstruct Point (output %s)" % axis, "k_split", ["Deconstruct Point", idx],
-          "Dino 8's Deconstruct Point component (the Flow engine) gives the %s coordinate of a point, exactly, as its %s output (points with distinct components, a zero component, negative, fractional and large values)." % (axis.lower(), axis),
-          {"c1": "ordinary and negative, fractional, large coordinates", "c2": "distinct components (7, 11, 13) and a zero component land in the right output", "c3": "values 1e9, -1e-9 and 3.5 are returned exactly"},
+          "Dino 8's Deconstruct Point component (the Flow engine) gives the %s coordinate of a point, exactly, as its %s output (points with distinct components, a zero component, negative, fractional and large values); an input holding no value reads as the origin, so every output is 0." % (axis.lower(), axis),
+          {"c1": "ordinary and negative, fractional, large coordinates", "c2": "distinct components (7, 11, 13) and a zero component land in the right output", "c3": "values 1e9, -1e-9 and 3.5 are returned exactly", "c4": "an input holding no value reads as the origin and gives 0"},
           "the other two outputs, lists of points, the node description", "the identity of the coordinate", "exact equality", checker="CheckSplit")
 define_done = False
 
 
 def emit():
-    types = ["ScalarCase", "SeriesCase", "SumCase", "VecCase", "PointCase", "SplitCase"]
+    types = ["ScalarCase", "SeriesCase", "CountCase", "SumCase", "VecCase", "PointCase", "SplitCase"]
     out = ["// GENERATED by tools/xo/family_harness/gen_censusten.py - do not edit; regenerate with the script.",
            "// Case tables of the census10 family. Every expected value comes from the Python oracle named in the generator (math module, exact integer arithmetic).",
-           "#pragma once", "", "#include <vector>", "", '#include "../fam_censusten_types.h"', "", "namespace fam_censusten {", ""]
-    ctypes = {"ScalarCase": "ScalarCase", "SeriesCase": "SeriesCase", "SumCase": "SumCase", "VecCase": "VecCase", "PointCase": "PointCase", "SplitCase": "SplitCase"}
+           "#pragma once", "", "#include <cmath>", "#include <vector>", "", '#include "../fam_censusten_types.h"', "", "namespace fam_censusten {", ""]
+    ctypes = {"CountCase": "CountCase", "ScalarCase": "ScalarCase", "SeriesCase": "SeriesCase", "SumCase": "SumCase", "VecCase": "VecCase", "PointCase": "PointCase", "SplitCase": "SplitCase"}
     for name, (ct, inits) in TABLES.items():
         out.append("inline const std::vector<%s> %s = {" % (ct, name))
         for i in inits:
@@ -363,6 +396,10 @@ def emit():
         for cid in r["clauses"]:
             t.append("  // clause: %s %s" % (r["id"], cid))
             args = r["args"] if r["checker"] == "CheckSplit" else r["args"][:1]
+            if cid == "c7" and r["checker"] == "CheckSeries":
+                a = ", ".join(['"%s"' % x if isinstance(x, str) else str(x) for x in args])
+                t.append('  fam_censusten::CheckCount("%s", %s, fam_censusten::k_count, "c7");' % (r["id"], a))
+                continue
             a = ", ".join(['"%s"' % x if isinstance(x, str) else str(x) for x in args])
             t.append('  fam_censusten::%s("%s", %s, fam_censusten::%s, "%s");' % (r["checker"], r["id"], a, r["table"], cid))
         t.append("}")

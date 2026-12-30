@@ -12,6 +12,8 @@ D8_EXTRA_TEST(FamCensusTenAbs) {
   fam_censusten::CheckScalar("D8-REVIT-CENSUS-1437", "Absolute", fam_censusten::k_abs, "c2");
   // clause: D8-REVIT-CENSUS-1437 c3
   fam_censusten::CheckScalar("D8-REVIT-CENSUS-1437", "Absolute", fam_censusten::k_abs, "c3");
+  // clause: D8-REVIT-CENSUS-1437 c4
+  fam_censusten::CheckScalar("D8-REVIT-CENSUS-1437", "Absolute", fam_censusten::k_abs, "c4");
 }
 
 D8_EXTRA_TEST(FamCensusTenSine) {
@@ -129,6 +131,8 @@ D8_EXTRA_TEST(FamCensusTenSeries) {
   fam_censusten::CheckSeries("D8-REVIT-CENSUS-1472", "Series", fam_censusten::k_series, "c5");
   // clause: D8-REVIT-CENSUS-1472 c6
   fam_censusten::CheckSeries("D8-REVIT-CENSUS-1472", "Series", fam_censusten::k_series, "c6");
+  // clause: D8-REVIT-CENSUS-1472 c7
+  fam_censusten::CheckCount("D8-REVIT-CENSUS-1472", "Series", fam_censusten::k_count, "c7");
 }
 
 D8_EXTRA_TEST(FamCensusTenMassAddition) {
@@ -190,6 +194,8 @@ D8_EXTRA_TEST(FamCensusTenVectorReverse) {
   fam_censusten::CheckVec("D8-REVIT-CENSUS-1678", "Vector Reverse", fam_censusten::k_rev, "c3");
   // clause: D8-REVIT-CENSUS-1678 c4
   fam_censusten::CheckVec("D8-REVIT-CENSUS-1678", "Vector Reverse", fam_censusten::k_rev, "c4");
+  // clause: D8-REVIT-CENSUS-1678 c5
+  fam_censusten::CheckVec("D8-REVIT-CENSUS-1678", "Vector Reverse", fam_censusten::k_rev, "c5");
 }
 
 D8_EXTRA_TEST(FamCensusTenVectorAdd) {
@@ -219,6 +225,8 @@ D8_EXTRA_TEST(FamCensusTenPointX) {
   fam_censusten::CheckSplit("D8-REVIT-CENSUS-1548", "Deconstruct Point", 0, fam_censusten::k_split, "c2");
   // clause: D8-REVIT-CENSUS-1548 c3
   fam_censusten::CheckSplit("D8-REVIT-CENSUS-1548", "Deconstruct Point", 0, fam_censusten::k_split, "c3");
+  // clause: D8-REVIT-CENSUS-1548 c4
+  fam_censusten::CheckSplit("D8-REVIT-CENSUS-1548", "Deconstruct Point", 0, fam_censusten::k_split, "c4");
 }
 
 D8_EXTRA_TEST(FamCensusTenPointY) {
@@ -228,6 +236,8 @@ D8_EXTRA_TEST(FamCensusTenPointY) {
   fam_censusten::CheckSplit("D8-REVIT-CENSUS-1549", "Deconstruct Point", 1, fam_censusten::k_split, "c2");
   // clause: D8-REVIT-CENSUS-1549 c3
   fam_censusten::CheckSplit("D8-REVIT-CENSUS-1549", "Deconstruct Point", 1, fam_censusten::k_split, "c3");
+  // clause: D8-REVIT-CENSUS-1549 c4
+  fam_censusten::CheckSplit("D8-REVIT-CENSUS-1549", "Deconstruct Point", 1, fam_censusten::k_split, "c4");
 }
 
 D8_EXTRA_TEST(FamCensusTenPointZ) {
@@ -237,6 +247,8 @@ D8_EXTRA_TEST(FamCensusTenPointZ) {
   fam_censusten::CheckSplit("D8-REVIT-CENSUS-1550", "Deconstruct Point", 2, fam_censusten::k_split, "c2");
   // clause: D8-REVIT-CENSUS-1550 c3
   fam_censusten::CheckSplit("D8-REVIT-CENSUS-1550", "Deconstruct Point", 2, fam_censusten::k_split, "c3");
+  // clause: D8-REVIT-CENSUS-1550 c4
+  fam_censusten::CheckSplit("D8-REVIT-CENSUS-1550", "Deconstruct Point", 2, fam_censusten::k_split, "c4");
 }
 
 #endif  // DINO8_TEST_HAS_FLOW_ENGINE

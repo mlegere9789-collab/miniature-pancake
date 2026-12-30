@@ -60,7 +60,7 @@ def row_gates(rid):
 
 
 manifest = {"batch_id": a.batch_id, "branch": a.branch,
-            "scope_note": "These credits cover 22 Revit census rows (Dynamo-style maths, vector and point components) whose feature the Dino Flow engine has as a small headless component, each rewritten into a measurable clause set and pinned by tables from an independent Python oracle (math module, exact integer arithmetic); none claims equality with the reference application output.",
+            "scope_note": "These credits cover 22 Revit census rows (maths, vector and point components) whose feature the Dino Flow engine has as a small headless component, each rewritten into a measurable clause set and pinned by tables from an independent Python oracle (math module, exact integer arithmetic); none claims equality with the reference application output.",
             "claim_map": claims, "rows": []}
 lines = []
 for r in rows:

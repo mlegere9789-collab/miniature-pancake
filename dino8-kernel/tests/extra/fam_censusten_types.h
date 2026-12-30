@@ -1,4 +1,4 @@
-// Case types of the census10 family (Dynamo-style maths, vector and point components of the Dino Flow engine).
+// Case types of the census10 family (maths, vector and point components of the Dino Flow engine).
 // Namespace fam_censusten only; the generated tables in data/fam_censusten_data.h use these types.
 #pragma once
 
@@ -12,7 +12,7 @@ struct V3 {
   double z;
 };
 
-// A component with up to three number inputs and one number output. int_mask bit i = input i is fed as an integer.
+// A component with up to three number inputs and one number output. int_mask bit i = input i is fed as an integer; nin = -1: input 0 is set to hold no value.
 struct ScalarCase {
   const char* label;
   const char* clause;
@@ -36,6 +36,15 @@ struct SeriesCase {
   double tol;
 };
 
+// Series with start 0 and step 1 and a Count given as a number (kind 0) or holding no value (kind 1); the items are 0, 1, 2, ...
+struct CountCase {
+  const char* label;
+  const char* clause;
+  int kind;
+  double count;
+  int want_count;
+};
+
 struct SumCase {
   const char* label;
   const char* clause;
@@ -45,7 +54,7 @@ struct SumCase {
   double tol;
 };
 
-// Vector components: nin vector inputs (a, b); unit = -1 leave the Unitize input unwired, 0 or 1 set it.
+// Vector components: nin vector inputs (a, b), nin = -1: input 0 is set to hold no value; unit = -1 leave the Unitize input unwired, 0 or 1 set it.
 struct VecCase {
   const char* label;
   const char* clause;
@@ -74,6 +83,7 @@ struct SplitCase {
   const char* label;
   const char* clause;
   V3 p;
+  bool none;  // the point input holds no value (the outputs are then the origin's)
 };
 
 }  // namespace fam_censusten

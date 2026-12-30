@@ -55,6 +55,7 @@ inline void CheckScalar(const char* row, const char* node, const std::vector<Sca
     sq6n::Rig r(node);
     Ck(r.node != nullptr, row, c.label, "the component can be added to a graph");
     if (!r.node) continue;
+    if (c.nin < 0) r.Set(0, fl::Value::Null());
     for (int i = 0; i < c.nin; ++i) r.Set(i, ((c.int_mask >> i) & 1u) ? sq6n::I(static_cast<long long>(c.in[i])) : sq6n::N(c.in[i]));
     sq6n::BothWays(r, c.label, [&](sq6n::Rig& x, const std::string& w) { CheckNumberOut(row, w, x, 0, c.refuse, c.want, c.tol); });
   }
@@ -83,6 +84,27 @@ inline void CheckSeries(const char* row, const char* node, const std::vector<Ser
         return;
       }
       for (size_t i = 0; i < got.size() && i < c.want.size(); ++i) Ck(Close(got[i], c.want[i], c.tol), row, w.c_str(), "item " + std::to_string(i) + " got " + Num(got[i]) + ", want " + Num(c.want[i]));
+    });
+  }
+  Count(row, group, n);
+}
+
+// Series count handling: items are 0, 1, 2, ... so the last item must be want_count - 1.
+inline void CheckCount(const char* row, const char* node, const std::vector<CountCase>& cases, const char* group) {
+  int n = 0;
+  for (const CountCase& c : cases) {
+    if (std::string(c.clause) != group) continue;
+    ++n;
+    sq6n::Rig r(node);
+    Ck(r.node != nullptr, row, c.label, "the component can be added to a graph");
+    if (!r.node) continue;
+    r.Set(0, sq6n::N(0.0));
+    r.Set(1, sq6n::N(1.0));
+    r.Set(2, c.kind == 1 ? fl::Value::Null() : sq6n::N(c.count));
+    sq6n::BothWays(r, c.label, [&](sq6n::Rig& x, const std::string& w) {
+      const std::vector<double> got = x.Numbers(0);
+      Ck(static_cast<int>(got.size()) == c.want_count, row, w.c_str(), "item count " + std::to_string(got.size()) + ", want " + std::to_string(c.want_count));
+      if (c.want_count > 0 && !got.empty()) Ck(got.back() == static_cast<double>(c.want_count - 1), row, w.c_str(), "last item got " + Num(got.back()) + ", want " + std::to_string(c.want_count - 1));
     });
   }
   Count(row, group, n);
@@ -129,6 +151,7 @@ inline void CheckVec(const char* row, const char* node, const std::vector<VecCas
     sq6n::Rig r(node);
     Ck(r.node != nullptr, row, c.label, "the component can be added to a graph");
     if (!r.node) continue;
+    if (c.nin < 0) r.Set(0, fl::Value::Null());
     if (c.nin > 0) r.Set(0, ToValue(c.a));
     if (c.nin > 1) r.Set(1, ToValue(c.b));
     if (c.unit >= 0) r.Set(2, sq6n::B(c.unit == 1));
@@ -182,8 +205,9 @@ inline void CheckSplit(const char* row, const char* node, int port, const std::v
     sq6n::Rig r(node);
     Ck(r.node != nullptr, row, c.label, "the component can be added to a graph");
     if (!r.node) continue;
-    r.Set(0, sq6n::P(c.p.x, c.p.y, c.p.z));
-    const double want = port == 0 ? c.p.x : (port == 1 ? c.p.y : c.p.z);
+    if (c.none) r.Set(0, fl::Value::Null());
+    else r.Set(0, sq6n::P(c.p.x, c.p.y, c.p.z));
+    const double want = c.none ? 0.0 : (port == 0 ? c.p.x : (port == 1 ? c.p.y : c.p.z));
     sq6n::BothWays(r, c.label, [&](sq6n::Rig& x, const std::string& w) { CheckNumberOut(row, w, x, port, false, want, 0.0); });
   }
   Count(row, group, n);
