@@ -186,8 +186,15 @@ def build_cross(t):
         cr = cross(a, b)
         ln = math.sqrt(dot(cr, cr))
         vcase(t, c, lab, a, b, 1, tuple(x / ln for x in cr), ln)
+    for lab, c, a, b in [("unitize on, a tiny result of length 1e-10 is unitized", "c5", (1e-5, 0, 0), (0, 1e-5, 0))]:
+        cr = cross(a, b)
+        ln = math.sqrt(dot(cr, cr))
+        vcase(t, c, lab, a, b, 1, tuple(x / ln for x in cr), ln, tol=1e-20)
     for lab, c, a, b in [("unitize on, parallel stays zero with length zero", "c6", (1, 2, 3), (2, 4, 6))]:
         vcase(t, c, lab, a, b, 1, (0, 0, 0), 0.0)
+    for lab, c, a, b in [("unitize on, result of length exactly 1e-12 stays as it is", "c6", (1e-6, 0, 0), (0, 1e-6, 0)), ("unitize on, result of length 9e-13 stays as it is", "c6", (9e-7, 0, 0), (0, 1e-6, 0))]:
+        cr = cross(a, b)
+        vcase(t, c, lab, a, b, 1, cr, math.sqrt(dot(cr, cr)), tol=1e-20)
 
 
 def build_dot(t):
@@ -202,7 +209,7 @@ def build_unit(t):
                       ("very small but not zero", "c3", (1e-6, 0, 0)), ("small, 1.1e-12 long", "c3", (0, 1.1e-12, 0)), ("large", "c3", (1e8, -1e8, 2e8))]:
         ln = math.sqrt(dot(a, a))
         vcase(t, c, lab, a, (0, 0, 0), -1, tuple(x / ln for x in a), None, nin=1)
-    for lab, c, a in [("the zero vector", "c4", (0, 0, 0)), ("shorter than 1e-12 (9e-13)", "c4", (9e-13, 0, 0)), ("shorter than 1e-12, along a diagonal", "c4", (4e-13, 4e-13, 4e-13))]:
+    for lab, c, a in [("the zero vector", "c4", (0, 0, 0)), ("exactly 1e-12 long", "c4", (1e-12, 0, 0)), ("exactly 1e-12 long, on the z axis, negative", "c4", (0, 0, -1e-12)), ("shorter than 1e-12 (9e-13)", "c4", (9e-13, 0, 0)), ("shorter than 1e-12, along a diagonal", "c4", (4e-13, 4e-13, 4e-13))]:
         vcase(t, c, lab, a, (0, 0, 0), -1, None, None, refuse=True, nin=1)
 
 
@@ -268,7 +275,7 @@ def define():
     S("D8-REVIT-CENSUS-1461", "FamCensusTenSqrt", "Sqrt", "Sqrt", "k_sqrt", ["Sqrt", 1, 0],
       "Dino 8's Sqrt component (the Flow engine) gives the square root of a number that is zero or positive: 0, 1, 4 and a quarter give 0, 1, 2 and a half, non-squares such as 2, 3 and 123456789 give the rounded root, and 1e-6 and 1e12 give 1e-3 and 1e6.",
       {"c1": "perfect squares (0, 1, 4, 0.25) give exact roots", "c2": "2, 3 and one millionth give the rounded square root", "c3": "a large square (1e12) and a large non-square"},
-      "negative inputs (the node's own result for them is not pinned), lists item by item, the node description", "Python math.sqrt", "numbers within 1e-13 relative of the Python value")
+      "negative inputs (the node's own result for them is not pinned), the sign of a zero result for an input of negative zero, lists item by item, the node description", "Python math.sqrt", "numbers within 1e-13 relative of the Python value")
     S("D8-REVIT-CENSUS-1445", "FamCensusTenRadians", "Radians", "Radians", "k_rad", ["Radians", 1, 0],
       "Dino 8's Radians component (the Flow engine) converts degrees to radians by multiplying by pi over 180: 180 gives pi, 90 gives pi over 2, 0 gives 0, 1 gives 0.017453..., negative angles keep their sign and 720 degrees gives four pi (angles are not reduced to one turn).",
       {"c1": "0, 90, 180, 360 and 1 degree", "c2": "negative angles and 720 degrees (no reduction)", "c3": "a fractional angle (37.5)"},
@@ -292,7 +299,7 @@ def define():
     S("D8-REVIT-CENSUS-1447", "FamCensusTenFactorial", "Factorial", "Factorial", "k_fact", ["Factorial", 1, 1],
       "Dino 8's Factorial component (the Flow engine) gives n factorial for a whole number n from 0 to 170 (0 and 1 give 1, n up to 20 are exact, larger values agree with the exact integer to 1e-13 relative) and refuses a negative number and a number above 170, whose factorial does not fit a double.",
       {"c1": "0 to 10 factorial exactly", "c2": "12, 15 and 20 factorial exactly", "c3": "21, 25, 50, 100 and 170 factorial to 1e-13 relative", "c4": "-1, -5, 171 and 1000 are refused with an error and no result"},
-      "the warning text above 20 factorial, non-integer inputs, lists item by item, the node description", "exact integer factorial (Python math.factorial)", "exact up to 20 factorial, 1e-13 relative above; refusals have an error message and no output")
+      "the warning text above 20 factorial, the default input value, non-integer inputs, lists item by item, the node description", "exact integer factorial (Python math.factorial)", "exact up to 20 factorial, 1e-13 relative above; refusals have an error message and no output")
     S("D8-REVIT-CENSUS-1472", "FamCensusTenSeries", "Series", "Series", "k_series", ["Series"],
       "Dino 8's Series component (the Flow engine) gives Count numbers Start + Step x i for i from 0: any sign and fraction of Start and Step, a zero step (repeats Start), a count of 1, and no numbers for a count of 0 or below; each item is worked out from its index so that tenth steps do not drift; at most 100000 numbers come out, whatever count is asked.",
       {"c1": "five items from 0 step 1 and a negative step", "c2": "a zero step and a single item", "c3": "fractional start and step", "c4": "count 0 and count -3 give an empty list", "c5": "ten tenths and a large start with a tiny step agree with Start + Step x i to 1e-9", "c6": "counts of 100000, 100001 and a million give 100000 numbers, the first being Start and the last Start + Step x 99999"},
@@ -302,17 +309,17 @@ def define():
       {"c1": "the sum and running sums of short integer lists and a single item", "c2": "negative items and fractions", "c3": "the running sums follow the order of the list", "c4": "ten tenths and a large and small mix agree with sequential addition to 1e-9"},
       "an empty list, nested lists and trees, non-number items, the node description", "sequential addition of the items in Python floats", "numbers within 1e-9 (the count of running sums exact)", checker="CheckSum")
     S("D8-REVIT-CENSUS-1675", "FamCensusTenCross", "Cross Product", "Cross Product", "k_cross", ["Cross Product"],
-      "Dino 8's Cross Product component (the Flow engine) gives the vector cross product A x B by the right-hand rule and, as a second output, its length: x cross y is z, y cross x is -z, parallel vectors and a zero vector give the zero vector with length 0, and with the Unitize input on the result has length 1 while the length output still reports the length before unitizing; unitizing a zero result leaves it zero.",
-      {"c1": "the unit axes in both orders", "c2": "general integer and fractional vectors (and the length output)", "c3": "parallel, antiparallel and zero vectors", "c4": "with Unitize off the result is the plain cross product", "c5": "with Unitize on the result has length 1 and the length output is the length before unitizing", "c6": "Unitize on with parallel vectors stays zero"},
-      "the warning text for parallel vectors, planes and other kinds as inputs, lists item by item, the node description", "exact arithmetic cross product (a2 b3 - a3 b2, ...)", "numbers within 1e-12 of the closed form", checker="CheckVec")
+      "Dino 8's Cross Product component (the Flow engine) gives the vector cross product A x B by the right-hand rule and, as a second output, its length: x cross y is z, y cross x is -z, parallel vectors and a zero vector give the zero vector with length 0, and with the Unitize input on the result has length 1 while the length output still reports the length before unitizing; unitizing leaves a result no longer than 1e-12 (a zero result included) as it is.",
+      {"c1": "the unit axes in both orders", "c2": "general integer and fractional vectors (and the length output)", "c3": "parallel, antiparallel and zero vectors", "c4": "with Unitize off the result is the plain cross product", "c5": "with Unitize on the result has length 1 (also for a result as short as 1e-10) and the length output is the length before unitizing", "c6": "Unitize on with parallel vectors stays zero, and a result no longer than 1e-12 (exactly 1e-12, 9e-13) stays as it is"},
+      "the warning text for parallel vectors, a Unitize input that is not a boolean, whether the Unitize port is marked optional, planes and other kinds as inputs, lists item by item, the node description", "exact arithmetic cross product (a2 b3 - a3 b2, ...)", "numbers within 1e-12 of the closed form", checker="CheckVec")
     S("D8-REVIT-CENSUS-1676", "FamCensusTenDot", "Dot Product", "Dot Product", "k_dot", ["Dot Product"],
       "Dino 8's Dot Product component (the Flow engine) gives the dot product of two vectors, the sum of the products of matching components: (1, 2, 3) . (4, 5, 6) is 32, perpendicular vectors give 0, opposite vectors give a negative number, and every component of both vectors counts.",
       {"c1": "integer and fractional vectors", "c2": "perpendicular vectors give 0", "c3": "opposite directions give a negative result", "c4": "each of the three components contributes (axis vector against 7, 11, 13)", "c5": "the order of the two vectors does not matter"},
       "the unit angle interpretation, points as inputs, lists item by item, the node description", "exact arithmetic a1 b1 + a2 b2 + a3 b3", "numbers within 1e-12 of the closed form", checker="CheckVec")
     S("D8-REVIT-CENSUS-1673", "FamCensusTenUnitVector", "Unit Vector", "Unit Vector", "k_unit", ["Unit Vector"],
-      "Dino 8's Unit Vector component (the Flow engine) gives the vector scaled to length 1 with the same direction ((3, 4, 0) gives (0.6, 0.8, 0), (0, 0, -5) gives (0, 0, -1), a vector of length 1e-6 and one of length 1e8 are scaled too) and refuses a vector no longer than 1e-12 (the zero vector, 9e-13 long and 4e-13 along a diagonal) with an error and no result; 1.1e-12 is long enough.",
-      {"c1": "(3, 4, 0), (0, 0, -5), the space diagonal and a mixed-sign vector give the unit vector", "c2": "a unit vector stays itself", "c3": "very small (1e-6, 1.1e-12) and large vectors are scaled", "c4": "the zero vector and vectors shorter than 1e-12 are refused with an error and no result"},
-      "the exact boundary at 1e-12, lists item by item, points as inputs, the node description", "closed form v / |v| in Python floats", "numbers within 1e-12 of the closed form; refusals have an error message and no output", checker="CheckVec")
+      "Dino 8's Unit Vector component (the Flow engine) gives the vector scaled to length 1 with the same direction ((3, 4, 0) gives (0.6, 0.8, 0), (0, 0, -5) gives (0, 0, -1), a vector of length 1e-6 and one of length 1e8 are scaled too) and refuses a vector no longer than 1e-12 (the zero vector, one exactly 1e-12 long, 9e-13 long and 4e-13 along a diagonal) with an error and no result; 1.1e-12 is long enough.",
+      {"c1": "(3, 4, 0), (0, 0, -5), the space diagonal and a mixed-sign vector give the unit vector", "c2": "a unit vector stays itself", "c3": "very small (1e-6, 1.1e-12) and large vectors are scaled", "c4": "the zero vector and vectors no longer than 1e-12 (exactly 1e-12 included) are refused with an error and no result"},
+      "lists item by item, points as inputs, the node description", "closed form v / |v| in Python floats", "numbers within 1e-12 of the closed form; refusals have an error message and no output", checker="CheckVec")
     S("D8-REVIT-CENSUS-1678", "FamCensusTenVectorReverse", "Vector Reverse", "Vector Reverse", "k_rev", ["Vector Reverse"],
       "Dino 8's Vector Reverse component (the Flow engine) gives the opposite vector with every component's sign changed: (1, 2, 3) gives (-1, -2, -3), mixed signs flip each, the zero vector stays zero.",
       {"c1": "positive and mixed-sign vectors", "c2": "the zero vector and a single axis", "c3": "a vector that is already negative becomes positive"},

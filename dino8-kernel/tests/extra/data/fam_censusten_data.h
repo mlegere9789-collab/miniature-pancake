@@ -217,7 +217,10 @@ inline const std::vector<VecCase> k_cross = {
     {"unitize on, scaled axes", "c5", 2, {0.0, 3.0, 0.0}, {0.0, 0.0, 2.0}, 1, true, {1.0, 0.0, 0.0}, true, 6.0, false, 1e-12},
     {"unitize on, general", "c5", 2, {1.0, 2.0, 3.0}, {4.0, 5.0, 6.0}, 1, true, {-0.408248290463863, 0.816496580927726, -0.408248290463863}, true, 7.3484692283495345, false, 1e-12},
     {"unitize on, reversed order", "c5", 2, {4.0, 5.0, 6.0}, {1.0, 2.0, 3.0}, 1, true, {0.408248290463863, -0.816496580927726, 0.408248290463863}, true, 7.3484692283495345, false, 1e-12},
+    {"unitize on, a tiny result of length 1e-10 is unitized", "c5", 2, {1e-05, 0.0, 0.0}, {0.0, 1e-05, 0.0}, 1, true, {0.0, 0.0, 1.0}, true, 1.0000000000000002e-10, false, 1e-20},
     {"unitize on, parallel stays zero with length zero", "c6", 2, {1.0, 2.0, 3.0}, {2.0, 4.0, 6.0}, 1, true, {0.0, 0.0, 0.0}, true, 0.0, false, 1e-12},
+    {"unitize on, result of length exactly 1e-12 stays as it is", "c6", 2, {1e-06, 0.0, 0.0}, {0.0, 1e-06, 0.0}, 1, true, {0.0, 0.0, 1e-12}, true, 1e-12, false, 1e-20},
+    {"unitize on, result of length 9e-13 stays as it is", "c6", 2, {9e-07, 0.0, 0.0}, {0.0, 1e-06, 0.0}, 1, true, {0.0, 0.0, 8.999999999999999e-13}, true, 8.999999999999999e-13, false, 1e-20},
 };
 
 inline const std::vector<VecCase> k_dot = {
@@ -242,6 +245,8 @@ inline const std::vector<VecCase> k_unit = {
     {"small, 1.1e-12 long", "c3", 1, {0.0, 1.1e-12, 0.0}, {0.0, 0.0, 0.0}, -1, true, {0.0, 1.0, 0.0}, false, 0.0, false, 1e-12},
     {"large", "c3", 1, {100000000.0, -100000000.0, 200000000.0}, {0.0, 0.0, 0.0}, -1, true, {0.408248290463863, -0.408248290463863, 0.816496580927726}, false, 0.0, false, 1e-12},
     {"the zero vector", "c4", 1, {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}, -1, false, {0.0, 0.0, 0.0}, false, 0.0, true, 1e-12},
+    {"exactly 1e-12 long", "c4", 1, {1e-12, 0.0, 0.0}, {0.0, 0.0, 0.0}, -1, false, {0.0, 0.0, 0.0}, false, 0.0, true, 1e-12},
+    {"exactly 1e-12 long, on the z axis, negative", "c4", 1, {0.0, 0.0, -1e-12}, {0.0, 0.0, 0.0}, -1, false, {0.0, 0.0, 0.0}, false, 0.0, true, 1e-12},
     {"shorter than 1e-12 (9e-13)", "c4", 1, {9e-13, 0.0, 0.0}, {0.0, 0.0, 0.0}, -1, false, {0.0, 0.0, 0.0}, false, 0.0, true, 1e-12},
     {"shorter than 1e-12, along a diagonal", "c4", 1, {4e-13, 4e-13, 4e-13}, {0.0, 0.0, 0.0}, -1, false, {0.0, 0.0, 0.0}, false, 0.0, true, 1e-12},
 };

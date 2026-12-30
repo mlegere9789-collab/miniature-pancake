@@ -141,7 +141,7 @@
     "text": "a large square (1e12) and a large non-square"
    }
   ],
-  "rest": "negative inputs (the node's own result for them is not pinned), lists item by item, the node description",
+  "rest": "negative inputs (the node's own result for them is not pinned), the sign of a zero result for an input of negative zero, lists item by item, the node description",
   "notes": "P2 census10 2026-12-30: test extra::FamCensusTenSqrt in dino8-kernel/tests/extra/fam_censusten_tests.cpp, tables from tools/xo/family_harness/gen_censusten.py (oracle: Python math.sqrt); clauses c1, c2, c3 all asserted; narrowed to the Dino Flow component Sqrt, remainder in open row D8-REVIT-SPLITB-6005"
  },
  {
@@ -339,7 +339,7 @@
     "text": "-1, -5, 171 and 1000 are refused with an error and no result"
    }
   ],
-  "rest": "the warning text above 20 factorial, non-integer inputs, lists item by item, the node description",
+  "rest": "the warning text above 20 factorial, the default input value, non-integer inputs, lists item by item, the node description",
   "notes": "P2 census10 2026-12-30: test extra::FamCensusTenFactorial in dino8-kernel/tests/extra/fam_censusten_tests.cpp, tables from tools/xo/family_harness/gen_censusten.py (oracle: exact integer factorial (Python math.factorial)); clauses c1, c2, c3, c4 all asserted; narrowed to the Dino Flow component Factorial, remainder in open row D8-REVIT-SPLITB-6011"
  },
  {
@@ -422,8 +422,8 @@
   "test": "extra::FamCensusTenCross",
   "program": "revit",
   "op": "the Flow component Cross Product",
-  "statement": "Dino 8's Cross Product component (the Flow engine) gives the vector cross product A x B by the right-hand rule and, as a second output, its length: x cross y is z, y cross x is -z, parallel vectors and a zero vector give the zero vector with length 0, and with the Unitize input on the result has length 1 while the length output still reports the length before unitizing; unitizing a zero result leaves it zero.",
-  "corpus": "fam_censusten_tests.cpp with data/fam_censusten_data.h (gen_censusten.py): 15 cases in 6 clause groups (c1 4, c2 2, c3 3, c4 2, c5 3, c6 1) from exact arithmetic cross product (a2 b3 - a3 b2, ...)",
+  "statement": "Dino 8's Cross Product component (the Flow engine) gives the vector cross product A x B by the right-hand rule and, as a second output, its length: x cross y is z, y cross x is -z, parallel vectors and a zero vector give the zero vector with length 0, and with the Unitize input on the result has length 1 while the length output still reports the length before unitizing; unitizing leaves a result no longer than 1e-12 (a zero result included) as it is.",
+  "corpus": "fam_censusten_tests.cpp with data/fam_censusten_data.h (gen_censusten.py): 18 cases in 6 clause groups (c1 4, c2 2, c3 3, c4 2, c5 4, c6 3) from exact arithmetic cross product (a2 b3 - a3 b2, ...)",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "numbers within 1e-12 of the closed form"
@@ -447,14 +447,14 @@
    },
    {
     "id": "c5",
-    "text": "with Unitize on the result has length 1 and the length output is the length before unitizing"
+    "text": "with Unitize on the result has length 1 (also for a result as short as 1e-10) and the length output is the length before unitizing"
    },
    {
     "id": "c6",
-    "text": "Unitize on with parallel vectors stays zero"
+    "text": "Unitize on with parallel vectors stays zero, and a result no longer than 1e-12 (exactly 1e-12, 9e-13) stays as it is"
    }
   ],
-  "rest": "the warning text for parallel vectors, planes and other kinds as inputs, lists item by item, the node description",
+  "rest": "the warning text for parallel vectors, a Unitize input that is not a boolean, whether the Unitize port is marked optional, planes and other kinds as inputs, lists item by item, the node description",
   "notes": "P2 census10 2026-12-30: test extra::FamCensusTenCross in dino8-kernel/tests/extra/fam_censusten_tests.cpp, tables from tools/xo/family_harness/gen_censusten.py (oracle: exact arithmetic cross product (a2 b3 - a3 b2, ...)); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the Dino Flow component Cross Product, remainder in open row D8-REVIT-SPLITB-6014"
  },
  {
@@ -500,8 +500,8 @@
   "test": "extra::FamCensusTenUnitVector",
   "program": "revit",
   "op": "the Flow component Unit Vector",
-  "statement": "Dino 8's Unit Vector component (the Flow engine) gives the vector scaled to length 1 with the same direction ((3, 4, 0) gives (0.6, 0.8, 0), (0, 0, -5) gives (0, 0, -1), a vector of length 1e-6 and one of length 1e8 are scaled too) and refuses a vector no longer than 1e-12 (the zero vector, 9e-13 long and 4e-13 along a diagonal) with an error and no result; 1.1e-12 is long enough.",
-  "corpus": "fam_censusten_tests.cpp with data/fam_censusten_data.h (gen_censusten.py): 11 cases in 4 clause groups (c1 4, c2 1, c3 3, c4 3) from closed form v / |v| in Python floats",
+  "statement": "Dino 8's Unit Vector component (the Flow engine) gives the vector scaled to length 1 with the same direction ((3, 4, 0) gives (0.6, 0.8, 0), (0, 0, -5) gives (0, 0, -1), a vector of length 1e-6 and one of length 1e8 are scaled too) and refuses a vector no longer than 1e-12 (the zero vector, one exactly 1e-12 long, 9e-13 long and 4e-13 along a diagonal) with an error and no result; 1.1e-12 is long enough.",
+  "corpus": "fam_censusten_tests.cpp with data/fam_censusten_data.h (gen_censusten.py): 13 cases in 4 clause groups (c1 4, c2 1, c3 3, c4 5) from closed form v / |v| in Python floats",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "numbers within 1e-12 of the closed form; refusals have an error message and no output"
@@ -521,10 +521,10 @@
    },
    {
     "id": "c4",
-    "text": "the zero vector and vectors shorter than 1e-12 are refused with an error and no result"
+    "text": "the zero vector and vectors no longer than 1e-12 (exactly 1e-12 included) are refused with an error and no result"
    }
   ],
-  "rest": "the exact boundary at 1e-12, lists item by item, points as inputs, the node description",
+  "rest": "lists item by item, points as inputs, the node description",
   "notes": "P2 census10 2026-12-30: test extra::FamCensusTenUnitVector in dino8-kernel/tests/extra/fam_censusten_tests.cpp, tables from tools/xo/family_harness/gen_censusten.py (oracle: closed form v / |v| in Python floats); clauses c1, c2, c3, c4 all asserted; narrowed to the Dino Flow component Unit Vector, remainder in open row D8-REVIT-SPLITB-6016"
  },
  {
