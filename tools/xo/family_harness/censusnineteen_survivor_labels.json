@@ -1,0 +1,173 @@
+[
+ {
+  "gate": "a",
+  "file": "dino8-kernel/src/cmpnodes_censusnineteen.cpp",
+  "line": 28,
+  "operator": "literal-float",
+  "mutation": "0.0 -> 1.0",
+  "label": "equivalent",
+  "reason": "Blank: the initial fill value of the output plane is overwritten for every element by each caller (Convolve3x3, DirectionalBlur, IdMask, Pixelate, RotateQuarter, ScaleNearest, SplitAt write every output pixel and channel before returning), so the fill value is never observable"
+ },
+ {
+  "gate": "a",
+  "file": "dino8-kernel/src/cmpnodes_censusnineteen.cpp",
+  "line": 169,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 3",
+  "label": "equivalent",
+  "reason": "ColorSpill: the dividend (channel + 1) is never negative and in C++ a % -3 equals a % 3 for a non-negative a, so the index is unchanged"
+ },
+ {
+  "gate": "a",
+  "file": "dino8-kernel/src/cmpnodes_censusnineteen.cpp",
+  "line": 170,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 3",
+  "label": "equivalent",
+  "reason": "ColorSpill: the dividend (channel + 2) is never negative and in C++ a % -3 equals a % 3 for a non-negative a, so the index is unchanged"
+ },
+ {
+  "gate": "a",
+  "file": "dino8-kernel/src/cmpnodes_censusnineteen.cpp",
+  "line": 177,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "label": "equivalent",
+  "reason": "LinearToSrgb: for v = 0 the next branch gives 12.92 * 0 = 0, the same as the early return, and `return {}` of a double is 0.0, the same value as the early return"
+ },
+ {
+  "gate": "a",
+  "file": "dino8-kernel/src/cmpnodes_censusnineteen.cpp",
+  "line": 177,
+  "operator": "relational",
+  "mutation": "<= -> <",
+  "label": "equivalent",
+  "reason": "LinearToSrgb: for v = 0 the next branch gives 12.92 * 0 = 0, the same as the early return, and `return {}` of a double is 0.0, the same value as the early return"
+ },
+ {
+  "gate": "a",
+  "file": "dino8-kernel/src/cmpnodes_censusnineteen.cpp",
+  "line": 186,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "killed under AddressSanitizer",
+  "reason": "undefined behaviour: the loop bound one too far reads or writes one element past the end of a vector; the value tests cannot see it, but the same edit run under AddressSanitizer aborts with a heap-buffer-overflow in the family test binary"
+ },
+ {
+  "gate": "b",
+  "file": "dino8-kernel/src/cmpnodes_censusnineteen.cpp",
+  "line": 211,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "killed under AddressSanitizer",
+  "reason": "undefined behaviour: the loop bound one too far reads or writes one element past the end of a vector; the value tests cannot see it, but the same edit run under AddressSanitizer aborts with a heap-buffer-overflow in the family test binary"
+ },
+ {
+  "gate": "b",
+  "file": "dino8-kernel/src/cmpnodes_censusnineteen.cpp",
+  "line": 212,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "killed under AddressSanitizer",
+  "reason": "undefined behaviour: the loop bound one too far reads or writes one element past the end of a vector; the value tests cannot see it, but the same edit run under AddressSanitizer aborts with a heap-buffer-overflow in the family test binary"
+ },
+ {
+  "gate": "b",
+  "file": "dino8-kernel/src/cmpnodes_censusnineteen.cpp",
+  "line": 232,
+  "operator": "arith",
+  "mutation": "+ -> -",
+  "label": "equivalent",
+  "reason": "Despeckle: the offsets -1, 0, 1 are symmetric, so x - i over the three values of i visits the same pixels as x + i and the sum is the same set of terms"
+ },
+ {
+  "gate": "b",
+  "file": "dino8-kernel/src/cmpnodes_censusnineteen.cpp",
+  "line": 232,
+  "operator": "arith",
+  "mutation": "+ -> -",
+  "label": "equivalent",
+  "reason": "Despeckle: the offsets -1, 0, 1 are symmetric, so x - i over the three values of i visits the same pixels as x + i and the sum is the same set of terms"
+ },
+ {
+  "gate": "b",
+  "file": "dino8-kernel/src/cmpnodes_censusnineteen.cpp",
+  "line": 245,
+  "operator": "arith",
+  "mutation": "- -> +",
+  "label": "equivalent",
+  "reason": "HueCorrect: replacing - 0.5 by + 0.5 shifts the hue by exactly one whole turn, and FromHsv takes the hue modulo 1, so the colour is the same (within rounding of a few 1e-16)"
+ },
+ {
+  "gate": "b",
+  "file": "dino8-kernel/src/cmpnodes_censusnineteen.cpp",
+  "line": 256,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "killed under AddressSanitizer",
+  "reason": "undefined behaviour: the loop bound one too far reads or writes one element past the end of a vector; the value tests cannot see it, but the same edit run under AddressSanitizer aborts with a heap-buffer-overflow in the family test binary"
+ },
+ {
+  "gate": "b",
+  "file": "dino8-kernel/src/cmpnodes_censusnineteen.cpp",
+  "line": 266,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "killed under AddressSanitizer",
+  "reason": "undefined behaviour: the loop bound one too far reads or writes one element past the end of a vector; the value tests cannot see it, but the same edit run under AddressSanitizer aborts with a heap-buffer-overflow in the family test binary"
+ },
+ {
+  "gate": "b",
+  "file": "dino8-kernel/src/cmpnodes_censusnineteen.cpp",
+  "line": 295,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "equivalent",
+  "reason": "Pixelate: a row of blocks starting at by = height has an empty row range (y1 = min(by + s, h) = h = by), so nothing is written; the mean it computes there is never stored"
+ },
+ {
+  "gate": "b",
+  "file": "dino8-kernel/src/cmpnodes_censusnineteen.cpp",
+  "line": 296,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "equivalent",
+  "reason": "Pixelate: a block starting at bx = width has an empty column range (x1 = min(bx + s, w) = w = bx), so nothing is written; the mean it computes there is never stored"
+ },
+ {
+  "gate": "b",
+  "file": "dino8-kernel/src/cmpnodes_censusnineteen.cpp",
+  "line": 313,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 4",
+  "label": "equivalent",
+  "reason": "RotateQuarter: both operands of the % 4 are non-negative at that point and in C++ a % -4 equals a % 4 for a non-negative a, so the turn count is unchanged"
+ },
+ {
+  "gate": "b",
+  "file": "dino8-kernel/src/cmpnodes_censusnineteen.cpp",
+  "line": 313,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 4",
+  "label": "equivalent",
+  "reason": "RotateQuarter: both operands of the % 4 are non-negative at that point and in C++ a % -4 equals a % 4 for a non-negative a, so the turn count is unchanged"
+ },
+ {
+  "gate": "b",
+  "file": "dino8-kernel/src/cmpnodes_censusnineteen.cpp",
+  "line": 314,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 2",
+  "label": "equivalent",
+  "reason": "RotateQuarter: t is 0 to 3, non-negative, and a % -2 equals a % 2 for a non-negative a"
+ },
+ {
+  "gate": "b",
+  "file": "dino8-kernel/src/cmpnodes_censusnineteen.cpp",
+  "line": 358,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "killed under AddressSanitizer",
+  "reason": "undefined behaviour: the loop bound one too far reads or writes one element past the end of a vector; the value tests cannot see it, but the same edit run under AddressSanitizer aborts with a heap-buffer-overflow in the family test binary"
+ }
+]

@@ -1,0 +1,681 @@
+{
+ "batch_id": "p2-census19",
+ "branch": "w0-p2-census19",
+ "scope_note": "These credits cover 21 Blender compositor-node rows (channel, luminance, chroma, colour and difference keys, colour spill, display transform, 3x3 convolution, directional blur, despeckle, hue correction, id mask, level statistics, vector normalisation, pixelate, quarter-turn rotation, nearest scaling, split, switch, depth combine and relative-to-pixel) whose pixel maths the kernel has as small headless functions, each rewritten into a measurable clause set and pinned by tables from independent Python oracles; none claims equality with Blender's output image.",
+ "claim_map": {
+  "file": "dino8-kernel/src/cmpnodes_censusnineteen.cpp",
+  "note": "Claimed code: every function of the file, in two groups gated with every mutant the tool generates (max per line 12, no cap on the count) over the lines listed; no claimed line is excluded. The shared helpers (Require, CheckPlane, Blank, At, Ref, SameShape, Luma, ToHsv, FromHsv, ChromaOf, Ramp2, CyclicCurve) are in group a. Survivors are labelled in tools/xo/family_harness/censusnineteen_survivor_labels.json; the loop-bound survivors were killed under AddressSanitizer.",
+  "tests_run": "all 21 tests of the family against both groups",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census19_gate/a.json",
+    "file": "dino8-kernel/src/cmpnodes_censusnineteen.cpp",
+    "lines": "1-200",
+    "what": "helpers (plane checks, edge-clamped access, luma, HSV conversion both ways, chroma, ramps, cyclic curve), KeyRamp, ChannelKey, LuminanceKey, ChromaKey, ColorKey, DifferenceKey, ColorSpill, LinearToSrgb, ConvertToDisplay and most of Convolve3x3",
+    "rows": [
+     "D8-BLENDER-CMPNODE-0010",
+     "D8-BLENDER-CMPNODE-0055",
+     "D8-BLENDER-CMPNODE-0011",
+     "D8-BLENDER-CMPNODE-0014",
+     "D8-BLENDER-CMPNODE-0030",
+     "D8-BLENDER-CMPNODE-0015",
+     "D8-BLENDER-CMPNODE-0018",
+     "D8-BLENDER-CMPNODE-0019",
+     "D8-BLENDER-CMPNODE-0026",
+     "D8-BLENDER-CMPNODE-0029",
+     "D8-BLENDER-CMPNODE-0042",
+     "D8-BLENDER-CMPNODE-0044",
+     "D8-BLENDER-CMPNODE-0054",
+     "D8-BLENDER-CMPNODE-0061",
+     "D8-BLENDER-CMPNODE-0064",
+     "D8-BLENDER-CMPNODE-0072",
+     "D8-BLENDER-CMPNODE-0073",
+     "D8-BLENDER-CMPNODE-0078",
+     "D8-BLENDER-CMPNODE-0081",
+     "D8-BLENDER-CMPNODE-0090",
+     "D8-BLENDER-CMPNODE-0071"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census19_gate/b.json",
+    "file": "dino8-kernel/src/cmpnodes_censusnineteen.cpp",
+    "lines": "201-390",
+    "what": "the end of Convolve3x3, DirectionalBlur, Despeckle, HueCorrect, IdMask, Levels, NormalNode, Pixelate, RotateQuarter, ScaleNearest, SplitAt, SwitchImage, DepthCombine, RelativeToPixel",
+    "rows": [
+     "D8-BLENDER-CMPNODE-0010",
+     "D8-BLENDER-CMPNODE-0055",
+     "D8-BLENDER-CMPNODE-0011",
+     "D8-BLENDER-CMPNODE-0014",
+     "D8-BLENDER-CMPNODE-0030",
+     "D8-BLENDER-CMPNODE-0015",
+     "D8-BLENDER-CMPNODE-0018",
+     "D8-BLENDER-CMPNODE-0019",
+     "D8-BLENDER-CMPNODE-0026",
+     "D8-BLENDER-CMPNODE-0029",
+     "D8-BLENDER-CMPNODE-0042",
+     "D8-BLENDER-CMPNODE-0044",
+     "D8-BLENDER-CMPNODE-0054",
+     "D8-BLENDER-CMPNODE-0061",
+     "D8-BLENDER-CMPNODE-0064",
+     "D8-BLENDER-CMPNODE-0072",
+     "D8-BLENDER-CMPNODE-0073",
+     "D8-BLENDER-CMPNODE-0078",
+     "D8-BLENDER-CMPNODE-0081",
+     "D8-BLENDER-CMPNODE-0090",
+     "D8-BLENDER-CMPNODE-0071"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-BLENDER-CMPNODE-0010",
+   "tests": [
+    "extra::FamCensusNineteenChannelKey"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "RGB model: each of the three channels of one colour at values below, at, inside and above the limits"
+    },
+    {
+     "id": "c2",
+     "text": "HSV model: hue in turns, saturation and value of saturated, pastel and grey colours"
+    },
+    {
+     "id": "c3",
+     "text": "YCbCr 709 model: Y, Cb and Cr of coloured and grey pixels (grey gives Cb = Cr = 0.5)"
+    },
+    {
+     "id": "c4",
+     "text": "refusals: a ramp whose high limit is not above its low limit (equal and reversed) and a channel index outside 0..2"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census19_gate/a.json",
+    "parity/qc/w0_p2_census19_gate/b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8101"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CMPNODE-0055",
+   "tests": [
+    "extra::FamCensusNineteenLuminanceKey"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "each primary and white at fixed limits: the luma weights 0.2126, 0.7152 and 0.0722 are each told apart by a pure-primary case"
+    },
+    {
+     "id": "c2",
+     "text": "both sides of both limits: luma below, at and above the low limit and the high limit, and the quarter and three-quarter points"
+    },
+    {
+     "id": "c3",
+     "text": "refusals: equal limits and reversed limits"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census19_gate/a.json",
+    "parity/qc/w0_p2_census19_gate/b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8102"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CMPNODE-0011",
+   "tests": [
+    "extra::FamCensusNineteenChromaKey"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the key colour itself and greys give distance 0 and a pixel of the opposite hue gives a large distance, hard edge"
+    },
+    {
+     "id": "c2",
+     "text": "falloff ramp: distance below the tolerance, inside the ramp and beyond it, the quarter and three-quarter points"
+    },
+    {
+     "id": "c3",
+     "text": "hard-edge boundary: a pixel at distance just under and just over the tolerance (matte 0 then 1), and refusal of a negative tolerance or falloff"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census19_gate/a.json",
+    "parity/qc/w0_p2_census19_gate/b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8103"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CMPNODE-0014",
+   "tests": [
+    "extra::FamCensusNineteenColorKey"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "pixels equal to the key, differing in one component only inside the thresholds and in each component beyond its threshold"
+    },
+    {
+     "id": "c2",
+     "text": "the hue difference is circular: hues 0.02 and 0.98 are 0.04 apart"
+    },
+    {
+     "id": "c3",
+     "text": "both sides of each threshold within the 1e-9 slack: 5e-10 over a threshold still keys, 2e-9 over does not (hue, saturation, value in turn)"
+    },
+    {
+     "id": "c5",
+     "text": "a difference exactly at threshold plus slack still keys (0) and one step under the threshold does not (1), hue, saturation and value in turn"
+    },
+    {
+     "id": "c4",
+     "text": "refusal of a negative hue, saturation or value threshold"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census19_gate/a.json",
+    "parity/qc/w0_p2_census19_gate/b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8104"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CMPNODE-0030",
+   "tests": [
+    "extra::FamCensusNineteenDifferenceKey"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the difference is the largest channel difference: a change in each single channel, in several channels, and none"
+    },
+    {
+     "id": "c2",
+     "text": "falloff ramp and hard edge: at, just over, inside, at the end of and beyond the ramp"
+    },
+    {
+     "id": "c3",
+     "text": "refusal of a negative tolerance or falloff"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census19_gate/a.json",
+    "parity/qc/w0_p2_census19_gate/b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8105"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CMPNODE-0015",
+   "tests": [
+    "extra::FamCensusNineteenColorSpill"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "mean reference on each of the three channels, with a spill on that channel"
+    },
+    {
+     "id": "c2",
+     "text": "maximum reference, and a channel that does not exceed its reference stays as it is"
+    },
+    {
+     "id": "c3",
+     "text": "refusals: channel 3 or -1, mode 2, negative strength"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census19_gate/a.json",
+    "parity/qc/w0_p2_census19_gate/b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8106"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CMPNODE-0018",
+   "tests": [
+    "extra::FamCensusNineteenConvertToDisplay"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "values around the linear segment: zero, a value below, at and above the 0.0031308 knee, mid-grey, white and an HDR value"
+    },
+    {
+     "id": "c2",
+     "text": "alpha is copied unchanged (including values outside 0..1) and refusals: a 3 or 5 channel image, wrong data length, zero width, height or channel count"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census19_gate/a.json",
+    "parity/qc/w0_p2_census19_gate/b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8107"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CMPNODE-0019",
+   "tests": [
+    "extra::FamCensusNineteenConvolve"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the identity kernel and a single-entry kernel in each of the nine positions shift the image the way the formula says (an asymmetric image tells a flipped kernel apart)"
+    },
+    {
+     "id": "c2",
+     "text": "box, sharpen and Sobel-like kernels on one- and two-channel images"
+    },
+    {
+     "id": "c3",
+     "text": "small images: a 1x1 image (all neighbours are the pixel itself), a 1xN column and an Nx1 row; and refusals of a kernel with 8 or 10 entries and of a short data run"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census19_gate/a.json",
+    "parity/qc/w0_p2_census19_gate/b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8108"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CMPNODE-0026",
+   "tests": [
+    "extra::FamCensusNineteenDirectionalBlur"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "horizontal, vertical and diagonal steps of several lengths and counts"
+    },
+    {
+     "id": "c2",
+     "text": "clamping at the edges: samples running far past the border repeat the edge pixel; three colour channels"
+    },
+    {
+     "id": "c3",
+     "text": "refusal of a negative sample count; a count of 1 is accepted"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census19_gate/a.json",
+    "parity/qc/w0_p2_census19_gate/b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8109"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CMPNODE-0029",
+   "tests": [
+    "extra::FamCensusNineteenDespeckle"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "an isolated bright and an isolated dark pixel in a flat image are replaced, flat pixels stay"
+    },
+    {
+     "id": "c2",
+     "text": "the comparison is strict: a difference equal to the threshold keeps the pixel, one more ulp-sized step replaces it; every channel counts"
+    },
+    {
+     "id": "c3",
+     "text": "edge pixels use replicated neighbours; refusal of a negative threshold"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census19_gate/a.json",
+    "parity/qc/w0_p2_census19_gate/b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8110"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CMPNODE-0042",
+   "tests": [
+    "extra::FamCensusNineteenHueCorrect"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "flat curves (hue 0.5, saturation 1, value 1) leave colours unchanged and a flat scale of the value or saturation curve scales them"
+    },
+    {
+     "id": "c2",
+     "text": "a constant hue-curve value shifts the hue by that value minus one half, wrapping around 1"
+    },
+    {
+     "id": "c3",
+     "text": "the curves vary with the hue: samples read by linear interpolation between neighbours and across the wrap from the last sample to the first"
+    },
+    {
+     "id": "c4",
+     "text": "the factor mixes from the input: 0, 0.25 and 1; and refusal of fewer than two samples"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census19_gate/a.json",
+    "parity/qc/w0_p2_census19_gate/b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8111"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CMPNODE-0044",
+   "tests": [
+    "extra::FamCensusNineteenIdMask"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "exact ids, ids that round to the index, ids on both sides of the .5 boundary, negative ids and index 0"
+    },
+    {
+     "id": "c2",
+     "text": "the .5 rule: 2.5 rounds up to 3, 2.4999 down to 2; and a one-pixel plane"
+    },
+    {
+     "id": "c3",
+     "text": "refusals: a two-channel plane and a short data run"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census19_gate/a.json",
+    "parity/qc/w0_p2_census19_gate/b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8112"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CMPNODE-0054",
+   "tests": [
+    "extra::FamCensusNineteenLevels"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "mean and deviation of each of the four channel choices on a random image, with a four-channel image whose alpha does not take part"
+    },
+    {
+     "id": "c2",
+     "text": "constant images give zero deviation; two values give half the spread; one pixel"
+    },
+    {
+     "id": "c3",
+     "text": "refusals: channel 4 and -1, a one-channel plane"
+    },
+    {
+     "id": "c4",
+     "text": "values far from zero: the deviation is that of the spread, not of the offset (cancellation would show), mean and deviation to 1e-11"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census19_gate/a.json",
+    "parity/qc/w0_p2_census19_gate/b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8113"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CMPNODE-0061",
+   "tests": [
+    "extra::FamCensusNineteenNormalNode"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "axis, diagonal and long vectors against several fixed vectors"
+    },
+    {
+     "id": "c2",
+     "text": "refusal of the zero vector; a tiny non-zero vector is accepted"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census19_gate/a.json",
+    "parity/qc/w0_p2_census19_gate/b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8114"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CMPNODE-0064",
+   "tests": [
+    "extra::FamCensusNineteenPixelate"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "block sizes 1, 2, 3 and larger than the image on an image whose sides are not multiples"
+    },
+    {
+     "id": "c2",
+     "text": "three channels pixelated independently; a one-pixel image; an exact multiple"
+    },
+    {
+     "id": "c3",
+     "text": "refusals: block size 0 and -3"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census19_gate/a.json",
+    "parity/qc/w0_p2_census19_gate/b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8115"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CMPNODE-0072",
+   "tests": [
+    "extra::FamCensusNineteenRotate"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "each of 0, 1, 2 and 3 quarter turns of a non-square, non-symmetric image"
+    },
+    {
+     "id": "c2",
+     "text": "turn counts reduced modulo 4: 4, 5, -1, -2, -3, 6 and 101"
+    },
+    {
+     "id": "c3",
+     "text": "a square image, a single row and a single column"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census19_gate/a.json",
+    "parity/qc/w0_p2_census19_gate/b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8116"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CMPNODE-0073",
+   "tests": [
+    "extra::FamCensusNineteenScale"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "enlarging by whole factors, by fractional factors and in one direction only"
+    },
+    {
+     "id": "c2",
+     "text": "reducing by whole and fractional factors, to a single pixel, and a three-channel image"
+    },
+    {
+     "id": "c3",
+     "text": "refusals: width 0, height 0, negative size"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census19_gate/a.json",
+    "parity/qc/w0_p2_census19_gate/b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8117"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CMPNODE-0078",
+   "tests": [
+    "extra::FamCensusNineteenSplit"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "vertical split at positions 0, 0.25, 0.5, 0.75 and 1"
+    },
+    {
+     "id": "c2",
+     "text": "horizontal split at the same positions and at 1/3; and a position between pixel centres"
+    },
+    {
+     "id": "c3",
+     "text": "a three-channel pair, and refusals of axis 2, position 1.0001 and -0.0001, of images that differ in width, height or channel count and of a short second image"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census19_gate/a.json",
+    "parity/qc/w0_p2_census19_gate/b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8118"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CMPNODE-0081",
+   "tests": [
+    "extra::FamCensusNineteenSwitch"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the switch off and on for a four-channel and a one-channel pair"
+    },
+    {
+     "id": "c2",
+     "text": "refusal of images that differ in width, height or channel count, of a short first image and of a short second image"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census19_gate/a.json",
+    "parity/qc/w0_p2_census19_gate/b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8119"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CMPNODE-0090",
+   "tests": [
+    "extra::FamCensusNineteenDepthCombine"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a pixel each for: second nearer, equal depth (first kept), second farther, and second nearer by a hair"
+    },
+    {
+     "id": "c2",
+     "text": "refusals: a colour input with three channels, a depth input with two channels, depth of another size than the colour, the two colours or the two depths differing in size, a zero size and short data"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census19_gate/a.json",
+    "parity/qc/w0_p2_census19_gate/b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8120"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CMPNODE-0071",
+   "tests": [
+    "extra::FamCensusNineteenRelativeToPixel"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "fractions 0, 0.5, 1, beyond the unit range and negative on several image sizes; width and height are not swapped"
+    },
+    {
+     "id": "c2",
+     "text": "refusals: width 0 and height 0 and negative"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census19_gate/a.json",
+    "parity/qc/w0_p2_census19_gate/b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8121"
+   ]
+  }
+ ]
+}
