@@ -278,6 +278,7 @@ for lab, a, bp, c, dist, cls in [
     ("unequal edge lengths", (20.0, 0.0), (0.0, 0.0), (0.0, 5.0), 4.0, ("c1", "c2")), ("an offset corner with slanted edges", (7.0, 3.0), (2.0, 1.0), (4.0, 9.0), 1.5, ("c1", "c2")),
     ("a very sharp corner", (10.0, 0.0), (0.0, 0.0), (10.0, 1.0), 1.0, ("c1", "c2")), ("a very open corner", (10.0, 0.0), (0.0, 0.0), (-10.0, 1.0), 1.0, ("c1", "c2")),
     ("the distance equals the shorter edge", (6.0, 0.0), (0.0, 0.0), (0.0, 10.0), 6.0, ("c1", "c2")),
+    ("the distance equals the shorter edge, which is the second", (10.0, 0.0), (0.0, 0.0), (0.0, 6.0), 6.0, ("c1", "c2")),
 ]:
     t1, t2, cc, r = fillet_oracle(a, bp, c, dist)
     for cl in cls:
@@ -286,8 +287,13 @@ for lab, a, bp, c, dist in [("almost straight, still accepted", (10.0, 0.0), (0.
     t1, t2, cc, r = fillet_oracle_exact(a, bp, c, dist)
     for cl in ("c1", "c2"):
         fil.append((lab, cl, a, bp, c, dist, False, t1, t2, cc, r, 1e-6 if cl == "c2" else 1e-10))
+for lab, a, bp, c, dist in [("tiny edges are still edges", (1e-10, 0.0), (0.0, 0.0), (0.0, 1e-10), 5e-11), ("a tiny second edge", (5.0, 0.0), (0.0, 0.0), (0.0, 1e-10), 1e-10)]:
+    t1, t2, cc, r = fillet_oracle_exact(a, bp, c, dist)
+    for cl in ("c1", "c2"):
+        fil.append((lab, cl, a, bp, c, dist, False, t1, t2, cc, r, 1e-15))
 Z = (0.0, 0.0)
-for lab, a, bp, c, dist in [("almost straight, closer than the limit", (10.0, 0.0), (0.0, 0.0), (-10.0, 5e-9), 1.0),("distance above the shorter edge", (6.0, 0.0), (0.0, 0.0), (0.0, 10.0), 6.001), ("distance zero", (6.0, 0.0), (0.0, 0.0), (0.0, 10.0), 0.0),
+for lab, a, bp, c, dist in [("a first edge shorter than the length limit", (1e-13, 0.0), (0.0, 0.0), (0.0, 5.0), 1e-13), ("a second edge shorter than the length limit", (5.0, 0.0), (0.0, 0.0), (0.0, 1e-13), 1e-13),
+                            ("almost straight, closer than the limit", (10.0, 0.0), (0.0, 0.0), (-10.0, 5e-9), 1.0),("distance above the shorter edge", (6.0, 0.0), (0.0, 0.0), (0.0, 10.0), 6.001), ("distance zero", (6.0, 0.0), (0.0, 0.0), (0.0, 10.0), 0.0),
                             ("negative distance", (6.0, 0.0), (0.0, 0.0), (0.0, 10.0), -1.0), ("the edges on one line, opposite ways", (6.0, 0.0), (0.0, 0.0), (-6.0, 0.0), 1.0),
                             ("the edges on one line, same way", (6.0, 0.0), (0.0, 0.0), (3.0, 0.0), 1.0), ("a zero length first edge", (0.0, 0.0), (0.0, 0.0), (0.0, 5.0), 1.0),
                             ("a zero length second edge", (5.0, 0.0), (0.0, 0.0), (0.0, 0.0), 1.0), ("distance above the shorter edge, other edge", (10.0, 0.0), (0.0, 0.0), (0.0, 4.0), 4.5)]:
