@@ -211,6 +211,8 @@ D8_EXTRA_TEST(FamGrasshopperFlowS0011) {
   fam_grasshopperflow::CheckGroup("D8-GH-SETS-0011", cases, 1, {"Dispatch"});
   // clause: D8-GH-SETS-0011 c2
   fam_grasshopperflow::CheckGroup("D8-GH-SETS-0011", cases, 2, {"Dispatch"});
+  // clause: D8-GH-SETS-0011 c3
+  fam_grasshopperflow::CheckOutputCollection("D8-GH-SETS-0011");
 }
 
 D8_EXTRA_TEST(FamGrasshopperFlowS0013) {

@@ -125,6 +125,40 @@ inline void RunCase(const char* row, const GhCase& c) {
   }
 }
 
+// The collection of a component's outputs by the evaluation context: values written with Out and OutList land on their own output port, in the
+// order written, whichever port is written first (two contexts: ports written 1 then 0, and 0 then 1).
+inline void CheckOutputCollection(const char* row) {
+  fl::Graph g;
+  fl::Node* node = g.Add("Dispatch", 0, 0);
+  if (!node) {
+    d8test::Check(false, (std::string(row) + ": the Dispatch component exists in the palette").c_str());
+    return;
+  }
+  const std::string what = std::string(row) + " output collection: ";
+  {
+    fl::EvalContext e(g, *node, nullptr);
+    e.Out(1, fl::Value::Number(10));
+    e.Out(0, fl::Value::Number(20));
+    e.Out(1, fl::Value::Number(30));
+    e.OutList(0, {fl::Value::Number(40), fl::Value::Number(50)});
+    d8test::Check(e.outputs.size() == 2, (what + "two ports hold values").c_str());
+    d8test::Check(e.outputs.size() == 2 && e.outputs[0].size() == 3 && e.outputs[1].size() == 2, (what + "port 0 holds 3 values and port 1 holds 2").c_str());
+    d8test::Check(e.outputs.size() == 2 && e.outputs[0].size() == 3 && e.outputs[0][0].second.num == 20 && e.outputs[0][1].second.num == 40 && e.outputs[0][2].second.num == 50,
+                  (what + "port 0 holds 20, 40, 50 in the order written").c_str());
+    d8test::Check(e.outputs.size() == 2 && e.outputs[1].size() == 2 && e.outputs[1][0].second.num == 10 && e.outputs[1][1].second.num == 30,
+                  (what + "port 1 holds 10, 30 in the order written").c_str());
+  }
+  {
+    fl::EvalContext e(g, *node, nullptr);
+    e.OutList(1, {fl::Value::Number(1), fl::Value::Number(2)});
+    e.OutList(0, {fl::Value::Number(3)});
+    e.Out(1, fl::Value::Number(4));
+    d8test::Check(e.outputs.size() == 2, (what + "a list written to port 1 first still leaves two ports").c_str());
+    d8test::Check(e.outputs.size() == 2 && e.outputs[1].size() == 3 && e.outputs[0].size() == 1 && e.outputs[1][2].second.num == 4 && e.outputs[0][0].second.num == 3,
+                  (what + "port 1 holds 1, 2, 4 and port 0 holds 3").c_str());
+  }
+}
+
 // Runs the cases of one clause group whose component is one of `nodes`; at least one case must run.
 inline void CheckGroup(const char* row, const std::vector<GhCase>& cases, int group, std::initializer_list<const char*> nodes) {
   int ran = 0;

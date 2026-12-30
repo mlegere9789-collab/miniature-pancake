@@ -44,6 +44,7 @@ def unary_rows(key, node, fn, vals, group=1, label=None, tol=1e-12, out_kind="n"
     case(key, label or ("%s of %d values" % (node, len(vals))), group, node, {0: L(xs)}, {0: L(ys)}, tol)
     if node not in ("Golden Ratio",) and in_kind == "n":
         default_case(key, node, fn, 0.0, 2, tol)
+        case(key, "%s with its input wired to nothing counts the input as 0" % node, 2, node, {0: []}, {0: L([(out_kind, fn(0.0), 0.0, 0.0, "")])}, tol)
 
 
 def default_case(key, node, fn, dflt=0.0, group=2, tol=1e-12, out_kind="n"):
@@ -85,7 +86,7 @@ def gen_absolute():
     row(k, "D8-GH-MATHS-0014", "Absolute", ("Absolute",),
         "Absolute (Maths > Operators), modelled by the Dino Flow Absolute component: each number of its Value input gives its absolute value as a number, item by item (a whole number fed in comes out as a number, infinities stay infinite); each item of a list is treated on its own, in order.",
         "equality with the reference application's Absolute component for the same inputs, the behaviour on values that are not numbers, and the component's appearance, nickname and palette position",
-        {1: "the value cases of the table give the absolute value of every input, number by number", 2: "the edge cases of the table (infinities, the smallest representable steps around zero) give the stated results, and with nothing wired the default input 0 gives 0"})
+        {1: "the value cases of the table give the absolute value of every input, number by number", 2: "the edge cases of the table (infinities, the smallest representable steps around zero) give the stated results, and with nothing wired, or the input wired to nothing, the input counts as 0 and gives the result for 0"})
 
 
 def gen_intdiv():
@@ -102,16 +103,20 @@ def gen_intdiv():
             bb = -1 if node == "Integer Division" else 3
             case(key, "%s with A unwired takes A = 0" % node, 2, node, {1: L([I(bb)])}, {0: L([I(fn(0, bb))])})
             case(key, "%s with B unwired takes B = 1" % node, 2, node, {0: L([I(7)])}, {0: L([I(fn(7, 1))])})
+            case(key, "%s with A wired to nothing counts A as 0" % node, 2, node, {0: [], 1: L([I(bb)])}, {0: L([I(fn(0, bb))])})
+            refuse(key, "%s with B wired to nothing counts B as 0 and is refused" % node, node, {0: L([I(7)]), 1: []})
+            case(key, "%s with an infinite A counts A as 0" % node, 2, node, {0: L([N(INF)]), 1: L([I(bb)])}, {0: L([I(fn(0, bb))])})
+            refuse(key, "%s with a not-a-number B counts B as 0 and is refused" % node, node, {0: L([I(7)]), 1: L([N(NAN)])})
         if key == "M0015":
             row(key, rid, nm, nodes,
-                "Integer Division, Modulus (Maths > Operators), modelled by the Dino Flow Integer Division and Modulus components: for whole numbers A and B the quotient is A divided by B truncated toward zero and the remainder is A minus quotient times B (so it takes the sign of A, -7 mod 2 = -1), both as whole numbers (whole numbers beyond plus or minus 2147483647 are outside this statement); a divisor of 0 is flagged and gives no output; an unwired A is 0 and an unwired B is 1; two lists of the same length are paired item by item.",
+                "Integer Division, Modulus (Maths > Operators), modelled by the Dino Flow Integer Division and Modulus components: for whole numbers A and B the quotient is A divided by B truncated toward zero and the remainder is A minus quotient times B (so it takes the sign of A, -7 mod 2 = -1), both as whole numbers (whole numbers beyond plus or minus 2147483647 are outside this statement); a divisor of 0 is flagged and gives no output; an unwired A is 0 and an unwired B is 1, an input wired to nothing, or not a finite number, counting as 0; two lists of the same length are paired item by item.",
                 "equality with the reference application's Integer Division and Modulus components, the behaviour on inputs that are not whole numbers, and the palette position and nickname",
-                {1: "the value cases of the table give the truncated quotient and the remainder with the sign of A, for every sign combination", 2: "a divisor of 0 is refused with an error and no output (both components), and an unwired A is 0 and an unwired B is 1"})
+                {1: "the value cases of the table give the truncated quotient and the remainder with the sign of A, for every sign combination", 2: "a divisor of 0 is refused with an error and no output (both components), and an unwired A is 0 and an unwired B is 1 while an input wired to nothing or not a finite number counts as 0"})
         else:
             row(key, rid, nm, nodes,
-                "Modulus (Maths > Operators), modelled by the Dino Flow Modulus component: for whole numbers A and B the result is A minus B times the quotient truncated toward zero, as a whole number (beyond plus or minus 2147483647 outside this statement), so it takes the sign of A (-7 mod 2 = -1, 7 mod -2 = 1); B = 0 is flagged and gives no output; an unwired A is 0 and an unwired B is 1; two lists of the same length are paired item by item.",
+                "Modulus (Maths > Operators), modelled by the Dino Flow Modulus component: for whole numbers A and B the result is A minus B times the quotient truncated toward zero, as a whole number (beyond plus or minus 2147483647 outside this statement), so it takes the sign of A (-7 mod 2 = -1, 7 mod -2 = 1); B = 0 is flagged and gives no output; an unwired A is 0 and an unwired B is 1, an input wired to nothing, or not a finite number, counting as 0; two lists of the same length are paired item by item.",
                 "equality with the reference application's Modulus component, the behaviour on inputs that are not whole numbers, and the palette position and nickname",
-                {1: "the value cases of the table give the remainder with the sign of A, for every sign combination", 2: "a divisor of 0 is refused with an error and no output, and an unwired A is 0 and an unwired B is 1"})
+                {1: "the value cases of the table give the remainder with the sign of A, for every sign combination", 2: "a divisor of 0 is refused with an error and no output, and an unwired A is 0 and an unwired B is 1 while an input wired to nothing or not a finite number counts as 0"})
 
 
 def gen_roots():
@@ -131,12 +136,12 @@ def gen_roots():
             row(key, rid, nm, nodes,
                 "Square Root, Cube Root (Maths > Operators), modelled by the Dino Flow Square Root and Cube Root components: the square root of a number x >= 0 is the non-negative y with y*y = x, a negative input is flagged and gives no output; the cube root is the real y with y*y*y = x for any sign of x; each item of a list is treated on its own, in order.",
                 "equality with the reference application's root components, complex roots of negative numbers and the palette position and nickname",
-                {1: "the value cases of the table give the stated roots", 2: "a negative input to the square root is refused with an error and no output (a negative zero is not refused), and with nothing wired the default input 0 gives 0 from both roots"})
+                {1: "the value cases of the table give the stated roots", 2: "a negative input to the square root is refused with an error and no output (a negative zero is not refused), and with nothing wired, or the input wired to nothing, the input counts as 0 and gives the result for 0 from both roots"})
         else:
             row(key, rid, nm, nodes,
                 "Cube Root (Maths > Polynomials), modelled by the Dino Flow Cube Root component: the real number y with y*y*y = x for any sign of x (-27 gives -3), item by item; each item of a list is treated on its own, in order.",
                 "equality with the reference application's Cube Root component and the palette position and nickname",
-                {1: "the value cases of the table give the real cube root of every input, negative inputs included", 2: "with nothing wired the default input 0 gives 0"})
+                {1: "the value cases of the table give the real cube root of every input, negative inputs included", 2: "with nothing wired, or the input wired to nothing, the input counts as 0 and gives the result for 0"})
     # the two cube-root rows have no group 2 cases of their own: Cube Root has no refusal
 
 
@@ -147,7 +152,7 @@ def gen_truncate():
     row(k, "D8-GH-MATHS-0117", "Truncate", ("Truncate",),
         "Truncate (Maths > Util), modelled by the Dino Flow Truncate component: each number gives its integer part, the fractional part dropped toward zero (2.5 gives 2, -2.5 gives -2, -0.4 gives 0), as a number; infinities stay; each item of a list is treated on its own, in order.",
         "equality with the reference application's Truncate component, the neighbouring rounding components, and the palette position and nickname",
-        {1: "the value cases of the table give the integer part of every input, toward zero", 2: "infinities are returned unchanged, and with nothing wired the default input 0 gives 0"})
+        {1: "the value cases of the table give the integer part of every input, toward zero", 2: "infinities are returned unchanged, and with nothing wired, or the input wired to nothing, the input counts as 0 and gives the result for 0"})
 
 
 GATES = {"Gate And": lambda a, b: a and b, "Gate Or": lambda a, b: a or b, "Gate Xor": lambda a, b: a != b, "Gate Nand": lambda a, b: not (a and b),
@@ -161,11 +166,14 @@ def gen_gates():
             case(key, "Not of five booleans", 1, node, {0: L([B(v) for v in vals])}, {0: L([B(not v) for v in vals])})
             case(key, "Not of a single value", 2, node, {0: L([B(True)])}, {0: L([B(False)])})
             case(key, "Not with nothing wired: A defaults to false", 2, node, {}, {0: L([B(True)])})
+            case(key, "Not with A wired to nothing: A counts as false", 2, node, {0: []}, {0: L([B(True)])})
             return
         f = GATES[node]
         case(key, "%s with nothing wired: both inputs default to false" % node, 2, node, {}, {0: L([B(f(False, False))])})
         case(key, "%s with only A wired true: B defaults to false" % node, 2, node, {0: L([B(True)])}, {0: L([B(f(True, False))])})
         case(key, "%s with only B wired true: A defaults to false" % node, 2, node, {1: L([B(True)])}, {0: L([B(f(False, True))])})
+        case(key, "%s with A wired to nothing and B true: A counts as false" % node, 2, node, {0: [], 1: L([B(True)])}, {0: L([B(f(False, True))])})
+        case(key, "%s with A and B both wired to nothing: both count as false" % node, 2, node, {0: [], 1: []}, {0: L([B(f(False, False))])})
         A = [False, False, True, True]
         Bv = [False, True, False, True]
         case(key, "%s truth table" % node, 1, node, {0: L([B(x) for x in A]), 1: L([B(x) for x in Bv])}, {0: L([B(f(a, b)) for a, b in zip(A, Bv)])})
@@ -173,7 +181,7 @@ def gen_gates():
     for node in ALL:
         gate_cases("M0028", node)
     row("M0028", "D8-GH-MATHS-0028", "Gate And, Gate Or, Gate Not, Gate Xor, Gate Nand, Gate Nor, Gate Xnor", tuple(ALL),
-        "Gate And, Gate Or, Gate Not, Gate Xor, Gate Nand, Gate Nor, Gate Xnor (Maths > Operators), modelled by the seven Dino Flow gate components: on booleans A and B they give A and B, A or B, not A, A xor B, not (A and B), not (A or B) and A equals B, as booleans, two lists of the same length being paired item by item and an unwired input counting as false.",
+        "Gate And, Gate Or, Gate Not, Gate Xor, Gate Nand, Gate Nor, Gate Xnor (Maths > Operators), modelled by the seven Dino Flow gate components: on booleans A and B they give A and B, A or B, not A, A xor B, not (A and B), not (A or B) and A equals B, as booleans, two lists of the same length being paired item by item and an unwired input, or one wired to nothing, counting as false.",
         "equality with the reference application's gate components, the behaviour on inputs that are not booleans, and the palette position and nickname",
         {1: "the truth table of each of the seven gates over all combinations of A and B (Gate Not over both values of A)", 2: "an unwired input is false, and the gates give the table result item by item over lists"})
     for key, rid, node in (("M0123", "D8-GH-MATHS-0123", "Gate Or"), ("M0124", "D8-GH-MATHS-0124", "Gate Not"), ("M0125", "D8-GH-MATHS-0125", "Gate Xor"),
@@ -182,9 +190,9 @@ def gen_gates():
         word = {"Gate Or": "A or B", "Gate Not": "not A", "Gate Xor": "A xor B (exactly one of A and B)", "Gate Nand": "not (A and B)", "Gate Nor": "not (A or B)", "Gate Xnor": "A equals B"}[node]
         extra = "" if node == "Gate Not" else " (two lists of the same length are paired)"
         cl = {1: "the truth table over all combinations of its inputs gives the stated function"}
-        cl[2] = "a single value works and an unwired A is false" if node == "Gate Not" else "an unwired input is false, and the gates give the table result item by item over lists"
+        cl[2] = "a single value works and an unwired A, or one wired to nothing, is false" if node == "Gate Not" else "an unwired input is false, and the gates give the table result item by item over lists"
         row(key, rid, node, (node,),
-            "%s (Maths > Operators), modelled by the Dino Flow %s component: on booleans it gives %s, as a boolean, item by item%s, an unwired input counting as false." % (node, node, word, extra),
+            "%s (Maths > Operators), modelled by the Dino Flow %s component: on booleans it gives %s, as a boolean, item by item%s, an unwired input, or one wired to nothing, counting as false." % (node, node, word, extra),
             "equality with the reference application's %s component, the behaviour on inputs that are not booleans, and the palette position and nickname" % node, cl)
 
 
@@ -193,7 +201,7 @@ def trig_rows(key, rid, nodes, nm, fns, vals_by_node, statement, rest, refusal=N
         fn = fns[node]
         unary_rows(key, node, fn, vals_by_node[node], label="%s of %d values" % (node, len(vals_by_node[node])))
     cl = {1: "the value cases of the table give the stated function of every input, for angles of both signs and beyond a full turn"}
-    cl[2] = refusal or "with nothing wired the default input 0 is used and gives the stated result"
+    cl[2] = refusal or "with nothing wired, or the input wired to nothing, the input counts as 0 and gives the stated result"
     return cl
 
 
@@ -250,24 +258,25 @@ def gen_angles():
             row(key, rid, nm, nodes,
                 "Degrees, Radians (Maths > Trig), modelled by the Dino Flow Degrees and Radians components: Degrees turns an angle in radians into degrees (multiply by 180/pi) and Radians turns degrees into radians (multiply by pi/180), as numbers, item by item; each item of a list is treated on its own, in order.",
                 "equality with the reference application's angle conversion components, document angle settings and the palette position and nickname",
-                {1: "the value cases of the table convert every input with the stated factor, known values pi radians = 180 degrees included", 2: "with nothing wired the default input 0 gives 0"})
+                {1: "the value cases of the table convert every input with the stated factor, known values pi radians = 180 degrees included", 2: "with nothing wired, or the input wired to nothing, the input counts as 0 and gives the result for 0"})
         else:
             row(key, rid, nm, nodes,
                 "Radians (Maths > Trig), modelled by the Dino Flow Radians component: an angle in degrees becomes radians by multiplying by pi/180 (180 gives pi, 90 gives pi/2), as a number, item by item; each item of a list is treated on its own, in order.",
                 "equality with the reference application's Radians component, document angle settings and the palette position and nickname",
-                {1: "the value cases of the table convert every input with the stated factor, known values 180 degrees = pi radians included", 2: "with nothing wired the default input 0 gives 0"})
+                {1: "the value cases of the table convert every input with the stated factor, known values 180 degrees = pi radians included", 2: "with nothing wired, or the input wired to nothing, the input counts as 0 and gives the result for 0"})
 
 
 def gen_golden():
     k = "M0039"
     phi = (1.0 + math.sqrt(5.0)) / 2.0
+    case(k, "a Factor wired to nothing counts as 0 (not as the unwired default 1)", 2, "Golden Ratio", {0: []}, {0: L([N(0.0)])})
     unary_rows(k, "Golden Ratio", lambda f: f * phi, [1.0, 2.0, 0.0, -1.0, 0.5, 10.0, 1e-3], label="multiples of the golden ratio")
     case(k, "the factor 1 gives the published digits 1.6180339887498948482", 1, "Golden Ratio", {0: L([N(1.0)])}, {0: L([N(1.6180339887498948482)])}, tol=1e-15)
     case(k, "the default factor (nothing wired) gives the golden ratio itself", 2, "Golden Ratio", {}, {0: L([N(phi)])}, tol=1e-15)
     row(k, "D8-GH-MATHS-0039", "Golden Ratio", ("Golden Ratio",),
-        "Golden Ratio (Maths > Trig), modelled by the Dino Flow Golden Ratio component: the result is Factor times (1 + sqrt 5) / 2 = 1.6180339887..., with Factor 1 when nothing is wired, as a number, item by item; each item of a list is treated on its own, in order.",
+        "Golden Ratio (Maths > Trig), modelled by the Dino Flow Golden Ratio component: the result is Factor times (1 + sqrt 5) / 2 = 1.6180339887..., with Factor 1 when nothing is wired and Factor 0 when it is wired to nothing, as a number, item by item; each item of a list is treated on its own, in order.",
         "equality with the reference application's Golden Ratio constant component (which also offers powers), and the palette position and nickname",
-        {1: "the value cases of the table give factor times the golden ratio, whose first digits are the published 1.6180339887498948482", 2: "with nothing wired the factor is 1"})
+        {1: "the value cases of the table give factor times the golden ratio, whose first digits are the published 1.6180339887498948482", 2: "with nothing wired the factor is 1, and a factor wired to nothing counts as 0"})
 
 
 def gen_minmax():
@@ -277,12 +286,13 @@ def gen_minmax():
         p5 = -5 if node == "Maximum" else 5
         case(key, "%s with A unwired: A defaults to 0" % node, 2, node, {1: L([N(p5)])}, {0: L([N(fn(0, p5))])})
         case(key, "%s with B unwired: B defaults to 0" % node, 2, node, {0: L([N(p5)])}, {0: L([N(fn(p5, 0))])})
+        case(key, "%s with A wired to nothing: A counts as 0" % node, 2, node, {0: [], 1: L([N(p5)])}, {0: L([N(fn(0, p5))])})
         case(key, "infinities", 2, node, {0: L([N(INF), N(-INF), N(5)]), 1: L([N(5), N(5), N(-INF)])}, {0: L([N(fn(INF, 5)), N(fn(-INF, 5)), N(fn(5, -INF))])})
         case(key, "a not-a-number never wins against a number, in either input", 2, node, {0: L([N(NAN), N(3), N(NAN)]), 1: L([N(3), N(NAN), N(NAN)])}, {0: L([N(3), N(3), N(NAN)])})
         row(key, rid, node, (node,),
-            "%s (Maths > Util), modelled by the Dino Flow %s component: the %s of numbers A and B, as a number, item by item; a not-a-number never wins against a number (both not-a-number gives not-a-number); an unwired input is 0; two lists of the same length are paired item by item." % (node, node, word),
+            "%s (Maths > Util), modelled by the Dino Flow %s component: the %s of numbers A and B, as a number, item by item; a not-a-number never wins against a number (both not-a-number gives not-a-number); an unwired input, or one wired to nothing, counts as 0; two lists of the same length are paired item by item." % (node, node, word),
             "equality with the reference application's %s component (which also takes a list of numbers), and the palette position and nickname" % node,
-            {1: "the value cases of the table give the stated %s of every pair" % word, 2: "infinities and not-a-number inputs give the stated results, and an unwired input is 0"})
+            {1: "the value cases of the table give the stated %s of every pair" % word, 2: "infinities and not-a-number inputs give the stated results, and an unwired input, or one wired to nothing, is 0"})
 
 
 # ================================================================================================ Sets (lists)
@@ -351,9 +361,11 @@ def gen_dispatch():
     add("an empty pattern sends everything to List A", lst, [], 2)
     add("an empty list gives two empty lists", [], [True, False], 2)
     row(k, "D8-GH-SETS-0011", "Dispatch", ("Dispatch",),
-        "Dispatch (Sets > List), modelled by the Dino Flow Dispatch component: item i of the list goes to List A when entry i modulo the pattern length of the Pattern is true and to List B otherwise, each list keeping the input order and the item kinds; an empty Pattern sends everything to List A.",
+        "Dispatch (Sets > List), modelled by the Dino Flow Dispatch component: item i of the list goes to List A when entry i modulo the pattern length of the Pattern is true and to List B otherwise, each list keeping the input order and the item kinds; an empty Pattern sends everything to List A; the values written to List A and List B are collected separately, each in the order written.",
         "equality with the reference application's Dispatch component, tree-aware dispatch per branch, and the palette position and nickname",
-        {1: "the value cases of the table split the list by the repeating pattern into the stated A and B lists", 2: "a pattern longer than the list, an empty pattern and an empty list give the stated results"})
+        {1: "the value cases of the table split the list by the repeating pattern into the stated A and B lists", 2: "a pattern longer than the list, an empty pattern and an empty list give the stated results",
+         3: "the values a component writes to its output ports are collected port by port in the order written, whatever the order in which the ports are written"},
+        special={3: "CheckOutputCollection"})
 
 
 def gen_cull_pattern():
@@ -512,14 +524,16 @@ def gen_amplitude():
     case(k, "with Amplitude unwired the length is 1", 2, "Amplitude", {0: L([V(3, 4, 0)])}, {0: L([V(0.6, 0.8, 0.0)])})
     case(k, "with Vector unwired the vector is (0, 0, 1)", 2, "Amplitude", {1: L([N(2.5)])}, {0: L([V(0, 0, 2.5)])})
     case(k, "with nothing wired the result is the unit vector (0, 0, 1)", 2, "Amplitude", {}, {0: L([V(0, 0, 1)])})
+    case(k, "a Vector wired to nothing counts as (0, 0, 1)", 2, "Amplitude", {0: [], 1: L([N(2)])}, {0: L([V(0, 0, 2)])})
+    case(k, "an Amplitude wired to nothing counts as 0 and gives the zero vector", 2, "Amplitude", {0: L([V(3, 4, 0)]), 1: []}, {0: L([V(0, 0, 0)])})
     add("a vector of length 2e-12 is accepted", (2e-12, 0, 0), 1, 2)
     refuse(k, "a vector of length exactly 1e-12 is treated as zero and refused", "Amplitude", {0: L([V(1e-12, 0, 0)]), 1: L([N(1)])})
     refuse(k, "a vector of length 5e-13 is treated as zero and refused", "Amplitude", {0: L([V(5e-13, 0, 0)]), 1: L([N(1)])})
     refuse(k, "the zero vector is refused", "Amplitude", {0: L([V(0, 0, 0)]), 1: L([N(1)])})
     row(k, "D8-GH-VECTOR-0005", "Amplitude", ("Amplitude",),
-        "Amplitude (Vector > Vector), modelled by the Dino Flow Amplitude component: the result points the way the input vector points and has length Amplitude (a negative amplitude reverses it, 0 gives the zero vector), as a vector, item by item over lists of the same length; a vector no longer than 1e-12 has no direction and is flagged with no output; an unwired Vector is (0, 0, 1) and an unwired Amplitude is 1.",
+        "Amplitude (Vector > Vector), modelled by the Dino Flow Amplitude component: the result points the way the input vector points and has length Amplitude (a negative amplitude reverses it, 0 gives the zero vector), as a vector, item by item over lists of the same length; a vector no longer than 1e-12 has no direction and is flagged with no output; an unwired Vector, or one wired to nothing, is (0, 0, 1), an unwired Amplitude is 1 and an Amplitude wired to nothing is 0.",
         "equality with the reference application's Amplitude component, the exact length below which a vector counts as zero there, and the palette position and nickname",
-        {1: "the value cases of the table give the vector in the input direction with the stated length, signs and lists included", 2: "a vector of length 2e-12 is scaled while one of exactly 1e-12, one of 5e-13 and the zero vector are refused with an error and no output, and the unwired defaults are (0, 0, 1) and 1"})
+        {1: "the value cases of the table give the vector in the input direction with the stated length, signs and lists included", 2: "a vector of length 2e-12 is scaled while one of exactly 1e-12, one of 5e-13 and the zero vector are refused with an error and no output, and the unwired defaults are (0, 0, 1) and 1 while an Amplitude wired to nothing is 0"})
 
 
 # ================================================================================================ output
@@ -588,22 +602,25 @@ def main():
         r = ROWS[key]
         rid = r["id"]
         test = "FamGrasshopperFlow" + key
-        if any("default input 0" in v for v in r["clauses"].values()) and "Golden" not in r["name"]:
-            r["statement"] = r["statement"].replace(" lists give lists", " an unwired input is 0; lists give lists").replace(" item by item; lists give lists", " item by item; an unwired input is 0; lists give lists", 0)
+        if any("counts as 0" in v for v in r["clauses"].values()) and "unwired" not in r["statement"].split("); each item")[0][-200:] and "each item of a list is treated on its own, in order." in r["statement"]:
+            r["statement"] = r["statement"].replace("each item of a list is treated on its own, in order.", "an unwired input, or one wired to nothing, counts as 0; each item of a list is treated on its own, in order.")
         t.append("D8_EXTRA_TEST(%s) {" % test)
         t.append("  const std::vector<fam_grasshopperflow::GhCase>& cases = fam_grasshopperflow::k%sc;" % key)
         nodes = ", ".join(cstr(n) for n in r["nodes"])
         for g in sorted(r["clauses"]):
             t.append("  // clause: %s c%d" % (rid, g))
-            t.append('  fam_grasshopperflow::CheckGroup("%s", cases, %d, {%s});' % (rid, g, nodes))
+            if g in r.get("special", {}):
+                t.append('  fam_grasshopperflow::%s("%s");' % (r["special"][g], rid))
+            else:
+                t.append('  fam_grasshopperflow::CheckGroup("%s", cases, %d, {%s});' % (rid, g, nodes))
         t.append("}")
         t.append("")
         cs = [c for c in CASES[key] if c["node"] in r["nodes"]]
         assert len(cs) == len(CASES[key]), key
         for g in r["clauses"]:
-            assert any(c["group"] == g for c in cs), (key, g)
+            assert g in r.get("special", {}) or any(c["group"] == g for c in cs), (key, g)
         for c in cs:
-            assert c["group"] in r["clauses"], (key, c["label"])
+            assert c["group"] in r["clauses"] and c["group"] not in r.get("special", {}), (key, c["label"])
         for n in r["nodes"]:
             assert any(c["node"] == n for c in cs), (key, n)
         nref = sum(1 for c in cs if c["refuse"])

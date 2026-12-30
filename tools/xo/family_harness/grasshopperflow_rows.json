@@ -7,8 +7,8 @@
   "nodes": [
    "Absolute"
   ],
-  "statement": "Absolute (Maths > Operators), modelled by the Dino Flow Absolute component: each number of its Value input gives its absolute value as a number, item by item (a whole number fed in comes out as a number, infinities stay infinite); each item of a list is treated on its own, in order.",
-  "corpus": "5 table cases (0 of them invalid inputs that must be refused) over the component(s) Absolute, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the value cases of the table give the absolute value of every input, number by number; c2 the edge cases of the table (infinities, the smallest representable steps around zero) give the stated results, and with nothing wired the default input 0 gives 0",
+  "statement": "Absolute (Maths > Operators), modelled by the Dino Flow Absolute component: each number of its Value input gives its absolute value as a number, item by item (a whole number fed in comes out as a number, infinities stay infinite); an unwired input, or one wired to nothing, counts as 0; each item of a list is treated on its own, in order.",
+  "corpus": "6 table cases (0 of them invalid inputs that must be refused) over the component(s) Absolute, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the value cases of the table give the absolute value of every input, number by number; c2 the edge cases of the table (infinities, the smallest representable steps around zero) give the stated results, and with nothing wired, or the input wired to nothing, the input counts as 0 and gives the result for 0",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "absolute 1e-12 (1e-15 on the known-value cases) on every compared number; kinds, branch paths, counts and texts exact"
@@ -21,10 +21,11 @@
    },
    {
     "id": "c2",
-    "text": "the edge cases of the table (infinities, the smallest representable steps around zero) give the stated results, and with nothing wired the default input 0 gives 0"
+    "text": "the edge cases of the table (infinities, the smallest representable steps around zero) give the stated results, and with nothing wired, or the input wired to nothing, the input counts as 0 and gives the result for 0"
    }
   ],
-  "ncases": 5
+  "ncases": 6,
+  "split_id": "D8-GH-SPLITB-6101"
  },
  {
   "id": "D8-GH-MATHS-0015",
@@ -35,8 +36,8 @@
    "Integer Division",
    "Modulus"
   ],
-  "statement": "Integer Division, Modulus (Maths > Operators), modelled by the Dino Flow Integer Division and Modulus components: for whole numbers A and B the quotient is A divided by B truncated toward zero and the remainder is A minus quotient times B (so it takes the sign of A, -7 mod 2 = -1), both as whole numbers (whole numbers beyond plus or minus 2147483647 are outside this statement); a divisor of 0 is flagged and gives no output; an unwired A is 0 and an unwired B is 1; two lists of the same length are paired item by item.",
-  "corpus": "10 table cases (4 of them invalid inputs that must be refused) over the component(s) Integer Division, Modulus, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the value cases of the table give the truncated quotient and the remainder with the sign of A, for every sign combination; c2 a divisor of 0 is refused with an error and no output (both components), and an unwired A is 0 and an unwired B is 1",
+  "statement": "Integer Division, Modulus (Maths > Operators), modelled by the Dino Flow Integer Division and Modulus components: for whole numbers A and B the quotient is A divided by B truncated toward zero and the remainder is A minus quotient times B (so it takes the sign of A, -7 mod 2 = -1), both as whole numbers (whole numbers beyond plus or minus 2147483647 are outside this statement); a divisor of 0 is flagged and gives no output; an unwired A is 0 and an unwired B is 1, an input wired to nothing, or not a finite number, counting as 0; two lists of the same length are paired item by item.",
+  "corpus": "18 table cases (8 of them invalid inputs that must be refused) over the component(s) Integer Division, Modulus, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the value cases of the table give the truncated quotient and the remainder with the sign of A, for every sign combination; c2 a divisor of 0 is refused with an error and no output (both components), and an unwired A is 0 and an unwired B is 1 while an input wired to nothing or not a finite number counts as 0",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "absolute 1e-12 (1e-15 on the known-value cases) on every compared number; kinds, branch paths, counts and texts exact"
@@ -49,10 +50,11 @@
    },
    {
     "id": "c2",
-    "text": "a divisor of 0 is refused with an error and no output (both components), and an unwired A is 0 and an unwired B is 1"
+    "text": "a divisor of 0 is refused with an error and no output (both components), and an unwired A is 0 and an unwired B is 1 while an input wired to nothing or not a finite number counts as 0"
    }
   ],
-  "ncases": 10
+  "ncases": 18,
+  "split_id": "D8-GH-SPLITB-6102"
  },
  {
   "id": "D8-GH-MATHS-0019",
@@ -63,8 +65,8 @@
    "Square Root",
    "Cube Root"
   ],
-  "statement": "Square Root, Cube Root (Maths > Operators), modelled by the Dino Flow Square Root and Cube Root components: the square root of a number x >= 0 is the non-negative y with y*y = x, a negative input is flagged and gives no output; the cube root is the real y with y*y*y = x for any sign of x; each item of a list is treated on its own, in order.",
-  "corpus": "8 table cases (2 of them invalid inputs that must be refused) over the component(s) Square Root, Cube Root, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the value cases of the table give the stated roots; c2 a negative input to the square root is refused with an error and no output (a negative zero is not refused), and with nothing wired the default input 0 gives 0 from both roots",
+  "statement": "Square Root, Cube Root (Maths > Operators), modelled by the Dino Flow Square Root and Cube Root components: the square root of a number x >= 0 is the non-negative y with y*y = x, a negative input is flagged and gives no output; the cube root is the real y with y*y*y = x for any sign of x; an unwired input, or one wired to nothing, counts as 0; each item of a list is treated on its own, in order.",
+  "corpus": "10 table cases (2 of them invalid inputs that must be refused) over the component(s) Square Root, Cube Root, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the value cases of the table give the stated roots; c2 a negative input to the square root is refused with an error and no output (a negative zero is not refused), and with nothing wired, or the input wired to nothing, the input counts as 0 and gives the result for 0 from both roots",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "absolute 1e-12 (1e-15 on the known-value cases) on every compared number; kinds, branch paths, counts and texts exact"
@@ -77,10 +79,11 @@
    },
    {
     "id": "c2",
-    "text": "a negative input to the square root is refused with an error and no output (a negative zero is not refused), and with nothing wired the default input 0 gives 0 from both roots"
+    "text": "a negative input to the square root is refused with an error and no output (a negative zero is not refused), and with nothing wired, or the input wired to nothing, the input counts as 0 and gives the result for 0 from both roots"
    }
   ],
-  "ncases": 8
+  "ncases": 10,
+  "split_id": "D8-GH-SPLITB-6103"
  },
  {
   "id": "D8-GH-MATHS-0028",
@@ -96,8 +99,8 @@
    "Gate Xnor",
    "Gate Not"
   ],
-  "statement": "Gate And, Gate Or, Gate Not, Gate Xor, Gate Nand, Gate Nor, Gate Xnor (Maths > Operators), modelled by the seven Dino Flow gate components: on booleans A and B they give A and B, A or B, not A, A xor B, not (A and B), not (A or B) and A equals B, as booleans, two lists of the same length being paired item by item and an unwired input counting as false.",
-  "corpus": "27 table cases (0 of them invalid inputs that must be refused) over the component(s) Gate And, Gate Or, Gate Xor, Gate Nand, Gate Nor, Gate Xnor, Gate Not, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the truth table of each of the seven gates over all combinations of A and B (Gate Not over both values of A); c2 an unwired input is false, and the gates give the table result item by item over lists",
+  "statement": "Gate And, Gate Or, Gate Not, Gate Xor, Gate Nand, Gate Nor, Gate Xnor (Maths > Operators), modelled by the seven Dino Flow gate components: on booleans A and B they give A and B, A or B, not A, A xor B, not (A and B), not (A or B) and A equals B, as booleans, two lists of the same length being paired item by item and an unwired input, or one wired to nothing, counting as false.",
+  "corpus": "40 table cases (0 of them invalid inputs that must be refused) over the component(s) Gate And, Gate Or, Gate Xor, Gate Nand, Gate Nor, Gate Xnor, Gate Not, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the truth table of each of the seven gates over all combinations of A and B (Gate Not over both values of A); c2 an unwired input is false, and the gates give the table result item by item over lists",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "absolute 1e-12 (1e-15 on the known-value cases) on every compared number; kinds, branch paths, counts and texts exact"
@@ -113,7 +116,8 @@
     "text": "an unwired input is false, and the gates give the table result item by item over lists"
    }
   ],
-  "ncases": 27
+  "ncases": 40,
+  "split_id": "D8-GH-SPLITB-6104"
  },
  {
   "id": "D8-GH-MATHS-0030",
@@ -125,8 +129,8 @@
    "Cosine",
    "Tangent"
   ],
-  "statement": "Sine, Cosine, Tangent (Maths > Trig), modelled by the Dino Flow Sine, Cosine and Tangent components: each number is an angle in radians and gives sin, cos or tan of it as a number (sin(pi/6) = 1/2, cos(pi/3) = 1/2, tan(pi/4) = 1), item by item; each item of a list is treated on its own, in order.",
-  "corpus": "9 table cases (0 of them invalid inputs that must be refused) over the component(s) Sine, Cosine, Tangent, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the value cases of the table give the stated function of every input, for angles of both signs and beyond a full turn; c2 with nothing wired the default input 0 is used and gives the stated result",
+  "statement": "Sine, Cosine, Tangent (Maths > Trig), modelled by the Dino Flow Sine, Cosine and Tangent components: each number is an angle in radians and gives sin, cos or tan of it as a number (sin(pi/6) = 1/2, cos(pi/3) = 1/2, tan(pi/4) = 1), item by item; an unwired input, or one wired to nothing, counts as 0; each item of a list is treated on its own, in order.",
+  "corpus": "12 table cases (0 of them invalid inputs that must be refused) over the component(s) Sine, Cosine, Tangent, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the value cases of the table give the stated function of every input, for angles of both signs and beyond a full turn; c2 with nothing wired, or the input wired to nothing, the input counts as 0 and gives the stated result",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "absolute 1e-12 (1e-15 on the known-value cases) on every compared number; kinds, branch paths, counts and texts exact"
@@ -139,10 +143,11 @@
    },
    {
     "id": "c2",
-    "text": "with nothing wired the default input 0 is used and gives the stated result"
+    "text": "with nothing wired, or the input wired to nothing, the input counts as 0 and gives the stated result"
    }
   ],
-  "ncases": 9
+  "ncases": 12,
+  "split_id": "D8-GH-SPLITB-6105"
  },
  {
   "id": "D8-GH-MATHS-0031",
@@ -155,7 +160,7 @@
    "Arctan"
   ],
   "statement": "Arcsin, Arccos, Arctan (Maths > Trig), modelled by the Dino Flow Arcsin, Arccos and Arctan components: arcsine and arccosine of x in [-1, 1] give the angle in radians in [-pi/2, pi/2] and [0, pi], arctangent of any x gives an angle in (-pi/2, pi/2); an x outside [-1, 1] given to Arcsin or Arccos is flagged and gives no output; each item of a list is treated on its own, in order.",
-  "corpus": "17 table cases (8 of them invalid inputs that must be refused) over the component(s) Arcsin, Arccos, Arctan, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the value cases of the table give the stated angles, including the end points -1 and 1; c2 a value just outside [-1, 1] and values far outside are refused by Arcsin and Arccos, and with nothing wired the default input 0 gives the stated angle",
+  "corpus": "20 table cases (8 of them invalid inputs that must be refused) over the component(s) Arcsin, Arccos, Arctan, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the value cases of the table give the stated angles, including the end points -1 and 1; c2 a value just outside [-1, 1] and values far outside are refused by Arcsin and Arccos, and with nothing wired the default input 0 gives the stated angle",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "absolute 1e-12 (1e-15 on the known-value cases) on every compared number; kinds, branch paths, counts and texts exact"
@@ -171,7 +176,8 @@
     "text": "a value just outside [-1, 1] and values far outside are refused by Arcsin and Arccos, and with nothing wired the default input 0 gives the stated angle"
    }
   ],
-  "ncases": 17
+  "ncases": 20,
+  "split_id": "D8-GH-SPLITB-6106"
  },
  {
   "id": "D8-GH-MATHS-0035",
@@ -182,8 +188,8 @@
    "Degrees",
    "Radians"
   ],
-  "statement": "Degrees, Radians (Maths > Trig), modelled by the Dino Flow Degrees and Radians components: Degrees turns an angle in radians into degrees (multiply by 180/pi) and Radians turns degrees into radians (multiply by pi/180), as numbers, item by item; each item of a list is treated on its own, in order.",
-  "corpus": "6 table cases (0 of them invalid inputs that must be refused) over the component(s) Degrees, Radians, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the value cases of the table convert every input with the stated factor, known values pi radians = 180 degrees included; c2 with nothing wired the default input 0 gives 0",
+  "statement": "Degrees, Radians (Maths > Trig), modelled by the Dino Flow Degrees and Radians components: Degrees turns an angle in radians into degrees (multiply by 180/pi) and Radians turns degrees into radians (multiply by pi/180), as numbers, item by item; an unwired input, or one wired to nothing, counts as 0; each item of a list is treated on its own, in order.",
+  "corpus": "8 table cases (0 of them invalid inputs that must be refused) over the component(s) Degrees, Radians, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the value cases of the table convert every input with the stated factor, known values pi radians = 180 degrees included; c2 with nothing wired, or the input wired to nothing, the input counts as 0 and gives the result for 0",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "absolute 1e-12 (1e-15 on the known-value cases) on every compared number; kinds, branch paths, counts and texts exact"
@@ -196,10 +202,11 @@
    },
    {
     "id": "c2",
-    "text": "with nothing wired the default input 0 gives 0"
+    "text": "with nothing wired, or the input wired to nothing, the input counts as 0 and gives the result for 0"
    }
   ],
-  "ncases": 6
+  "ncases": 8,
+  "split_id": "D8-GH-SPLITB-6107"
  },
  {
   "id": "D8-GH-MATHS-0039",
@@ -209,8 +216,8 @@
   "nodes": [
    "Golden Ratio"
   ],
-  "statement": "Golden Ratio (Maths > Trig), modelled by the Dino Flow Golden Ratio component: the result is Factor times (1 + sqrt 5) / 2 = 1.6180339887..., with Factor 1 when nothing is wired, as a number, item by item; each item of a list is treated on its own, in order.",
-  "corpus": "3 table cases (0 of them invalid inputs that must be refused) over the component(s) Golden Ratio, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the value cases of the table give factor times the golden ratio, whose first digits are the published 1.6180339887498948482; c2 with nothing wired the factor is 1",
+  "statement": "Golden Ratio (Maths > Trig), modelled by the Dino Flow Golden Ratio component: the result is Factor times (1 + sqrt 5) / 2 = 1.6180339887..., with Factor 1 when nothing is wired and Factor 0 when it is wired to nothing, as a number, item by item; an unwired input, or one wired to nothing, counts as 0; each item of a list is treated on its own, in order.",
+  "corpus": "4 table cases (0 of them invalid inputs that must be refused) over the component(s) Golden Ratio, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the value cases of the table give factor times the golden ratio, whose first digits are the published 1.6180339887498948482; c2 with nothing wired the factor is 1, and a factor wired to nothing counts as 0",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "absolute 1e-12 (1e-15 on the known-value cases) on every compared number; kinds, branch paths, counts and texts exact"
@@ -223,10 +230,11 @@
    },
    {
     "id": "c2",
-    "text": "with nothing wired the factor is 1"
+    "text": "with nothing wired the factor is 1, and a factor wired to nothing counts as 0"
    }
   ],
-  "ncases": 3
+  "ncases": 4,
+  "split_id": "D8-GH-SPLITB-6108"
  },
  {
   "id": "D8-GH-MATHS-0082",
@@ -236,8 +244,8 @@
   "nodes": [
    "Maximum"
   ],
-  "statement": "Maximum (Maths > Util), modelled by the Dino Flow Maximum component: the larger of numbers A and B, as a number, item by item; a not-a-number never wins against a number (both not-a-number gives not-a-number); an unwired input is 0; two lists of the same length are paired item by item.",
-  "corpus": "5 table cases (0 of them invalid inputs that must be refused) over the component(s) Maximum, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the value cases of the table give the stated larger of every pair; c2 infinities and not-a-number inputs give the stated results, and an unwired input is 0",
+  "statement": "Maximum (Maths > Util), modelled by the Dino Flow Maximum component: the larger of numbers A and B, as a number, item by item; a not-a-number never wins against a number (both not-a-number gives not-a-number); an unwired input, or one wired to nothing, counts as 0; two lists of the same length are paired item by item.",
+  "corpus": "6 table cases (0 of them invalid inputs that must be refused) over the component(s) Maximum, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the value cases of the table give the stated larger of every pair; c2 infinities and not-a-number inputs give the stated results, and an unwired input, or one wired to nothing, is 0",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "absolute 1e-12 (1e-15 on the known-value cases) on every compared number; kinds, branch paths, counts and texts exact"
@@ -250,10 +258,11 @@
    },
    {
     "id": "c2",
-    "text": "infinities and not-a-number inputs give the stated results, and an unwired input is 0"
+    "text": "infinities and not-a-number inputs give the stated results, and an unwired input, or one wired to nothing, is 0"
    }
   ],
-  "ncases": 5
+  "ncases": 6,
+  "split_id": "D8-GH-SPLITB-6109"
  },
  {
   "id": "D8-GH-MATHS-0083",
@@ -263,8 +272,8 @@
   "nodes": [
    "Minimum"
   ],
-  "statement": "Minimum (Maths > Util), modelled by the Dino Flow Minimum component: the smaller of numbers A and B, as a number, item by item; a not-a-number never wins against a number (both not-a-number gives not-a-number); an unwired input is 0; two lists of the same length are paired item by item.",
-  "corpus": "5 table cases (0 of them invalid inputs that must be refused) over the component(s) Minimum, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the value cases of the table give the stated smaller of every pair; c2 infinities and not-a-number inputs give the stated results, and an unwired input is 0",
+  "statement": "Minimum (Maths > Util), modelled by the Dino Flow Minimum component: the smaller of numbers A and B, as a number, item by item; a not-a-number never wins against a number (both not-a-number gives not-a-number); an unwired input, or one wired to nothing, counts as 0; two lists of the same length are paired item by item.",
+  "corpus": "6 table cases (0 of them invalid inputs that must be refused) over the component(s) Minimum, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the value cases of the table give the stated smaller of every pair; c2 infinities and not-a-number inputs give the stated results, and an unwired input, or one wired to nothing, is 0",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "absolute 1e-12 (1e-15 on the known-value cases) on every compared number; kinds, branch paths, counts and texts exact"
@@ -277,10 +286,11 @@
    },
    {
     "id": "c2",
-    "text": "infinities and not-a-number inputs give the stated results, and an unwired input is 0"
+    "text": "infinities and not-a-number inputs give the stated results, and an unwired input, or one wired to nothing, is 0"
    }
   ],
-  "ncases": 5
+  "ncases": 6,
+  "split_id": "D8-GH-SPLITB-6110"
  },
  {
   "id": "D8-GH-MATHS-0115",
@@ -290,8 +300,8 @@
   "nodes": [
    "Modulus"
   ],
-  "statement": "Modulus (Maths > Operators), modelled by the Dino Flow Modulus component: for whole numbers A and B the result is A minus B times the quotient truncated toward zero, as a whole number (beyond plus or minus 2147483647 outside this statement), so it takes the sign of A (-7 mod 2 = -1, 7 mod -2 = 1); B = 0 is flagged and gives no output; an unwired A is 0 and an unwired B is 1; two lists of the same length are paired item by item.",
-  "corpus": "5 table cases (2 of them invalid inputs that must be refused) over the component(s) Modulus, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the value cases of the table give the remainder with the sign of A, for every sign combination; c2 a divisor of 0 is refused with an error and no output, and an unwired A is 0 and an unwired B is 1",
+  "statement": "Modulus (Maths > Operators), modelled by the Dino Flow Modulus component: for whole numbers A and B the result is A minus B times the quotient truncated toward zero, as a whole number (beyond plus or minus 2147483647 outside this statement), so it takes the sign of A (-7 mod 2 = -1, 7 mod -2 = 1); B = 0 is flagged and gives no output; an unwired A is 0 and an unwired B is 1, an input wired to nothing, or not a finite number, counting as 0; two lists of the same length are paired item by item.",
+  "corpus": "9 table cases (4 of them invalid inputs that must be refused) over the component(s) Modulus, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the value cases of the table give the remainder with the sign of A, for every sign combination; c2 a divisor of 0 is refused with an error and no output, and an unwired A is 0 and an unwired B is 1 while an input wired to nothing or not a finite number counts as 0",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "absolute 1e-12 (1e-15 on the known-value cases) on every compared number; kinds, branch paths, counts and texts exact"
@@ -304,10 +314,11 @@
    },
    {
     "id": "c2",
-    "text": "a divisor of 0 is refused with an error and no output, and an unwired A is 0 and an unwired B is 1"
+    "text": "a divisor of 0 is refused with an error and no output, and an unwired A is 0 and an unwired B is 1 while an input wired to nothing or not a finite number counts as 0"
    }
   ],
-  "ncases": 5
+  "ncases": 9,
+  "split_id": "D8-GH-SPLITB-6111"
  },
  {
   "id": "D8-GH-MATHS-0116",
@@ -317,8 +328,8 @@
   "nodes": [
    "Cube Root"
   ],
-  "statement": "Cube Root (Maths > Polynomials), modelled by the Dino Flow Cube Root component: the real number y with y*y*y = x for any sign of x (-27 gives -3), item by item; each item of a list is treated on its own, in order.",
-  "corpus": "3 table cases (0 of them invalid inputs that must be refused) over the component(s) Cube Root, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the value cases of the table give the real cube root of every input, negative inputs included; c2 with nothing wired the default input 0 gives 0",
+  "statement": "Cube Root (Maths > Polynomials), modelled by the Dino Flow Cube Root component: the real number y with y*y*y = x for any sign of x (-27 gives -3), item by item; an unwired input, or one wired to nothing, counts as 0; each item of a list is treated on its own, in order.",
+  "corpus": "4 table cases (0 of them invalid inputs that must be refused) over the component(s) Cube Root, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the value cases of the table give the real cube root of every input, negative inputs included; c2 with nothing wired, or the input wired to nothing, the input counts as 0 and gives the result for 0",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "absolute 1e-12 (1e-15 on the known-value cases) on every compared number; kinds, branch paths, counts and texts exact"
@@ -331,10 +342,11 @@
    },
    {
     "id": "c2",
-    "text": "with nothing wired the default input 0 gives 0"
+    "text": "with nothing wired, or the input wired to nothing, the input counts as 0 and gives the result for 0"
    }
   ],
-  "ncases": 3
+  "ncases": 4,
+  "split_id": "D8-GH-SPLITB-6112"
  },
  {
   "id": "D8-GH-MATHS-0117",
@@ -344,8 +356,8 @@
   "nodes": [
    "Truncate"
   ],
-  "statement": "Truncate (Maths > Util), modelled by the Dino Flow Truncate component: each number gives its integer part, the fractional part dropped toward zero (2.5 gives 2, -2.5 gives -2, -0.4 gives 0), as a number; infinities stay; each item of a list is treated on its own, in order.",
-  "corpus": "3 table cases (0 of them invalid inputs that must be refused) over the component(s) Truncate, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the value cases of the table give the integer part of every input, toward zero; c2 infinities are returned unchanged, and with nothing wired the default input 0 gives 0",
+  "statement": "Truncate (Maths > Util), modelled by the Dino Flow Truncate component: each number gives its integer part, the fractional part dropped toward zero (2.5 gives 2, -2.5 gives -2, -0.4 gives 0), as a number; infinities stay; an unwired input, or one wired to nothing, counts as 0; each item of a list is treated on its own, in order.",
+  "corpus": "4 table cases (0 of them invalid inputs that must be refused) over the component(s) Truncate, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the value cases of the table give the integer part of every input, toward zero; c2 infinities are returned unchanged, and with nothing wired, or the input wired to nothing, the input counts as 0 and gives the result for 0",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "absolute 1e-12 (1e-15 on the known-value cases) on every compared number; kinds, branch paths, counts and texts exact"
@@ -358,10 +370,11 @@
    },
    {
     "id": "c2",
-    "text": "infinities are returned unchanged, and with nothing wired the default input 0 gives 0"
+    "text": "infinities are returned unchanged, and with nothing wired, or the input wired to nothing, the input counts as 0 and gives the result for 0"
    }
   ],
-  "ncases": 3
+  "ncases": 4,
+  "split_id": "D8-GH-SPLITB-6113"
  },
  {
   "id": "D8-GH-MATHS-0123",
@@ -371,8 +384,8 @@
   "nodes": [
    "Gate Or"
   ],
-  "statement": "Gate Or (Maths > Operators), modelled by the Dino Flow Gate Or component: on booleans it gives A or B, as a boolean, item by item (two lists of the same length are paired), an unwired input counting as false.",
-  "corpus": "4 table cases (0 of them invalid inputs that must be refused) over the component(s) Gate Or, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the truth table over all combinations of its inputs gives the stated function; c2 an unwired input is false, and the gates give the table result item by item over lists",
+  "statement": "Gate Or (Maths > Operators), modelled by the Dino Flow Gate Or component: on booleans it gives A or B, as a boolean, item by item (two lists of the same length are paired), an unwired input, or one wired to nothing, counting as false.",
+  "corpus": "6 table cases (0 of them invalid inputs that must be refused) over the component(s) Gate Or, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the truth table over all combinations of its inputs gives the stated function; c2 an unwired input is false, and the gates give the table result item by item over lists",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "absolute 1e-12 (1e-15 on the known-value cases) on every compared number; kinds, branch paths, counts and texts exact"
@@ -388,7 +401,8 @@
     "text": "an unwired input is false, and the gates give the table result item by item over lists"
    }
   ],
-  "ncases": 4
+  "ncases": 6,
+  "split_id": "D8-GH-SPLITB-6114"
  },
  {
   "id": "D8-GH-MATHS-0124",
@@ -398,8 +412,8 @@
   "nodes": [
    "Gate Not"
   ],
-  "statement": "Gate Not (Maths > Operators), modelled by the Dino Flow Gate Not component: on booleans it gives not A, as a boolean, item by item, an unwired input counting as false.",
-  "corpus": "3 table cases (0 of them invalid inputs that must be refused) over the component(s) Gate Not, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the truth table over all combinations of its inputs gives the stated function; c2 a single value works and an unwired A is false",
+  "statement": "Gate Not (Maths > Operators), modelled by the Dino Flow Gate Not component: on booleans it gives not A, as a boolean, item by item, an unwired input, or one wired to nothing, counting as false.",
+  "corpus": "4 table cases (0 of them invalid inputs that must be refused) over the component(s) Gate Not, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the truth table over all combinations of its inputs gives the stated function; c2 a single value works and an unwired A, or one wired to nothing, is false",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "absolute 1e-12 (1e-15 on the known-value cases) on every compared number; kinds, branch paths, counts and texts exact"
@@ -412,10 +426,11 @@
    },
    {
     "id": "c2",
-    "text": "a single value works and an unwired A is false"
+    "text": "a single value works and an unwired A, or one wired to nothing, is false"
    }
   ],
-  "ncases": 3
+  "ncases": 4,
+  "split_id": "D8-GH-SPLITB-6115"
  },
  {
   "id": "D8-GH-MATHS-0125",
@@ -425,8 +440,8 @@
   "nodes": [
    "Gate Xor"
   ],
-  "statement": "Gate Xor (Maths > Operators), modelled by the Dino Flow Gate Xor component: on booleans it gives A xor B (exactly one of A and B), as a boolean, item by item (two lists of the same length are paired), an unwired input counting as false.",
-  "corpus": "4 table cases (0 of them invalid inputs that must be refused) over the component(s) Gate Xor, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the truth table over all combinations of its inputs gives the stated function; c2 an unwired input is false, and the gates give the table result item by item over lists",
+  "statement": "Gate Xor (Maths > Operators), modelled by the Dino Flow Gate Xor component: on booleans it gives A xor B (exactly one of A and B), as a boolean, item by item (two lists of the same length are paired), an unwired input, or one wired to nothing, counting as false.",
+  "corpus": "6 table cases (0 of them invalid inputs that must be refused) over the component(s) Gate Xor, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the truth table over all combinations of its inputs gives the stated function; c2 an unwired input is false, and the gates give the table result item by item over lists",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "absolute 1e-12 (1e-15 on the known-value cases) on every compared number; kinds, branch paths, counts and texts exact"
@@ -442,7 +457,8 @@
     "text": "an unwired input is false, and the gates give the table result item by item over lists"
    }
   ],
-  "ncases": 4
+  "ncases": 6,
+  "split_id": "D8-GH-SPLITB-6116"
  },
  {
   "id": "D8-GH-MATHS-0126",
@@ -452,8 +468,8 @@
   "nodes": [
    "Gate Nand"
   ],
-  "statement": "Gate Nand (Maths > Operators), modelled by the Dino Flow Gate Nand component: on booleans it gives not (A and B), as a boolean, item by item (two lists of the same length are paired), an unwired input counting as false.",
-  "corpus": "4 table cases (0 of them invalid inputs that must be refused) over the component(s) Gate Nand, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the truth table over all combinations of its inputs gives the stated function; c2 an unwired input is false, and the gates give the table result item by item over lists",
+  "statement": "Gate Nand (Maths > Operators), modelled by the Dino Flow Gate Nand component: on booleans it gives not (A and B), as a boolean, item by item (two lists of the same length are paired), an unwired input, or one wired to nothing, counting as false.",
+  "corpus": "6 table cases (0 of them invalid inputs that must be refused) over the component(s) Gate Nand, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the truth table over all combinations of its inputs gives the stated function; c2 an unwired input is false, and the gates give the table result item by item over lists",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "absolute 1e-12 (1e-15 on the known-value cases) on every compared number; kinds, branch paths, counts and texts exact"
@@ -469,7 +485,8 @@
     "text": "an unwired input is false, and the gates give the table result item by item over lists"
    }
   ],
-  "ncases": 4
+  "ncases": 6,
+  "split_id": "D8-GH-SPLITB-6117"
  },
  {
   "id": "D8-GH-MATHS-0127",
@@ -479,8 +496,8 @@
   "nodes": [
    "Gate Nor"
   ],
-  "statement": "Gate Nor (Maths > Operators), modelled by the Dino Flow Gate Nor component: on booleans it gives not (A or B), as a boolean, item by item (two lists of the same length are paired), an unwired input counting as false.",
-  "corpus": "4 table cases (0 of them invalid inputs that must be refused) over the component(s) Gate Nor, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the truth table over all combinations of its inputs gives the stated function; c2 an unwired input is false, and the gates give the table result item by item over lists",
+  "statement": "Gate Nor (Maths > Operators), modelled by the Dino Flow Gate Nor component: on booleans it gives not (A or B), as a boolean, item by item (two lists of the same length are paired), an unwired input, or one wired to nothing, counting as false.",
+  "corpus": "6 table cases (0 of them invalid inputs that must be refused) over the component(s) Gate Nor, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the truth table over all combinations of its inputs gives the stated function; c2 an unwired input is false, and the gates give the table result item by item over lists",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "absolute 1e-12 (1e-15 on the known-value cases) on every compared number; kinds, branch paths, counts and texts exact"
@@ -496,7 +513,8 @@
     "text": "an unwired input is false, and the gates give the table result item by item over lists"
    }
   ],
-  "ncases": 4
+  "ncases": 6,
+  "split_id": "D8-GH-SPLITB-6118"
  },
  {
   "id": "D8-GH-MATHS-0128",
@@ -506,8 +524,8 @@
   "nodes": [
    "Gate Xnor"
   ],
-  "statement": "Gate Xnor (Maths > Operators), modelled by the Dino Flow Gate Xnor component: on booleans it gives A equals B, as a boolean, item by item (two lists of the same length are paired), an unwired input counting as false.",
-  "corpus": "4 table cases (0 of them invalid inputs that must be refused) over the component(s) Gate Xnor, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the truth table over all combinations of its inputs gives the stated function; c2 an unwired input is false, and the gates give the table result item by item over lists",
+  "statement": "Gate Xnor (Maths > Operators), modelled by the Dino Flow Gate Xnor component: on booleans it gives A equals B, as a boolean, item by item (two lists of the same length are paired), an unwired input, or one wired to nothing, counting as false.",
+  "corpus": "6 table cases (0 of them invalid inputs that must be refused) over the component(s) Gate Xnor, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the truth table over all combinations of its inputs gives the stated function; c2 an unwired input is false, and the gates give the table result item by item over lists",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "absolute 1e-12 (1e-15 on the known-value cases) on every compared number; kinds, branch paths, counts and texts exact"
@@ -523,7 +541,8 @@
     "text": "an unwired input is false, and the gates give the table result item by item over lists"
    }
   ],
-  "ncases": 4
+  "ncases": 6,
+  "split_id": "D8-GH-SPLITB-6119"
  },
  {
   "id": "D8-GH-MATHS-0130",
@@ -533,8 +552,8 @@
   "nodes": [
    "Cosine"
   ],
-  "statement": "Cosine (Maths > Trig), modelled by the Dino Flow Cosine component: each number is an angle in radians and gives its cosine as a number (cos(pi/3) = 1/2, cos(pi) = -1), item by item; each item of a list is treated on its own, in order.",
-  "corpus": "3 table cases (0 of them invalid inputs that must be refused) over the component(s) Cosine, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the value cases of the table give the stated function of every input, for angles of both signs and beyond a full turn; c2 with nothing wired the default input 0 is used and gives the stated result",
+  "statement": "Cosine (Maths > Trig), modelled by the Dino Flow Cosine component: each number is an angle in radians and gives its cosine as a number (cos(pi/3) = 1/2, cos(pi) = -1), item by item; an unwired input, or one wired to nothing, counts as 0; each item of a list is treated on its own, in order.",
+  "corpus": "4 table cases (0 of them invalid inputs that must be refused) over the component(s) Cosine, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the value cases of the table give the stated function of every input, for angles of both signs and beyond a full turn; c2 with nothing wired, or the input wired to nothing, the input counts as 0 and gives the stated result",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "absolute 1e-12 (1e-15 on the known-value cases) on every compared number; kinds, branch paths, counts and texts exact"
@@ -547,10 +566,11 @@
    },
    {
     "id": "c2",
-    "text": "with nothing wired the default input 0 is used and gives the stated result"
+    "text": "with nothing wired, or the input wired to nothing, the input counts as 0 and gives the stated result"
    }
   ],
-  "ncases": 3
+  "ncases": 4,
+  "split_id": "D8-GH-SPLITB-6120"
  },
  {
   "id": "D8-GH-MATHS-0131",
@@ -560,8 +580,8 @@
   "nodes": [
    "Tangent"
   ],
-  "statement": "Tangent (Maths > Trig), modelled by the Dino Flow Tangent component: each number is an angle in radians and gives its tangent as a number (tan(pi/4) = 1), item by item, for angles that are not odd multiples of pi/2; each item of a list is treated on its own, in order.",
-  "corpus": "3 table cases (0 of them invalid inputs that must be refused) over the component(s) Tangent, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the value cases of the table give the stated function of every input, for angles of both signs and beyond a full turn; c2 with nothing wired the default input 0 is used and gives the stated result",
+  "statement": "Tangent (Maths > Trig), modelled by the Dino Flow Tangent component: each number is an angle in radians and gives its tangent as a number (tan(pi/4) = 1), item by item, for angles that are not odd multiples of pi/2; an unwired input, or one wired to nothing, counts as 0; each item of a list is treated on its own, in order.",
+  "corpus": "4 table cases (0 of them invalid inputs that must be refused) over the component(s) Tangent, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the value cases of the table give the stated function of every input, for angles of both signs and beyond a full turn; c2 with nothing wired, or the input wired to nothing, the input counts as 0 and gives the stated result",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "absolute 1e-12 (1e-15 on the known-value cases) on every compared number; kinds, branch paths, counts and texts exact"
@@ -574,10 +594,11 @@
    },
    {
     "id": "c2",
-    "text": "with nothing wired the default input 0 is used and gives the stated result"
+    "text": "with nothing wired, or the input wired to nothing, the input counts as 0 and gives the stated result"
    }
   ],
-  "ncases": 3
+  "ncases": 4,
+  "split_id": "D8-GH-SPLITB-6121"
  },
  {
   "id": "D8-GH-MATHS-0137",
@@ -587,8 +608,8 @@
   "nodes": [
    "Radians"
   ],
-  "statement": "Radians (Maths > Trig), modelled by the Dino Flow Radians component: an angle in degrees becomes radians by multiplying by pi/180 (180 gives pi, 90 gives pi/2), as a number, item by item; each item of a list is treated on its own, in order.",
-  "corpus": "3 table cases (0 of them invalid inputs that must be refused) over the component(s) Radians, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the value cases of the table convert every input with the stated factor, known values 180 degrees = pi radians included; c2 with nothing wired the default input 0 gives 0",
+  "statement": "Radians (Maths > Trig), modelled by the Dino Flow Radians component: an angle in degrees becomes radians by multiplying by pi/180 (180 gives pi, 90 gives pi/2), as a number, item by item; an unwired input, or one wired to nothing, counts as 0; each item of a list is treated on its own, in order.",
+  "corpus": "4 table cases (0 of them invalid inputs that must be refused) over the component(s) Radians, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the value cases of the table convert every input with the stated factor, known values 180 degrees = pi radians included; c2 with nothing wired, or the input wired to nothing, the input counts as 0 and gives the result for 0",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "absolute 1e-12 (1e-15 on the known-value cases) on every compared number; kinds, branch paths, counts and texts exact"
@@ -601,10 +622,11 @@
    },
    {
     "id": "c2",
-    "text": "with nothing wired the default input 0 gives 0"
+    "text": "with nothing wired, or the input wired to nothing, the input counts as 0 and gives the result for 0"
    }
   ],
-  "ncases": 3
+  "ncases": 4,
+  "split_id": "D8-GH-SPLITB-6122"
  },
  {
   "id": "D8-GH-SETS-0006",
@@ -631,7 +653,8 @@
     "text": "missing, short and long Values lists, one key, nearly equal keys, infinities and a not-a-number key (refused) give the stated results"
    }
   ],
-  "ncases": 13
+  "ncases": 13,
+  "split_id": "D8-GH-SPLITB-6123"
  },
  {
   "id": "D8-GH-SETS-0008",
@@ -658,7 +681,8 @@
     "text": "with Wrap off (the unwired default, also when given no value) indices outside the list are ignored, with Wrap on they wrap modulo the length (including empty and one-item lists), and an index that is not a finite number is skipped"
    }
   ],
-  "ncases": 18
+  "ncases": 18,
+  "split_id": "D8-GH-SPLITB-6124"
  },
  {
   "id": "D8-GH-SETS-0009",
@@ -685,7 +709,8 @@
     "text": "a pattern longer than the list, an empty pattern and an empty list give the stated results"
    }
   ],
-  "ncases": 8
+  "ncases": 8,
+  "split_id": "D8-GH-SPLITB-6125"
  },
  {
   "id": "D8-GH-SETS-0011",
@@ -695,8 +720,8 @@
   "nodes": [
    "Dispatch"
   ],
-  "statement": "Dispatch (Sets > List), modelled by the Dino Flow Dispatch component: item i of the list goes to List A when entry i modulo the pattern length of the Pattern is true and to List B otherwise, each list keeping the input order and the item kinds; an empty Pattern sends everything to List A.",
-  "corpus": "8 table cases (0 of them invalid inputs that must be refused) over the component(s) Dispatch, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the value cases of the table split the list by the repeating pattern into the stated A and B lists; c2 a pattern longer than the list, an empty pattern and an empty list give the stated results",
+  "statement": "Dispatch (Sets > List), modelled by the Dino Flow Dispatch component: item i of the list goes to List A when entry i modulo the pattern length of the Pattern is true and to List B otherwise, each list keeping the input order and the item kinds; an empty Pattern sends everything to List A; the values written to List A and List B are collected separately, each in the order written.",
+  "corpus": "8 table cases (0 of them invalid inputs that must be refused) over the component(s) Dispatch, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the value cases of the table split the list by the repeating pattern into the stated A and B lists; c2 a pattern longer than the list, an empty pattern and an empty list give the stated results; c3 the values a component writes to its output ports are collected port by port in the order written, whatever the order in which the ports are written",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "absolute 1e-12 (1e-15 on the known-value cases) on every compared number; kinds, branch paths, counts and texts exact"
@@ -710,9 +735,14 @@
    {
     "id": "c2",
     "text": "a pattern longer than the list, an empty pattern and an empty list give the stated results"
+   },
+   {
+    "id": "c3",
+    "text": "the values a component writes to its output ports are collected port by port in the order written, whatever the order in which the ports are written"
    }
   ],
-  "ncases": 8
+  "ncases": 8,
+  "split_id": "D8-GH-SPLITB-6126"
  },
  {
   "id": "D8-GH-SETS-0013",
@@ -739,7 +769,8 @@
     "text": "out-of-range, wrapping and non-finite indices, the unwired or empty Wrap, empty item or index lists and an empty list give the stated results"
    }
   ],
-  "ncases": 16
+  "ncases": 16,
+  "split_id": "D8-GH-SPLITB-6127"
  },
  {
   "id": "D8-GH-SETS-0014",
@@ -766,7 +797,8 @@
     "text": "limited, wrapping and non-finite indices, the unwired or empty Wrap, the empty list and empty item or index lists give the stated results"
    }
   ],
-  "ncases": 18
+  "ncases": 18,
+  "split_id": "D8-GH-SPLITB-6128"
  },
  {
   "id": "D8-GH-VECTOR-0005",
@@ -776,8 +808,8 @@
   "nodes": [
    "Amplitude"
   ],
-  "statement": "Amplitude (Vector > Vector), modelled by the Dino Flow Amplitude component: the result points the way the input vector points and has length Amplitude (a negative amplitude reverses it, 0 gives the zero vector), as a vector, item by item over lists of the same length; a vector no longer than 1e-12 has no direction and is flagged with no output; an unwired Vector is (0, 0, 1) and an unwired Amplitude is 1.",
-  "corpus": "14 table cases (3 of them invalid inputs that must be refused) over the component(s) Amplitude, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the value cases of the table give the vector in the input direction with the stated length, signs and lists included; c2 a vector of length 2e-12 is scaled while one of exactly 1e-12, one of 5e-13 and the zero vector are refused with an error and no output, and the unwired defaults are (0, 0, 1) and 1",
+  "statement": "Amplitude (Vector > Vector), modelled by the Dino Flow Amplitude component: the result points the way the input vector points and has length Amplitude (a negative amplitude reverses it, 0 gives the zero vector), as a vector, item by item over lists of the same length; a vector no longer than 1e-12 has no direction and is flagged with no output; an unwired Vector, or one wired to nothing, is (0, 0, 1), an unwired Amplitude is 1 and an Amplitude wired to nothing is 0.",
+  "corpus": "16 table cases (3 of them invalid inputs that must be refused) over the component(s) Amplitude, generated in pure Python by tools/xo/family_harness/gen_grasshopperflow.py; groups: c1 the value cases of the table give the vector in the input direction with the stated length, signs and lists included; c2 a vector of length 2e-12 is scaled while one of exactly 1e-12, one of 5e-13 and the zero vector are refused with an error and no output, and the unwired defaults are (0, 0, 1) and 1 while an Amplitude wired to nothing is 0",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "absolute 1e-12 (1e-15 on the known-value cases) on every compared number; kinds, branch paths, counts and texts exact"
@@ -790,9 +822,10 @@
    },
    {
     "id": "c2",
-    "text": "a vector of length 2e-12 is scaled while one of exactly 1e-12, one of 5e-13 and the zero vector are refused with an error and no output, and the unwired defaults are (0, 0, 1) and 1"
+    "text": "a vector of length 2e-12 is scaled while one of exactly 1e-12, one of 5e-13 and the zero vector are refused with an error and no output, and the unwired defaults are (0, 0, 1) and 1 while an Amplitude wired to nothing is 0"
    }
   ],
-  "ncases": 14
+  "ncases": 16,
+  "split_id": "D8-GH-SPLITB-6129"
  }
 ]
