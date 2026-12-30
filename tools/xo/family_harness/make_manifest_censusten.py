@@ -46,6 +46,10 @@ _runs = {(json.load(open(spec.split("=", 1)[1], encoding="utf-8"))["commit"], st
 if len(_runs) != 1:
     raise SystemExit("the gate records are not from one commit and one seed: %s" % sorted(_runs))
 GATE_COMMIT, GATE_SEED = sorted(_runs)[0]
+import re
+_fix = lambda t: re.sub(r"seed \d+", "seed " + GATE_SEED, re.sub(r"tip [0-9a-f]{8,9}", "tip " + GATE_COMMIT[:9], t.replace("{commit}", GATE_COMMIT[:9]).replace("{seed}", GATE_SEED)))
+a.scope = _fix(a.scope)
+a.justify = [_fix(j) for j in a.justify]
 if isinstance(claims.get("note"), str):
     claims["note"] = claims["note"].replace("{commit}", GATE_COMMIT[:9]).replace("{seed}", GATE_SEED)
 own = {}
