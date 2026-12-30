@@ -129,7 +129,7 @@ inline void CheckVec(const char* row, const char* node, const std::vector<VecCas
     sq6n::Rig r(node);
     Ck(r.node != nullptr, row, c.label, "the component can be added to a graph");
     if (!r.node) continue;
-    r.Set(0, ToValue(c.a));
+    if (c.nin > 0) r.Set(0, ToValue(c.a));
     if (c.nin > 1) r.Set(1, ToValue(c.b));
     if (c.unit >= 0) r.Set(2, sq6n::B(c.unit == 1));
     sq6n::BothWays(r, c.label, [&](sq6n::Rig& x, const std::string& w) {

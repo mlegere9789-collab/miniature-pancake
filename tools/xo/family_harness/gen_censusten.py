@@ -216,6 +216,7 @@ def build_unit(t):
 def build_reverse(t):
     for lab, c, a in [("positive components", "c1", (1, 2, 3)), ("mixed signs", "c1", (-4, 0.5, 7)), ("zero stays zero", "c2", (0, 0, 0)), ("one axis", "c2", (0, 0, 1)), ("reversing twice (input is already reversed)", "c3", (-1, -2, -3))]:
         vcase(t, c, lab, a, (0, 0, 0), -1, tuple(-x for x in a), None, nin=1)
+    vcase(t, "c4", "nothing connected: the default input is the z axis", (0, 0, 0), (0, 0, 0), -1, (0, 0, -1), None, nin=0)
 
 
 def build_add(t):
@@ -321,8 +322,8 @@ def define():
       {"c1": "(3, 4, 0), (0, 0, -5), the space diagonal and a mixed-sign vector give the unit vector", "c2": "a unit vector stays itself", "c3": "very small (1e-6, 1.1e-12) and large vectors are scaled", "c4": "the zero vector and vectors no longer than 1e-12 (exactly 1e-12 included) are refused with an error and no result"},
       "lists item by item, points as inputs, the node description", "closed form v / |v| in Python floats", "numbers within 1e-12 of the closed form; refusals have an error message and no output", checker="CheckVec")
     S("D8-REVIT-CENSUS-1678", "FamCensusTenVectorReverse", "Vector Reverse", "Vector Reverse", "k_rev", ["Vector Reverse"],
-      "Dino 8's Vector Reverse component (the Flow engine) gives the opposite vector with every component's sign changed: (1, 2, 3) gives (-1, -2, -3), mixed signs flip each, the zero vector stays zero.",
-      {"c1": "positive and mixed-sign vectors", "c2": "the zero vector and a single axis", "c3": "a vector that is already negative becomes positive"},
+      "Dino 8's Vector Reverse component (the Flow engine) gives the opposite vector with every component's sign changed: (1, 2, 3) gives (-1, -2, -3), mixed signs flip each, the zero vector stays zero; with nothing connected the input is (0, 0, 1) and the result (0, 0, -1).",
+      {"c1": "positive and mixed-sign vectors", "c2": "the zero vector and a single axis", "c3": "a vector that is already negative becomes positive", "c4": "with nothing connected the input is the vector (0, 0, 1), so the result is (0, 0, -1)"},
       "lists item by item, points as inputs, the node description", "negation of each component", "exact equality", checker="CheckVec")
     S("D8-REVIT-CENSUS-1671", "FamCensusTenVectorAdd", "Vector Addition", "Vector Addition", "k_vadd", ["Vector Addition"],
       "Dino 8's Vector Addition component (the Flow engine) gives the sum of two vectors component by component: integer and mixed-sign vectors, opposite vectors giving zero, vectors along a single axis and fractions.",

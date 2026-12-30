@@ -257,6 +257,7 @@ inline const std::vector<VecCase> k_rev = {
     {"zero stays zero", "c2", 1, {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}, -1, true, {0.0, 0.0, 0.0}, false, 0.0, false, 1e-12},
     {"one axis", "c2", 1, {0.0, 0.0, 1.0}, {0.0, 0.0, 0.0}, -1, true, {0.0, 0.0, -1.0}, false, 0.0, false, 1e-12},
     {"reversing twice (input is already reversed)", "c3", 1, {-1.0, -2.0, -3.0}, {0.0, 0.0, 0.0}, -1, true, {1.0, 2.0, 3.0}, false, 0.0, false, 1e-12},
+    {"nothing connected: the default input is the z axis", "c4", 0, {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}, -1, true, {0.0, 0.0, -1.0}, false, 0.0, false, 1e-12},
 };
 
 inline const std::vector<VecCase> k_vadd = {

@@ -533,8 +533,8 @@
   "test": "extra::FamCensusTenVectorReverse",
   "program": "revit",
   "op": "the Flow component Vector Reverse",
-  "statement": "Dino 8's Vector Reverse component (the Flow engine) gives the opposite vector with every component's sign changed: (1, 2, 3) gives (-1, -2, -3), mixed signs flip each, the zero vector stays zero.",
-  "corpus": "fam_censusten_tests.cpp with data/fam_censusten_data.h (gen_censusten.py): 5 cases in 3 clause groups (c1 2, c2 2, c3 1) from negation of each component",
+  "statement": "Dino 8's Vector Reverse component (the Flow engine) gives the opposite vector with every component's sign changed: (1, 2, 3) gives (-1, -2, -3), mixed signs flip each, the zero vector stays zero; with nothing connected the input is (0, 0, 1) and the result (0, 0, -1).",
+  "corpus": "fam_censusten_tests.cpp with data/fam_censusten_data.h (gen_censusten.py): 6 cases in 4 clause groups (c1 2, c2 2, c3 1, c4 1) from negation of each component",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "exact equality"
@@ -551,10 +551,14 @@
    {
     "id": "c3",
     "text": "a vector that is already negative becomes positive"
+   },
+   {
+    "id": "c4",
+    "text": "with nothing connected the input is the vector (0, 0, 1), so the result is (0, 0, -1)"
    }
   ],
   "rest": "lists item by item, points as inputs, the node description",
-  "notes": "P2 census10 2026-12-30: test extra::FamCensusTenVectorReverse in dino8-kernel/tests/extra/fam_censusten_tests.cpp, tables from tools/xo/family_harness/gen_censusten.py (oracle: negation of each component); clauses c1, c2, c3 all asserted; narrowed to the Dino Flow component Vector Reverse, remainder in open row D8-REVIT-SPLITB-6017"
+  "notes": "P2 census10 2026-12-30: test extra::FamCensusTenVectorReverse in dino8-kernel/tests/extra/fam_censusten_tests.cpp, tables from tools/xo/family_harness/gen_censusten.py (oracle: negation of each component); clauses c1, c2, c3, c4 all asserted; narrowed to the Dino Flow component Vector Reverse, remainder in open row D8-REVIT-SPLITB-6017"
  },
  {
   "id": "D8-REVIT-CENSUS-1671",

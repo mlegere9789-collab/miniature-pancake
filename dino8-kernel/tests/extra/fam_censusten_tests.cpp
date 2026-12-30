@@ -188,6 +188,8 @@ D8_EXTRA_TEST(FamCensusTenVectorReverse) {
   fam_censusten::CheckVec("D8-REVIT-CENSUS-1678", "Vector Reverse", fam_censusten::k_rev, "c2");
   // clause: D8-REVIT-CENSUS-1678 c3
   fam_censusten::CheckVec("D8-REVIT-CENSUS-1678", "Vector Reverse", fam_censusten::k_rev, "c3");
+  // clause: D8-REVIT-CENSUS-1678 c4
+  fam_censusten::CheckVec("D8-REVIT-CENSUS-1678", "Vector Reverse", fam_censusten::k_rev, "c4");
 }
 
 D8_EXTRA_TEST(FamCensusTenVectorAdd) {
