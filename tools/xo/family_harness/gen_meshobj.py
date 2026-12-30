@@ -337,11 +337,11 @@ row(rid, "SlotRemoveAll", "extra::FamMeshObjMaterialSlotsRemoveAll",
 
 # ---- curve rows
 CR_REST = "the reference application's own definition of the operator on hair curves (its selection domain, attributes, surface binding and undo step) and equality with its output"
-def curve_row(rid, op, ref, test, stmt, clauses, fn, names, extra=None, n1=0, nref=6):
+def curve_row(rid, op, ref, test, stmt, clauses, fn, names, extra=None, n1=0, nref=6, nsets=None):
     for nm in names: cv_case(rid, 1, nm, op, fn, n1=n1)
     if extra: extra()
     cv_refusals(rid, op, n1=n1)
-    row(rid, ref, test, stmt, clauses, "%d table cases over " + str(len(names)) + " curve sets plus %d refusals, expected values from tools/xo/family_harness/gen_meshobj.py", CR_REST, nid(), ref)
+    row(rid, ref, test, stmt, clauses, "%d table cases over " + str(len(names) if nsets is None else nsets) + " curve sets plus %d refusals, expected values from tools/xo/family_harness/gen_meshobj.py", CR_REST, nid(), ref)
 ALLN = ["one open curve", "one closed curve", "mixed selection", "nothing selected", "all selected", "single point curves", "short closed 3", "no curves"]
 INCONS = "an inconsistent curve set (flag counts, point counts, a curve without points, a cyclic curve with fewer than 3 points) is refused with an invalid-argument error"
 curve_row("D8-BLENDER-CURVES-0007", 10, "CurvesToggleCyclic", "extra::FamMeshObjCurvesCyclicToggle",
@@ -367,7 +367,7 @@ curve_row("D8-BLENDER-CURVES-0031", 15, "CurvesClearTilt", "extra::FamMeshObjCur
 curve_row("D8-BLENDER-CURVES-0024", 16, "CurvesSeparate", "extra::FamMeshObjCurvesSeparate",
     "Separate on a hair-curve set held as point counts, cyclic flags, selection flags, positions and tilts (kernel meshobj::CurvesSeparate): the selected curves go to a first set (still selected) and the others to a second set (not selected), each in the original order with its points, tilts and flags unchanged, and " + INCONS + ".",
     ["every table set returns the independently computed pair of sets, including an empty first set (nothing selected) and an empty second set (all selected)", INCONS],
-    lambda cs: None, [])
+    lambda cs: None, [], nsets=len(ALLN))
 # separate needs its own expected values (two sets concatenated): rebuild the cases of the row
 CASES["D8-BLENDER-CURVES-0024"] = []
 for nm in ALLN:
@@ -392,7 +392,7 @@ for nm in ALLN:
 sub_extra()
 cv_refusals(rid, 14, n1=1)
 row(rid, "CurvesSubdivide", "extra::FamMeshObjCurvesSubdivide",
-    "Subdivide on a hair-curve set held as point counts, cyclic flags, selection flags, positions and tilts (kernel meshobj::CurvesSubdivide): every selected curve gets `cuts` (1 to 64) new points on each of its segments, at the fractions k/(cuts+1) of the segment with positions and tilts interpolated linearly, the closing segment of a cyclic curve included, so a curve of m points becomes m + cuts*(m-1) points (open) or m*(1+cuts) (cyclic); unselected curves, flags and selection are unchanged; cuts outside 1 to 64 and " + INCONS + " are refused with an invalid-argument error.",
+    "Subdivide on a hair-curve set held as point counts, cyclic flags, selection flags, positions and tilts (kernel meshobj::CurvesSubdivide): every selected curve gets `cuts` (1 to 64) new points on each of its segments, at the fractions k/(cuts+1) of the segment with positions and tilts interpolated linearly, the closing segment of a cyclic curve included, so a curve of m points becomes m + cuts*(m-1) points (open) or m*(1+cuts) (cyclic); unselected curves, flags and selection are unchanged; cuts outside 1 to 64 are refused with an invalid-argument error, and " + INCONS + ".",
     ["with one cut every table set returns the independently computed points and tilts (midpoints), selected and unselected curves, open, closed and single-point curves", "with 2, 3, 5 and 64 cuts the interpolation fractions, new counts and tilts equal the independently computed ones", "cuts of 0, -1 and 65, and an inconsistent curve set are refused with an invalid-argument error"],
     "%d table cases over curve sets and cut counts plus %d refusals, expected values from tools/xo/family_harness/gen_meshobj.py", CR_REST, nid(), "CurvesSubdivide")
 

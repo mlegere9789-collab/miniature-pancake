@@ -56,6 +56,20 @@ for code, plist in by_code.items():
         lines.append(json.dumps(new, ensure_ascii=False))
     with open(split_path, "w", encoding="utf-8", newline="") as f:
         f.write("\n".join(lines) + "\n")
+# verify: every register acceptance corpus/statement equals the generator's
+bad = []
+for path in sorted(glob.glob(os.path.join(ROOT, "parity", "register", "**", "*.jsonl"), recursive=True)):
+    for ln in open(path, encoding="utf-8").read().split("\n"):
+        if ln.strip():
+            r = json.loads(ln)
+            p = rows.get(r.get("id"))
+            if p and (r["acceptance"][0]["corpus"] != p["corpus"] or r["statement"] != p["statement"] or r["acceptance"][0]["tolerance"] != p["tolerance"]
+                      or r["acceptance"][0]["test_id"] != p["test"]):
+                bad.append(r["id"])
+if bad:
+    print("REGISTER DIFFERS FROM meshobj_rows.json: %s" % sorted(bad))
+    sys.exit(1)
+print("register corpus/statement/tolerance equal meshobj_rows.json for %d rows" % len(rows))
 print("split rows written: %d" % len(rows))
 missing = set(rows) - done
 print("updated %d rows" % len(done))
