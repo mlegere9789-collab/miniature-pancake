@@ -4,7 +4,7 @@
  "scope_note": "These credits cover 60 Revit and Archicad census rows about export and import options, mapping tables and named export setups: each is rewritten into a measurable settings clause set (declared option, canonical accepted values, refusal messages, saved text round trip, undo and redo) and pinned by tables from a separately written Python reference model; none claims equality with the reference application's files or its own value names.",
  "claim_map": {
   "file": "dino8-kernel/src/interop_profile.cpp",
-  "note": "Claimed code: every function of dino8-kernel/src/interop_profile.cpp: the text helpers (Trim, Lower, Join, Fail, HasControl, SplitLines), NormaliseValue, OptionProfile (Set, Undo, Redo, ToText, FromText, RulesHold, Restore, getters), MappingTable (Set, Remove, Lookup, Undo, Redo, ToText, FromText) and SetupList (Add, Rename, Delete, Modify, Get, Names, Undo, Redo, Capture, Apply, Find, NameOk). The gate is exhaustive: every mutant the tool generates for the whole file (--max-per-line 100, --max 3000, both above the candidate count, so nothing is sampled out), at the branch tip, seed 5105. The one surviving mutant (line 16, Trim: return \"\" replaced by return {}) is equivalent: both build the same empty std::string. The header interop_profile.h has declarations and one-line accessors only (no mutants are generated there); the accessors UndoDepth, RedoDepth, Size, Values and Has are read by the tests on every step.",
+  "note": "Claimed code: every function of dino8-kernel/src/interop_profile.cpp: the text helpers (Trim, Lower, Join, Fail, HasControl, SplitLines), NormaliseValue, OptionProfile (Has, Set, Undo, Redo, ToText, FromText, RulesHold, Restore, getters), MappingTable (Set, Remove, Lookup, Undo, Redo, ToText, FromText) and SetupList (Add, Rename, Delete, Modify, Get, Names, Undo, Redo, Capture, Apply, Find, NameOk). The gate is exhaustive: every mutant the tool generates for the whole file (--max-per-line 100, --max 3000, both above the candidate count, so nothing is sampled out), at the branch tip code commit 553271e2d, seed 7211. The one surviving mutant (line 16, Trim: return \"\" replaced by return {}) is equivalent: both build the same empty std::string. The header interop_profile.h holds declarations and one-line accessors only and mutgate2 generates no mutants there (0 candidates on 8 executed lines). The accessors are read by the tests: UndoDepth and RedoDepth of OptionProfile, MappingTable and SetupList are compared with the reference model's depths on every step that carries an expectation (and after every refusal); Size is compared with the number of lines of the expected saved text; Values is compared entry by entry with the expected saved text; Has is compared with the expected presence on every get step.",
   "tests_run": "all 60 tests of the family against the one group",
   "groups": [
    {
@@ -163,7 +163,7 @@
     },
     {
      "id": "c2",
-     "text": "every accepted spelling (a text of 1 to 64 bytes; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+     "text": "every accepted spelling (a text of 1 to 64 bytes without control characters; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
     },
     {
      "id": "c3",
@@ -667,7 +667,7 @@
     },
     {
      "id": "c2",
-     "text": "every accepted spelling (a text of 1 to 80 bytes; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+     "text": "every accepted spelling (a text of 1 to 80 bytes without control characters; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
     },
     {
      "id": "c3",
@@ -703,7 +703,7 @@
     },
     {
      "id": "c2",
-     "text": "every accepted spelling (a text of 1 to 200 bytes; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+     "text": "every accepted spelling (a text of 1 to 200 bytes without control characters; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
     },
     {
      "id": "c3",
@@ -775,7 +775,7 @@
     },
     {
      "id": "c2",
-     "text": "every accepted spelling (a text of 1 to 60 bytes that starts with Ifc and continues; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+     "text": "every accepted spelling (a text of 1 to 60 bytes without control characters that starts with Ifc and continues; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
     },
     {
      "id": "c3",
@@ -855,7 +855,7 @@
     },
     {
      "id": "c4",
-     "text": "the table saves as key=value lines in ascending key order and loads back exactly (blank lines ignored), and a load with a line without =, a repeated key or an invalid key or value is refused with a message and changes nothing"
+     "text": "the table saves as key=value lines in ascending order of the canonical key text compared as text byte by byte (so the whole-number key 10 is saved before 9 and 100 before 2) and loads back exactly (blank lines ignored), and a load with a line without =, a repeated key or an invalid key or value is refused with a message and changes nothing"
     },
     {
      "id": "c5",
@@ -891,7 +891,7 @@
     },
     {
      "id": "c4",
-     "text": "the table saves as key=value lines in ascending key order and loads back exactly (blank lines ignored), and a load with a line without =, a repeated key or an invalid key or value is refused with a message and changes nothing"
+     "text": "the table saves as key=value lines in ascending order of the canonical key text compared as text byte by byte (so the whole-number key 10 is saved before 9 and 100 before 2) and loads back exactly (blank lines ignored), and a load with a line without =, a repeated key or an invalid key or value is refused with a message and changes nothing"
     },
     {
      "id": "c5",
@@ -947,11 +947,11 @@
     },
     {
      "id": "c2",
-     "text": "an unknown setup, an empty name, a name over 40 bytes or a name with a control character is refused with a message and changes nothing; 40 bytes is accepted"
+     "text": "an unknown setup, an empty name, a name over 40 bytes or a name containing a byte below 0x20 or the byte 0x7f is refused with a message and changes nothing; 40 bytes, a blank inside a name and the byte 0x7e are accepted"
     },
     {
      "id": "c3",
-     "text": "each accepted rename is one undo step with redo, keeps the setup's option values, and a refused or identical rename is not a step"
+     "text": "each accepted rename is one undo step with redo, keeps the setup's option values, and a refused rename, or a rename to the exact current name, is not a step (undo then reverses the step before it)"
     }
    ],
    "gate_files": [
@@ -1687,7 +1687,7 @@
     },
     {
      "id": "c4",
-     "text": "the table saves as key=value lines in ascending key order and loads back exactly (blank lines ignored), and a load with a line without =, a repeated key or an invalid key or value is refused with a message and changes nothing"
+     "text": "the table saves as key=value lines in ascending order of the canonical key text compared as text byte by byte (so the whole-number key 10 is saved before 9 and 100 before 2) and loads back exactly (blank lines ignored), and a load with a line without =, a repeated key or an invalid key or value is refused with a message and changes nothing"
     },
     {
      "id": "c5",
@@ -1723,7 +1723,7 @@
     },
     {
      "id": "c4",
-     "text": "the table saves as key=value lines in ascending key order and loads back exactly (blank lines ignored), and a load with a line without =, a repeated key or an invalid key or value is refused with a message and changes nothing"
+     "text": "the table saves as key=value lines in ascending order of the canonical key text compared as text byte by byte (so the whole-number key 10 is saved before 9 and 100 before 2) and loads back exactly (blank lines ignored), and a load with a line without =, a repeated key or an invalid key or value is refused with a message and changes nothing"
     },
     {
      "id": "c5",
@@ -1811,7 +1811,7 @@
     },
     {
      "id": "c7",
-     "text": "with geometry_mode tessellated the detail level accepts the whole numbers 1 to 5 (sign, blanks and leading zeros allowed, stored without them) and refuses any other text or number with a message"
+     "text": "with geometry_mode tessellated the detail level accepts the whole numbers 1 to 5 written as an optional sign and 1 to 18 digits (so leading zeros are allowed up to that many digits; blanks around ignored; stored without sign and zeros) and refuses any other text, a digit string longer than 18 digits, or a number outside 1 to 5 with a message"
     },
     {
      "id": "c8",
@@ -2087,7 +2087,7 @@
     },
     {
      "id": "c6",
-     "text": "with site_handling survey_point the placement offset site_offset_mm accepts whole millimetres from -10000 to 10000 (a leading plus or minus sign, blanks around and leading zeros allowed, stored without plus sign and zeros, minus zero stored as 0) and refuses any other text or number with a message"
+     "text": "with site_handling survey_point the placement offset site_offset_mm accepts whole millimetres from -10000 to 10000 written as an optional plus or minus sign and 1 to 18 digits (blanks around ignored, leading zeros allowed up to that many digits, stored without plus sign and zeros, minus zero stored as 0) and refuses any other text, a digit string longer than 18 digits, or a number outside that range with a message; and when site_handling is site_location the offset is accepted in the same way (the rule above holds for both survey_point and site_location)"
     }
    ],
    "gate_files": [
@@ -2155,7 +2155,7 @@
     },
     {
      "id": "c4",
-     "text": "the table saves as key=value lines in ascending key order and loads back exactly (blank lines ignored), and a load with a line without =, a repeated key or an invalid key or value is refused with a message and changes nothing"
+     "text": "the table saves as key=value lines in ascending order of the canonical key text compared as text byte by byte (so the whole-number key 10 is saved before 9 and 100 before 2) and loads back exactly (blank lines ignored), and a load with a line without =, a repeated key or an invalid key or value is refused with a message and changes nothing"
     },
     {
      "id": "c5",
@@ -2191,7 +2191,7 @@
     },
     {
      "id": "c4",
-     "text": "the table saves as key=value lines in ascending key order and loads back exactly (blank lines ignored), and a load with a line without =, a repeated key or an invalid key or value is refused with a message and changes nothing"
+     "text": "the table saves as key=value lines in ascending order of the canonical key text compared as text byte by byte (so the whole-number key 10 is saved before 9 and 100 before 2) and loads back exactly (blank lines ignored), and a load with a line without =, a repeated key or an invalid key or value is refused with a message and changes nothing"
     },
     {
      "id": "c5",
@@ -2227,7 +2227,7 @@
     },
     {
      "id": "c4",
-     "text": "the table saves as key=value lines in ascending key order and loads back exactly (blank lines ignored), and a load with a line without =, a repeated key or an invalid key or value is refused with a message and changes nothing"
+     "text": "the table saves as key=value lines in ascending order of the canonical key text compared as text byte by byte (so the whole-number key 10 is saved before 9 and 100 before 2) and loads back exactly (blank lines ignored), and a load with a line without =, a repeated key or an invalid key or value is refused with a message and changes nothing"
     },
     {
      "id": "c5",
@@ -2263,7 +2263,7 @@
     },
     {
      "id": "c4",
-     "text": "the table saves as key=value lines in ascending key order and loads back exactly (blank lines ignored), and a load with a line without =, a repeated key or an invalid key or value is refused with a message and changes nothing"
+     "text": "the table saves as key=value lines in ascending order of the canonical key text compared as text byte by byte (so the whole-number key 10 is saved before 9 and 100 before 2) and loads back exactly (blank lines ignored), and a load with a line without =, a repeated key or an invalid key or value is refused with a message and changes nothing"
     },
     {
      "id": "c5",
