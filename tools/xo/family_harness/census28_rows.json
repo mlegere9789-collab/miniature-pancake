@@ -5,7 +5,7 @@
   "test": "extra::FamCensus28PolygonCentre",
   "program": "autocad",
   "op": "the regular polygon vertices of RegularPolygon (centre method)",
-  "statement": "A regular polygon made from a centre, a radius and a number of sides between 3 and 1024 has that many vertices, counter-clockwise from a first vertex set by a start angle; inscribed, the vertices lie at the radius from the centre (a hexagon of radius 10 has side 10); circumscribed, the radius is the distance from the centre to the sides (the apothem) and the vertices lie at radius / cos(180 / sides) from the centre, with a side touched in the start direction; fewer than 3 or more than 1024 sides, and a radius that is zero or negative, are refused.",
+  "statement": "A regular polygon made from a centre, a radius and a number of sides between 3 and 1024 has that many vertices, counter-clockwise from a first vertex set by a start angle; inscribed, the vertices lie at the radius from the centre (a hexagon of radius 10 has side 10); circumscribed, the radius is the distance from the centre to the sides (the apothem) and the vertices lie at radius / cos(180 / sides) from the centre, with a side touched in the start direction; fewer than 3 or more than 1024 sides, and a radius that is zero or negative, are refused; a side count of 0 takes the current setting of the polygon-sides variable.",
   "corpus": "fam_census28_tests.cpp with data/fam_census28_data.h (gen_census28.py): 22 cases in 3 clause groups (c1 5, c2 4, c3 13); expected values from closed forms and exact arithmetic in Python",
   "tolerance": {
    "class": "TOLERANCE",
@@ -22,7 +22,7 @@
    },
    {
     "id": "c3",
-    "text": "the limits: 3 and 1024 sides are accepted (inscribed and circumscribed), 2, 1025 and negative counts are refused, a zero or negative radius is refused, a tiny radius is accepted"
+    "text": "the limits: 3 and 1024 sides are accepted (inscribed and circumscribed), 2, 1025 and negative counts are refused, a zero or negative radius is refused, a tiny radius is accepted, a side count of 0 takes the current setting of the sides variable (set to 7 by the test), 1 side is refused"
    }
   ],
   "rest": "the Edge option (a polygon from the two end points of one side), the polygon as a closed polyline object with its options, and the prompts of the command",
@@ -55,7 +55,7 @@
    },
    {
     "id": "c4",
-    "text": "refusals: inside larger than or equal to outside, negative inside, outside zero or negative, no centre"
+    "text": "refusals: inside larger than or equal to outside, negative inside, outside zero, negative, infinite or not a number, inside not a number or infinite, no centre; the same reason gives the same message and different reasons different messages; small sizes (outside 0.8, outside 0.001) are accepted"
    }
   ],
   "rest": "repeating the prompt until Enter, the fill display, the arcs as a wide polyline object in a drawing and its undo",
@@ -88,11 +88,11 @@
    },
    {
     "id": "c4",
-    "text": "region with holes: area is the outer area less the holes, perimeter adds every hole, the centroid is area-weighted; a hole not smaller than the outer loop is refused"
+    "text": "region with holes: area is the outer area less the holes, perimeter adds every hole, the centroid is area-weighted; a hole not smaller than the outer loop, a collinear outer loop or hole and a two-point hole are refused; a region of area 0.75 is accepted"
    },
    {
     "id": "c5",
-    "text": "refusals: fewer than three points, three collinear points; a thin triangle of area 1e-6 is still accepted"
+    "text": "refusals: fewer than three points, three collinear points, repeated points with a third; a doubled area of exactly 1e-14 is accepted and one of 9e-15 refused; a thin triangle of area 1e-6 is accepted"
    }
   ],
   "rest": "the interactive MEASUREGEOM prompts, radius, angle and volume measures, the Quick mode and cumulative area",
@@ -224,7 +224,7 @@
    },
    {
     "id": "c2",
-    "text": "two pairs without scaling: points on the source edge land on the destination edge keeping their distance from the first point"
+    "text": "two pairs without scaling: points on the source edge land on the destination edge keeping their distance from the first point, also for opposite and nearly equal edge directions"
    },
    {
     "id": "c3",
@@ -232,11 +232,11 @@
    },
    {
     "id": "c4",
-    "text": "three pairs: every point of the source set maps by the rigid motion that carries the three source points onto the three destinations"
+    "text": "three pairs: every point of the source set maps by the rigid motion that carries the three source points onto the three destinations, for generic points and turns, half turns and a turn about the edge"
    },
    {
     "id": "c5",
-    "text": "refusals: no pair, four pairs, scaling with one or three pairs, coincident edge points, collinear triples; a very short valid edge is accepted"
+    "text": "refusals: no pair, four distinct pairs, differing counts, scaling with one or three pairs, coincident or 1e-12 long edges, collinear triples; edges of 2e-12 and third points 2e-9 or 8e-9 off the line are accepted"
    }
   ],
   "rest": "the selection of objects, the command prompts, the object-by-object preview and the 2D rotation shortcut",
