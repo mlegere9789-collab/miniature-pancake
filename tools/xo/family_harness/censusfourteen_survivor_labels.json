@@ -1,0 +1,92 @@
+[
+ {
+  "gate": "lists",
+  "file": "dino8-kernel/src/gh_censusfourteen.cpp",
+  "line": 23,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "equivalent",
+  "reason": "with i - radius equal to 0 both branches give 0"
+ },
+ {
+  "gate": "lists",
+  "file": "dino8-kernel/src/gh_censusfourteen.cpp",
+  "line": 23,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "label": "equivalent",
+  "reason": "the test i - radius < 1 is i - radius <= 0 for whole numbers, the same case as the previous label"
+ },
+ {
+  "gate": "lists",
+  "file": "dino8-kernel/src/gh_censusfourteen.cpp",
+  "line": 24,
+  "operator": "relational",
+  "mutation": "> -> >=",
+  "label": "equivalent",
+  "reason": "with i + radius equal to n - 1 both branches give n - 1"
+ },
+ {
+  "gate": "lists",
+  "file": "dino8-kernel/src/gh_censusfourteen.cpp",
+  "line": 24,
+  "operator": "literal-int",
+  "mutation": "1 -> 2",
+  "label": "equivalent",
+  "reason": "i + radius > n - 2 differs from > n - 1 only at i + radius = n - 1, where both branches give n - 1"
+ },
+ {
+  "gate": "lists",
+  "file": "dino8-kernel/src/gh_censusfourteen.cpp",
+  "line": 37,
+  "operator": "literal-int",
+  "mutation": "1 -> 2",
+  "label": "equivalent",
+  "reason": "after the neighbour pass two kept items always differ (they were adjacent), so a list of exactly two items never has front equal to back"
+ },
+ {
+  "gate": "lists",
+  "file": "dino8-kernel/src/gh_censusfourteen.cpp",
+  "line": 76,
+  "operator": "literal-int",
+  "mutation": "1 -> 0",
+  "label": "equivalent",
+  "reason": "outputs equal to 0 is also refused by the later test gate >= outputs, because gate is already known to be 0 or more"
+ },
+ {
+  "gate": "lists",
+  "file": "dino8-kernel/src/gh_censusfourteen.cpp",
+  "line": 113,
+  "operator": "relational",
+  "mutation": "> -> >=",
+  "label": "outside the claim",
+  "reason": "exact equality of an edge length with the 1e-12 limit cannot be built from a coordinate list; the statement claims only that 1e-13 is refused and 1e-10 accepted, and the position of the limit between them is in the remainder row"
+ },
+ {
+  "gate": "lists",
+  "file": "dino8-kernel/src/gh_censusfourteen.cpp",
+  "line": 117,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "outside the claim",
+  "reason": "exact equality of the computed sine of the corner with 1e-9 cannot be built from a coordinate list; the statement claims only that sine 5e-10 is refused and 5e-7 accepted, and the position of the limit between them is in the remainder row"
+ },
+ {
+  "gate": "lists",
+  "file": "dino8-kernel/src/gh_censusfourteen.cpp",
+  "line": 119,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "equivalent",
+  "reason": "at a right angle both forms give 1"
+ },
+ {
+  "gate": "lists",
+  "file": "dino8-kernel/src/gh_censusfourteen.cpp",
+  "line": 121,
+  "operator": "relational",
+  "mutation": "> -> >=",
+  "label": "equivalent",
+  "reason": "a sine of exactly 0 is refused earlier (corner on one line), so the sign at 0 is never read"
+ }
+]
