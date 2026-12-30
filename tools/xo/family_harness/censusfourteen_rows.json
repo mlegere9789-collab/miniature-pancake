@@ -1,0 +1,328 @@
+[
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the two rows are exchanged whole"
+   },
+   {
+    "id": "c2",
+    "text": "the same row twice changes nothing"
+   },
+   {
+    "id": "c3",
+    "text": "an index out of range is refused and the matrix is unchanged"
+   }
+  ],
+  "corpus": "seven swap cases (ends, order of indices, adjacent, one column, ragged rows, same row twice) and six refusals (negative, at the row count, empty matrix, far out of range)",
+  "id": "D8-GH-CENSUS-0001",
+  "notes": "P2 census14 2026-12-30: narrowed to the clauses c1: the two rows are exchanged whole; c2: the same row twice changes nothing; c3: an index out of range is refused and the matrix is unchanged; independent Python oracle in tools/xo/family_harness/gen_censusfourteen.py; remainder row D8-GH-SPLITB-7401.",
+  "op": "SwapRows",
+  "program": "grasshopper",
+  "rest": "the component's own port names and its behaviour on matrices held in the reference application's own matrix type",
+  "split_id": "D8-GH-SPLITB-7401",
+  "statement": "Dino 8 provides Swap Rows (Maths > Matrix): given a matrix as a list of rows and two row numbers counted from 0, it returns the matrix with those two whole rows exchanged (rows of different length move whole, the same number twice changes nothing), and refuses, leaving the matrix as it was, when either number is negative or not below the row count.",
+  "test": "extra::FamCensusFourteenSwapRows",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact equality of the matrix"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "whole parts in range"
+   },
+   {
+    "id": "c2",
+    "text": "fractional parts"
+   },
+   {
+    "id": "c3",
+    "text": "carries into minutes, hours and days"
+   },
+   {
+    "id": "c4",
+    "text": "a negative part cancelled by positive ones"
+   },
+   {
+    "id": "c5",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "sixteen splits (whole, fractional, carrying and cancelled parts) and six refusals; expected values by exact rational arithmetic",
+  "id": "D8-GH-CENSUS-0004",
+  "notes": "P2 census14 2026-12-30: narrowed to the clauses c1: whole parts in range; c2: fractional parts; c3: carries into minutes, hours and days; c4: a negative part cancelled by positive ones; c5: refusals; independent Python oracle in tools/xo/family_harness/gen_censusfourteen.py; remainder row D8-GH-SPLITB-7402.",
+  "op": "SmoothTime",
+  "program": "grasshopper",
+  "rest": "the component's own port names, its output as a time value of the reference application, and calendar dates",
+  "split_id": "D8-GH-SPLITB-7402",
+  "statement": "Dino 8 provides Construct Smooth Time (Maths > Time): from hours, minutes and seconds, each of which may be fractional or larger than its usual range, it forms the total number of seconds and returns whole days, an hour below 24, a minute below 60 and seconds below 60 with their fraction; it refuses a negative total (a negative part may be cancelled by a positive one), a value that is not a number, and a total above 1e12 seconds.",
+  "test": "extra::FamCensusFourteenSmoothTime",
+  "tolerance": {
+   "class": "ABSOLUTE",
+   "threshold": "seconds within 1e-9, whole fields exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "mean over the window in the interior"
+   },
+   {
+    "id": "c2",
+    "text": "ends use only existing places"
+   },
+   {
+    "id": "c3",
+    "text": "radius 0, huge radius, empty and constant lists"
+   },
+   {
+    "id": "c4",
+    "text": "negative radius refused"
+   }
+  ],
+  "corpus": "twelve blur cases (interior, ends, radius 0, huge radius up to the largest int, empty, single, constant) and three refusals; means by explicit window slices",
+  "id": "D8-GH-CENSUS-0005",
+  "notes": "P2 census14 2026-12-30: narrowed to the clauses c1: mean over the window in the interior; c2: ends use only existing places; c3: radius 0, huge radius, empty and constant lists; c4: negative radius refused; independent Python oracle in tools/xo/family_harness/gen_censusfourteen.py; remainder row D8-GH-SPLITB-7403.",
+  "op": "BlurNumbers",
+  "program": "grasshopper",
+  "rest": "the component's own parameters (strength, iterations, wrapping of a closed list) and the weighting it uses, which this window mean does not claim to equal",
+  "split_id": "D8-GH-SPLITB-7403",
+  "statement": "Dino 8 provides Blur Numbers (Maths > Util): each number of a list is replaced by the plain mean of the numbers from radius places before to radius places after it, using only the places that exist near the two ends; radius 0 changes nothing, a radius beyond the list (up to the largest int) gives the overall mean everywhere, an empty list gives an empty list, and a negative radius is refused leaving the result untouched.",
+  "test": "extra::FamCensusFourteenBlurNumbers",
+  "tolerance": {
+   "class": "ABSOLUTE",
+   "threshold": "within 1e-12 of the mean"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "runs shrink to one item"
+   },
+   {
+    "id": "c2",
+    "text": "equal non-neighbours stay"
+   },
+   {
+    "id": "c3",
+    "text": "closed ring wrap"
+   },
+   {
+    "id": "c4",
+    "text": "empty, single and all-equal lists"
+   },
+   {
+    "id": "c5",
+    "text": "text equality by content, case counts"
+   }
+  ],
+  "corpus": "eighteen lists of text items, open and closed, with an itertools grouping oracle",
+  "id": "D8-GH-CENSUS-0007",
+  "notes": "P2 census14 2026-12-30: narrowed to the clauses c1: runs shrink to one item; c2: equal non-neighbours stay; c3: closed ring wrap; c4: empty, single and all-equal lists; c5: text equality by content, case counts; independent Python oracle in tools/xo/family_harness/gen_censusfourteen.py; remainder row D8-GH-SPLITB-7404.",
+  "op": "DeleteConsecutive",
+  "program": "grasshopper",
+  "rest": "items of other kinds (numbers, points, curves) and their equality tolerance, the component's own port names",
+  "split_id": "D8-GH-SPLITB-7404",
+  "statement": "Dino 8 provides Delete Consecutive (Sets > Sets): every item equal to the item just before it is removed, so runs shrink to one item while equal items that are not neighbours stay; text compares by content with case counting; with the closed option the list is a ring and a last item equal to the first is removed too (the first stays); an empty list, one item and all-equal lists behave as the cases show.",
+  "test": "extra::FamCensusFourteenDeleteConsecutive",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact list equality"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "items placed at their places"
+   },
+   {
+    "id": "c2",
+    "text": "a place named twice ends with the later item"
+   },
+   {
+    "id": "c3",
+    "text": "refusals leave the list untouched"
+   },
+   {
+    "id": "c4",
+    "text": "no places"
+   }
+  ],
+  "corpus": "eight replacements and six refusals over text items",
+  "id": "D8-GH-CENSUS-0008",
+  "notes": "P2 census14 2026-12-30: narrowed to the clauses c1: items placed at their places; c2: a place named twice ends with the later item; c3: refusals leave the list untouched; c4: no places; independent Python oracle in tools/xo/family_harness/gen_censusfourteen.py; remainder row D8-GH-SPLITB-7405.",
+  "op": "ReplaceMembers",
+  "program": "grasshopper",
+  "rest": "wrapping of out-of-range places, replacement by value rather than place, the component's own port names",
+  "split_id": "D8-GH-SPLITB-7405",
+  "statement": "Dino 8 provides Replace Members (Sets > Sets): given a list, a list of places counted from 0 and an equally long list of new items, it puts each new item at its place in order, so a place named twice ends with the later item; unequal lengths or any place that is negative or not below the list length are refused and leave the whole list as it was; no places leaves the list as it is.",
+  "test": "extra::FamCensusFourteenReplaceMembers",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact list equality"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the most frequent item"
+   },
+   {
+    "id": "c2",
+    "text": "ties go to the first appearing"
+   },
+   {
+    "id": "c3",
+    "text": "empty list refused"
+   },
+   {
+    "id": "c4",
+    "text": "case, single item, empty text"
+   }
+  ],
+  "corpus": "nine lists (clear winner, ties, case, single item, empty text) and the empty list; counts by collections.Counter",
+  "id": "D8-GH-CENSUS-0009",
+  "notes": "P2 census14 2026-12-30: narrowed to the clauses c1: the most frequent item; c2: ties go to the first appearing; c3: empty list refused; c4: case, single item, empty text; independent Python oracle in tools/xo/family_harness/gen_censusfourteen.py; remainder row D8-GH-SPLITB-7406.",
+  "op": "SetMajority",
+  "program": "grasshopper",
+  "rest": "items of other kinds and the component's own handling of ties and of several outputs",
+  "split_id": "D8-GH-SPLITB-7406",
+  "statement": "Dino 8 provides Set Majority (Sets > Sets): returns the text item that occurs most often in a list; when several items share the highest count the one that appears first in the list wins; text compares by content with case counting; an empty list has no answer and leaves the result untouched.",
+  "test": "extra::FamCensusFourteenSetMajority",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text equality"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "inside and equal"
+   },
+   {
+    "id": "c2",
+    "text": "empty, repeats and order"
+   },
+   {
+    "id": "c3",
+    "text": "not inside"
+   }
+  ],
+  "corpus": "twelve list pairs; python set inclusion as the oracle",
+  "id": "D8-GH-CENSUS-0010",
+  "notes": "P2 census14 2026-12-30: narrowed to the clauses c1: inside and equal; c2: empty, repeats and order; c3: not inside; independent Python oracle in tools/xo/family_harness/gen_censusfourteen.py; remainder row D8-GH-SPLITB-7407.",
+  "op": "IsSubSet",
+  "program": "grasshopper",
+  "rest": "items of other kinds, the component's own port names and its output for the reverse (superset) relation",
+  "split_id": "D8-GH-SPLITB-7407",
+  "statement": "Dino 8 provides Sub Set (Sets > Sets): answers true when every text item of the first list is also an item of the second (order and repeats do not matter, an empty first list is always inside, case counts) and false otherwise.",
+  "test": "extra::FamCensusFourteenSubSet",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact truth value"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "exact paths"
+   },
+   {
+    "id": "c2",
+    "text": "-1 matches any number"
+   },
+   {
+    "id": "c3",
+    "text": "length must agree, empty mask"
+   },
+   {
+    "id": "c4",
+    "text": "input order and partition"
+   },
+   {
+    "id": "c5",
+    "text": "empty tree"
+   }
+  ],
+  "corpus": "fourteen mask cases over three non-empty trees (the third is the first plus a root path) and an empty tree",
+  "id": "D8-GH-CENSUS-0011",
+  "notes": "P2 census14 2026-12-30: narrowed to the clauses c1: exact paths; c2: -1 matches any number; c3: length must agree, empty mask; c4: input order and partition; c5: empty tree; independent Python oracle in tools/xo/family_harness/gen_censusfourteen.py; remainder row D8-GH-SPLITB-7408.",
+  "op": "SplitTree",
+  "program": "grasshopper",
+  "rest": "the mask text syntax of the reference application (ranges, lists, negation), renumbering of paths, and the component's own port names",
+  "split_id": "D8-GH-SPLITB-7408",
+  "statement": "Dino 8 provides Split Tree (Sets > Tree): a tree is a list of branches, each a path of whole numbers with its items; a mask is a list of whole numbers where -1 stands for any number; a branch matches when its path has the mask's length and agrees at every place that is not -1; matching and other branches come out as two trees in input order, every branch in exactly one of them, and the empty mask matches only the empty path.",
+  "test": "extra::FamCensusFourteenSplitTree",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact branches in exact order"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "whole input to the gated output"
+   },
+   {
+    "id": "c2",
+    "text": "empty data and repeats"
+   },
+   {
+    "id": "c3",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "seven routings and five refusals",
+  "id": "D8-GH-CENSUS-0013",
+  "notes": "P2 census14 2026-12-30: narrowed to the clauses c1: whole input to the gated output; c2: empty data and repeats; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_censusfourteen.py; remainder row D8-GH-SPLITB-7409.",
+  "op": "StreamGate",
+  "program": "grasshopper",
+  "rest": "routing of trees by branch, wrapping of the gate, the component's own port names",
+  "split_id": "D8-GH-SPLITB-7409",
+  "statement": "Dino 8 provides Stream Gate (Sets > Tree): the whole input list goes to the output list numbered by the gate (counted from 0) among the given number of outputs and every other output is empty; empty data gives all outputs empty; a gate that is negative or not below the output count, or fewer than one output, is refused leaving the result untouched.",
+  "test": "extra::FamCensusFourteenStreamGate",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact lists"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "tangent points"
+   },
+   {
+    "id": "c2",
+    "text": "radius and centre"
+   },
+   {
+    "id": "c3",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "fifteen accepted corners (right angle both ways, 60 and 120 degrees, unequal, offset, sharp, very sharp with a relative tolerance, open, almost straight both ways, tiny edges, distance equal to the shorter edge either way) pinned for tangent points and for radius and centre, and eleven refusals; the oracle builds the circle from the normals at the tangent points",
+  "id": "D8-GH-CENSUS-0018",
+  "notes": "P2 census14 2026-12-30: narrowed to the clauses c1: tangent points; c2: radius and centre; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_censusfourteen.py; remainder row D8-GH-SPLITB-7410.",
+  "op": "FilletByDistance",
+  "program": "grasshopper",
+  "rest": "the exact position of the two limits (edge length 1e-12, sine of the corner 1e-9) between the pinned values, fillets of whole polylines or curves, closed corners, trimming of the curve, and the component's own port names",
+  "split_id": "D8-GH-SPLITB-7410",
+  "statement": "Dino 8 provides Fillet Distance (Curve > Util): for a corner at b between the straight edges b-a and b-c and a distance d, it returns the arc that touches both edges at distance d from b: tangent points b + d along each edge, radius d*tan(theta/2) with theta the angle between the edges, and the centre on the bisector at distance d/cos(theta/2) from b; it refuses d not above 0, d above the shorter edge, a zero length edge, and edges on one line. In this implementation an edge shorter than 1e-12 counts as zero length (pinned: 1e-13 refused, 1e-10 accepted) and edges whose angle has a sine below 1e-9 count as on one line (pinned: sine 5e-10 refused, 5e-7 accepted); the exact position of each limit between the pinned values is not claimed.",
+  "test": "extra::FamCensusFourteenFilletDistance",
+  "tolerance": {
+   "class": "ABSOLUTE",
+   "threshold": "within 1e-10 (relative 1e-12 for the extremely sharp corner)"
+  }
+ }
+]
