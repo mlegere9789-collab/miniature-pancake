@@ -2,6 +2,7 @@
 // measurements, knot vectors and the line-plane crossing. Every behaviour has a table with a closed-form Python oracle in
 // tools/xo/family_harness/gen_ghgeom.py, run by dino8-kernel/tests/extra/fam_ghgeom_tests.cpp, never read back from this file.
 // Where the public description of a component leaves a corner open, the choice made is stated in the node's description text.
+#include <algorithm>
 #include <cmath>
 #include <string>
 #include <utility>
@@ -13,8 +14,8 @@ namespace dino8::flow {
 
 namespace {
 
-PortDef In(std::string name, Kind k, Access acc = Access::Item, Value def = Value::Null(), bool optional = false) {
-  PortDef p; p.name = name; p.nick = name; p.kind = k; p.access = acc; p.def = std::move(def); p.optional = optional; return p;
+PortDef In(std::string name, Kind k, Access acc = Access::Item, Value def = Value::Null()) {
+  PortDef p; p.name = name; p.nick = name; p.kind = k; p.access = acc; p.def = std::move(def); return p;
 }
 PortDef Out(std::string name, Kind k) { PortDef p; p.name = name; p.nick = name; p.kind = k; return p; }
 
@@ -50,7 +51,6 @@ bool Frame(const Plane& pl, Vector3d& x, Vector3d& y, Vector3d& n) {
 // The vertices of a polyline value (a curve of degree 1 with at least two control points).
 bool Vertices(const Value& v, std::vector<Point3d>& pts) {
   if (v.kind != Kind::Curve || !v.curve || v.curve->Degree() != 1 || v.curve->ControlPointCount() < 2) return false;
-  pts.clear();
   for (int i = 0; i < v.curve->ControlPointCount(); ++i) {
     const Point3d p = v.curve->ControlPointAt(i);
     if (!FinP(p)) return false;
@@ -86,7 +86,7 @@ std::vector<PortDef> Abc() {
 void RegisterGhGeomFlowNodes() {
   Registry& r = Registry::Get();
   // ---- Multiply and Divide (vector by number) ----
-  for (int div = 0; div < 2; ++div) {
+  for (const bool div : {false, true}) {
     NodeDef d; d.name = div ? "Divide" : "Multiply"; d.nick = div ? "Div" : "Mul"; d.category = "Vector"; d.subcategory = "Vector";
     d.description = div ? "The vector divided by the factor, component by component, and the length of the result. A factor of exactly 0, a vector or factor that is not finite and a result that overflows are flagged and give no output. Unwired, the vector is (0,0,0) and the factor 1."
                         : "The vector multiplied by the factor, component by component, and the length of the result. A vector or factor that is not finite and a result that overflows are flagged and give no output. Unwired, the vector is (0,0,0) and the factor 1.";
@@ -213,7 +213,7 @@ void RegisterGhGeomFlowNodes() {
     NodeDef d; d.name = "Project Along"; d.nick = "ProjAlong"; d.category = "Transform"; d.subcategory = "Affine";
     d.description = "Moves geometry along Direction onto Plane: a point P goes to P - d * (n.(P - O)) / (n.d) where n is the plane's unit normal (X cross Y), O its origin and d the unit direction. Vectors and other geometry are transformed by the same linear map. "
                     "A direction no longer than 1e-12, a plane with parallel axes or a direction whose unit vector is within 1e-9 of square to the normal (|n.d| at most 1e-9) are flagged and give no output. Unwired, the direction is Z and the plane the world XY plane.";
-    d.inputs = {In("Geometry", Kind::Any), In("Direction", Kind::Vector, Access::Item, Value::Vector(Vector3d(0, 0, 1))), In("Plane", Kind::Plane, Access::Item, Value::PlaneV(Plane{}))};
+    d.inputs = {In("Geometry", Kind::Any), In("Direction", Kind::Vector, Access::Item, Value::Vector(Vector3d::ZAxis)), In("Plane", Kind::Plane, Access::Item, Value::PlaneV(Plane{}))};
     d.outputs = {Out("Geometry", Kind::Any)};
     d.eval = [](EvalContext& c) {
       Vector3d dir;
@@ -224,12 +224,11 @@ void RegisterGhGeomFlowNodes() {
       const double den = Dot(n, dir);
       if (!(std::fabs(den) > kSlim)) { c.Fail("The direction runs along the plane"); return; }
       const double no = Dot(n, Vector3d(pl.origin.x, pl.origin.y, pl.origin.z));
-      ON_Xform m(1.0);
-      const double dd[3] = {dir.x, dir.y, dir.z}, nn[3] = {n.x, n.y, n.z};
-      for (int i = 0; i < 3; ++i) {
-        for (int j = 0; j < 3; ++j) m.m_xform[i][j] = (i == j ? 1.0 : 0.0) - dd[i] * nn[j] / den;
-        m.m_xform[i][3] = dd[i] * no / den;
-      }
+      const double fx = dir.x / den, fy = dir.y / den, fz = dir.z / den;
+      ON_Xform m = ON_Xform::IdentityTransformation;
+      m.m_xform[0][0] -= fx * n.x; m.m_xform[0][1] = -fx * n.y; m.m_xform[0][2] = -fx * n.z; m.m_xform[0][3] = fx * no;
+      m.m_xform[1][0] = -fy * n.x; m.m_xform[1][1] -= fy * n.y; m.m_xform[1][2] = -fy * n.z; m.m_xform[1][3] = fy * no;
+      m.m_xform[2][0] = -fz * n.x; m.m_xform[2][1] = -fz * n.y; m.m_xform[2][2] -= fz * n.z; m.m_xform[2][3] = fz * no;
       c.Out(0, c.In(0).Transformed(m));
     };
     r.Add(d);
@@ -250,28 +249,26 @@ void RegisterGhGeomFlowNodes() {
       if (!FinP(from) || !FinP(to) || !Fin(a) || !Fin(b) || !Unit(a) || !Unit(b)) { c.Fail("The points must be finite and the directions finite and not zero"); return; }
       Vector3d axis = Cross(a, b);
       const double sine = Len(axis), cosine = Dot(a, b);
-      double angle = std::atan2(sine, cosine);
-      bool turn = true;
-      if (sine < kTiny && cosine > 0) {
-        turn = false;
-      } else if (sine < kTiny) {
-        angle = 3.14159265358979323846;
-        const double ax = std::fabs(a.x), ay = std::fabs(a.y), az = std::fabs(a.z);
-        const Vector3d e = (ax <= ay && ax <= az) ? Vector3d(1, 0, 0) : (ay <= az ? Vector3d(0, 1, 0) : Vector3d(0, 0, 1));
-        axis = Cross(a, e);
+      ON_Xform m = ON_Xform::IdentityTransformation;
+      if (!(sine < kTiny && cosine > 0)) {  // equal directions need no turn
+        double angle = std::atan2(sine, cosine);
+        if (sine < kTiny) {
+          angle = 3.14159265358979323846;
+          const double ax = std::fabs(a.x), ay = std::fabs(a.y), az = std::fabs(a.z);
+          const Vector3d e = (ax <= ay && ax <= az) ? Vector3d::XAxis : (ay <= az ? Vector3d::YAxis : Vector3d::ZAxis);
+          axis = Cross(a, e);
+          Unit(axis);
+        } else {
+          axis = Times(axis, 1.0 / sine);
+        }
+        const double co = std::cos(angle), si = std::sin(angle), om = 1.0 - co;
+        m.m_xform[0][0] = co + om * axis.x * axis.x; m.m_xform[0][1] = om * axis.x * axis.y - si * axis.z; m.m_xform[0][2] = om * axis.x * axis.z + si * axis.y;
+        m.m_xform[1][0] = om * axis.y * axis.x + si * axis.z; m.m_xform[1][1] = co + om * axis.y * axis.y; m.m_xform[1][2] = om * axis.y * axis.z - si * axis.x;
+        m.m_xform[2][0] = om * axis.z * axis.x - si * axis.y; m.m_xform[2][1] = om * axis.z * axis.y + si * axis.x; m.m_xform[2][2] = co + om * axis.z * axis.z;
       }
-      ON_Xform m(1.0);
-      if (turn) {
-        Unit(axis);
-        const double co = std::cos(angle), si = std::sin(angle), k[3] = {axis.x, axis.y, axis.z};
-        for (int i = 0; i < 3; ++i)
-          for (int j = 0; j < 3; ++j) {
-            const double skew = (i == 0 && j == 1) ? -k[2] : (i == 1 && j == 0) ? k[2] : (i == 0 && j == 2) ? k[1] : (i == 2 && j == 0) ? -k[1] : (i == 1 && j == 2) ? -k[0] : (i == 2 && j == 1) ? k[0] : 0.0;
-            m.m_xform[i][j] = (i == j ? co : 0.0) + si * skew + (1.0 - co) * k[i] * k[j];
-          }
-      }
-      const double f[3] = {from.x, from.y, from.z}, t[3] = {to.x, to.y, to.z};
-      for (int i = 0; i < 3; ++i) m.m_xform[i][3] = t[i] - (m.m_xform[i][0] * f[0] + m.m_xform[i][1] * f[1] + m.m_xform[i][2] * f[2]);
+      m.m_xform[0][3] = to.x - (m.m_xform[0][0] * from.x + m.m_xform[0][1] * from.y + m.m_xform[0][2] * from.z);
+      m.m_xform[1][3] = to.y - (m.m_xform[1][0] * from.x + m.m_xform[1][1] * from.y + m.m_xform[1][2] * from.z);
+      m.m_xform[2][3] = to.z - (m.m_xform[2][0] * from.x + m.m_xform[2][1] * from.y + m.m_xform[2][2] * from.z);
       c.Out(0, c.In(0).Transformed(m));
     };
     r.Add(d);
@@ -366,17 +363,13 @@ void RegisterGhGeomFlowNodes() {
     d.eval = [](EvalContext& c) {
       std::vector<Point3d> pts;
       if (!Vertices(c.In(0), pts)) { c.Fail("The input must be a polyline"); return; }
+      std::vector<double> ls;
+      for (size_t i = 0; i + 1 < pts.size(); ++i) ls.push_back(Len(Between(pts[i], pts[i + 1])));
       std::vector<Value> lens;
-      double lo = 0, hi = 0;
-      for (size_t i = 0; i + 1 < pts.size(); ++i) {
-        const double l = Len(Between(pts[i], pts[i + 1]));
-        if (i == 0 || l < lo) lo = l;
-        if (i == 0 || l > hi) hi = l;
-        lens.push_back(Value::Number(l));
-      }
+      for (const double l : ls) lens.push_back(Value::Number(l));
       c.OutList(0, lens);
-      c.Out(1, Value::Number(lo));
-      c.Out(2, Value::Number(hi));
+      c.Out(1, Value::Number(*std::min_element(ls.begin(), ls.end())));
+      c.Out(2, Value::Number(*std::max_element(ls.begin(), ls.end())));
     };
     r.Add(d);
   }
@@ -390,9 +383,12 @@ void RegisterGhGeomFlowNodes() {
     d.eval = [](EvalContext& c) {
       std::vector<Point3d> pts;
       if (!Vertices(c.In(0), pts)) { c.Fail("The input must be a polyline"); return; }
-      if (pts.size() < 4 || !(Len(Between(pts.front(), pts.back())) <= kTiny)) { c.Fail("The polyline must be closed with at least three corners"); return; }
+      if (!(Len(Between(pts.front(), pts.back())) <= kTiny)) { c.Fail("The polyline must be closed"); return; }
       pts.pop_back();
       const size_t n = pts.size();
+      const Point3d o = pts.front();
+      struct Triangle3 { Vector3d cross, centre; };
+      std::vector<Triangle3> tris;
       Vector3d vs(0, 0, 0), es(0, 0, 0), normal(0, 0, 0);
       double total = 0;
       for (size_t i = 0; i < n; ++i) {
@@ -402,15 +398,17 @@ void RegisterGhGeomFlowNodes() {
         const double l = Len(Between(p, q));
         es = Plus(es, Vector3d(l * (p.x + q.x) / 2.0, l * (p.y + q.y) / 2.0, l * (p.z + q.z) / 2.0));
         total += l;
-        normal = Plus(normal, Cross(Between(pts[0], p), Between(pts[0], q)));
+        const Vector3d cr = Cross(Between(o, p), Between(o, q));
+        normal = Plus(normal, cr);
+        tris.push_back({cr, Vector3d((o.x + p.x + q.x) / 3.0, (o.y + p.y + q.y) / 3.0, (o.z + p.z + q.z) / 3.0)});
       }
       Vector3d unit = normal;
       if (!(Len(normal) / 2.0 > kTiny) || !Unit(unit)) { c.Fail("The polyline has no area"); return; }
       Vector3d as(0, 0, 0);
       double area = 0;
-      for (size_t i = 1; i + 1 < n; ++i) {
-        const double w = Dot(Cross(Between(pts[0], pts[i]), Between(pts[0], pts[i + 1])), unit) / 2.0;
-        as = Plus(as, Vector3d(w * (pts[0].x + pts[i].x + pts[i + 1].x) / 3.0, w * (pts[0].y + pts[i].y + pts[i + 1].y) / 3.0, w * (pts[0].z + pts[i].z + pts[i + 1].z) / 3.0));
+      for (const Triangle3& t : tris) {
+        const double w = Dot(t.cross, unit) / 2.0;
+        as = Plus(as, Times(t.centre, w));
         area += w;
       }
       c.Out(0, Value::Point(Point3d(vs.x / n, vs.y / n, vs.z / n)));

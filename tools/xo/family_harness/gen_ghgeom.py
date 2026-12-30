@@ -184,6 +184,10 @@ def gen_topolar():
     case(k, "a point on the plane's normal axis has azimuth 0", 2, "To Polar", {0: [P(1, 2, 7)], 1: [PL((1, 2, 3), (1, 0, 0), (0, 1, 0))]}, {0: [N(0.0)], 1: [N(PI / 2)], 2: [N(4.0)]})
     case(k, "an X axis of length 2e-12 (above 1e-12) is accepted", 2, "To Polar", {0: [P(0, 1, 0)], 1: [PL((0, 0, 0), (2e-12, 0, 0), (0, 1e6, 0))]}, {0: [N(PI / 2)], 1: [N(0.0)], 2: [N(1.0)]})
     refuse(k, "an X axis of length 5e-13 (at most 1e-12) is refused", "To Polar", {0: [P(0, 1, 0)], 1: [PL((0, 0, 0), (5e-13, 0, 0), (0, 1e6, 0))]})
+    refuse(k, "an X axis of length exactly 1e-12 is refused", "To Polar", {0: [P(0, 1, 0)], 1: [PL((0, 0, 0), (1e-12, 0, 0), (0, 1e6, 0))]})
+    refuse(k, "axes whose cross product has length exactly 1e-12 are refused", "To Polar", {0: [P(0, 1, 0)], 1: [PL((0, 0, 0), (1, 0, 0), (0, 1e-12, 0))]})
+    case(k, "axes whose cross product has length 2e-12 (above 1e-12) are accepted: the frame is the Gram-Schmidt one", 2, "To Polar", {0: [P(3, 4, 5)], 1: [PL((0, 0, 0), (1, 0, 0), (0, 2e-12, 0))]},
+         {0: [N(math.atan2(4, 3))], 1: [N(math.atan2(5, 5))], 2: [N(math.sqrt(50.0))]})
     refuse(k, "parallel plane axes are refused", "To Polar", {0: [P(1, 2, 3)], 1: [PL((0, 0, 0), (1, 0, 0), (-2, 0, 0))]})
     refuse(k, "a zero Y axis is refused", "To Polar", {0: [P(1, 2, 3)], 1: [PL((0, 0, 0), (1, 0, 0), (0, 0, 0))]})
     refuse(k, "an infinite point is refused", "To Polar", {0: [P(INF, 0, 0)]})
@@ -261,6 +265,8 @@ def gen_line_pt():
     case(k, "default point (0,1,0) with a line along X", 2, "Line + Pt", {0: [POLY((0, 0, 0), (1, 0, 0))]}, {0: [lp((0, 0, 0), (1, 0, 0), (0, 1, 0))]}, tol=0.0)
     case(k, "a point at distance 2e-9 (above 1e-9) from the line is accepted", 2, "Line + Pt", {0: [POLY((0, 0, 0), (1, 0, 0))], 1: [P(0.5, 2e-9, 0)]}, {0: [lp((0, 0, 0), (1, 0, 0), (0.5, 2e-9, 0))]})
     refuse(k, "a point at distance 5e-10 (at most 1e-9) from the line is refused", "Line + Pt", {0: [POLY((0, 0, 0), (1, 0, 0))], 1: [P(0.5, 5e-10, 0)]})
+    refuse(k, "a point at distance exactly 1e-9 from the line is refused", "Line + Pt", {0: [POLY((0, 0, 0), (1, 0, 0))], 1: [P(0.5, 1e-9, 0)]})
+    refuse(k, "a line of length exactly 1e-12 is refused", "Line + Pt", {0: [POLY((0, 0, 0), (1e-12, 0, 0))], 1: [P(0, 1, 0)]})
     refuse(k, "a point on the line is refused", "Line + Pt", {0: [POLY((0, 0, 0), (1, 0, 0))], 1: [P(5, 0, 0)]})
     case(k, "a line of length 2e-12 (above 1e-12) is accepted", 2, "Line + Pt", {0: [POLY((0, 0, 0), (2e-12, 0, 0))], 1: [P(0, 1, 0)]}, {0: [lp((0, 0, 0), (2e-12, 0, 0), (0, 1, 0))]})
     refuse(k, "a line of length 5e-13 (at most 1e-12) is refused", "Line + Pt", {0: [POLY((0, 0, 0), (5e-13, 0, 0))], 1: [P(0, 1, 0)]})
@@ -295,6 +301,10 @@ def gen_line_line():
     s = 2e-9
     case(k, "directions 2e-9 from parallel (above 1e-9) are accepted", 2, "Line + Line", {0: [POLY((0, 0, 0), (1, 0, 0))], 1: [POLY((0, 0, 0), (1, s, 0))]}, {0: [ll((0, 0, 0), (1, 0, 0), (0, 0, 0), (1, s, 0))]})
     refuse(k, "directions 5e-10 from parallel (at most 1e-9) are refused", "Line + Line", {0: [POLY((0, 0, 0), (1, 0, 0))], 1: [POLY((0, 0, 0), (1, 5e-10, 0))]})
+    refuse(k, "directions exactly 1e-9 from parallel are refused", "Line + Line", {0: [POLY((0, 0, 0), (1, 0, 0))], 1: [POLY((0, 0, 0), (1, 1e-9, 0))]})
+    refuse(k, "a long second line 5e-10 from parallel is refused (the limit is on the unit direction)", "Line + Line", {0: [POLY((0, 0, 0), (1, 0, 0))], 1: [POLY((0, 0, 0), (1000, 5e-7, 0))]})
+    case(k, "a short second line 2e-9 from parallel is accepted (the limit is on the unit direction)", 2, "Line + Line", {0: [POLY((0, 0, 0), (1, 0, 0))], 1: [POLY((0, 0, 0), (1e-3, 2e-12, 0))]},
+         {0: [ll((0, 0, 0), (1, 0, 0), (0, 0, 0), (1e-3, 2e-12, 0))]})
     refuse(k, "parallel lines are refused", "Line + Line", {0: [POLY((0, 0, 0), (1, 0, 0))], 1: [POLY((0, 2, 0), (3, 2, 0))]})
     refuse(k, "opposite parallel lines are refused", "Line + Line", {0: [POLY((0, 0, 0), (1, 0, 0))], 1: [POLY((0, 2, 0), (-3, 2, 0))]})
     refuse(k, "a second line of zero length is refused", "Line + Line", {0: [POLY((0, 0, 0), (1, 0, 0))], 1: [POLY((1, 1, 1), (1, 1, 1))]})
@@ -340,6 +350,8 @@ def gen_project_along():
     case(k, "a direction whose cosine with the normal is 2e-9 (above 1e-9) is accepted", 2, "Project Along", {0: [P(1, 2, 3)], 1: [V(1, 0, 2e-9)]},
          {0: [PP(proj((1, 2, 3), (1, 0, 2e-9), xy))]}, tol=1e-3)
     refuse(k, "a direction whose cosine with the normal is 5e-10 (at most 1e-9) is refused", "Project Along", {0: [P(1, 2, 3)], 1: [V(1, 0, 5e-10)]})
+    refuse(k, "a direction whose cosine with the normal is exactly 1e-9 is refused", "Project Along", {0: [P(1, 2, 3)], 1: [V(1, 0, 1e-9)]})
+    refuse(k, "a direction of length exactly 1e-12 is refused", "Project Along", {0: [P(1, 2, 3)], 1: [V(0, 0, 1e-12)]})
     refuse(k, "a direction along the plane is refused", "Project Along", {0: [P(1, 2, 3)], 1: [V(1, 1, 0)]})
     refuse(k, "a zero direction is refused", "Project Along", {0: [P(1, 2, 3)], 1: [V(0, 0, 0)]})
     refuse(k, "a direction of length 5e-13 (at most 1e-12) is refused", "Project Along", {0: [P(1, 2, 3)], 1: [V(0, 0, 5e-13)]})
@@ -386,6 +398,9 @@ def gen_orient():
     for lab, bd in (("directions 5e-13 apart (sine below 1e-12): no turn", (1, 5e-13, 0)), ("directions 2e-12 apart (sine above 1e-12): a turn", (1, 2e-12, 0)),
                     ("directions 2e-12 from opposite: a turn of almost pi", (-1, 2e-12, 0)), ("directions 5e-13 from opposite: a half turn about the tie axis", (-1, 5e-13, 0))):
         case(k, lab, 2, "Orient Direction", {0: [P(1000, 0, 0)], 2: [V(1, 0, 0)], 4: [VP(bd)]}, {0: [PP(orient((1000, 0, 0), (0, 0, 0), (1, 0, 0), (0, 0, 0), bd))]}, tol=1e-11)
+    for lab, bd in (("directions with sine exactly 1e-12 apart: a turn of 1e-12", (1, 1e-12, 0)), ("directions with sine exactly 1e-12 from opposite: a turn of pi minus 1e-12", (-1, 1e-12, 0))):
+        case(k, lab, 2, "Orient Direction", {0: [P(1000, 0, 0)], 2: [V(1, 0, 0)], 4: [VP(bd)]}, {0: [PP(orient((1000, 0, 0), (0, 0, 0), (1, 0, 0), (0, 0, 0), bd))]}, tol=1e-11)
+    refuse(k, "a From Direction of length exactly 1e-12 is refused", "Orient Direction", {0: [P(1, 0, 0)], 2: [V(1e-12, 0, 0)]})
     case(k, "unwired points and directions: From X to Y about the origin", 2, "Orient Direction", {0: [P(2, 0, 5)]}, {0: [P(0, 2, 5)]}, tol=1e-12)
     refuse(k, "a zero From Direction is refused", "Orient Direction", {0: [P(1, 0, 0)], 2: [V(0, 0, 0)]})
     refuse(k, "a zero To Direction is refused", "Orient Direction", {0: [P(1, 0, 0)], 4: [V(0, 0, 0)]})
@@ -428,7 +443,9 @@ def gen_rotate_dir():
                       ("opposite directions (2,1,3): the smallest component is Y", (2, 1, 3), (-2, -1, -3)), ("opposite directions (3,2,1): the smallest component is Z", (3, 2, 1), (-3, -2, -1))):
         case(k, lab, 2, "Rotate Direction", {0: [P(1000, 20, 3)], 1: [P(1, 1, 1)], 2: [VP(a)], 3: [VP(b)]}, {0: [PP(rd((1000, 20, 3), (1, 1, 1), a, b))], 1: [N(PI)]}, tol=1e-9)
     for lab, b in (("directions 5e-13 apart: no turn", (1, 5e-13, 0)), ("directions 2e-12 apart: a turn", (1, 2e-12, 0)), ("directions 5e-13 from opposite: a half turn", (-1, 5e-13, 0)), ("directions 2e-12 from opposite: almost a half turn", (-1, 2e-12, 0))):
-        case(k, lab, 2, "Rotate Direction", {0: [P(1000, 0, 0)], 1: [P(0, 0, 0)], 2: [V(1, 0, 0)], 3: [VP(b)]}, {0: [PP(rd((1000, 0, 0), (0, 0, 0), (1, 0, 0), b))], 1: [N(0.0 if b[1] == 5e-13 and b[0] > 0 else (PI if b[0] < 0 and b[1] == 5e-13 else ang((1, 0, 0), b)))]}, tol=1e-11)
+        case(k, lab, 2, "Rotate Direction", {0: [P(1000, 0, 0)], 1: [P(0, 0, 0)], 2: [V(1, 0, 0)], 3: [VP(b)]}, {0: [PP(rd((1000, 0, 0), (0, 0, 0), (1, 0, 0), b))], 1: [N(0.0 if turn_of((1, 0, 0), b) is None else turn_of((1, 0, 0), b)[1])]}, tol=1e-11)
+    for lab, b in (("directions with sine exactly 1e-12 apart: a turn of 1e-12", (1, 1e-12, 0)), ("directions with sine exactly 1e-12 from opposite: a turn of pi minus 1e-12", (-1, 1e-12, 0))):
+        case(k, lab, 2, "Rotate Direction", {0: [P(1000, 0, 0)], 1: [P(0, 0, 0)], 2: [V(1, 0, 0)], 3: [VP(b)]}, {0: [PP(rd((1000, 0, 0), (0, 0, 0), (1, 0, 0), b))], 1: [N(turn_of((1, 0, 0), b)[1])]}, tol=1e-11)
     case(k, "unwired inputs: From X to Y about the origin", 2, "Rotate Direction", {0: [P(2, 0, 5)]}, {0: [P(0, 2, 5)], 1: [N(PI / 2)]})
     refuse(k, "a zero From vector is refused", "Rotate Direction", {0: [P(1, 0, 0)], 2: [V(0, 0, 0)]})
     refuse(k, "a zero To vector is refused", "Rotate Direction", {0: [P(1, 0, 0)], 3: [V(0, 0, 0)]})
@@ -550,6 +567,7 @@ def gen_centres():
     o, rad = in2d(p, q, r)
     case("M0152", "a thin triangle with the sine at A equal to about 2e-9 (above 1e-9) is accepted", 2, "Incentre", {0: [P(0, 0, 0)], 1: [P(1, 0, 0)], 2: [P(1, s, 0)]},
          {0: [PP(to3(o))], 1: [N(rad)]}, tol=1e-15)
+    refuse("M0152", "a thin triangle with the sine at A exactly 1e-9 is refused", "Incentre", {0: [P(0, 0, 0)], 1: [P(1, 0, 0)], 2: [P(1, 1e-9, 0)]})
     refuse("M0152", "a thin triangle with the sine at A about 5e-10 (at most 1e-9) is refused", "Incentre", {0: [P(0, 0, 0)], 1: [P(1, 0, 0)], 2: [P(1, 5e-10, 0)]})
     row("M0152", "D8-GH-MATHS-0152", "Incentre", ("Incentre",),
         "Incentre (Maths > Trig), modelled by the Dino Flow Incentre component: for three points A, B, C (default (0,0,0), (1,0,0), (0,1,0)) not on one line, the centre of the circle inside the triangle touching all three sides (the corners averaged with the lengths of the opposite sides as weights) and its radius "
@@ -634,6 +652,8 @@ def gen_polygon_center():
     sq = [(0, 0), (1, 0), (1, 1), (0, 1)]
     p3 = embed(sq)
     case(k, "a closing vertex 5e-13 from the first (within 1e-12) closes the polygon", 2, "Polygon Center", {0: [POLY(*(p3 + [(5e-13, 0, 0)]))]}, centres(sq), tol=1e-11)
+    case(k, "a closing vertex exactly 1e-12 from the first closes the polygon", 2, "Polygon Center", {0: [POLY(*(p3 + [(1e-12, 0, 0)]))]}, centres(sq), tol=1e-11)
+    refuse(k, "a triangle with area exactly 1e-12 is refused", "Polygon Center", {0: [POLY((0, 0, 0), (1, 0, 0), (1, 2e-12, 0), (0, 0, 0))]})
     refuse(k, "a closing vertex 2e-12 from the first (beyond 1e-12) leaves the polyline open", "Polygon Center", {0: [POLY(*(p3 + [(2e-12, 0, 0)]))]})
     refuse(k, "an open polyline is refused", "Polygon Center", {0: [POLY(*p3)]})
     refuse(k, "a polyline of three vertices (a closed segment) is refused", "Polygon Center", {0: [POLY((0, 0, 0), (1, 0, 0), (0, 0, 0))]})
@@ -674,6 +694,7 @@ def gen_curve_middle():
     for lab, pts in polys:
         case(k, lab, 1, "Curve Middle", {0: [POLY(*pts)]}, mid(pts), tol=1e-12)
     case(k, "a total length of 2e-12 (above 1e-12) is accepted", 2, "Curve Middle", {0: [POLY((0, 0, 0), (2e-12, 0, 0))]}, {0: [P(1e-12, 0, 0)], 1: [N(2e-12)]}, tol=1e-15)
+    refuse(k, "a total length of exactly 1e-12 is refused", "Curve Middle", {0: [POLY((0, 0, 0), (1e-12, 0, 0))]})
     refuse(k, "a total length of 5e-13 (at most 1e-12) is refused", "Curve Middle", {0: [POLY((0, 0, 0), (5e-13, 0, 0))]})
     refuse(k, "a polyline of zero length is refused", "Curve Middle", {0: [POLY((1, 1, 1), (1, 1, 1), (1, 1, 1))]})
     refuse(k, "a curve of degree 2 is refused", "Curve Middle", {0: [QUAD((0, 0, 0), (1, 1, 0), (2, 0, 0))]})
@@ -730,6 +751,9 @@ def gen_line_plane():
     case(k, "unwired plane: the world XY plane", 2, "Line | Plane", {0: [POLY((1, 2, 3), (1, 2, 7))]}, lp((1, 2, 3), (1, 2, 7), xy), tol=1e-12)
     case(k, "a line whose cosine with the normal is 2e-9 (above 1e-9) is accepted", 2, "Line | Plane", {0: [POLY((0, 0, 1), (1, 0, 1 + 2e-9))]}, lp((0, 0, 1), (1, 0, 1 + 2e-9), xy), tol=1e-3)
     refuse(k, "a line whose cosine with the normal is 5e-10 (at most 1e-9) is refused", "Line | Plane", {0: [POLY((0, 0, 1), (1, 0, 1 + 5e-10))]})
+    refuse(k, "a line whose cosine with the normal is exactly 1e-9 is refused", "Line | Plane", {0: [POLY((0, 0, 0), (1, 0, 1e-9))]})
+    refuse(k, "a long line 5e-10 from parallel is refused (the limit is on the unit direction)", "Line | Plane", {0: [POLY((0, 0, 0), (1000, 0, 5e-7))]})
+    case(k, "a short line 2e-9 from parallel is accepted (the limit is on the unit direction)", 2, "Line | Plane", {0: [POLY((0, 0, 1), (1e-3, 0, 1 + 2e-12))]}, lp((0, 0, 1), (1e-3, 0, 1 + 2e-12), xy), tol=1e-3)
     refuse(k, "a line parallel to the plane is refused", "Line | Plane", {0: [POLY((0, 0, 1), (5, 5, 1))]})
     refuse(k, "a line in the plane is refused", "Line | Plane", {0: [POLY((0, 0, 0), (5, 5, 0))]})
     refuse(k, "a line of zero length is refused", "Line | Plane", {0: [POLY((1, 1, 1), (1, 1, 1))]})

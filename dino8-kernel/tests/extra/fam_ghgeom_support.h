@@ -90,6 +90,7 @@ inline void RunCase(const char* row, const GhCase& c) {
   const fl::NodeDef& def = *node->def;
   const std::size_t nin = def.inputs.size();
   d8test::Check(nin == static_cast<std::size_t>(c.nin), (what + ": the component has the expected number of inputs").c_str());
+  d8test::Check(!def.description.empty(), (what + ": the component carries help text").c_str());
   d8test::Check(def.outputs.size() == static_cast<std::size_t>(c.nout), (what + ": the component has the expected number of outputs").c_str());
   std::vector<std::vector<fl::Value>> data(nin);
   for (std::size_t i = 0; i < nin; ++i) {

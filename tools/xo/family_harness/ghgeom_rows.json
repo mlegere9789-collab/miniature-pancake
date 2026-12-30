@@ -35,7 +35,7 @@
    "Polygon Center"
   ],
   "statement": "Polygon Center (Curve > Analysis), modelled by the Dino Flow Polygon Center component: for a closed planar polyline (degree 1, at least four vertices, the last within 1e-12 of the first) the three centres: the average of the corners (the closing vertex not counted twice), the average of the edge midpoints weighted by edge length, and the centre of the enclosed area (concave polygons and either winding included); an open polyline, one with area of at most 1e-12, a curve of another degree, a vertex that is not finite and an input wired to nothing are flagged and give no output; a polyline that is not planar is outside the statement.",
-  "corpus": "19 table cases (8 of them invalid inputs that must be refused) over the component(s) Polygon Center, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give the corner, edge and area centres of convex and concave polygons in the plane and in space; c2 both sides of the 1e-12 closing limit and of the 1e-12 area limit, and refusals of open, degenerate, wrong-shaped and missing input",
+  "corpus": "21 table cases (9 of them invalid inputs that must be refused) over the component(s) Polygon Center, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give the corner, edge and area centres of convex and concave polygons in the plane and in space; c2 both sides of the 1e-12 closing limit and of the 1e-12 area limit, and refusals of open, degenerate, wrong-shaped and missing input",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "absolute 1e-12 on every compared number unless the case states another (tighter for exact values, looser only where the expected value is itself 1e9 large); kinds, counts and refusals exact"
@@ -51,7 +51,7 @@
     "text": "both sides of the 1e-12 closing limit and of the 1e-12 area limit, and refusals of open, degenerate, wrong-shaped and missing input"
    }
   ],
-  "ncases": 19
+  "ncases": 21
  },
  {
   "id": "D8-GH-CURVE-0105",
@@ -62,7 +62,7 @@
    "Curve Middle"
   ],
   "statement": "Curve Middle (Curve > Analysis), modelled by the Dino Flow Curve Middle component: for a polyline (a degree-1 curve) the point half way along it measured along its length (at a vertex when the half length falls exactly there), and its total length; a total length of at most 1e-12, a curve of another degree, a vertex that is not finite and an input wired to nothing are flagged and give no output.",
-  "corpus": "15 table cases (5 of them invalid inputs that must be refused) over the component(s) Curve Middle, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give the point at half the length and the total length; c2 both sides of the 1e-12 length limit and refusals of wrong-shaped, non-finite and missing input",
+  "corpus": "16 table cases (6 of them invalid inputs that must be refused) over the component(s) Curve Middle, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give the point at half the length and the total length; c2 both sides of the 1e-12 length limit and refusals of wrong-shaped, non-finite and missing input",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "absolute 1e-12 on every compared number unless the case states another (tighter for exact values, looser only where the expected value is itself 1e9 large); kinds, counts and refusals exact"
@@ -78,7 +78,7 @@
     "text": "both sides of the 1e-12 length limit and refusals of wrong-shaped, non-finite and missing input"
    }
   ],
-  "ncases": 15
+  "ncases": 16
  },
  {
   "id": "D8-GH-CURVE-0125",
@@ -170,7 +170,7 @@
    "Incentre"
   ],
   "statement": "Incentre (Maths > Trig), modelled by the Dino Flow Incentre component: for three points A, B, C (default (0,0,0), (1,0,0), (0,1,0)) not on one line, the centre of the circle inside the triangle touching all three sides (the corners averaged with the lengths of the opposite sides as weights) and its radius (area divided by half the perimeter); points whose angle at A has a sine of at most 1e-9, equal points, values that are not finite points and an input wired to nothing are flagged and give no output.",
-  "corpus": "20 table cases (9 of them invalid inputs that must be refused) over the component(s) Incentre, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give the incircle centre and radius; c2 the unwired defaults, both sides of the 1e-9 limit on the sine at A, and refusals of collinear, equal, non-finite and missing points",
+  "corpus": "21 table cases (10 of them invalid inputs that must be refused) over the component(s) Incentre, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give the incircle centre and radius; c2 the unwired defaults, both sides of the 1e-9 limit on the sine at A, and refusals of collinear, equal, non-finite and missing points",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "absolute 1e-12 on every compared number unless the case states another (tighter for exact values, looser only where the expected value is itself 1e9 large); kinds, counts and refusals exact"
@@ -186,7 +186,7 @@
     "text": "the unwired defaults, both sides of the 1e-9 limit on the sine at A, and refusals of collinear, equal, non-finite and missing points"
    }
   ],
-  "ncases": 20
+  "ncases": 21
  },
  {
   "id": "D8-GH-MATHS-0153",
@@ -332,7 +332,7 @@
    "Line + Pt"
   ],
   "statement": "Line + Pt (Vector > Plane), modelled by the Dino Flow Line + Pt component: for a line (a degree-1 curve with exactly two control points, longer than 1e-12) and a point, the plane with origin at the line's start, X axis the unit direction of the line and Y axis the unit vector along the part of start-to-point that is square to the line; the unwired Point is (0,1,0); a point no further than 1e-9 from the line's infinite line, a line that is shorter, has more vertices or another degree, a non-finite vertex or point, and an input wired to nothing are flagged and give no output.",
-  "corpus": "20 table cases (10 of them invalid inputs that must be refused) over the component(s) Line + Pt, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give origin at the start, X along the line and Y towards the point; c2 the unwired point default, both sides of the 1e-9 distance limit and the 1e-12 length limit, and refusals of degenerate, wrong-shaped, non-finite and missing inputs",
+  "corpus": "22 table cases (12 of them invalid inputs that must be refused) over the component(s) Line + Pt, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give origin at the start, X along the line and Y towards the point; c2 the unwired point default, both sides of the 1e-9 distance limit and the 1e-12 length limit, and refusals of degenerate, wrong-shaped, non-finite and missing inputs",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "absolute 1e-12 on every compared number unless the case states another (tighter for exact values, looser only where the expected value is itself 1e9 large); kinds, counts and refusals exact"
@@ -348,7 +348,7 @@
     "text": "the unwired point default, both sides of the 1e-9 distance limit and the 1e-12 length limit, and refusals of degenerate, wrong-shaped, non-finite and missing inputs"
    }
   ],
-  "ncases": 20
+  "ncases": 22
  },
  {
   "id": "D8-GH-VECTOR-0090",
@@ -359,7 +359,7 @@
    "Line + Line"
   ],
   "statement": "Line + Line (Vector > Plane), modelled by the Dino Flow Line + Line component: for two lines (degree-1 curves with exactly two control points, each longer than 1e-12) the plane with origin at the first line's start, X axis the unit direction of the first line and Y axis the unit vector along the part of the second line's unit direction that is square to the first (the second line's position does not matter); lines whose unit directions are within 1e-9 of parallel (that square part no longer than 1e-9), lines that are shorter, have more vertices or another degree, and an input wired to nothing are flagged and give no output.",
-  "corpus": "15 table cases (8 of them invalid inputs that must be refused) over the component(s) Line + Line, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give origin at the first start, X along the first line and Y from the square part of the second direction; c2 both sides of the 1e-9 parallel limit, and refusals of parallel, zero-length, wrong-shaped and missing lines",
+  "corpus": "18 table cases (10 of them invalid inputs that must be refused) over the component(s) Line + Line, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give origin at the first start, X along the first line and Y from the square part of the second direction; c2 both sides of the 1e-9 parallel limit, and refusals of parallel, zero-length, wrong-shaped and missing lines",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "absolute 1e-12 on every compared number unless the case states another (tighter for exact values, looser only where the expected value is itself 1e9 large); kinds, counts and refusals exact"
@@ -375,7 +375,7 @@
     "text": "both sides of the 1e-9 parallel limit, and refusals of parallel, zero-length, wrong-shaped and missing lines"
    }
   ],
-  "ncases": 15
+  "ncases": 18
  },
  {
   "id": "D8-GH-VECTOR-0095",
@@ -386,7 +386,7 @@
    "To Polar"
   ],
   "statement": "To Polar (Vector > Point), modelled by the Dino Flow To Polar component: the spherical coordinates of a point in the frame of a plane (X axis unit, normal = unit of X cross Y, Y = normal cross X, origin at the plane's origin): Azimuth = atan2(local Y, local X) in (-pi, pi] (0 on the normal axis), Elevation = atan2(local Z, distance from the axis) in [-pi/2, pi/2], Radius = distance to the origin, all item by item; the unwired Plane is the world XY plane and the unwired Point (0,0,0); a plane whose X axis is no longer than 1e-12 or whose axes are parallel, a non-finite point or plane, and an input wired to nothing are flagged and give no output.",
-  "corpus": "17 table cases (7 of them invalid inputs that must be refused) over the component(s) To Polar, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give azimuth, elevation and radius in the plane's frame, including shifted, turned, tilted and sheared planes; c2 defaults of the unwired inputs, a point on the normal axis, the 1e-12 limit on the X axis, and refusals of degenerate planes, non-finite values and inputs wired to nothing",
+  "corpus": "20 table cases (9 of them invalid inputs that must be refused) over the component(s) To Polar, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give azimuth, elevation and radius in the plane's frame, including shifted, turned, tilted and sheared planes; c2 defaults of the unwired inputs, a point on the normal axis, the 1e-12 limit on the X axis, and refusals of degenerate planes, non-finite values and inputs wired to nothing",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "absolute 1e-12 on every compared number unless the case states another (tighter for exact values, looser only where the expected value is itself 1e9 large); kinds, counts and refusals exact"
@@ -402,7 +402,7 @@
     "text": "defaults of the unwired inputs, a point on the normal axis, the 1e-12 limit on the X axis, and refusals of degenerate planes, non-finite values and inputs wired to nothing"
    }
   ],
-  "ncases": 17
+  "ncases": 20
  },
  {
   "id": "D8-GH-VECTOR-0096",
@@ -498,7 +498,7 @@
    "Project Along"
   ],
   "statement": "Project Along (Transform > Affine), modelled by the Dino Flow Project Along component: a point P goes to P + t d with d the unit Direction and t chosen so that the result lies on Plane (n = unit of X cross Y, origin O): t = n.(O - P) / (n.d); a vector is moved by the linear part of the same map (without the plane's offset); the unwired Direction is Z and the unwired Plane the world XY plane; a direction no longer than 1e-12 or non-finite, a direction with |n.d| of at most 1e-9, a plane with parallel axes and an input wired to nothing are flagged and give no output.",
-  "corpus": "23 table cases (8 of them invalid inputs that must be refused) over the component(s) Project Along, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give the projected points and vectors; c2 the unwired defaults, both sides of the 1e-9 limit on |n.d| and the 1e-12 limit on the direction length, and refusals of degenerate, non-finite and missing inputs",
+  "corpus": "25 table cases (10 of them invalid inputs that must be refused) over the component(s) Project Along, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give the projected points and vectors; c2 the unwired defaults, both sides of the 1e-9 limit on |n.d| and the 1e-12 limit on the direction length, and refusals of degenerate, non-finite and missing inputs",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "absolute 1e-12 on every compared number unless the case states another (tighter for exact values, looser only where the expected value is itself 1e9 large); kinds, counts and refusals exact"
@@ -514,7 +514,7 @@
     "text": "the unwired defaults, both sides of the 1e-9 limit on |n.d| and the 1e-12 limit on the direction length, and refusals of degenerate, non-finite and missing inputs"
    }
   ],
-  "ncases": 23
+  "ncases": 25
  },
  {
   "id": "D8-GH-XFORM-0029",
@@ -525,7 +525,7 @@
    "Orient Direction"
   ],
   "statement": "Orient Direction (Transform > Affine), modelled by the Dino Flow Orient Direction component: geometry (points; vectors are turned without being moved) moved so that the From point goes to the To point and the From Direction turns onto the To Direction by the smallest rotation about the To point (axis = from x to, angle = atan2(|from x to|, from.to)); directions with sine below 1e-12 and pointing the same way give a pure move, directions with sine below 1e-12 pointing opposite ways give a half turn about the axis from x e where e is the world axis (X, Y, Z, first on ties) with the smallest absolute component of the unitized From Direction; lengths of directions do not matter; unwired From and To are (0,0,0), From Direction X and To Direction Y; a direction no longer than 1e-12, a value that is not finite and an input wired to nothing are flagged and give no output.",
-  "corpus": "28 table cases (8 of them invalid inputs that must be refused) over the component(s) Orient Direction, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give the moved and turned points and vectors; c2 half turns about the stated axes, both sides of the 1e-12 limit on the sine, the unwired defaults, and refusals of zero, non-finite and missing inputs",
+  "corpus": "31 table cases (9 of them invalid inputs that must be refused) over the component(s) Orient Direction, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give the moved and turned points and vectors; c2 half turns about the stated axes, both sides of the 1e-12 limit on the sine, the unwired defaults, and refusals of zero, non-finite and missing inputs",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "absolute 1e-12 on every compared number unless the case states another (tighter for exact values, looser only where the expected value is itself 1e9 large); kinds, counts and refusals exact"
@@ -541,7 +541,7 @@
     "text": "half turns about the stated axes, both sides of the 1e-12 limit on the sine, the unwired defaults, and refusals of zero, non-finite and missing inputs"
    }
   ],
-  "ncases": 28
+  "ncases": 31
  },
  {
   "id": "D8-GH-XSECT-0030",
@@ -552,7 +552,7 @@
    "Line | Plane"
   ],
   "statement": "Line | Plane (Intersect > Mathematical), modelled by the Dino Flow Line | Plane component: where the infinite line through a line's start S and end E (a degree-1 curve of two control points, longer than 1e-12) meets a plane (unit normal n = X cross Y, origin O): the point S + t (E - S) with t = n.(O - S) / n.(E - S) and the parameter t itself (0 at the start, 1 at the end, outside 0 to 1 beyond the ends); the unwired plane is the world XY plane; a line whose unit direction has |n.d| of at most 1e-9, a line that is shorter, has more vertices or another degree, a plane with parallel axes and an input wired to nothing are flagged and give no output.",
-  "corpus": "19 table cases (9 of them invalid inputs that must be refused) over the component(s) Line | Plane, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give the crossing point and the parameter, inside and beyond the ends of the line; c2 the unwired plane, both sides of the 1e-9 limit on |n.d|, and refusals of parallel, degenerate, wrong-shaped and missing input",
+  "corpus": "22 table cases (11 of them invalid inputs that must be refused) over the component(s) Line | Plane, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give the crossing point and the parameter, inside and beyond the ends of the line; c2 the unwired plane, both sides of the 1e-9 limit on |n.d|, and refusals of parallel, degenerate, wrong-shaped and missing input",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "absolute 1e-12 on every compared number unless the case states another (tighter for exact values, looser only where the expected value is itself 1e9 large); kinds, counts and refusals exact"
@@ -568,7 +568,7 @@
     "text": "the unwired plane, both sides of the 1e-9 limit on |n.d|, and refusals of parallel, degenerate, wrong-shaped and missing input"
    }
   ],
-  "ncases": 19
+  "ncases": 22
  },
  {
   "id": "D8-GH-XFORM-0033",
@@ -579,7 +579,7 @@
    "Rotate Direction"
   ],
   "statement": "Rotate Direction (Transform > Euclidean), modelled by the Dino Flow Rotate Direction component: geometry (points; vectors are turned without moving) rotated about Center by the smallest rotation that takes the direction From onto the direction To (axis = from x to, angle = atan2(|from x to|, from.to), also returned); directions with sine below 1e-12 pointing the same way leave the geometry and give angle 0; directions with sine below 1e-12 pointing opposite ways give a half turn about the axis from x e, with e the world axis (X, Y, Z, first on ties) of the smallest absolute component of From; lengths of directions do not matter; unwired Center is (0,0,0), From X and To Y; a zero or non-finite vector, a non-finite centre and an input wired to nothing are flagged and give no output.",
-  "corpus": "23 table cases (6 of them invalid inputs that must be refused) over the component(s) Rotate Direction, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give the rotated points and vectors and the angle; c2 equal and opposite directions with the stated half-turn axis, both sides of the 1e-12 limit on the sine, the unwired defaults, and refusals of zero, non-finite and missing inputs",
+  "corpus": "25 table cases (6 of them invalid inputs that must be refused) over the component(s) Rotate Direction, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give the rotated points and vectors and the angle; c2 equal and opposite directions with the stated half-turn axis, both sides of the 1e-12 limit on the sine, the unwired defaults, and refusals of zero, non-finite and missing inputs",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "absolute 1e-12 on every compared number unless the case states another (tighter for exact values, looser only where the expected value is itself 1e9 large); kinds, counts and refusals exact"
@@ -595,6 +595,6 @@
     "text": "equal and opposite directions with the stated half-turn axis, both sides of the 1e-12 limit on the sine, the unwired defaults, and refusals of zero, non-finite and missing inputs"
    }
   ],
-  "ncases": 23
+  "ncases": 25
  }
 ]
