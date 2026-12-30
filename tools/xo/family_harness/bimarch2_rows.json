@@ -1,0 +1,356 @@
+[
+ {
+  "id": "D8-ARCHICAD-TOOLBOX-0100",
+  "test": "extra::BimArch2WallLinks",
+  "remainder": "D8-ARCHICAD-SPLITB-5901",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a story-linked wall runs from home elevation plus bottom offset to linked story elevation plus top offset"
+   },
+   {
+    "id": "c2",
+    "text": "a fixed-height wall runs from its bottom to bottom plus the fixed height whatever the linked story"
+   },
+   {
+    "id": "c3",
+    "text": "a top not above the bottom and a fixed height that is not positive are refused"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-TOOLBOX-0054",
+  "test": "extra::BimArch2OpeningPlacement",
+  "remainder": "D8-ARCHICAD-SPLITB-5902",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "sill or header height measured from the wall base gives the vertical extent"
+   },
+   {
+    "id": "c2",
+    "text": "a height measured from the wall top runs downwards"
+   },
+   {
+    "id": "c3",
+    "text": "a height measured from a story elevation is relative to that elevation"
+   },
+   {
+    "id": "c4",
+    "text": "the jamb anchor gives the plan extent and the reveal depth the frame plane from the face or the core"
+   },
+   {
+    "id": "c5",
+    "text": "sill below base, header above top, jambs outside the wall, reveal beyond the thickness and non-positive sizes are refused, values on the limit accepted"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-TOOLBOX-0015",
+  "test": "extra::BimArch2ColumnVeneer",
+  "remainder": "D8-ARCHICAD-SPLITB-5903",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "outer size, areas and volumes split into core and veneer from core size, veneer and height"
+   },
+   {
+    "id": "c2",
+    "text": "a core size or height that is not positive and a negative veneer are refused"
+   },
+   {
+    "id": "c3",
+    "text": "the centre follows from the reference point, its position and the axis rotation"
+   },
+   {
+    "id": "c4",
+    "text": "a reference point outside the three by three grid and a non-positive outer size are refused"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-TOOLBOX-0012",
+  "test": "extra::BimArch2WallReferenceLine",
+  "remainder": "D8-ARCHICAD-SPLITB-5904",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the outside, centre and inside lines place the faces by the line's distance from the outside face and the offset"
+   },
+   {
+    "id": "c2",
+    "text": "the core lines place the faces from the depth of the core and the offset"
+   },
+   {
+    "id": "c3",
+    "text": "a core line without a core, a bad core range and a skin that is not positive are refused"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-TOOLBOX-0025",
+  "test": "extra::BimArch2SlabStack",
+  "remainder": "D8-ARCHICAD-SPLITB-5905",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a basic slab is placed by its top or bottom plane, with thickness the skin sum"
+   },
+   {
+    "id": "c2",
+    "text": "a composite slab is placed by top, bottom, core top or core bottom and every skin has its top and bottom elevation"
+   },
+   {
+    "id": "c3",
+    "text": "a core plane without a core, a bad core range and a skin that is not positive are refused"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-TOOLBOX-0133",
+  "test": "extra::BimArch2SlabReferenceChange",
+  "remainder": "D8-ARCHICAD-SPLITB-5906",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "moving: the new plane takes the old reference elevation and the body moves with it"
+   },
+   {
+    "id": "c2",
+    "text": "keeping: the body stays and the elevation of the new plane is reported"
+   },
+   {
+    "id": "c3",
+    "text": "a target core plane without a core mark and invalid skins are refused"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-TOOLBOX-0007",
+  "test": "extra::BimArch2SlantedWalls",
+  "remainder": "D8-ARCHICAD-SPLITB-5907",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "single slant: slant height, plan widths and volumes from the thicknesses at right angles to the face"
+   },
+   {
+    "id": "c2",
+    "text": "single slant: angles outside 0 to under 90, layers or sizes that are not positive are refused"
+   },
+   {
+    "id": "c3",
+    "text": "double slant: top thickness, section area, volume, meeting height and thickness at right angles to the outside face"
+   },
+   {
+    "id": "c4",
+    "text": "double slant: faces crossing within the height, tilts out of range and sizes that are not positive are refused"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-TOOLBOX-0046",
+  "test": "extra::BimArch2PatternDivision",
+  "remainder": "D8-ARCHICAD-SPLITB-5908",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "fixed size: whole modules that fit, remainder placed by the infill rule"
+   },
+   {
+    "id": "c2",
+    "text": "best division: ratio rounded to the nearest whole number and equal modules"
+   },
+   {
+    "id": "c3",
+    "text": "count: a given whole number of equal modules, origin cell kept"
+   },
+   {
+    "id": "c4",
+    "text": "length or value not positive, origin outside the length and a count that is not whole are refused"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-TOOLBOX-0016",
+  "test": "extra::BimArch2GridIntersections",
+  "remainder": "D8-ARCHICAD-SPLITB-5909",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the intersections are the rotated cumulative stations row by row"
+   },
+   {
+    "id": "c2",
+    "text": "a spacing that is not positive is refused"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-TOOLBOX-0060",
+  "test": "extra::BimArch2ZoneFromWalls",
+  "remainder": "D8-ARCHICAD-SPLITB-5910",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "bounded along the reference lines the area is that of the ring"
+   },
+   {
+    "id": "c2",
+    "text": "bounded at the inner faces each edge moves in by half its wall thickness, in either orientation"
+   },
+   {
+    "id": "c3",
+    "text": "degenerate rings, bad thicknesses, heights and reductions and walls that leave nothing are refused"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-TOOLBOX-0004",
+  "test": "extra::BimArch2ArcThroughThreePoints",
+  "remainder": "D8-ARCHICAD-SPLITB-5911",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "centre, radius, direction, sweep and arc length of the arc through three points taken in order, and concentric skin lengths"
+   },
+   {
+    "id": "c2",
+    "text": "collinear points and skins reaching or passing the centre are refused"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-TOOLBOX-0019",
+  "test": "extra::BimArch2BeamHoles",
+  "remainder": "D8-ARCHICAD-SPLITB-5912",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "net volume is gross minus hole area times width for rectangular and round holes"
+   },
+   {
+    "id": "c2",
+    "text": "holes outside the beam, overlapping holes and sizes that are not positive are refused, limits accepted"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-TOOLBOX-0029",
+  "test": "extra::BimArch2RoofProfile",
+  "remainder": "D8-ARCHICAD-SPLITB-5913",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a single plane rises at its pitch from the pivot elevation which is the home story plus the pivot offset"
+   },
+   {
+    "id": "c2",
+    "text": "a roof level changes the pitch at its elevation"
+   },
+   {
+    "id": "c3",
+    "text": "levels not rising, pitches out of range and a negative distance are refused or not evaluated"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-TOOLBOX-0136",
+  "test": "extra::BimArch2RoofLevelLines",
+  "remainder": "D8-ARCHICAD-SPLITB-5914",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "top surface: distance from the pivot line is the height difference over the tangent"
+   },
+   {
+    "id": "c2",
+    "text": "bottom surface: the surface is lower by thickness over cosine"
+   },
+   {
+    "id": "c3",
+    "text": "the omit option drops a line at a negative distance or beyond the extent"
+   },
+   {
+    "id": "c4",
+    "text": "a flat or vertical pitch, a negative thickness and a zero extent are refused"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-TOOLBOX-0134",
+  "test": "extra::BimArch2AdjustToSlabs",
+  "remainder": "D8-ARCHICAD-SPLITB-5915",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "top and base take the slab plane elevations and the opening offsets are recomputed from its absolute sill and header"
+   },
+   {
+    "id": "c2",
+    "text": "a top not above the base (with or without an opening) and an opening outside or without height are refused"
+   },
+   {
+    "id": "c3",
+    "text": "the opening is optional: without one the offsets are zero and the member is still adjusted"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-EDIT-0008",
+  "test": "extra::BimArch2DistributeBoxes",
+  "remainder": "D8-ARCHICAD-SPLITB-5916",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "along X the anchors are evenly spaced between the outermost two"
+   },
+   {
+    "id": "c2",
+    "text": "along Y the anchors are evenly spaced between the outermost two"
+   },
+   {
+    "id": "c3",
+    "text": "along the diagonal the anchors lie evenly on the line between the outermost two"
+   },
+   {
+    "id": "c4",
+    "text": "fewer than two boxes are refused"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-EDIT-0009",
+  "test": "extra::BimArch2AlignBoxes",
+  "remainder": "D8-ARCHICAD-SPLITB-5917",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "left, right, bottom and top move boxes to the extreme of the selection on that side"
+   },
+   {
+    "id": "c2",
+    "text": "centre lines move the box centres to the middle of the overall extent"
+   },
+   {
+    "id": "c3",
+    "text": "fewer than two boxes are refused"
+   }
+  ]
+ },
+ {
+  "id": "D8-REVIT-SYS-0060",
+  "test": "extra::BimArch2FittingLoss",
+  "remainder": "D8-REVIT-SPLITB-5901",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "loss per fitting is coefficient times dynamic pressure and the total is the sum"
+   },
+   {
+    "id": "c2",
+    "text": "a density or area that is not positive, a negative flow and a negative coefficient are refused"
+   }
+  ]
+ }
+]

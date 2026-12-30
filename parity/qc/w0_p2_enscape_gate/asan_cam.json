@@ -1,0 +1,10 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+  "line": 69,
+  "original": "  if (!(len > 0.0) || !(minNear > 0.0) || lo[0] > hi[0] || lo[1] > hi[1] || lo[2] > hi[2]) return out;",
+  "mutated": "  if (!(len > 0.0) || !(minNear > 0.0) || lo[0] > hi[0] || lo[1] > hi[1] || lo[3] > hi[2]) return out;",
+  "status": "killed (asan)",
+  "asan": "==3851==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7f9f43400508 at pc 0x55c9176d4cbd bp 0x7ffe94448750 sp 0x7ffe94448740"
+ }
+]
