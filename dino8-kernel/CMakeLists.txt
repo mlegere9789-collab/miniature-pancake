@@ -117,6 +117,7 @@ add_library(dino8_kernel STATIC
   src/constraints_sq29.cpp
   src/animops_sq29.cpp
   src/renderanim2_sq30.cpp
+  src/uisettings_sq44.cpp
   src/rigmath_sq31.cpp
   src/gh_censusfourteen.cpp
   src/rigsolve_fifteen.cpp
