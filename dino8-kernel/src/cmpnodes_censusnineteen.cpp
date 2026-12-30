@@ -72,7 +72,7 @@ Hsv ToHsv(const Rgb& c) {
 
 Rgb FromHsv(const Hsv& c) {
   const double h6 = (c.h - std::floor(c.h)) * 6.0;
-  const int i = static_cast<int>(std::floor(h6)) % 6;
+  const int i = static_cast<int>(std::floor(h6));
   const double f = h6 - std::floor(h6);
   const double p = c.v * (1.0 - c.s);
   const double q = c.v * (1.0 - c.s * f);
@@ -102,7 +102,7 @@ double Ramp2(double d, double tolerance, double falloff) {
 double CyclicCurve(const std::vector<double>& y, double x) {
   Require(y.size() >= 2, "curve needs two samples");
   const double n = static_cast<double>(y.size());
-  const double t = (x - std::floor(x)) * n;
+  const double t = x * n;
   const std::size_t i = static_cast<std::size_t>(std::floor(t)) % y.size();
   const double f = t - std::floor(t);
   return y[i] + (y[(i + 1) % y.size()] - y[i]) * f;

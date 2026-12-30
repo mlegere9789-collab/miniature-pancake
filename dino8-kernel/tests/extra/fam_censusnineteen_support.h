@@ -53,14 +53,14 @@ inline void Compare(const char* row, const char* clause, const Case& c, const st
   for (std::size_t i = 0; i < got.size(); ++i) famh::CheckNumber(row, c.label, Key(clause, "value " + std::to_string(i)), got[i], c.want[i], c.tol);
 }
 
-inline k::Plane MakePlane(const std::vector<double>& in, std::size_t pos, int w, int h, int c) {
+inline k::Plane MakePlane(const std::vector<double>& in, std::size_t pos, int w, int h, int c, std::size_t limit = static_cast<std::size_t>(-1)) {
   k::Plane p;
   p.w = w;
   p.h = h;
   p.c = c;
   const std::size_t n = (w > 0 && h > 0 && c > 0) ? static_cast<std::size_t>(w) * h * c : 0;
   // the table carries exactly the values of the plane; a short table leaves a short plane, which the kernel must refuse
-  for (std::size_t i = 0; i < n && pos + i < in.size(); ++i) p.d.push_back(in[pos + i]);
+  for (std::size_t i = 0; i < n && i < limit && pos + i < in.size(); ++i) p.d.push_back(in[pos + i]);
   return p;
 }
 
@@ -92,8 +92,8 @@ FAM19_RUN(RunDiffKey, return {k::DifferenceKey(RgbAt(in, 0), RgbAt(in, 3), in[6]
 FAM19_RUN(RunColorKey, return {k::ColorKey(RgbAt(in, 0), RgbAt(in, 3), in[6], in[7], in[8])};)
 // in = r, g, b, channel, mode, strength; out = r, g, b
 FAM19_RUN(RunSpill, const k::Rgb o = k::ColorSpill(RgbAt(in, 0), I(in[3]), I(in[4]), in[5]); return {o.r, o.g, o.b};)
-// in = w, h, then RGBA data; out = w, h, data
-FAM19_RUN(RunDisplay, return WithSize(k::ConvertToDisplay(MakePlane(in, 2, I(in[0]), I(in[1]), 4)));)
+// in = w, h, c, data; out = w, h, data
+FAM19_RUN(RunDisplay, return WithSize(k::ConvertToDisplay(MakePlane(in, 3, I(in[0]), I(in[1]), I(in[2]))));)
 // in = w, h, c, kernel length, kernel, data
 FAM19_RUN(RunConvolve, const std::size_t kl = static_cast<std::size_t>(I(in[3])); const std::vector<double> ker(in.begin() + 4, in.begin() + 4 + kl);
          return WithSize(k::Convolve3x3(MakePlane(in, 4 + kl, I(in[0]), I(in[1]), I(in[2])), ker));)
@@ -107,8 +107,8 @@ FAM19_RUN(RunHue, const std::size_t n = static_cast<std::size_t>(I(in[4]));
          const std::vector<double> s(in.begin() + 5 + std::min(n, in.size() - 5), in.begin() + 5 + std::min(2 * n, in.size() - 5));
          const std::vector<double> v(in.begin() + 5 + std::min(2 * n, in.size() - 5), in.begin() + 5 + std::min(3 * n, in.size() - 5));
          const k::Rgb o = k::HueCorrect(RgbAt(in, 0), h, s, v, in[3]); return {o.r, o.g, o.b};)
-// in = w, h, index, ids; out = w, h, mask
-FAM19_RUN(RunIdMask, return WithSize(k::IdMask(MakePlane(in, 3, I(in[0]), I(in[1]), 1), I(in[2])));)
+// in = w, h, c, index, ids; out = w, h, mask
+FAM19_RUN(RunIdMask, return WithSize(k::IdMask(MakePlane(in, 4, I(in[0]), I(in[1]), I(in[2])), I(in[3])));)
 // in = w, h, c, channel, data; out = mean, standard deviation
 FAM19_RUN(RunLevels, const k::LevelStats s = k::Levels(MakePlane(in, 4, I(in[0]), I(in[1]), I(in[2])), I(in[3])); return {s.mean, s.stddev};)
 // in = v (3), fixed vector (3); out = unit vector (3), dot
@@ -119,15 +119,20 @@ FAM19_RUN(RunPixelate, return WithSize(k::Pixelate(MakePlane(in, 4, I(in[0]), I(
 FAM19_RUN(RunRotate, return WithSize(k::RotateQuarter(MakePlane(in, 4, I(in[0]), I(in[1]), I(in[2])), I(in[3])));)
 // in = w, h, c, target w, target h, data
 FAM19_RUN(RunScale, return WithSize(k::ScaleNearest(MakePlane(in, 5, I(in[0]), I(in[1]), I(in[2])), I(in[3]), I(in[4])));)
-// in = w, h, c, axis, position, first image, second image
-FAM19_RUN(RunSplit, const std::size_t n = static_cast<std::size_t>(I(in[0])) * I(in[1]) * I(in[2]);
-         return WithSize(k::SplitAt(MakePlane(in, 5, I(in[0]), I(in[1]), I(in[2])), MakePlane(in, 5 + n, I(in[0]), I(in[1]), I(in[2])), I(in[3]), in[4]));)
-// in = w, h, c, switch (0 off, 1 on), first image, second image
-FAM19_RUN(RunSwitch, const std::size_t n = static_cast<std::size_t>(I(in[0])) * I(in[1]) * I(in[2]);
-         return WithSize(k::SwitchImage(MakePlane(in, 4, I(in[0]), I(in[1]), I(in[2])), MakePlane(in, 4 + n, I(in[0]), I(in[1]), I(in[2])), in[3] != 0.0));)
-// in = w, h, colour a, depth a, colour b, depth b; out = w, h, colour, depth
-FAM19_RUN(RunDepth, const int w = I(in[0]), h = I(in[1]); const std::size_t n = static_cast<std::size_t>(w) * h;
-         const k::DepthResult r = k::DepthCombine(MakePlane(in, 2, w, h, 4), MakePlane(in, 2 + 4 * n, w, h, 1), MakePlane(in, 2 + 5 * n, w, h, 4), MakePlane(in, 2 + 9 * n, w, h, 1));
+// in = w, h, c of the first image, w, h, c of the second, axis, position, length of the first image's data, first image, second image; out = w, h, data
+FAM19_RUN(RunSplit, const std::size_t la = static_cast<std::size_t>(I(in[8]));
+         return WithSize(k::SplitAt(MakePlane(in, 9, I(in[0]), I(in[1]), I(in[2]), la), MakePlane(in, 9 + la, I(in[3]), I(in[4]), I(in[5])), I(in[6]), in[7]));)
+// in = w, h, c of the first image, w, h, c of the second, switch (0 off, 1 on), length of the first image's data, first image, second image; out = w, h, data
+FAM19_RUN(RunSwitch, const std::size_t la = static_cast<std::size_t>(I(in[7]));
+         return WithSize(k::SwitchImage(MakePlane(in, 8, I(in[0]), I(in[1]), I(in[2]), la), MakePlane(in, 8 + la, I(in[3]), I(in[4]), I(in[5])), in[6] != 0.0));)
+// in = w, h, c of colour a, depth a, colour b, depth b (twelve numbers), then the four data runs each of the size its shape gives; out = w, h, colour, depth
+FAM19_RUN(RunDepth, std::size_t pos = 12; k::Plane p[4];
+         for (int q = 0; q < 4; ++q) {
+           const int w = I(in[3 * q]), h = I(in[3 * q + 1]), c = I(in[3 * q + 2]);
+           p[q] = MakePlane(in, pos, w, h, c);
+           if (w > 0 && h > 0 && c > 0) pos += static_cast<std::size_t>(w) * h * c;
+         }
+         const k::DepthResult r = k::DepthCombine(p[0], p[1], p[2], p[3]);
          std::vector<double> o = WithSize(r.color); o.insert(o.end(), r.depth.d.begin(), r.depth.d.end()); return o;)
 // in = relative x, relative y, width, height; out = pixel x, pixel y
 FAM19_RUN(RunRel, const k::PixelPos p = k::RelativeToPixel(in[0], in[1], I(in[2]), I(in[3])); return {p.x, p.y};)

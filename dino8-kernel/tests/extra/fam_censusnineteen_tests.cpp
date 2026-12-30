@@ -40,6 +40,8 @@ D8_EXTRA_TEST(FamCensusNineteenColorKey) {
   fam_censusnineteen::RunColorKey("D8-BLENDER-CMPNODE-0014", "c2", fam_censusnineteen::k_cmp0014_c2);
   // clause: D8-BLENDER-CMPNODE-0014 c3
   fam_censusnineteen::RunColorKey("D8-BLENDER-CMPNODE-0014", "c3", fam_censusnineteen::k_cmp0014_c3);
+  // clause: D8-BLENDER-CMPNODE-0014 c5
+  fam_censusnineteen::RunColorKey("D8-BLENDER-CMPNODE-0014", "c5", fam_censusnineteen::k_cmp0014_c5);
   // clause: D8-BLENDER-CMPNODE-0014 c4
   fam_censusnineteen::RunColorKey("D8-BLENDER-CMPNODE-0014", "c4", fam_censusnineteen::k_cmp0014_c4);
 }
@@ -123,6 +125,8 @@ D8_EXTRA_TEST(FamCensusNineteenLevels) {
   fam_censusnineteen::RunLevels("D8-BLENDER-CMPNODE-0054", "c2", fam_censusnineteen::k_cmp0054_c2);
   // clause: D8-BLENDER-CMPNODE-0054 c3
   fam_censusnineteen::RunLevels("D8-BLENDER-CMPNODE-0054", "c3", fam_censusnineteen::k_cmp0054_c3);
+  // clause: D8-BLENDER-CMPNODE-0054 c4
+  fam_censusnineteen::RunLevels("D8-BLENDER-CMPNODE-0054", "c4", fam_censusnineteen::k_cmp0054_c4);
 }
 
 D8_EXTRA_TEST(FamCensusNineteenNormalNode) {
