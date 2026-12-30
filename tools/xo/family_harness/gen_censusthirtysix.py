@@ -193,6 +193,7 @@ dupper.d("$(upper,$(getvar,WORD))", "AB,CD")
 dupper.d("$(upper)", "$?", False)
 dupper.d("$(upper,a,b)", "$?", False)
 dupper.d("pre-$(upper,x)-post", "pre-X-post")
+dupper.d("$(upper,a)" * 70, "A" * 70)
 
 for a, b in [("a", "a"), ("a", "A"), ("abc", "abc"), ("abc", "abd"), ("abc", "ab"), ("1", "1"), ("1", "1.0"), ("", ""), ("a", ""), ("", "a"), ("a", " a"),
              ("a b", "a b"), ("xyz", "xyz ")]:

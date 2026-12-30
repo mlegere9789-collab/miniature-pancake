@@ -589,6 +589,7 @@ inline const Step k_diesel_upper_steps[] = {
     {'d', "$(upper)", "$\?", 0.0, 1e-09, 0},
     {'d', "$(upper,a,b)", "$\?", 0.0, 1e-09, 0},
     {'d', "pre-$(upper,x)-post", "pre-X-post", 0.0, 1e-09, 1},
+    {'d', "$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)$(upper,a)", "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", 0.0, 1e-09, 1},
 };
 inline const Group k_diesel_upper = {"diesel_upper", k_diesel_upper_steps, sizeof k_diesel_upper_steps / sizeof k_diesel_upper_steps[0]};
 
