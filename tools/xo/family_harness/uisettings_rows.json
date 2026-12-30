@@ -204,7 +204,7 @@
   "key": "toggle",
   "op": "Toggle",
   "funcs": "Toggle",
-  "test": "extra::FamUisettingsmodelToggle",
+  "test": "extra::FamUisettingsmodelToggleBoolean",
   "statement": "In the kernel's own user-interface settings model (uisettings): toggling a declared boolean property flips it and marks it as set; an undeclared name or a property of another type are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it",
   "split_id": "D8-BLENDER-SPLITB-9806",
   "rest": "context path lookup and the report line",

@@ -113,7 +113,7 @@ def main():
             data.append("    {%s, %d, %s,\n     %s}," % (cpp_str(lab), g, cpp_str("\n".join(lines)), cpp_str("\n".join(exp))))
             count[g] += 1
         data.append("};\n")
-        tname = "FamUisettingsmodel" + fn
+        tname = "FamUisettingsmodel" + ("ToggleBoolean" if fn == "Toggle" else fn)
         tests.append("D8_EXTRA_TEST(%s) {" % tname)
         tests.append("  const std::vector<fam_uisettingsmodel::Case>& cases = fam_uisettingsmodel::%s;" % var)
         for g in (1, 2, 3, 4):

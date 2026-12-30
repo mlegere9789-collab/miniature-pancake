@@ -64,7 +64,7 @@ D8_EXTRA_TEST(FamUisettingsmodelSetEnum) {
   fam_uisettingsmodel::CheckGroup("D8-BLENDER-CENSUS-0137", cases, 4, "undo and redo restore and reapply the state exactly, with th");
 }
 
-D8_EXTRA_TEST(FamUisettingsmodelToggle) {
+D8_EXTRA_TEST(FamUisettingsmodelToggleBoolean) {
   const std::vector<fam_uisettingsmodel::Case>& cases = fam_uisettingsmodel::k0143_Toggle;
   // clause: D8-BLENDER-CENSUS-0143 c1
   fam_uisettingsmodel::CheckGroup("D8-BLENDER-CENSUS-0143", cases, 1, "every main case of the table gives exactly the transcript of");
