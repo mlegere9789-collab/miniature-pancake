@@ -26,6 +26,7 @@ void RegisterSq21FlowNodes();
 void RegisterSq24FlowNodes();
 void RegisterSq26FlowNodes();
 void RegisterSq26FlowNodes2();
+void RegisterGhGeomFlowNodes();
 
 namespace {
 
@@ -86,6 +87,7 @@ void RegisterBuiltinNodes() {
   RegisterBlenderNodes2();
   RegisterBlenderNodes3();
   RegisterIntersectNodes();
+  RegisterGhGeomFlowNodes();
   RegisterSq6Nodes();
   RegisterSq11FlowNodes();
   RegisterSq13FlowNodes();
