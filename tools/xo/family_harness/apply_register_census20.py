@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Apply nodeeditor_census20_rows.json (made by gen_nodeeditor_census20.py) to the Register: narrowed statement, acceptance (real registered test id, corpus,
-tolerance object) and one 'P2 census20' notes line, plus one open remainder row D8-BLENDER-SPLITB-81nn per narrowed row (series 8101+).
+tolerance object) and one 'P2 census20' notes line, plus one open remainder row D8-BLENDER-SPLITB-82nn per narrowed row (series 8101+).
 Only the listed rows are touched; every other line stays byte for byte. Then run parity/tools/normalize_register.py and validate_register.py --strict."""
 import glob
 import json
@@ -9,7 +9,7 @@ import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 rows_list = json.load(open(os.path.join(ROOT, "tools", "xo", "family_harness", "nodeeditor_census20_rows.json"), encoding="utf-8"))
-SPLIT_BASE = 8101
+SPLIT_BASE = 8201
 for i, r in enumerate(sorted(rows_list, key=lambda r: r["id"])):
     r["split_id"] = "D8-BLENDER-SPLITB-%d" % (SPLIT_BASE + i)
 rows = {r["id"]: r for r in rows_list}
