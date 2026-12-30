@@ -1127,14 +1127,13 @@ std::vector<ContourPoint> ContourCurvePoints(const NurbsCurve& curve, const ON_P
   if (!(spacing > 0.0) || !Finite(spacing) || !(tolerance > 0.0) || !Finite(tolerance)) Bad("ContourCurvePoints", "spacing and tolerance must be positive and finite");
   std::vector<ContourPoint> out;
   Vector3d n = base_plane.zaxis;
-  if (!n.Unitize()) return out;
-  double lo = 1e300, hi = -1e300;
+  if (!n.Unitize() || curve.ControlPointCount() == 0) return {};
+  double lo = std::numeric_limits<double>::infinity(), hi = -std::numeric_limits<double>::infinity();
   for (int i = 0; i < curve.ControlPointCount(); ++i) {
     const double h = (curve.ControlPointAt(i) - base_plane.origin) * n;
     lo = std::min(lo, h);
     hi = std::max(hi, h);
   }
-  if (!(hi >= lo)) return out;
   IntersectOptions opt;
   opt.tolerance = tolerance;
   const long first = static_cast<long>(std::ceil(lo / spacing - 1e-9)), last = static_cast<long>(std::floor(hi / spacing + 1e-9));

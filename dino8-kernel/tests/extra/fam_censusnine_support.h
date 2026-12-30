@@ -288,7 +288,9 @@ inline void Check_contour(const char* row, const std::vector<Case>& cases, const
     if (std::string(c.clause) != group) continue;
     ++n;
     gk::NurbsCurve curve;
-    if (c.in[0] == 0.0) {
+    if (c.in[0] == 3.0) {
+      // a curve with no control points
+    } else if (c.in[0] == 0.0) {
       curve = gk::NurbsCurve::FromControlPoints({gk::Point3d(c.in[1], c.in[2], c.in[3]), gk::Point3d(c.in[4], c.in[5], c.in[6])}, 1);
     } else {
       const ON_Plane xz(ON_3dPoint(c.in[1], c.in[2], c.in[3]), ON_3dVector(1, 0, 0), ON_3dVector(0, 0, 1));

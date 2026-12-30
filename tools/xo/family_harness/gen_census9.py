@@ -483,57 +483,11 @@ def arc_cases():
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------
-# curves of the tangent and foot rows: kind 0 circle, kind 1 ellipse (centre, semi axes, turn in degrees), kind 2 straight segment
+# curves of the foot row: kind 0 circle, kind 1 ellipse (centre, semi axes, turn in degrees), kind 2 straight segment
 # ---------------------------------------------------------------------------------------------------------------------------------
 def ell_point(c, a, b, rot, t):
     z = complex(c[0], c[1]) + cmath.exp(1j * math.radians(rot)) * complex(a * math.cos(t), b * math.sin(t))
     return z.real, z.imag
-
-
-def tangent_cases():
-    out = []
-
-    def good(label, clause, kind, c, a, b, rot, p, normal=(0.0, 0.0, 1.0), tol=1e-7):
-        if kind == 0:
-            b = a
-            rot = 0.0
-        # polar line: in the frame of the ellipse, the touch parameters t satisfy (x0/a) cos t + (y0/b) sin t = 1
-        z = (complex(*p) - complex(*c)) / cmath.exp(1j * math.radians(rot))
-        u, v = z.real / a, z.imag / b
-        rho = math.hypot(u, v)
-        assert rho > 1.0 + 1e-3
-        base = math.atan2(v, u)
-        da = math.acos(1.0 / rho)
-        want = []
-        for t in (base + da, base - da):
-            q = ell_point(c, a, b, rot, t)
-            # tangent property: (q - p) is parallel to the curve tangent at q (cross product of the two is zero)
-            tang = cmath.exp(1j * math.radians(rot)) * complex(-a * math.sin(t), b * math.cos(t))
-            dq = complex(*q) - complex(*p)
-            assert abs((dq.conjugate() * tang).imag) < 1e-9 * abs(dq) * abs(tang)
-            want += [q[0], q[1], abs(dq)]
-        out.append(case(label, clause, [kind, c[0], c[1], a, b, rot, p[0], p[1], normal[0], normal[1], normal[2]], want, count=2, tol=tol))
-
-    def none(label, clause, kind, c, a, b, rot, p, normal=(0.0, 0.0, 1.0)):
-        out.append(case(label, clause, [kind, c[0], c[1], a, b, rot, p[0], p[1], normal[0], normal[1], normal[2]], [], count=0))
-
-    good("circle of radius 2 at the origin from (5,0)", "c1", 0, (0.0, 0.0), 2.0, 2.0, 0.0, (5.0, 0.0))
-    good("circle of radius 2 about (1,-1) from (6,3)", "c1", 0, (1.0, -1.0), 2.0, 2.0, 0.0, (6.0, 3.0))
-    good("circle of radius 3 from a point 1 percent outside", "c1", 0, (0.0, 0.0), 3.0, 3.0, 0.0, (3.03, 0.0), tol=1e-6)
-    good("circle from a point far away", "c1", 0, (0.0, 0.0), 1.0, 1.0, 0.0, (-50.0, 20.0))
-    good("ellipse 4 by 2 from (8,0)", "c2", 1, (0.0, 0.0), 4.0, 2.0, 0.0, (8.0, 0.0))
-    good("ellipse 4 by 2 from (0,5)", "c2", 1, (0.0, 0.0), 4.0, 2.0, 0.0, (0.0, 5.0))
-    good("ellipse 4 by 2 turned 30 degrees about (1,2) from (6,5)", "c2", 1, (1.0, 2.0), 4.0, 2.0, 30.0, (6.0, 5.0))
-    good("ellipse 3 by 5 turned -70 degrees from (-4,-6)", "c2", 1, (0.5, 0.5), 3.0, 5.0, -70.0, (-4.0, -6.0))
-    good("a normal pointing down gives the same lines", "c3", 0, (0.0, 0.0), 2.0, 2.0, 0.0, (5.0, 0.0), normal=(0.0, 0.0, -1.0))
-    good("a normal of length 7 gives the same lines", "c3", 0, (0.0, 0.0), 2.0, 2.0, 0.0, (5.0, 0.0), normal=(0.0, 0.0, 7.0))
-    none("a point inside the circle", "c4", 0, (0.0, 0.0), 2.0, 2.0, 0.0, (1.0, 0.0))
-    none("the centre of the circle", "c4", 0, (0.0, 0.0), 2.0, 2.0, 0.0, (0.0, 0.0))
-    none("a point on the circle", "c4", 0, (0.0, 0.0), 2.0, 2.0, 0.0, (2.0, 0.0))
-    none("a point inside the ellipse", "c4", 1, (0.0, 0.0), 4.0, 2.0, 30.0, (1.0, 0.5))
-    none("a point on the ellipse", "c4", 1, (0.0, 0.0), 4.0, 2.0, 0.0, (4.0, 0.0))
-    none("a zero normal gives no lines", "c4", 0, (0.0, 0.0), 2.0, 2.0, 0.0, (5.0, 0.0), normal=(0.0, 0.0, 0.0))
-    return out
 
 
 def foot_cases():
@@ -656,6 +610,8 @@ def contour_cases():
     line("a line below the base plane gives negative offsets", "c1", (0.0, 0.0, -5.0), (5.0, 0.0, -1.0), (0.0, 0.0, 0.0), up, 2.0, [(-4.0, -4.0), (-2.0, -2.0)])
     line("a line parallel to the planes and off them gives nothing", "c1", (0.0, 0.0, 1.0), (5.0, 0.0, 1.0), (0.0, 0.0, 0.0), up, 2.0, [])
     line("spacing 0.5 over a short line", "c2", (0.0, 0.0, 0.0), (1.0, 2.0, 1.0), (0.0, 0.0, 0.0), up, 0.5, [(0.5 * k, 0.5 * k) for k in range(0, 3)])
+    line("spacing 0.5 over a line that runs below the base plane", "c2", (0.0, 0.0, -2.0), (1.0, 2.0, 1.0), (0.0, 0.0, 0.0), up, 0.5, [(0.5 * k, 0.5 * k) for k in range(-4, 3)])
+    out.append(case("a curve without control points gives no points", "c4", [3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2.0, 1e-9], [], count=0))
     # circle of radius 5 about (1, 2, 0.5) in the xz plane (parameter runs from the x direction towards z): two points on every level that cuts it;
     # above the centre the right-hand point comes first, below it the left-hand one
     cx, cy, cz, r = 1.0, 2.0, 0.5, 5.0
@@ -678,6 +634,8 @@ def contour_cases():
     # a line of 100001 planes is the most that is accepted (last - first = 100000); 100002 planes are refused
     out.append(case("a line crossing 100001 planes at spacing 1 is accepted", "c4", [0, 0, 0, 0, 1, 0, 100000, 0, 0, 0, 0, 0, 1, 1.0, 1e-9], [], count=100001))
     out.append(case("a line needing 100002 planes at spacing 1 is refused", "c4", [0, 0, 0, 0, 1, 0, 100001, 0, 0, 0, 0, 0, 1, 1.0, 1e-9], refuse=True))
+    out.append(case("a line from -50000 to 50000 at spacing 1 (100001 planes) is accepted", "c4", [0, 0, 0, -50000, 1, 0, 50000, 0, 0, 0, 0, 0, 1, 1.0, 1e-9], [], count=100001))
+    out.append(case("a line from -50001 to 50001 at spacing 1 (100003 planes) is refused", "c4", [0, 0, 0, -50001, 1, 0, 50001, 0, 0, 0, 0, 0, 1, 1.0, 1e-9], refuse=True))
     for label, sp, tl in (("spacing 0", 0.0, 1e-9), ("spacing negative", -1.0, 1e-9), ("spacing not a number", NAN, 1e-9), ("spacing infinite", INF, 1e-9), ("tolerance 0", 2.0, 0.0), ("tolerance negative", 2.0, -1e-9), ("tolerance not a number", 2.0, NAN), ("tolerance infinite", 2.0, INF), ("spacing so small that it needs over 100000 planes", 1e-6, 1e-9)):
         out.append(case(label, "c4", [0] + list(a) + list(b) + [0, 0, 0, 0, 0, 1, sp, tl], refuse=True))
     out.append(case("a plane with a zero normal gives no points", "c4", [0] + list(a) + list(b) + [0, 0, 0, 0, 0, 0, 2.0, 1e-9], [], count=0))
@@ -759,12 +717,12 @@ ROWS_DEF = [
          rest="trimming or extending real curves and joining the pieces into one curve object, chamfer between curves that are not straight, the live preview and picking the legs on screen",
          ),
     dict(id="D8-RHINO-CENSUS-0480", split="D8-RHINO-SPLITB-5910", test="extra::FamCensusNineContourSpacing", op="contour", fn="ContourCurvePoints", cases=contour_cases,
-         statement="The kernel gives the points where evenly spaced parallel planes cut a curve (kernel ContourCurvePoints): the planes are the base plane moved along its unit normal by whole multiples of the spacing (offsets are signed multiples along that normal, so a downward normal gives negative offsets for planes above); the points come back in order of offset, then curve parameter, and each carries its curve parameter (for a straight line the fraction of the way along it), every plane that meets the curve (including one through an end point) gives its points, and they come back with their offset; a spacing or tolerance that is zero, negative or not finite and a spacing so small that more than 100000 planes would be needed are refused with an exception, a zero normal gives no points.",
+         statement="The kernel gives the points where evenly spaced parallel planes cut a curve (kernel ContourCurvePoints): the planes are the base plane moved along its unit normal by whole multiples of the spacing (offsets are signed multiples along that normal, so a downward normal gives negative offsets for planes above); the points come back in order of offset, then curve parameter, and each carries its curve parameter (for a straight line the fraction of the way along it), every plane that meets the curve (including one through an end point) gives its points, and they come back with their offset; a spacing or tolerance that is zero, negative or not finite and a spacing so small that more than 100000 planes would be needed are refused with an exception, a zero normal and a curve without control points give no points.",
          oracle="plane and straight-line / circle closed forms",
          clauses=[("c1", "straight lines cut by spacing-2 planes (rising, ending on a plane, offset base plane, long and downward normals, large spacing, below the base, parallel to the planes) give the closed-form points and offsets"),
                   ("c2", "a spacing of 0.5 over a short line gives the closed-form points"),
                   ("c3", "a circle cut by spacing-2 planes gives two points per level in the closed form and in parameter order (right-hand point first above the centre, left-hand first below it), with the base plane at the origin and at height 0.75"),
-                  ("c4", "a line crossing exactly 100001 planes is accepted and one crossing 100002 is refused with an exception; a spacing or tolerance of 0, negative, NaN or infinite and a spacing of 1e-6 over this extent throw; a zero plane normal gives no points")],
+                  ("c4", "a line crossing exactly 100001 planes (from 0 to 100000, or from -50000 to 50000) is accepted and ones crossing 100002 and 100003 planes are refused with an exception; a spacing or tolerance of 0, negative, NaN or infinite and a spacing of 1e-6 over this extent throw; a zero plane normal gives no points")],
          rest="the choice of the spacing from a count of contours, the direction of the cutting planes from a picked line, contours of surfaces, solids and meshes (the object-based command), the live preview and grouping the points into curves",
          ),
 ]

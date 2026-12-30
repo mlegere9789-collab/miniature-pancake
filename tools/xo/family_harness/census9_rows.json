@@ -270,8 +270,8 @@
   "test": "extra::FamCensusNineContourSpacing",
   "program": "rhino",
   "op": "ContourCurvePoints",
-  "statement": "The kernel gives the points where evenly spaced parallel planes cut a curve (kernel ContourCurvePoints): the planes are the base plane moved along its unit normal by whole multiples of the spacing (offsets are signed multiples along that normal, so a downward normal gives negative offsets for planes above); the points come back in order of offset, then curve parameter, and each carries its curve parameter (for a straight line the fraction of the way along it), every plane that meets the curve (including one through an end point) gives its points, and they come back with their offset; a spacing or tolerance that is zero, negative or not finite and a spacing so small that more than 100000 planes would be needed are refused with an exception, a zero normal gives no points.",
-  "corpus": "fam_censusnine_tests.cpp with data/fam_censusnine_data.h (gen_census9.py): 23 cases in 4 clause groups (c1 8, c2 1, c3 2, c4 12) against plane and straight-line / circle closed forms",
+  "statement": "The kernel gives the points where evenly spaced parallel planes cut a curve (kernel ContourCurvePoints): the planes are the base plane moved along its unit normal by whole multiples of the spacing (offsets are signed multiples along that normal, so a downward normal gives negative offsets for planes above); the points come back in order of offset, then curve parameter, and each carries its curve parameter (for a straight line the fraction of the way along it), every plane that meets the curve (including one through an end point) gives its points, and they come back with their offset; a spacing or tolerance that is zero, negative or not finite and a spacing so small that more than 100000 planes would be needed are refused with an exception, a zero normal and a curve without control points give no points.",
+  "corpus": "fam_censusnine_tests.cpp with data/fam_censusnine_data.h (gen_census9.py): 27 cases in 4 clause groups (c1 8, c2 2, c3 2, c4 15) against plane and straight-line / circle closed forms",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "numbers within the tolerance column of each case (1e-12 to 1e-6 absolute, stated per case); refusals and counts equal exactly"
@@ -291,7 +291,7 @@
    },
    {
     "id": "c4",
-    "text": "a line crossing exactly 100001 planes is accepted and one crossing 100002 is refused with an exception; a spacing or tolerance of 0, negative, NaN or infinite and a spacing of 1e-6 over this extent throw; a zero plane normal gives no points"
+    "text": "a line crossing exactly 100001 planes (from 0 to 100000, or from -50000 to 50000) is accepted and ones crossing 100002 and 100003 planes are refused with an exception; a spacing or tolerance of 0, negative, NaN or infinite and a spacing of 1e-6 over this extent throw; a zero plane normal gives no points"
    }
   ],
   "rest": "the choice of the spacing from a count of contours, the direction of the cutting planes from a picked line, contours of surfaces, solids and meshes (the object-based command), the live preview and grouping the points into curves",
