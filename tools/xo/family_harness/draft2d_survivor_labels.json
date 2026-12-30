@@ -1,22 +1,25 @@
 {
  "draft2d_cpp": [
+  "all 1071 candidate mutants of the file were tried (--max-per-line 99); the earlier 981 of 1071 came from the cap of 9 per line, not from a selection of mutants worth running",
   "equivalent, line 57 (open polyline size check 2 to 1): a one-vertex polyline has zero total length, which the next check refuses with the same exception",
-  "equivalent, line 73 (loop bound i + 2 to <=): t never exceeds the total length, so the loop never reaches the last segment's end",
+  "equivalent, line 73 (loop bound i + 2 to <= and i + 1 <; two mutants): the loop would only run onto the last segment's end when t exceeds the total length, and t never does (divide uses k < n parts, measure stops 1e-9 short of the end)",
+  "outside the claim, line 73 (t >= cum[i + 1]): for a point exactly on a vertex the mutant takes the next segment at fraction 0, which is the same vertex written as p[j] instead of p[i] + 1 * (p[j] - p[i]); the two differ only in the last bit (about 1e-16), far below the 1e-9 the rows pin, and the cases with a division on a vertex are in the table",
   "equivalent, line 79 (a.x <= b.x): that branch is taken only when the x values differ by more than 1e-9, so a.x == b.x cannot occur",
-  "outside the claim, lines 79 and 86 (>= against > at exactly 1e-9 between two computed coordinates) and line 80 (a.y <= b.y, which only changes the order of coincident points that the next step removes): an exact 1e-9 difference of computed values cannot be built from table inputs; the ordering and de-duplication thresholds are pinned only away from the boundary",
+  "outside the claim, lines 79 and 86 (>= against > at exactly 1e-9 between two computed coordinates) and line 80 (a.y <= b.y): the statement of D8-AUTOCAD-SPLIT-0016 does not claim the exact edge of 1e-9 when sorting and listing computed points (it is in the remainder row D8-AUTOCAD-SPLITB-6908), because an exact 1e-9 difference of two computed coordinates depends on the last bits of the computation, which change with fused multiply-add on some CI platforms; line 80 only reorders points that agree within the tolerance and are listed once, and with at most 8 points std::sort uses its bounds-checked insertion sort, so the non-strict comparison cannot read out of range",
   "equivalent, line 115 (fmod by -360): the result of fmod has the sign of the dividend whatever the sign of the divisor",
   "equivalent, line 116 (v <= 0): for v == 0 the code adds 360 and the next line folds 360 back to 0",
   "equivalent, lines 135 and 156 (step >= 0): a step of 0 gives an infinite length / step, which the next check refuses with the same exception",
-  "outside the claim, lines 170, 171 and 186 (>= against > on |r - ri| at exactly 1e-9): an exact boundary of a computed difference cannot be built from table inputs; both sides at 5e-10 and 2e-9 are pinned elsewhere, and the coincident-circle skip for r == ri is pinned by cases",
   "equivalent, line 191 (break for continue): the first contact distance is the larger one, so when it is too far the second is too",
   "equivalent, line 211 (included_deg >= 0): an included angle of 0 is refused by the check above",
-  "outside the claim, line 217 (r >= kShort) and 309, 355 (>= against > at the boundary of a computed length or angle): the computed value never equals the constant exactly; both sides are pinned away from it",
+  "equivalent, line 217 (r >= kShort): the same r, from the same operands, is tested by the same check in ArcFromStartCentreAngle, which this function calls next and which throws the same exception before anything is returned; the start exactly 1e-12 from the centre with chord 1e-12 is in the table and pins the refusal end to end",
   "equivalent, line 218 (chord >= 0): a chord of 0 gives an included angle of 0, refused by the angle check with the same exception",
   "equivalent, line 230 (signed_radius >= 0): a radius of 0 gives h = 0, so the side factor multiplies zero",
   "equivalent, line 244 (h >= 0): h == 0 is refused two lines earlier",
   "equivalent, lines 266 (two mutants) and 268: sx and sy are +1 or -1, so tan * sx / sy equals tan * sx * sy, and % -4 equals % 4 in C++",
   "equivalent, line 427 (step = 1): the step is used only for k >= 1, and a count of 1 has only k = 0; for count > 1 it is assigned before use",
-  "equivalent, line 430 (<= against <): |fill - 360| is a multiple of 2^-44 for fill near 360 while 1e-9 is not (1e-9 / 2^-44 is not an integer), so the two can never be equal"
+  "equivalent, line 430 (<= against <): |fill - 360| is a multiple of 2^-44 for fill near 360 while 1e-9 is not (1e-9 / 2^-44 is not an integer), so the two can never be equal",
+  "equivalent, line 187 (side <= 2): side runs through -1 and 1 and the next value 3 stops the loop under either bound",
+  "outside the claim, line 355 (>= against > on the computed turn at pi - 1e-9): the turn is an arc tangent, whose last bit differs between C libraries, so a corner exactly on the edge cannot be pinned on all CI platforms; the statement of D8-AUTOCAD-SPLIT-6805 does not claim that exact edge and the remainder row D8-AUTOCAD-SPLITB-6911 keeps it; the straight-vertex edge at exactly 1e-9 and the refusal of a spike are pinned"
  ],
  "draft2d_sq16": [
   "equivalent, lines 25 and 26 (decimals <= 0, < 1, >= 8, > 7): each sets the same value (0 or 8) when decimals equals the boundary",

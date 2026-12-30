@@ -28,7 +28,8 @@
   ],
   "src": [
    "dino8-kernel/src/cad2d_draft2d.cpp"
-  ]
+  ],
+  "split_id": "D8-AUTOCAD-SPLITB-6907"
  },
  {
   "id": "D8-AUTOCAD-SPLIT-0016",
@@ -59,7 +60,8 @@
   ],
   "src": [
    "dino8-kernel/src/cad2d_draft2d.cpp"
-  ]
+  ],
+  "split_id": "D8-AUTOCAD-SPLITB-6908"
  },
  {
   "id": "D8-AUTOCAD-SPLIT-0006",
@@ -90,7 +92,8 @@
   ],
   "src": [
    "dino8-kernel/src/cad2d_draft2d.cpp"
-  ]
+  ],
+  "split_id": "D8-AUTOCAD-SPLITB-6905"
  },
  {
   "id": "D8-AUTOCAD-SPLIT-0008",
@@ -121,7 +124,8 @@
   ],
   "src": [
    "dino8-kernel/src/cad2d_draft2d.cpp"
-  ]
+  ],
+  "split_id": "D8-AUTOCAD-SPLITB-6906"
  },
  {
   "id": "D8-AUTOCAD-SPLIT-0040",
@@ -152,7 +156,8 @@
   ],
   "src": [
    "dino8-kernel/src/cad2d_draft2d.cpp"
-  ]
+  ],
+  "split_id": "D8-AUTOCAD-SPLITB-6909"
  },
  {
   "id": "D8-AUTOCAD-SPLIT-6805",
@@ -183,7 +188,8 @@
   ],
   "src": [
    "dino8-kernel/src/cad2d_draft2d.cpp"
-  ]
+  ],
+  "split_id": "D8-AUTOCAD-SPLITB-6911"
  },
  {
   "id": "D8-AUTOCAD-SPLIT-6806",
@@ -214,7 +220,8 @@
   ],
   "src": [
    "dino8-kernel/src/cad2d_draft2d.cpp"
-  ]
+  ],
+  "split_id": "D8-AUTOCAD-SPLITB-6912"
  },
  {
   "id": "D8-AUTOCAD-SPLIT-7701",
@@ -245,7 +252,8 @@
   ],
   "src": [
    "dino8-kernel/src/cad2d_draft2d.cpp"
-  ]
+  ],
+  "split_id": "D8-AUTOCAD-SPLITB-6913"
  },
  {
   "id": "D8-AUTOCAD-SPLIT-6403",
@@ -276,7 +284,8 @@
   ],
   "src": [
    "dino8-kernel/src/cad2d_draft2d.cpp"
-  ]
+  ],
+  "split_id": "D8-AUTOCAD-SPLITB-6910"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-1016",
@@ -303,7 +312,8 @@
   ],
   "src": [
    "dino8-kernel/include/dino8/kernel/cad2d_sq16_dim.h"
-  ]
+  ],
+  "split_id": "D8-AUTOCAD-SPLITB-6902"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-1021",
@@ -326,7 +336,8 @@
   ],
   "src": [
    "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h"
-  ]
+  ],
+  "split_id": "D8-AUTOCAD-SPLITB-6903"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-1022",
@@ -353,7 +364,8 @@
   ],
   "src": [
    "dino8-kernel/include/dino8/kernel/cad2d_sq19_dim.h"
-  ]
+  ],
+  "split_id": "D8-AUTOCAD-SPLITB-6904"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0306",
@@ -376,6 +388,7 @@
   ],
   "src": [
    "dino8-kernel/include/dino8/kernel/cad2d_sq16_dim.h"
-  ]
+  ],
+  "split_id": "D8-AUTOCAD-SPLITB-6901"
  }
 ]

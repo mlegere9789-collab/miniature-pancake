@@ -78,11 +78,11 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "tangent circles to two circles match the oracle, the touching tolerance of 1e-9 acting on both sides"
+     "text": "tangent circles to two circles match the oracle, the touching tolerance of 1e-9 acting on both sides, including |r - ri| exactly 1e-9 for either circle"
     },
     {
      "id": "c2",
-     "text": "tangent circles to a line and a circle match the oracle, the touching tolerance of 1e-9 acting on both sides"
+     "text": "tangent circles to a line and a circle match the oracle, the touching tolerance of 1e-9 acting on both sides, including |r - rc| exactly 1e-9"
     },
     {
      "id": "c3",
