@@ -207,7 +207,7 @@ def probes(s):
                    ("trailing blank", "1 "), ("double minus", "--1"), ("not a number word", "nan"), ("infinity word", "inf"), ("decimal comma", "1,5"),
                    ("sixteen fraction digits", "%s.%s" % (str(int(mid)), "0" * 16)), ("sixteen integer digits", "0" * (16 - len(str(int(mid)))) + str(int(mid)))]
         else:
-            acc = [("zero", "0"), ("ninety", "90"), ("a full turn", "360"), ("a full turn and a bit", "450.5"), ("two turns", "720"), ("minus ninety", "-90"), ("minus a full turn", "-360"),
+            acc = [("zero", "0"), ("one half", "0.5"), ("just below one", "0.999999"), ("ninety", "90"), ("a full turn", "360"), ("a full turn and a bit", "450.5"), ("two turns", "720"), ("minus ninety", "-90"), ("minus a full turn", "-360"),
                    ("minus a quarter and a bit", "-0.25"), ("just below a full turn", "359.9999999994"), ("rounds up to a full turn, so to zero", "359.9999999996"), ("digits beyond nine places are rounded", "1.2345678906"), ("lowest", "-1000000"), ("highest", "1000000"),
                    ("minus zero", "-0"), ("tiny negative", "-0.000000000000001"), ("tiny positive", "0.000000000000001"), ("middle", midt), ("default", de)]
             rej = [("below lowest", "-1000000.5"), ("above highest", "1000001"), ("empty", ""), ("word", "abc"), ("exponent", "1e3"), ("plus sign", "+5"), ("no integer digits", ".5"),

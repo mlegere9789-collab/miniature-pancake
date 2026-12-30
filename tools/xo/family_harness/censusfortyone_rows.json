@@ -1781,7 +1781,7 @@
    },
    {
     "id": "c2",
-    "text": "18 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    "text": "20 accepted spellings give the canonical value, change only this setting and show in the saved text"
    },
    {
     "id": "c3",
@@ -1800,8 +1800,8 @@
     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
    }
   ],
-  "cases": 47,
-  "corpus": "tables of 47 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "cases": 49,
+  "corpus": "tables of 49 cases in tools/xo/family_harness/gen_censusfortyone.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "texts and messages compared byte for byte; the rounding helper within ABS 1e-12"
