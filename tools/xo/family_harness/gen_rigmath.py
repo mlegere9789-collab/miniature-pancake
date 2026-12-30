@@ -995,7 +995,7 @@ CHN = CH((0.5, 0, 0), qa([0, 1, 0], 0.4), (1, 1, 1)) + CH((0, 0.3, 0), qa([1, 0,
 RBD = [0, 0, 0, 0, -2, 0, 0.3, -1,   0, -2, 0, 1, -3, 1, 0.5, 0]
 CHD = CH((0.1, 0.2, 0.3), qa([0, 0, 1], 0.7), (1, 1, 1)) + CH((0, 0, 0.5), qa([1, 0, 0], 0.2), (1.5, 1, 1))
 r = row("D8-BLENDER-POSE-0051", "ApplyVisualTransform", 15,
-        "Chain evaluation and applying a visual transform: a bone's rest matrix has the bone frame (see D8-BLENDER-ARMATURE-0005) as rotation and the head as translation, its local pose matrix is translation * rotation * scale from its channels, and the pose matrix is parent pose matrix * inverse(parent rest) * rest * local (no parent: rest * local); applying a desired pose matrix returns the location, normalised w-not-negative quaternion and scale channels whose pose matrix is the desired one given the parent's channels; parents must come before children and the index must exist; a desired matrix whose axes are of length under 1e-12, not perpendicular within 1e-6 (as cosines), that mirrors, or that is not finite is refused",
+        "Chain evaluation and applying a visual transform: a bone's rest matrix has the bone frame (see D8-BLENDER-ARMATURE-0005) as rotation and the head as translation, its local pose matrix is translation * rotation * scale from its channels, and the pose matrix is parent pose matrix * inverse(parent rest) * rest * local (no parent: rest * local); applying a desired pose matrix returns the location, normalised w-not-negative quaternion (for a half turn about the x, y or z axis, the unit vector of that axis) and scale channels whose pose matrix is the desired one given the parent's channels; parents must come before children and the index must exist; a desired matrix whose axes are of length under 1e-12, not perpendicular within 1e-6 (as cosines), that mirrors, or that is not finite is refused",
         "constraints and driven channels that make the visual transform differ from the channels, euler and axis-angle rotation modes, locked channels and the undo behaviour of the reference application",
         "ApplyVisualTransform, PoseMatrix, ChainBase, CheckChain, RestMatrix, LocalMatrix, InvertAffine, Mul4, BoneFrame, CanonicalQuat")
 for idx in (0, 1, 2):
@@ -1053,6 +1053,28 @@ visual(1, RB, _pz, CH((0, 0, 0), qa([1, 2, 3], 0.9), (1, 1, 1)), "zero scale on 
 _zq = CHN[0:10] + CH((0, 0, 0), [0, 0, 0, 0]) + CHN[20:30]
 visual(1, RB, _zq, CH((0.3, 0.1, -0.4), qa([1, 2, 3], 0.8), (1.5, 0.5, 2)), "current channels of the bone itself are not used", group=2)
 visual(0, RB[0:8], REST, CH((0, 0, 0), (1.0, 0.0, 0.0, 0.0), (1e-12, 1, 1)), "scale exactly 1e-12 is not zero", group=2)
+def explicit(label, mat, group, exp=None):
+    """a desired matrix given directly (axes as columns of mat, no translation) on a one-bone rest chain at identity"""
+    wv = [mat[0][0], mat[0][1], mat[0][2], 0.0, mat[1][0], mat[1][1], mat[1][2], 0.0, mat[2][0], mat[2][1], mat[2][2], 0.0, 0.0, 0.0, 0.0, 1.0]
+    if exp is None:
+        r.case(4, label, inp=RB[0:8], aux=REST, prm=[0.0] + wv, refuse=True)
+    else:
+        r.case(group, label, inp=RB[0:8], aux=REST, prm=[0.0] + wv, expect=exp)
+
+
+explicit("cyclic permutation is a third of a turn", [[0, 0, 1], [1, 0, 0], [0, 1, 0]], 2, [0, 0, 0, 0.5, 0.5, 0.5, 0.5, 1, 1, 1])
+explicit("inverse cyclic permutation", [[0, 1, 0], [0, 0, 1], [1, 0, 0]], 2, [0, 0, 0, 0.5, -0.5, -0.5, -0.5, 1, 1, 1])
+explicit("half turn about x", [[1, 0, 0], [0, -1, 0], [0, 0, -1]], 2, [0, 0, 0, 0, 1, 0, 0, 1, 1, 1])
+explicit("half turn about y", [[-1, 0, 0], [0, 1, 0], [0, 0, -1]], 2, [0, 0, 0, 0, 0, 1, 0, 1, 1, 1])
+explicit("half turn about z", [[-1, 0, 0], [0, -1, 0], [0, 0, 1]], 2, [0, 0, 0, 0, 0, 0, 1, 1, 1, 1])
+explicit("swap of x and y mirrors", [[0, 1, 0], [1, 0, 0], [0, 0, 1]], 4)
+explicit("swap of y and z mirrors", [[1, 0, 0], [0, 0, 1], [0, 1, 0]], 4)
+explicit("swap of x and z mirrors", [[0, 0, 1], [0, 1, 0], [1, 0, 0]], 4)
+explicit("all axes reversed mirrors", [[-1, 0, 0], [0, -1, 0], [0, 0, -1]], 4)
+explicit("one axis reversed mirrors", [[1, 0, 0], [0, 1, 0], [0, 0, -1]], 4)
+for _ax, _lab in [([3e-6, 0, 1], "z-dominant half turn tilted toward x"), ([0, 3e-6, 1], "z-dominant half turn tilted toward y"), ([3e-6, 1, 0], "y-dominant half turn tilted toward x"),
+                  ([1, 3e-6, 0], "x-dominant half turn tilted toward y"), ([1, 0, 3e-6], "x-dominant half turn tilted toward z"), ([0, 1, 3e-6], "y-dominant half turn tilted toward z")]:
+    visual(0, RB, CHN, CH((0, 0, 0), qa(_ax, PI - 0.002), (1, 1, 1)), _lab, group=2)
 import random
 _rng = random.Random(5)
 for _k in range(8):
