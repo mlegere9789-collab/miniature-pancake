@@ -5,6 +5,8 @@
 // the host: it keeps the groups the interpreter hands it and gives the next whole number as the entity name.
 #pragma once
 
+#ifdef DINO8_TEST_HAS_APP_DRAFTING
+
 #include "script/Lisp.h"
 #include "dino8/kernel/cad2d_expr.h"
 #include "test_registry.h"
@@ -189,3 +191,5 @@ inline void RunGroup(const std::string& row, const Group& g) {
 }
 
 }  // namespace fam_censusthirtysix
+
+#endif  // DINO8_TEST_HAS_APP_DRAFTING
