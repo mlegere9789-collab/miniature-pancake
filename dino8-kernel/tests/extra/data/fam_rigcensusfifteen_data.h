@@ -330,21 +330,23 @@ inline const std::vector<Case> k_calcroll_extra = {
     {"nearly straight down just above the threshold (4e-12)", "c4", {0.0, 0.0, 0.0, 2e-06, -1.0, 0.0, 0.0, 0.0, 1.0}, {0.0}, false, 1e-09},
     {"nearly straight down just below the threshold (2.5e-13)", "c4", {0.0, 0.0, 0.0, 5e-07, -1.0, 0.0, 0.0, 0.0, 1.0}, {0.0}, false, 1e-09},
     {"along the positive y axis", "c4", {0.0, 0.0, 0.0, 0.0, 3.0, 0.0, 1.0, 0.0, 1.0}, {0.7853981633974483}, false, 1e-12},
-    {"head x not finite", "c4", {std::numeric_limits<double>::quiet_NaN(), 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0}, {}, true, 1e-12},
-    {"head y not finite", "c4", {0.0, std::numeric_limits<double>::quiet_NaN(), 0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0}, {}, true, 1e-12},
+    {"head x not finite", "c4", {std::numeric_limits<double>::infinity(), 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0}, {}, true, 1e-12},
+    {"head y not finite", "c4", {0.0, -std::numeric_limits<double>::infinity(), 0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0}, {}, true, 1e-12},
     {"head z not finite", "c4", {0.0, 0.0, std::numeric_limits<double>::infinity(), 0.0, 1.0, 0.0, 1.0, 0.0, 0.0}, {}, true, 1e-12},
-    {"tail x not finite", "c4", {0.0, 0.0, 0.0, std::numeric_limits<double>::quiet_NaN(), 1.0, 0.0, 1.0, 0.0, 0.0}, {}, true, 1e-12},
+    {"tail x not finite", "c4", {0.0, 0.0, 0.0, -std::numeric_limits<double>::infinity(), 1.0, 0.0, 1.0, 0.0, 0.0}, {}, true, 1e-12},
     {"tail y not finite", "c4", {0.0, 0.0, 0.0, 0.0, std::numeric_limits<double>::infinity(), 0.0, 1.0, 0.0, 0.0}, {}, true, 1e-12},
-    {"tail z not finite", "c4", {0.0, 0.0, 0.0, 0.0, 1.0, std::numeric_limits<double>::quiet_NaN(), 1.0, 0.0, 0.0}, {}, true, 1e-12},
+    {"tail z not finite", "c4", {0.0, 0.0, 0.0, 0.0, 1.0, std::numeric_limits<double>::infinity(), 1.0, 0.0, 0.0}, {}, true, 1e-12},
     {"target x not finite", "c4", {0.0, 0.0, 0.0, 0.0, 1.0, 0.0, std::numeric_limits<double>::quiet_NaN(), 0.0, 1.0}, {}, true, 1e-12},
     {"target z not finite", "c4", {0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0, std::numeric_limits<double>::infinity()}, {}, true, 1e-12},
+    {"head y not a number", "c4", {0.0, std::numeric_limits<double>::quiet_NaN(), 0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0}, {}, true, 1e-12},
+    {"tail z not a number", "c4", {0.0, 0.0, 0.0, 0.0, 1.0, std::numeric_limits<double>::quiet_NaN(), 1.0, 0.0, 0.0}, {}, true, 1e-12},
     {"a bone shorter than 1e-9", "c4", {0.0, 0.0, 0.0, 5e-10, 0.0, 0.0, 0.0, 0.0, 1.0}, {}, true, 1e-12},
     {"a target along the bone", "c4", {0.0, 0.0, 0.0, 0.0, 2.0, 0.0, 0.0, 3.0, 0.0}, {}, true, 1e-12},
 };
 
 inline const std::vector<Case> k_relax_extra = {
-    {"a half turn relaxed halfway: the arc from the half turn to the rest pose", "c4", {2.0, 0.0, 0.0, 6.123233995736766e-17, 0.0, 0.0, 1.0, 3.0, 1.0, 1.0, 0.5}, {1.0, 0.0, 0.0, 0.7071067811865476, 0.0, 0.0, 0.7071067811865475, 2.0, 1.0, 1.0}, false, 1e-09},
-    {"a half turn about x relaxed by a quarter", "c4", {0.0, 1.0, -2.0, 6.123233995736766e-17, 1.0, 0.0, 0.0, 1.0, 2.0, 0.5, 0.25}, {0.0, 0.75, -1.5, 0.38268343236508984, 0.9238795325112867, 0.0, 0.0, 1.0, 1.75, 0.625}, false, 1e-09},
+    {"a half turn relaxed halfway: the arc from the half turn to the rest pose", "c4", {2.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 3.0, 1.0, 1.0, 0.5}, {1.0, 0.0, 0.0, 0.7071067811865476, 0.0, 0.0, 0.7071067811865475, 2.0, 1.0, 1.0}, false, 1e-09},
+    {"a half turn about x relaxed by a quarter", "c4", {0.0, 1.0, -2.0, 0.0, 1.0, 0.0, 0.0, 1.0, 2.0, 0.5, 0.25}, {0.0, 0.75, -1.5, 0.38268343236508984, 0.9238795325112867, 0.0, 0.0, 1.0, 1.75, 0.625}, false, 1e-09},
     {"a quarter turn relaxed by 0.3", "c4", {1.0, 1.0, 1.0, 0.7071067811865476, 0.0, 0.7071067811865475, 0.0, 2.0, 2.0, 2.0, 0.3}, {0.7, 0.7, 0.7, 0.8526401643540922, 0.0, 0.5224985647159488, 0.0, 1.7, 1.7, 1.7}, false, 1e-12},
 };
 

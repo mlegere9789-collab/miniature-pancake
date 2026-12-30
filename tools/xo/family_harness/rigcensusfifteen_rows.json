@@ -489,7 +489,7 @@
     "text": "bones pointing straight down or within 1e-5 of it (both sides of the 1e-12 squared-length threshold) and along y give the closed-form roll, and every coordinate of head, tail and target that is not finite, a bone shorter than 1e-9 and a target along the bone are refused one at a time"
    }
   ],
-  "corpus": "44 table cases (12 main, 16 edge, 16 refusals) on hand-built inputs, the same tables and expected values as the rig mathematics family (tools/xo/family_harness/gen_rigmath.py), run under this row's own test; plus 20 extra cases (clause c4) with expected values from tools/xo/family_harness/gen_rigcensusfifteen.py",
+  "corpus": "44 table cases (12 main, 16 edge, 16 refusals) on hand-built inputs, the same tables and expected values as the rig mathematics family (tools/xo/family_harness/gen_rigmath.py), run under this row's own test; plus 22 extra cases (clause c4) with expected values from tools/xo/family_harness/gen_rigcensusfifteen.py",
   "tolerance": {
    "class": "ABS",
    "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-6, only where the input is within 1e-9 of a rule boundary); integers and flags exact; names exact"

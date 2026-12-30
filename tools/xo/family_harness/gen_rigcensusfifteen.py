@@ -690,11 +690,13 @@ def build_calcroll_extra():
     case("nearly straight down just above the threshold (4e-12)", "c4", O, (2e-6, -1.0, 0.0), (0.0, 0.0, 1.0), 1e-9)
     case("nearly straight down just below the threshold (2.5e-13)", "c4", O, (5e-7, -1.0, 0.0), (0.0, 0.0, 1.0), 1e-9)
     case("along the positive y axis", "c4", O, (0.0, 3.0, 0.0), (1.0, 0.0, 1.0))
-    for nm, h, tl, tg in (("head x", (NAN, 0.0, 0.0), (0.0, 1.0, 0.0), (1.0, 0.0, 0.0)), ("head y", (0.0, NAN, 0.0), (0.0, 1.0, 0.0), (1.0, 0.0, 0.0)),
-                          ("head z", (0.0, 0.0, INF), (0.0, 1.0, 0.0), (1.0, 0.0, 0.0)), ("tail x", O, (NAN, 1.0, 0.0), (1.0, 0.0, 0.0)),
-                          ("tail y", O, (0.0, INF, 0.0), (1.0, 0.0, 0.0)), ("tail z", O, (0.0, 1.0, NAN), (1.0, 0.0, 0.0)),
+    for nm, h, tl, tg in (("head x", (INF, 0.0, 0.0), (0.0, 1.0, 0.0), (1.0, 0.0, 0.0)), ("head y", (0.0, -INF, 0.0), (0.0, 1.0, 0.0), (1.0, 0.0, 0.0)),
+                          ("head z", (0.0, 0.0, INF), (0.0, 1.0, 0.0), (1.0, 0.0, 0.0)), ("tail x", O, (-INF, 1.0, 0.0), (1.0, 0.0, 0.0)),
+                          ("tail y", O, (0.0, INF, 0.0), (1.0, 0.0, 0.0)), ("tail z", O, (0.0, 1.0, INF), (1.0, 0.0, 0.0)),
                           ("target x", O, (0.0, 1.0, 0.0), (NAN, 0.0, 1.0)), ("target z", O, (0.0, 1.0, 0.0), (1.0, 0.0, INF))):
         t.add("%s not finite" % nm, "c4", list(h) + list(tl) + list(tg), [], True)
+    for nm, h, tl, tg in (("head y", (0.0, NAN, 0.0), (0.0, 1.0, 0.0), (1.0, 0.0, 0.0)), ("tail z", O, (0.0, 1.0, NAN), (1.0, 0.0, 0.0))):
+        t.add("%s not a number" % nm, "c4", list(h) + list(tl) + list(tg), [], True)
     t.add("a bone shorter than 1e-9", "c4", [0, 0, 0, 5e-10, 0, 0, 0, 0, 1], [], True)
     t.add("a target along the bone", "c4", [0, 0, 0, 0, 2, 0, 0, 3, 0], [], True)
     return t
@@ -705,6 +707,8 @@ def relax_rest(loc, axis, ang, scale, f):
     ax = [a / n for a in axis]
     half = ang / 2
     q = [math.cos(half)] + [math.sin(half) * a for a in ax]
+    if ang == PI:
+        q = [0.0] + ax  # an exact half turn: w is exactly 0
     k = 1.0 - f
     th = half * k
     nq = [math.cos(th)] + [math.sin(th) * a for a in ax]
