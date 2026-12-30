@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<RevitAddIns>
+  <AddIn Type="Application">
+    <Name>D8 Observer</Name>
+    <Assembly>C:\Dino8Observer\revit_addin\D8Observer.dll</Assembly>
+    <AddInId>6b1d9c0e-2c6a-4a4e-9a58-8d0f5a7d8e01</AddInId>
+    <FullClassName>D8Observer.App</FullClassName>
+    <VendorId>LGLB</VendorId>
+    <VendorDescription>LegeLabs observer tooling (own code, public API only)</VendorDescription>
+  </AddIn>
+</RevitAddIns>

@@ -1,0 +1,193 @@
+{"args": {"r": 0.001}, "family": "entities_2d", "id": "ACD-CIRC-0001", "measure": ["length", "area", "ext"], "op": "circle"}
+{"args": {"r": 0.5}, "family": "entities_2d", "id": "ACD-CIRC-0002", "measure": ["length", "area", "ext"], "op": "circle"}
+{"args": {"r": 1.0}, "family": "entities_2d", "id": "ACD-CIRC-0003", "measure": ["length", "area", "ext"], "op": "circle"}
+{"args": {"r": 10.0}, "family": "entities_2d", "id": "ACD-CIRC-0004", "measure": ["length", "area", "ext"], "op": "circle"}
+{"args": {"r": 1234.5}, "family": "entities_2d", "id": "ACD-CIRC-0005", "measure": ["length", "area", "ext"], "op": "circle"}
+{"args": {"r": 1000000.0}, "family": "entities_2d", "id": "ACD-CIRC-0006", "measure": ["length", "area", "ext"], "op": "circle"}
+{"args": {"a0": 0, "a1": 30, "r": 1.0}, "family": "entities_2d", "id": "ACD-ARC-0001", "measure": ["length", "ext"], "op": "arc"}
+{"args": {"a0": 0, "a1": 180, "r": 1.0}, "family": "entities_2d", "id": "ACD-ARC-0002", "measure": ["length", "ext"], "op": "arc"}
+{"args": {"a0": 0, "a1": 270, "r": 1.0}, "family": "entities_2d", "id": "ACD-ARC-0003", "measure": ["length", "ext"], "op": "arc"}
+{"args": {"a0": 0, "a1": 359.999, "r": 1.0}, "family": "entities_2d", "id": "ACD-ARC-0004", "measure": ["length", "ext"], "op": "arc"}
+{"args": {"a0": 45, "a1": 180, "r": 1.0}, "family": "entities_2d", "id": "ACD-ARC-0005", "measure": ["length", "ext"], "op": "arc"}
+{"args": {"a0": 45, "a1": 270, "r": 1.0}, "family": "entities_2d", "id": "ACD-ARC-0006", "measure": ["length", "ext"], "op": "arc"}
+{"args": {"a0": 45, "a1": 359.999, "r": 1.0}, "family": "entities_2d", "id": "ACD-ARC-0007", "measure": ["length", "ext"], "op": "arc"}
+{"args": {"a0": 90, "a1": 180, "r": 1.0}, "family": "entities_2d", "id": "ACD-ARC-0008", "measure": ["length", "ext"], "op": "arc"}
+{"args": {"a0": 90, "a1": 270, "r": 1.0}, "family": "entities_2d", "id": "ACD-ARC-0009", "measure": ["length", "ext"], "op": "arc"}
+{"args": {"a0": 90, "a1": 359.999, "r": 1.0}, "family": "entities_2d", "id": "ACD-ARC-0010", "measure": ["length", "ext"], "op": "arc"}
+{"args": {"a0": 0, "a1": 30, "r": 25.0}, "family": "entities_2d", "id": "ACD-ARC-0011", "measure": ["length", "ext"], "op": "arc"}
+{"args": {"a0": 0, "a1": 180, "r": 25.0}, "family": "entities_2d", "id": "ACD-ARC-0012", "measure": ["length", "ext"], "op": "arc"}
+{"args": {"a0": 0, "a1": 270, "r": 25.0}, "family": "entities_2d", "id": "ACD-ARC-0013", "measure": ["length", "ext"], "op": "arc"}
+{"args": {"a0": 0, "a1": 359.999, "r": 25.0}, "family": "entities_2d", "id": "ACD-ARC-0014", "measure": ["length", "ext"], "op": "arc"}
+{"args": {"a0": 45, "a1": 180, "r": 25.0}, "family": "entities_2d", "id": "ACD-ARC-0015", "measure": ["length", "ext"], "op": "arc"}
+{"args": {"a0": 45, "a1": 270, "r": 25.0}, "family": "entities_2d", "id": "ACD-ARC-0016", "measure": ["length", "ext"], "op": "arc"}
+{"args": {"a0": 45, "a1": 359.999, "r": 25.0}, "family": "entities_2d", "id": "ACD-ARC-0017", "measure": ["length", "ext"], "op": "arc"}
+{"args": {"a0": 90, "a1": 180, "r": 25.0}, "family": "entities_2d", "id": "ACD-ARC-0018", "measure": ["length", "ext"], "op": "arc"}
+{"args": {"a0": 90, "a1": 270, "r": 25.0}, "family": "entities_2d", "id": "ACD-ARC-0019", "measure": ["length", "ext"], "op": "arc"}
+{"args": {"a0": 90, "a1": 359.999, "r": 25.0}, "family": "entities_2d", "id": "ACD-ARC-0020", "measure": ["length", "ext"], "op": "arc"}
+{"args": {"a": 2, "b": 1}, "family": "entities_2d", "id": "ACD-ELL-0001", "measure": ["length", "area", "ext"], "op": "ellipse"}
+{"args": {"a": 10, "b": 1}, "family": "entities_2d", "id": "ACD-ELL-0002", "measure": ["length", "area", "ext"], "op": "ellipse"}
+{"args": {"a": 10, "b": 9.999}, "family": "entities_2d", "id": "ACD-ELL-0003", "measure": ["length", "area", "ext"], "op": "ellipse"}
+{"args": {"a": 5, "b": 0.01}, "family": "entities_2d", "id": "ACD-ELL-0004", "measure": ["length", "area", "ext"], "op": "ellipse"}
+{"args": {"bulge_first": 0.0, "closed": true, "pts": [[0, 0], [4, 0], [4, 3], [0, 3]]}, "family": "entities_2d", "id": "ACD-PLB-0001", "measure": ["length", "area", "ext"], "op": "polyline_bulge"}
+{"args": {"bulge_first": 0.1, "closed": true, "pts": [[0, 0], [4, 0], [4, 3], [0, 3]]}, "family": "entities_2d", "id": "ACD-PLB-0002", "measure": ["length", "area", "ext"], "op": "polyline_bulge"}
+{"args": {"bulge_first": 0.5, "closed": true, "pts": [[0, 0], [4, 0], [4, 3], [0, 3]]}, "family": "entities_2d", "id": "ACD-PLB-0003", "measure": ["length", "area", "ext"], "op": "polyline_bulge"}
+{"args": {"bulge_first": 1.0, "closed": true, "pts": [[0, 0], [4, 0], [4, 3], [0, 3]]}, "family": "entities_2d", "id": "ACD-PLB-0004", "measure": ["length", "area", "ext"], "op": "polyline_bulge"}
+{"args": {"bulge_first": -1.0, "closed": true, "pts": [[0, 0], [4, 0], [4, 3], [0, 3]]}, "family": "entities_2d", "id": "ACD-PLB-0005", "measure": ["length", "area", "ext"], "op": "polyline_bulge"}
+{"args": {"bulge_first": 2.0, "closed": true, "pts": [[0, 0], [4, 0], [4, 3], [0, 3]]}, "family": "entities_2d", "id": "ACD-PLB-0006", "measure": ["length", "area", "ext"], "op": "polyline_bulge"}
+{"args": {"bulge_first": 100.0, "closed": true, "pts": [[0, 0], [4, 0], [4, 3], [0, 3]]}, "family": "entities_2d", "id": "ACD-PLB-0007", "measure": ["length", "area", "ext"], "op": "polyline_bulge"}
+{"args": {"n": 3, "r": 5.0}, "family": "entities_2d", "id": "ACD-PLG-0001", "measure": ["length", "area", "ext"], "op": "polyline_poly"}
+{"args": {"n": 4, "r": 5.0}, "family": "entities_2d", "id": "ACD-PLG-0002", "measure": ["length", "area", "ext"], "op": "polyline_poly"}
+{"args": {"n": 5, "r": 5.0}, "family": "entities_2d", "id": "ACD-PLG-0003", "measure": ["length", "area", "ext"], "op": "polyline_poly"}
+{"args": {"n": 6, "r": 5.0}, "family": "entities_2d", "id": "ACD-PLG-0004", "measure": ["length", "area", "ext"], "op": "polyline_poly"}
+{"args": {"n": 7, "r": 5.0}, "family": "entities_2d", "id": "ACD-PLG-0005", "measure": ["length", "area", "ext"], "op": "polyline_poly"}
+{"args": {"n": 8, "r": 5.0}, "family": "entities_2d", "id": "ACD-PLG-0006", "measure": ["length", "area", "ext"], "op": "polyline_poly"}
+{"args": {"n": 9, "r": 5.0}, "family": "entities_2d", "id": "ACD-PLG-0007", "measure": ["length", "area", "ext"], "op": "polyline_poly"}
+{"args": {"n": 10, "r": 5.0}, "family": "entities_2d", "id": "ACD-PLG-0008", "measure": ["length", "area", "ext"], "op": "polyline_poly"}
+{"args": {"n": 11, "r": 5.0}, "family": "entities_2d", "id": "ACD-PLG-0009", "measure": ["length", "area", "ext"], "op": "polyline_poly"}
+{"args": {"n": 12, "r": 5.0}, "family": "entities_2d", "id": "ACD-PLG-0010", "measure": ["length", "area", "ext"], "op": "polyline_poly"}
+{"args": {"closed": true, "d": -2.0, "pts": [[0, 0], [4, 0], [4, 3], [0, 3]]}, "family": "curve_ops", "id": "ACD-OFS-0001", "measure": ["verts", "area", "length", "refused"], "op": "offset_polyline"}
+{"args": {"closed": true, "d": -2.0, "pts": [[0, 0], [6, 0], [6, 2], [2, 2], [2, 5], [0, 5]]}, "family": "curve_ops", "id": "ACD-OFS-0002", "measure": ["verts", "area", "length", "refused"], "op": "offset_polyline"}
+{"args": {"closed": true, "d": -0.4, "pts": [[0, 0], [4, 0], [4, 3], [0, 3]]}, "family": "curve_ops", "id": "ACD-OFS-0003", "measure": ["verts", "area", "length", "refused"], "op": "offset_polyline"}
+{"args": {"closed": true, "d": -0.4, "pts": [[0, 0], [6, 0], [6, 2], [2, 2], [2, 5], [0, 5]]}, "family": "curve_ops", "id": "ACD-OFS-0004", "measure": ["verts", "area", "length", "refused"], "op": "offset_polyline"}
+{"args": {"closed": true, "d": -0.1, "pts": [[0, 0], [4, 0], [4, 3], [0, 3]]}, "family": "curve_ops", "id": "ACD-OFS-0005", "measure": ["verts", "area", "length", "refused"], "op": "offset_polyline"}
+{"args": {"closed": true, "d": -0.1, "pts": [[0, 0], [6, 0], [6, 2], [2, 2], [2, 5], [0, 5]]}, "family": "curve_ops", "id": "ACD-OFS-0006", "measure": ["verts", "area", "length", "refused"], "op": "offset_polyline"}
+{"args": {"closed": true, "d": 0.1, "pts": [[0, 0], [4, 0], [4, 3], [0, 3]]}, "family": "curve_ops", "id": "ACD-OFS-0007", "measure": ["verts", "area", "length", "refused"], "op": "offset_polyline"}
+{"args": {"closed": true, "d": 0.1, "pts": [[0, 0], [6, 0], [6, 2], [2, 2], [2, 5], [0, 5]]}, "family": "curve_ops", "id": "ACD-OFS-0008", "measure": ["verts", "area", "length", "refused"], "op": "offset_polyline"}
+{"args": {"closed": true, "d": 0.5, "pts": [[0, 0], [4, 0], [4, 3], [0, 3]]}, "family": "curve_ops", "id": "ACD-OFS-0009", "measure": ["verts", "area", "length", "refused"], "op": "offset_polyline"}
+{"args": {"closed": true, "d": 0.5, "pts": [[0, 0], [6, 0], [6, 2], [2, 2], [2, 5], [0, 5]]}, "family": "curve_ops", "id": "ACD-OFS-0010", "measure": ["verts", "area", "length", "refused"], "op": "offset_polyline"}
+{"args": {"closed": true, "d": 1.0, "pts": [[0, 0], [4, 0], [4, 3], [0, 3]]}, "family": "curve_ops", "id": "ACD-OFS-0011", "measure": ["verts", "area", "length", "refused"], "op": "offset_polyline"}
+{"args": {"closed": true, "d": 1.0, "pts": [[0, 0], [6, 0], [6, 2], [2, 2], [2, 5], [0, 5]]}, "family": "curve_ops", "id": "ACD-OFS-0012", "measure": ["verts", "area", "length", "refused"], "op": "offset_polyline"}
+{"args": {"closed": true, "d": 5.0, "pts": [[0, 0], [4, 0], [4, 3], [0, 3]]}, "family": "curve_ops", "id": "ACD-OFS-0013", "measure": ["verts", "area", "length", "refused"], "op": "offset_polyline"}
+{"args": {"closed": true, "d": 5.0, "pts": [[0, 0], [6, 0], [6, 2], [2, 2], [2, 5], [0, 5]]}, "family": "curve_ops", "id": "ACD-OFS-0014", "measure": ["verts", "area", "length", "refused"], "op": "offset_polyline"}
+{"args": {"a": [[0, 0], [4, 0], [4, 4], [0, 4]], "b": [[0, 0], [4, 0], [4, 4], [0, 4]], "b_offset": [0.0, 0.0], "op": "union"}, "family": "regions", "id": "ACD-REG-0001", "measure": ["area", "regions", "refused"], "op": "region_boolean"}
+{"args": {"a": [[0, 0], [4, 0], [4, 4], [0, 4]], "b": [[0, 0], [4, 0], [4, 4], [0, 4]], "b_offset": [0.0, 0.0], "op": "subtract"}, "family": "regions", "id": "ACD-REG-0002", "measure": ["area", "regions", "refused"], "op": "region_boolean"}
+{"args": {"a": [[0, 0], [4, 0], [4, 4], [0, 4]], "b": [[0, 0], [4, 0], [4, 4], [0, 4]], "b_offset": [0.0, 0.0], "op": "intersect"}, "family": "regions", "id": "ACD-REG-0003", "measure": ["area", "regions", "refused"], "op": "region_boolean"}
+{"args": {"a": [[0, 0], [4, 0], [4, 4], [0, 4]], "b": [[0, 0], [4, 0], [4, 4], [0, 4]], "b_offset": [1.0, 0.5], "op": "union"}, "family": "regions", "id": "ACD-REG-0004", "measure": ["area", "regions", "refused"], "op": "region_boolean"}
+{"args": {"a": [[0, 0], [4, 0], [4, 4], [0, 4]], "b": [[0, 0], [4, 0], [4, 4], [0, 4]], "b_offset": [1.0, 0.5], "op": "subtract"}, "family": "regions", "id": "ACD-REG-0005", "measure": ["area", "regions", "refused"], "op": "region_boolean"}
+{"args": {"a": [[0, 0], [4, 0], [4, 4], [0, 4]], "b": [[0, 0], [4, 0], [4, 4], [0, 4]], "b_offset": [1.0, 0.5], "op": "intersect"}, "family": "regions", "id": "ACD-REG-0006", "measure": ["area", "regions", "refused"], "op": "region_boolean"}
+{"args": {"a": [[0, 0], [4, 0], [4, 4], [0, 4]], "b": [[0, 0], [4, 0], [4, 4], [0, 4]], "b_offset": [2.0, 1.0], "op": "union"}, "family": "regions", "id": "ACD-REG-0007", "measure": ["area", "regions", "refused"], "op": "region_boolean"}
+{"args": {"a": [[0, 0], [4, 0], [4, 4], [0, 4]], "b": [[0, 0], [4, 0], [4, 4], [0, 4]], "b_offset": [2.0, 1.0], "op": "subtract"}, "family": "regions", "id": "ACD-REG-0008", "measure": ["area", "regions", "refused"], "op": "region_boolean"}
+{"args": {"a": [[0, 0], [4, 0], [4, 4], [0, 4]], "b": [[0, 0], [4, 0], [4, 4], [0, 4]], "b_offset": [2.0, 1.0], "op": "intersect"}, "family": "regions", "id": "ACD-REG-0009", "measure": ["area", "regions", "refused"], "op": "region_boolean"}
+{"args": {"a": [[0, 0], [4, 0], [4, 4], [0, 4]], "b": [[0, 0], [4, 0], [4, 4], [0, 4]], "b_offset": [3.999, 1.9995], "op": "union"}, "family": "regions", "id": "ACD-REG-0010", "measure": ["area", "regions", "refused"], "op": "region_boolean"}
+{"args": {"a": [[0, 0], [4, 0], [4, 4], [0, 4]], "b": [[0, 0], [4, 0], [4, 4], [0, 4]], "b_offset": [3.999, 1.9995], "op": "subtract"}, "family": "regions", "id": "ACD-REG-0011", "measure": ["area", "regions", "refused"], "op": "region_boolean"}
+{"args": {"a": [[0, 0], [4, 0], [4, 4], [0, 4]], "b": [[0, 0], [4, 0], [4, 4], [0, 4]], "b_offset": [3.999, 1.9995], "op": "intersect"}, "family": "regions", "id": "ACD-REG-0012", "measure": ["area", "regions", "refused"], "op": "region_boolean"}
+{"args": {"a": [[0, 0], [4, 0], [4, 4], [0, 4]], "b": [[0, 0], [4, 0], [4, 4], [0, 4]], "b_offset": [4.0, 2.0], "op": "union"}, "family": "regions", "id": "ACD-REG-0013", "measure": ["area", "regions", "refused"], "op": "region_boolean"}
+{"args": {"a": [[0, 0], [4, 0], [4, 4], [0, 4]], "b": [[0, 0], [4, 0], [4, 4], [0, 4]], "b_offset": [4.0, 2.0], "op": "subtract"}, "family": "regions", "id": "ACD-REG-0014", "measure": ["area", "regions", "refused"], "op": "region_boolean"}
+{"args": {"a": [[0, 0], [4, 0], [4, 4], [0, 4]], "b": [[0, 0], [4, 0], [4, 4], [0, 4]], "b_offset": [4.0, 2.0], "op": "intersect"}, "family": "regions", "id": "ACD-REG-0015", "measure": ["area", "regions", "refused"], "op": "region_boolean"}
+{"args": {"a": [[0, 0], [4, 0], [4, 4], [0, 4]], "b": [[0, 0], [4, 0], [4, 4], [0, 4]], "b_offset": [4.001, 2.0005], "op": "union"}, "family": "regions", "id": "ACD-REG-0016", "measure": ["area", "regions", "refused"], "op": "region_boolean"}
+{"args": {"a": [[0, 0], [4, 0], [4, 4], [0, 4]], "b": [[0, 0], [4, 0], [4, 4], [0, 4]], "b_offset": [4.001, 2.0005], "op": "subtract"}, "family": "regions", "id": "ACD-REG-0017", "measure": ["area", "regions", "refused"], "op": "region_boolean"}
+{"args": {"a": [[0, 0], [4, 0], [4, 4], [0, 4]], "b": [[0, 0], [4, 0], [4, 4], [0, 4]], "b_offset": [4.001, 2.0005], "op": "intersect"}, "family": "regions", "id": "ACD-REG-0018", "measure": ["area", "regions", "refused"], "op": "region_boolean"}
+{"args": {"dx": 1, "dy": 1, "dz": 1}, "family": "solids_3d", "id": "ACD-BOX-0001", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges"], "op": "solid_box"}
+{"args": {"dx": 1, "dy": 1, "dz": 7.25}, "family": "solids_3d", "id": "ACD-BOX-0002", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges"], "op": "solid_box"}
+{"args": {"dx": 1, "dy": 3, "dz": 1}, "family": "solids_3d", "id": "ACD-BOX-0003", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges"], "op": "solid_box"}
+{"args": {"dx": 1, "dy": 3, "dz": 7.25}, "family": "solids_3d", "id": "ACD-BOX-0004", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges"], "op": "solid_box"}
+{"args": {"dx": 4, "dy": 1, "dz": 1}, "family": "solids_3d", "id": "ACD-BOX-0005", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges"], "op": "solid_box"}
+{"args": {"dx": 4, "dy": 1, "dz": 7.25}, "family": "solids_3d", "id": "ACD-BOX-0006", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges"], "op": "solid_box"}
+{"args": {"dx": 4, "dy": 3, "dz": 1}, "family": "solids_3d", "id": "ACD-BOX-0007", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges"], "op": "solid_box"}
+{"args": {"dx": 4, "dy": 3, "dz": 7.25}, "family": "solids_3d", "id": "ACD-BOX-0008", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges"], "op": "solid_box"}
+{"args": {"r": 0.5}, "family": "solids_3d", "id": "ACD-SPH-0001", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges"], "op": "solid_sphere"}
+{"args": {"r": 1}, "family": "solids_3d", "id": "ACD-SPH-0002", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges"], "op": "solid_sphere"}
+{"args": {"r": 3.75}, "family": "solids_3d", "id": "ACD-SPH-0003", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges"], "op": "solid_sphere"}
+{"args": {"r": 10}, "family": "solids_3d", "id": "ACD-SPH-0004", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges"], "op": "solid_sphere"}
+{"args": {"h": 1, "r": 0.5}, "family": "solids_3d", "id": "ACD-CYL-0001", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges"], "op": "solid_cylinder"}
+{"args": {"h": 1, "r": 0.5}, "family": "solids_3d", "id": "ACD-CON-0001", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges"], "op": "solid_cone"}
+{"args": {"h": 3, "r": 0.5}, "family": "solids_3d", "id": "ACD-CYL-0002", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges"], "op": "solid_cylinder"}
+{"args": {"h": 3, "r": 0.5}, "family": "solids_3d", "id": "ACD-CON-0002", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges"], "op": "solid_cone"}
+{"args": {"h": 12, "r": 0.5}, "family": "solids_3d", "id": "ACD-CYL-0003", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges"], "op": "solid_cylinder"}
+{"args": {"h": 12, "r": 0.5}, "family": "solids_3d", "id": "ACD-CON-0003", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges"], "op": "solid_cone"}
+{"args": {"h": 1, "r": 2}, "family": "solids_3d", "id": "ACD-CYL-0004", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges"], "op": "solid_cylinder"}
+{"args": {"h": 1, "r": 2}, "family": "solids_3d", "id": "ACD-CON-0004", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges"], "op": "solid_cone"}
+{"args": {"h": 3, "r": 2}, "family": "solids_3d", "id": "ACD-CYL-0005", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges"], "op": "solid_cylinder"}
+{"args": {"h": 3, "r": 2}, "family": "solids_3d", "id": "ACD-CON-0005", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges"], "op": "solid_cone"}
+{"args": {"h": 12, "r": 2}, "family": "solids_3d", "id": "ACD-CYL-0006", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges"], "op": "solid_cylinder"}
+{"args": {"h": 12, "r": 2}, "family": "solids_3d", "id": "ACD-CON-0006", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges"], "op": "solid_cone"}
+{"args": {"h": 1, "r": 5}, "family": "solids_3d", "id": "ACD-CYL-0007", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges"], "op": "solid_cylinder"}
+{"args": {"h": 1, "r": 5}, "family": "solids_3d", "id": "ACD-CON-0007", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges"], "op": "solid_cone"}
+{"args": {"h": 3, "r": 5}, "family": "solids_3d", "id": "ACD-CYL-0008", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges"], "op": "solid_cylinder"}
+{"args": {"h": 3, "r": 5}, "family": "solids_3d", "id": "ACD-CON-0008", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges"], "op": "solid_cone"}
+{"args": {"h": 12, "r": 5}, "family": "solids_3d", "id": "ACD-CYL-0009", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges"], "op": "solid_cylinder"}
+{"args": {"h": 12, "r": 5}, "family": "solids_3d", "id": "ACD-CON-0009", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges"], "op": "solid_cone"}
+{"args": {"R": 5, "r": 1}, "family": "solids_3d", "id": "ACD-TOR-0001", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges"], "op": "solid_torus"}
+{"args": {"R": 5, "r": 2}, "family": "solids_3d", "id": "ACD-TOR-0002", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges"], "op": "solid_torus"}
+{"args": {"R": 10, "r": 0.5}, "family": "solids_3d", "id": "ACD-TOR-0003", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges"], "op": "solid_torus"}
+{"args": {"R": 3, "r": 1.5}, "family": "solids_3d", "id": "ACD-TOR-0004", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges"], "op": "solid_torus"}
+{"args": {"off": 0.0, "op": "union"}, "family": "solids_3d", "id": "ACD-BOOL-0001", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges", "refused"], "op": "solid_boolean_box_sphere"}
+{"args": {"off": 0.5, "op": "union"}, "family": "solids_3d", "id": "ACD-BOOL-0002", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges", "refused"], "op": "solid_boolean_box_sphere"}
+{"args": {"off": 1.0, "op": "union"}, "family": "solids_3d", "id": "ACD-BOOL-0003", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges", "refused"], "op": "solid_boolean_box_sphere"}
+{"args": {"off": 1.5, "op": "union"}, "family": "solids_3d", "id": "ACD-BOOL-0004", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges", "refused"], "op": "solid_boolean_box_sphere"}
+{"args": {"off": 2.0, "op": "union"}, "family": "solids_3d", "id": "ACD-BOOL-0005", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges", "refused"], "op": "solid_boolean_box_sphere"}
+{"args": {"off": 3.0, "op": "union"}, "family": "solids_3d", "id": "ACD-BOOL-0006", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges", "refused"], "op": "solid_boolean_box_sphere"}
+{"args": {"off": 3.49, "op": "union"}, "family": "solids_3d", "id": "ACD-BOOL-0007", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges", "refused"], "op": "solid_boolean_box_sphere"}
+{"args": {"off": 3.5, "op": "union"}, "family": "solids_3d", "id": "ACD-BOOL-0008", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges", "refused"], "op": "solid_boolean_box_sphere"}
+{"args": {"off": 3.51, "op": "union"}, "family": "solids_3d", "id": "ACD-BOOL-0009", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges", "refused"], "op": "solid_boolean_box_sphere"}
+{"args": {"off": 0.0, "op": "union"}, "family": "solids_3d", "id": "ACD-BOOL-0010", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges", "refused"], "op": "solid_boolean_box_box"}
+{"args": {"off": 1.0, "op": "union"}, "family": "solids_3d", "id": "ACD-BOOL-0011", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges", "refused"], "op": "solid_boolean_box_box"}
+{"args": {"off": 2.0, "op": "union"}, "family": "solids_3d", "id": "ACD-BOOL-0012", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges", "refused"], "op": "solid_boolean_box_box"}
+{"args": {"off": 3.99, "op": "union"}, "family": "solids_3d", "id": "ACD-BOOL-0013", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges", "refused"], "op": "solid_boolean_box_box"}
+{"args": {"off": 4.0, "op": "union"}, "family": "solids_3d", "id": "ACD-BOOL-0014", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges", "refused"], "op": "solid_boolean_box_box"}
+{"args": {"off": 4.01, "op": "union"}, "family": "solids_3d", "id": "ACD-BOOL-0015", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges", "refused"], "op": "solid_boolean_box_box"}
+{"args": {"off": 0.0, "op": "subtract"}, "family": "solids_3d", "id": "ACD-BOOL-0016", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges", "refused"], "op": "solid_boolean_box_sphere"}
+{"args": {"off": 0.5, "op": "subtract"}, "family": "solids_3d", "id": "ACD-BOOL-0017", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges", "refused"], "op": "solid_boolean_box_sphere"}
+{"args": {"off": 1.0, "op": "subtract"}, "family": "solids_3d", "id": "ACD-BOOL-0018", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges", "refused"], "op": "solid_boolean_box_sphere"}
+{"args": {"off": 1.5, "op": "subtract"}, "family": "solids_3d", "id": "ACD-BOOL-0019", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges", "refused"], "op": "solid_boolean_box_sphere"}
+{"args": {"off": 2.0, "op": "subtract"}, "family": "solids_3d", "id": "ACD-BOOL-0020", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges", "refused"], "op": "solid_boolean_box_sphere"}
+{"args": {"off": 3.0, "op": "subtract"}, "family": "solids_3d", "id": "ACD-BOOL-0021", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges", "refused"], "op": "solid_boolean_box_sphere"}
+{"args": {"off": 3.49, "op": "subtract"}, "family": "solids_3d", "id": "ACD-BOOL-0022", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges", "refused"], "op": "solid_boolean_box_sphere"}
+{"args": {"off": 3.5, "op": "subtract"}, "family": "solids_3d", "id": "ACD-BOOL-0023", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges", "refused"], "op": "solid_boolean_box_sphere"}
+{"args": {"off": 3.51, "op": "subtract"}, "family": "solids_3d", "id": "ACD-BOOL-0024", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges", "refused"], "op": "solid_boolean_box_sphere"}
+{"args": {"off": 0.0, "op": "subtract"}, "family": "solids_3d", "id": "ACD-BOOL-0025", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges", "refused"], "op": "solid_boolean_box_box"}
+{"args": {"off": 1.0, "op": "subtract"}, "family": "solids_3d", "id": "ACD-BOOL-0026", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges", "refused"], "op": "solid_boolean_box_box"}
+{"args": {"off": 2.0, "op": "subtract"}, "family": "solids_3d", "id": "ACD-BOOL-0027", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges", "refused"], "op": "solid_boolean_box_box"}
+{"args": {"off": 3.99, "op": "subtract"}, "family": "solids_3d", "id": "ACD-BOOL-0028", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges", "refused"], "op": "solid_boolean_box_box"}
+{"args": {"off": 4.0, "op": "subtract"}, "family": "solids_3d", "id": "ACD-BOOL-0029", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges", "refused"], "op": "solid_boolean_box_box"}
+{"args": {"off": 4.01, "op": "subtract"}, "family": "solids_3d", "id": "ACD-BOOL-0030", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges", "refused"], "op": "solid_boolean_box_box"}
+{"args": {"off": 0.0, "op": "intersect"}, "family": "solids_3d", "id": "ACD-BOOL-0031", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges", "refused"], "op": "solid_boolean_box_sphere"}
+{"args": {"off": 0.5, "op": "intersect"}, "family": "solids_3d", "id": "ACD-BOOL-0032", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges", "refused"], "op": "solid_boolean_box_sphere"}
+{"args": {"off": 1.0, "op": "intersect"}, "family": "solids_3d", "id": "ACD-BOOL-0033", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges", "refused"], "op": "solid_boolean_box_sphere"}
+{"args": {"off": 1.5, "op": "intersect"}, "family": "solids_3d", "id": "ACD-BOOL-0034", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges", "refused"], "op": "solid_boolean_box_sphere"}
+{"args": {"off": 2.0, "op": "intersect"}, "family": "solids_3d", "id": "ACD-BOOL-0035", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges", "refused"], "op": "solid_boolean_box_sphere"}
+{"args": {"off": 3.0, "op": "intersect"}, "family": "solids_3d", "id": "ACD-BOOL-0036", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges", "refused"], "op": "solid_boolean_box_sphere"}
+{"args": {"off": 3.49, "op": "intersect"}, "family": "solids_3d", "id": "ACD-BOOL-0037", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges", "refused"], "op": "solid_boolean_box_sphere"}
+{"args": {"off": 3.5, "op": "intersect"}, "family": "solids_3d", "id": "ACD-BOOL-0038", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges", "refused"], "op": "solid_boolean_box_sphere"}
+{"args": {"off": 3.51, "op": "intersect"}, "family": "solids_3d", "id": "ACD-BOOL-0039", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges", "refused"], "op": "solid_boolean_box_sphere"}
+{"args": {"off": 0.0, "op": "intersect"}, "family": "solids_3d", "id": "ACD-BOOL-0040", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges", "refused"], "op": "solid_boolean_box_box"}
+{"args": {"off": 1.0, "op": "intersect"}, "family": "solids_3d", "id": "ACD-BOOL-0041", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges", "refused"], "op": "solid_boolean_box_box"}
+{"args": {"off": 2.0, "op": "intersect"}, "family": "solids_3d", "id": "ACD-BOOL-0042", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges", "refused"], "op": "solid_boolean_box_box"}
+{"args": {"off": 3.99, "op": "intersect"}, "family": "solids_3d", "id": "ACD-BOOL-0043", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges", "refused"], "op": "solid_boolean_box_box"}
+{"args": {"off": 4.0, "op": "intersect"}, "family": "solids_3d", "id": "ACD-BOOL-0044", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges", "refused"], "op": "solid_boolean_box_box"}
+{"args": {"off": 4.01, "op": "intersect"}, "family": "solids_3d", "id": "ACD-BOOL-0045", "measure": ["volume", "cx", "cy", "cz", "ixx", "iyy", "izz", "faces", "edges", "refused"], "op": "solid_boolean_box_box"}
+{"args": {"from": "inches", "to": "mm", "value": 0.0}, "family": "units", "id": "ACD-UNIT-0001", "measure": ["value"], "op": "convert_length"}
+{"args": {"from": "feet", "to": "mm", "value": 0.0}, "family": "units", "id": "ACD-UNIT-0002", "measure": ["value"], "op": "convert_length"}
+{"args": {"from": "mm", "to": "mm", "value": 0.0}, "family": "units", "id": "ACD-UNIT-0003", "measure": ["value"], "op": "convert_length"}
+{"args": {"from": "cm", "to": "mm", "value": 0.0}, "family": "units", "id": "ACD-UNIT-0004", "measure": ["value"], "op": "convert_length"}
+{"args": {"from": "m", "to": "mm", "value": 0.0}, "family": "units", "id": "ACD-UNIT-0005", "measure": ["value"], "op": "convert_length"}
+{"args": {"from": "inches", "to": "mm", "value": 1.0}, "family": "units", "id": "ACD-UNIT-0006", "measure": ["value"], "op": "convert_length"}
+{"args": {"from": "feet", "to": "mm", "value": 1.0}, "family": "units", "id": "ACD-UNIT-0007", "measure": ["value"], "op": "convert_length"}
+{"args": {"from": "mm", "to": "mm", "value": 1.0}, "family": "units", "id": "ACD-UNIT-0008", "measure": ["value"], "op": "convert_length"}
+{"args": {"from": "cm", "to": "mm", "value": 1.0}, "family": "units", "id": "ACD-UNIT-0009", "measure": ["value"], "op": "convert_length"}
+{"args": {"from": "m", "to": "mm", "value": 1.0}, "family": "units", "id": "ACD-UNIT-0010", "measure": ["value"], "op": "convert_length"}
+{"args": {"from": "inches", "to": "mm", "value": 0.5}, "family": "units", "id": "ACD-UNIT-0011", "measure": ["value"], "op": "convert_length"}
+{"args": {"from": "feet", "to": "mm", "value": 0.5}, "family": "units", "id": "ACD-UNIT-0012", "measure": ["value"], "op": "convert_length"}
+{"args": {"from": "mm", "to": "mm", "value": 0.5}, "family": "units", "id": "ACD-UNIT-0013", "measure": ["value"], "op": "convert_length"}
+{"args": {"from": "cm", "to": "mm", "value": 0.5}, "family": "units", "id": "ACD-UNIT-0014", "measure": ["value"], "op": "convert_length"}
+{"args": {"from": "m", "to": "mm", "value": 0.5}, "family": "units", "id": "ACD-UNIT-0015", "measure": ["value"], "op": "convert_length"}
+{"args": {"from": "inches", "to": "mm", "value": 12.0}, "family": "units", "id": "ACD-UNIT-0016", "measure": ["value"], "op": "convert_length"}
+{"args": {"from": "feet", "to": "mm", "value": 12.0}, "family": "units", "id": "ACD-UNIT-0017", "measure": ["value"], "op": "convert_length"}
+{"args": {"from": "mm", "to": "mm", "value": 12.0}, "family": "units", "id": "ACD-UNIT-0018", "measure": ["value"], "op": "convert_length"}
+{"args": {"from": "cm", "to": "mm", "value": 12.0}, "family": "units", "id": "ACD-UNIT-0019", "measure": ["value"], "op": "convert_length"}
+{"args": {"from": "m", "to": "mm", "value": 12.0}, "family": "units", "id": "ACD-UNIT-0020", "measure": ["value"], "op": "convert_length"}
+{"args": {"from": "inches", "to": "mm", "value": 100.25}, "family": "units", "id": "ACD-UNIT-0021", "measure": ["value"], "op": "convert_length"}
+{"args": {"from": "feet", "to": "mm", "value": 100.25}, "family": "units", "id": "ACD-UNIT-0022", "measure": ["value"], "op": "convert_length"}
+{"args": {"from": "mm", "to": "mm", "value": 100.25}, "family": "units", "id": "ACD-UNIT-0023", "measure": ["value"], "op": "convert_length"}
+{"args": {"from": "cm", "to": "mm", "value": 100.25}, "family": "units", "id": "ACD-UNIT-0024", "measure": ["value"], "op": "convert_length"}
+{"args": {"from": "m", "to": "mm", "value": 100.25}, "family": "units", "id": "ACD-UNIT-0025", "measure": ["value"], "op": "convert_length"}
+{"args": {"from": "inches", "to": "mm", "value": 0.0001}, "family": "units", "id": "ACD-UNIT-0026", "measure": ["value"], "op": "convert_length"}
+{"args": {"from": "feet", "to": "mm", "value": 0.0001}, "family": "units", "id": "ACD-UNIT-0027", "measure": ["value"], "op": "convert_length"}
+{"args": {"from": "mm", "to": "mm", "value": 0.0001}, "family": "units", "id": "ACD-UNIT-0028", "measure": ["value"], "op": "convert_length"}
+{"args": {"from": "cm", "to": "mm", "value": 0.0001}, "family": "units", "id": "ACD-UNIT-0029", "measure": ["value"], "op": "convert_length"}
+{"args": {"from": "m", "to": "mm", "value": 0.0001}, "family": "units", "id": "ACD-UNIT-0030", "measure": ["value"], "op": "convert_length"}
+{"args": {"from": "inches", "to": "mm", "value": 1234.5678}, "family": "units", "id": "ACD-UNIT-0031", "measure": ["value"], "op": "convert_length"}
+{"args": {"from": "feet", "to": "mm", "value": 1234.5678}, "family": "units", "id": "ACD-UNIT-0032", "measure": ["value"], "op": "convert_length"}
+{"args": {"from": "mm", "to": "mm", "value": 1234.5678}, "family": "units", "id": "ACD-UNIT-0033", "measure": ["value"], "op": "convert_length"}
+{"args": {"from": "cm", "to": "mm", "value": 1234.5678}, "family": "units", "id": "ACD-UNIT-0034", "measure": ["value"], "op": "convert_length"}
+{"args": {"from": "m", "to": "mm", "value": 1234.5678}, "family": "units", "id": "ACD-UNIT-0035", "measure": ["value"], "op": "convert_length"}

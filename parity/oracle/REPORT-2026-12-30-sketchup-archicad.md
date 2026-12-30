@@ -75,3 +75,24 @@ Nothing here reaches the "at least 600 / 500 cases" target in golden form. The g
 1. Drive the Archicad window for element creation because the JSON interface cannot create elements; read quantities over JSON only.
 2. Record only observed cases in golden; missing cases are "not measured", never zero.
 3. Do not touch the quarantined SketchUp executable.
+
+## Session 2 (redo from the start, scripted window driver)
+
+* **Reproducibility check.** After the first session's project was closed, Archicad was restarted with a fresh project and 15 cases were drawn again by a script (`observe_archicad.py`, with `arc_gui.py`
+  driving the window): 9 isolated wall lengths, 5 beam lengths, 1 default column. Every number is identical to the first session's golden record (15 of 15, differences 0). The 7 rectangular-slab
+  re-draws were rejected by the script's own check (typed size not applied) and are not recorded; the 25 golden records from session 1 stand, and each of those was matched to its typed input when recorded.
+* **What the window driver needs (so the next session does not rediscover it).** A click must be hover, press, hold about 0.1 s, release; an instant click is ignored. The wall tracker takes the angle with the
+  `A` key and the distance with the `D` key (`a`, angle, `d`, distance, Return gives an exact wall: checked, 1 m at 60 degrees has the expected extents); Tab only selects the field text and never reaches the
+  next field. Slab and rectangular-wall trackers take a typed first dimension but never a typed second one, so exact rectangles from typed sizes work only through the first dimension; session 1 got exact
+  slabs and a room by another input route that did not reproduce in session 2. `G` opens the geometry-method palette rather than cycling, so chained wall input (rooms, corners) was not obtained in this session
+  and `arc_cases.py` cases CORN and ROOM stay unobserved. The JSON interface does not answer while a tracker is active or a modal dialog is open (use Escape and the arrow tool first), and searching Archicad's
+  whole accessibility tree took tens of seconds, so the driver uses native lookups and plain window-handle discovery (a few hundred milliseconds).
+* **Not in golden from this session:** corners and rooms by chain (14 cases), slabs by typed size (7 cases). They are listed in `arc_cases.py`; ids there are not yet merged into `cases.jsonl`.
+
+## Revit (kit written and compiled; run result in its own section below if present)
+* `revit/gen_cases.py` (230 cases), `revit/D8Observer/` (add-in source, compiled against the installed Revit 2026 API with 0 errors, public API only, template-free project), `revit/run_revit.py`
+  (installs the add-in manifest, starts Revit with the case file, answers the one-time add-in prompt), `revit/compare.py`.
+
+## AutoCAD (kit written, not compiled, not run)
+* AutoCAD is not installed on the Observer machine. `autocad/gen_cases.py` (193 cases), `autocad/D8Observer/` (core-console add-in source), `autocad/run_autocad.ps1`, `autocad/compare.py` are ready for the
+  moment the owner installs AutoCAD from Autodesk. Nothing was installed from the download folders found on the machine (unverified source).

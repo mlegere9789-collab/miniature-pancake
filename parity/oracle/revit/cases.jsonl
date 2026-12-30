@@ -1,0 +1,230 @@
+{"args": {"from": "meters", "to": "feet", "value": 0.0}, "family": "units", "id": "REV-UNIT-0001", "measure": ["value"], "op": "convert"}
+{"args": {"from": "meters", "to": "feet", "value": 1.0}, "family": "units", "id": "REV-UNIT-0002", "measure": ["value"], "op": "convert"}
+{"args": {"from": "meters", "to": "feet", "value": -1.0}, "family": "units", "id": "REV-UNIT-0003", "measure": ["value"], "op": "convert"}
+{"args": {"from": "meters", "to": "feet", "value": 0.001}, "family": "units", "id": "REV-UNIT-0004", "measure": ["value"], "op": "convert"}
+{"args": {"from": "meters", "to": "feet", "value": 2.5}, "family": "units", "id": "REV-UNIT-0005", "measure": ["value"], "op": "convert"}
+{"args": {"from": "meters", "to": "feet", "value": 100.0}, "family": "units", "id": "REV-UNIT-0006", "measure": ["value"], "op": "convert"}
+{"args": {"from": "meters", "to": "feet", "value": 12345.6789}, "family": "units", "id": "REV-UNIT-0007", "measure": ["value"], "op": "convert"}
+{"args": {"from": "meters", "to": "feet", "value": 1e-06}, "family": "units", "id": "REV-UNIT-0008", "measure": ["value"], "op": "convert"}
+{"args": {"from": "meters", "to": "feet", "value": 1000000000.0}, "family": "units", "id": "REV-UNIT-0009", "measure": ["value"], "op": "convert"}
+{"args": {"from": "millimeters", "to": "feet", "value": 0.0}, "family": "units", "id": "REV-UNIT-0010", "measure": ["value"], "op": "convert"}
+{"args": {"from": "millimeters", "to": "feet", "value": 1.0}, "family": "units", "id": "REV-UNIT-0011", "measure": ["value"], "op": "convert"}
+{"args": {"from": "millimeters", "to": "feet", "value": -1.0}, "family": "units", "id": "REV-UNIT-0012", "measure": ["value"], "op": "convert"}
+{"args": {"from": "millimeters", "to": "feet", "value": 0.001}, "family": "units", "id": "REV-UNIT-0013", "measure": ["value"], "op": "convert"}
+{"args": {"from": "millimeters", "to": "feet", "value": 2.5}, "family": "units", "id": "REV-UNIT-0014", "measure": ["value"], "op": "convert"}
+{"args": {"from": "millimeters", "to": "feet", "value": 100.0}, "family": "units", "id": "REV-UNIT-0015", "measure": ["value"], "op": "convert"}
+{"args": {"from": "millimeters", "to": "feet", "value": 12345.6789}, "family": "units", "id": "REV-UNIT-0016", "measure": ["value"], "op": "convert"}
+{"args": {"from": "millimeters", "to": "feet", "value": 1e-06}, "family": "units", "id": "REV-UNIT-0017", "measure": ["value"], "op": "convert"}
+{"args": {"from": "millimeters", "to": "feet", "value": 1000000000.0}, "family": "units", "id": "REV-UNIT-0018", "measure": ["value"], "op": "convert"}
+{"args": {"from": "centimeters", "to": "feet", "value": 0.0}, "family": "units", "id": "REV-UNIT-0019", "measure": ["value"], "op": "convert"}
+{"args": {"from": "centimeters", "to": "feet", "value": 1.0}, "family": "units", "id": "REV-UNIT-0020", "measure": ["value"], "op": "convert"}
+{"args": {"from": "centimeters", "to": "feet", "value": -1.0}, "family": "units", "id": "REV-UNIT-0021", "measure": ["value"], "op": "convert"}
+{"args": {"from": "centimeters", "to": "feet", "value": 0.001}, "family": "units", "id": "REV-UNIT-0022", "measure": ["value"], "op": "convert"}
+{"args": {"from": "centimeters", "to": "feet", "value": 2.5}, "family": "units", "id": "REV-UNIT-0023", "measure": ["value"], "op": "convert"}
+{"args": {"from": "centimeters", "to": "feet", "value": 100.0}, "family": "units", "id": "REV-UNIT-0024", "measure": ["value"], "op": "convert"}
+{"args": {"from": "centimeters", "to": "feet", "value": 12345.6789}, "family": "units", "id": "REV-UNIT-0025", "measure": ["value"], "op": "convert"}
+{"args": {"from": "centimeters", "to": "feet", "value": 1e-06}, "family": "units", "id": "REV-UNIT-0026", "measure": ["value"], "op": "convert"}
+{"args": {"from": "centimeters", "to": "feet", "value": 1000000000.0}, "family": "units", "id": "REV-UNIT-0027", "measure": ["value"], "op": "convert"}
+{"args": {"from": "inches", "to": "feet", "value": 0.0}, "family": "units", "id": "REV-UNIT-0028", "measure": ["value"], "op": "convert"}
+{"args": {"from": "inches", "to": "feet", "value": 1.0}, "family": "units", "id": "REV-UNIT-0029", "measure": ["value"], "op": "convert"}
+{"args": {"from": "inches", "to": "feet", "value": -1.0}, "family": "units", "id": "REV-UNIT-0030", "measure": ["value"], "op": "convert"}
+{"args": {"from": "inches", "to": "feet", "value": 0.001}, "family": "units", "id": "REV-UNIT-0031", "measure": ["value"], "op": "convert"}
+{"args": {"from": "inches", "to": "feet", "value": 2.5}, "family": "units", "id": "REV-UNIT-0032", "measure": ["value"], "op": "convert"}
+{"args": {"from": "inches", "to": "feet", "value": 100.0}, "family": "units", "id": "REV-UNIT-0033", "measure": ["value"], "op": "convert"}
+{"args": {"from": "inches", "to": "feet", "value": 12345.6789}, "family": "units", "id": "REV-UNIT-0034", "measure": ["value"], "op": "convert"}
+{"args": {"from": "inches", "to": "feet", "value": 1e-06}, "family": "units", "id": "REV-UNIT-0035", "measure": ["value"], "op": "convert"}
+{"args": {"from": "inches", "to": "feet", "value": 1000000000.0}, "family": "units", "id": "REV-UNIT-0036", "measure": ["value"], "op": "convert"}
+{"args": {"from": "feet", "to": "meters", "value": 0.0}, "family": "units", "id": "REV-UNIT-0037", "measure": ["value"], "op": "convert"}
+{"args": {"from": "feet", "to": "meters", "value": 1.0}, "family": "units", "id": "REV-UNIT-0038", "measure": ["value"], "op": "convert"}
+{"args": {"from": "feet", "to": "meters", "value": -1.0}, "family": "units", "id": "REV-UNIT-0039", "measure": ["value"], "op": "convert"}
+{"args": {"from": "feet", "to": "meters", "value": 0.001}, "family": "units", "id": "REV-UNIT-0040", "measure": ["value"], "op": "convert"}
+{"args": {"from": "feet", "to": "meters", "value": 2.5}, "family": "units", "id": "REV-UNIT-0041", "measure": ["value"], "op": "convert"}
+{"args": {"from": "feet", "to": "meters", "value": 100.0}, "family": "units", "id": "REV-UNIT-0042", "measure": ["value"], "op": "convert"}
+{"args": {"from": "feet", "to": "meters", "value": 12345.6789}, "family": "units", "id": "REV-UNIT-0043", "measure": ["value"], "op": "convert"}
+{"args": {"from": "feet", "to": "meters", "value": 1e-06}, "family": "units", "id": "REV-UNIT-0044", "measure": ["value"], "op": "convert"}
+{"args": {"from": "feet", "to": "meters", "value": 1000000000.0}, "family": "units", "id": "REV-UNIT-0045", "measure": ["value"], "op": "convert"}
+{"args": {"from": "feet", "to": "millimeters", "value": 0.0}, "family": "units", "id": "REV-UNIT-0046", "measure": ["value"], "op": "convert"}
+{"args": {"from": "feet", "to": "millimeters", "value": 1.0}, "family": "units", "id": "REV-UNIT-0047", "measure": ["value"], "op": "convert"}
+{"args": {"from": "feet", "to": "millimeters", "value": -1.0}, "family": "units", "id": "REV-UNIT-0048", "measure": ["value"], "op": "convert"}
+{"args": {"from": "feet", "to": "millimeters", "value": 0.001}, "family": "units", "id": "REV-UNIT-0049", "measure": ["value"], "op": "convert"}
+{"args": {"from": "feet", "to": "millimeters", "value": 2.5}, "family": "units", "id": "REV-UNIT-0050", "measure": ["value"], "op": "convert"}
+{"args": {"from": "feet", "to": "millimeters", "value": 100.0}, "family": "units", "id": "REV-UNIT-0051", "measure": ["value"], "op": "convert"}
+{"args": {"from": "feet", "to": "millimeters", "value": 12345.6789}, "family": "units", "id": "REV-UNIT-0052", "measure": ["value"], "op": "convert"}
+{"args": {"from": "feet", "to": "millimeters", "value": 1e-06}, "family": "units", "id": "REV-UNIT-0053", "measure": ["value"], "op": "convert"}
+{"args": {"from": "feet", "to": "millimeters", "value": 1000000000.0}, "family": "units", "id": "REV-UNIT-0054", "measure": ["value"], "op": "convert"}
+{"args": {"from": "squareMeters", "to": "squareFeet", "value": 0.0}, "family": "units", "id": "REV-UNIT-0055", "measure": ["value"], "op": "convert"}
+{"args": {"from": "squareMeters", "to": "squareFeet", "value": 1.0}, "family": "units", "id": "REV-UNIT-0056", "measure": ["value"], "op": "convert"}
+{"args": {"from": "squareMeters", "to": "squareFeet", "value": -1.0}, "family": "units", "id": "REV-UNIT-0057", "measure": ["value"], "op": "convert"}
+{"args": {"from": "squareMeters", "to": "squareFeet", "value": 0.001}, "family": "units", "id": "REV-UNIT-0058", "measure": ["value"], "op": "convert"}
+{"args": {"from": "squareMeters", "to": "squareFeet", "value": 2.5}, "family": "units", "id": "REV-UNIT-0059", "measure": ["value"], "op": "convert"}
+{"args": {"from": "squareMeters", "to": "squareFeet", "value": 100.0}, "family": "units", "id": "REV-UNIT-0060", "measure": ["value"], "op": "convert"}
+{"args": {"from": "squareMeters", "to": "squareFeet", "value": 12345.6789}, "family": "units", "id": "REV-UNIT-0061", "measure": ["value"], "op": "convert"}
+{"args": {"from": "squareMeters", "to": "squareFeet", "value": 1e-06}, "family": "units", "id": "REV-UNIT-0062", "measure": ["value"], "op": "convert"}
+{"args": {"from": "squareMeters", "to": "squareFeet", "value": 1000000000.0}, "family": "units", "id": "REV-UNIT-0063", "measure": ["value"], "op": "convert"}
+{"args": {"from": "squareFeet", "to": "squareMeters", "value": 0.0}, "family": "units", "id": "REV-UNIT-0064", "measure": ["value"], "op": "convert"}
+{"args": {"from": "squareFeet", "to": "squareMeters", "value": 1.0}, "family": "units", "id": "REV-UNIT-0065", "measure": ["value"], "op": "convert"}
+{"args": {"from": "squareFeet", "to": "squareMeters", "value": -1.0}, "family": "units", "id": "REV-UNIT-0066", "measure": ["value"], "op": "convert"}
+{"args": {"from": "squareFeet", "to": "squareMeters", "value": 0.001}, "family": "units", "id": "REV-UNIT-0067", "measure": ["value"], "op": "convert"}
+{"args": {"from": "squareFeet", "to": "squareMeters", "value": 2.5}, "family": "units", "id": "REV-UNIT-0068", "measure": ["value"], "op": "convert"}
+{"args": {"from": "squareFeet", "to": "squareMeters", "value": 100.0}, "family": "units", "id": "REV-UNIT-0069", "measure": ["value"], "op": "convert"}
+{"args": {"from": "squareFeet", "to": "squareMeters", "value": 12345.6789}, "family": "units", "id": "REV-UNIT-0070", "measure": ["value"], "op": "convert"}
+{"args": {"from": "squareFeet", "to": "squareMeters", "value": 1e-06}, "family": "units", "id": "REV-UNIT-0071", "measure": ["value"], "op": "convert"}
+{"args": {"from": "squareFeet", "to": "squareMeters", "value": 1000000000.0}, "family": "units", "id": "REV-UNIT-0072", "measure": ["value"], "op": "convert"}
+{"args": {"from": "cubicMeters", "to": "cubicFeet", "value": 0.0}, "family": "units", "id": "REV-UNIT-0073", "measure": ["value"], "op": "convert"}
+{"args": {"from": "cubicMeters", "to": "cubicFeet", "value": 1.0}, "family": "units", "id": "REV-UNIT-0074", "measure": ["value"], "op": "convert"}
+{"args": {"from": "cubicMeters", "to": "cubicFeet", "value": -1.0}, "family": "units", "id": "REV-UNIT-0075", "measure": ["value"], "op": "convert"}
+{"args": {"from": "cubicMeters", "to": "cubicFeet", "value": 0.001}, "family": "units", "id": "REV-UNIT-0076", "measure": ["value"], "op": "convert"}
+{"args": {"from": "cubicMeters", "to": "cubicFeet", "value": 2.5}, "family": "units", "id": "REV-UNIT-0077", "measure": ["value"], "op": "convert"}
+{"args": {"from": "cubicMeters", "to": "cubicFeet", "value": 100.0}, "family": "units", "id": "REV-UNIT-0078", "measure": ["value"], "op": "convert"}
+{"args": {"from": "cubicMeters", "to": "cubicFeet", "value": 12345.6789}, "family": "units", "id": "REV-UNIT-0079", "measure": ["value"], "op": "convert"}
+{"args": {"from": "cubicMeters", "to": "cubicFeet", "value": 1e-06}, "family": "units", "id": "REV-UNIT-0080", "measure": ["value"], "op": "convert"}
+{"args": {"from": "cubicMeters", "to": "cubicFeet", "value": 1000000000.0}, "family": "units", "id": "REV-UNIT-0081", "measure": ["value"], "op": "convert"}
+{"args": {"from": "cubicFeet", "to": "cubicMeters", "value": 0.0}, "family": "units", "id": "REV-UNIT-0082", "measure": ["value"], "op": "convert"}
+{"args": {"from": "cubicFeet", "to": "cubicMeters", "value": 1.0}, "family": "units", "id": "REV-UNIT-0083", "measure": ["value"], "op": "convert"}
+{"args": {"from": "cubicFeet", "to": "cubicMeters", "value": -1.0}, "family": "units", "id": "REV-UNIT-0084", "measure": ["value"], "op": "convert"}
+{"args": {"from": "cubicFeet", "to": "cubicMeters", "value": 0.001}, "family": "units", "id": "REV-UNIT-0085", "measure": ["value"], "op": "convert"}
+{"args": {"from": "cubicFeet", "to": "cubicMeters", "value": 2.5}, "family": "units", "id": "REV-UNIT-0086", "measure": ["value"], "op": "convert"}
+{"args": {"from": "cubicFeet", "to": "cubicMeters", "value": 100.0}, "family": "units", "id": "REV-UNIT-0087", "measure": ["value"], "op": "convert"}
+{"args": {"from": "cubicFeet", "to": "cubicMeters", "value": 12345.6789}, "family": "units", "id": "REV-UNIT-0088", "measure": ["value"], "op": "convert"}
+{"args": {"from": "cubicFeet", "to": "cubicMeters", "value": 1e-06}, "family": "units", "id": "REV-UNIT-0089", "measure": ["value"], "op": "convert"}
+{"args": {"from": "cubicFeet", "to": "cubicMeters", "value": 1000000000.0}, "family": "units", "id": "REV-UNIT-0090", "measure": ["value"], "op": "convert"}
+{"args": {"from": "degrees", "to": "radians", "value": 0.0}, "family": "units", "id": "REV-UNIT-0091", "measure": ["value"], "op": "convert"}
+{"args": {"from": "degrees", "to": "radians", "value": 1.0}, "family": "units", "id": "REV-UNIT-0092", "measure": ["value"], "op": "convert"}
+{"args": {"from": "degrees", "to": "radians", "value": -1.0}, "family": "units", "id": "REV-UNIT-0093", "measure": ["value"], "op": "convert"}
+{"args": {"from": "degrees", "to": "radians", "value": 0.001}, "family": "units", "id": "REV-UNIT-0094", "measure": ["value"], "op": "convert"}
+{"args": {"from": "degrees", "to": "radians", "value": 2.5}, "family": "units", "id": "REV-UNIT-0095", "measure": ["value"], "op": "convert"}
+{"args": {"from": "degrees", "to": "radians", "value": 100.0}, "family": "units", "id": "REV-UNIT-0096", "measure": ["value"], "op": "convert"}
+{"args": {"from": "degrees", "to": "radians", "value": 12345.6789}, "family": "units", "id": "REV-UNIT-0097", "measure": ["value"], "op": "convert"}
+{"args": {"from": "degrees", "to": "radians", "value": 1e-06}, "family": "units", "id": "REV-UNIT-0098", "measure": ["value"], "op": "convert"}
+{"args": {"from": "degrees", "to": "radians", "value": 1000000000.0}, "family": "units", "id": "REV-UNIT-0099", "measure": ["value"], "op": "convert"}
+{"args": {"from": "radians", "to": "degrees", "value": 0.0}, "family": "units", "id": "REV-UNIT-0100", "measure": ["value"], "op": "convert"}
+{"args": {"from": "radians", "to": "degrees", "value": 1.0}, "family": "units", "id": "REV-UNIT-0101", "measure": ["value"], "op": "convert"}
+{"args": {"from": "radians", "to": "degrees", "value": -1.0}, "family": "units", "id": "REV-UNIT-0102", "measure": ["value"], "op": "convert"}
+{"args": {"from": "radians", "to": "degrees", "value": 0.001}, "family": "units", "id": "REV-UNIT-0103", "measure": ["value"], "op": "convert"}
+{"args": {"from": "radians", "to": "degrees", "value": 2.5}, "family": "units", "id": "REV-UNIT-0104", "measure": ["value"], "op": "convert"}
+{"args": {"from": "radians", "to": "degrees", "value": 100.0}, "family": "units", "id": "REV-UNIT-0105", "measure": ["value"], "op": "convert"}
+{"args": {"from": "radians", "to": "degrees", "value": 12345.6789}, "family": "units", "id": "REV-UNIT-0106", "measure": ["value"], "op": "convert"}
+{"args": {"from": "radians", "to": "degrees", "value": 1e-06}, "family": "units", "id": "REV-UNIT-0107", "measure": ["value"], "op": "convert"}
+{"args": {"from": "radians", "to": "degrees", "value": 1000000000.0}, "family": "units", "id": "REV-UNIT-0108", "measure": ["value"], "op": "convert"}
+{"args": {"accuracy": 0, "unit": "meters", "value_m": 0.0}, "family": "units", "id": "REV-FMT-0001", "measure": ["roundtrip_ft", "str_len"], "op": "format_roundtrip"}
+{"args": {"accuracy": 1, "unit": "meters", "value_m": 0.0}, "family": "units", "id": "REV-FMT-0002", "measure": ["roundtrip_ft", "str_len"], "op": "format_roundtrip"}
+{"args": {"accuracy": 2, "unit": "meters", "value_m": 0.0}, "family": "units", "id": "REV-FMT-0003", "measure": ["roundtrip_ft", "str_len"], "op": "format_roundtrip"}
+{"args": {"accuracy": 3, "unit": "meters", "value_m": 0.0}, "family": "units", "id": "REV-FMT-0004", "measure": ["roundtrip_ft", "str_len"], "op": "format_roundtrip"}
+{"args": {"accuracy": 4, "unit": "meters", "value_m": 0.0}, "family": "units", "id": "REV-FMT-0005", "measure": ["roundtrip_ft", "str_len"], "op": "format_roundtrip"}
+{"args": {"accuracy": 0, "unit": "meters", "value_m": 0.5}, "family": "units", "id": "REV-FMT-0006", "measure": ["roundtrip_ft", "str_len"], "op": "format_roundtrip"}
+{"args": {"accuracy": 1, "unit": "meters", "value_m": 0.5}, "family": "units", "id": "REV-FMT-0007", "measure": ["roundtrip_ft", "str_len"], "op": "format_roundtrip"}
+{"args": {"accuracy": 2, "unit": "meters", "value_m": 0.5}, "family": "units", "id": "REV-FMT-0008", "measure": ["roundtrip_ft", "str_len"], "op": "format_roundtrip"}
+{"args": {"accuracy": 3, "unit": "meters", "value_m": 0.5}, "family": "units", "id": "REV-FMT-0009", "measure": ["roundtrip_ft", "str_len"], "op": "format_roundtrip"}
+{"args": {"accuracy": 4, "unit": "meters", "value_m": 0.5}, "family": "units", "id": "REV-FMT-0010", "measure": ["roundtrip_ft", "str_len"], "op": "format_roundtrip"}
+{"args": {"accuracy": 0, "unit": "meters", "value_m": 1.0}, "family": "units", "id": "REV-FMT-0011", "measure": ["roundtrip_ft", "str_len"], "op": "format_roundtrip"}
+{"args": {"accuracy": 1, "unit": "meters", "value_m": 1.0}, "family": "units", "id": "REV-FMT-0012", "measure": ["roundtrip_ft", "str_len"], "op": "format_roundtrip"}
+{"args": {"accuracy": 2, "unit": "meters", "value_m": 1.0}, "family": "units", "id": "REV-FMT-0013", "measure": ["roundtrip_ft", "str_len"], "op": "format_roundtrip"}
+{"args": {"accuracy": 3, "unit": "meters", "value_m": 1.0}, "family": "units", "id": "REV-FMT-0014", "measure": ["roundtrip_ft", "str_len"], "op": "format_roundtrip"}
+{"args": {"accuracy": 4, "unit": "meters", "value_m": 1.0}, "family": "units", "id": "REV-FMT-0015", "measure": ["roundtrip_ft", "str_len"], "op": "format_roundtrip"}
+{"args": {"accuracy": 0, "unit": "meters", "value_m": 1.2345}, "family": "units", "id": "REV-FMT-0016", "measure": ["roundtrip_ft", "str_len"], "op": "format_roundtrip"}
+{"args": {"accuracy": 1, "unit": "meters", "value_m": 1.2345}, "family": "units", "id": "REV-FMT-0017", "measure": ["roundtrip_ft", "str_len"], "op": "format_roundtrip"}
+{"args": {"accuracy": 2, "unit": "meters", "value_m": 1.2345}, "family": "units", "id": "REV-FMT-0018", "measure": ["roundtrip_ft", "str_len"], "op": "format_roundtrip"}
+{"args": {"accuracy": 3, "unit": "meters", "value_m": 1.2345}, "family": "units", "id": "REV-FMT-0019", "measure": ["roundtrip_ft", "str_len"], "op": "format_roundtrip"}
+{"args": {"accuracy": 4, "unit": "meters", "value_m": 1.2345}, "family": "units", "id": "REV-FMT-0020", "measure": ["roundtrip_ft", "str_len"], "op": "format_roundtrip"}
+{"args": {"accuracy": 0, "unit": "meters", "value_m": 12.0}, "family": "units", "id": "REV-FMT-0021", "measure": ["roundtrip_ft", "str_len"], "op": "format_roundtrip"}
+{"args": {"accuracy": 1, "unit": "meters", "value_m": 12.0}, "family": "units", "id": "REV-FMT-0022", "measure": ["roundtrip_ft", "str_len"], "op": "format_roundtrip"}
+{"args": {"accuracy": 2, "unit": "meters", "value_m": 12.0}, "family": "units", "id": "REV-FMT-0023", "measure": ["roundtrip_ft", "str_len"], "op": "format_roundtrip"}
+{"args": {"accuracy": 3, "unit": "meters", "value_m": 12.0}, "family": "units", "id": "REV-FMT-0024", "measure": ["roundtrip_ft", "str_len"], "op": "format_roundtrip"}
+{"args": {"accuracy": 4, "unit": "meters", "value_m": 12.0}, "family": "units", "id": "REV-FMT-0025", "measure": ["roundtrip_ft", "str_len"], "op": "format_roundtrip"}
+{"args": {"accuracy": 0, "unit": "meters", "value_m": 100.25}, "family": "units", "id": "REV-FMT-0026", "measure": ["roundtrip_ft", "str_len"], "op": "format_roundtrip"}
+{"args": {"accuracy": 1, "unit": "meters", "value_m": 100.25}, "family": "units", "id": "REV-FMT-0027", "measure": ["roundtrip_ft", "str_len"], "op": "format_roundtrip"}
+{"args": {"accuracy": 2, "unit": "meters", "value_m": 100.25}, "family": "units", "id": "REV-FMT-0028", "measure": ["roundtrip_ft", "str_len"], "op": "format_roundtrip"}
+{"args": {"accuracy": 3, "unit": "meters", "value_m": 100.25}, "family": "units", "id": "REV-FMT-0029", "measure": ["roundtrip_ft", "str_len"], "op": "format_roundtrip"}
+{"args": {"accuracy": 4, "unit": "meters", "value_m": 100.25}, "family": "units", "id": "REV-FMT-0030", "measure": ["roundtrip_ft", "str_len"], "op": "format_roundtrip"}
+{"args": {"accuracy": 0, "unit": "meters", "value_m": 3.14159265}, "family": "units", "id": "REV-FMT-0031", "measure": ["roundtrip_ft", "str_len"], "op": "format_roundtrip"}
+{"args": {"accuracy": 1, "unit": "meters", "value_m": 3.14159265}, "family": "units", "id": "REV-FMT-0032", "measure": ["roundtrip_ft", "str_len"], "op": "format_roundtrip"}
+{"args": {"accuracy": 2, "unit": "meters", "value_m": 3.14159265}, "family": "units", "id": "REV-FMT-0033", "measure": ["roundtrip_ft", "str_len"], "op": "format_roundtrip"}
+{"args": {"accuracy": 3, "unit": "meters", "value_m": 3.14159265}, "family": "units", "id": "REV-FMT-0034", "measure": ["roundtrip_ft", "str_len"], "op": "format_roundtrip"}
+{"args": {"accuracy": 4, "unit": "meters", "value_m": 3.14159265}, "family": "units", "id": "REV-FMT-0035", "measure": ["roundtrip_ft", "str_len"], "op": "format_roundtrip"}
+{"args": {"accuracy": 0, "unit": "meters", "value_m": 1000.0}, "family": "units", "id": "REV-FMT-0036", "measure": ["roundtrip_ft", "str_len"], "op": "format_roundtrip"}
+{"args": {"accuracy": 1, "unit": "meters", "value_m": 1000.0}, "family": "units", "id": "REV-FMT-0037", "measure": ["roundtrip_ft", "str_len"], "op": "format_roundtrip"}
+{"args": {"accuracy": 2, "unit": "meters", "value_m": 1000.0}, "family": "units", "id": "REV-FMT-0038", "measure": ["roundtrip_ft", "str_len"], "op": "format_roundtrip"}
+{"args": {"accuracy": 3, "unit": "meters", "value_m": 1000.0}, "family": "units", "id": "REV-FMT-0039", "measure": ["roundtrip_ft", "str_len"], "op": "format_roundtrip"}
+{"args": {"accuracy": 4, "unit": "meters", "value_m": 1000.0}, "family": "units", "id": "REV-FMT-0040", "measure": ["roundtrip_ft", "str_len"], "op": "format_roundtrip"}
+{"args": {"accuracy": 0, "unit": "meters", "value_m": 0.0004}, "family": "units", "id": "REV-FMT-0041", "measure": ["roundtrip_ft", "str_len"], "op": "format_roundtrip"}
+{"args": {"accuracy": 1, "unit": "meters", "value_m": 0.0004}, "family": "units", "id": "REV-FMT-0042", "measure": ["roundtrip_ft", "str_len"], "op": "format_roundtrip"}
+{"args": {"accuracy": 2, "unit": "meters", "value_m": 0.0004}, "family": "units", "id": "REV-FMT-0043", "measure": ["roundtrip_ft", "str_len"], "op": "format_roundtrip"}
+{"args": {"accuracy": 3, "unit": "meters", "value_m": 0.0004}, "family": "units", "id": "REV-FMT-0044", "measure": ["roundtrip_ft", "str_len"], "op": "format_roundtrip"}
+{"args": {"accuracy": 4, "unit": "meters", "value_m": 0.0004}, "family": "units", "id": "REV-FMT-0045", "measure": ["roundtrip_ft", "str_len"], "op": "format_roundtrip"}
+{"args": {}, "family": "tolerances", "id": "REV-TOL-0001", "measure": ["short_curve_tol_ft", "vertex_tol_ft", "angle_tol_rad"], "op": "read_tolerances"}
+{"args": {"height_m": 1.0, "length_m": 0.1}, "family": "walls", "id": "REV-WALL-0001", "measure": ["length_ft", "height_ft", "area_sqft", "volume_cuft", "faces", "edges", "solid_volume_cuft"], "op": "wall_straight"}
+{"args": {"height_m": 2.4, "length_m": 0.1}, "family": "walls", "id": "REV-WALL-0002", "measure": ["length_ft", "height_ft", "area_sqft", "volume_cuft", "faces", "edges", "solid_volume_cuft"], "op": "wall_straight"}
+{"args": {"height_m": 3.0, "length_m": 0.1}, "family": "walls", "id": "REV-WALL-0003", "measure": ["length_ft", "height_ft", "area_sqft", "volume_cuft", "faces", "edges", "solid_volume_cuft"], "op": "wall_straight"}
+{"args": {"height_m": 6.0, "length_m": 0.1}, "family": "walls", "id": "REV-WALL-0004", "measure": ["length_ft", "height_ft", "area_sqft", "volume_cuft", "faces", "edges", "solid_volume_cuft"], "op": "wall_straight"}
+{"args": {"height_m": 1.0, "length_m": 0.5}, "family": "walls", "id": "REV-WALL-0005", "measure": ["length_ft", "height_ft", "area_sqft", "volume_cuft", "faces", "edges", "solid_volume_cuft"], "op": "wall_straight"}
+{"args": {"height_m": 2.4, "length_m": 0.5}, "family": "walls", "id": "REV-WALL-0006", "measure": ["length_ft", "height_ft", "area_sqft", "volume_cuft", "faces", "edges", "solid_volume_cuft"], "op": "wall_straight"}
+{"args": {"height_m": 3.0, "length_m": 0.5}, "family": "walls", "id": "REV-WALL-0007", "measure": ["length_ft", "height_ft", "area_sqft", "volume_cuft", "faces", "edges", "solid_volume_cuft"], "op": "wall_straight"}
+{"args": {"height_m": 6.0, "length_m": 0.5}, "family": "walls", "id": "REV-WALL-0008", "measure": ["length_ft", "height_ft", "area_sqft", "volume_cuft", "faces", "edges", "solid_volume_cuft"], "op": "wall_straight"}
+{"args": {"height_m": 1.0, "length_m": 1.0}, "family": "walls", "id": "REV-WALL-0009", "measure": ["length_ft", "height_ft", "area_sqft", "volume_cuft", "faces", "edges", "solid_volume_cuft"], "op": "wall_straight"}
+{"args": {"height_m": 2.4, "length_m": 1.0}, "family": "walls", "id": "REV-WALL-0010", "measure": ["length_ft", "height_ft", "area_sqft", "volume_cuft", "faces", "edges", "solid_volume_cuft"], "op": "wall_straight"}
+{"args": {"height_m": 3.0, "length_m": 1.0}, "family": "walls", "id": "REV-WALL-0011", "measure": ["length_ft", "height_ft", "area_sqft", "volume_cuft", "faces", "edges", "solid_volume_cuft"], "op": "wall_straight"}
+{"args": {"height_m": 6.0, "length_m": 1.0}, "family": "walls", "id": "REV-WALL-0012", "measure": ["length_ft", "height_ft", "area_sqft", "volume_cuft", "faces", "edges", "solid_volume_cuft"], "op": "wall_straight"}
+{"args": {"height_m": 1.0, "length_m": 2.5}, "family": "walls", "id": "REV-WALL-0013", "measure": ["length_ft", "height_ft", "area_sqft", "volume_cuft", "faces", "edges", "solid_volume_cuft"], "op": "wall_straight"}
+{"args": {"height_m": 2.4, "length_m": 2.5}, "family": "walls", "id": "REV-WALL-0014", "measure": ["length_ft", "height_ft", "area_sqft", "volume_cuft", "faces", "edges", "solid_volume_cuft"], "op": "wall_straight"}
+{"args": {"height_m": 3.0, "length_m": 2.5}, "family": "walls", "id": "REV-WALL-0015", "measure": ["length_ft", "height_ft", "area_sqft", "volume_cuft", "faces", "edges", "solid_volume_cuft"], "op": "wall_straight"}
+{"args": {"height_m": 6.0, "length_m": 2.5}, "family": "walls", "id": "REV-WALL-0016", "measure": ["length_ft", "height_ft", "area_sqft", "volume_cuft", "faces", "edges", "solid_volume_cuft"], "op": "wall_straight"}
+{"args": {"height_m": 1.0, "length_m": 4.0}, "family": "walls", "id": "REV-WALL-0017", "measure": ["length_ft", "height_ft", "area_sqft", "volume_cuft", "faces", "edges", "solid_volume_cuft"], "op": "wall_straight"}
+{"args": {"height_m": 2.4, "length_m": 4.0}, "family": "walls", "id": "REV-WALL-0018", "measure": ["length_ft", "height_ft", "area_sqft", "volume_cuft", "faces", "edges", "solid_volume_cuft"], "op": "wall_straight"}
+{"args": {"height_m": 3.0, "length_m": 4.0}, "family": "walls", "id": "REV-WALL-0019", "measure": ["length_ft", "height_ft", "area_sqft", "volume_cuft", "faces", "edges", "solid_volume_cuft"], "op": "wall_straight"}
+{"args": {"height_m": 6.0, "length_m": 4.0}, "family": "walls", "id": "REV-WALL-0020", "measure": ["length_ft", "height_ft", "area_sqft", "volume_cuft", "faces", "edges", "solid_volume_cuft"], "op": "wall_straight"}
+{"args": {"height_m": 1.0, "length_m": 7.3}, "family": "walls", "id": "REV-WALL-0021", "measure": ["length_ft", "height_ft", "area_sqft", "volume_cuft", "faces", "edges", "solid_volume_cuft"], "op": "wall_straight"}
+{"args": {"height_m": 2.4, "length_m": 7.3}, "family": "walls", "id": "REV-WALL-0022", "measure": ["length_ft", "height_ft", "area_sqft", "volume_cuft", "faces", "edges", "solid_volume_cuft"], "op": "wall_straight"}
+{"args": {"height_m": 3.0, "length_m": 7.3}, "family": "walls", "id": "REV-WALL-0023", "measure": ["length_ft", "height_ft", "area_sqft", "volume_cuft", "faces", "edges", "solid_volume_cuft"], "op": "wall_straight"}
+{"args": {"height_m": 6.0, "length_m": 7.3}, "family": "walls", "id": "REV-WALL-0024", "measure": ["length_ft", "height_ft", "area_sqft", "volume_cuft", "faces", "edges", "solid_volume_cuft"], "op": "wall_straight"}
+{"args": {"height_m": 1.0, "length_m": 12.5}, "family": "walls", "id": "REV-WALL-0025", "measure": ["length_ft", "height_ft", "area_sqft", "volume_cuft", "faces", "edges", "solid_volume_cuft"], "op": "wall_straight"}
+{"args": {"height_m": 2.4, "length_m": 12.5}, "family": "walls", "id": "REV-WALL-0026", "measure": ["length_ft", "height_ft", "area_sqft", "volume_cuft", "faces", "edges", "solid_volume_cuft"], "op": "wall_straight"}
+{"args": {"height_m": 3.0, "length_m": 12.5}, "family": "walls", "id": "REV-WALL-0027", "measure": ["length_ft", "height_ft", "area_sqft", "volume_cuft", "faces", "edges", "solid_volume_cuft"], "op": "wall_straight"}
+{"args": {"height_m": 6.0, "length_m": 12.5}, "family": "walls", "id": "REV-WALL-0028", "measure": ["length_ft", "height_ft", "area_sqft", "volume_cuft", "faces", "edges", "solid_volume_cuft"], "op": "wall_straight"}
+{"args": {"height_m": 1.0, "length_m": 20.0}, "family": "walls", "id": "REV-WALL-0029", "measure": ["length_ft", "height_ft", "area_sqft", "volume_cuft", "faces", "edges", "solid_volume_cuft"], "op": "wall_straight"}
+{"args": {"height_m": 2.4, "length_m": 20.0}, "family": "walls", "id": "REV-WALL-0030", "measure": ["length_ft", "height_ft", "area_sqft", "volume_cuft", "faces", "edges", "solid_volume_cuft"], "op": "wall_straight"}
+{"args": {"height_m": 3.0, "length_m": 20.0}, "family": "walls", "id": "REV-WALL-0031", "measure": ["length_ft", "height_ft", "area_sqft", "volume_cuft", "faces", "edges", "solid_volume_cuft"], "op": "wall_straight"}
+{"args": {"height_m": 6.0, "length_m": 20.0}, "family": "walls", "id": "REV-WALL-0032", "measure": ["length_ft", "height_ft", "area_sqft", "volume_cuft", "faces", "edges", "solid_volume_cuft"], "op": "wall_straight"}
+{"args": {"angle_deg": 15, "height_m": 3.0, "length_m": 4.0}, "family": "walls", "id": "REV-WALL-0033", "measure": ["length_ft", "height_ft", "area_sqft", "volume_cuft", "faces", "edges", "solid_volume_cuft"], "op": "wall_straight_angle"}
+{"args": {"angle_deg": 30, "height_m": 3.0, "length_m": 4.0}, "family": "walls", "id": "REV-WALL-0034", "measure": ["length_ft", "height_ft", "area_sqft", "volume_cuft", "faces", "edges", "solid_volume_cuft"], "op": "wall_straight_angle"}
+{"args": {"angle_deg": 45, "height_m": 3.0, "length_m": 4.0}, "family": "walls", "id": "REV-WALL-0035", "measure": ["length_ft", "height_ft", "area_sqft", "volume_cuft", "faces", "edges", "solid_volume_cuft"], "op": "wall_straight_angle"}
+{"args": {"angle_deg": 60, "height_m": 3.0, "length_m": 4.0}, "family": "walls", "id": "REV-WALL-0036", "measure": ["length_ft", "height_ft", "area_sqft", "volume_cuft", "faces", "edges", "solid_volume_cuft"], "op": "wall_straight_angle"}
+{"args": {"angle_deg": 90, "height_m": 3.0, "length_m": 4.0}, "family": "walls", "id": "REV-WALL-0037", "measure": ["length_ft", "height_ft", "area_sqft", "volume_cuft", "faces", "edges", "solid_volume_cuft"], "op": "wall_straight_angle"}
+{"args": {"angle_deg": 135, "height_m": 3.0, "length_m": 4.0}, "family": "walls", "id": "REV-WALL-0038", "measure": ["length_ft", "height_ft", "area_sqft", "volume_cuft", "faces", "edges", "solid_volume_cuft"], "op": "wall_straight_angle"}
+{"args": {"height_m": 3.0, "radius_m": 3.0, "sweep_deg": 90}, "family": "walls", "id": "REV-WALL-0039", "measure": ["length_ft", "height_ft", "area_sqft", "volume_cuft", "faces", "edges", "solid_volume_cuft"], "op": "wall_arc"}
+{"args": {"height_m": 3.0, "radius_m": 3.0, "sweep_deg": 180}, "family": "walls", "id": "REV-WALL-0040", "measure": ["length_ft", "height_ft", "area_sqft", "volume_cuft", "faces", "edges", "solid_volume_cuft"], "op": "wall_arc"}
+{"args": {"height_m": 3.0, "radius_m": 3.0, "sweep_deg": 270}, "family": "walls", "id": "REV-WALL-0041", "measure": ["length_ft", "height_ft", "area_sqft", "volume_cuft", "faces", "edges", "solid_volume_cuft"], "op": "wall_arc"}
+{"args": {"height_m": 3.0, "radius_m": 10.0, "sweep_deg": 45}, "family": "walls", "id": "REV-WALL-0042", "measure": ["length_ft", "height_ft", "area_sqft", "volume_cuft", "faces", "edges", "solid_volume_cuft"], "op": "wall_arc"}
+{"args": {"height_m": 3.0, "radius_m": 0.5, "sweep_deg": 90}, "family": "walls", "id": "REV-WALL-0043", "measure": ["length_ft", "height_ft", "area_sqft", "volume_cuft", "faces", "edges", "solid_volume_cuft"], "op": "wall_arc"}
+{"args": {"h_m": 4, "height_m": 3.0, "w_m": 5}, "family": "wall_joins", "id": "REV-JOIN-0001", "measure": ["walls", "area_sqft_total", "volume_cuft_total", "solid_volume_cuft_total", "faces_total"], "op": "walls_room_rect"}
+{"args": {"h_m": 3, "height_m": 3.0, "w_m": 3}, "family": "wall_joins", "id": "REV-JOIN-0002", "measure": ["walls", "area_sqft_total", "volume_cuft_total", "solid_volume_cuft_total", "faces_total"], "op": "walls_room_rect"}
+{"args": {"h_m": 2, "height_m": 3.0, "w_m": 6}, "family": "wall_joins", "id": "REV-JOIN-0003", "measure": ["walls", "area_sqft_total", "volume_cuft_total", "solid_volume_cuft_total", "faces_total"], "op": "walls_room_rect"}
+{"args": {"h_m": 6, "height_m": 3.0, "w_m": 2}, "family": "wall_joins", "id": "REV-JOIN-0004", "measure": ["walls", "area_sqft_total", "volume_cuft_total", "solid_volume_cuft_total", "faces_total"], "op": "walls_room_rect"}
+{"args": {"h_m": 10, "height_m": 3.0, "w_m": 10}, "family": "wall_joins", "id": "REV-JOIN-0005", "measure": ["walls", "area_sqft_total", "volume_cuft_total", "solid_volume_cuft_total", "faces_total"], "op": "walls_room_rect"}
+{"args": {"a_m": 4.0, "angle_deg": 30, "b_m": 3.0, "height_m": 3.0}, "family": "wall_joins", "id": "REV-JOIN-0006", "measure": ["walls", "area_sqft_total", "volume_cuft_total", "solid_volume_cuft_total", "faces_total"], "op": "walls_corner"}
+{"args": {"a_m": 4.0, "angle_deg": 60, "b_m": 3.0, "height_m": 3.0}, "family": "wall_joins", "id": "REV-JOIN-0007", "measure": ["walls", "area_sqft_total", "volume_cuft_total", "solid_volume_cuft_total", "faces_total"], "op": "walls_corner"}
+{"args": {"a_m": 4.0, "angle_deg": 90, "b_m": 3.0, "height_m": 3.0}, "family": "wall_joins", "id": "REV-JOIN-0008", "measure": ["walls", "area_sqft_total", "volume_cuft_total", "solid_volume_cuft_total", "faces_total"], "op": "walls_corner"}
+{"args": {"a_m": 4.0, "angle_deg": 120, "b_m": 3.0, "height_m": 3.0}, "family": "wall_joins", "id": "REV-JOIN-0009", "measure": ["walls", "area_sqft_total", "volume_cuft_total", "solid_volume_cuft_total", "faces_total"], "op": "walls_corner"}
+{"args": {"a_m": 4.0, "angle_deg": 150, "b_m": 3.0, "height_m": 3.0}, "family": "wall_joins", "id": "REV-JOIN-0010", "measure": ["walls", "area_sqft_total", "volume_cuft_total", "solid_volume_cuft_total", "faces_total"], "op": "walls_corner"}
+{"args": {"a_m": 6.0, "b_m": 3.0, "height_m": 3.0}, "family": "wall_joins", "id": "REV-JOIN-0011", "measure": ["walls", "area_sqft_total", "volume_cuft_total", "solid_volume_cuft_total", "faces_total"], "op": "walls_t_junction"}
+{"args": {"a_m": 6.0, "b_m": 6.0, "height_m": 3.0}, "family": "wall_joins", "id": "REV-JOIN-0012", "measure": ["walls", "area_sqft_total", "volume_cuft_total", "solid_volume_cuft_total", "faces_total"], "op": "walls_cross"}
+{"args": {"poly_m": [[4.0, 0.0], [-2.0, 3.464101615], [-2.0, -3.464101615]]}, "family": "floors", "id": "REV-FLR-0001", "measure": ["area_sqft", "volume_cuft", "perimeter_ft", "faces", "edges"], "op": "floor_poly"}
+{"args": {"poly_m": [[4.0, 0.0], [0.0, 4.0], [-4.0, 0.0], [-0.0, -4.0]]}, "family": "floors", "id": "REV-FLR-0002", "measure": ["area_sqft", "volume_cuft", "perimeter_ft", "faces", "edges"], "op": "floor_poly"}
+{"args": {"poly_m": [[4.0, 0.0], [1.236067977, 3.804226065], [-3.236067977, 2.351141009], [-3.236067977, -2.351141009], [1.236067977, -3.804226065]]}, "family": "floors", "id": "REV-FLR-0003", "measure": ["area_sqft", "volume_cuft", "perimeter_ft", "faces", "edges"], "op": "floor_poly"}
+{"args": {"poly_m": [[4.0, 0.0], [2.0, 3.464101615], [-2.0, 3.464101615], [-4.0, 0.0], [-2.0, -3.464101615], [2.0, -3.464101615]]}, "family": "floors", "id": "REV-FLR-0004", "measure": ["area_sqft", "volume_cuft", "perimeter_ft", "faces", "edges"], "op": "floor_poly"}
+{"args": {"poly_m": [[4.0, 0.0], [2.493959207, 3.12732593], [-0.890083736, 3.899711649], [-3.603875472, 1.735534956], [-3.603875472, -1.735534956], [-0.890083736, -3.899711649], [2.493959207, -3.12732593]]}, "family": "floors", "id": "REV-FLR-0005", "measure": ["area_sqft", "volume_cuft", "perimeter_ft", "faces", "edges"], "op": "floor_poly"}
+{"args": {"poly_m": [[4.0, 0.0], [2.828427125, 2.828427125], [0.0, 4.0], [-2.828427125, 2.828427125], [-4.0, 0.0], [-2.828427125, -2.828427125], [-0.0, -4.0], [2.828427125, -2.828427125]]}, "family": "floors", "id": "REV-FLR-0006", "measure": ["area_sqft", "volume_cuft", "perimeter_ft", "faces", "edges"], "op": "floor_poly"}
+{"args": {"poly_m": [[4.0, 0.0], [3.064177772, 2.571150439], [0.694592711, 3.939231012], [-2.0, 3.464101615], [-3.758770483, 1.368080573], [-3.758770483, -1.368080573], [-2.0, -3.464101615], [0.694592711, -3.939231012], [3.064177772, -2.571150439]]}, "family": "floors", "id": "REV-FLR-0007", "measure": ["area_sqft", "volume_cuft", "perimeter_ft", "faces", "edges"], "op": "floor_poly"}
+{"args": {"poly_m": [[4.0, 0.0], [3.236067977, 2.351141009], [1.236067977, 3.804226065], [-1.236067977, 3.804226065], [-3.236067977, 2.351141009], [-4.0, 0.0], [-3.236067977, -2.351141009], [-1.236067977, -3.804226065], [1.236067977, -3.804226065], [3.236067977, -2.351141009]]}, "family": "floors", "id": "REV-FLR-0008", "measure": ["area_sqft", "volume_cuft", "perimeter_ft", "faces", "edges"], "op": "floor_poly"}
+{"args": {"poly_m": [[4.0, 0.0], [3.365014131, 2.16256327], [1.661660052, 3.638527981], [-0.569259353, 3.959285768], [-2.619442936, 3.022998297], [-3.837971894, 1.126930227], [-3.837971894, -1.126930227], [-2.619442936, -3.022998297], [-0.569259353, -3.959285768], [1.661660052, -3.638527981], [3.365014131, -2.16256327]]}, "family": "floors", "id": "REV-FLR-0009", "measure": ["area_sqft", "volume_cuft", "perimeter_ft", "faces", "edges"], "op": "floor_poly"}
+{"args": {"poly_m": [[4.0, 0.0], [3.464101615, 2.0], [2.0, 3.464101615], [0.0, 4.0], [-2.0, 3.464101615], [-3.464101615, 2.0], [-4.0, 0.0], [-3.464101615, -2.0], [-2.0, -3.464101615], [-0.0, -4.0], [2.0, -3.464101615], [3.464101615, -2.0]]}, "family": "floors", "id": "REV-FLR-0010", "measure": ["area_sqft", "volume_cuft", "perimeter_ft", "faces", "edges"], "op": "floor_poly"}
+{"args": {"poly_m": [[0, 0], [3, 0], [3, 3], [0, 3]]}, "family": "floors", "id": "REV-FLR-0011", "measure": ["area_sqft", "volume_cuft", "perimeter_ft", "faces", "edges"], "op": "floor_poly"}
+{"args": {"poly_m": [[0, 0], [10, 0], [10, 2], [0, 2]]}, "family": "floors", "id": "REV-FLR-0012", "measure": ["area_sqft", "volume_cuft", "perimeter_ft", "faces", "edges"], "op": "floor_poly"}
+{"args": {"poly_m": [[0, 0], [0.5, 0], [0.5, 40], [0, 40]]}, "family": "floors", "id": "REV-FLR-0013", "measure": ["area_sqft", "volume_cuft", "perimeter_ft", "faces", "edges"], "op": "floor_poly"}
+{"args": {"poly_m": [[0, 0], [6, 0], [6, 4], [0, 4]]}, "family": "floors", "id": "REV-FLR-0014", "measure": ["area_sqft", "volume_cuft", "perimeter_ft", "faces", "edges"], "op": "floor_poly"}
+{"args": {"poly_m": [[0, 0], [8, 0], [8, 0.5], [0.5, 0.5], [0.5, 6], [0, 6]]}, "family": "floors", "id": "REV-FLR-0015", "measure": ["area_sqft", "volume_cuft", "perimeter_ft", "faces", "edges"], "op": "floor_poly"}
+{"args": {"poly_m": [[0, 0], [8, 0], [8, 1.0], [1.0, 1.0], [1.0, 6], [0, 6]]}, "family": "floors", "id": "REV-FLR-0016", "measure": ["area_sqft", "volume_cuft", "perimeter_ft", "faces", "edges"], "op": "floor_poly"}
+{"args": {"poly_m": [[0, 0], [8, 0], [8, 2.0], [2.0, 2.0], [2.0, 6], [0, 6]]}, "family": "floors", "id": "REV-FLR-0017", "measure": ["area_sqft", "volume_cuft", "perimeter_ft", "faces", "edges"], "op": "floor_poly"}
+{"args": {"h_m": 4, "height_m": 3.0, "w_m": 5}, "family": "rooms", "id": "REV-ROOM-0001", "measure": ["area_sqft", "perimeter_ft", "volume_cuft", "count"], "op": "room_in_walls"}
+{"args": {"h_m": 3, "height_m": 3.0, "w_m": 3}, "family": "rooms", "id": "REV-ROOM-0002", "measure": ["area_sqft", "perimeter_ft", "volume_cuft", "count"], "op": "room_in_walls"}
+{"args": {"h_m": 2, "height_m": 3.0, "w_m": 6}, "family": "rooms", "id": "REV-ROOM-0003", "measure": ["area_sqft", "perimeter_ft", "volume_cuft", "count"], "op": "room_in_walls"}
+{"args": {"h_m": 10, "height_m": 3.0, "w_m": 10}, "family": "rooms", "id": "REV-ROOM-0004", "measure": ["area_sqft", "perimeter_ft", "volume_cuft", "count"], "op": "room_in_walls"}
