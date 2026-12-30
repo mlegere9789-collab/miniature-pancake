@@ -332,11 +332,11 @@ def probe_values(p):
         return ["true", "false", "True", "1", "", " true", "yes"]
     if k == "int":
         lo, hi = p["lo"], p["hi"]
-        return [str(lo), str(hi), str(lo - 1), str(hi + 1), "0", str((lo + hi) // 2), "007", "+5", "1.5", "", "-", "1e2", "-0", " 7", "1234567890123456", "-5", "123456789012345"]
+        return [str(lo), str(hi), str(lo - 1), str(hi + 1), "0", str((lo + hi) // 2), "007", "+5", "1.5", "", "-", "1e2", "-0", " 7", "1234567890123456", "-5", "123456789012345", "-123456789012345", "-1234567890123456"]
     if k == "float":
         lo, hi = p["lo"], p["hi"]
         return [f4(lo), f4(hi), f4(lo - 0.0001), f4(hi + 0.0001), f4(lo - 1000.5), f4(hi + 1000.5), "0", "-0", "-0.00001", "0.00005", "0.12345678", "0.123456789", "1e3", "+1", ".5", "5.", "", "nan", "inf",
-                "1.00004", "1.00006", "00.5", "-1.5", "0.99996", f4((lo + hi) / 2), "123456789012345.5", "1234567890123456"]
+                "1.00004", "1.00006", "00.5", "-1.5", "0.99996", f4((lo + hi) / 2), "123456789012345.5", "1234567890123456", "-123456789012345", "-1234567890123456", "-123456789012345.5"]
     if k == "enum":
         vals = list(p["items"]) + [p["items"][0] + "x", p["items"][0].upper(), "", p["items"][-1][:-1], " " + p["items"][0], ",".join(p["items"][:2])]
         return vals
@@ -378,6 +378,8 @@ def bad_instance_loads(t):
     add(good.replace("end\n", "frob\nend\n", 1))
     add("")
     add(good.replace("prop " + first + " ", "prop " + first, 1))
+    add(good.replace("prop " + first + " ", "prop  ", 1))
+    add(good + "x")
     return cases
 
 
@@ -415,6 +417,9 @@ def bad_bank_loads(t):
     add(good[:-4])
     add(good + "end\n")
     add("")
+    add(good + "x")
+    add(good.replace("block 1 %s 0 One" % t, "block 1 %s 0" % t, 1))
+    add(good.replace("block 1 %s 0 One" % t, "block 1", 1))
     return cases
 
 
@@ -427,9 +432,9 @@ def battery(t, mgr):
     props = eff_props(t)
     p0 = props[0]
     ops = [mk(t, "A"), mk(t, "A"), mk(t, "A"), ("rename", "3", "A", ""), ("rename", "2", "A.001", ""), mk(t, ""), mk(t, "n" * 64), mk(t, "b" * 63), mk(t, "b" * 63), mk(t, "b" * 63),
-           mk(t, "tab\there"), mk(t, "sp ace  "), mk(t, "caf\xe9"), mk("Nope", "x"), mk("ID", "x"), mk("MeshVertex", "x"), mk(other, "A"), mk(other, "A"),
+           mk(t, "tab\there"), mk(t, "sp ace  "), mk(t, "caf\xe9"), mk(t, "t~d"), mk(t, "\x7f"), mk(t, " "), mk("Nope", "x"), mk("ID", "x"), mk("MeshVertex", "x"), mk(other, "A"), mk(other, "A"),
            ("rename", "x", "q", ""), ("rename", "99", "q", ""), ("rename", "1", "", ""), ("rename", "1", "A", ""), ("rename", "4", "b" * 63, ""), ("rename", "1", "Z" * 64, ""),
-           ("rename", "0", "q", ""), ("rename", "1234567890", "q", ""), ("rename", "01", "q", "")]
+           ("rename", "0", "q", ""), ("rename", "1234567890", "q", ""), ("rename", "123456789", "q", ""), ("rename", "12345678", "q", ""), ("rename", "01", "q", "")]
     if mgr:
         ops += [("newin", "BlendDataNothing", t, "x"), ("newin", mgr, "Nope", "x"), ("newin", mgr, "Screen" if t != "Screen" else "Camera", "x") if MGR[mgr] not in chain("Screen") else ("newin", mgr, "ID", "x")]
     if len(fam) > 1:

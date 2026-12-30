@@ -235,6 +235,13 @@ inline void CheckScenarios(const RowWant& row, int groups) {
       else if (!CheckConservation(bank).empty()) why = where + CheckConservation(bank);
     }
   }
+  if ((groups & kGroupCreate) != 0) {
+    // a collection that is not declared holds nothing
+    dm::Bank bank;
+    int h = 0;
+    bank.New(row.type, "Keep", &h);
+    if (bank.Count("BlendDataNothing") != 0 || bank.Count("") != 0) why = "an undeclared collection has a count";
+  }
   Report(row, groups == kGroupSave ? "scenario operations: save and load" : groups == kGroupCopy ? "scenario operations: copy" : groups == kGroupUser ? "scenario operations: users and removal"
          : groups == kGroupProp ? "scenario operations: properties" : groups == kGroupCreate ? "scenario operations: creation" : "scenario operations: names", why);
 }

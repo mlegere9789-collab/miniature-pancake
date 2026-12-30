@@ -94,11 +94,12 @@ inline std::vector<const PropSpec*> AllProps(const std::string& type) {
   return out;
 }
 
-// The datablock family that shares one name space: the topmost type below the root datablock type.
+// The datablock family that shares one name space: the topmost type below the root datablock type (the type itself when it has no base or only the root as base).
 inline std::string NameScope(const std::string& type) {
-  const std::vector<const TypeSpec*> chain = Chain(type);
-  if (chain.size() < 2) return type;
-  return chain[chain.size() - 2]->name;
+  std::string scope = type;
+  for (const TypeSpec* t : Chain(type))
+    if (!t->base.empty()) scope = t->name;
+  return scope;
 }
 
 inline const char* KindName(Kind k) {
@@ -412,9 +413,10 @@ class Bank {
   }
   int Count(const std::string& manager) const {
     const ManagerSpec* m = FindManager(manager);
+    if (m == nullptr) return 0;
     int n = 0;
     for (const auto& kv : blocks_)
-      if (m != nullptr && DerivesFrom(kv.second.type, m->element)) ++n;
+      if (DerivesFrom(kv.second.type, m->element)) ++n;
     return n;
   }
   const std::map<int, Block>& Blocks() const { return blocks_; }
@@ -456,20 +458,20 @@ class Bank {
         continue;
       }
       if (line.compare(0, 6, "block ") == 0) {
-        const std::vector<std::string> f = SplitFields(line, 4);
+        const std::vector<std::string> f = SplitFields(line.substr(6), 3);  // handle, type, fake flag, name
         int h = 0;
-        if (f.size() != 5 || !ParseHandle(f[1], &h) || (f[3] != "0" && f[3] != "1")) return Fail(where + "bad block line");
-        const TypeSpec* t = FindType(f[2]);
-        if (t == nullptr) return Fail(where + "unknown type '" + f[2] + "'");
-        if (!t->is_id || t->abstract) return Fail(where + "'" + f[2] + "' is not a datablock type");
+        if (f.size() != 4 || !ParseHandle(f[0], &h) || (f[2] != "0" && f[2] != "1")) return Fail(where + "bad block line");
+        const TypeSpec* t = FindType(f[1]);
+        if (t == nullptr) return Fail(where + "unknown type '" + f[1] + "'");
+        if (!t->is_id || t->abstract) return Fail(where + "'" + f[1] + "' is not a datablock type");
         if (next.blocks_.count(h) != 0) return Fail(where + "duplicate handle");
         if (h >= next.next_) return Fail(where + "handle not below next");
-        const std::string why = CheckName(f[4]);
+        const std::string why = CheckName(f[3]);
         if (!why.empty()) return Fail(where + why);
-        if (!next.NameFree(NameScope(f[2]), f[4])) return Fail(where + "name already used");
-        Block b(f[2]);
-        b.name = f[4];
-        b.fake = f[3] == "1";
+        if (!next.NameFree(NameScope(f[1]), f[3])) return Fail(where + "name already used");
+        Block b(f[1]);
+        b.name = f[3];
+        b.fake = f[2] == "1";
         next.blocks_.insert(std::make_pair(h, b));
         cur = h;
         continue;
@@ -505,12 +507,12 @@ class Bank {
     if (blocks_.count(*h) == 0) return Fail("no datablock with handle " + text);
     return Result();
   }
+  // Cuts the line at the first `cuts` spaces; the last field is the rest of the line.
   static std::vector<std::string> SplitFields(const std::string& line, int cuts) {
     std::vector<std::string> out;
     std::size_t from = 0;
-    for (int i = 0; i < cuts; ++i) {
-      const std::size_t sp = line.find(' ', from);
-      if (sp == std::string::npos) break;
+    std::size_t sp = 0;
+    while (static_cast<int>(out.size()) < cuts && (sp = line.find(' ', from)) != std::string::npos) {
       out.push_back(line.substr(from, sp - from));
       from = sp + 1;
     }
