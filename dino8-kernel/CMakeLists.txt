@@ -124,6 +124,7 @@ add_library(dino8_kernel STATIC
   src/objops_sq29.cpp
   src/meshobj_sq32.cpp
   src/select_sq17.cpp
+  src/nodeeditor_census20.cpp
   src/vertex_weights.cpp
   src/threemf.cpp
   src/gltf.cpp
