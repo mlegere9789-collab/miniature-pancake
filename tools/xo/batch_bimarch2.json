@@ -1,0 +1,558 @@
+{
+ "batch_id": "p2-bimarch2",
+ "branch": "w0-p2-bimarch2",
+ "scope_note": "exhaustive over every valid mutant of the claimed ranges, seed 11, run in the reduced gate project (tools/xo/family_harness/gate_trim_bimarch2.sh: the branch's own files copied byte for byte, the claimed translation unit as library and tests/extra/fam_bimarch2_tests.cpp with a small runner as test binary), the gate tree at the branch tip content: group 1 = dino8-kernel/include/dino8/kernel/sq30_bimarch2_calc.h lines 1-end (all new code: 1053 valid of 1054 candidates, 1 does not compile; 1038 killed, 15 survived, 98.6 percent; the survivor at line 616 (loop bound past the end) aborts under -fsanitize=address and counts as a kill, 1039/1053); group 2 = dino8-kernel/src/sq15_bim_layout.cpp lines 203-222 (SlantedWall, relied on by the single-slant clauses of D8-ARCHICAD-TOOLBOX-0007): 44 valid, 44 killed",
+ "legacy": false,
+ "split_rows": [
+  "D8-ARCHICAD-SPLITB-5901",
+  "D8-ARCHICAD-SPLITB-5902",
+  "D8-ARCHICAD-SPLITB-5903",
+  "D8-ARCHICAD-SPLITB-5904",
+  "D8-ARCHICAD-SPLITB-5905",
+  "D8-ARCHICAD-SPLITB-5906",
+  "D8-ARCHICAD-SPLITB-5907",
+  "D8-ARCHICAD-SPLITB-5908",
+  "D8-ARCHICAD-SPLITB-5909",
+  "D8-ARCHICAD-SPLITB-5910",
+  "D8-ARCHICAD-SPLITB-5911",
+  "D8-ARCHICAD-SPLITB-5912",
+  "D8-ARCHICAD-SPLITB-5913",
+  "D8-ARCHICAD-SPLITB-5914",
+  "D8-ARCHICAD-SPLITB-5915",
+  "D8-ARCHICAD-SPLITB-5916",
+  "D8-ARCHICAD-SPLITB-5917",
+  "D8-REVIT-SPLITB-5901"
+ ],
+ "rows": [
+  {
+   "id": "D8-ARCHICAD-TOOLBOX-0100",
+   "tests": [
+    "extra::BimArch2WallLinks"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a story-linked wall runs from home elevation plus bottom offset to linked story elevation plus top offset"
+    },
+    {
+     "id": "c2",
+     "text": "a fixed-height wall runs from its bottom to bottom plus the fixed height whatever the linked story"
+    },
+    {
+     "id": "c3",
+     "text": "a top not above the bottom and a fixed height that is not positive are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_bimarch2_gate/bimarch2_group_1.json",
+    "parity/qc/w0_p2_bimarch2_gate/bimarch2_group_2.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-5901"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-TOOLBOX-0054",
+   "tests": [
+    "extra::BimArch2OpeningPlacement"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "sill or header height measured from the wall base gives the vertical extent"
+    },
+    {
+     "id": "c2",
+     "text": "a height measured from the wall top runs downwards"
+    },
+    {
+     "id": "c3",
+     "text": "a height measured from a story elevation is relative to that elevation"
+    },
+    {
+     "id": "c4",
+     "text": "the jamb anchor gives the plan extent and the reveal depth the frame plane from the face or the core"
+    },
+    {
+     "id": "c5",
+     "text": "sill below base, header above top, jambs outside the wall, reveal beyond the thickness and non-positive sizes are refused, values on the limit accepted"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_bimarch2_gate/bimarch2_group_1.json",
+    "parity/qc/w0_p2_bimarch2_gate/bimarch2_group_2.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-5902"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-TOOLBOX-0015",
+   "tests": [
+    "extra::BimArch2ColumnVeneer"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "outer size, areas and volumes split into core and veneer from core size, veneer and height"
+    },
+    {
+     "id": "c2",
+     "text": "a core size or height that is not positive and a negative veneer are refused"
+    },
+    {
+     "id": "c3",
+     "text": "the centre follows from the reference point, its position and the axis rotation"
+    },
+    {
+     "id": "c4",
+     "text": "a reference point outside the three by three grid and a non-positive outer size are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_bimarch2_gate/bimarch2_group_1.json",
+    "parity/qc/w0_p2_bimarch2_gate/bimarch2_group_2.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-5903"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-TOOLBOX-0012",
+   "tests": [
+    "extra::BimArch2WallReferenceLine"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the outside, centre and inside lines place the faces by the line's distance from the outside face and the offset"
+    },
+    {
+     "id": "c2",
+     "text": "the core lines place the faces from the depth of the core and the offset"
+    },
+    {
+     "id": "c3",
+     "text": "a core line without a core, a bad core range and a skin that is not positive are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_bimarch2_gate/bimarch2_group_1.json",
+    "parity/qc/w0_p2_bimarch2_gate/bimarch2_group_2.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-5904"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-TOOLBOX-0025",
+   "tests": [
+    "extra::BimArch2SlabStack"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a basic slab is placed by its top or bottom plane, with thickness the skin sum"
+    },
+    {
+     "id": "c2",
+     "text": "a composite slab is placed by top, bottom, core top or core bottom and every skin has its top and bottom elevation"
+    },
+    {
+     "id": "c3",
+     "text": "a core plane without a core, a bad core range and a skin that is not positive are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_bimarch2_gate/bimarch2_group_1.json",
+    "parity/qc/w0_p2_bimarch2_gate/bimarch2_group_2.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-5905"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-TOOLBOX-0133",
+   "tests": [
+    "extra::BimArch2SlabReferenceChange"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "moving: the new plane takes the old reference elevation and the body moves with it"
+    },
+    {
+     "id": "c2",
+     "text": "keeping: the body stays and the elevation of the new plane is reported"
+    },
+    {
+     "id": "c3",
+     "text": "a target core plane without a core mark and invalid skins are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_bimarch2_gate/bimarch2_group_1.json",
+    "parity/qc/w0_p2_bimarch2_gate/bimarch2_group_2.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-5906"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-TOOLBOX-0007",
+   "tests": [
+    "extra::BimArch2SlantedWalls"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "single slant: slant height, plan widths and volumes from the thicknesses at right angles to the face"
+    },
+    {
+     "id": "c2",
+     "text": "single slant: angles outside 0 to under 90, layers or sizes that are not positive are refused"
+    },
+    {
+     "id": "c3",
+     "text": "double slant: top thickness, section area, volume, meeting height and thickness at right angles to the outside face"
+    },
+    {
+     "id": "c4",
+     "text": "double slant: faces crossing within the height, tilts out of range and sizes that are not positive are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_bimarch2_gate/bimarch2_group_1.json",
+    "parity/qc/w0_p2_bimarch2_gate/bimarch2_group_2.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-5907"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-TOOLBOX-0046",
+   "tests": [
+    "extra::BimArch2PatternDivision"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "fixed size: whole modules that fit, remainder placed by the infill rule"
+    },
+    {
+     "id": "c2",
+     "text": "best division: ratio rounded to the nearest whole number and equal modules"
+    },
+    {
+     "id": "c3",
+     "text": "count: a given whole number of equal modules, origin cell kept"
+    },
+    {
+     "id": "c4",
+     "text": "length or value not positive, origin outside the length and a count that is not whole are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_bimarch2_gate/bimarch2_group_1.json",
+    "parity/qc/w0_p2_bimarch2_gate/bimarch2_group_2.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-5908"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-TOOLBOX-0016",
+   "tests": [
+    "extra::BimArch2GridIntersections"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the intersections are the rotated cumulative stations row by row"
+    },
+    {
+     "id": "c2",
+     "text": "a spacing that is not positive is refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_bimarch2_gate/bimarch2_group_1.json",
+    "parity/qc/w0_p2_bimarch2_gate/bimarch2_group_2.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-5909"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-TOOLBOX-0060",
+   "tests": [
+    "extra::BimArch2ZoneFromWalls"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "bounded along the reference lines the area is that of the ring"
+    },
+    {
+     "id": "c2",
+     "text": "bounded at the inner faces each edge moves in by half its wall thickness, in either orientation"
+    },
+    {
+     "id": "c3",
+     "text": "degenerate rings, bad thicknesses, heights and reductions and walls that leave nothing are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_bimarch2_gate/bimarch2_group_1.json",
+    "parity/qc/w0_p2_bimarch2_gate/bimarch2_group_2.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-5910"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-TOOLBOX-0004",
+   "tests": [
+    "extra::BimArch2ArcThroughThreePoints"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "centre, radius, direction, sweep and arc length of the arc through three points taken in order, and concentric skin lengths"
+    },
+    {
+     "id": "c2",
+     "text": "collinear points and skins reaching or passing the centre are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_bimarch2_gate/bimarch2_group_1.json",
+    "parity/qc/w0_p2_bimarch2_gate/bimarch2_group_2.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-5911"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-TOOLBOX-0019",
+   "tests": [
+    "extra::BimArch2BeamHoles"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "net volume is gross minus hole area times width for rectangular and round holes"
+    },
+    {
+     "id": "c2",
+     "text": "holes outside the beam, overlapping holes and sizes that are not positive are refused, limits accepted"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_bimarch2_gate/bimarch2_group_1.json",
+    "parity/qc/w0_p2_bimarch2_gate/bimarch2_group_2.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-5912"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-TOOLBOX-0029",
+   "tests": [
+    "extra::BimArch2RoofProfile"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a single plane rises at its pitch from the pivot elevation which is the home story plus the pivot offset"
+    },
+    {
+     "id": "c2",
+     "text": "a roof level changes the pitch at its elevation"
+    },
+    {
+     "id": "c3",
+     "text": "levels not rising, pitches out of range and a negative distance are refused or not evaluated"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_bimarch2_gate/bimarch2_group_1.json",
+    "parity/qc/w0_p2_bimarch2_gate/bimarch2_group_2.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-5913"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-TOOLBOX-0136",
+   "tests": [
+    "extra::BimArch2RoofLevelLines"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "top surface: distance from the pivot line is the height difference over the tangent"
+    },
+    {
+     "id": "c2",
+     "text": "bottom surface: the surface is lower by thickness over cosine"
+    },
+    {
+     "id": "c3",
+     "text": "the omit option drops a line at a negative distance or beyond the extent"
+    },
+    {
+     "id": "c4",
+     "text": "a flat or vertical pitch, a negative thickness and a zero extent are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_bimarch2_gate/bimarch2_group_1.json",
+    "parity/qc/w0_p2_bimarch2_gate/bimarch2_group_2.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-5914"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-TOOLBOX-0134",
+   "tests": [
+    "extra::BimArch2AdjustToSlabs"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "top and base take the slab plane elevations and the opening offsets are recomputed from its absolute sill and header"
+    },
+    {
+     "id": "c2",
+     "text": "a top not above the base and an opening outside or without height are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_bimarch2_gate/bimarch2_group_1.json",
+    "parity/qc/w0_p2_bimarch2_gate/bimarch2_group_2.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-5915"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-EDIT-0008",
+   "tests": [
+    "extra::BimArch2DistributeBoxes"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "along X the anchors are evenly spaced between the outermost two"
+    },
+    {
+     "id": "c2",
+     "text": "along Y the anchors are evenly spaced between the outermost two"
+    },
+    {
+     "id": "c3",
+     "text": "along the diagonal the anchors lie evenly on the line between the outermost two"
+    },
+    {
+     "id": "c4",
+     "text": "fewer than two boxes are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_bimarch2_gate/bimarch2_group_1.json",
+    "parity/qc/w0_p2_bimarch2_gate/bimarch2_group_2.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-5916"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-EDIT-0009",
+   "tests": [
+    "extra::BimArch2AlignBoxes"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "left, right, bottom and top move boxes to the extreme of the selection on that side"
+    },
+    {
+     "id": "c2",
+     "text": "centre lines move the box centres to the middle of the overall extent"
+    },
+    {
+     "id": "c3",
+     "text": "fewer than two boxes are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_bimarch2_gate/bimarch2_group_1.json",
+    "parity/qc/w0_p2_bimarch2_gate/bimarch2_group_2.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-5917"
+   ]
+  },
+  {
+   "id": "D8-REVIT-SYS-0060",
+   "tests": [
+    "extra::BimArch2FittingLoss"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "loss per fitting is coefficient times dynamic pressure and the total is the sum"
+    },
+    {
+     "id": "c2",
+     "text": "a density or area that is not positive, a negative flow and a negative coefficient are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_bimarch2_gate/bimarch2_group_1.json",
+    "parity/qc/w0_p2_bimarch2_gate/bimarch2_group_2.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-5901"
+   ]
+  }
+ ]
+}
