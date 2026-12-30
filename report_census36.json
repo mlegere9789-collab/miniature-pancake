@@ -1,0 +1,93 @@
+{
+ "branch": "w0-p2-census36",
+ "tip_sha": "91d4b0f739ca3196391ed6366bf8ee4cf443e79d",
+ "rows_delivered": [
+  "D8-AUTOCAD-CENSUS-0643",
+  "D8-AUTOCAD-CENSUS-0644",
+  "D8-AUTOCAD-CENSUS-0645",
+  "D8-AUTOCAD-CENSUS-0646",
+  "D8-AUTOCAD-CENSUS-0647",
+  "D8-AUTOCAD-CENSUS-0648",
+  "D8-AUTOCAD-CENSUS-0683",
+  "D8-AUTOCAD-CENSUS-0684",
+  "D8-AUTOCAD-CENSUS-0685",
+  "D8-AUTOCAD-CENSUS-0689",
+  "D8-AUTOCAD-CENSUS-0690",
+  "D8-AUTOCAD-CENSUS-0691",
+  "D8-AUTOCAD-CENSUS-0692",
+  "D8-AUTOCAD-CENSUS-0694",
+  "D8-AUTOCAD-CENSUS-0695",
+  "D8-AUTOCAD-CENSUS-0752",
+  "D8-AUTOCAD-CENSUS-0753",
+  "D8-AUTOCAD-CENSUS-0767",
+  "D8-AUTOCAD-CENSUS-0771",
+  "D8-AUTOCAD-CENSUS-0781",
+  "D8-AUTOCAD-CENSUS-0788",
+  "D8-AUTOCAD-CENSUS-0789",
+  "D8-AUTOCAD-CENSUS-0798",
+  "D8-AUTOCAD-CENSUS-0806"
+ ],
+ "reviewer_rows_pass": [
+  "D8-AUTOCAD-CENSUS-0643",
+  "D8-AUTOCAD-CENSUS-0644",
+  "D8-AUTOCAD-CENSUS-0645",
+  "D8-AUTOCAD-CENSUS-0646",
+  "D8-AUTOCAD-CENSUS-0647",
+  "D8-AUTOCAD-CENSUS-0648",
+  "D8-AUTOCAD-CENSUS-0695",
+  "D8-AUTOCAD-CENSUS-0788",
+  "D8-AUTOCAD-CENSUS-0789",
+  "D8-AUTOCAD-CENSUS-0806"
+ ],
+ "reviewer_rows_reject": [
+  "D8-AUTOCAD-CENSUS-0683",
+  "D8-AUTOCAD-CENSUS-0684",
+  "D8-AUTOCAD-CENSUS-0685",
+  "D8-AUTOCAD-CENSUS-0689",
+  "D8-AUTOCAD-CENSUS-0690",
+  "D8-AUTOCAD-CENSUS-0691",
+  "D8-AUTOCAD-CENSUS-0692",
+  "D8-AUTOCAD-CENSUS-0694",
+  "D8-AUTOCAD-CENSUS-0752",
+  "D8-AUTOCAD-CENSUS-0753",
+  "D8-AUTOCAD-CENSUS-0767",
+  "D8-AUTOCAD-CENSUS-0771",
+  "D8-AUTOCAD-CENSUS-0781",
+  "D8-AUTOCAD-CENSUS-0798"
+ ],
+ "gate": {
+  "lists": {
+   "seed": 3651,
+   "tried": 58,
+   "killed": 47,
+   "survived": 2,
+   "compile_failed": 9,
+   "rate": 0.9592
+  },
+  "diesel": {
+   "seed": 3652,
+   "tried": 299,
+   "killed": 259,
+   "survived": 26,
+   "compile_failed": 14,
+   "rate": 0.9088
+  },
+  "apiget": {
+   "seed": 3653,
+   "tried": 476,
+   "killed": 450,
+   "survived": 14,
+   "compile_failed": 12,
+   "rate": 0.9698
+  },
+  "apiput": {
+   "seed": 3654,
+   "tried": 739,
+   "killed": 689,
+   "survived": 14,
+   "compile_failed": 36,
+   "rate": 0.9801
+  }
+ },
+ "status": "First review REJECT at tip 7f2a8b833 (10 of 24 rows pass, 14 rejected for gate-scope gaps, format/angle pins, overstated corpus counts). Author fixed all items at tip 91d4b0f73 (gates rerun at 8040a98c8, seeds 3651-3654); all 24 rows re-claimed, SPLITB remainder rows regenerated; awaiting re-review."
+}
