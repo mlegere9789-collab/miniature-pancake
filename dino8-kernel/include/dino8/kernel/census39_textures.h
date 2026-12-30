@@ -151,7 +151,7 @@ inline Rgb3 GradientColour(GradientMode mode, double u, double v, const Rgb3& a,
 // A line grid with `cells_u` by `cells_v` cells over the unit square (a count below 1 counts as 1), lines centred on the cell borders with the width `line_width` as a fraction of a cell
 // (limited to 0 .. 1): 1 on a line (a point exactly half a width from a border is on the line), 0 elsewhere. Repeats with period 1 in both directions, also for negative coordinates.
 inline double GridValue(double u, double v, int cells_u, int cells_v, double line_width) {
-  const double w = std::min(std::max(line_width, 0.0), 1.0) * 0.5;
+  const double w = std::max(line_width, 0.0) * 0.5;
   const double fu = u * std::max(cells_u, 1), fv = v * std::max(cells_v, 1);
   const double du = fu - std::floor(fu), dv = fv - std::floor(fv);
   return (du <= w || du >= 1.0 - w || dv <= w || dv >= 1.0 - w) ? 1.0 : 0.0;

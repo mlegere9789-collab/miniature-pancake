@@ -306,8 +306,8 @@
     "text": "line width 0 leaves only the points exactly on a border, width 1 and above makes the whole square a line, a negative width counts as 0"
    }
   ],
-  "cases": 22,
-  "corpus": "tables of 22 cases in tools/xo/family_harness/gen_censusthirtynine.py (independent Python oracle), grouped into 3 clauses",
+  "cases": 27,
+  "corpus": "tables of 27 cases in tools/xo/family_harness/gen_censusthirtynine.py (independent Python oracle), grouped into 3 clauses",
   "tolerance": {
    "class": "ABS",
    "threshold": "ABS per case as listed in the table (1e-10 for closed forms, 1e-12 for noise sums, 1e-14 for hashed values; exact for flags, texels and refusals)"
@@ -444,11 +444,15 @@
    },
    {
     "id": "c3",
-    "text": "an empty bitmap and one with five texels instead of six read black"
+    "text": "an empty bitmap, one with five texels instead of six, and ones with a width or a height of 0 read black"
+   },
+   {
+    "id": "c4",
+    "text": "a bitmap of one texel is valid and is read everywhere, wrapped or limited"
    }
   ],
-  "cases": 21,
-  "corpus": "tables of 21 cases in tools/xo/family_harness/gen_censusthirtynine.py (independent Python oracle), grouped into 3 clauses",
+  "cases": 27,
+  "corpus": "tables of 27 cases in tools/xo/family_harness/gen_censusthirtynine.py (independent Python oracle), grouped into 4 clauses",
   "tolerance": {
    "class": "ABS",
    "threshold": "ABS per case as listed in the table (1e-10 for closed forms, 1e-12 for noise sums, 1e-14 for hashed values; exact for flags, texels and refusals)"

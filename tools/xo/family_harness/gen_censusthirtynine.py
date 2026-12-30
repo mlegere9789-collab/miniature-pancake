@@ -161,7 +161,7 @@ def o_grad(i):
     mode, u, v = int(i[0]), i[1], i[2]
     t = [u, v, 0.5 * (u + v), 2.0 * math.sqrt((u - 0.5) ** 2 + (v - 0.5) ** 2)][mode]
     t = min(max(t, 0.0), 1.0)
-    return [i[3 + k] + (i[6 + k] - i[3 + k]) * t for k in range(3)]
+    return [i[3 + k] + (i[6 + k] - i[3 + k]) * t for k in range(3)] + [t]
 
 
 def o_grid(i):
@@ -213,6 +213,8 @@ BITMAP = [(1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0), (1.0, 1.0, 0.0), (0
 
 def o_bitmap(i):
     u, v, wrap, variant = i[0], i[1], int(i[2]), int(i[3])
+    if variant == 5:
+        return [1.0, 1.0, 1.0]
     if variant != 0:
         return [0.0, 0.0, 0.0]
     w, h = 3, 2
@@ -450,7 +452,9 @@ row("D8-RHINO-CENSUS-0508", "ProceduralGrid", "GridValue",
     [cl("c1", "4 by 4 cells with line width 0.5: on a border (u = 0.5), half a width after a border (exactly on the line, u = 0.5625) and just beyond (not on the line, u = 0.56251), likewise half a width before the next border", "grid",
         [mk("grid", "on a u border", [0.5, 0.4, 4, 4, 0.5], 0), mk("grid", "exactly half a width after", [0.5625, 0.4, 4, 4, 0.5], 0), mk("grid", "just beyond", [0.56251, 0.4, 4, 4, 0.5], 0),
          mk("grid", "exactly half a width before the next border", [0.6875, 0.4, 4, 4, 0.5], 0), mk("grid", "just before that", [0.68749, 0.4, 4, 4, 0.5], 0), mk("grid", "on a v border only", [0.4, 0.5, 4, 4, 0.5], 0),
-         mk("grid", "inside a cell", [0.4, 0.4, 4, 4, 0.5], 0)]),
+         mk("grid", "inside a cell", [0.4, 0.4, 4, 4, 0.5], 0),
+         mk("grid", "exactly half a width before the next v border", [0.4, 0.6875, 4, 4, 0.5], 0), mk("grid", "just before that in v", [0.4, 0.68749, 4, 4, 0.5], 0), mk("grid", "half a width after a v border", [0.4, 0.5625, 4, 4, 0.5], 0),
+         mk("grid", "just beyond that in v", [0.4, 0.56251, 4, 4, 0.5], 0), mk("grid", "u and v both off the lines", [0.6, 0.6, 4, 4, 0.5], 0)]),
      cl("c2", "different counts per direction (2 by 5 cells), a count below 1 counted as 1, negative coordinates and a period of 1", "grid",
         [mk("grid", "2 by 5 on a v line", [0.3, 0.2, 2, 5, 0.1], 0), mk("grid", "2 by 5 on a u line", [0.5, 0.3, 2, 5, 0.1], 0), mk("grid", "2 by 5 inside", [0.3, 0.3, 2, 5, 0.1], 0), mk("grid", "count 0 counts as 1", [0.5, 0.5, 0, 0, 0.1], 0),
          mk("grid", "count 0 border at 1", [1.0, 0.5, 0, 0, 0.1], 0), mk("grid", "count -2 counts as 1", [0.3, 0.5, -2, 4, 0.1], 0), mk("grid", "negative coordinate on a line", [-0.5, 0.4, 4, 4, 0.5], 0), mk("grid", "period one in u", [1.5625, 0.4, 4, 4, 0.5], 0),
@@ -511,7 +515,9 @@ row("D8-RHINO-CENSUS-0517", "ProceduralSimpleBitmap", "SampleBitmap",
      cl("c2", "limit mode takes the first texel below 0 and the last above 1, wrap mode repeats with period 1 also for negative coordinates and takes u = 1 as column 0", "bitmap",
         [mk("bitmap", "limit below", [-0.7, -0.2, 0, 0], 0), mk("bitmap", "limit above", [1.7, 4.2, 0, 0], 0), mk("bitmap", "limit at one", [1.0, 1.0, 0, 0], 0), mk("bitmap", "wrap at one", [1.0, 1.0, 1, 0], 0),
          mk("bitmap", "wrap period", [1.5, 1.75, 1, 0], 0), mk("bitmap", "wrap negative", [-0.1, -0.25, 1, 0], 0), mk("bitmap", "wrap far negative", [-3.5, -2.25, 1, 0], 0), mk("bitmap", "not finite reads index 0", [float("nan"), float("nan"), 1, 0], 0)]),
-     cl("c3", "an empty bitmap and one with five texels instead of six read black", "bitmap", [mk("bitmap", "empty", [0.5, 0.5, 0, 1], 0), mk("bitmap", "texel count mismatch", [0.5, 0.5, 0, 2], 0), mk("bitmap", "texel count mismatch wrapped", [0.1, 0.1, 1, 2], 0)])])
+     cl("c3", "an empty bitmap, one with five texels instead of six, and ones with a width or a height of 0 read black", "bitmap", [mk("bitmap", "empty", [0.5, 0.5, 0, 1], 0), mk("bitmap", "texel count mismatch", [0.5, 0.5, 0, 2], 0), mk("bitmap", "texel count mismatch wrapped", [0.1, 0.1, 1, 2], 0),
+                                    mk("bitmap", "width 0", [0.5, 0.5, 0, 3], 0), mk("bitmap", "width 0 wrapped", [0.5, 0.5, 1, 3], 0), mk("bitmap", "height 0", [0.5, 0.5, 0, 4], 0), mk("bitmap", "height 0 wrapped", [0.5, 0.5, 1, 4], 0)]),
+     cl("c4", "a bitmap of one texel is valid and is read everywhere, wrapped or limited", "bitmap", [mk("bitmap", "one texel limited", [0.7, 0.2, 0, 5], 0), mk("bitmap", "one texel wrapped far", [-4.3, 9.9, 1, 5], 0)])])
 
 # ---- graph mappers
 GH = "D8-GH-CENSUS-"

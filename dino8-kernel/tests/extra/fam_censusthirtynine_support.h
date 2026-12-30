@@ -85,14 +85,16 @@ inline void RunWarp(const char* row, const char* clause, const std::vector<Case>
 inline void RunWood(const char* row, const char* clause, const std::vector<Case>& cases) {
   for (const Case& c : cases) Compare(row, clause, c, {k::WoodValue(c.in[0], c.in[1], c.in[2], c.in[3], c.in[4])});
 }
-// in = mode index into u, v, diagonal, radial; u, v; a rgb; b rgb. The mode is read from its name with ParseGradientMode.
+// in = mode index into u, v, diagonal, radial; u, v; a rgb; b rgb; out = the colour and the ramp position. The mode is read from its name with ParseGradientMode.
 inline void RunGrad(const char* row, const char* clause, const std::vector<Case>& cases) {
   static const char* const names[] = {"u", "v", "diagonal", "radial"};
   for (const Case& c : cases) {
     k::GradientMode mode = k::GradientMode::AlongU;
     std::string err;
     d8test::Check(k::ParseGradientMode(names[static_cast<int>(c.in[0])], &mode, &err), famh::Where(row, c.label, Key(clause, "the mode name is accepted").c_str()).c_str());
-    Compare(row, clause, c, Rgb(k::GradientColour(mode, c.in[1], c.in[2], {c.in[3], c.in[4], c.in[5]}, {c.in[6], c.in[7], c.in[8]})));
+    std::vector<double> got = Rgb(k::GradientColour(mode, c.in[1], c.in[2], {c.in[3], c.in[4], c.in[5]}, {c.in[6], c.in[7], c.in[8]}));
+    got.push_back(k::GradientPosition(mode, c.in[1], c.in[2]));
+    Compare(row, clause, c, got);
   }
 }
 
@@ -159,12 +161,23 @@ inline void RunProject(const char* row, const char* clause, const std::vector<Ca
 inline void RunResample(const char* row, const char* clause, const std::vector<Case>& cases) {
   for (const Case& c : cases) Compare(row, clause, c, Pair(k::ResampleUv(c.in[0], c.in[1], c.in[2], c.in[3], c.in[4], c.in[5], c.in[6] != 0.0)));
 }
-// in = u, v, wrap flag, variant (0 a 3 by 2 bitmap of red green blue / yellow cyan magenta, 1 an empty bitmap, 2 a 3 by 2 bitmap with five texels)
+// in = u, v, wrap flag, variant (0 a 3 by 2 bitmap of red green blue / yellow cyan magenta, 1 an empty bitmap, 2 a 3 by 2 bitmap with five texels, 3 width 0 and height 2 without texels,
+// 4 width 3 and height 0 without texels, 5 a 1 by 1 bitmap of white)
 inline void RunBitmap(const char* row, const char* clause, const std::vector<Case>& cases) {
   for (const Case& c : cases) {
     k::Bitmap bm;
     const int variant = static_cast<int>(c.in[3]);
-    if (variant != 1) {
+    if (variant == 3) {
+      bm.width = 0;
+      bm.height = 2;
+    } else if (variant == 4) {
+      bm.width = 3;
+      bm.height = 0;
+    } else if (variant == 5) {
+      bm.width = 1;
+      bm.height = 1;
+      bm.texels = {{1, 1, 1}};
+    } else if (variant != 1) {
       bm.width = 3;
       bm.height = 2;
       bm.texels = {{1, 0, 0}, {0, 1, 0}, {0, 0, 1}, {1, 1, 0}, {0, 1, 1}, {1, 0, 1}};

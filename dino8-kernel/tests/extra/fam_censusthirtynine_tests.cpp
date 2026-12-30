@@ -137,6 +137,8 @@ D8_EXTRA_TEST(FamCensusThirtyNineProceduralSimpleBitmap) {
   fam_censusthirtynine::RunBitmap("D8-RHINO-CENSUS-0517", "c2", fam_censusthirtynine::k_rhino0517_c2);
   // clause: D8-RHINO-CENSUS-0517 c3
   fam_censusthirtynine::RunBitmap("D8-RHINO-CENSUS-0517", "c3", fam_censusthirtynine::k_rhino0517_c3);
+  // clause: D8-RHINO-CENSUS-0517 c4
+  fam_censusthirtynine::RunBitmap("D8-RHINO-CENSUS-0517", "c4", fam_censusthirtynine::k_rhino0517_c4);
 }
 
 D8_EXTRA_TEST(FamCensusThirtyNineGraphMapperBezier) {

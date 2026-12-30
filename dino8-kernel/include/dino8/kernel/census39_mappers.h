@@ -3,6 +3,7 @@
 // The graph mapper function types of the node canvas (census rows) as closed forms with definitions written for Dino 8: bezier, conic, gaussian, linear, parabola, perlin, power, sinc, sine,
 // sine summation and square root. A mapper reads x and gives y; the type is chosen by name and takes a fixed list of numbers. Header-only and free of the document model.
 
+#include <algorithm>
 #include <cmath>
 #include <cstddef>
 #include <string>
@@ -67,7 +68,8 @@ inline int MapperParameterCount(MapperKind k) {
 }
 
 namespace detail {
-// x(t) of a curve that runs from x = 0 at t = 0 to x = 1 at t = 1 and does not decrease; the t with x(t) = x found by 60 halvings.
+// x(t) of a curve that runs from x = 0 at t = 0 to x = 1 at t = 1 and does not decrease; the t with x(t) = x found by 60 halvings (an x at or below 0 gives t = 0, one at or above 1 gives t = 1,
+// which is the limiting of x to 0 .. 1).
 template <class XOfT>
 inline double SolveParameter(XOfT x_of_t, double x) {
   double lo = 0.0, hi = 1.0;
@@ -101,8 +103,8 @@ inline bool EvalMapper(MapperKind kind, const std::vector<double>& p, double x, 
   switch (kind) {
     case MapperKind::Linear: r = p[0] * x + p[1]; break;
     case MapperKind::Parabola: r = p[0] * (x - p[1]) * (x - p[1]) + p[2]; break;
-    case MapperKind::Power: r = std::pow(x > 0.0 ? x : 0.0, p[0]); break;
-    case MapperKind::SquareRoot: r = std::sqrt(x > 0.0 ? x : 0.0); break;
+    case MapperKind::Power: r = std::pow(std::max(x, 0.0), p[0]); break;
+    case MapperKind::SquareRoot: r = std::sqrt(std::max(x, 0.0)); break;
     case MapperKind::Sine: r = p[3] + p[0] * std::sin(6.283185307179586 * p[1] * x + p[2]); break;
     case MapperKind::SineSummation:
       for (std::size_t i = 0; i + 2 < p.size(); i += 3) r += p[i] * std::sin(6.283185307179586 * p[i + 1] * x + p[i + 2]);
@@ -119,21 +121,19 @@ inline bool EvalMapper(MapperKind kind, const std::vector<double>& p, double x, 
     case MapperKind::Perlin: r = 0.5 + 0.5 * outscape::ImprovedNoise(p[0] * x + p[1], 0.5, 0.5); break;
     case MapperKind::Bezier: {
       if (p[0] < 0.0 || p[0] > 1.0 || p[2] < 0.0 || p[2] > 1.0) return refuse("Bezier control x values must lie in 0 to 1");
-      const double xc = x < 0.0 ? 0.0 : (x > 1.0 ? 1.0 : x);
       auto bez = [](double t, double c1, double c2) { const double s = 1.0 - t; return 3.0 * s * s * t * c1 + 3.0 * s * t * t * c2 + t * t * t; };
-      const double t = detail::SolveParameter([&](double tt) { return bez(tt, p[0], p[2]); }, xc);
+      const double t = detail::SolveParameter([&](double tt) { return bez(tt, p[0], p[2]); }, x);
       r = bez(t, p[1], p[3]);
       break;
     }
     case MapperKind::Conic: {
       if (p[0] < 0.0 || p[0] > 1.0) return refuse("Conic control x must lie in 0 to 1");
       if (!(p[2] > 0.0)) return refuse("Conic weight must be above 0");
-      const double xc = x < 0.0 ? 0.0 : (x > 1.0 ? 1.0 : x);
       auto rat = [&](double t, double c) {
         const double s = 1.0 - t, d = s * s + 2.0 * s * t * p[2] + t * t;
         return (2.0 * s * t * p[2] * c + t * t) / d;
       };
-      const double t = detail::SolveParameter([&](double tt) { return rat(tt, p[0]); }, xc);
+      const double t = detail::SolveParameter([&](double tt) { return rat(tt, p[0]); }, x);
       r = rat(t, p[1]);
       break;
     }
