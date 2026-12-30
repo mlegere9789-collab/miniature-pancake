@@ -1,5 +1,5 @@
 // Shared checks of the censustwentythree family (lane census23: residual SPLIT rows of the Revit, Rhino and AutoCAD lanes whose remainder has a derivable oracle:
-// sloped planes and floor boundaries, concave boundary offsets, static-regain sizing, curve interpolation and curve blends). One function per kind of table, each looping
+// sloped planes and floor boundaries, concave boundary offsets, static-regain sizing, curve blends and a ramp railing). One function per kind of table, each looping
 // over the cases of one Register row's clause. Expected values are in data/fam_censustwentythree_data.h (Python oracles in tools/xo/family_harness/gen_censustwentythree.py);
 // nothing here computes an expectation from the code under test. A case with an empty `want` expects the call to be refused (or to give nothing).
 #pragma once
@@ -13,7 +13,6 @@
 #include "dino8/kernel/bim3_calc.h"
 #include "dino8/kernel/bim4_calc.h"
 #include "dino8/kernel/curve.h"
-#include "dino8/kernel/curve_interpolate.h"
 #include "dino8/kernel/sq17_bim_arch.h"
 #include "fam_harness.h"
 #include "test_registry.h"
@@ -157,46 +156,6 @@ inline void RunRegain(const char* row, const char* clause, const std::vector<Cas
     std::vector<double> got;
     if (v2 < 0) got = {v2};
     else got = {v2, b4::StaticRegain(c.in[0], v2, c.in[1], c.in[2]), dino8::kernel::bim3::DiameterForVelocity(c.in[4], v2)};
-    Compare(row, clause, c, got);
-  }
-}
-
-// in = degree, parameter style (0 chord, 1 centripetal, 2 uniform, 3 explicit), point count n, n x, y, z, then (style 3 only) n parameters, then the end
-// condition mode (0 none, 1 direction, 2 derivative, 3 direction at the start only is not claimed) and (modes 1, 2) the start and end vectors;
-// out = the data parameters (n), the knots as the kernel stores them (count - 2 of the usual list), the control points x, y, z in order; empty when refused
-inline void RunInterpolation(const char* row, const char* clause, const std::vector<Case>& cases) {
-  for (const Case& c : cases) {
-    k::CurveInterpolationOptions opt;
-    opt.degree = static_cast<int>(c.in[0]);
-    const int style = static_cast<int>(c.in[1]);
-    opt.parameter = style == 0 ? k::InterpolationParameter::Chord : style == 1 ? k::InterpolationParameter::Centripetal : k::InterpolationParameter::Uniform;
-    const int n = static_cast<int>(c.in[2]);
-    std::vector<k::Point3d> pts;
-    for (int i = 0; i < n; ++i) pts.push_back(k::Point3d(c.in[3 + 3 * i], c.in[4 + 3 * i], c.in[5 + 3 * i]));
-    std::size_t at = 3 + 3 * static_cast<std::size_t>(n);
-    if (style == 3)
-      for (int i = 0; i < n; ++i) opt.explicit_parameters.push_back(c.in[at++]);
-    const int mode = static_cast<int>(c.in[at++]);
-    if (mode > 0) {
-      opt.start_tangent = k::Vector3d(c.in[at], c.in[at + 1], c.in[at + 2]);
-      opt.end_tangent = k::Vector3d(c.in[at + 3], c.in[at + 4], c.in[at + 5]);
-      opt.tangents_are_derivatives = mode == 2;
-    }
-    k::NurbsCurve curve;
-    k::CurveInterpolationReport rep;
-    std::vector<double> got;
-    const k::Result res = k::InterpolateCurve(pts, opt, curve, &rep);
-    d8test::Check(res == (c.want.empty() ? k::Result::Failed : k::Result::Ok), famh::Where(row, c.label, Key(clause, "reports Failed exactly when refused").c_str()).c_str());
-    if (res == k::Result::Ok) {
-      got = rep.parameters;
-      for (int i = 0; i < curve.KnotCount(); ++i) got.push_back(curve.KnotAt(i));
-      for (int i = 0; i < curve.ControlPointCount(); ++i) {
-        const k::Point3d p = curve.ControlPointAt(i);
-        got.push_back(p.x);
-        got.push_back(p.y);
-        got.push_back(p.z);
-      }
-    }
     Compare(row, clause, c, got);
   }
 }

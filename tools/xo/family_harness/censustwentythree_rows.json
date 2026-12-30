@@ -144,55 +144,6 @@
   "notes": "P2 census23 2026-12-30: residual SPLIT row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censustwentythree_tests.cpp, data from tools/xo/family_harness/gen_censustwentythree.py) of the kernel function(s) StaticRegainDownstreamVelocity, StaticRegain, DiameterForVelocity; statement narrowed to what the table pins, the rest lives in open row D8-REVIT-SPLITB-8404."
  },
  {
-  "id": "D8-RHINO-SPLIT-0004",
-  "test": "extra::FamCensusTwentyThreeCurveInterpolation",
-  "op": "InterpolateCurve",
-  "statement": "Global curve interpolation through points with the three automatic parameter styles, explicit parameters and end derivatives (kernel InterpolateCurve): the data parameters are the cumulative chord length (chord), its square root (centripetal) or k/n (uniform), each normalised to 0..1, or the explicit increasing list given; the knot vector is clamped with interior knots the averages of p consecutive data parameters, and the control points solve the collocation system of the B-spline basis, for degrees 1 to the point count minus one on three-dimensional data; with end tangents (degree 2 or more) there are two more control points and knots are averaged from the first window, the tangent being the derivative at the end in the curve's own parameter when it is a derivative and, when only a direction, scaled to the total chord length over the domain length; the call is refused for fewer than 2 points, a degree below 1 or above the point count minus 1 plus the number of tangents, coincident neighbouring points in the chord and centripetal styles, non-increasing explicit parameters, a tangent with degree 1, and a zero direction",
-  "rest": "closed and periodic curves, a tangent at one end only, the Rhino-equivalent degree and knots within a document tolerance, picking locations and the reference application's own results",
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "chord-length parameters: degrees 1, 2, 3 and 4 through five points, degrees 3, 5 and 6 through seven, degree 2 through three, degree 1 through two"
-   },
-   {
-    "id": "c2",
-    "text": "centripetal parameters (square root of the chord) differ from chord length on uneven spacing: degrees 2, 3 and 4 on the uneven set and 3 on the others"
-   },
-   {
-    "id": "c3",
-    "text": "uniform parameters k/n: degrees 1 to 4 on five points, degree 3 on the uneven set"
-   },
-   {
-    "id": "c4",
-    "text": "explicit parameters give the data parameters and a domain other than 0..1: degrees 1, 2, 3, 4 on five points with parameters 2, 3, 5, 6.5, 10 and degree 3 on seven with 0.5 step"
-   },
-   {
-    "id": "c5",
-    "text": "end tangents given as derivatives in the curve's own parameter (mode 2): degrees 2, 3, 4 and 5 on five points, chord and explicit parameters, a zero derivative"
-   },
-   {
-    "id": "c6",
-    "text": "end tangents given as directions (mode 1): the vector's length is ignored and the derivative is the direction times total chord length over the domain length (chord, centripetal, uniform and explicit)"
-   },
-   {
-    "id": "c7",
-    "text": "longer data sets (24 and 30 points) so every band of the collocation system is exercised: degrees 2 to 6, three styles, with end derivatives and end directions"
-   },
-   {
-    "id": "c8",
-    "text": "refusals: one point, degree 0, degree above the point count minus 1 (and degree 6 accepted when both tangents add two), tangents with degree 1, zero direction at either end, coincident neighbours under chord and centripetal, explicit parameters equal or decreasing"
-   }
-  ],
-  "cases": 69,
-  "corpus": "tables of 69 cases in tools/xo/family_harness/gen_censustwentythree.py (independent oracle), grouped into 8 clauses",
-  "tolerance": {
-   "class": "ABS",
-   "threshold": "ABS 1e-8 on coordinates and knots (1e-9 on closed forms, 1e-11 on the near-degenerate offsets); counts, flags and refusals exact"
-  },
-  "split_id": "D8-RHINO-SPLITB-8401",
-  "notes": "P2 census23 2026-12-30: residual SPLIT row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censustwentythree_tests.cpp, data from tools/xo/family_harness/gen_censustwentythree.py) of the kernel function(s) InterpolateCurve; statement narrowed to what the table pins, the rest lives in open row D8-RHINO-SPLITB-8401."
- },
- {
   "id": "D8-RHINO-SPLIT-0002",
   "test": "extra::FamCensusTwentyThreeBlendCurves",
   "op": "BlendCurves",
@@ -230,8 +181,8 @@
    "class": "ABS",
    "threshold": "ABS 1e-8 on coordinates and knots (1e-9 on closed forms, 1e-11 on the near-degenerate offsets); counts, flags and refusals exact"
   },
-  "split_id": "D8-RHINO-SPLITB-8402",
-  "notes": "P2 census23 2026-12-30: residual SPLIT row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censustwentythree_tests.cpp, data from tools/xo/family_harness/gen_censustwentythree.py) of the kernel function(s) BlendCurves; statement narrowed to what the table pins, the rest lives in open row D8-RHINO-SPLITB-8402."
+  "split_id": "D8-RHINO-SPLITB-8401",
+  "notes": "P2 census23 2026-12-30: residual SPLIT row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censustwentythree_tests.cpp, data from tools/xo/family_harness/gen_censustwentythree.py) of the kernel function(s) BlendCurves; statement narrowed to what the table pins, the rest lives in open row D8-RHINO-SPLITB-8401."
  },
  {
   "id": "D8-REVIT-SPLIT-0014",

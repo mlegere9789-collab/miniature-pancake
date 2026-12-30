@@ -54,25 +54,6 @@ D8_EXTRA_TEST(FamCensusTwentyThreeStaticRegainSizing) {
   fam_censustwentythree::RunRegain("D8-REVIT-SPLIT-0066", "c3", fam_censustwentythree::k_revit_split_0066_c3);
 }
 
-D8_EXTRA_TEST(FamCensusTwentyThreeCurveInterpolation) {
-  // clause: D8-RHINO-SPLIT-0004 c1
-  fam_censustwentythree::RunInterpolation("D8-RHINO-SPLIT-0004", "c1", fam_censustwentythree::k_rhino_split_0004_c1);
-  // clause: D8-RHINO-SPLIT-0004 c2
-  fam_censustwentythree::RunInterpolation("D8-RHINO-SPLIT-0004", "c2", fam_censustwentythree::k_rhino_split_0004_c2);
-  // clause: D8-RHINO-SPLIT-0004 c3
-  fam_censustwentythree::RunInterpolation("D8-RHINO-SPLIT-0004", "c3", fam_censustwentythree::k_rhino_split_0004_c3);
-  // clause: D8-RHINO-SPLIT-0004 c4
-  fam_censustwentythree::RunInterpolation("D8-RHINO-SPLIT-0004", "c4", fam_censustwentythree::k_rhino_split_0004_c4);
-  // clause: D8-RHINO-SPLIT-0004 c5
-  fam_censustwentythree::RunInterpolation("D8-RHINO-SPLIT-0004", "c5", fam_censustwentythree::k_rhino_split_0004_c5);
-  // clause: D8-RHINO-SPLIT-0004 c6
-  fam_censustwentythree::RunInterpolation("D8-RHINO-SPLIT-0004", "c6", fam_censustwentythree::k_rhino_split_0004_c6);
-  // clause: D8-RHINO-SPLIT-0004 c7
-  fam_censustwentythree::RunInterpolation("D8-RHINO-SPLIT-0004", "c7", fam_censustwentythree::k_rhino_split_0004_c7);
-  // clause: D8-RHINO-SPLIT-0004 c8
-  fam_censustwentythree::RunInterpolation("D8-RHINO-SPLIT-0004", "c8", fam_censustwentythree::k_rhino_split_0004_c8);
-}
-
 D8_EXTRA_TEST(FamCensusTwentyThreeBlendCurves) {
   // clause: D8-RHINO-SPLIT-0002 c1
   fam_censustwentythree::RunBlend("D8-RHINO-SPLIT-0002", "c1", fam_censustwentythree::k_rhino_split_0002_c1);

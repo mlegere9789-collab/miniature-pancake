@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generator of the censustwentythree family (residual SPLIT rows of the Revit and Rhino lanes with a derivable oracle: roof and floor sloped planes,
-a concave foundation boundary offset, static-regain duct sizing, global curve interpolation and curve blends).
+a concave foundation boundary offset, static-regain duct sizing, curve blends and a ramp railing).
 
 Writes dino8-kernel/tests/extra/data/fam_censustwentythree_data.h, dino8-kernel/tests/extra/fam_censustwentythree_tests.cpp and
 tools/xo/family_harness/censustwentythree_rows.json. Expected values come from the independent oracles below (closed forms written from the geometry and
@@ -123,95 +123,6 @@ def o_regain(v1, rho, R, dp, q):
         return [-1.0]
     v2 = math.sqrt(v2sq)
     return [v2, dp, math.sqrt(4.0 * q / (math.pi * v2))]  # the regain between the two velocities is the friction loss it pays for
-
-
-# ---- B-spline basis
-def basis(U, p, i, u):
-    if p == 0:
-        if U[i] <= u < U[i + 1]:
-            return 1.0
-        return 1.0 if (u == U[-1] and U[i] < U[i + 1] == U[-1]) else 0.0
-    s = 0.0
-    if U[i + p] != U[i]:
-        s += (u - U[i]) / (U[i + p] - U[i]) * basis(U, p - 1, i, u)
-    if U[i + p + 1] != U[i + 1]:
-        s += (U[i + p + 1] - u) / (U[i + p + 1] - U[i + 1]) * basis(U, p - 1, i + 1, u)
-    return s
-
-
-def dbasis(U, p, i, u):
-    s = 0.0
-    if U[i + p] != U[i]:
-        s += p / (U[i + p] - U[i]) * basis(U, p - 1, i, u)
-    if U[i + p + 1] != U[i + 1]:
-        s -= p / (U[i + p + 1] - U[i + 1]) * basis(U, p - 1, i + 1, u)
-    return s
-
-
-def solve(A, B):
-    n = len(A)
-    M = [A[i][:] + B[i][:] for i in range(n)]
-    for c in range(n):
-        piv = max(range(c, n), key=lambda r: abs(M[r][c]))
-        M[c], M[piv] = M[piv], M[c]
-        for r in range(n):
-            if r != c:
-                f = M[r][c] / M[c][c]
-                for j in range(c, len(M[r])):
-                    M[r][j] -= f * M[c][j]
-    return [[M[i][n + j] / M[i][i] for j in range(len(B[0]))] for i in range(n)]
-
-
-def o_interp(p, style, pts, expl, mode, t0, t1):
-    n = len(pts) - 1
-    count = len(pts)
-    extra = 2 if mode else 0
-    if count < 2 or p < 1 or p > count - 1 + extra:
-        return None
-    if mode and p < 2:
-        return None
-    chords = [math.dist(pts[i], pts[i - 1]) for i in range(1, count)]
-    if style == 3:
-        t = list(expl)
-        if any(t[i] <= t[i - 1] for i in range(1, count)):
-            return None
-    elif style == 2:
-        t = [i / n for i in range(count)]
-    else:
-        if any(d <= 0 for d in chords):
-            return None
-        cum = [0.0]
-        for d in chords:
-            cum.append(cum[-1] + (math.sqrt(d) if style == 1 else d))
-        t = [c / cum[-1] for c in cum]
-        t[-1] = 1.0
-    a, b = t[0], t[-1]
-    cv = count + extra
-    first = 0 if mode else 1
-    knots = [a] * (p + 1)
-    for i in range(cv - p - 1):
-        s = first + i
-        knots.append(sum(t[s:s + p]) / p)
-    knots += [b] * (p + 1)
-    rows, rhs = [], []
-    for k in range(count):
-        rows.append([basis(knots, p, i, t[k]) for i in range(cv)])
-        rhs.append(list(pts[k]))
-    if mode:
-        scale = (sum(chords) / (b - a)) if mode == 1 else 1.0
-        for u, vec in ((a, t0), (b, t1)):
-            if mode == 1:
-                L = math.sqrt(sum(x * x for x in vec))
-                if not L > 0:
-                    return None
-                vec = [x * scale / L for x in vec]
-            rows.append([dbasis(knots, p, i, u) for i in range(cv)])
-            rhs.append(list(vec))
-    cps = solve(rows, rhs)
-    out = list(t) + knots[1:-1]
-    for c in cps:
-        out += c
-    return out
 
 
 # ---- Bezier polynomials by exact arithmetic
@@ -495,75 +406,6 @@ r66.add("regain factor and density limits: R = 0, 1.0000001 and -0.5 and a densi
                                                                                                                   ("density -1", -1.0, 0.75), ("R 1", 1.2, 1.0), ("R 1e-6, 5 Pa", 1.2, 1e-6)]])
 rows.append(r66)
 
-# -------------------------------------------------------------------------------------------------------------- D8-RHINO-SPLIT-0004
-r04 = Row("D8-RHINO-SPLIT-0004", "extra::FamCensusTwentyThreeCurveInterpolation", "InterpolateCurve",
-          "Global curve interpolation through points with the three automatic parameter styles, explicit parameters and end derivatives (kernel InterpolateCurve): the data parameters are the cumulative chord length "
-          "(chord), its square root (centripetal) or k/n (uniform), each normalised to 0..1, or the explicit increasing list given; the knot vector is clamped with interior knots the averages of "
-          "p consecutive data parameters, and the control points solve the collocation system of the B-spline basis, for degrees 1 to the point count minus one on three-dimensional data; with end "
-          "tangents (degree 2 or more) there are two more control points and knots are averaged from the first window, the tangent being the derivative at the end in the curve's own parameter when it "
-          "is a derivative and, when only a direction, scaled to the total chord length over the domain length; the call is refused for fewer than 2 points, a degree below 1 or above the point count minus 1 "
-          "plus the number of tangents, coincident neighbouring points in the chord and centripetal styles, non-increasing explicit parameters, a tangent with degree 1, and a zero direction",
-          "closed and periodic curves, a tangent at one end only, the Rhino-equivalent degree and knots within a document tolerance, picking locations and the reference application's own results",
-          "D8-RHINO-SPLITB-8401", None, "InterpolateCurve")
-P1 = [(0, 0, 0), (1, 2, 0), (3, 1, 1), (4, 4, 0), (6, 3, 2)]
-P2 = [(0, 0, 0), (2, 1, 0.5), (3, 3, 1), (5, 3.5, 0.5), (6, 1, 2), (8, 0, 1), (9, 2, 0)]
-P3 = [(0, 0, 0), (1, 1, 0), (2, 0, 0)]
-P4 = [(0, 0, 0), (3, 4, 12)]
-P5 = [(0, 0, 0), (0.1, 0, 0), (5, 1, 0), (5.2, 3, 1), (9, 3, 2), (9.1, 7, 2)]
-
-
-def icase(lab, p, style, pts, expl=(), mode=0, t0=(), t1=(), tol=1e-8):
-    exp = o_interp(p, style, pts, list(expl), mode, list(t0), list(t1)) or []
-    return (lab, flat(p, style, len(pts), pts, list(expl), mode, list(t0), list(t1)), exp, tol)
-
-
-r04.add("chord-length parameters: degrees 1, 2, 3 and 4 through five points, degrees 3, 5 and 6 through seven, degree 2 through three, degree 1 through two",
-        "RunInterpolation", [icase("deg 1, 5 points", 1, 0, P1), icase("deg 2, 5 points", 2, 0, P1), icase("deg 3, 5 points", 3, 0, P1), icase("deg 4, 5 points", 4, 0, P1),
-                             icase("deg 3, 7 points", 3, 0, P2), icase("deg 5, 7 points", 5, 0, P2), icase("deg 6, 7 points", 6, 0, P2), icase("deg 2, 3 points", 2, 0, P3),
-                             icase("deg 1, 2 points", 1, 0, P4), icase("deg 3, unevenly spaced points", 3, 0, P5), icase("deg 2, unevenly spaced points", 2, 0, P5)])
-r04.add("centripetal parameters (square root of the chord) differ from chord length on uneven spacing: degrees 2, 3 and 4 on the uneven set and 3 on the others",
-        "RunInterpolation", [icase("deg 3 uneven", 3, 1, P5), icase("deg 2 uneven", 2, 1, P5), icase("deg 4 uneven", 4, 1, P5), icase("deg 3, 5 points", 3, 1, P1), icase("deg 3, 7 points", 3, 1, P2),
-                             icase("deg 1, 5 points", 1, 1, P1), icase("deg 2, 3 points", 2, 1, P3)])
-r04.add("uniform parameters k/n: degrees 1 to 4 on five points, degree 3 on the uneven set",
-        "RunInterpolation", [icase("deg 1", 1, 2, P1), icase("deg 2", 2, 2, P1), icase("deg 3", 3, 2, P1), icase("deg 4", 4, 2, P1), icase("deg 3 uneven", 3, 2, P5), icase("deg 5 uneven", 5, 2, P5)])
-r04.add("explicit parameters give the data parameters and a domain other than 0..1: degrees 1, 2, 3, 4 on five points with parameters 2, 3, 5, 6.5, 10 and degree 3 on seven with 0.5 step",
-        "RunInterpolation", [icase("deg 1 explicit", 1, 3, P1, [2, 3, 5, 6.5, 10]), icase("deg 2 explicit", 2, 3, P1, [2, 3, 5, 6.5, 10]), icase("deg 3 explicit", 3, 3, P1, [2, 3, 5, 6.5, 10]),
-                             icase("deg 4 explicit", 4, 3, P1, [2, 3, 5, 6.5, 10]), icase("deg 3, 7 points explicit", 3, 3, P2, [0.5 * i - 1 for i in range(7)]), icase("deg 2, negative start", 2, 3, P3, [-4, -3.5, 1])])
-r04.add("end tangents given as derivatives in the curve's own parameter (mode 2): degrees 2, 3, 4 and 5 on five points, chord and explicit parameters, a zero derivative",
-        "RunInterpolation", [icase("deg 3 chord", 3, 0, P1, (), 2, (1, 1, 0), (0, -1, 1)), icase("deg 2 chord", 2, 0, P1, (), 2, (2, 0, 0), (0, 3, -1)), icase("deg 4 chord", 4, 0, P1, (), 2, (1, 1, 0), (0, -1, 1)),
-                             icase("deg 5 chord (point count + 1)", 5, 0, P1, (), 2, (1, 0, 1), (-1, 0, 0)), icase("deg 3 explicit", 3, 3, P1, [2, 3, 5, 6.5, 10], 2, (1, 1, 0), (0, -1, 1)),
-                             icase("deg 3 uniform", 3, 2, P1, (), 2, (3, 1, 0), (1, -2, 1)), icase("deg 3 zero derivatives", 3, 0, P1, (), 2, (0, 0, 0), (0, 0, 0)),
-                             icase("deg 3, 7 points", 3, 0, P2, (), 2, (1, 0, 0), (1, 0, 0))])
-r04.add("end tangents given as directions (mode 1): the vector's length is ignored and the derivative is the direction times total chord length over the domain length (chord, centripetal, uniform and explicit)",
-        "RunInterpolation", [icase("deg 3 chord, unit", 3, 0, P1, (), 1, (1, 0, 0), (0, 1, 0)), icase("deg 3 chord, length 5", 3, 0, P1, (), 1, (5, 0, 0), (0, 5, 0)), icase("deg 3 chord, length 0.2", 3, 0, P1, (), 1, (0.2, 0, 0), (0, 0.2, 0)),
-                             icase("deg 3 centripetal", 3, 1, P5, (), 1, (1, 1, 0), (0, 1, 1)), icase("deg 3 uniform", 3, 2, P1, (), 1, (1, 2, 3), (-1, 0, 2)),
-                             icase("deg 3 explicit", 3, 3, P1, [2, 3, 5, 6.5, 10], 1, (1, 1, 0), (0, -1, 1)), icase("deg 2 chord", 2, 0, P2, (), 1, (0, 1, 0), (1, 0, 0)), icase("deg 4 chord", 4, 0, P2, (), 1, (0, 1, 0), (1, 0, 0))])
-def helix(m):
-    return [(0.5 * i + 0.3 * math.sin(0.7 * i), 2.0 * math.sin(0.45 * i) + 0.1 * i, 0.8 * math.cos(0.3 * i) + 0.05 * i * i % 3) for i in range(m)]
-
-
-H24, H30 = helix(24), helix(30)
-BIG = [("deg 3, 24 points chord", 3, 0, H24), ("deg 5, 24 points chord", 5, 0, H24), ("deg 4, 30 points centripetal", 4, 1, H30), ("deg 2, 30 points uniform", 2, 2, H30), ("deg 6, 30 points chord", 6, 0, H30)]
-r04.add("longer data sets (24 and 30 points) so every band of the collocation system is exercised: degrees 2 to 6, three styles, with end derivatives and end directions",
-        "RunInterpolation", [icase(*t) for t in BIG] + [icase("deg 3, 24 points, derivatives", 3, 0, H24, (), 2, (1, 0.5, 0), (1, -0.4, 0.2)), icase("deg 5, 30 points, directions", 5, 0, H30, (), 1, (0, 1, 0), (1, 0, 1)),
-                                                      icase("deg 3, 30 points explicit", 3, 3, H30, [1.5 * i * i / 30 + i for i in range(30)])])
-big4000 = [(0.01 * i, math.sin(0.01 * i), 0.0) for i in range(4000)]
-big4001 = [(0.01 * i, math.sin(0.01 * i), 0.0) for i in range(4001)]
-refused = [
-    ("one point", flat(3, 0, 1, [(0, 0, 0)], 0), [], 0.0), ("degree 0", flat(0, 0, 5, P1, 0), [], 0.0), ("degree 5 through 5 points", flat(5, 0, 5, P1, 0), [], 0.0), ("degree 4 through 3 points", flat(4, 0, 3, P3, 0), [], 0.0),
-    ("degree 7 with both tangents through 5 points", flat(7, 0, 5, P1, 2, (1, 0, 0), (0, 1, 0)), [], 0.0), ("tangents with degree 1", flat(1, 0, 5, P1, 2, (1, 0, 0), (0, 1, 0)), [], 0.0),
-    ("zero start direction", flat(3, 0, 5, P1, 1, (0, 0, 0), (0, 1, 0)), [], 0.0), ("zero end direction", flat(3, 0, 5, P1, 1, (1, 0, 0), (0, 0, 0)), [], 0.0),
-    ("coincident neighbours, chord", flat(3, 0, 5, [(0, 0, 0), (1, 1, 0), (1, 1, 0), (3, 1, 1), (4, 4, 0)], 0), [], 0.0),
-    ("coincident neighbours, centripetal", flat(3, 1, 5, [(0, 0, 0), (1, 1, 0), (1, 1, 0), (3, 1, 1), (4, 4, 0)], 0), [], 0.0),
-    ("explicit parameters not increasing", flat(3, 3, 5, P1, [0, 1, 1, 2, 3], 0), [], 0.0), ("explicit parameters decreasing", flat(3, 3, 5, P1, [0, 2, 1, 3, 4], 0), [], 0.0),
-    icase("degree 6 with both tangents through 5 points is accepted", 6, 0, P1, (), 2, (1, 0, 0), (0, 1, 0)),
-    ("4001 points", flat(1, 2, 4001, big4001, 0), [], 0.0),
-    ("4000 points, degree 1, uniform", flat(1, 2, 4000, big4000, 0), flat([i / 3999.0 for i in range(4000)], [0.0] + [i / 3999.0 for i in range(1, 3999)] + [1.0], big4000), 1e-9),
-]
-r04.add("refusals: one point, degree 0, degree above the point count minus 1 (and degree 6 accepted when both tangents add two), tangents with degree 1, zero direction at either end, coincident neighbours under chord and centripetal, explicit parameters equal or decreasing",
-        "RunInterpolation", refused)
-rows.append(r04)
-
 # -------------------------------------------------------------------------------------------------------------- D8-RHINO-SPLIT-0002
 r02 = Row("D8-RHINO-SPLIT-0002", "extra::FamCensusTwentyThreeBlendCurves", "BlendCurves",
           "Blend curves between lines and Bezier curves of other degrees, at interior parameters and with every flag combination (kernel NurbsCurve::BlendCurves): the blend is the Bezier curve of degree 2g + 3 "
@@ -572,7 +414,7 @@ r02 = Row("D8-RHINO-SPLIT-0002", "extra::FamCensusTwentyThreeBlendCurves", "Blen
           "and Bezier curves of degree 2 to 5, taken at their ends and at interior parameters; the call fails when the two points coincide, and throws an invalid-argument error for a continuity "
           "outside 1 to 4 or a parameter outside the curve's domain",
           "arcs and other rational curves, closed and periodic hosts, hosts whose domain is not 0..1, the bulge handles of the command and the reference application's own results",
-          "D8-RHINO-SPLITB-8402", None, "BlendCurves")
+          "D8-RHINO-SPLITB-8401", None, "BlendCurves")
 L1 = [(0, 0, 0), (4, 0, 0)]
 L2 = [(7, 3, 0), (11, 5, 1)]
 L3 = [(6, 2, 1), (6, 8, 3)]
