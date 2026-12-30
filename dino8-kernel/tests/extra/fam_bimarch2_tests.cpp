@@ -173,10 +173,10 @@ D8_EXTRA_TEST(BimArch2SlabStack) {
 }
 inline Vec EvalSlabChange(const Case& c) {
   Vec skins(c.in.begin() + 6, c.in.end());
-  double ne = 0;
+  double ne = -777.0;
   const bm::SlabStack r = bm::SlabChangeReference(skins, static_cast<int>(c.in[0]), static_cast<int>(c.in[1]), static_cast<bm::SlabPlane>(static_cast<int>(c.in[2])), c.in[3],
                                                   static_cast<bm::SlabPlane>(static_cast<int>(c.in[4])), c.in[5] == 0 ? bm::ReferenceChange::Move : bm::ReferenceChange::Keep, &ne);
-  if (!r.ok) return Refusal(6);
+  if (!r.ok) return Vec{0, 0, 0, 0, 0, ne + 777.0};  // on refusal the reported elevation is left as it was (the sentinel)
   return {1, ne, r.top, r.bottom, r.core_top, r.core_bottom};
 }
 D8_EXTRA_TEST(BimArch2SlabReferenceChange) {

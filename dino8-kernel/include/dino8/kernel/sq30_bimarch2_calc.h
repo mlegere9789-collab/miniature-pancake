@@ -8,6 +8,8 @@
 #include <algorithm>
 #include <cmath>
 #include <cstddef>
+#include <limits>
+#include <numeric>
 #include <utility>
 #include <vector>
 
@@ -33,14 +35,8 @@ struct WallLinkResult {
 inline WallLinkResult WallFromLinks(const WallLinkInput& in) {
   WallLinkResult r;
   const double bottom = in.home_elevation + in.bottom_offset;
-  double top = 0;
-  if (in.top == TopLink::Story) {
-    top = in.linked_story_elevation + in.top_offset;
-  } else {
-    if (!(in.fixed_height > 0)) return r;
-    top = bottom + in.fixed_height;
-  }
-  if (!(top > bottom)) return r;
+  const double top = in.top == TopLink::Story ? in.linked_story_elevation + in.top_offset : bottom + in.fixed_height;
+  if (!(top > bottom)) return {};
   r.ok = true;
   r.bottom = bottom;
   r.top = top;
@@ -76,27 +72,22 @@ struct OpeningResult {
 };
 inline OpeningResult PlaceOpening(const OpeningInput& in) {
   OpeningResult r;
-  if (!(in.wall_length > 0) || !(in.wall_thickness > 0) || !(in.opening_width > 0) || !(in.opening_height > 0)) return r;
-  if (in.core_outside_skin < 0 || in.core_outside_skin > in.wall_thickness || in.reveal_depth < 0) return r;
-  double z = 0;
-  switch (in.ref) {
-    case HeightRef::WallBase: z = in.base + in.height_value; break;
-    case HeightRef::WallTop: z = in.top - in.height_value; break;
-    case HeightRef::Story: z = in.story_elevation + in.height_value; break;
-  }
-  double sill = z, header = z + in.opening_height;
-  if (in.given == HeightGiven::Header) {
-    header = z;
-    sill = z - in.opening_height;
-  }
-  if (sill < in.base || header > in.top) return r;
-  double left = in.station;
-  if (in.anchor == JambAnchor::Centre) left = in.station - in.opening_width / 2.0;
-  if (in.anchor == JambAnchor::Right) left = in.station - in.opening_width;
+  if (!(in.wall_thickness > 0) || !(in.opening_width > 0) || !(in.opening_height > 0)) return {};
+  if (in.core_outside_skin < 0 || in.core_outside_skin > in.wall_thickness || in.reveal_depth < 0) return {};
+  const double z = in.ref == HeightRef::WallBase ? in.base + in.height_value
+                   : in.ref == HeightRef::WallTop ? in.top - in.height_value
+                                                  : in.story_elevation + in.height_value;
+  const bool from_header = in.given == HeightGiven::Header;
+  const double sill = from_header ? z - in.opening_height : z;
+  const double header = from_header ? z : z + in.opening_height;
+  if (sill < in.base || header > in.top) return {};
+  const double left = in.anchor == JambAnchor::Left ? in.station
+                      : in.anchor == JambAnchor::Centre ? in.station - in.opening_width / 2.0
+                                                         : in.station - in.opening_width;
   const double right = left + in.opening_width;
-  if (left < 0 || right > in.wall_length) return r;
+  if (left < 0 || right > in.wall_length) return {};
   const double depth = (in.reveal_from == RevealFrom::Core ? in.core_outside_skin : 0.0) + in.reveal_depth;
-  if (depth > in.wall_thickness) return r;
+  if (depth > in.wall_thickness) return {};
   r.ok = true;
   r.sill = sill;
   r.header = header;
@@ -117,7 +108,7 @@ struct ColumnVeneer {
 };
 inline ColumnVeneer ColumnWithVeneer(double core_width, double core_depth, double veneer, double height) {
   ColumnVeneer r;
-  if (!(core_width > 0) || !(core_depth > 0) || veneer < 0 || !(height > 0)) return r;
+  if (!(core_width > 0) || !(core_depth > 0) || veneer < 0 || !(height > 0)) return {};
   r.ok = true;
   r.outer_width = core_width + 2.0 * veneer;
   r.outer_depth = core_depth + 2.0 * veneer;
@@ -135,7 +126,7 @@ struct ColumnCentre {
 // The column centre when the chosen reference point lies at (ref_x, ref_y) and the axes are rotated by rotation_deg (counter-clockwise).
 inline ColumnCentre ColumnCentreFromReference(double outer_width, double outer_depth, int column, int row, double rotation_deg, double ref_x, double ref_y) {
   ColumnCentre r;
-  if (!(outer_width > 0) || !(outer_depth > 0) || column < 0 || column > 2 || row < 0 || row > 2) return r;
+  if (!(outer_width > 0) || !(outer_depth > 0) || column < 0 || column > 2 || row < 0 || row > 2) return {};
   const double lx = (column - 1) * outer_width / 2.0;
   const double ly = (row - 1) * outer_depth / 2.0;
   const double c = std::cos(Rad(rotation_deg)), s = std::sin(Rad(rotation_deg));
@@ -156,32 +147,27 @@ struct WallRef {
 };
 inline WallRef WallReference(const std::vector<double>& skins, int core_first, int core_last, RefLine line, double offset) {
   WallRef r;
-  if (skins.empty()) return r;
+  if (skins.empty()) return {};
   double t = 0;
   for (double s : skins) {
-    if (!(s > 0)) return r;
+    if (!(s > 0)) return {};
     t += s;
   }
   double c0 = 0, c1 = t;
-  const bool has_core = core_first >= 0;
-  if (has_core) {
-    if (core_last < core_first || core_last >= static_cast<int>(skins.size())) return r;
-    c0 = 0;
-    for (int i = 0; i < core_first; ++i) c0 += skins[static_cast<std::size_t>(i)];
-    c1 = c0;
-    for (int i = core_first; i <= core_last; ++i) c1 += skins[static_cast<std::size_t>(i)];
+  if (core_first >= 0) {
+    if (core_last < core_first || core_last >= static_cast<int>(skins.size())) return {};
+    c0 = std::accumulate(skins.begin(), skins.begin() + core_first, 0.0);
+    c1 = std::accumulate(skins.begin() + core_first, skins.begin() + core_last + 1, c0);
   } else if (line == RefLine::CoreOutside || line == RefLine::CoreCentre || line == RefLine::CoreInside) {
-    return r;
+    return {};
   }
-  double a = 0;  // distance from the outside face to the chosen line
-  switch (line) {
-    case RefLine::Outside: a = 0; break;
-    case RefLine::Centre: a = t / 2.0; break;
-    case RefLine::Inside: a = t; break;
-    case RefLine::CoreOutside: a = c0; break;
-    case RefLine::CoreCentre: a = (c0 + c1) / 2.0; break;
-    case RefLine::CoreInside: a = c1; break;
-  }
+  // distance from the outside face to the chosen line
+  const double a = line == RefLine::Outside ? 0.0
+                   : line == RefLine::Centre ? t / 2.0
+                   : line == RefLine::Inside ? t
+                   : line == RefLine::CoreOutside ? c0
+                   : line == RefLine::CoreCentre ? (c0 + c1) / 2.0
+                                                  : c1;
   r.ok = true;
   r.thickness = t;
   r.outside_face = offset - a;
@@ -202,29 +188,21 @@ struct SlabStack {
 };
 inline SlabStack SlabFromReference(const std::vector<double>& skins, int core_first, int core_last, SlabPlane plane, double elevation) {
   SlabStack r;
-  if (skins.empty()) return r;
+  if (skins.empty()) return {};
   double t = 0;
   for (double s : skins) {
-    if (!(s > 0)) return r;
+    if (!(s > 0)) return {};
     t += s;
   }
   double d0 = 0, d1 = t;  // depth of the core top and bottom below the slab top
   if (core_first >= 0) {
-    if (core_last < core_first || core_last >= static_cast<int>(skins.size())) return r;
-    d0 = 0;
-    for (int i = 0; i < core_first; ++i) d0 += skins[static_cast<std::size_t>(i)];
-    d1 = d0;
-    for (int i = core_first; i <= core_last; ++i) d1 += skins[static_cast<std::size_t>(i)];
+    if (core_last < core_first || core_last >= static_cast<int>(skins.size())) return {};
+    d0 = std::accumulate(skins.begin(), skins.begin() + core_first, 0.0);
+    d1 = std::accumulate(skins.begin() + core_first, skins.begin() + core_last + 1, d0);
   } else if (plane == SlabPlane::CoreTop || plane == SlabPlane::CoreBottom) {
-    return r;
+    return {};
   }
-  double depth = 0;
-  switch (plane) {
-    case SlabPlane::Top: depth = 0; break;
-    case SlabPlane::Bottom: depth = t; break;
-    case SlabPlane::CoreTop: depth = d0; break;
-    case SlabPlane::CoreBottom: depth = d1; break;
-  }
+  const double depth = plane == SlabPlane::Top ? 0.0 : plane == SlabPlane::Bottom ? t : plane == SlabPlane::CoreTop ? d0 : d1;
   r.ok = true;
   r.thickness = t;
   r.top = elevation + depth;
@@ -244,24 +222,20 @@ inline SlabStack SlabFromReference(const std::vector<double>& skins, int core_fi
 enum class ReferenceChange { Move, Keep };
 inline SlabStack SlabChangeReference(const std::vector<double>& skins, int core_first, int core_last, SlabPlane from, double elevation, SlabPlane to,
                                      ReferenceChange how, double* new_reference_elevation) {
-  if (new_reference_elevation) *new_reference_elevation = 0;
-  SlabStack old_stack = SlabFromReference(skins, core_first, core_last, from, elevation);
-  if (!old_stack.ok) return old_stack;
-  SlabStack target = SlabFromReference(skins, core_first, core_last, to, 0.0);  // body when the new plane is at elevation 0
-  if (!target.ok) return target;
+  const SlabStack old_stack = SlabFromReference(skins, core_first, core_last, from, elevation);
+  if (!old_stack.ok) return {};
   if (how == ReferenceChange::Move) {
-    if (new_reference_elevation) *new_reference_elevation = elevation;
-    return SlabFromReference(skins, core_first, core_last, to, elevation);
+    const SlabStack moved = SlabFromReference(skins, core_first, core_last, to, elevation);
+    if (moved.ok && new_reference_elevation) *new_reference_elevation = elevation;
+    return moved;
   }
   // Keep: the body stays; the new plane's elevation follows from the old body.
-  double e = old_stack.top;
-  switch (to) {
-    case SlabPlane::Top: e = old_stack.top; break;
-    case SlabPlane::Bottom: e = old_stack.bottom; break;
-    case SlabPlane::CoreTop: e = old_stack.core_top; break;
-    case SlabPlane::CoreBottom: e = old_stack.core_bottom; break;
-  }
-  if (new_reference_elevation) *new_reference_elevation = e;
+  if (core_first < 0 && (to == SlabPlane::CoreTop || to == SlabPlane::CoreBottom)) return {};
+  if (new_reference_elevation)
+    *new_reference_elevation = to == SlabPlane::Top ? old_stack.top
+                               : to == SlabPlane::Bottom ? old_stack.bottom
+                               : to == SlabPlane::CoreTop ? old_stack.core_top
+                                                           : old_stack.core_bottom;
   return old_stack;
 }
 
@@ -278,11 +252,11 @@ struct DoubleSlant {
 };
 inline DoubleSlant DoubleSlantedWall(double length, double height, double bottom_thickness, double outside_deg, double inside_deg) {
   DoubleSlant r;
-  if (!(length > 0) || !(height > 0) || !(bottom_thickness > 0)) return r;
-  if (!(outside_deg > -90.0 && outside_deg < 90.0) || !(inside_deg > -90.0 && inside_deg < 90.0)) return r;
+  if (!(length > 0) || !(height > 0) || !(bottom_thickness > 0)) return {};
+  if (!(outside_deg > -90.0 && outside_deg < 90.0) || !(inside_deg > -90.0 && inside_deg < 90.0)) return {};
   const double to = std::tan(Rad(outside_deg)), ti = std::tan(Rad(inside_deg));
   const double top = bottom_thickness + height * (ti - to);
-  if (top < 0) return r;
+  if (top < 0) return {};
   r.ok = true;
   r.top_thickness = top;
   r.section_area = height * (bottom_thickness + top) / 2.0;
@@ -307,24 +281,15 @@ struct DivideResult {
 };
 inline DivideResult DividePattern(double length, DivideMode mode, double value, double origin, Infill infill) {
   DivideResult r;
-  if (!(length > 0) || !(value > 0) || origin < 0 || !(origin < length)) return r;
+  if (!(value > 0) || origin < 0 || !(origin < length)) return {};
   const double span = length - origin;
-  int n = 0;
-  double module = 0;
-  if (mode == DivideMode::FixedSize) {
-    n = static_cast<int>(std::floor(span / value + 1e-9));
-    module = value;
-  } else if (mode == DivideMode::BestDivision) {
-    n = static_cast<int>(std::floor(span / value + 0.5));
-    if (n < 1) n = 1;
-    module = span / n;
-  } else {
-    n = static_cast<int>(std::floor(value + 0.5));
-    if (n < 1 || std::fabs(value - n) > 1e-9) return r;
-    module = span / n;
-  }
-  double rem = span - n * module;
-  if (rem < 1e-9) rem = 0;
+  const int count_value = static_cast<int>(std::floor(value + 0.5));
+  if (mode == DivideMode::Count && (count_value < 1 || std::fabs(value - count_value) > 1e-9)) return {};
+  const int n = mode == DivideMode::FixedSize ? static_cast<int>(std::floor(span / value + 1e-9))
+                : mode == DivideMode::BestDivision ? std::max(1, static_cast<int>(std::floor(span / value + 0.5)))
+                                                    : count_value;
+  const double module = mode == DivideMode::FixedSize ? value : span / n;
+  const double rem = span - n * module < 1e-9 ? 0.0 : span - n * module;
   if (origin > 0) r.cells.push_back(origin);
   if (rem > 0 && infill == Infill::AtStart) r.cells.push_back(rem);
   if (rem > 0 && infill == Infill::Split) r.cells.push_back(rem / 2.0);
@@ -351,9 +316,9 @@ inline GridSystem GridIntersections(double origin_x, double origin_y, double rot
                                     const std::vector<double>& y_spacings) {
   GridSystem r;
   for (double s : x_spacings)
-    if (!(s > 0)) return r;
+    if (!(s > 0)) return {};
   for (double s : y_spacings)
-    if (!(s > 0)) return r;
+    if (!(s > 0)) return {};
   std::vector<double> xs{0.0}, ys{0.0};
   for (double s : x_spacings) xs.push_back(xs.back() + s);
   for (double s : y_spacings) ys.push_back(ys.back() + s);
@@ -387,19 +352,16 @@ inline double PolygonArea2(const std::vector<Pt2>& p) {
   return a / 2.0;
 }
 inline ZoneResult ZoneFromWalls(std::vector<Pt2> ring, const std::vector<double>& wall_thickness, ZoneBound bound, double height, double reductions) {
-  ZoneResult r;
   const std::size_t n = ring.size();
-  if (n < 3 || wall_thickness.size() != n || !(height > 0) || reductions < 0) return r;
+  if (wall_thickness.size() != n || !(height > 0) || reductions < 0) return {};
   for (double t : wall_thickness)
-    if (t < 0) return r;
+    if (t < 0) return {};
   std::vector<double> wt = wall_thickness;
   if (PolygonArea2(ring) < 0) {  // make it counter-clockwise; edge i runs from vertex i to i+1, so reverse and re-map the edge data
     std::reverse(ring.begin(), ring.end());
-    std::vector<double> m(n);
-    for (std::size_t i = 0; i < n; ++i) m[i] = wall_thickness[(n - 2 - i + n) % n];
-    wt = m;
+    std::reverse(wt.begin(), wt.end());
+    std::rotate(wt.begin(), wt.begin() + 1, wt.end());  // edge j of the reversed ring is edge n-2-j of the original
   }
-  if (!(PolygonArea2(ring) > 0)) return r;
   // Clip the ring against the inward-shifted half-plane of every edge.
   std::vector<Pt2> poly = ring;
   for (std::size_t i = 0; i < n; ++i) {
@@ -407,7 +369,7 @@ inline ZoneResult ZoneFromWalls(std::vector<Pt2> ring, const std::vector<double>
     const Pt2 a = ring[i], b = ring[(i + 1) % n];
     const double ex = b.x - a.x, ey = b.y - a.y;
     const double len = std::sqrt(ex * ex + ey * ey);
-    if (!(len > 0)) return r;
+    if (len <= 0) return {};
     const double nx = -ey / len, ny = ex / len;  // inward normal of a counter-clockwise ring
     std::vector<Pt2> out;
     for (std::size_t k = 0; k < poly.size(); ++k) {
@@ -420,17 +382,16 @@ inline ZoneResult ZoneFromWalls(std::vector<Pt2> ring, const std::vector<double>
         out.push_back({p.x + u * (q.x - p.x), p.y + u * (q.y - p.y)});
       }
     }
+    if (out.empty()) return {};
     poly = out;
-    if (poly.size() < 3) return r;
   }
-  r.area = PolygonArea2(poly);
-  if (!(r.area > 0) || reductions > r.area) {
-    r.area = 0;
-    return r;
-  }
+  const double area = PolygonArea2(poly);
+  if (!(area > 0) || reductions > area) return {};
+  ZoneResult r;
   r.ok = true;
-  r.volume = r.area * height;
-  r.net_area = r.area - reductions;
+  r.area = area;
+  r.volume = area * height;
+  r.net_area = area - reductions;
   return r;
 }
 
@@ -447,25 +408,25 @@ struct ThreePointArc {
   std::vector<double> skin_lengths;       // one per offset
 };
 inline ThreePointArc ArcThroughThreePoints(Pt2 p1, Pt2 p2, Pt2 p3, const std::vector<double>& skin_offsets) {
+  const double ax = p2.x - p1.x, ay = p2.y - p1.y, bx = p3.x - p1.x, by = p3.y - p1.y;
+  const double cross = ax * by - ay * bx;  // twice the signed area of the triangle: positive when p1, p2, p3 turn counter-clockwise
+  if (std::fabs(cross) <= 1e-12 * std::hypot(ax, ay) * std::hypot(bx, by)) return {};
+  const double aa = ax * ax + ay * ay, bb = bx * bx + by * by;
   ThreePointArc r;
-  const double d = 2.0 * (p1.x * (p2.y - p3.y) + p2.x * (p3.y - p1.y) + p3.x * (p1.y - p2.y));
-  const double scale = std::fabs(p1.x) + std::fabs(p1.y) + std::fabs(p2.x) + std::fabs(p2.y) + std::fabs(p3.x) + std::fabs(p3.y) + 1.0;
-  if (std::fabs(d) < 1e-12 * scale * scale) return r;
-  const double s1 = p1.x * p1.x + p1.y * p1.y, s2 = p2.x * p2.x + p2.y * p2.y, s3 = p3.x * p3.x + p3.y * p3.y;
-  r.cx = (s1 * (p2.y - p3.y) + s2 * (p3.y - p1.y) + s3 * (p1.y - p2.y)) / d;
-  r.cy = (s1 * (p3.x - p2.x) + s2 * (p1.x - p3.x) + s3 * (p2.x - p1.x)) / d;
-  r.radius = std::hypot(p1.x - r.cx, p1.y - r.cy);
-  const double a1 = std::atan2(p1.y - r.cy, p1.x - r.cx), a3 = std::atan2(p3.y - r.cy, p3.x - r.cx);
-  // The turning direction of p1 -> p2 -> p3 decides the side the arc runs on.
-  const double cross = (p2.x - p1.x) * (p3.y - p2.y) - (p2.y - p1.y) * (p3.x - p2.x);
+  const double ux = (by * aa - ay * bb) / (2.0 * cross), uy = (ax * bb - bx * aa) / (2.0 * cross);  // centre relative to the first point
+  r.cx = p1.x + ux;
+  r.cy = p1.y + uy;
+  r.radius = std::hypot(ux, uy);
   r.counter_clockwise = cross > 0;
-  double sweep = r.counter_clockwise ? a3 - a1 : a1 - a3;
-  while (sweep <= 0) sweep += 2.0 * kPi;
-  while (sweep > 2.0 * kPi) sweep -= 2.0 * kPi;
+  // The chord from the first to the third point subtends 2 asin(chord / 2r) on the minor arc; the arc through the second point is the major one
+  // exactly when the centre and the second point lie on the same side of the chord.
+  const double half = std::asin(std::min(1.0, std::hypot(bx, by) / (2.0 * r.radius)));
+  const bool major = (bx * ay - by * ax) * (bx * uy - by * ux) > 0;
+  const double sweep = major ? 2.0 * kPi - 2.0 * half : 2.0 * half;
   r.sweep = sweep;
   r.length = r.radius * sweep;
   for (double o : skin_offsets) {
-    if (!(r.radius + o > 0)) return ThreePointArc();
+    if (!(r.radius + o > 0)) return {};
     r.skin_lengths.push_back((r.radius + o) * sweep);
   }
   r.ok = true;
@@ -489,17 +450,17 @@ struct BeamNet {
 };
 inline BeamNet BeamWithHoles(double length, double width, double depth, const std::vector<BeamHole>& holes) {
   BeamNet r;
-  if (!(length > 0) || !(width > 0) || !(depth > 0)) return r;
+  if (!(length > 0) || !(width > 0) || !(depth > 0)) return {};
   double hv = 0;
   std::vector<std::pair<double, double>> spans;
   for (const BeamHole& h : holes) {
     const double along = h.size_a;
     const double vertical = h.shape == HoleShape::Circle ? h.size_a : h.size_b;
-    if (!(along > 0) || !(vertical > 0)) return r;
+    if (!(along > 0) || !(vertical > 0)) return {};
     const double lo = h.station - along / 2.0, hi = h.station + along / 2.0;
-    if (lo < 0 || hi > length || h.from_top < 0 || h.from_top + vertical > depth) return r;
+    if (lo < 0 || hi > length || h.from_top < 0 || h.from_top + vertical > depth) return {};
     for (const auto& s : spans)
-      if (lo < s.second && s.first < hi) return r;
+      if (lo < s.second && s.first < hi) return {};
     spans.emplace_back(lo, hi);
     const double area = h.shape == HoleShape::Circle ? kPi * h.size_a * h.size_a / 4.0 : h.size_a * h.size_b;
     hv += area * width;
@@ -527,40 +488,32 @@ struct RoofProfile {
 inline RoofProfile MakeRoofProfile(double home_elevation, double pivot_offset, double first_pitch_deg, std::vector<RoofLevel> upper) {
   RoofProfile p;
   p.pivot = home_elevation + pivot_offset;
-  if (!(first_pitch_deg >= 0 && first_pitch_deg < 90)) return p;
+  if (!(first_pitch_deg >= 0 && first_pitch_deg < 90)) return {};
   p.levels.push_back({p.pivot, first_pitch_deg});
-  double prev = p.pivot;
   for (const RoofLevel& l : upper) {
-    if (!(l.elevation > prev) || !(l.pitch_deg >= 0 && l.pitch_deg < 90)) return RoofProfile();
+    if (!(l.elevation > p.levels.back().elevation) || !(l.pitch_deg >= 0 && l.pitch_deg < 90)) return {};
     p.levels.push_back(l);
-    prev = l.elevation;
   }
   p.ok = true;
   return p;
 }
-// Roof surface elevation at horizontal distance d >= 0 from the pivot line (negative d: -1e300 marker is not used; d < 0 is refused through ok).
+// Roof surface elevation at horizontal distance d >= 0 from the pivot line (false for a negative distance or an invalid profile). A flat segment
+// never reaches the next level, so it continues to infinity.
 inline bool RoofElevationAt(const RoofProfile& p, double d, double* z) {
   if (!p.ok || d < 0) return false;
-  double elev = p.levels[0].elevation, left = d;
+  double start_d = 0, start_z = p.levels[0].elevation;
   for (std::size_t i = 0; i < p.levels.size(); ++i) {
     const double slope = std::tan(Rad(p.levels[i].pitch_deg));
-    if (i + 1 == p.levels.size()) {
-      elev += left * slope;
-      left = 0;
-      break;
+    const bool last = i + 1 == p.levels.size();
+    const double end_d = last || !(slope > 0) ? std::numeric_limits<double>::infinity() : start_d + (p.levels[i + 1].elevation - start_z) / slope;
+    if (d <= end_d) {
+      *z = start_z + (d - start_d) * slope;
+      return true;
     }
-    const double rise = p.levels[i + 1].elevation - p.levels[i].elevation;
-    if (slope > 0 && left * slope > rise) {
-      left -= rise / slope;
-      elev = p.levels[i + 1].elevation;
-    } else {
-      elev += left * slope;
-      left = 0;
-      break;
-    }
+    start_d = end_d;
+    start_z = p.levels[i + 1].elevation;
   }
-  *z = elev;
-  return true;
+  return false;
 }
 // Level line of a single-plane roof: the horizontal distance from the pivot line at which the top surface (or the bottom surface of a roof of
 // thickness t measured at right angles) reaches the elevation h; an option drops lines beyond the plane's horizontal extent.
@@ -571,7 +524,7 @@ struct LevelLine {
 };
 inline LevelLine RoofLevelLine(double pivot, double pitch_deg, double thickness, bool bottom_surface, double h, double extent, bool omit_outside) {
   LevelLine r;
-  if (!(pitch_deg > 0 && pitch_deg < 90) || thickness < 0 || !(extent > 0)) return r;
+  if (!(pitch_deg > 0 && pitch_deg < 90) || thickness < 0 || !(extent > 0)) return {};
   const double slope = std::tan(Rad(pitch_deg));
   const double drop = bottom_surface ? thickness / std::cos(Rad(pitch_deg)) : 0.0;
   const double d = (h - (pivot - drop)) / slope;
@@ -600,8 +553,7 @@ inline AdjustResult AdjustToSlabs(const AdjustInput& in) {
   double base = in.base, top = in.top;
   if (in.adjust_top) top = in.slab_above_plane;
   if (in.adjust_base) base = in.slab_below_plane;
-  if (!(top > base)) return r;
-  if (in.sill < base || in.header > top || !(in.header > in.sill)) return r;
+  if (in.sill < base || in.header > top || !(in.header > in.sill)) return {};
   r.ok = true;
   r.base = base;
   r.top = top;
@@ -636,11 +588,11 @@ inline std::vector<Move> DistributeBoxes(const std::vector<Box>& boxes, DistAxis
   std::vector<Move> mv(boxes.size());
   *ok = false;
   const std::size_t n = boxes.size();
-  if (n < 2) return mv;
+  if (n < 2) return {};
   std::vector<Pt2> a(n);
   for (std::size_t i = 0; i < n; ++i) a[i] = BoxAnchor(boxes[i], kind, px, py);
   std::vector<std::size_t> order(n);
-  for (std::size_t i = 0; i < n; ++i) order[i] = i;
+  std::iota(order.begin(), order.end(), std::size_t(0));
   std::stable_sort(order.begin(), order.end(), [&](std::size_t u, std::size_t v) {
     return axis == DistAxis::Y ? a[u].y < a[v].y : a[u].x < a[v].x;
   });
@@ -659,8 +611,9 @@ enum class AlignSide { Left, Right, Bottom, Top, CentreX, CentreY };
 inline std::vector<Move> AlignBoxes(const std::vector<Box>& boxes, AlignSide side, bool* ok) {
   std::vector<Move> mv(boxes.size());
   *ok = false;
-  if (boxes.size() < 2) return mv;
-  double lo_x = boxes[0].min_x, hi_x = boxes[0].max_x, lo_y = boxes[0].min_y, hi_y = boxes[0].max_y;
+  if (boxes.size() < 2) return {};
+  double lo_x = std::numeric_limits<double>::max(), hi_x = std::numeric_limits<double>::lowest();
+  double lo_y = lo_x, hi_y = hi_x;
   for (const Box& b : boxes) {
     lo_x = std::min(lo_x, b.min_x);
     hi_x = std::max(hi_x, b.max_x);
@@ -669,14 +622,12 @@ inline std::vector<Move> AlignBoxes(const std::vector<Box>& boxes, AlignSide sid
   }
   for (std::size_t i = 0; i < boxes.size(); ++i) {
     const Box& b = boxes[i];
-    switch (side) {
-      case AlignSide::Left: mv[i].dx = lo_x - b.min_x; break;
-      case AlignSide::Right: mv[i].dx = hi_x - b.max_x; break;
-      case AlignSide::Bottom: mv[i].dy = lo_y - b.min_y; break;
-      case AlignSide::Top: mv[i].dy = hi_y - b.max_y; break;
-      case AlignSide::CentreX: mv[i].dx = (lo_x + hi_x) / 2.0 - (b.min_x + b.max_x) / 2.0; break;
-      case AlignSide::CentreY: mv[i].dy = (lo_y + hi_y) / 2.0 - (b.min_y + b.max_y) / 2.0; break;
-    }
+    if (side == AlignSide::Left) mv[i].dx = lo_x - b.min_x;
+    else if (side == AlignSide::Right) mv[i].dx = hi_x - b.max_x;
+    else if (side == AlignSide::Bottom) mv[i].dy = lo_y - b.min_y;
+    else if (side == AlignSide::Top) mv[i].dy = hi_y - b.max_y;
+    else if (side == AlignSide::CentreX) mv[i].dx = (lo_x + hi_x) / 2.0 - (b.min_x + b.max_x) / 2.0;
+    else mv[i].dy = (lo_y + hi_y) / 2.0 - (b.min_y + b.max_y) / 2.0;
   }
   *ok = true;
   return mv;
@@ -692,9 +643,9 @@ struct FittingLoss {
 };
 inline FittingLoss LossByCoefficient(const std::vector<double>& k, double density, double flow, double area) {
   FittingLoss r;
-  if (!(density > 0) || !(area > 0) || flow < 0) return r;
+  if (!(density > 0) || !(area > 0) || flow < 0) return {};
   for (double c : k)
-    if (c < 0) return r;
+    if (c < 0) return {};
   r.velocity = flow / area;
   r.dynamic_pressure = density * r.velocity * r.velocity / 2.0;
   for (double c : k) {

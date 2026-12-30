@@ -39,6 +39,7 @@ class Table:
 
 
 tables = []
+from fractions import Fraction
 
 
 def T(name, doc):
@@ -129,13 +130,26 @@ for lab, v, ov in cases:
     a.update(v)
     arr = [a[k] for k in ("L", "th", "cs", "base", "top", "story", "w", "h", "given", "ref", "val", "anchor", "st", "rf", "rv")]
     t.add(lab, arr, opening(*arr))
+for lab, v, ov in [
+        ("zero thickness with no skin and no reveal refused", dict(given=0, ref=0, val=0.5, anchor=0, st=1.0, rf=1, rv=0.0), dict(h=1.0, th=0.0, cs=0.0)),
+        ("negative core skin refused", dict(given=0, ref=0, val=0.5, anchor=0, st=1.0, rf=1, rv=0.0), dict(h=1.0, cs=-0.05)),
+        ("no core skin, reveal from the core", dict(given=0, ref=0, val=0.5, anchor=0, st=1.0, rf=1, rv=0.2), dict(h=1.0, cs=0.0)),
+        ("thin wall with a thin reveal", dict(given=0, ref=0, val=0.5, anchor=0, st=1.0, rf=0, rv=0.005), dict(h=1.0, th=0.01, cs=0.0)),
+        ("small opening of 0.5 by 0.5", dict(given=0, ref=0, val=0.5, anchor=1, st=1.0, rf=0, rv=0.0), dict(h=0.5, w=0.5)),
+        ("short wall of 0.8 with a 0.8 opening", dict(given=0, ref=0, val=0.5, anchor=0, st=0.0, rf=0, rv=0.0), dict(h=1.0, w=0.8, L=0.8)),
+        ("short wall of 0.8 with a 0.9 opening refused", dict(given=0, ref=0, val=0.5, anchor=0, st=0.0, rf=0, rv=0.0), dict(h=1.0, w=0.9, L=0.8))]:
+    a = dict(base_args)
+    a.update(ov)
+    a.update(v)
+    arr = [a[k] for k in ("L", "th", "cs", "base", "top", "story", "w", "h", "given", "ref", "val", "anchor", "st", "rf", "rv")]
+    t.add(lab, arr, opening(*arr))
 
 # ------------------------------------------------------------------------------------------------------ column veneer (TOOLBOX-0015)
 # in: core_w, core_d, veneer, height   want: ok, ow, od, core_area, veneer_area, gross_area, core_vol, veneer_vol
 t = T("ColumnVeneerCases", "in: core_w, core_d, veneer, height; want: ok, outer_w, outer_d, core_area, veneer_area, gross_area, core_vol, veneer_vol")
 for lab, a in [("core 0.3 veneer 0.05", (0.3, 0.3, 0.05, 3.0)), ("rectangular core", (0.4, 0.25, 0.04, 2.8)), ("no veneer", (0.5, 0.5, 0.0, 3.0)),
                ("thick veneer", (0.2, 0.6, 0.15, 4.0)), ("zero core width refused", (0.0, 0.3, 0.05, 3.0)), ("zero core depth refused", (0.3, 0.0, 0.05, 3.0)),
-               ("negative veneer refused", (0.3, 0.3, -0.01, 3.0)), ("zero height refused", (0.3, 0.3, 0.05, 0.0))]:
+               ("negative veneer refused", (0.3, 0.3, -0.01, 3.0)), ("zero height refused", (0.3, 0.3, 0.05, 0.0)), ("low column of 0.5", (0.3, 0.2, 0.05, 0.5))]:
     cw, cd, v, h = a
     if cw > 0 and cd > 0 and v >= 0 and h > 0:
         ow, od = cw + 2 * v, cd + 2 * v
@@ -276,7 +290,7 @@ def dslant(L, h, tb, ao, ai):
     to, ti = math.tan(math.radians(ao)), math.tan(math.radians(ai))
     # section polygon (outside bottom, inside bottom, inside top, outside top) by the shoelace formula
     pts = [(0.0, 0.0), (tb, 0.0), (tb + h * ti, h), (h * to, h)]
-    top = pts[2][0] - pts[3][0]
+    top = tb + h * (ti - to)
     if top < 0:
         return [0] * 7
     area = abs(sum(pts[i][0] * pts[(i + 1) % 4][1] - pts[(i + 1) % 4][0] * pts[i][1] for i in range(4))) / 2.0
@@ -293,8 +307,24 @@ for lab, a in [("parallel faces tilted 10 degrees", (5.0, 3.0, 0.3, 10.0, 10.0))
                ("faces nearly meeting at the top", (3.0, 2.0, 0.3, 0.0, -math.degrees(math.atan(0.1499)))), ("faces crossing just below the top refused", (3.0, 2.0, 0.3, 0.0, -math.degrees(math.atan(0.1501)))), ("faces crossing below the top refused", (3.0, 2.0, 0.3, 0.0, -30.0)),
                ("tilt of 90 refused", (3.0, 2.0, 0.3, 90.0, 0.0)), ("tilt of -90 refused", (3.0, 2.0, 0.3, 0.0, -90.0)),
                ("zero length refused", (0.0, 2.0, 0.3, 0.0, 0.0)), ("zero height refused", (3.0, 0.0, 0.3, 0.0, 0.0)), ("zero thickness refused", (3.0, 2.0, 0.0, 0.0, 0.0)),
-               ("steep tilts", (2.0, 1.0, 0.5, 60.0, 60.0)), ("negative outside tilt", (2.0, 1.0, 0.5, -30.0, -30.0))]:
+               ("steep tilts", (2.0, 1.0, 0.5, 60.0, 60.0)), ("negative outside tilt", (2.0, 1.0, 0.5, -30.0, -30.0)),
+               ("outside tilt of -90 refused", (3.0, 2.0, 0.3, -90.0, 0.0)), ("inside tilt of 90 refused", (3.0, 2.0, 0.3, 0.0, 90.0)),
+               ("outside tilt of 89.9", (3.0, 2.0, 0.3, 89.9, 89.9)), ("outside tilt of -89.9", (3.0, 2.0, 0.3, -89.9, 0.0)), ("inside tilt of 89.9", (3.0, 2.0, 0.3, 0.0, 89.9)),
+               ("inside tilt of -89.9 refused", (3.0, 2.0, 0.3, 0.0, -89.9)), ("short wall of 0.5", (0.5, 2.0, 0.3, 5.0, 5.0)), ("low wall of 0.5", (3.0, 0.5, 0.3, 5.0, 5.0))]:
     t.add(lab, a, dslant(*a))
+# faces meeting exactly at the top: search the tilt of the outside face whose computed top thickness is exactly 0, and its neighbour just beyond
+tb_, h_ = 0.5, 2.0
+ang = math.degrees(math.atan(tb_ / h_))
+for _ in range(2000):
+    if tb_ + h_ * (0.0 - math.tan(math.radians(ang))) == 0.0:
+        break
+    ang = math.nextafter(ang, 90.0) if tb_ + h_ * (0.0 - math.tan(math.radians(ang))) > 0 else math.nextafter(ang, 0.0)
+assert tb_ + h_ * (0.0 - math.tan(math.radians(ang))) == 0.0
+t.add("faces meeting exactly at the top", (3.0, h_, tb_, ang, 0.0), dslant(3.0, h_, tb_, ang, 0.0))
+ang2 = ang
+while tb_ + h_ * (0.0 - math.tan(math.radians(ang2))) >= 0.0:
+    ang2 = math.nextafter(ang2, 90.0)
+t.add("faces crossing by one step below the top refused", (3.0, h_, tb_, ang2, 0.0), dslant(3.0, h_, tb_, ang2, 0.0))
 # existing single slant (SlantedWall): in: L, h, angle, layers...   want: ok, top_offset, slant_height, face_area, volume, plan_width, layer_volumes..., layer_plan_widths...
 t = T("SingleSlantCases", "in: length, height, angle deg, layer thicknesses measured at right angles; want: ok, top offset, slant height, face area, volume, plan width, layer volumes, layer plan widths")
 
@@ -322,39 +352,39 @@ t = T("DivideCases", "in: length, mode(0 fixed size,1 best division,2 count), va
 
 
 def divide(L, mode, val, org, inf):
-    Lm, om = round(L * 1000), round(org * 1000)
-    if not (L > 0 and val > 0 and org >= 0 and om < Lm):
+    """exact rational arithmetic on the decimal inputs, with the stated tolerance 1e-9 on a whole ratio and on a remainder"""
+    tol = Fraction(1, 10 ** 9)
+    Lf, vf, of = Fraction(repr(L)), Fraction(repr(val)), Fraction(repr(org))
+    if not (Lf > 0 and vf > 0 and of >= 0 and of < Lf):
         return [0]
-    span = Lm - om
-    if mode == 0:
-        vm = round(val * 1000)
-        n = span // vm
-        mod = float(vm)
+    span = Lf - of
+    if mode == 2:
+        n = int(math.floor(vf + Fraction(1, 2)))
+        if n < 1 or abs(vf - n) > tol:
+            return [0]
+        mod = span / n
     elif mode == 1:
-        vm = round(val * 1000)
-        n = max(1, (2 * span + vm) // (2 * vm))
+        n = max(1, int(math.floor(span / vf + Fraction(1, 2))))
         mod = span / n
     else:
-        if abs(val - round(val)) > 1e-9 or round(val) < 1:
-            return [0]
-        n = int(round(val))
-        mod = span / n
+        n = int(math.floor(span / vf + tol))
+        mod = vf
     rem = span - n * mod
-    if rem < 1e-6:
-        rem = 0.0
+    if rem < tol:
+        rem = Fraction(0)
     cells = []
-    if om > 0:
-        cells.append(float(om))
+    if of > 0:
+        cells.append(of)
     if rem > 0 and inf == 1:
         cells.append(rem)
     if rem > 0 and inf == 2:
-        cells.append(rem / 2.0)
+        cells.append(rem / 2)
     cells += [mod] * n
     if rem > 0 and inf == 0:
         cells.append(rem)
     if rem > 0 and inf == 2:
-        cells.append(rem / 2.0)
-    return [1, n] + [c / 1000.0 for c in cells]
+        cells.append(rem / 2)
+    return [1, n] + [float(c) for c in cells]
 
 
 for lab, a in [("6 m by 1.5 m module", (6.0, 0, 1.5, 0.0, 0)), ("6.4 m by 1.5 m remainder at the end", (6.4, 0, 1.5, 0.0, 0)),
@@ -366,7 +396,13 @@ for lab, a in [("6 m by 1.5 m module", (6.0, 0, 1.5, 0.0, 0)), ("6.4 m by 1.5 m 
                ("count of 3", (6.0, 2, 3.0, 0.0, 0)), ("count of 1", (6.0, 2, 1.0, 0.0, 0)), ("count with origin", (6.0, 2, 4.0, 2.0, 1)),
                ("count not an integer refused", (6.0, 2, 2.5, 0.0, 0)), ("count of 0 refused", (6.0, 2, 0.0, 0.0, 0)), ("count of 2.0000000001 accepted", (6.0, 2, 2.0000000001, 0.0, 0)),
                ("origin at the end refused", (6.0, 0, 1.0, 6.0, 0)), ("origin just before the end", (6.0, 0, 1.0, 5.999, 0)), ("negative origin refused", (6.0, 0, 1.0, -0.1, 0)),
-               ("zero length refused", (0.0, 0, 1.0, 0.0, 0)), ("zero value refused", (6.0, 0, 0.0, 0.0, 0)), ("negative value refused", (6.0, 1, -1.0, 0.0, 0))]:
+               ("zero length refused", (0.0, 0, 1.0, 0.0, 0)), ("zero value refused", (6.0, 0, 0.0, 0.0, 0)), ("negative value refused", (6.0, 1, -1.0, 0.0, 0)),
+               ("6 m by 1.5 m module with the remainder split", (6.0, 0, 1.5, 0.0, 2)), ("ratio 5e-7 below a whole number", (3.0, 0, 1.0000005, 0.0, 0)),
+               ("remainder of 5e-10 is dropped", (3.0000000005, 0, 1.0, 0.0, 0)), ("remainder of 2e-9 is kept", (3.000000002, 0, 1.0, 0.0, 0)),
+               ("remainder of exactly 1e-9 is kept", (1e-9, 0, 1.0, 0.0, 0)), ("count of 2.0000005 refused", (6.0, 2, 2.0000005, 0.0, 0)),
+               ("count of 1e-10 refused", (6.0, 2, 1e-10, 0.0, 0)), ("count of 2.9999999999 accepted", (6.0, 2, 2.9999999999, 0.0, 0)),
+               ("best division of a short length", (0.2, 1, 1.0, 0.0, 0)), ("best division just above half", (1.0, 1, 1.9, 0.0, 0)),
+               ("fixed size exactly one module", (1.5, 0, 1.5, 0.0, 1)), ("count with origin and split", (6.0, 2, 3.0, 0.9, 2))]:
     t.add(lab, a, divide(*a))
 
 # ------------------------------------------------------------------------------------------------------ grid intersections (TOOLBOX-0016)
@@ -396,7 +432,8 @@ for lab, ox, oy, rot, xs, ys in [("3 by 3 lines of 4 m", 0.0, 0.0, 0.0, [4.0, 4.
                                  ("turned 30 degrees", 2.0, -1.0, 30.0, [3.0, 3.0], [4.0, 2.0]), ("turned 90 degrees", 0.0, 0.0, 90.0, [1.0, 2.0], [3.0]),
                                  ("no spacings gives the origin", 5.0, 6.0, 15.0, [], []), ("one direction only", 0.0, 0.0, 0.0, [2.0, 2.0, 2.0], []),
                                  ("negative rotation", 0.0, 0.0, -20.0, [2.0], [2.0, 3.0]), ("zero spacing refused", 0.0, 0.0, 0.0, [2.0, 0.0], [1.0]),
-                                 ("negative spacing refused", 0.0, 0.0, 0.0, [2.0], [-1.0, 1.0])]:
+                                 ("negative spacing refused", 0.0, 0.0, 0.0, [2.0], [-1.0, 1.0]), ("zero y spacing refused", 0.0, 0.0, 0.0, [2.0], [1.0, 0.0]),
+                                 ("short spacings", 1.0, 1.0, 0.0, [0.5], [0.5, 0.25])]:
     t.add(lab, [ox, oy, rot, len(xs), len(ys)] + xs + ys, grid(ox, oy, rot, xs, ys))
 
 # ------------------------------------------------------------------------------------------------------ zones (TOOLBOX-0060)
@@ -447,6 +484,50 @@ cases.append(zone_case("zero height refused", 0, 0.0, 0.0, rect, [0.3] * 4, 0, 2
 cases.append(zone_case("negative reductions refused", 0, 3.0, -1.0, rect, [0.3] * 4, 0, 20.0))
 cases.append(("negative thickness refused", [1, 3.0, 0.0, 4, 0, 0, 5, 0, 5, 4, 0, 4, 0.3, -0.3, 0.3, 0.3], [0, 0, 0, 0]))
 cases.append(("collinear ring refused", [0, 3.0, 0.0, 3, 0, 0, 1, 0, 2, 0, 0.1, 0.1, 0.1], [0, 0, 0, 0]))
+
+
+def inset_area(pts, ts):
+    """area of the polygon whose edge lines are moved inwards by ts[i]/2 (vertices from the intersections of consecutive shifted lines)"""
+    n = len(pts)
+    sgn = 1.0 if sum(pts[i][0] * pts[(i + 1) % n][1] - pts[(i + 1) % n][0] * pts[i][1] for i in range(n)) > 0 else -1.0
+    lines = []
+    for i in range(n):
+        (x0, y0), (x1, y1) = pts[i], pts[(i + 1) % n]
+        ex, ey = x1 - x0, y1 - y0
+        ln = math.hypot(ex, ey)
+        nx, ny = -sgn * ey / ln, sgn * ex / ln  # inward normal
+        d = ts[i] / 2.0
+        lines.append((x0 + d * nx, y0 + d * ny, ex, ey))
+    v = []
+    for i in range(n):
+        px, py, ex, ey = lines[i - 1]
+        qx, qy, fx, fy = lines[i]
+        den = ex * fy - ey * fx
+        u = ((qx - px) * fy - (qy - py) * fx) / den
+        v.append((px + u * ex, py + u * ey))
+    return abs(sum(v[i][0] * v[(i + 1) % n][1] - v[(i + 1) % n][0] * v[i][1] for i in range(n))) / 2.0
+
+
+def shoelace(p):
+    return abs(sum(p[i][0] * p[(i + 1) % len(p)][1] - p[(i + 1) % len(p)][0] * p[i][1] for i in range(len(p)))) / 2.0
+
+
+for lab, pts, ts, h in [
+        ("clockwise triangle with different walls", [(0.0, 0.0), (0.0, 3.0), (4.0, 0.0)], [0.2, 0.5, 0.3], 2.7),
+        ("counter-clockwise triangle with different walls", [(0.0, 0.0), (4.0, 0.0), (0.0, 3.0)], [0.2, 0.5, 0.3], 2.7),
+        ("counter-clockwise pentagon with different walls", [(0.0, 0.0), (6.0, 0.0), (7.0, 3.0), (3.0, 5.5), (-1.0, 3.0)], [0.2, 0.3, 0.25, 0.4, 0.35], 3.1),
+        ("clockwise pentagon with different walls", [(0.0, 0.0), (-1.0, 3.0), (3.0, 5.5), (7.0, 3.0), (6.0, 0.0)], [0.35, 0.4, 0.25, 0.3, 0.2], 3.1),
+        ("clockwise hexagon with different walls", [(2.0, 0.0), (0.0, 1.5), (0.0, 4.0), (2.0, 5.5), (4.5, 4.0), (4.5, 1.5)], [0.1, 0.2, 0.3, 0.4, 0.5, 0.6], 2.5),
+        ("trapezoid with different walls", [(0.0, 0.0), (8.0, 0.0), (6.0, 4.0), (2.0, 4.0)], [0.3, 0.2, 0.4, 0.2], 2.8),
+        ("rectangle 1 by 2 with an edge of length 1", [(0.0, 0.0), (1.0, 0.0), (1.0, 2.0), (0.0, 2.0)], [0.2, 0.2, 0.2, 0.2], 2.5),
+        ("small ring of 0.8 by 0.5", [(0.0, 0.0), (0.8, 0.0), (0.8, 0.5), (0.0, 0.5)], [0.1, 0.1, 0.1, 0.1], 2.5),
+        ("small clockwise ring of 0.8 by 0.5", [(0.0, 0.0), (0.0, 0.5), (0.8, 0.5), (0.8, 0.0)], [0.1, 0.2, 0.1, 0.2], 2.5)]:
+    cases.append(zone_case(lab + " inner faces", 1, h, 0.0, pts, ts, inset_area(pts, ts), shoelace(pts)))
+    cases.append(zone_case(lab + " reference lines", 0, h, 0.0, pts, ts, inset_area(pts, ts), shoelace(pts)))
+cases.append(zone_case("zero thickness walls inner faces", 1, 3.0, 0.0, rect, [0.0] * 4, 20.0, 20.0))
+cases.append(zone_case("low zone of 0.5", 0, 0.5, 0.0, rect, [0.3] * 4, 0, 20.0))
+cases.append(zone_case("rectangle 2 by 4 with walls as thick as it is wide leaves no area", 1, 3.0, 0.0, [(0.0, 0.0), (2.0, 0.0), (2.0, 4.0), (0.0, 4.0)], [2.0] * 4, None, 8.0))
+cases.append(("ring with a repeated vertex refused", [0, 3.0, 0.0, 5, 0, 0, 0, 0, 5, 0, 5, 4, 0, 4, 0.3, 0.3, 0.3, 0.3, 0.3], [0, 0, 0, 0]))
 for lab, i, w in cases:
     t.add(lab, i, w)
 # zero-height / negative reductions / nonzero area expectations for the refusal cases above that built with area 0: want already [0,...] via area None/0 handled
@@ -483,6 +564,27 @@ arc_case("skin beyond the centre refused", 0.0, 0.0, 2.0, 30.0, 60.0, 120.0, Tru
 t.add("collinear points refused", [0, 0, 1, 1, 2, 2], [0])
 t.add("repeated point refused", [0, 0, 0, 0, 1, 1], [0])
 t.add("collinear on the axis refused", [0, 0, 3, 0, 7, 0], [0])
+
+arc_case("counter-clockwise across the 180 degree branch cut", 0.0, 0.0, 3.0, 150.0, 200.0, 250.0, True, [0.25])
+arc_case("clockwise across the 180 degree branch cut", 2.0, -1.0, 2.5, 170.0, 200.0, 250.0, False, [-0.25])
+arc_case("small radius counter-clockwise", 0.5, 0.5, 0.2, 10.0, 50.0, 100.0, True, [0.05])
+arc_case("counter-clockwise past 360 degrees", 0.0, 0.0, 4.0, 300.0, 330.0, 420.0, True, [])
+arc_case("clockwise three quarters", 1.0, 1.0, 2.0, 20.0, 200.0, 330.0, False, [0.1])
+arc_case("counter-clockwise third quadrant start", -2.0, -3.0, 1.5, 200.0, 230.0, 260.0, True, [])
+t.add("skin reaching the centre exactly refused", [5, 0, 0, 5, -5, 0, -5.0], [0])
+t.add("skin one unit from the centre", [5, 0, 0, 5, -5, 0, -4.0], [1, 0.0, 0.0, 5.0, math.pi, 1, 5 * math.pi, 1 * math.pi])
+from decimal import Decimal, getcontext
+getcontext().prec = 60
+for e, accept in [(1e-9, True), (5e-11, True), (1e-12, False)]:
+    if not accept:
+        t.add("nearly collinear with bulge %g refused" % e, [0, 0, 10, e, 20, 0], [0])
+        continue
+    De = Decimal(e)
+    cy = (De * De - 100) / (2 * De)
+    r = (100 + cy * cy).sqrt()
+    x = 10 / r
+    sweep = 2 * (x + x ** 3 / 6 + 3 * x ** 5 / 40)  # asin series, x < 1e-9
+    t.add("nearly collinear with bulge %g" % e, [0, 0, 10, e, 20, 0], [1, 10.0, float(cy), float(r), float(sweep), 0, float(r * sweep)])
 
 # ------------------------------------------------------------------------------------------------------ beam holes (TOOLBOX-0019)
 # in: L, b, d, nholes, (shape(0 rect,1 circle), station, from_top, a, b)*   want: ok, gross, hole volume, net
@@ -532,6 +634,10 @@ add_beam("zero height rectangle refused", 6.0, 0.3, 0.5, [(0, 3.0, 0.1, 0.2, 0.0
 add_beam("zero length beam refused", 0.0, 0.3, 0.5, [])
 add_beam("zero width refused", 6.0, 0.0, 0.5, [])
 add_beam("zero depth refused", 6.0, 0.3, 0.0, [])
+add_beam("short beam of 0.5", 0.5, 0.3, 0.5, [])
+add_beam("short beam with a hole", 0.5, 0.3, 0.5, [(1, 0.25, 0.1, 0.2, 0)])
+add_beam("holes touching in reverse order", 6.0, 0.3, 0.5, [(0, 2.0, 0.1, 1.0, 0.2), (0, 1.0, 0.1, 1.0, 0.2)])
+add_beam("holes overlapping in reverse order refused", 6.0, 0.3, 0.5, [(0, 2.0, 0.1, 1.0, 0.2), (0, 1.001, 0.1, 1.0, 0.2)])
 
 # ------------------------------------------------------------------------------------------------------ roof profile (TOOLBOX-0029)
 # in: home, pivot_off, pitch0, d, nupper, (elevation, pitch)*   want: profile_ok, evaluated_ok, z
@@ -589,6 +695,9 @@ add_roof("level pitch of 90 refused", 3.0, 0.0, 30.0, 1.0, [(5.0, 90.0)])
 add_roof("negative pitch refused", 3.0, 0.0, -1.0, 1.0, [])
 add_roof("negative level pitch refused", 3.0, 0.0, 30.0, 1.0, [(5.0, -1.0)])
 add_roof("negative distance", 3.0, 0.0, 30.0, -0.5, [])
+add_roof("pitch of 89.5", 3.0, 0.0, 89.5, 0.01, [])
+add_roof("level pitch of 89.5", 3.0, 0.0, 45.0, 4.0, [(4.0, 89.5)])
+add_roof("distance beyond the level of a steep upper plane", 3.0, 0.0, 45.0, 1.5, [(4.0, 89.5)])
 
 # ------------------------------------------------------------------------------------------------------ roof level lines (TOOLBOX-0136)
 # in: pivot, pitch, thickness, bottom(0/1), h, extent, omit(0/1)   want: ok, exists, distance
@@ -613,8 +722,12 @@ for lab, a in [("30 degrees pivot 3 line at 4", (3.0, 30.0, 0.0, 0, 4.0, 10.0, 0
                ("line exactly at the pivot omit option", (3.0, 45.0, 0.0, 0, 3.0, 5.0, 1)), ("bottom line becomes reachable", (3.0, 45.0, 0.5, 1, 3.0, 5.0, 1)),
                ("flat roof refused", (3.0, 0.0, 0.0, 0, 4.0, 5.0, 0)), ("vertical refused", (3.0, 90.0, 0.0, 0, 4.0, 5.0, 0)),
                ("negative thickness refused", (3.0, 30.0, -0.1, 1, 4.0, 5.0, 0)), ("zero extent refused", (3.0, 30.0, 0.1, 1, 4.0, 0.0, 0)),
-               ("steep roof", (0.0, 80.0, 0.3, 1, 10.0, 5.0, 1))]:
+               ("steep roof", (0.0, 80.0, 0.3, 1, 10.0, 5.0, 1)), ("pitch of 0.5 degrees", (3.0, 0.5, 0.0, 0, 3.01, 5.0, 0)),
+               ("pitch of 89.5 degrees", (3.0, 89.5, 0.0, 0, 10.0, 5.0, 0)), ("extent of 0.5", (3.0, 30.0, 0.0, 0, 3.1, 0.5, 1)), ("extent of 0.5 with the line beyond", (3.0, 30.0, 0.0, 0, 3.4, 0.5, 1))]:
     t.add(lab, a, level_line(*a))
+for bot in (0, 1):
+    d_exact = (8.0 - 3.0 + (0.3 / math.cos(math.radians(45.0)) if bot else 0.0)) / math.tan(math.radians(45.0))
+    t.add("line exactly at the extent %s" % ("bottom" if bot else "top"), (3.0, 45.0, 0.3, bot, 8.0, d_exact, 1), level_line(3.0, 45.0, 0.3, bot, 8.0, d_exact, 1))
 
 # ------------------------------------------------------------------------------------------------------ adjust to slabs (TOOLBOX-0134)
 # in: base, top, adjust_top, adjust_base, above_plane, below_plane, sill, header   want: ok, base, top, sill_from_base, header_below_top
@@ -682,6 +795,8 @@ add_dist("diagonal by low corners reorders by x", 2, 0, 0, 0, [(8, 12, 9, 13), (
 add_dist("two boxes stay", 0, 1, 0, 0, [(0, 0, 1, 1), (5, 5, 6, 6)])
 add_dist("three boxes middle to the middle", 0, 0, 0, 0, [(0, 0, 1, 1), (1, 0, 2, 1), (10, 0, 11, 1)])
 add_dist("equal anchors keep input order", 0, 0, 0, 0, [(0, 0, 1, 1), (0, 5, 1, 6), (0, 9, 1, 10), (6, 0, 7, 1)])
+add_dist("along Y by a chosen point", 1, 3, 0.3, 0.7, [(0, 0, 1, 2), (3, 1.0, 4, 2.0), (2, 5, 3, 7), (0, 9, 2, 10)])
+add_dist("along the diagonal by a chosen point", 2, 3, 0.3, 0.7, [(0, 0, 1, 1), (3, 0, 4, 1), (2, 5, 3, 6), (8, 12, 9, 13)])
 add_dist("a single box refused", 0, 1, 0, 0, [(0, 0, 1, 1)])
 add_dist("no boxes refused", 0, 1, 0, 0, [])
 
@@ -737,7 +852,7 @@ def loss(rho, q, a, ks):
 for lab, a in [("elbow K 0.3 in air", (1.2, 0.5, 0.0625, [0.3])), ("two fittings", (1.2, 0.4, 0.05, [0.3, 0.9])), ("water in a pipe", (998.0, 0.002, 0.00196, [0.5, 1.5, 0.2])),
                ("no fittings", (1.2, 0.5, 0.0625, [])), ("zero flow", (1.2, 0.0, 0.0625, [0.3])), ("zero coefficient", (1.2, 0.5, 0.0625, [0.0, 0.3])),
                ("zero density refused", (0.0, 0.5, 0.0625, [0.3])), ("negative density refused", (-1.2, 0.5, 0.0625, [0.3])), ("zero area refused", (1.2, 0.5, 0.0, [0.3])),
-               ("negative flow refused", (1.2, -0.5, 0.0625, [0.3])), ("negative coefficient refused", (1.2, 0.5, 0.0625, [0.3, -0.1]))]:
+               ("negative flow refused", (1.2, -0.5, 0.0625, [0.3])), ("negative coefficient refused", (1.2, 0.5, 0.0625, [0.3, -0.1])), ("light gas of density 0.5", (0.5, 0.3, 0.04, [0.2, 0.7])), ("very light gas of density 0.0001", (0.0001, 3.0, 0.5, [1.0]))]:
     t.add(lab, [a[0], a[1], a[2]] + a[3], loss(*a))
 
 # ------------------------------------------------------------------------------------------------------ emit
@@ -755,4 +870,6 @@ struct Case {
 body = "\n".join(tb.emit() for tb in tables)
 with open(OUT, "w", encoding="utf-8", newline="\n") as f:
     f.write(head + body + "\n}  // namespace fam_bimarch2\n")
+import json
+json.dump({tb.name: len(tb.cases) for tb in tables}, open(os.path.join(ROOT, "tools", "xo", "family_harness", "bimarch2_counts.json"), "w"), indent=1)
 print("tables %d, cases %d" % (len(tables), sum(len(x.cases) for x in tables)))
