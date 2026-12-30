@@ -89,7 +89,7 @@ for r in rows:
         gname = "draft2d_" + gk
     manifest["rows"].append({"id": r["id"], "tests": [r["test"]], "clauses": r["clauses"], "gate_files": [g["rel"]], "own_mutants": 0, "own_killed": 0, "split_rows": [r["split_id"]], "claim_map": cm})
     lines.append(json.dumps({"row": r["id"], "tests": [r["test"]], "files": [cm["file"]], "gate_files": [g["rel"]], "gate_kill_rate": round(g["rate"], 4), "gate_mutants": g["valid"], "gate_group": gname,
-                             "gate_scope": "all mutants of the claimed ranges (mutgate2, --max-per-line 9, seed %s)" % g["seed"], "survivors_justified": labels.get(gname, []), "own_mutants": 0, "own_killed": 0}))
+                             "gate_scope": "all mutants of the claimed ranges (mutgate2, --max-per-line 99, seed %s)" % g["seed"], "survivors_justified": labels.get(gname, []), "own_mutants": 0, "own_killed": 0}))
 json.dump(manifest, open(os.path.join(ROOT, "tools", "xo", "batch_draft2d.json"), "w"), indent=1)
 open(os.path.join(ROOT, "parity", "qc", "w0_p2_draft2d_mutants.jsonl"), "w").write("\n".join(lines) + "\n")
 print("rows %d" % len(rows), {k: (v["valid"], v["killed"], round(v["rate"], 4)) for k, v in gates.items()})
