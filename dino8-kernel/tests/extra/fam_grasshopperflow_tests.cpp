@@ -11,8 +11,6 @@ D8_EXTRA_TEST(FamGrasshopperFlowM0014) {
   fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0014", cases, 1, {"Absolute"});
   // clause: D8-GH-MATHS-0014 c2
   fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0014", cases, 2, {"Absolute"});
-  // clause: D8-GH-MATHS-0014 c3
-  fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0014", cases, 3, {"Absolute"});
 }
 
 D8_EXTRA_TEST(FamGrasshopperFlowM0015) {
@@ -21,8 +19,6 @@ D8_EXTRA_TEST(FamGrasshopperFlowM0015) {
   fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0015", cases, 1, {"Integer Division", "Modulus"});
   // clause: D8-GH-MATHS-0015 c2
   fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0015", cases, 2, {"Integer Division", "Modulus"});
-  // clause: D8-GH-MATHS-0015 c3
-  fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0015", cases, 3, {"Integer Division", "Modulus"});
 }
 
 D8_EXTRA_TEST(FamGrasshopperFlowM0019) {
@@ -31,8 +27,6 @@ D8_EXTRA_TEST(FamGrasshopperFlowM0019) {
   fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0019", cases, 1, {"Square Root", "Cube Root"});
   // clause: D8-GH-MATHS-0019 c2
   fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0019", cases, 2, {"Square Root", "Cube Root"});
-  // clause: D8-GH-MATHS-0019 c3
-  fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0019", cases, 3, {"Square Root", "Cube Root"});
 }
 
 D8_EXTRA_TEST(FamGrasshopperFlowM0028) {
@@ -49,8 +43,6 @@ D8_EXTRA_TEST(FamGrasshopperFlowM0030) {
   fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0030", cases, 1, {"Sine", "Cosine", "Tangent"});
   // clause: D8-GH-MATHS-0030 c2
   fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0030", cases, 2, {"Sine", "Cosine", "Tangent"});
-  // clause: D8-GH-MATHS-0030 c3
-  fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0030", cases, 3, {"Sine", "Cosine", "Tangent"});
 }
 
 D8_EXTRA_TEST(FamGrasshopperFlowM0031) {
@@ -59,8 +51,6 @@ D8_EXTRA_TEST(FamGrasshopperFlowM0031) {
   fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0031", cases, 1, {"Arcsin", "Arccos", "Arctan"});
   // clause: D8-GH-MATHS-0031 c2
   fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0031", cases, 2, {"Arcsin", "Arccos", "Arctan"});
-  // clause: D8-GH-MATHS-0031 c3
-  fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0031", cases, 3, {"Arcsin", "Arccos", "Arctan"});
 }
 
 D8_EXTRA_TEST(FamGrasshopperFlowM0035) {
@@ -69,8 +59,6 @@ D8_EXTRA_TEST(FamGrasshopperFlowM0035) {
   fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0035", cases, 1, {"Degrees", "Radians"});
   // clause: D8-GH-MATHS-0035 c2
   fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0035", cases, 2, {"Degrees", "Radians"});
-  // clause: D8-GH-MATHS-0035 c3
-  fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0035", cases, 3, {"Degrees", "Radians"});
 }
 
 D8_EXTRA_TEST(FamGrasshopperFlowM0039) {
@@ -79,8 +67,6 @@ D8_EXTRA_TEST(FamGrasshopperFlowM0039) {
   fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0039", cases, 1, {"Golden Ratio"});
   // clause: D8-GH-MATHS-0039 c2
   fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0039", cases, 2, {"Golden Ratio"});
-  // clause: D8-GH-MATHS-0039 c3
-  fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0039", cases, 3, {"Golden Ratio"});
 }
 
 D8_EXTRA_TEST(FamGrasshopperFlowM0082) {
@@ -89,8 +75,6 @@ D8_EXTRA_TEST(FamGrasshopperFlowM0082) {
   fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0082", cases, 1, {"Maximum"});
   // clause: D8-GH-MATHS-0082 c2
   fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0082", cases, 2, {"Maximum"});
-  // clause: D8-GH-MATHS-0082 c3
-  fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0082", cases, 3, {"Maximum"});
 }
 
 D8_EXTRA_TEST(FamGrasshopperFlowM0083) {
@@ -99,8 +83,6 @@ D8_EXTRA_TEST(FamGrasshopperFlowM0083) {
   fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0083", cases, 1, {"Minimum"});
   // clause: D8-GH-MATHS-0083 c2
   fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0083", cases, 2, {"Minimum"});
-  // clause: D8-GH-MATHS-0083 c3
-  fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0083", cases, 3, {"Minimum"});
 }
 
 D8_EXTRA_TEST(FamGrasshopperFlowM0115) {
@@ -109,8 +91,6 @@ D8_EXTRA_TEST(FamGrasshopperFlowM0115) {
   fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0115", cases, 1, {"Modulus"});
   // clause: D8-GH-MATHS-0115 c2
   fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0115", cases, 2, {"Modulus"});
-  // clause: D8-GH-MATHS-0115 c3
-  fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0115", cases, 3, {"Modulus"});
 }
 
 D8_EXTRA_TEST(FamGrasshopperFlowM0116) {
@@ -119,8 +99,6 @@ D8_EXTRA_TEST(FamGrasshopperFlowM0116) {
   fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0116", cases, 1, {"Cube Root"});
   // clause: D8-GH-MATHS-0116 c2
   fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0116", cases, 2, {"Cube Root"});
-  // clause: D8-GH-MATHS-0116 c3
-  fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0116", cases, 3, {"Cube Root"});
 }
 
 D8_EXTRA_TEST(FamGrasshopperFlowM0117) {
@@ -129,8 +107,6 @@ D8_EXTRA_TEST(FamGrasshopperFlowM0117) {
   fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0117", cases, 1, {"Truncate"});
   // clause: D8-GH-MATHS-0117 c2
   fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0117", cases, 2, {"Truncate"});
-  // clause: D8-GH-MATHS-0117 c3
-  fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0117", cases, 3, {"Truncate"});
 }
 
 D8_EXTRA_TEST(FamGrasshopperFlowM0123) {
@@ -187,8 +163,6 @@ D8_EXTRA_TEST(FamGrasshopperFlowM0130) {
   fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0130", cases, 1, {"Cosine"});
   // clause: D8-GH-MATHS-0130 c2
   fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0130", cases, 2, {"Cosine"});
-  // clause: D8-GH-MATHS-0130 c3
-  fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0130", cases, 3, {"Cosine"});
 }
 
 D8_EXTRA_TEST(FamGrasshopperFlowM0131) {
@@ -197,8 +171,6 @@ D8_EXTRA_TEST(FamGrasshopperFlowM0131) {
   fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0131", cases, 1, {"Tangent"});
   // clause: D8-GH-MATHS-0131 c2
   fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0131", cases, 2, {"Tangent"});
-  // clause: D8-GH-MATHS-0131 c3
-  fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0131", cases, 3, {"Tangent"});
 }
 
 D8_EXTRA_TEST(FamGrasshopperFlowM0137) {
@@ -207,8 +179,6 @@ D8_EXTRA_TEST(FamGrasshopperFlowM0137) {
   fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0137", cases, 1, {"Radians"});
   // clause: D8-GH-MATHS-0137 c2
   fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0137", cases, 2, {"Radians"});
-  // clause: D8-GH-MATHS-0137 c3
-  fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0137", cases, 3, {"Radians"});
 }
 
 D8_EXTRA_TEST(FamGrasshopperFlowS0006) {

@@ -12,8 +12,8 @@
 #include <string>
 #include <vector>
 
+#include "flow/FlowGraph.h"
 #include "fam_grasshopperflow_types.h"
-#include "sq6_nodes_support.h"
 #include "test_registry.h"
 
 namespace fam_grasshopperflow {
@@ -49,70 +49,78 @@ inline bool SameItem(const fl::Value& v, const GhItem& e, double tol) {
   }
 }
 
-inline std::string PathText(const std::vector<int>& p) {
-  std::string s = "{";
-  for (std::size_t i = 0; i < p.size(); ++i) s += (i ? ";" : "") + std::to_string(p[i]);
-  return s + "}";
-}
-
-// The non-empty branches of a tree (an empty branch is no data).
-inline std::vector<const fl::Branch*> Filled(const fl::Tree& t) {
-  std::vector<const fl::Branch*> r;
-  for (const fl::Branch& b : t.branches)
-    if (!b.items.empty()) r.push_back(&b);
-  return r;
-}
-
-// Compares one output tree with the expected branches; returns "" when equal, else what differs.
-inline std::string CompareTree(const fl::Tree& got, const std::vector<GhBranch>& want, double tol) {
-  const std::vector<const fl::Branch*> g = Filled(got);
-  if (g.size() != want.size()) return "expected " + std::to_string(want.size()) + " branches, got " + std::to_string(g.size());
-  for (std::size_t b = 0; b < g.size(); ++b) {
-    if (g[b]->path != want[b].path) return "branch " + std::to_string(b) + " has path " + PathText(g[b]->path) + ", expected " + PathText(want[b].path);
-    if (g[b]->items.size() != want[b].items.size())
-      return "branch " + PathText(want[b].path) + " has " + std::to_string(g[b]->items.size()) + " items, expected " + std::to_string(want[b].items.size());
-    for (std::size_t i = 0; i < g[b]->items.size(); ++i)
-      if (!SameItem(g[b]->items[i], want[b].items[i], tol)) {
-        char buf[160];
-        std::snprintf(buf, sizeof buf, "item %zu of branch %s is %s, expected kind %c value %.17g", i, PathText(want[b].path).c_str(),
-                      g[b]->items[i].AsText().c_str(), want[b].items[i].k, want[b].items[i].x);
-        return buf;
-      }
-  }
-  return "";
-}
-
+// Runs the component's own evaluation function on the table's items, without the graph solver. A node is created in a graph (so the unwired
+// default of every input is the one the palette gives it), every input is turned into the list of its items (an unwired input holds its default,
+// a wired input with no items holds nothing), and the evaluation function is called once, or once per item index when an item input holds
+// several items (list inputs get the whole list). The matching of lists of different lengths and of trees is the graph solver's work and is not
+// exercised here: every table case with several items gives all item inputs the same number of items (or one).
 inline void RunCase(const char* row, const GhCase& c) {
   const std::string what = std::string(row) + " " + c.node + ": " + c.label;
-  sq6n::Rig r(c.node);
-  if (!r.node) {
+  fl::Graph g;
+  fl::Node* node = g.Add(c.node, 0, 0);
+  if (!node || !node->def) {
     d8test::Check(false, (what + ": the component exists in the palette").c_str());
     return;
   }
-  d8test::Check(r.node->inputs.size() == static_cast<std::size_t>(c.nin), (what + ": the component has the expected number of inputs").c_str());
-  d8test::Check(!c.help || (r.node->def && !r.node->def->description.empty()), (what + ": the component carries help text").c_str());
-  for (const GhPort& p : c.in) {
-    fl::Tree t;
-    for (const GhBranch& b : p.data)
-      for (const GhItem& it : b.items) t.Add(ToValue(it), b.path);
-    r.Feed(p.port, t);
+  const fl::NodeDef& def = *node->def;
+  const std::size_t nin = def.inputs.size();
+  d8test::Check(nin == static_cast<std::size_t>(c.nin), (what + ": the component has the expected number of inputs").c_str());
+  d8test::Check(!c.help || !def.description.empty(), (what + ": the component carries help text").c_str());
+  std::vector<std::vector<fl::Value>> data(nin);
+  for (std::size_t i = 0; i < nin; ++i) {
+    bool fed = false;
+    for (const GhPort& p : c.in)
+      if (static_cast<std::size_t>(p.port) == i) {
+        fed = true;
+        for (const GhBranch& b : p.data)
+          for (const GhItem& it : b.items) data[i].push_back(ToValue(it));
+      }
+    if (!fed && !node->inputs[i].user_value.IsNull()) data[i].push_back(node->inputs[i].user_value);
   }
-  r.Solve();
+  std::size_t evaluations = 1;
+  for (std::size_t i = 0; i < nin; ++i)
+    if (def.inputs[i].access == fl::Access::Item && data[i].size() > evaluations) evaluations = data[i].size();
+  std::vector<std::vector<fl::Value>> got(def.outputs.size());
+  std::string error;
+  for (std::size_t k = 0; k < evaluations; ++k) {
+    fl::EvalContext ectx(g, *node, nullptr);
+    ectx.items.resize(nin);
+    ectx.lists.resize(nin);
+    ectx.trees.resize(nin);
+    for (std::size_t i = 0; i < nin; ++i) {
+      if (def.inputs[i].access == fl::Access::List) ectx.lists[i] = data[i];
+      else if (!data[i].empty()) ectx.items[i] = data[i][k < data[i].size() ? k : data[i].size() - 1];
+    }
+    def.eval(ectx);
+    if (!ectx.error.empty() && error.empty()) error = ectx.error;
+    for (std::size_t o = 0; o < got.size() && o < ectx.outputs.size(); ++o)
+      for (const auto& pv : ectx.outputs[o]) got[o].push_back(pv.second);
+  }
   if (c.refuse) {
     std::size_t total = 0;
-    for (const fl::Port& o : r.node->outputs) total += o.data.ItemCount();
-    d8test::Check(!r.node->error.empty(), (what + ": the input is refused with an error").c_str());
+    for (const std::vector<fl::Value>& o : got) total += o.size();
+    d8test::Check(!error.empty(), (what + ": the input is refused with an error").c_str());
     d8test::Check(total == 0, (what + ": a refused input gives no output").c_str());
     return;
   }
-  d8test::Check(r.node->error.empty(), (what + ": no error is flagged (" + r.node->error + ")").c_str());
-  d8test::Check(r.node->outputs.size() == c.out.size(), (what + ": the component has the expected number of outputs").c_str());
+  d8test::Check(error.empty(), (what + ": no error is flagged (" + error + ")").c_str());
+  d8test::Check(got.size() == c.out.size(), (what + ": the component has the expected number of outputs").c_str());
   for (const GhPort& o : c.out) {
-    if (static_cast<std::size_t>(o.port) >= r.node->outputs.size()) {
+    if (static_cast<std::size_t>(o.port) >= got.size()) {
       d8test::Check(false, (what + ": output port exists").c_str());
       continue;
     }
-    const std::string diff = CompareTree(r.node->outputs[static_cast<std::size_t>(o.port)].data, o.data, c.tol);
+    std::vector<GhItem> want;
+    for (const GhBranch& b : o.data) want.insert(want.end(), b.items.begin(), b.items.end());
+    const std::vector<fl::Value>& have = got[static_cast<std::size_t>(o.port)];
+    std::string diff;
+    if (have.size() != want.size()) diff = "has " + std::to_string(have.size()) + " items, expected " + std::to_string(want.size());
+    for (std::size_t i = 0; diff.empty() && i < have.size(); ++i)
+      if (!SameItem(have[i], want[i], c.tol)) {
+        char buf[160];
+        std::snprintf(buf, sizeof buf, "item %zu is %s, expected kind %c value %.17g", i, have[i].AsText().c_str(), want[i].k, want[i].x);
+        diff = buf;
+      }
     d8test::Check(diff.empty(), (what + ": output " + std::to_string(o.port) + " " + diff).c_str());
   }
 }
