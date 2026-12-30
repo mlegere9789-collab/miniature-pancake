@@ -623,6 +623,86 @@ r02.add("refusals: coincident end points fail without throwing (any continuity, 
                      ("second parameter 1.01", flat(1, 0, 0, 1, 1.0, L1, 1, 1.01, L2), [-1.0], 0.0), ("second parameter -0.01", flat(1, 0, 0, 1, 1.0, L1, 1, -0.01, L2), [-1.0], 0.0)])
 rows.append(r02)
 
+# -------------------------------------------------------------------------------------------------------------- D8-REVIT-SPLIT-0014
+def o_rail(maxpost, bw, clear, path):
+    """railing along a polyline: stations of posts and balusters by trial over the bay and baluster counts"""
+    posts, bal, base, bays = [], [], 0.0, 0
+    for i in range(len(path) - 1):
+        L = math.hypot(path[i + 1][0] - path[i][0], path[i + 1][1] - path[i][1])
+        if L <= 0 or maxpost <= 0:
+            base += L
+            continue
+        b = 1
+        while b < L / maxpost - 1e-9:
+            b += 1
+        st = [L * j / b for j in range(b + 1)]
+        for k, x in enumerate(st):
+            if i > 0 and k == 0:
+                continue
+            posts.append(base + x)
+        for k in range(b):
+            bay = st[k + 1] - st[k]
+            n = 0
+            while bay > clear and n < (bay - clear) / (bw + clear) - 1e-12:
+                n += 1
+            gap = (bay - n * bw) / (n + 1)
+            for j in range(n):
+                bal.append(base + st[k] + gap * (j + 1) + bw * (j + 0.5))
+            bays += 1
+        base += L
+    return [base, bays, len(posts)] + posts + [len(bal)] + bal
+
+
+def o_toprail(profile, s, h, follow):
+    if not profile:
+        return h
+    if not follow or s <= profile[0][0]:
+        return profile[0][1] + h
+    for i in range(len(profile) - 1):
+        if s <= profile[i + 1][0]:
+            t = (s - profile[i][0]) / (profile[i + 1][0] - profile[i][0])
+            return profile[i][1] + t * (profile[i + 1][1] - profile[i][1]) + h
+    return profile[-1][1] + h
+
+
+r14 = Row("D8-REVIT-SPLIT-0014", "extra::FamCensusTwentyThreeRampRailing", "PlanRailing and TopRailElevation (bim3)",
+          "Railing on a ramp host (kernel bim3::PlanRailing and TopRailElevation, with the host given as its profile of horizontal distance against elevation): along a ramp's sloped run the railing length is the true "
+          "length of the run, posts stand at both ends and at every vertex with equal bays no longer than the maximum post spacing (the fewest bays that satisfy it), each bay holds the fewest "
+          "balusters of the given width that leave every clear gap within the limit, evenly spaced between the posts; the top rail of a railing that follows its host is the profile elevation at the station "
+          "(linear between profile vertices, the first elevation before the start and the last one beyond the end) plus the rail height, and with the follow flag off it is the starting elevation plus the "
+          "height, so a host profile with another slope gives the new elevations at the same stations; an empty or single-vertex path has no posts",
+          "railings created on an existing ramp element, their automatic update when the ramp is edited in a model, ramp landings as separate elements, profile-based rail geometry and the reference application's own results",
+          "D8-REVIT-SPLITB-8405", None, "PlanRailing, TopRailElevation")
+ramp = [(0, 0), (12, 1)]
+ramp2 = [(0, 0), (9.6, 0.8), (11.1, 0.8), (20.7, 1.6)]
+steep = [(0, 0.5), (3, 2.0)]
+rc = lambda lab, mp, bw, cl, path: (lab, flat(mp, bw, cl, len(path), path), o_rail(mp, bw, cl, path), 1e-9)
+r14.add("one ramp run: the length is the true hypotenuse, equal bays no longer than the spacing and balusters in each bay (spacings 1.2, 1.5, 2 and 5, widths 0.02 and 0.04, clear limits 0.1 and 0.11)",
+        "RunRailingPath", [rc("run 12 by 1, spacing 1.5", 1.5, 0.02, 0.1, [(0, 0), (12, 1)]), rc("run 12 by 1, spacing 1.2, width 0.04", 1.2, 0.04, 0.11, [(0, 0), (12, 1)]),
+                           rc("run 3 by 1.5, spacing 2", 2.0, 0.02, 0.1, [(0.5, 0.5), (3.5, 2.0)]), rc("short run 0.9, spacing 5", 5.0, 0.02, 0.1, [(0, 0), (0.9, 0.1)]),
+                           rc("run 10.5 by 0.7, spacing 1.5 (bays exactly 7)", 1.5, 0.03, 0.12, [(0, 0), (10.5, 0)]), rc("bay narrower than the clear limit", 5.0, 0.02, 0.5, [(0, 0), (0.45, 0)]),
+                           rc("bay exactly at the clear limit", 5.0, 0.02, 0.5, [(0, 0), (0.5, 0)])])
+r14.add("a ramp with a level landing (three runs, a post at each vertex shared by the neighbouring runs)",
+        "RunRailingPath", [rc("ramp, landing, ramp", 1.5, 0.02, 0.1, ramp2), rc("two inclined runs of different slope", 1.2, 0.03, 0.1, [(0, 0), (6, 0.5), (11, 1.5)]), rc("ramp then landing, spacing 2.5", 2.5, 0.025, 0.12, [(0, 0), (8, 0.7), (10, 0.7)])])
+r14.add("nothing to plan: an empty path or one vertex has length 0 and no posts; a spacing of 0 or below gives no posts (the length is still the path length); a zero-length segment adds none",
+        "RunRailingPath", [rc("empty path", 1.5, 0.02, 0.1, []), rc("one vertex", 1.5, 0.02, 0.1, [(2, 3)]), rc("spacing 0", 0.0, 0.02, 0.1, [(0, 0), (4, 0)]), rc("spacing -1", -1.0, 0.02, 0.1, [(0, 0), (4, 0)]),
+                           rc("zero-length second segment", 1.5, 0.02, 0.1, [(0, 0), (3, 0), (3, 0)])])
+tp = []
+for prof, nm in ((ramp, "ramp 1:12"), (ramp2, "ramp, landing, ramp"), (steep, "steep ramp starting at 0.5")):
+    for s in (-1.0, 0.0, 0.5, prof[1][0], prof[-1][0] / 2 + 0.1, prof[-1][0], prof[-1][0] + 2.0):
+        tp.append(("%s, station %g, height 1.0" % (nm, s), flat(1.0, 1, s, len(prof), prof), [o_toprail(prof, s, 1.0, True)], 1e-9))
+r14.add("top rail following the host: stations before the start, at the start, inside runs, at vertices, in the middle of the profile and beyond its end (three profiles, rail height 1.0)", "RunTopRail", tp)
+tl = [("level rail on " + nm + ", station %g" % s, flat(0.9, 0, s, len(prof), prof), [o_toprail(prof, s, 0.9, False)], 1e-9) for prof, nm in ((ramp, "ramp 1:12"), (steep, "steep ramp")) for s in (0.0, 1.5, 3.0)]
+r14.add("a railing that does not follow its host stays at the starting elevation plus the height at every station", "RunTopRail", tl)
+hc = []
+for sl in (0.05, 0.0833333333, 0.125, -0.04):
+    prof = [(0, 0.2), (10, 0.2 + 10 * sl)]
+    for s in (2.5, 7.0):
+        hc.append(("host slope %g, station %g" % (sl, s), flat(1.05, 1, s, 2, prof), [0.2 + s * sl + 1.05], 1e-9))
+r14.add("editing the host's slope moves the rail with it: heights at the same stations for slopes 0.05, 1/12, 0.125 and a falling -0.04", "RunTopRail", hc)
+r14.add("an empty host profile gives the rail height alone", "RunTopRail", [("empty profile", flat(1.1, 1, 3.0, 0), [1.1], 1e-12), ("empty profile, level", flat(1.1, 0, 3.0, 0), [1.1], 1e-12)])
+rows.append(r14)
+
 
 # ============================================================================================================================ emit
 def ccase(c):

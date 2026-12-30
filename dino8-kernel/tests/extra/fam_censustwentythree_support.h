@@ -241,4 +241,32 @@ inline void RunBlend(const char* row, const char* clause, const std::vector<Case
   }
 }
 
+// in = maximum post spacing, baluster width, maximum clear gap, vertex count n, n x, y of the railing path (horizontal distance, elevation of a host profile);
+// out = path length, bay count, post count, the post stations, baluster count, the baluster centre stations
+inline void RunRailingPath(const char* row, const char* clause, const std::vector<Case>& cases) {
+  for (const Case& c : cases) {
+    namespace b3 = dino8::kernel::bim3;
+    std::vector<b3::P2> path;
+    const int n = static_cast<int>(c.in[3]);
+    for (int i = 0; i < n; ++i) path.push_back({c.in[4 + 2 * i], c.in[5 + 2 * i]});
+    const b3::RailingPlan r = b3::PlanRailing(path, c.in[0], c.in[1], c.in[2]);
+    std::vector<double> got = {r.length, static_cast<double>(r.bays), static_cast<double>(r.posts.size())};
+    got.insert(got.end(), r.posts.begin(), r.posts.end());
+    got.push_back(static_cast<double>(r.balusters.size()));
+    got.insert(got.end(), r.balusters.begin(), r.balusters.end());
+    Compare(row, clause, c, got);
+  }
+}
+
+// in = rail height, follow-host flag, station, vertex count n, n x, y of the host profile (distance, elevation); out = the top rail elevation
+inline void RunTopRail(const char* row, const char* clause, const std::vector<Case>& cases) {
+  for (const Case& c : cases) {
+    namespace b3 = dino8::kernel::bim3;
+    std::vector<b3::P2> profile;
+    const int n = static_cast<int>(c.in[3]);
+    for (int i = 0; i < n; ++i) profile.push_back({c.in[4 + 2 * i], c.in[5 + 2 * i]});
+    Compare(row, clause, c, {b3::TopRailElevation(profile, c.in[2], c.in[0], c.in[1] != 0.0)});
+  }
+}
+
 }  // namespace fam_censustwentythree

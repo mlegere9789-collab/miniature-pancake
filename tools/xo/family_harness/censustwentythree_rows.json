@@ -232,5 +232,50 @@
   },
   "split_id": "D8-RHINO-SPLITB-8402",
   "notes": "P2 census23 2026-12-30: residual SPLIT row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censustwentythree_tests.cpp, data from tools/xo/family_harness/gen_censustwentythree.py) of the kernel function(s) BlendCurves; statement narrowed to what the table pins, the rest lives in open row D8-RHINO-SPLITB-8402."
+ },
+ {
+  "id": "D8-REVIT-SPLIT-0014",
+  "test": "extra::FamCensusTwentyThreeRampRailing",
+  "op": "PlanRailing, TopRailElevation",
+  "statement": "Railing on a ramp host (kernel bim3::PlanRailing and TopRailElevation, with the host given as its profile of horizontal distance against elevation): along a ramp's sloped run the railing length is the true length of the run, posts stand at both ends and at every vertex with equal bays no longer than the maximum post spacing (the fewest bays that satisfy it), each bay holds the fewest balusters of the given width that leave every clear gap within the limit, evenly spaced between the posts; the top rail of a railing that follows its host is the profile elevation at the station (linear between profile vertices, the first elevation before the start and the last one beyond the end) plus the rail height, and with the follow flag off it is the starting elevation plus the height, so a host profile with another slope gives the new elevations at the same stations; an empty or single-vertex path has no posts",
+  "rest": "railings created on an existing ramp element, their automatic update when the ramp is edited in a model, ramp landings as separate elements, profile-based rail geometry and the reference application's own results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "one ramp run: the length is the true hypotenuse, equal bays no longer than the spacing and balusters in each bay (spacings 1.2, 1.5, 2 and 5, widths 0.02 and 0.04, clear limits 0.1 and 0.11)"
+   },
+   {
+    "id": "c2",
+    "text": "a ramp with a level landing (three runs, a post at each vertex shared by the neighbouring runs)"
+   },
+   {
+    "id": "c3",
+    "text": "nothing to plan: an empty path or one vertex has length 0 and no posts; a spacing of 0 or below gives no posts (the length is still the path length); a zero-length segment adds none"
+   },
+   {
+    "id": "c4",
+    "text": "top rail following the host: stations before the start, at the start, inside runs, at vertices, in the middle of the profile and beyond its end (three profiles, rail height 1.0)"
+   },
+   {
+    "id": "c5",
+    "text": "a railing that does not follow its host stays at the starting elevation plus the height at every station"
+   },
+   {
+    "id": "c6",
+    "text": "editing the host's slope moves the rail with it: heights at the same stations for slopes 0.05, 1/12, 0.125 and a falling -0.04"
+   },
+   {
+    "id": "c7",
+    "text": "an empty host profile gives the rail height alone"
+   }
+  ],
+  "cases": 52,
+  "corpus": "tables of 52 cases in tools/xo/family_harness/gen_censustwentythree.py (independent oracle), grouped into 7 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS 1e-8 on coordinates and knots (1e-9 on closed forms, 1e-11 on the near-degenerate offsets); counts, flags and refusals exact"
+  },
+  "split_id": "D8-REVIT-SPLITB-8405",
+  "notes": "P2 census23 2026-12-30: residual SPLIT row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censustwentythree_tests.cpp, data from tools/xo/family_harness/gen_censustwentythree.py) of the kernel function(s) PlanRailing, TopRailElevation; statement narrowed to what the table pins, the rest lives in open row D8-REVIT-SPLITB-8405."
  }
 ]

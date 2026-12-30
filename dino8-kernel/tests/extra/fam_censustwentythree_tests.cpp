@@ -88,3 +88,20 @@ D8_EXTRA_TEST(FamCensusTwentyThreeBlendCurves) {
   fam_censustwentythree::RunBlend("D8-RHINO-SPLIT-0002", "c6", fam_censustwentythree::k_rhino_split_0002_c6);
 }
 
+D8_EXTRA_TEST(FamCensusTwentyThreeRampRailing) {
+  // clause: D8-REVIT-SPLIT-0014 c1
+  fam_censustwentythree::RunRailingPath("D8-REVIT-SPLIT-0014", "c1", fam_censustwentythree::k_revit_split_0014_c1);
+  // clause: D8-REVIT-SPLIT-0014 c2
+  fam_censustwentythree::RunRailingPath("D8-REVIT-SPLIT-0014", "c2", fam_censustwentythree::k_revit_split_0014_c2);
+  // clause: D8-REVIT-SPLIT-0014 c3
+  fam_censustwentythree::RunRailingPath("D8-REVIT-SPLIT-0014", "c3", fam_censustwentythree::k_revit_split_0014_c3);
+  // clause: D8-REVIT-SPLIT-0014 c4
+  fam_censustwentythree::RunTopRail("D8-REVIT-SPLIT-0014", "c4", fam_censustwentythree::k_revit_split_0014_c4);
+  // clause: D8-REVIT-SPLIT-0014 c5
+  fam_censustwentythree::RunTopRail("D8-REVIT-SPLIT-0014", "c5", fam_censustwentythree::k_revit_split_0014_c5);
+  // clause: D8-REVIT-SPLIT-0014 c6
+  fam_censustwentythree::RunTopRail("D8-REVIT-SPLIT-0014", "c6", fam_censustwentythree::k_revit_split_0014_c6);
+  // clause: D8-REVIT-SPLIT-0014 c7
+  fam_censustwentythree::RunTopRail("D8-REVIT-SPLIT-0014", "c7", fam_censustwentythree::k_revit_split_0014_c7);
+}
+
