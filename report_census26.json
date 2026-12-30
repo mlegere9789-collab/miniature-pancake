@@ -1,0 +1,10 @@
+{
+  "branch": "w0-p2-census26",
+  "tip": null,
+  "rows_delivered": [],
+  "reviewer_rows_pass": [],
+  "reviewer_rows_reject": [],
+  "gate": {"valid": null, "killed": null, "rate": null, "seed": null},
+  "viability": {"rows_measured": 130, "rows_viable": 0},
+  "notes": "Fewer than 6 rows viable, so nothing was delivered and no branch w0-p2-census26 was pushed (fresh start, no earlier remote branch). Pool file has 130 rows (brief said 131). SketchUp DC formula rows CENSUS-0437..0450 (14): kernel has no Dynamic Components evaluator; cad2d_expr.h is a different language; vendor semantics unverifiable. Archicad CENSUS-0412, CENSUS-0438: no GDL code in kernel. SPLIT rows (Archicad 0005/0049/0050/0051, SketchUp 0002/0003/0004/0006/0008/0011/0012/0013): quantity/area parts already credited by parent tests, remainder is UI/gesture/option-flag with no closed-form oracle. PAIN/REQ/UX/other CENSUS, SPLIT-5xxx/7xxx/9xxx, SPLITB-0402/1601/0501: product-level statements with no measurable oracle. CENSUS-0134 (Area of selection) nearest candidate but no selection-area code exists and vendor behaviour is observer-pending. Remainder series D8-ARCHICAD-SPLITB-7901+ and D8-SKETCHUP-SPLITB-7901+: none created. Catalogue items and gate not applicable: no tests, mutants or presubmit were run."
+}
