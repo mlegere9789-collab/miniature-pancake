@@ -104,7 +104,7 @@
     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
    }
   ],
-  "corpus": "16 table cases (6 main, 5 edge, 5 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_renderanim2.py",
+  "corpus": "18 table cases (7 main, 6 edge, 5 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_renderanim2.py",
   "tolerance": {
    "class": "ABS",
    "threshold": "absolute difference at most 1e-12 on every returned number; integers and flags exact"
@@ -628,7 +628,7 @@
     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
    }
   ],
-  "corpus": "9 table cases (4 main, 2 edge, 3 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_renderanim2.py",
+  "corpus": "16 table cases (5 main, 2 edge, 9 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_renderanim2.py",
   "tolerance": {
    "class": "ABS",
    "threshold": "absolute difference at most 1e-12 on every returned number; integers and flags exact"
@@ -656,7 +656,7 @@
     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
    }
   ],
-  "corpus": "9 table cases (4 main, 2 edge, 3 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_renderanim2.py",
+  "corpus": "11 table cases (5 main, 2 edge, 4 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_renderanim2.py",
   "tolerance": {
    "class": "ABS",
    "threshold": "absolute difference at most 1e-12 on every returned number; integers and flags exact"
@@ -792,7 +792,7 @@
     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
    }
   ],
-  "corpus": "11 table cases (4 main, 3 edge, 4 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_renderanim2.py",
+  "corpus": "14 table cases (4 main, 4 edge, 6 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_renderanim2.py",
   "tolerance": {
    "class": "ABS",
    "threshold": "absolute difference at most 1e-12 on every returned number; integers and flags exact"

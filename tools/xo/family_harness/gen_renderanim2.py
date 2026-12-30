@@ -33,8 +33,10 @@ def o_offset(p):
 
 def o_jump_time(p):
     cur, sec, fps, base = p
-    if fps <= 0 or base <= 0 or not math.isfinite(sec):
+    if fps <= 0 or not base > 0:
         raise ValueError
+    if not math.isfinite(sec):
+        raise ValueError  # the converted frame count is not a number
     return [cur + half_away(sec * fps / base)]
 
 
@@ -183,7 +185,7 @@ def strip_end(s):
 
 
 def chk_strip(s):
-    if not (s[4] > 0 and s[5] > 0 and s[3] > s[2]):
+    if not (s[4] > 0 and s[5] > 0 and s[3] > s[2] and all(math.isfinite(x) for x in (s[0], s[2], s[3], s[4], s[5]))):
         raise ValueError
 
 
@@ -306,6 +308,9 @@ def key(f, v, ip=1, ea=0, ty=0, s=0):
     return [f, v, ip, ea, ty, s]
 
 
+INF = float("inf")
+
+
 def strip(st, en, a0, a1, sc, rp, sel):
     return [st, en, a0, a1, sc, rp, sel]
 
@@ -350,6 +355,7 @@ r.case(1, "fraction rounds up", prm=[5, 0.7, 24, 1])
 r.case(2, "tie rounds away from zero upwards", prm=[0, 1, 25, 2]); r.case(2, "tie rounds away from zero downwards", prm=[0, -1, 25, 2])
 r.case(2, "tie from half second", prm=[0, 0.5, 25, 1]); r.case(2, "zero seconds", prm=[9, 0, 24, 1])
 r.case(2, "just under a tie", prm=[0, 0.49, 25, 1])
+r.case(1, "one frame per second", prm=[3, 4, 1, 1]); r.case(2, "base huge gives no jump", prm=[3, 4, 24, float("inf")])
 r.case(4, "fps zero", prm=[0, 1, 0, 1], refuse=True); r.case(4, "fps negative", prm=[0, 1, -24, 1], refuse=True)
 r.case(4, "base zero", prm=[0, 1, 24, 0], refuse=True); r.case(4, "base negative", prm=[0, 1, 24, -1], refuse=True)
 r.case(4, "seconds not finite", prm=[0, float("inf"), 24, 1], refuse=True)
@@ -517,6 +523,10 @@ r = row("D8-BLENDER-NLA-0005", "ApplyScale", 23, "ApplyScale",
         "baking the scale into curves of the action itself, the selected-strip loop and the reference application's undo behaviour", "ApplyScale, StripEnd")
 r.case(1, "scale two", inp=S1); r.case(1, "scale half", inp=strip(0, 5, 0, 10, 0.5, 1, 1)); r.case(1, "repeat two", inp=strip(0, 8, 0, 2, 2, 2, 1)); r.case(1, "scale one changes nothing", inp=strip(3, 13, 2, 12, 1, 1, 1))
 r.case(2, "offset action start", inp=strip(5, 20, 10, 20, 1.5, 1, 0)); r.case(2, "fractional repeat", inp=strip(0, 3, 0, 2, 1, 1.5, 1))
+r.case(1, "stored end is recomputed", inp=strip(0, 99, 0, 10, 2, 1, 1)); r.case(4, "reversed range with negative scale", inp=strip(0, 1, 5, 2, -1, 1, 1), refuse=True)
+r.case(4, "start infinite", inp=strip(INF, 1, 0, 1, 1, 1, 1), refuse=True); r.case(4, "scale infinite", inp=strip(0, 1, 0, 1, INF, 1, 1), refuse=True)
+r.case(4, "repeat infinite", inp=strip(0, 1, 0, 1, 1, INF, 1), refuse=True); r.case(4, "action start infinite", inp=strip(0, 1, -INF, 1, 1, 1, 1), refuse=True)
+r.case(4, "action end infinite", inp=strip(0, 1, 0, INF, 1, 1, 1), refuse=True)
 r.case(4, "scale zero", inp=strip(0, 1, 0, 1, 0, 1, 1), refuse=True); r.case(4, "repeat negative", inp=strip(0, 1, 0, 1, 1, -1, 1), refuse=True); r.case(4, "empty action range", inp=strip(0, 1, 4, 4, 1, 1, 1), refuse=True)
 
 r = row("D8-BLENDER-NLA-0008", "ClearScale", 24, "ClearScale",
@@ -524,6 +534,7 @@ r = row("D8-BLENDER-NLA-0008", "ClearScale", 24, "ClearScale",
         "the selected-strip loop, the reference application's treatment of the strip end and its undo behaviour", "ClearScale, StripEnd")
 r.case(1, "scale two", inp=S1); r.case(1, "scale half", inp=strip(0, 5, 0, 10, 0.5, 1, 1)); r.case(1, "repeat three", inp=strip(2, 20, 0, 3, 2, 3, 1)); r.case(1, "scale one keeps end", inp=strip(3, 13, 2, 12, 1, 1, 1))
 r.case(2, "negative frames", inp=strip(-8, 4, -2, 4, 2, 1, 0)); r.case(2, "very small scale", inp=strip(0, 0.5, 0, 100, 0.005, 1, 1))
+r.case(1, "stored end is recomputed", inp=strip(0, 99, 0, 10, 2, 1, 1)); r.case(4, "start infinite", inp=strip(-INF, 1, 0, 1, 1, 1, 1), refuse=True)
 r.case(4, "scale zero", inp=strip(0, 1, 0, 1, 0, 1, 1), refuse=True); r.case(4, "repeat zero", inp=strip(0, 1, 0, 1, 1, 0, 1), refuse=True); r.case(4, "reversed action range", inp=strip(0, 1, 4, 3, 1, 1, 1), refuse=True)
 
 r = row("D8-BLENDER-NLA-0028", "SnapStrips", 25, "SnapStrips",
@@ -564,6 +575,7 @@ r = row("D8-BLENDER-RENDER-0014", "SwapDimensions", 29, "SwapDimensions",
         "the render percentage, border and frame-size presets of the reference application, and its undo behaviour", "SwapDimensions")
 r.case(1, "landscape to portrait", inp=[1920, 1080, 1, 1]); r.case(1, "portrait to landscape", inp=[1080, 1920, 1, 1]); r.case(1, "anamorphic", inp=[720, 576, 1.0925, 1]); r.case(1, "square", inp=[512, 512, 1, 1])
 r.case(2, "one pixel", inp=[1, 4, 2, 0.5]); r.case(2, "large sizes", inp=[16384, 8192, 1, 2]); r.case(2, "aspects differ", inp=[640, 480, 0.75, 1.25])
+r.case(2, "height one", inp=[5, 1, 1, 1]); r.case(4, "zero height", inp=[10, 0, 1, 1], refuse=True); r.case(4, "zero second aspect", inp=[10, 10, 1, 0], refuse=True)
 r.case(4, "zero width", inp=[0, 10, 1, 1], refuse=True); r.case(4, "negative height", inp=[10, -1, 1, 1], refuse=True); r.case(4, "zero aspect", inp=[10, 10, 0, 1], refuse=True); r.case(4, "negative aspect", inp=[10, 10, 1, -1], refuse=True)
 
 

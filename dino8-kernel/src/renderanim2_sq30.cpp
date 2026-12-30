@@ -32,7 +32,7 @@ int FrameOffset(int current, int delta) {
 }
 
 int JumpTimeByDelta(int current, double seconds, int fps, double fps_base) {
-  if (fps <= 0 || !(fps_base > 0.0) || !std::isfinite(seconds) || !std::isfinite(fps_base)) Refuse("invalid time base");
+  if (fps <= 0 || !(fps_base > 0.0)) Refuse("invalid time base");
   const double frames = std::round(seconds * fps / fps_base);
   return FrameOffset(current, ToInt(frames));
 }
@@ -190,7 +190,6 @@ std::vector<Key> DuplicateSelectedKeys(const std::vector<Key>& keys) {
     out.push_back(k.selected ? orig : k);
     if (k.selected) {
       Key copy = k;
-      copy.selected = true;
       out.push_back(copy);
     }
   }
