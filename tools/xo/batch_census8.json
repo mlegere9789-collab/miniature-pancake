@@ -4,14 +4,14 @@
  "scope_note": "These credits cover 17 census rows of the mesh-subd-sculpt and direct-modeling factories that the kernel covers with a small mesh function (add cube, cone, cylinder, UV sphere and ico sphere, extrude region and individual, spin and spin duplicates, smooth vertices, shrink/fatten, inflate, sculpt masks from cavity and boundary, face sets, sharp edges by angle), each rewritten into a measurable clause set and pinned by closed-form or constructive tables from an independent Python oracle; none claims equality with Blender output data.",
  "claim_map": {
   "file": "six groups, see the groups",
-  "note": "Claimed code: the kernel functions named in each group (and the helpers they rely on), each gated with every mutant the tool generates for the listed lines (--max-per-line 100 and --max 3000, above the largest per-line count and the candidate count, so nothing is sampled out), at the code tip of the branch, seed 23. Survivors are accounted for in parity/qc/w0_p2_census8_gate/survivors.json. The Bisect operator was not delivered, so BisectMesh is not claimed.",
+  "note": "Claimed code: the kernel functions named in each group and the helpers they rely on, each gated with every mutant the tool generates for the listed lines (--max-per-line 100 and --max 3000, above the largest per-line count and the candidate count, so nothing is sampled out), at the code tip of the branch. Survivors are accounted for in parity/qc/w0_p2_census8_gate/survivors.json. The bisect operator was not delivered, so it is not claimed. Not claimed and therefore not gated: the ear-clipping triangulation of n-gon caps with more than 4 sides (TriangulatePolygon, the more-than-4-corner branch of FromSoup, detail::EarClipTriangulate); the table holds no such cap.",
   "tests_run": "the tests of the rows listed for the group",
   "groups": [
    {
     "gate": "parity/qc/w0_p2_census8_gate/A1.json",
     "file": "dino8-kernel/src/mesh_edit.cpp",
-    "lines": "26-123,1297-1306,1318-1362,1364-1407",
-    "what": "the shared soup helpers (ToSoup, Newell, AddFace, TriangulatePolygon, FromSoup, Key, EdgeFaces) and MakeCubeMesh, MakeCylinderMesh with AddRing and AddCap, MakeIcoSphereMesh",
+    "lines": "26-62,80-103,108-123,1297-1306,1318-1362,1364-1407",
+    "what": "the shared soup helpers (ToSoup, Newell, AddFace, FromSoup for faces of 3 and 4 corners, Key, EdgeFaces) and MakeCubeMesh, MakeCylinderMesh with AddRing and AddCap, MakeIcoSphereMesh; not gated and not claimed: TriangulatePolygon (lines 64-78) and the branch of FromSoup for faces of more than 4 corners (lines 104-107), which reach the shared ear-clipping routine only for n-gon caps of cylinders with more than 4 sides (the remainder row of the cylinder row names them)",
     "rows": [
      "D8-BLENDER-CENSUS-0522",
      "D8-BLENDER-CENSUS-0524",
@@ -31,8 +31,8 @@
    {
     "gate": "parity/qc/w0_p2_census8_gate/A2.json",
     "file": "dino8-kernel/src/mesh_edit.cpp",
-    "lines": "525-558,583-606,783-825",
-    "what": "ScrewPolyline, ExtrudeIndividualFaces, ExtrudeFaceRegion",
+    "lines": "125-140,525-558,583-606,673-679,783-825",
+    "what": "Dsu, CheckFaceIndex, ScrewPolyline, ExtrudeIndividualFaces, GroupsOf, ExtrudeFaceRegion",
     "rows": [
      "D8-BLENDER-CENSUS-0527",
      "D8-BLENDER-CENSUS-0530",
@@ -43,8 +43,8 @@
    {
     "gate": "parity/qc/w0_p2_census8_gate/B1.json",
     "file": "dino8-kernel/src/mesh_edit.cpp",
-    "lines": "138-162,378-405",
-    "what": "CheckFaceIndex and SharpMeshEdges, SmoothMeshVertices",
+    "lines": "143-162,378-405",
+    "what": "SharpMeshEdges and SmoothMeshVertices",
     "rows": [
      "D8-BLENDER-CENSUS-1946",
      "D8-BLENDER-CENSUS-0541"
@@ -53,8 +53,8 @@
    {
     "gate": "parity/qc/w0_p2_census8_gate/B2.json",
     "file": "dino8-kernel/src/mesh_edit.cpp",
-    "lines": "904-940,2101-2141",
-    "what": "FlatLinkedFaces (used by InitFaceSets) and ShrinkFattenMesh",
+    "lines": "26-54,113-123,904-940,2101-2141",
+    "what": "FlatLinkedFaces (used by InitFaceSets) and ShrinkFattenMesh, with the helpers they rely on (ToSoup, Newell, Key, EdgeFaces)",
     "rows": [
      "D8-BLENDER-CENSUS-1873",
      "D8-BLENDER-CENSUS-0544"
@@ -63,8 +63,8 @@
    {
     "gate": "parity/qc/w0_p2_census8_gate/C1.json",
     "file": "dino8-kernel/src/mesh_edit_sq13b.cpp, dino8-kernel/src/geom_ops.cpp",
-    "lines": "mesh_edit_sq13b.cpp 185-207; geom_ops.cpp 23-27, 102-127, 1164-1178",
-    "what": "MakeUvSphereMesh, MakeConeMeshByCounts with its argument check helpers, InitFaceSets",
+    "lines": "mesh_edit_sq13b.cpp 48-55, 185-207; geom_ops.cpp 23-65, 102-127, 1164-1178",
+    "what": "AddFace and MakeUvSphereMesh; the argument helpers, Soup, ToSoup and FromSoup of geom_ops.cpp, MakeConeMeshByCounts, InitFaceSets",
     "rows": [
      "D8-BLENDER-CENSUS-0525",
      "D8-BLENDER-CENSUS-0523",
@@ -83,7 +83,254 @@
      "D8-BLENDER-CENSUS-0593"
     ]
    }
-  ]
+  ],
+  "own": {
+   "D8-BLENDER-CENSUS-0522": [
+    {
+     "gate": "A1",
+     "file": "mesh_edit.cpp",
+     "lines": [
+      [
+       1297,
+       1306
+      ]
+     ]
+    }
+   ],
+   "D8-BLENDER-CENSUS-0524": [
+    {
+     "gate": "A1",
+     "file": "mesh_edit.cpp",
+     "lines": [
+      [
+       1318,
+       1362
+      ]
+     ]
+    }
+   ],
+   "D8-BLENDER-CENSUS-0526": [
+    {
+     "gate": "A1",
+     "file": "mesh_edit.cpp",
+     "lines": [
+      [
+       1364,
+       1407
+      ]
+     ]
+    }
+   ],
+   "D8-BLENDER-CENSUS-0525": [
+    {
+     "gate": "C1",
+     "file": "mesh_edit_sq13b.cpp",
+     "lines": [
+      [
+       48,
+       55
+      ],
+      [
+       185,
+       207
+      ]
+     ]
+    }
+   ],
+   "D8-BLENDER-CENSUS-0523": [
+    {
+     "gate": "C1",
+     "file": "geom_ops.cpp",
+     "lines": [
+      [
+       23,
+       65
+      ],
+      [
+       102,
+       127
+      ]
+     ]
+    }
+   ],
+   "D8-BLENDER-CENSUS-0527": [
+    {
+     "gate": "A2",
+     "file": "mesh_edit.cpp",
+     "lines": [
+      [
+       125,
+       140
+      ],
+      [
+       673,
+       679
+      ],
+      [
+       783,
+       825
+      ]
+     ]
+    }
+   ],
+   "D8-BLENDER-CENSUS-0530": [
+    {
+     "gate": "A2",
+     "file": "mesh_edit.cpp",
+     "lines": [
+      [
+       583,
+       606
+      ]
+     ]
+    }
+   ],
+   "D8-BLENDER-CENSUS-0539": [
+    {
+     "gate": "A2",
+     "file": "mesh_edit.cpp",
+     "lines": [
+      [
+       525,
+       558
+      ]
+     ]
+    }
+   ],
+   "D8-BLENDER-CENSUS-0540": [
+    {
+     "gate": "A2",
+     "file": "mesh_edit.cpp",
+     "lines": [
+      [
+       525,
+       558
+      ]
+     ]
+    }
+   ],
+   "D8-BLENDER-CENSUS-0541": [
+    {
+     "gate": "B1",
+     "file": "mesh_edit.cpp",
+     "lines": [
+      [
+       378,
+       405
+      ]
+     ]
+    }
+   ],
+   "D8-BLENDER-CENSUS-0544": [
+    {
+     "gate": "B2",
+     "file": "mesh_edit.cpp",
+     "lines": [
+      [
+       2101,
+       2141
+      ]
+     ]
+    }
+   ],
+   "D8-BLENDER-CENSUS-1946": [
+    {
+     "gate": "B1",
+     "file": "mesh_edit.cpp",
+     "lines": [
+      [
+       143,
+       162
+      ]
+     ]
+    }
+   ],
+   "D8-BLENDER-CENSUS-1873": [
+    {
+     "gate": "B2",
+     "file": "mesh_edit.cpp",
+     "lines": [
+      [
+       904,
+       940
+      ]
+     ]
+    },
+    {
+     "gate": "C1",
+     "file": "geom_ops.cpp",
+     "lines": [
+      [
+       1164,
+       1178
+      ]
+     ]
+    }
+   ],
+   "D8-BLENDER-CENSUS-0593": [
+    {
+     "gate": "C2",
+     "file": "mesh.cpp",
+     "lines": [
+      [
+       1319,
+       1351
+      ]
+     ]
+    },
+    {
+     "gate": "C2",
+     "file": "mesh_edit.cpp",
+     "lines": [
+      [
+       1737,
+       1742
+      ]
+     ]
+    }
+   ],
+   "D8-BLENDER-CENSUS-0010": [
+    {
+     "gate": "C2",
+     "file": "mesh_sq17.cpp",
+     "lines": [
+      [
+       277,
+       306
+      ]
+     ]
+    }
+   ],
+   "D8-BLENDER-CENSUS-1880": [
+    {
+     "gate": "C2",
+     "file": "mesh_sq17.cpp",
+     "lines": [
+      [
+       277,
+       306
+      ]
+     ]
+    }
+   ],
+   "D8-BLENDER-CENSUS-1878": [
+    {
+     "gate": "C2",
+     "file": "mesh_sq17.cpp",
+     "lines": [
+      [
+       18,
+       36
+      ],
+      [
+       235,
+       275
+      ]
+     ]
+    }
+   ]
+  },
+  "own_note": "own mutants of a row = the valid mutants of the gate records that lie in the lines the row itself implements or relies on as its core (listed here); own_killed counts kills by any test of the family plus sanitizer kills of undefined-behaviour mutants; own_killed_by_own_test in the QC record counts those killed first by the row's own test."
  },
  "rows": [
   {
@@ -112,8 +359,9 @@
    "gate_files": [
     "parity/qc/w0_p2_census8_gate/A1.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 99,
+   "own_killed": 97,
+   "own_kill_rate": 0.9798,
    "split_rows": [
     "D8-BLENDER-SPLITB-5851"
    ]
@@ -144,8 +392,9 @@
    "gate_files": [
     "parity/qc/w0_p2_census8_gate/A1.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 78,
+   "own_killed": 78,
+   "own_kill_rate": 1.0,
    "split_rows": [
     "D8-BLENDER-SPLITB-5852"
    ]
@@ -176,8 +425,9 @@
    "gate_files": [
     "parity/qc/w0_p2_census8_gate/A1.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 318,
+   "own_killed": 292,
+   "own_kill_rate": 0.9182,
    "split_rows": [
     "D8-BLENDER-SPLITB-5853"
    ]
@@ -206,11 +456,11 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census8_gate/A1.json",
     "parity/qc/w0_p2_census8_gate/C1.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 143,
+   "own_killed": 143,
+   "own_kill_rate": 1.0,
    "split_rows": [
     "D8-BLENDER-SPLITB-5854"
    ]
@@ -241,8 +491,9 @@
    "gate_files": [
     "parity/qc/w0_p2_census8_gate/C1.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 136,
+   "own_killed": 136,
+   "own_kill_rate": 1.0,
    "split_rows": [
     "D8-BLENDER-SPLITB-5855"
    ]
@@ -267,11 +518,11 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census8_gate/A1.json",
     "parity/qc/w0_p2_census8_gate/A2.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 50,
+   "own_killed": 48,
+   "own_kill_rate": 0.96,
    "split_rows": [
     "D8-BLENDER-SPLITB-5856"
    ]
@@ -296,11 +547,11 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census8_gate/A1.json",
     "parity/qc/w0_p2_census8_gate/A2.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 29,
+   "own_killed": 28,
+   "own_kill_rate": 0.9655,
    "split_rows": [
     "D8-BLENDER-SPLITB-5857"
    ]
@@ -325,11 +576,11 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census8_gate/A1.json",
     "parity/qc/w0_p2_census8_gate/A2.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 81,
+   "own_killed": 78,
+   "own_kill_rate": 0.963,
    "split_rows": [
     "D8-BLENDER-SPLITB-5858"
    ]
@@ -354,11 +605,11 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census8_gate/A1.json",
     "parity/qc/w0_p2_census8_gate/A2.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 81,
+   "own_killed": 78,
+   "own_kill_rate": 0.963,
    "split_rows": [
     "D8-BLENDER-SPLITB-5859"
    ]
@@ -379,11 +630,11 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census8_gate/A1.json",
     "parity/qc/w0_p2_census8_gate/B1.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 70,
+   "own_killed": 63,
+   "own_kill_rate": 0.9,
    "split_rows": [
     "D8-BLENDER-SPLITB-5860"
    ]
@@ -408,11 +659,11 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census8_gate/A1.json",
     "parity/qc/w0_p2_census8_gate/B2.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 51,
+   "own_killed": 47,
+   "own_kill_rate": 0.9216,
    "split_rows": [
     "D8-BLENDER-SPLITB-5861"
    ]
@@ -429,11 +680,11 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census8_gate/A1.json",
     "parity/qc/w0_p2_census8_gate/C2.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 43,
+   "own_killed": 39,
+   "own_kill_rate": 0.907,
    "split_rows": [
     "D8-BLENDER-SPLITB-5862"
    ]
@@ -452,8 +703,9 @@
    "gate_files": [
     "parity/qc/w0_p2_census8_gate/C2.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 68,
+   "own_killed": 66,
+   "own_kill_rate": 0.9706,
    "split_rows": [
     "D8-BLENDER-SPLITB-5863"
    ]
@@ -476,8 +728,9 @@
    "gate_files": [
     "parity/qc/w0_p2_census8_gate/C2.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 68,
+   "own_killed": 66,
+   "own_kill_rate": 0.9706,
    "split_rows": [
     "D8-BLENDER-SPLITB-5864"
    ]
@@ -500,8 +753,9 @@
    "gate_files": [
     "parity/qc/w0_p2_census8_gate/C2.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 95,
+   "own_killed": 90,
+   "own_kill_rate": 0.9474,
    "split_rows": [
     "D8-BLENDER-SPLITB-5865"
    ]
@@ -522,12 +776,12 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census8_gate/A1.json",
     "parity/qc/w0_p2_census8_gate/B2.json",
     "parity/qc/w0_p2_census8_gate/C1.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 91,
+   "own_killed": 84,
+   "own_kill_rate": 0.9231,
    "split_rows": [
     "D8-BLENDER-SPLITB-5866"
    ]
@@ -548,11 +802,11 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census8_gate/A1.json",
     "parity/qc/w0_p2_census8_gate/B1.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 34,
+   "own_killed": 33,
+   "own_kill_rate": 0.9706,
    "split_rows": [
     "D8-BLENDER-SPLITB-5867"
    ]

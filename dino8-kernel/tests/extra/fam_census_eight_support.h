@@ -311,44 +311,4 @@ inline void CheckSharpThrows(const char* row, const std::vector<SharpCase>& case
   Ck(refused > 0, row, "table", "the case table holds at least one invalid input");
 }
 
-// ---------------------------------------------------------------- bisect
-inline Mesh RunBisect(const BisectCase& c) {
-  return dino8::kernel::BisectMesh(BuildExact(c.in), Point3d(c.point.x, c.point.y, c.point.z), Vector3d(c.normal.x, c.normal.y, c.normal.z), c.fill != 0, c.clear_inner != 0, c.clear_outer != 0);
-}
-inline void CheckBisectMeasures(const char* row, const std::vector<BisectCase>& cases) {
-  for (const BisectCase& c : cases) {
-    if (c.throws != 0) continue;
-    try {
-      const fammo::Measured m = fammo::Measure(RunBisect(c));
-      Ck(Within(m.area, c.area, 1e-4), row, c.label, "area " + Num(m.area) + ", expected " + Num(c.area));
-      Ck(m.closed == (c.closed != 0), row, c.label, std::string("closed manifold flag ") + (m.closed ? "true" : "false"));
-      if (c.closed != 0) Ck(Within(m.volume, c.volume, 1e-4), row, c.label, "volume " + Num(m.volume) + ", expected " + Num(c.volume));
-    } catch (const std::exception& e) {
-      Ck(false, row, c.label, std::string("the call threw: ") + e.what());
-    }
-  }
-}
-inline void CheckBisectCounts(const char* row, const std::vector<BisectCase>& cases) {
-  for (const BisectCase& c : cases) {
-    if (c.throws != 0 || c.V < 0) continue;
-    try {
-      const fammo::Measured m = fammo::Measure(RunBisect(c));
-      Ck(m.V == c.V && m.raw_vertices == m.V, row, c.label, "vertex count " + std::to_string(m.V) + ", expected " + std::to_string(c.V));
-      Ck(m.E == c.E, row, c.label, "edge count " + std::to_string(m.E) + ", expected " + std::to_string(c.E));
-      Ck(m.F == c.F, row, c.label, "face count " + std::to_string(m.F) + ", expected " + std::to_string(c.F));
-    } catch (const std::exception& e) {
-      Ck(false, row, c.label, std::string("the call threw: ") + e.what());
-    }
-  }
-}
-inline void CheckBisectThrows(const char* row, const std::vector<BisectCase>& cases) {
-  int refused = 0;
-  for (const BisectCase& c : cases) {
-    if (c.throws == 0) continue;
-    ++refused;
-    Ck(RefusesWithInvalidArgument([&] { (void)RunBisect(c); }), row, c.label, "the zero normal is refused with std::invalid_argument");
-  }
-  Ck(refused > 0, row, "table", "the case table holds at least one invalid input");
-}
-
 }  // namespace fam_census_eight
