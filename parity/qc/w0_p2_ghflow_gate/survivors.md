@@ -1,7 +1,7 @@
-# Gate of the ghflow batch (seed 83, commit 6aa7fd4f, final run at the branch tip of the code)
+# Gate of the ghflow batch (seed 91, commit 4071cb7f, final run at the branch tip of the code; the earlier run, seed 83, preceded the review fixes)
 
 Every candidate mutant of every executed line inside the claimed ranges was run (nothing sampled; per-line cap 500, tried count equals candidate count). All 29 registered tests
-(extra::FamGrasshopperFlow*) were the filter. Five gate files, one per source file:
+(extra::FamGrasshopperFlow*) were the filter. Six gate files, one per source file and range:
 
 | file (claimed ranges) | candidates | killed | survived | rate |
 |---|---|---|---|---|
@@ -10,7 +10,8 @@ Every candidate mutant of every executed line inside the claimed ranges was run 
 | dino8-app/src/flow/FlowGraph.cpp (24-29, 32-33, 42-49, 64-67, 70, 72-77) | 26 | 23 | 3 | 88.5% |
 | dino8-app/src/flow/FlowData.cpp (127-129, 137-139, 141, 148-152) | 11 | 9 | 2 | 81.8% |
 | dino8-app/src/flow/FlowGraph.h (59-60, 62, 70-76, 79) | 19 | 14 | 5 | 73.7% |
-| total | 469 | 441 | 28 | 94.0% |
+| dino8-app/src/flow/FlowData.h (67-69, 72: the Value factories Number, Integer, Boolean, Vector, which set the output kind every row pins) | 4 | 4 | 0 | 100% |
+| total | 473 | 445 | 28 | 94.1% |
 
 Lines left out of the ranges are not claimed by any row: other components of the same files, the list-flag bookkeeping of OutList (FlowGraph.cpp 30-31, read only by the graph
 solver), the id, type name and position written by Graph::Add (68, 69, 71), the text and point branches of the value conversions (FlowData.cpp 130-136, 142-147), the Text,
@@ -47,6 +48,9 @@ Outside the claim (reason):
 17. FlowData.cpp:149 (two mutants): the conversion of a non-numeric, non-empty item (text that is not a number) to a boolean; the tables feed booleans and numbers only and the
     conversion rules between types are a different row's subject.
 18. FlowGraph.h:73, deleting the clamp of Int to the range of a 32-bit integer: whole numbers beyond plus or minus 2147483647 are outside the statements of Integer Division and Modulus.
+
+## Review fixes (seed 91 run)
+Added cases: 88 and 60 tied keys in Sort List (a std::sort mutant fails), a text key that is not a number (refused; a mutant ignoring the AsNumber result fails), vector lengths 1.00000001e-12 and 1.5e-12 in Amplitude (threshold mutants 1.5e-12 and 1.0000001e-12 fail; each was checked by hand against the full table: 2 to 4 failed checks). The Modulus default of B is no longer claimed (survivor 4 is unobservable).
 
 ## How the tuning runs were closed (seeds 71, 72, 73; none relabelled)
 

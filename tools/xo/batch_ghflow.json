@@ -23,6 +23,7 @@
     "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
    ],
    "own_mutants": 0,
@@ -121,6 +122,18 @@
       ]
      ]
     },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
     "dino8-app/src/flow/FlowGraph.h": {
      "EvalContext::In, List, Num, Int, Bool and Vec": [
       [
@@ -155,7 +168,7 @@
     },
     {
      "id": "c2",
-     "text": "a divisor of 0 is refused with an error and no output (both components), and an unwired A is 0 and an unwired B is 1 while an input wired to nothing or not a finite number counts as 0"
+     "text": "a divisor of 0 is refused with an error and no output (both components), and an unwired A is 0 and (Integer Division only) an unwired B is 1 while an input wired to nothing or not a finite number counts as 0"
     }
    ],
    "gate_files": [
@@ -163,6 +176,7 @@
     "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
    ],
    "own_mutants": 0,
@@ -267,6 +281,18 @@
       ]
      ]
     },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
     "dino8-app/src/flow/FlowGraph.h": {
      "EvalContext::In, List, Num, Int, Bool and Vec": [
       [
@@ -309,6 +335,7 @@
     "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
    ],
    "own_mutants": 0,
@@ -413,6 +440,18 @@
       ]
      ]
     },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
     "dino8-app/src/flow/FlowGraph.h": {
      "EvalContext::In, List, Num, Int, Bool and Vec": [
       [
@@ -455,6 +494,7 @@
     "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
    ],
    "own_mutants": 0,
@@ -589,6 +629,18 @@
       ]
      ]
     },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
     "dino8-app/src/flow/FlowGraph.h": {
      "EvalContext::In, List, Num, Int, Bool and Vec": [
       [
@@ -631,6 +683,7 @@
     "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
    ],
    "own_mutants": 0,
@@ -741,6 +794,18 @@
       ]
      ]
     },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
     "dino8-app/src/flow/FlowGraph.h": {
      "EvalContext::In, List, Num, Int, Bool and Vec": [
       [
@@ -783,6 +848,7 @@
     "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
    ],
    "own_mutants": 0,
@@ -893,6 +959,18 @@
       ]
      ]
     },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
     "dino8-app/src/flow/FlowGraph.h": {
      "EvalContext::In, List, Num, Int, Bool and Vec": [
       [
@@ -935,6 +1013,7 @@
     "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
    ],
    "own_mutants": 0,
@@ -1039,6 +1118,18 @@
       ]
      ]
     },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
     "dino8-app/src/flow/FlowGraph.h": {
      "EvalContext::In, List, Num, Int, Bool and Vec": [
       [
@@ -1081,6 +1172,7 @@
     "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
    ],
    "own_mutants": 0,
@@ -1179,6 +1271,18 @@
       ]
      ]
     },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
     "dino8-app/src/flow/FlowGraph.h": {
      "EvalContext::In, List, Num, Int, Bool and Vec": [
       [
@@ -1221,6 +1325,7 @@
     "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
    ],
    "own_mutants": 0,
@@ -1319,6 +1424,18 @@
       ]
      ]
     },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
     "dino8-app/src/flow/FlowGraph.h": {
      "EvalContext::In, List, Num, Int, Bool and Vec": [
       [
@@ -1361,6 +1478,7 @@
     "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
    ],
    "own_mutants": 0,
@@ -1459,6 +1577,18 @@
       ]
      ]
     },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
     "dino8-app/src/flow/FlowGraph.h": {
      "EvalContext::In, List, Num, Int, Bool and Vec": [
       [
@@ -1493,7 +1623,7 @@
     },
     {
      "id": "c2",
-     "text": "a divisor of 0 is refused with an error and no output, and an unwired A is 0 and an unwired B is 1 while an input wired to nothing or not a finite number counts as 0"
+     "text": "a divisor of 0 is refused with an error and no output, and an unwired A is 0 while an input wired to nothing or not a finite number counts as 0 (an unwired B gives remainder 0, which does not pin its default)"
     }
    ],
    "gate_files": [
@@ -1501,6 +1631,7 @@
     "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
    ],
    "own_mutants": 0,
@@ -1599,6 +1730,18 @@
       ]
      ]
     },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
     "dino8-app/src/flow/FlowGraph.h": {
      "EvalContext::In, List, Num, Int, Bool and Vec": [
       [
@@ -1641,6 +1784,7 @@
     "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
    ],
    "own_mutants": 0,
@@ -1739,6 +1883,18 @@
       ]
      ]
     },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
     "dino8-app/src/flow/FlowGraph.h": {
      "EvalContext::In, List, Num, Int, Bool and Vec": [
       [
@@ -1781,6 +1937,7 @@
     "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
    ],
    "own_mutants": 0,
@@ -1879,6 +2036,18 @@
       ]
      ]
     },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
     "dino8-app/src/flow/FlowGraph.h": {
      "EvalContext::In, List, Num, Int, Bool and Vec": [
       [
@@ -1921,6 +2090,7 @@
     "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
    ],
    "own_mutants": 0,
@@ -2019,6 +2189,18 @@
       ]
      ]
     },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
     "dino8-app/src/flow/FlowGraph.h": {
      "EvalContext::In, List, Num, Int, Bool and Vec": [
       [
@@ -2061,6 +2243,7 @@
     "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
    ],
    "own_mutants": 0,
@@ -2159,6 +2342,18 @@
       ]
      ]
     },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
     "dino8-app/src/flow/FlowGraph.h": {
      "EvalContext::In, List, Num, Int, Bool and Vec": [
       [
@@ -2201,6 +2396,7 @@
     "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
    ],
    "own_mutants": 0,
@@ -2299,6 +2495,18 @@
       ]
      ]
     },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
     "dino8-app/src/flow/FlowGraph.h": {
      "EvalContext::In, List, Num, Int, Bool and Vec": [
       [
@@ -2341,6 +2549,7 @@
     "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
    ],
    "own_mutants": 0,
@@ -2439,6 +2648,18 @@
       ]
      ]
     },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
     "dino8-app/src/flow/FlowGraph.h": {
      "EvalContext::In, List, Num, Int, Bool and Vec": [
       [
@@ -2481,6 +2702,7 @@
     "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
    ],
    "own_mutants": 0,
@@ -2579,6 +2801,18 @@
       ]
      ]
     },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
     "dino8-app/src/flow/FlowGraph.h": {
      "EvalContext::In, List, Num, Int, Bool and Vec": [
       [
@@ -2621,6 +2855,7 @@
     "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
    ],
    "own_mutants": 0,
@@ -2719,6 +2954,18 @@
       ]
      ]
     },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
     "dino8-app/src/flow/FlowGraph.h": {
      "EvalContext::In, List, Num, Int, Bool and Vec": [
       [
@@ -2761,6 +3008,7 @@
     "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
    ],
    "own_mutants": 0,
@@ -2859,6 +3107,18 @@
       ]
      ]
     },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
     "dino8-app/src/flow/FlowGraph.h": {
      "EvalContext::In, List, Num, Int, Bool and Vec": [
       [
@@ -2901,6 +3161,7 @@
     "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
    ],
    "own_mutants": 0,
@@ -2999,6 +3260,18 @@
       ]
      ]
     },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
     "dino8-app/src/flow/FlowGraph.h": {
      "EvalContext::In, List, Num, Int, Bool and Vec": [
       [
@@ -3041,6 +3314,7 @@
     "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
    ],
    "own_mutants": 0,
@@ -3139,6 +3413,18 @@
       ]
      ]
     },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
     "dino8-app/src/flow/FlowGraph.h": {
      "EvalContext::In, List, Num, Int, Bool and Vec": [
       [
@@ -3169,11 +3455,11 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "the value cases of the table give the keys in ascending order, ties stable, with the values carried along"
+     "text": "the value cases of the table give the keys in ascending order, ties stable (also with 60 and 88 items in tied blocks), with the values carried along"
     },
     {
      "id": "c2",
-     "text": "missing, short and long Values lists, one key, nearly equal keys, infinities and a not-a-number key (refused) give the stated results"
+     "text": "missing, short and long Values lists, one key, nearly equal keys, infinities, a not-a-number key and a text key that is not a number (both refused) give the stated results"
     }
    ],
    "gate_files": [
@@ -3181,6 +3467,7 @@
     "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
    ],
    "own_mutants": 0,
@@ -3287,6 +3574,18 @@
       ]
      ]
     },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
     "dino8-app/src/flow/FlowGraph.h": {
      "EvalContext::In, List, Num, Int, Bool and Vec": [
       [
@@ -3329,6 +3628,7 @@
     "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
    ],
    "own_mutants": 0,
@@ -3427,6 +3727,18 @@
       ]
      ]
     },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
     "dino8-app/src/flow/FlowGraph.h": {
      "EvalContext::In, List, Num, Int, Bool and Vec": [
       [
@@ -3469,6 +3781,7 @@
     "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
    ],
    "own_mutants": 0,
@@ -3575,6 +3888,18 @@
       ]
      ]
     },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
     "dino8-app/src/flow/FlowGraph.h": {
      "EvalContext::In, List, Num, Int, Bool and Vec": [
       [
@@ -3621,6 +3946,7 @@
     "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
    ],
    "own_mutants": 0,
@@ -3719,6 +4045,18 @@
       ]
      ]
     },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
     "dino8-app/src/flow/FlowGraph.h": {
      "EvalContext::In, List, Num, Int, Bool and Vec": [
       [
@@ -3761,6 +4099,7 @@
     "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
    ],
    "own_mutants": 0,
@@ -3859,6 +4198,18 @@
       ]
      ]
     },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
     "dino8-app/src/flow/FlowGraph.h": {
      "EvalContext::In, List, Num, Int, Bool and Vec": [
       [
@@ -3901,6 +4252,7 @@
     "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
    ],
    "own_mutants": 0,
@@ -3999,6 +4351,18 @@
       ]
      ]
     },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
     "dino8-app/src/flow/FlowGraph.h": {
      "EvalContext::In, List, Num, Int, Bool and Vec": [
       [
@@ -4033,7 +4397,7 @@
     },
     {
      "id": "c2",
-     "text": "a vector of length 2e-12 is scaled while one of exactly 1e-12, one of 5e-13 and the zero vector are refused with an error and no output, and the unwired defaults are (0, 0, 1) and 1 while an Amplitude wired to nothing is 0"
+     "text": "vectors of length 2e-12, 1.5e-12 and 1.00000001e-12 are scaled while one of exactly 1e-12, one of 5e-13 and the zero vector are refused with an error and no output, and the unwired defaults are (0, 0, 1) and 1 while an Amplitude wired to nothing is 0"
     }
    ],
    "gate_files": [
@@ -4041,6 +4405,7 @@
     "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
     "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
    ],
    "own_mutants": 0,
@@ -4136,6 +4501,18 @@
       [
        148,
        152
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
       ]
      ]
     },

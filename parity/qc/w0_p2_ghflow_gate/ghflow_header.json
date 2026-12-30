@@ -38,8 +38,8 @@
  "files": [
   "dino8-app/src/flow/FlowGraph.h"
  ],
- "commit": "6aa7fd4f71dffeef18a46803ccdd63d4af087c7e",
- "seed": "83",
+ "commit": "4071cb7f97141f83bbc22def466e187e6c086b72",
+ "seed": "91",
  "executed_line_count": 9,
  "candidate_mutants": 19,
  "baseline": {
@@ -61,7 +61,7 @@
    "matched_tests": [
     "extra::FamGrasshopperFlowM0015"
    ],
-   "ok_hash": "61ebb9d8fe99e02d"
+   "ok_hash": "1547557fb1a84bd8"
   },
   "extra::FamGrasshopperFlowM0019": {
    "seconds": 0.02,
@@ -74,7 +74,7 @@
    "ok_hash": "96c8ddb891349ddf"
   },
   "extra::FamGrasshopperFlowM0028": {
-   "seconds": 0.01,
+   "seconds": 0.03,
    "checks_ok": 202,
    "status": "survived",
    "first_fail": null,
@@ -151,7 +151,7 @@
    "matched_tests": [
     "extra::FamGrasshopperFlowM0115"
    ],
-   "ok_hash": "896ee37c6e4bd87f"
+   "ok_hash": "cc3045bcadf79c99"
   },
   "extra::FamGrasshopperFlowM0116": {
    "seconds": 0.02,
@@ -174,7 +174,7 @@
    "ok_hash": "5b51bd278f2e1751"
   },
   "extra::FamGrasshopperFlowM0123": {
-   "seconds": 0.01,
+   "seconds": 0.02,
    "checks_ok": 32,
    "status": "survived",
    "first_fail": null,
@@ -224,7 +224,7 @@
    "ok_hash": "02ee795c9596198a"
   },
   "extra::FamGrasshopperFlowM0128": {
-   "seconds": 0.01,
+   "seconds": 0.02,
    "checks_ok": 32,
    "status": "survived",
    "first_fail": null,
@@ -234,7 +234,7 @@
    "ok_hash": "ffd4ca8e8043ce8a"
   },
   "extra::FamGrasshopperFlowM0130": {
-   "seconds": 0.01,
+   "seconds": 0.02,
    "checks_ok": 22,
    "status": "survived",
    "first_fail": null,
@@ -244,7 +244,7 @@
    "ok_hash": "69ef7ef283696ab4"
   },
   "extra::FamGrasshopperFlowM0131": {
-   "seconds": 0.01,
+   "seconds": 0.02,
    "checks_ok": 22,
    "status": "survived",
    "first_fail": null,
@@ -264,14 +264,14 @@
    "ok_hash": "efe3b0cf3b8be9f9"
   },
   "extra::FamGrasshopperFlowS0006": {
-   "seconds": 0.02,
-   "checks_ok": 78,
+   "seconds": 0.03,
+   "checks_ok": 94,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamGrasshopperFlowS0006"
    ],
-   "ok_hash": "25795efadd53f31a"
+   "ok_hash": "881f28a6e5963680"
   },
   "extra::FamGrasshopperFlowS0008": {
    "seconds": 0.02,
@@ -304,7 +304,7 @@
    "ok_hash": "b32e7f432a342d23"
   },
   "extra::FamGrasshopperFlowS0013": {
-   "seconds": 0.01,
+   "seconds": 0.02,
    "checks_ok": 82,
    "status": "survived",
    "first_fail": null,
@@ -314,7 +314,7 @@
    "ok_hash": "2a76194fa92d7158"
   },
   "extra::FamGrasshopperFlowS0014": {
-   "seconds": 0.01,
+   "seconds": 0.02,
    "checks_ok": 92,
    "status": "survived",
    "first_fail": null,
@@ -324,14 +324,14 @@
    "ok_hash": "19a66725e390ec96"
   },
   "extra::FamGrasshopperFlowV0005": {
-   "seconds": 0.02,
-   "checks_ok": 79,
+   "seconds": 0.03,
+   "checks_ok": 89,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamGrasshopperFlowV0005"
    ],
-   "ok_hash": "3f93890d10e3e0bc"
+   "ok_hash": "c4f85cb8d9de0fb6"
   }
  },
  "mutants_tried": 19,
@@ -514,11 +514,11 @@
    "line": 79,
    "function": "dino8::flow::EvalContext::Vec(int, ON_3dVector) const",
    "original": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 0, 1)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
-   "mutated": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 0, -1)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
-   "operator": "unary-minus",
-   "desc": "insert unary minus before 1",
+   "mutated": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(1, 0, 1)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-GH-VECTOR-0005 Amplitude: a Vector wired to nothing counts as (0, 0, 1): output 0 item 0 is {0, 0, -2}, expected kind v value 0",
+   "first_failing_check": "FAILED: D8-GH-VECTOR-0005 Amplitude: a Vector wired to nothing counts as (0, 0, 1): output 0 item 0 is {1.414, 0, 1.414}, expected kind v value 0",
    "killed_by": "extra::FamGrasshopperFlowV0005"
   },
   {
@@ -526,11 +526,11 @@
    "line": 79,
    "function": "dino8::flow::EvalContext::Vec(int, ON_3dVector) const",
    "original": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 0, 1)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
-   "mutated": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 1, 1)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
-   "operator": "literal-int",
-   "desc": "0 -> 1",
+   "mutated": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 0, -1)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-GH-VECTOR-0005 Amplitude: a Vector wired to nothing counts as (0, 0, 1): output 0 item 0 is {0, 1.414, 1.414}, expected kind v value 0",
+   "first_failing_check": "FAILED: D8-GH-VECTOR-0005 Amplitude: a Vector wired to nothing counts as (0, 0, 1): output 0 item 0 is {0, 0, -2}, expected kind v value 0",
    "killed_by": "extra::FamGrasshopperFlowV0005"
   },
   {
@@ -550,11 +550,11 @@
    "line": 79,
    "function": "dino8::flow::EvalContext::Vec(int, ON_3dVector) const",
    "original": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 0, 1)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
-   "mutated": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(1, 0, 1)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
+   "mutated": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 1, 1)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
    "operator": "literal-int",
    "desc": "0 -> 1",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-GH-VECTOR-0005 Amplitude: a Vector wired to nothing counts as (0, 0, 1): output 0 item 0 is {1.414, 0, 1.414}, expected kind v value 0",
+   "first_failing_check": "FAILED: D8-GH-VECTOR-0005 Amplitude: a Vector wired to nothing counts as (0, 0, 1): output 0 item 0 is {0, 1.414, 1.414}, expected kind v value 0",
    "killed_by": "extra::FamGrasshopperFlowV0005"
   }
  ],
@@ -634,15 +634,15 @@
   }
  },
  "seconds": {
-  "wall_total": 300.7,
-  "per_mutant_wall": 15.83,
-  "per_mutant_worker_mean": 13.7,
-  "build_mean": 31.8,
-  "test_mean": 0.28,
-  "baseline_tests": 0.5,
+  "wall_total": 308.8,
+  "per_mutant_wall": 16.25,
+  "per_mutant_worker_mean": 12.63,
+  "build_mean": 29.2,
+  "test_mean": 0.34,
+  "baseline_tests": 0.6,
   "jobs": 2,
-  "schemata_build_total": 165.6,
-  "end_to_end": 372.5
+  "schemata_build_total": 183.6,
+  "end_to_end": 380.9
  },
  "jobs": 2,
  "max": 100000,
@@ -672,7 +672,7 @@
    "desc": "< -> >",
    "original": "  const Value& In(int i) const { return i < static_cast<int>(items.size()) ? items[i] : null_; }",
    "mutated": "  const Value& In(int i) const { return i > static_cast<int>(items.size()) ? items[i] : null_; }",
-   "mutant_id": 3,
+   "mutant_id": 6,
    "path": "schemata",
    "killed_by": "extra::FamGrasshopperFlowM0014",
    "status": "killed",
@@ -690,13 +690,13 @@
    "desc": "< -> <=",
    "original": "  const Value& In(int i) const { return i < static_cast<int>(items.size()) ? items[i] : null_; }",
    "mutated": "  const Value& In(int i) const { return i <= static_cast<int>(items.size()) ? items[i] : null_; }",
-   "mutant_id": 11,
+   "mutant_id": 13,
    "path": "schemata",
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.48,
-   "seconds": 0.48
+   "test_seconds": 0.56,
+   "seconds": 0.57
   },
   {
    "file": "dino8-app/src/flow/FlowGraph.h",
@@ -706,14 +706,14 @@
    "desc": "< -> >",
    "original": "  const std::vector<Value>& List(int i) const { return i < static_cast<int>(lists.size()) ? lists[i] : empty_; }",
    "mutated": "  const std::vector<Value>& List(int i) const { return i > static_cast<int>(lists.size()) ? lists[i] : empty_; }",
-   "mutant_id": 5,
+   "mutant_id": 3,
    "path": "schemata",
    "killed_by": "extra::FamGrasshopperFlowS0006",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-GH-SETS-0006 Sort List: keys in any order carry their values: output 0 has 0 items, expected 3",
-   "test_seconds": 0.35,
-   "seconds": 0.35,
+   "test_seconds": 0.56,
+   "seconds": 0.56,
    "confirmed_alone": true
   },
   {
@@ -724,13 +724,13 @@
    "desc": "< -> <=",
    "original": "  const std::vector<Value>& List(int i) const { return i < static_cast<int>(lists.size()) ? lists[i] : empty_; }",
    "mutated": "  const std::vector<Value>& List(int i) const { return i <= static_cast<int>(lists.size()) ? lists[i] : empty_; }",
-   "mutant_id": 13,
+   "mutant_id": 12,
    "path": "schemata",
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.67,
-   "seconds": 0.67
+   "test_seconds": 0.56,
+   "seconds": 0.57
   },
   {
    "file": "dino8-app/src/flow/FlowGraph.h",
@@ -740,16 +740,16 @@
    "desc": "0 -> 1",
    "original": "  double Num(int i, double fallback = 0) const { double v; return In(i).AsNumber(v) ? v : fallback; }",
    "mutated": "  double Num(int i, double fallback = 1) const { double v; return In(i).AsNumber(v) ? v : fallback; }",
-   "mutant_id": 6,
+   "mutant_id": 5,
    "path": "fallback",
    "fallback_reason": "static scope",
-   "build_seconds": 42.35,
+   "build_seconds": 31.12,
    "killed_by": "extra::FamGrasshopperFlowM0014",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-GH-MATHS-0014 Absolute: Absolute with its input wired to nothing counts the input as 0: output 0 item 0 is 1, expected kind n value 0",
-   "test_seconds": 0.02,
-   "seconds": 42.38
+   "test_seconds": 0.03,
+   "seconds": 31.19
   },
   {
    "file": "dino8-app/src/flow/FlowGraph.h",
@@ -759,16 +759,16 @@
    "desc": "0 -> 1",
    "original": "  int Int(int i, int fallback = 0) const {",
    "mutated": "  int Int(int i, int fallback = 1) const {",
-   "mutant_id": 8,
+   "mutant_id": 9,
    "path": "fallback",
    "fallback_reason": "static scope",
-   "build_seconds": 31.62,
+   "build_seconds": 29.3,
    "killed_by": "extra::FamGrasshopperFlowM0015",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-GH-MATHS-0015 Integer Division: Integer Division with A wired to nothing counts A as 0: output 0 item 0 is -1, expected kind i value 0",
-   "test_seconds": 0.03,
-   "seconds": 31.67
+   "test_seconds": 0.04,
+   "seconds": 29.38
   },
   {
    "file": "dino8-app/src/flow/FlowGraph.h",
@@ -778,14 +778,14 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (!In(i).AsNumber(v) || !std::isfinite(v)) return fallback;",
    "mutated": "    if (!(!In(i).AsNumber(v) || !std::isfinite(v))) return fallback;",
-   "mutant_id": 4,
+   "mutant_id": 7,
    "path": "schemata",
    "killed_by": "extra::FamGrasshopperFlowM0015",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-GH-MATHS-0015 Integer Division: Integer Division of 15 integer pairs (truncation toward zero, remainder takes the sign of A): no error is flagged (Division by zero)",
-   "test_seconds": 0.03,
-   "seconds": 0.03,
+   "test_seconds": 0.04,
+   "seconds": 0.04,
    "confirmed_alone": true
   },
   {
@@ -796,14 +796,14 @@
    "desc": "|| -> &&",
    "original": "    if (!In(i).AsNumber(v) || !std::isfinite(v)) return fallback;",
    "mutated": "    if (!In(i).AsNumber(v) && !std::isfinite(v)) return fallback;",
-   "mutant_id": 12,
+   "mutant_id": 11,
    "path": "schemata",
    "killed_by": "extra::FamGrasshopperFlowM0015",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-GH-MATHS-0015 Integer Division: Integer Division with B wired to nothing counts B as 0 and is refused: the input is refused with an error",
-   "test_seconds": 0.03,
-   "seconds": 0.03,
+   "test_seconds": 0.04,
+   "seconds": 0.04,
    "confirmed_alone": true
   },
   {
@@ -819,8 +819,8 @@
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.68,
-   "seconds": 0.68
+   "test_seconds": 0.6,
+   "seconds": 0.6
   },
   {
    "file": "dino8-app/src/flow/FlowGraph.h",
@@ -836,8 +836,8 @@
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-GH-MATHS-0015 Integer Division: Integer Division of 15 integer pairs (truncation toward zero, remainder takes the sign of A): no error is flagged (Division by zero)",
-   "test_seconds": 0.03,
-   "seconds": 0.03,
+   "test_seconds": 0.06,
+   "seconds": 0.06,
    "confirmed_alone": true
   },
   {
@@ -854,8 +854,8 @@
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-GH-MATHS-0015 Integer Division: Integer Division of 15 integer pairs (truncation toward zero, remainder takes the sign of A): no error is flagged (Division by zero)",
-   "test_seconds": 0.03,
-   "seconds": 0.03,
+   "test_seconds": 0.05,
+   "seconds": 0.05,
    "confirmed_alone": true
   },
   {
@@ -866,13 +866,13 @@
    "desc": "delete statement",
    "original": "    v = std::clamp(v, static_cast<double>(std::numeric_limits<int>::min()), static_cast<double>(std::numeric_limits<int>::max()));",
    "mutated": "    ;",
-   "mutant_id": 9,
+   "mutant_id": 8,
    "path": "schemata",
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.5,
-   "seconds": 0.5
+   "test_seconds": 0.61,
+   "seconds": 0.61
   },
   {
    "file": "dino8-app/src/flow/FlowGraph.h",
@@ -882,14 +882,14 @@
    "desc": "return <expr> -> return {}",
    "original": "    return static_cast<int>(std::llround(v));",
    "mutated": "    return {};",
-   "mutant_id": 7,
+   "mutant_id": 2,
    "path": "schemata",
    "killed_by": "extra::FamGrasshopperFlowM0015",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-GH-MATHS-0015 Integer Division: Integer Division of 15 integer pairs (truncation toward zero, remainder takes the sign of A): no error is flagged (Division by zero)",
-   "test_seconds": 0.03,
-   "seconds": 0.03,
+   "test_seconds": 0.05,
+   "seconds": 0.05,
    "confirmed_alone": true
   },
   {
@@ -900,34 +900,35 @@
    "desc": "false -> true",
    "original": "  bool Bool(int i, bool fallback = false) const { bool v; return In(i).AsBool(v) ? v : fallback; }",
    "mutated": "  bool Bool(int i, bool fallback = true) const { bool v; return In(i).AsBool(v) ? v : fallback; }",
-   "mutant_id": 1,
+   "mutant_id": 4,
    "path": "fallback",
    "fallback_reason": "static scope",
-   "build_seconds": 35.86,
+   "build_seconds": 29.88,
    "killed_by": "extra::FamGrasshopperFlowM0028",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-GH-MATHS-0028 Gate And: Gate And with A wired to nothing and B true: A counts as false: output 0 item 0 is True, expected kind b value 0",
-   "test_seconds": 0.07,
-   "seconds": 35.94
+   "test_seconds": 0.09,
+   "seconds": 29.98
   },
   {
    "file": "dino8-app/src/flow/FlowGraph.h",
    "line": 79,
    "function": "dino8::flow::EvalContext::Vec(int, ON_3dVector) const",
    "operator": "literal-int",
-   "desc": "1 -> 2",
+   "desc": "0 -> 1",
    "original": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 0, 1)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
-   "mutated": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 0, 2)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
-   "mutant_id": 2,
+   "mutated": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(1, 0, 1)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
+   "mutant_id": 1,
    "path": "fallback",
    "fallback_reason": "static scope",
-   "build_seconds": 27.55,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.47,
-   "seconds": 28.03
+   "build_seconds": 30.32,
+   "killed_by": "extra::FamGrasshopperFlowV0005",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-VECTOR-0005 Amplitude: a Vector wired to nothing counts as (0, 0, 1): output 0 item 0 is {1.414, 0, 1.414}, expected kind v value 0",
+   "test_seconds": 0.59,
+   "seconds": 30.93
   },
   {
    "file": "dino8-app/src/flow/FlowGraph.h",
@@ -940,32 +941,13 @@
    "mutant_id": 10,
    "path": "fallback",
    "fallback_reason": "static scope",
-   "build_seconds": 29.46,
+   "build_seconds": 28.02,
    "killed_by": "extra::FamGrasshopperFlowV0005",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-GH-VECTOR-0005 Amplitude: a Vector wired to nothing counts as (0, 0, 1): output 0 item 0 is {0, 0, -2}, expected kind v value 0",
-   "test_seconds": 0.45,
-   "seconds": 29.92
-  },
-  {
-   "file": "dino8-app/src/flow/FlowGraph.h",
-   "line": 79,
-   "function": "dino8::flow::EvalContext::Vec(int, ON_3dVector) const",
-   "operator": "literal-int",
-   "desc": "0 -> 1",
-   "original": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 0, 1)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
-   "mutated": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 1, 1)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
-   "mutant_id": 14,
-   "path": "fallback",
-   "fallback_reason": "static scope",
-   "build_seconds": 28.29,
-   "killed_by": "extra::FamGrasshopperFlowV0005",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-GH-VECTOR-0005 Amplitude: a Vector wired to nothing counts as (0, 0, 1): output 0 item 0 is {0, 1.414, 1.414}, expected kind v value 0",
-   "test_seconds": 0.47,
-   "seconds": 28.77
+   "test_seconds": 0.59,
+   "seconds": 28.63
   },
   {
    "file": "dino8-app/src/flow/FlowGraph.h",
@@ -975,16 +957,16 @@
    "desc": "1 -> 0",
    "original": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 0, 1)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
    "mutated": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 0, 0)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
-   "mutant_id": 16,
+   "mutant_id": 14,
    "path": "fallback",
    "fallback_reason": "static scope",
-   "build_seconds": 28.38,
+   "build_seconds": 28.15,
    "killed_by": "extra::FamGrasshopperFlowV0005",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-GH-VECTOR-0005 Amplitude: a Vector wired to nothing counts as (0, 0, 1): no error is flagged (A zero-length vector has no direction)",
-   "test_seconds": 0.52,
-   "seconds": 28.92
+   "test_seconds": 0.64,
+   "seconds": 28.8
   },
   {
    "file": "dino8-app/src/flow/FlowGraph.h",
@@ -993,17 +975,35 @@
    "operator": "literal-int",
    "desc": "0 -> 1",
    "original": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 0, 1)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
-   "mutated": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(1, 0, 1)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
-   "mutant_id": 18,
+   "mutated": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 1, 1)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
+   "mutant_id": 16,
    "path": "fallback",
    "fallback_reason": "static scope",
-   "build_seconds": 31.28,
+   "build_seconds": 28.27,
    "killed_by": "extra::FamGrasshopperFlowV0005",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-GH-VECTOR-0005 Amplitude: a Vector wired to nothing counts as (0, 0, 1): output 0 item 0 is {1.414, 0, 1.414}, expected kind v value 0",
-   "test_seconds": 0.51,
-   "seconds": 31.81
+   "first_failing_check": "FAILED: D8-GH-VECTOR-0005 Amplitude: a Vector wired to nothing counts as (0, 0, 1): output 0 item 0 is {0, 1.414, 1.414}, expected kind v value 0",
+   "test_seconds": 0.66,
+   "seconds": 28.94
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.h",
+   "line": 79,
+   "function": "dino8::flow::EvalContext::Vec(int, ON_3dVector) const",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 0, 1)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
+   "mutated": "  Vector3d Vec(int i, Vector3d fallback = Vector3d(0, 0, 2)) const { Vector3d v; return In(i).AsVector(v) ? v : fallback; }",
+   "mutant_id": 18,
+   "path": "fallback",
+   "fallback_reason": "static scope",
+   "build_seconds": 28.24,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.63,
+   "seconds": 28.88
   }
  ]
 }
