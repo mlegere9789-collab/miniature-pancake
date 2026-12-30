@@ -4,7 +4,7 @@
  "scope_note": "These credits cover 60 SketchUp census settings rows (Entity Info, Model Info, Preferences and Styles settings) whose feature the kernel has as a typed settings table; each row is rewritten into a measurable clause set (declared kind and default, accepted and refused texts, save and reload, load counting, undo and redo) and pinned by tables from an independent Python model; none claims equality with the reference application.",
  "claim_map": {
   "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
-  "note": "Claimed code: the whole typed settings table header from TrimBlanks to the end of Model (TrimBlanks, Lower, the Mk builders, RealText, BuildRegistry, Registry, FindSpec, AllDigits, Canonical for all six kinds, Model Has/Get/Number/Set/Undo/Redo/UndoDepth/RedoDepth/Save/Load/Reset), lines 34-354, every mutant the tool generates (--max-per-line 100, --max 3000, above the candidate count, nothing sampled out), at the branch tip d6928a43d, seed 3803. The Mk builder calls in BuildRegistry (defaults, bounds, words, limits, keys) are in the gate and are additionally covered by 203 hand-made mutants (own_mutants_*.json; twelve kinds of change applied to every setting line, all killed).",
+  "note": "Claimed code: the whole typed settings table header from TrimBlanks to the end of Model (TrimBlanks, Lower, the Mk builders, RealText, BuildRegistry, Registry, FindSpec, AllDigits, Canonical for all six kinds, Model Has/Get/Number/Set/Undo/Redo/UndoDepth/RedoDepth/Save/Load/Reset), lines 34-354, every mutant the tool generates (--max-per-line 100, --max 3000, above the candidate count, nothing sampled out), at the branch tip b97269825, seed 4417. The Mk builder calls in BuildRegistry (defaults, bounds, words, limits, keys) are in the gate and are additionally covered by 215 hand-made mutants (own_mutants_*.json; fifteen kinds of change: twelve applied to every setting line plus three precisions of the real text format string, all killed).",
   "tests_run": "all 60 tests of the family",
   "groups": [
    {
@@ -193,8 +193,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census38_gate/settings.json"
    ],
-   "own_mutants": 7,
-   "own_killed": 7,
+   "own_mutants": 10,
+   "own_killed": 10,
    "split_rows": [
     "D8-SKETCHUP-SPLITB-9203"
    ]
@@ -633,8 +633,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census38_gate/settings.json"
    ],
-   "own_mutants": 7,
-   "own_killed": 7,
+   "own_mutants": 10,
+   "own_killed": 10,
    "split_rows": [
     "D8-SKETCHUP-SPLITB-9214"
    ]
@@ -1845,8 +1845,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census38_gate/settings.json"
    ],
-   "own_mutants": 7,
-   "own_killed": 7,
+   "own_mutants": 10,
+   "own_killed": 10,
    "split_rows": [
     "D8-SKETCHUP-SPLITB-9244"
    ]
@@ -2013,8 +2013,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census38_gate/settings.json"
    ],
-   "own_mutants": 7,
-   "own_killed": 7,
+   "own_mutants": 10,
+   "own_killed": 10,
    "split_rows": [
     "D8-SKETCHUP-SPLITB-9248"
    ]
