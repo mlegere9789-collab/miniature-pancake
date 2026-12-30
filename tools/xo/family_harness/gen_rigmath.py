@@ -1053,6 +1053,17 @@ visual(1, RB, _pz, CH((0, 0, 0), qa([1, 2, 3], 0.9), (1, 1, 1)), "zero scale on 
 _zq = CHN[0:10] + CH((0, 0, 0), [0, 0, 0, 0]) + CHN[20:30]
 visual(1, RB, _zq, CH((0.3, 0.1, -0.4), qa([1, 2, 3], 0.8), (1.5, 0.5, 2)), "current channels of the bone itself are not used", group=2)
 visual(0, RB[0:8], REST, CH((0, 0, 0), (1.0, 0.0, 0.0, 0.0), (1e-12, 1, 1)), "scale exactly 1e-12 is not zero", group=2)
+import random
+_rng = random.Random(5)
+for _k in range(8):
+    _ax = [_rng.uniform(-1, 1) for _ in range(3)]
+    _an = _rng.uniform(0.3, 3.0)
+    _sc = [_rng.uniform(0.4, 2.5) for _ in range(3)]
+    visual(0, RB, CHN, CH((_rng.uniform(-1, 1), 0.5, -0.5), qa(_ax, _an), _sc), "random proper rotation %d" % _k, group=2)
+    _mi = _k % 3
+    _scm = list(_sc)
+    _scm[_mi] = -_scm[_mi]
+    visual(0, RB, CHN, CH((0, 0, 0), qa(_ax, _an), _scm), "random mirrored rotation %d" % _k, refuse=True)
 w0 = [x for rw in fk_world(split_rest(RB), split_pose(CHN), 0)[0] for x in rw]
 
 

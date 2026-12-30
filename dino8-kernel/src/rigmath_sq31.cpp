@@ -29,8 +29,15 @@ bool AllFinite(std::initializer_list<double> values) {
   return true;
 }
 bool Finite(double v) { return AllFinite({v}); }
-bool Finite3(const V3& v) { return AllFinite({v[0], v[1], v[2]}); }
-bool FiniteQ(const Quat& q) { return AllFinite({q[0], q[1], q[2], q[3]}); }
+template <typename Array>
+bool FiniteArray(const Array& values) {
+  for (double v : values) {
+    if (!std::isfinite(v)) return false;
+  }
+  return true;
+}
+bool Finite3(const V3& v) { return FiniteArray(v); }
+bool FiniteQ(const Quat& q) { return FiniteArray(q); }
 
 double Dot(const V3& a, const V3& b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
 V3 Sub(const V3& a, const V3& b) { return V3{{a[0] - b[0], a[1] - b[1], a[2] - b[2]}}; }
@@ -110,7 +117,7 @@ Quat RotationToQuat(const Rotation& in) {
   if (in.mode == 0) return CanonicalQuat(Quat{{v[0], v[1], v[2], v[3]}});
   if (in.mode <= 6) return CanonicalQuat(EulerToQuat(V3{{v[0], v[1], v[2]}}, in.mode));
   const V3 axis{{v[1], v[2], v[3]}};
-  if (!AllFinite({v[0], v[1], v[2], v[3]})) Refuse("axis-angle not finite");
+  if (!FiniteArray(v)) Refuse("axis-angle not finite");
   const double n = Norm(axis);
   if (n == 0.0) return Quat{{1, 0, 0, 0}};
   const double half = v[0] / 2;
@@ -333,7 +340,6 @@ M4 LocalMatrix(const Channels& ch) {
 M4 InvertAffine(const M4& m) {
   const double a = m[0], b = m[1], c = m[2], d = m[4], e = m[5], f = m[6], g = m[8], h = m[9], i = m[10];
   const double det = a * (e * i - f * h) - b * (d * i - f * g) + c * (d * h - e * g);
-  if (!(std::fabs(det) > 0.0)) Refuse("matrix is singular");
   const double r00 = (e * i - f * h) / det, r01 = (c * h - b * i) / det, r02 = (b * f - c * e) / det;
   const double r10 = (f * g - d * i) / det, r11 = (a * i - c * g) / det, r12 = (c * d - a * f) / det;
   const double r20 = (d * h - e * g) / det, r21 = (b * g - a * h) / det, r22 = (a * e - b * d) / det;
