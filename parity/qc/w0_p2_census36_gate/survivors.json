@@ -1,0 +1,461 @@
+{
+ "note": "Survivors of the mutgate2 runs at the branch tip 30599f517 (seeds 3631 lists, 3632 diesel, 3633 apiget, 3634 apiput). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or undefined behaviour (a read past the end) that was killed in a sanitizer run (AddressSanitizer plus undefined-behaviour and return checks, abort = kill; tools/xo/family_harness/asan_mutants_censusthirtysix.py). Nothing is excluded from the gated ranges.",
+ "gate_groups": {
+  "lists": {
+   "tried": 58,
+   "killed": 47,
+   "survived": 2,
+   "compile_failed": 9,
+   "kill_rate": 0.9592,
+   "seed": "3631"
+  },
+  "diesel": {
+   "tried": 288,
+   "killed": 253,
+   "survived": 21,
+   "compile_failed": 14,
+   "kill_rate": 0.9234,
+   "seed": "3632"
+  },
+  "apiget": {
+   "tried": 461,
+   "killed": 436,
+   "survived": 13,
+   "compile_failed": 12,
+   "kill_rate": 0.971,
+   "seed": "3633"
+  },
+  "apiput": {
+   "tried": 739,
+   "killed": 689,
+   "survived": 14,
+   "compile_failed": 36,
+   "kill_rate": 0.9801,
+   "seed": "3634"
+  }
+ },
+ "sanitizer_runs": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 832,
+   "original": "      if (a[0].t != Value::T::Int || a[0].i < 0) Fail(\"invalid index\");",
+   "mutated": "      if (a[0].t != Value::T::Int || a[1].i < 0) Fail(\"invalid index\");",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "status": "killed (sanitizer or library assertion abort)",
+   "abort": "ok/usr/include/c++/13/bits/stl_vector.h:1147: std::vector<_Tp, _Alloc>::const_reference std::vector<_Tp, _Alloc>::operator[](size_type) const [with _Tp = dino8::lisp::Value; _Alloc = std::allocator<dino8::lisp::Value>; const_reference = const dino8::lisp::Value&; size_type = long unsigned int]: Asse"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 382,
+   "original": "  while (b > a && std::isspace(static_cast<unsigned char>(s[b - 1]))) --b;",
+   "mutated": "  while (b >= a && std::isspace(static_cast<unsigned char>(s[b - 1]))) --b;",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "status": "killed (sanitizer or library assertion abort)",
+   "abort": "==10157==ERROR: AddressSanitizer: heap-use-after-free on address 0x50b0000bd868 at pc 0x56408b7339bd bp 0x7ffe1ebfa270 sp 0x7ffe1ebfa260"
+  }
+ ],
+ "survivors": [
+  {
+   "gate": "lists",
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 116,
+   "desc": "< -> <=",
+   "label": "equivalent",
+   "reason": "every caller passes lo <= hi, so the branch is reached only when the count is below lo or above hi; a count equal to lo cannot reach it and the two spellings choose the same word"
+  },
+  {
+   "gate": "lists",
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1906,
+   "desc": "return <expr> -> return {}",
+   "label": "equivalent",
+   "reason": "Nil() is defined as Value{}, so return {} returns the same value"
+  },
+  {
+   "gate": "diesel",
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 381,
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "label": "equivalent",
+   "reason": "the loop only skips blanks; a text of blanks gives the empty text whichever blank the scan stops on, and the read at the end of a std::string is the terminating character, which is no blank"
+  },
+  {
+   "gate": "diesel",
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 381,
+   "desc": "< -> <=",
+   "label": "equivalent",
+   "reason": "the loop only skips blanks; a text of blanks gives the empty text whichever blank the scan stops on, and the read at the end of a std::string is the terminating character, which is no blank"
+  },
+  {
+   "gate": "diesel",
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 382,
+   "desc": "> -> >=",
+   "label": "killed under sanitizers",
+   "reason": "read past the end (undefined behaviour); see sanitizer_runs"
+  },
+  {
+   "gate": "diesel",
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 413,
+   "desc": "< -> <=",
+   "label": "equivalent",
+   "reason": "a read at index size() of a std::string is the terminating character (not an opening bracket), and i + 0 < size is always true inside the loop"
+  },
+  {
+   "gate": "diesel",
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 413,
+   "desc": "1 -> 0",
+   "label": "equivalent",
+   "reason": "a read at index size() of a std::string is the terminating character (not an opening bracket), and i + 0 < size is always true inside the loop"
+  },
+  {
+   "gate": "diesel",
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 414,
+   "desc": "0 -> 1",
+   "label": "equivalent",
+   "reason": "end is set to 0 again by ParseCall before it is read on the failure path, and set on success"
+  },
+  {
+   "gate": "diesel",
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 432,
+   "desc": "< -> <=",
+   "label": "equivalent",
+   "reason": "the extra pass reads the terminating character, appends it to a text that is discarded, and ends the loop on the failure path"
+  },
+  {
+   "gate": "diesel",
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 436,
+   "desc": "1 -> 0",
+   "label": "equivalent",
+   "reason": "the branch for a dollar followed by a bracket does exactly what the generic bracket line 437 plus the final append do for the same two characters; every guard mutant only disables that duplicate branch or reads at most the terminating character"
+  },
+  {
+   "gate": "diesel",
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 436,
+   "desc": "1 -> 2",
+   "label": "equivalent",
+   "reason": "the branch for a dollar followed by a bracket does exactly what the generic bracket line 437 plus the final append do for the same two characters; every guard mutant only disables that duplicate branch or reads at most the terminating character"
+  },
+  {
+   "gate": "diesel",
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 436,
+   "desc": "+ -> -",
+   "label": "equivalent",
+   "reason": "the branch for a dollar followed by a bracket does exactly what the generic bracket line 437 plus the final append do for the same two characters; every guard mutant only disables that duplicate branch or reads at most the terminating character"
+  },
+  {
+   "gate": "diesel",
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 436,
+   "desc": "< -> <=",
+   "label": "equivalent",
+   "reason": "the branch for a dollar followed by a bracket does exactly what the generic bracket line 437 plus the final append do for the same two characters; every guard mutant only disables that duplicate branch or reads at most the terminating character"
+  },
+  {
+   "gate": "diesel",
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 436,
+   "desc": "< -> >",
+   "label": "equivalent",
+   "reason": "the branch for a dollar followed by a bracket does exactly what the generic bracket line 437 plus the final append do for the same two characters; every guard mutant only disables that duplicate branch or reads at most the terminating character"
+  },
+  {
+   "gate": "diesel",
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 436,
+   "desc": "1 -> 0",
+   "label": "equivalent",
+   "reason": "the branch for a dollar followed by a bracket does exactly what the generic bracket line 437 plus the final append do for the same two characters; every guard mutant only disables that duplicate branch or reads at most the terminating character"
+  },
+  {
+   "gate": "diesel",
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 436,
+   "desc": "insert unary minus before 1",
+   "label": "equivalent",
+   "reason": "the branch for a dollar followed by a bracket does exactly what the generic bracket line 437 plus the final append do for the same two characters; every guard mutant only disables that duplicate branch or reads at most the terminating character"
+  },
+  {
+   "gate": "diesel",
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 446,
+   "desc": "delete statement",
+   "label": "equivalent",
+   "reason": "end is initialised to 0 by the caller; the statement repeats it"
+  },
+  {
+   "gate": "diesel",
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 447,
+   "desc": "return <expr> -> return {}",
+   "label": "equivalent",
+   "reason": "the returned text is ignored when end is 0: Eval appends the error text itself"
+  },
+  {
+   "gate": "diesel",
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 456,
+   "desc": "false -> true",
+   "label": "equivalent",
+   "reason": "the index guard is never reached (every caller passes k <= the argument count) and every caller calls Bad(), which sets ok to false"
+  },
+  {
+   "gate": "diesel",
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 456,
+   "desc": ">= -> >",
+   "label": "equivalent",
+   "reason": "the index guard is never reached (every caller passes k <= the argument count) and every caller calls Bad(), which sets ok to false"
+  },
+  {
+   "gate": "diesel",
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 462,
+   "desc": "|| -> &&",
+   "label": "equivalent",
+   "reason": "a call with an empty name never reaches Bad() (it is Unknown); the same clause in Unknown() is killed by the nameless-call case of the marked group"
+  },
+  {
+   "gate": "diesel",
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 501,
+   "desc": "0 -> 1",
+   "label": "equivalent",
+   "reason": "d is written by Num before any read"
+  },
+  {
+   "gate": "diesel",
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 520,
+   "desc": "0 -> 1",
+   "label": "equivalent",
+   "reason": "d is written by Num before any read"
+  },
+  {
+   "gate": "apiget",
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 579,
+   "desc": "0 -> 1",
+   "label": "equivalent",
+   "reason": "the id of the application, document and model-space objects is never read and objects of one kind always carry the same id"
+  },
+  {
+   "gate": "apiget",
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 583,
+   "desc": "0 -> 1",
+   "label": "equivalent",
+   "reason": "elements 0 and 1 are overwritten for every point of two or three numbers"
+  },
+  {
+   "gate": "apiget",
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 583,
+   "desc": "0 -> 1",
+   "label": "equivalent",
+   "reason": "elements 0 and 1 are overwritten for every point of two or three numbers"
+  },
+  {
+   "gate": "apiget",
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 590,
+   "desc": "return <expr> -> return {}",
+   "label": "equivalent",
+   "reason": "return {} of a pointer is nullptr"
+  },
+  {
+   "gate": "apiget",
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 592,
+   "desc": "0 -> 1",
+   "label": "outside the claim",
+   "reason": "default for an absent point group (an object made through the Add methods always has them); no row claims it"
+  },
+  {
+   "gate": "apiget",
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 592,
+   "desc": "0 -> 1",
+   "label": "outside the claim",
+   "reason": "default for an absent point group (an object made through the Add methods always has them); no row claims it"
+  },
+  {
+   "gate": "apiget",
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 592,
+   "desc": "0 -> 1",
+   "label": "outside the claim",
+   "reason": "default for an absent point group (an object made through the Add methods always has them); no row claims it"
+  },
+  {
+   "gate": "apiget",
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 597,
+   "desc": "&& -> ||",
+   "label": "outside the claim",
+   "reason": "the extra Point-kind groups this would add do not occur in the objects the claim creates (every code-10 group is a point)"
+  },
+  {
+   "gate": "apiget",
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 706,
+   "desc": "1 -> 2",
+   "label": "equivalent",
+   "reason": "a polyline always has at least three vertices (creation and replacing refuse fewer), so the vertex-count guard is true either way"
+  },
+  {
+   "gate": "apiget",
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 706,
+   "desc": "1 -> 0",
+   "label": "equivalent",
+   "reason": "a polyline always has at least three vertices (creation and replacing refuse fewer), so the vertex-count guard is true either way"
+  },
+  {
+   "gate": "apiget",
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 706,
+   "desc": "> -> >=",
+   "label": "equivalent",
+   "reason": "a polyline always has at least three vertices (creation and replacing refuse fewer), so the vertex-count guard is true either way"
+  },
+  {
+   "gate": "apiget",
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 711,
+   "desc": "+= -> -=",
+   "label": "equivalent",
+   "reason": "the sum is used through its absolute value, so the sign of every term can be flipped together"
+  },
+  {
+   "gate": "apiget",
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 727,
+   "desc": "0 -> 1",
+   "label": "outside the claim",
+   "reason": "default degree 0 of a spline without a degree group; no row claims it"
+  },
+  {
+   "gate": "apiput",
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 781,
+   "desc": "6 -> 5",
+   "label": "equivalent",
+   "reason": "an odd count is refused by the parity test, so 6 and 5 refuse the same even counts"
+  },
+  {
+   "gate": "apiput",
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 782,
+   "desc": "0 -> 1",
+   "label": "equivalent",
+   "reason": "the old polyline always has vertices, so z is overwritten"
+  },
+  {
+   "gate": "apiput",
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 788,
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "label": "equivalent",
+   "reason": "the count is even and k steps by 2, so k < n and k + 1 < n agree"
+  },
+  {
+   "gate": "apiput",
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 799,
+   "desc": "return <expr> -> return {}",
+   "label": "equivalent",
+   "reason": "Nil() is defined as Value{}"
+  },
+  {
+   "gate": "apiput",
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 832,
+   "desc": "0 -> 1",
+   "label": "killed under sanitizers",
+   "reason": "read past the end (undefined behaviour); see sanitizer_runs"
+  },
+  {
+   "gate": "apiput",
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 850,
+   "desc": "6 -> 5",
+   "label": "equivalent",
+   "reason": "an odd count is refused by the parity test, so 6 and 5 refuse the same even counts"
+  },
+  {
+   "gate": "apiput",
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 852,
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "label": "equivalent",
+   "reason": "the count is even and k steps by 2, so k < n and k + 1 < n agree"
+  },
+  {
+   "gate": "apiput",
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 869,
+   "desc": "return <expr> -> return {}",
+   "label": "equivalent",
+   "reason": "Nil() is defined as Value{}"
+  },
+  {
+   "gate": "apiput",
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 899,
+   "desc": "return <expr> -> return {}",
+   "label": "equivalent",
+   "reason": "Nil() is defined as Value{}"
+  },
+  {
+   "gate": "apiput",
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 907,
+   "desc": "0 -> 1",
+   "label": "equivalent",
+   "reason": "rfind(prefix, 1) == 0 holds exactly when the prefix occurs at 0 (two occurrences at 0 and 1 cannot overlap)"
+  },
+  {
+   "gate": "apiput",
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 908,
+   "desc": "< -> <=",
+   "label": "equivalent",
+   "reason": "rfind(prefix, 1) == 0 holds exactly when the prefix occurs at 0; the count tests there choose the same word for every count other than 2"
+  },
+  {
+   "gate": "apiput",
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 908,
+   "desc": "0 -> 1",
+   "label": "equivalent",
+   "reason": "rfind(prefix, 1) == 0 holds exactly when the prefix occurs at 0; the count tests there choose the same word for every count other than 2"
+  },
+  {
+   "gate": "apiput",
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 908,
+   "desc": "2 -> 3",
+   "label": "equivalent",
+   "reason": "rfind(prefix, 1) == 0 holds exactly when the prefix occurs at 0; the count tests there choose the same word for every count other than 2"
+  },
+  {
+   "gate": "apiput",
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4377,
+   "desc": "0 -> 1",
+   "label": "equivalent",
+   "reason": "rfind(\"vla-\", 1) == 0 holds exactly when the prefix occurs at 0"
+  }
+ ]
+}

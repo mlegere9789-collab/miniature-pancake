@@ -60,7 +60,7 @@ def row_gates(rid):
 
 
 manifest = {"batch_id": a.batch_id, "branch": a.branch,
-            "scope_note": "These credits cover 58 AutoCAD census rows (30 command aliases and 28 system variables) whose feature the kernel has as a small headless table; each row is rewritten into a measurable clause set and pinned by tables from independent Python models (the alias file layout, a typed spec of each variable); none claims equality with the reference application.",
+            "scope_note": "These credits cover 24 AutoCAD census rows (6 AutoLISP-style list and number functions, 6 DIESEL string functions, 12 automation object kinds of the vla- layer); each row is rewritten into a measurable clause set and pinned by script tables from a Python generator (car/cdr algebra, closed-form geometry, plain definitions of the string functions); none claims equality with the reference application.",
             "claim_map": claims, "rows": []}
 lines = []
 for r in rows:

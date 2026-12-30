@@ -1,0 +1,730 @@
+{
+ "batch_id": "p2-census36",
+ "branch": "w0-p2-census36",
+ "scope_note": "These credits cover 24 AutoCAD census rows (6 AutoLISP-style list and number functions, 6 DIESEL string functions, 12 automation object kinds of the vla- layer); each row is rewritten into a measurable clause set and pinned by script tables from a Python generator (car/cdr algebra, closed-form geometry, plain definitions of the string functions); none claims equality with the reference application.",
+ "claim_map": {
+  "file": "Lisp.cpp, cad2d_expr.h",
+  "note": "Claimed code and gate scope. Each group is gated with every mutant the tool generates for the listed lines (--max-per-line 100, --max 3000, above the candidate count, nothing sampled out), at the branch tip 30599f517, one new seed per group. Hand-written data tables of the implementation are not part of the claim: the claim is functions only.",
+  "tests_run": "the tests of the rows of each group (see the groups)",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census36_gate/lists.json",
+    "file": "dino8-app/src/script/Lisp.cpp",
+    "lines": "115-121,130-133,1901-1912,2206-2206,2246-2246,2248-2251",
+    "what": "NeedArgs, NeedNum, NeedList, Cxr (the car/cdr path walker), and the registrations of plusp, cddr, cadddr, caar, cdar and cadar",
+    "excluded": "line 2247 (caddr) and 2207 (minusp) are not claimed",
+    "rows": [
+     "D8-AUTOCAD-CENSUS-0644",
+     "D8-AUTOCAD-CENSUS-0645",
+     "D8-AUTOCAD-CENSUS-0646",
+     "D8-AUTOCAD-CENSUS-0647",
+     "D8-AUTOCAD-CENSUS-0648",
+     "D8-AUTOCAD-CENSUS-0643"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census36_gate/diesel.json",
+    "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+    "lines": "379-397,410-448,450-481,499-511,519-533",
+    "what": "the DIESEL helpers Trim, ToNum, NumText, Ev::Eval (from the first statement after the depth guard), ParseCall, Unquote, Arg, Num, Bad, Unknown, Apply, the head of ApplyBody and the branches and/or/xor, eq, eval, fix, getvar, strlen, upper/lower",
+    "excluded": "line 409 (the nesting-depth guard) and the other ApplyBody branches (+ - * /, comparisons, if, substr) are not claimed",
+    "rows": [
+     "D8-AUTOCAD-CENSUS-0684",
+     "D8-AUTOCAD-CENSUS-0685",
+     "D8-AUTOCAD-CENSUS-0691",
+     "D8-AUTOCAD-CENSUS-0689",
+     "D8-AUTOCAD-CENSUS-0690",
+     "D8-AUTOCAD-CENSUS-0683"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census36_gate/apiget.json",
+    "file": "dino8-app/src/script/Lisp.cpp",
+    "lines": "62-65,579-600,607-612,640-666,668-731",
+    "what": "Lower, MakeVla, Pt3Value, NeedP3, GroupOf, GroupPt, GroupReal, GroupStr, GroupPts, LoadEnt, ReadOnly, NoProp, Canon and VlaGetProperty",
+    "excluded": "NeedEntId (601-606, used by the curve functions), the class-name tables AcDbName and IAcadName (613-639) and the ObjectName line 667 are not claimed (messages are checked by the words no property and the property name only)",
+    "rows": [
+     "D8-AUTOCAD-CENSUS-0692",
+     "D8-AUTOCAD-CENSUS-0694",
+     "D8-AUTOCAD-CENSUS-0695",
+     "D8-AUTOCAD-CENSUS-0788",
+     "D8-AUTOCAD-CENSUS-0771",
+     "D8-AUTOCAD-CENSUS-0767",
+     "D8-AUTOCAD-CENSUS-0798",
+     "D8-AUTOCAD-CENSUS-0789",
+     "D8-AUTOCAD-CENSUS-0781",
+     "D8-AUTOCAD-CENSUS-0806",
+     "D8-AUTOCAD-CENSUS-0752",
+     "D8-AUTOCAD-CENSUS-0753"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census36_gate/apiput.json",
+    "file": "dino8-app/src/script/Lisp.cpp (and the vla- call routing at 4239 and 4377)",
+    "lines": "735-910,2843-2871,4239-4239,4377-4377",
+    "what": "SetGroup, G* group builders, ApplyMod, VlaPutProperty, TransformEnt, NewestVla, MakeInSpace, VlaInvoke, VlaDispatch, the registrations of vlax-get-acad-object, vlax-ename->vla-object, vlax-vla-object->ename, vlax-get-property, vlax-put-property, vlax-invoke-method and vlax-invoke, and the two call-routing lines",
+    "excluded": "vlax-property-available-p and the later vlax functions (2872 on) are not claimed",
+    "rows": [
+     "D8-AUTOCAD-CENSUS-0692",
+     "D8-AUTOCAD-CENSUS-0694",
+     "D8-AUTOCAD-CENSUS-0695",
+     "D8-AUTOCAD-CENSUS-0788",
+     "D8-AUTOCAD-CENSUS-0771",
+     "D8-AUTOCAD-CENSUS-0767",
+     "D8-AUTOCAD-CENSUS-0798",
+     "D8-AUTOCAD-CENSUS-0789",
+     "D8-AUTOCAD-CENSUS-0781",
+     "D8-AUTOCAD-CENSUS-0806",
+     "D8-AUTOCAD-CENSUS-0752",
+     "D8-AUTOCAD-CENSUS-0753"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-AUTOCAD-CENSUS-0644",
+   "tests": [
+    "extra::FamCensusThirtySixCddr"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "returns the item or sublist defined by the car/cdr path for lists of 0 to 6 items with number, text and nested-list items"
+    },
+    {
+     "id": "c2",
+     "text": "gives nil when the path runs past the end of a list (and for nil itself)"
+    },
+    {
+     "id": "c3",
+     "text": "an argument that is a number, text or symbol, or whose path meets a non-list, is refused with a bad argument type message"
+    },
+    {
+     "id": "c4",
+     "text": "no argument and more than one argument are refused with a too few or too many message; a five-item list of lists still works"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census36_gate/lists.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9001"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0645",
+   "tests": [
+    "extra::FamCensusThirtySixCaar"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "returns the item or sublist defined by the car/cdr path for lists of 0 to 6 items with number, text and nested-list items"
+    },
+    {
+     "id": "c2",
+     "text": "gives nil when the path runs past the end of a list (and for nil itself)"
+    },
+    {
+     "id": "c3",
+     "text": "an argument that is a number, text or symbol, or whose path meets a non-list, is refused with a bad argument type message"
+    },
+    {
+     "id": "c4",
+     "text": "no argument and more than one argument are refused with a too few or too many message; a five-item list of lists still works"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census36_gate/lists.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9002"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0646",
+   "tests": [
+    "extra::FamCensusThirtySixCdar"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "returns the item or sublist defined by the car/cdr path for lists of 0 to 6 items with number, text and nested-list items"
+    },
+    {
+     "id": "c2",
+     "text": "gives nil when the path runs past the end of a list (and for nil itself)"
+    },
+    {
+     "id": "c3",
+     "text": "an argument that is a number, text or symbol, or whose path meets a non-list, is refused with a bad argument type message"
+    },
+    {
+     "id": "c4",
+     "text": "no argument and more than one argument are refused with a too few or too many message; a five-item list of lists still works"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census36_gate/lists.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9003"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0647",
+   "tests": [
+    "extra::FamCensusThirtySixCadar"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "returns the item or sublist defined by the car/cdr path for lists of 0 to 6 items with number, text and nested-list items"
+    },
+    {
+     "id": "c2",
+     "text": "gives nil when the path runs past the end of a list (and for nil itself)"
+    },
+    {
+     "id": "c3",
+     "text": "an argument that is a number, text or symbol, or whose path meets a non-list, is refused with a bad argument type message"
+    },
+    {
+     "id": "c4",
+     "text": "no argument and more than one argument are refused with a too few or too many message; a five-item list of lists still works"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census36_gate/lists.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9004"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0648",
+   "tests": [
+    "extra::FamCensusThirtySixCadddr"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "returns the item or sublist defined by the car/cdr path for lists of 0 to 6 items with number, text and nested-list items"
+    },
+    {
+     "id": "c2",
+     "text": "gives nil when the path runs past the end of a list (and for nil itself)"
+    },
+    {
+     "id": "c3",
+     "text": "an argument that is a number, text or symbol, or whose path meets a non-list, is refused with a bad argument type message"
+    },
+    {
+     "id": "c4",
+     "text": "no argument and more than one argument are refused with a too few or too many message; a five-item list of lists still works"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census36_gate/lists.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9005"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0643",
+   "tests": [
+    "extra::FamCensusThirtySixPlusp"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "T exactly for numbers above zero (integers and reals, very small values on both sides of zero), nil for 0, 0.0, -0.0 and negatives"
+    },
+    {
+     "id": "c2",
+     "text": "text, a list, nil and symbols are refused with a bad argument type message"
+    },
+    {
+     "id": "c3",
+     "text": "no argument and two arguments are refused with a too few or too many message"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census36_gate/lists.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9006"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0684",
+   "tests": [
+    "extra::FamCensusThirtySixDieselStrlen"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the length in characters of random texts, blanks included, with quoted, empty, nested and surrounding text, dollar signs and brackets that do not start a call, plain text kept, unknown functions refused"
+    },
+    {
+     "id": "c2",
+     "text": "in the marked variant of the evaluator a call with bad arguments becomes $(name,??) with the name as typed, an unknown function $(name)?? and a nameless call $?"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census36_gate/diesel.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9007"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0685",
+   "tests": [
+    "extra::FamCensusThirtySixDieselUpper"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "random mixed texts, digits, punctuation, quoted and nested forms, name case, and error forms"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census36_gate/diesel.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9008"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0691",
+   "tests": [
+    "extra::FamCensusThirtySixDieselEq"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "identical and different pairs: case, length, blanks, number spelling (1 and 1.0), empty texts, quoted, nested and error forms"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census36_gate/diesel.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9009"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0689",
+   "tests": [
+    "extra::FamCensusThirtySixDieselXor"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "random 2 to 9 argument calls for xor, and, or against the Python bit operators, reals cut towards zero, negative numbers, and the argument-count and non-number refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census36_gate/diesel.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9010"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0690",
+   "tests": [
+    "extra::FamCensusThirtySixDieselFix"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "random reals between -1000 and 1000, fixed edge values, quoted and nested forms and refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census36_gate/diesel.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9011"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0683",
+   "tests": [
+    "extra::FamCensusThirtySixDieselEval"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "second evaluation of a variable that holds an expression, plain text, quoted expression, surrounding text, name case and refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census36_gate/diesel.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9012"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0692",
+   "tests": [
+    "extra::FamCensusThirtySixApiApplication"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the object exists, has the name and the active document"
+    },
+    {
+     "id": "c2",
+     "text": "unknown properties, writes, methods and wrong argument counts are refused with a message"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census36_gate/apiget.json",
+    "parity/qc/w0_p2_census36_gate/apiput.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9013"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0694",
+   "tests": [
+    "extra::FamCensusThirtySixApiDocument"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the document gives its model space and application"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census36_gate/apiget.json",
+    "parity/qc/w0_p2_census36_gate/apiput.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9014"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0695",
+   "tests": [
+    "extra::FamCensusThirtySixApiModelSpace"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "Count and Item after 9 mixed additions"
+    },
+    {
+     "id": "c2",
+     "text": "invalid indexes and read-only properties are refused with a message"
+    },
+    {
+     "id": "c3",
+     "text": "deleting objects lowers the count and shifts the items"
+    },
+    {
+     "id": "c4",
+     "text": "wrong argument counts of the Add methods and unknown methods are refused; every Add method works"
+    },
+    {
+     "id": "c5",
+     "text": "with no drawing host Count is 0, Item is refused and the Add methods say the entity access is not available"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census36_gate/apiget.json",
+    "parity/qc/w0_p2_census36_gate/apiput.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9015"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0788",
+   "tests": [
+    "extra::FamCensusThirtySixApiLine"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "geometry of 19 lines (all quadrants, axes, zero length)"
+    },
+    {
+     "id": "c2",
+     "text": "writing the end points updates length, angle and delta"
+    },
+    {
+     "id": "c3",
+     "text": "read-only properties, bad points and unknown members are refused and change nothing"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census36_gate/apiget.json",
+    "parity/qc/w0_p2_census36_gate/apiput.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9016"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0771",
+   "tests": [
+    "extra::FamCensusThirtySixApiCircle"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "values of 15 circles"
+    },
+    {
+     "id": "c2",
+     "text": "writing radius, diameter and centre updates the derived values"
+    },
+    {
+     "id": "c3",
+     "text": "read-only, wrong-type and unknown members are refused and change nothing"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census36_gate/apiget.json",
+    "parity/qc/w0_p2_census36_gate/apiput.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9017"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0767",
+   "tests": [
+    "extra::FamCensusThirtySixApiArc"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "values of 14 arcs"
+    },
+    {
+     "id": "c2",
+     "text": "writing angles, radius, diameter and centre updates the derived values"
+    },
+    {
+     "id": "c3",
+     "text": "read-only, wrong-type and unknown members are refused and change nothing"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census36_gate/apiget.json",
+    "parity/qc/w0_p2_census36_gate/apiput.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9018"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0798",
+   "tests": [
+    "extra::FamCensusThirtySixApiPoint"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "coordinates of 12 points, written and read back"
+    },
+    {
+     "id": "c2",
+     "text": "bad points and unknown members are refused and change nothing"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census36_gate/apiget.json",
+    "parity/qc/w0_p2_census36_gate/apiput.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9019"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0789",
+   "tests": [
+    "extra::FamCensusThirtySixApiLwPolyline"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "geometry of 12 polygons, open and closed"
+    },
+    {
+     "id": "c2",
+     "text": "replacing coordinates and the closed flag"
+    },
+    {
+     "id": "c3",
+     "text": "bad lists and read-only members are refused and change nothing"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census36_gate/apiget.json",
+    "parity/qc/w0_p2_census36_gate/apiput.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9020"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0781",
+   "tests": [
+    "extra::FamCensusThirtySixApiEllipse"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "values of 11 ellipses"
+    },
+    {
+     "id": "c2",
+     "text": "layer and colour writes work, geometry writes and unknown members are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census36_gate/apiget.json",
+    "parity/qc/w0_p2_census36_gate/apiput.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9021"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0806",
+   "tests": [
+    "extra::FamCensusThirtySixApiSpline"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "degree, count and control points of three splines"
+    },
+    {
+     "id": "c2",
+     "text": "layer write works, geometry writes and unknown members are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census36_gate/apiget.json",
+    "parity/qc/w0_p2_census36_gate/apiput.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9022"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0752",
+   "tests": [
+    "extra::FamCensusThirtySixApiObject"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "ids, handles and round trips of 6 objects of different kinds"
+    },
+    {
+     "id": "c2",
+     "text": "deleted objects refuse every further use"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census36_gate/apiget.json",
+    "parity/qc/w0_p2_census36_gate/apiput.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9023"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0753",
+   "tests": [
+    "extra::FamCensusThirtySixApiEntity"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "layer and colour of 6 object kinds: default colour, write, read back, wrong types refused"
+    },
+    {
+     "id": "c2",
+     "text": "copy gives an independent object with the same data"
+    },
+    {
+     "id": "c3",
+     "text": "move, rotate and scale of lines, circles, arcs, points and polylines against closed-form coordinates"
+    },
+    {
+     "id": "c4",
+     "text": "unsupported objects, bad factors, bad points and argument counts are refused and change nothing"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census36_gate/apiget.json",
+    "parity/qc/w0_p2_census36_gate/apiput.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-9024"
+   ]
+  }
+ ]
+}
