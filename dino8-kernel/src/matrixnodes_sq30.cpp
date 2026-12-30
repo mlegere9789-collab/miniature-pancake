@@ -156,23 +156,25 @@ Quat RotationToQuaternion(const std::array<double, 9>& r) {
     if (std::fabs(d) > kRotationSlack) throw std::invalid_argument("matrix is not a rotation");
   const double det = r[0] * (r[4] * r[8] - r[5] * r[7]) - r[1] * (r[3] * r[8] - r[5] * r[6]) + r[2] * (r[3] * r[7] - r[4] * r[6]);
   if (det < 0.0) throw std::invalid_argument("matrix is a reflection");
+  const double rxx = r[0], ryy = r[4], rzz = r[8];
+  const double trace = rxx + ryy + rzz;
   Quat q;
-  const double trace = r[0] + r[4] + r[8];
-  if (trace >= r[0] && trace >= r[4] && trace >= r[8]) {
+  if (trace >= rxx && trace >= ryy && trace >= rzz) {
     const double s = 2.0 * std::sqrt(1.0 + trace);
     q = {0.25 * s, (r[7] - r[5]) / s, (r[2] - r[6]) / s, (r[3] - r[1]) / s};
-  } else if (r[0] >= r[4] && r[0] >= r[8]) {
-    const double s = 2.0 * std::sqrt(1.0 + r[0] - r[4] - r[8]);
+  } else if (rxx >= ryy && rxx >= rzz) {
+    const double s = 2.0 * std::sqrt(1.0 + rxx - ryy - rzz);
     q = {(r[7] - r[5]) / s, 0.25 * s, (r[1] + r[3]) / s, (r[2] + r[6]) / s};
-  } else if (r[4] >= r[8]) {
-    const double s = 2.0 * std::sqrt(1.0 + r[4] - r[0] - r[8]);
+  } else if (ryy >= rzz) {
+    const double s = 2.0 * std::sqrt(1.0 + ryy - rxx - rzz);
     q = {(r[2] - r[6]) / s, (r[1] + r[3]) / s, 0.25 * s, (r[5] + r[7]) / s};
   } else {
-    const double s = 2.0 * std::sqrt(1.0 + r[8] - r[0] - r[4]);
+    const double s = 2.0 * std::sqrt(1.0 + rzz - rxx - ryy);
     q = {(r[3] - r[1]) / s, (r[2] + r[6]) / s, (r[5] + r[7]) / s, 0.25 * s};
   }
-  // w is never negative; when it is exactly 0 the first non-zero axis component is made positive
-  const bool flip = q.w < 0.0 || (q.w == 0.0 && (q.x < 0.0 || (q.x == 0.0 && (q.y < 0.0 || (q.y == 0.0 && q.z < 0.0)))));
+  // w is never negative; when it is exactly 0 the first non-zero axis component is made positive (for w = x = 0 the z-branch alone can have been
+  // taken, which gives y or z positive, so no test of y and z beyond x == 0 is needed)
+  const bool flip = q.w < 0.0 || (q.w == 0.0 && (q.x < 0.0 || (q.x == 0.0 && q.y < 0.0)));
   if (flip) q = {-q.w, -q.x, -q.y, -q.z};
   return q;
 }

@@ -13,6 +13,7 @@ tools/xo/family_harness/matrixnodes_rows.json. Python 3.9, standard library only
 import json
 import math
 import os
+import re
 from fractions import Fraction
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -514,6 +515,36 @@ def gen_m0406():
         case(r, "a pseudo-random rotation with a row or a column negated %d (determinant -1) is refused" % k, 2, 0.0, refuse=True, a=Mq)
     for k in range(16):
         add("pseudo-random rotation, second series %d" % (k), (rr.r(-1, 1), rr.r(-1, 1), rr.r(-1, 1), rr.r(-1, 1)))
+    # sign witnesses: for every single-index or single-product change of the usual determinant expression of a 3x3 matrix, a pseudo-random
+    # orthonormal matrix (a rotation or a mirrored rotation) on which the changed expression has the wrong sign, so a wrong determinant formula shows
+    expr = "r[0] * (r[4] * r[8] - r[5] * r[7]) - r[1] * (r[3] * r[8] - r[5] * r[6]) + r[2] * (r[3] * r[7] - r[4] * r[6])"
+    variants = []
+    for mt in re.finditer(r"r\[(\d)\]", expr):
+        for dd in (-1, 1):
+            v = int(mt.group(1)) + dd
+            if 0 <= v <= 8:
+                variants.append(expr[:mt.start(1)] + str(v) + expr[mt.end(1):])
+    for mt in re.finditer(r"\*", expr):
+        variants.append(expr[:mt.start()] + "+" + expr[mt.end():])
+    wit = Rng(40600)
+    seen = set()
+    for vi, ve in enumerate(variants):
+        for _ in range(4000):
+            qw = (wit.r(-1, 1), wit.r(-1, 1), wit.r(-1, 1), wit.r(-1, 1))
+            Mw = mat9(rot_columns(qw))
+            mirrored = wit.u() < 0.5
+            if mirrored:
+                Mw[0:3] = [-x for x in Mw[0:3]]
+            r_ = Mw
+            if (eval(ve, {"r": Mw}) < 0) != mirrored:
+                key = tuple(Mw)
+                if key not in seen:
+                    seen.add(key)
+                    if mirrored:
+                        case(r, "determinant sign witness %d: a mirrored rotation is refused" % vi, 2, 0.0, refuse=True, a=Mw)
+                    else:
+                        case(r, "determinant sign witness %d: a rotation is accepted" % vi, 2, 1e-12, list(canon(qw)), a=Mw)
+                break
     # reflections with every entry non-zero: a dense rotation with one row negated
     Rd = mat9(rot_columns((0.1, 0.8, -0.3, 0.5)))
     for row in range(3):
