@@ -216,4 +216,26 @@ inline int CheckPushRest(const char* row, const std::vector<Case>& cases, const 
   });
 }
 
+// CalculateRoll: in = head(3) tail(3) target(3); want = the roll.
+inline int CheckCalcRoll(const char* row, const std::vector<Case>& cases, const char* clause) {
+  return Run(row, cases, clause, [](const Case& c) {
+    namespace rm = dino8::kernel::rigmath31;
+    const rm::V3 h{{c.in.at(0), c.in.at(1), c.in.at(2)}}, tl{{c.in.at(3), c.in.at(4), c.in.at(5)}}, tg{{c.in.at(6), c.in.at(7), c.in.at(8)}};
+    return std::vector<double>{rm::CalculateRoll(h, tl, tg)};
+  });
+}
+
+// BlendWithRest: in = location(3) quaternion(4) scale(3) factor; want = location(3) quaternion(4) scale(3).
+inline int CheckBlendRest(const char* row, const std::vector<Case>& cases, const char* clause) {
+  return Run(row, cases, clause, [](const Case& c) {
+    namespace rm = dino8::kernel::rigmath31;
+    rm::Channels cur;
+    cur.loc = rm::V3{{c.in.at(0), c.in.at(1), c.in.at(2)}};
+    cur.rot = rm::Quat{{c.in.at(3), c.in.at(4), c.in.at(5), c.in.at(6)}};
+    cur.scale = rm::V3{{c.in.at(7), c.in.at(8), c.in.at(9)}};
+    const rm::Channels r = rm::BlendWithRest(cur, c.in.at(10));
+    return std::vector<double>{r.loc[0], r.loc[1], r.loc[2], r.rot[0], r.rot[1], r.rot[2], r.rot[3], r.scale[0], r.scale[1], r.scale[2]};
+  });
+}
+
 }  // namespace fam_rigcensusfifteen

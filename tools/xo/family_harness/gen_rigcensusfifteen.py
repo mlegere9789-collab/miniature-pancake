@@ -652,9 +652,81 @@ def build_push_rest():
     return t
 
 
+
+# ------------------------------------------------------------------ oracle: roll of a bone pointing (nearly) straight down, non-finite coordinates
+def calc_roll(head, tail, target):
+    d = [D(tail[i]) - D(head[i]) for i in range(3)]
+    ln = dnorm(d)
+    y = [x / ln for x in d]
+    n2 = y[0] * y[0] + y[2] * y[2]
+    if y[1] < 0 and n2 < D("1e-12"):
+        R = [[-1, 0, 0], [0, -1, 0], [0, 0, 1]]
+    elif n2 == 0:
+        R = IDM
+    else:
+        s = n2.sqrt()
+        R = rod((float(y[2] / s), 0.0, float(-y[0] / s)), math.atan2(float(s), float(y[1])))
+    x1, y1, z1 = [R[i][0] for i in range(3)], [R[i][1] for i in range(3)], [R[i][2] for i in range(3)]
+    tg = [D(v) for v in target]
+    al = sum(tg[i] * D(y1[i]) for i in range(3))
+    tp = [tg[i] - al * D(y1[i]) for i in range(3)]
+    return [math.atan2(float(sum(tp[i] * D(x1[i]) for i in range(3))), float(sum(tp[i] * D(z1[i]) for i in range(3))))]
+
+
+def build_calcroll_extra():
+    t = T("calcroll_extra")
+
+    def case(label, clause, head, tail, target, tol=TOL):
+        t.add(label, clause, list(head) + list(tail) + list(target), calc_roll(head, tail, target), False, tol)
+
+    O = (0.0, 0.0, 0.0)
+    case("straight down, target along x", "c4", O, (0.0, -2.0, 0.0), (1.0, 0.0, 0.0))
+    case("straight down, target along z", "c4", O, (0.0, -2.0, 0.0), (0.0, 0.0, 1.0))
+    case("straight down, target between x and z", "c4", O, (0.0, -2.0, 0.0), (1.0, 0.0, 1.0))
+    case("straight down, target with a part along the bone", "c4", O, (0.0, -2.0, 0.0), (0.0, 3.0, -2.0))
+    case("straight down from an offset head", "c4", (1.0, 2.0, 3.0), (1.0, -1.0, 3.0), (0.5, 7.0, -1.5))
+    case("nearly straight down above the threshold (squared x and z parts 1e-10)", "c4", O, (1e-5, -1.0, 0.0), (0.0, 0.0, 1.0), 1e-9)
+    case("nearly straight down above the threshold, oblique target", "c4", O, (1e-5, -1.0, 0.0), (1.0, 0.0, 0.5), 1e-9)
+    case("nearly straight down just above the threshold (4e-12)", "c4", O, (2e-6, -1.0, 0.0), (0.0, 0.0, 1.0), 1e-9)
+    case("nearly straight down just below the threshold (2.5e-13)", "c4", O, (5e-7, -1.0, 0.0), (0.0, 0.0, 1.0), 1e-9)
+    case("along the positive y axis", "c4", O, (0.0, 3.0, 0.0), (1.0, 0.0, 1.0))
+    for nm, h, tl, tg in (("head x", (NAN, 0.0, 0.0), (0.0, 1.0, 0.0), (1.0, 0.0, 0.0)), ("head y", (0.0, NAN, 0.0), (0.0, 1.0, 0.0), (1.0, 0.0, 0.0)),
+                          ("head z", (0.0, 0.0, INF), (0.0, 1.0, 0.0), (1.0, 0.0, 0.0)), ("tail x", O, (NAN, 1.0, 0.0), (1.0, 0.0, 0.0)),
+                          ("tail y", O, (0.0, INF, 0.0), (1.0, 0.0, 0.0)), ("tail z", O, (0.0, 1.0, NAN), (1.0, 0.0, 0.0)),
+                          ("target x", O, (0.0, 1.0, 0.0), (NAN, 0.0, 1.0)), ("target z", O, (0.0, 1.0, 0.0), (1.0, 0.0, INF))):
+        t.add("%s not finite" % nm, "c4", list(h) + list(tl) + list(tg), [], True)
+    t.add("a bone shorter than 1e-9", "c4", [0, 0, 0, 5e-10, 0, 0, 0, 0, 1], [], True)
+    t.add("a target along the bone", "c4", [0, 0, 0, 0, 2, 0, 0, 3, 0], [], True)
+    return t
+
+
+def relax_rest(loc, axis, ang, scale, f):
+    n = math.sqrt(sum(a * a for a in axis))
+    ax = [a / n for a in axis]
+    half = ang / 2
+    q = [math.cos(half)] + [math.sin(half) * a for a in ax]
+    k = 1.0 - f
+    th = half * k
+    nq = [math.cos(th)] + [math.sin(th) * a for a in ax]
+    return q, [x * k for x in loc] + nq + [1.0 + (x - 1.0) * k for x in scale]
+
+
+def build_relax_extra():
+    t = T("relax_extra")
+
+    def case(label, clause, loc, axis, ang, scale, f, tol=TOL):
+        q, want = relax_rest(loc, axis, ang, scale, f)
+        t.add(label, clause, list(loc) + q + list(scale) + [f], want, False, tol)
+
+    case("a half turn relaxed halfway: the arc from the half turn to the rest pose", "c4", (2.0, 0.0, 0.0), (0, 0, 1), PI, (3.0, 1.0, 1.0), 0.5, 1e-9)
+    case("a half turn about x relaxed by a quarter", "c4", (0.0, 1.0, -2.0), (1, 0, 0), PI, (1.0, 2.0, 0.5), 0.25, 1e-9)
+    case("a quarter turn relaxed by 0.3", "c4", (1.0, 1.0, 1.0), (0, 1, 0), PI / 2, (2.0, 2.0, 2.0), 0.3)
+    return t
+
+
 TABLES = [build_ik_reach(), build_ik_pole(), build_chain_idx(), build_inherit_rot(), build_inherit_scale(), build_bb_curve(), build_bb_segments(),
           build_bb_handles(), build_bb_ease(), build_envelope(), env_scale_table("env_radii", 0), env_scale_table("env_falloff", 1), build_skin(), build_mask(),
-          build_weight(), build_push_rest()]
+          build_weight(), build_push_rest(), build_calcroll_extra(), build_relax_extra()]
 BY = {t.name: t for t in TABLES}
 
 
@@ -792,6 +864,10 @@ TITLES = {"D8-BLENDER-CENSUS-0007": "Calc Roll (bone roll from a target)", "D8-B
           "D8-BLENDER-CENSUS-2014": "Armature Bone Connected (head at the parent's tail)"}
 
 
+EXTRA = {"D8-BLENDER-CENSUS-0007": ("calcroll_extra", "CheckCalcRoll", "bones pointing straight down or within 1e-5 of it (both sides of the 1e-12 squared-length threshold) and along y give the closed-form roll, and every coordinate of head, tail and target that is not finite, a bone shorter than 1e-9 and a target along the bone are refused one at a time"),
+         "D8-BLENDER-CENSUS-0009": ("relax_extra", "CheckBlendRest", "a half turn (a quaternion with w exactly 0) is relaxed along the arc to the rest pose, without a sign flip, with the closed-form result")}
+
+
 def load_rigmath():
     return {r["id"]: r for r in json.load(open(os.path.join(ROOT, "tools", "xo", "family_harness", "rigmath_rows.json"), encoding="utf-8"))}
 
@@ -835,6 +911,9 @@ def emit():
         for cl, fn in (("c1", "CheckMain"), ("c2", "CheckEdge"), ("c3", "CheckRefused")):
             cpp.append("  // clause: %s %s" % (rid, cl))
             cpp.append("  fam_rigmath::%s(\"%s\", cases);" % (fn, rid))
+        if rid in EXTRA:
+            cpp.append("  // clause: %s c4" % rid)
+            cpp.append("  fam_rigcensusfifteen::%s(\"%s\", fam_rigcensusfifteen::k_%s, \"c4\");" % (EXTRA[rid][1], rid, EXTRA[rid][0]))
         cpp.append("}")
         cpp.append("")
     open(os.path.join(ROOT, "dino8-kernel", "tests", "extra", "fam_rigcensusfifteen_tests.cpp"), "w", encoding="utf-8").write("\n".join(cpp))
@@ -852,9 +931,10 @@ def emit():
         split += 1
     for rid, test, table, parent, op, rest in ALIASES:
         p = rm[parent]
+        extra_cl = [{"id": "c4", "text": EXTRA[rid][2]}] if rid in EXTRA else []
         stmt = "For the census item \"%s\": %s" % (TITLES[rid], p["statement"])
         out.append({"id": rid, "program": "blender", "split_id": "D8-BLENDER-SPLITB-%d" % split, "rest": rest, "op": op, "test": test, "statement": stmt,
-                    "clauses": p["clauses"], "corpus": p["corpus"].replace("expected values from tools/xo/family_harness/gen_rigmath.py", "the same tables and expected values as the rig mathematics family (tools/xo/family_harness/gen_rigmath.py), run under this row's own test"),
+                    "clauses": p["clauses"] + extra_cl, "corpus": p["corpus"].replace("expected values from tools/xo/family_harness/gen_rigmath.py", "the same tables and expected values as the rig mathematics family (tools/xo/family_harness/gen_rigmath.py), run under this row's own test") + (("; plus %d extra cases (clause c4) with expected values from tools/xo/family_harness/gen_rigcensusfifteen.py" % len(BY[EXTRA[rid][0]].cases)) if rid in EXTRA else ""),
                     "tolerance": p["tolerance"], "notes": "P2 census15 2026-12-30: this row's own registered test (tests/extra/fam_rigcensusfifteen_tests.cpp) runs the table of the kernel function %s of the rig mathematics model (tables and Python oracle of tools/xo/family_harness/gen_rigmath.py); statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-%d." % (op, split)})
         split += 1
     json.dump(out, open(os.path.join(ROOT, "tools", "xo", "family_harness", "rigcensusfifteen_rows.json"), "w", encoding="utf-8"), indent=1)

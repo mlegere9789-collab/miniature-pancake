@@ -158,6 +158,8 @@ D8_EXTRA_TEST(FamRigCensusFifteenCalcRoll) {
   fam_rigmath::CheckEdge("D8-BLENDER-CENSUS-0007", cases);
   // clause: D8-BLENDER-CENSUS-0007 c3
   fam_rigmath::CheckRefused("D8-BLENDER-CENSUS-0007", cases);
+  // clause: D8-BLENDER-CENSUS-0007 c4
+  fam_rigcensusfifteen::CheckCalcRoll("D8-BLENDER-CENSUS-0007", fam_rigcensusfifteen::k_calcroll_extra, "c4");
 }
 
 D8_EXTRA_TEST(FamRigCensusFifteenRelaxRest) {
@@ -168,6 +170,8 @@ D8_EXTRA_TEST(FamRigCensusFifteenRelaxRest) {
   fam_rigmath::CheckEdge("D8-BLENDER-CENSUS-0009", cases);
   // clause: D8-BLENDER-CENSUS-0009 c3
   fam_rigmath::CheckRefused("D8-BLENDER-CENSUS-0009", cases);
+  // clause: D8-BLENDER-CENSUS-0009 c4
+  fam_rigcensusfifteen::CheckBlendRest("D8-BLENDER-CENSUS-0009", fam_rigcensusfifteen::k_relax_extra, "c4");
 }
 
 D8_EXTRA_TEST(FamRigCensusFifteenRotationModes) {
