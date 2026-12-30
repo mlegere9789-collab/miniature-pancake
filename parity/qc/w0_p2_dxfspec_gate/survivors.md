@@ -1,4 +1,4 @@
-# Gate of the dxfspec family (seed 71 for dxf_objects.cpp at commit b79a266c, seed 73 for the dxf_doc.cpp helpers, seed 59 for the others)
+# Gate of the dxfspec family (seed 83 for dxf_objects.cpp at commit f6e1c509, seed 73 for the dxf_doc.cpp helpers, seed 59 for the others)
 
 Every candidate mutant of every executed line of each file was run (per-line cap 9, no sampling: the tried count equals the candidate count minus the mutants the
 compiler rejects). Claimed code: `dino8-kernel/src/dxf_objects.cpp` (all of it), `dino8-kernel/src/dxf_xref.cpp` (all of it). Relied-on helpers, gated with the family
