@@ -35,3 +35,10 @@ These go to research (published rendering literature, physically based rendering
 ## Needs from the owner
 Confirmation that Enscape is licensed for the Rhino host, the GPU model, a supervised session in which images are exported while we watch, and a decision on whether screen automation may be used. Per-program G0: covered by `G0_BLANKET.md`;
 the Chaos licence terms for Enscape are worth a read because this program has no public API for observation.
+
+## Phase B kit (added 2026-12-30; nothing has been run)
+`gen_scenes.py` -> `cases_enscape.jsonl` (263 analytic scenes: sky and sun, exposure ramp, camera FOV and orthographic edges, point/spot inverse square, spot cones,
+photometric files in the public text format, material sweeps, white-furnace cavity, colour bleeding, corner, shadow penumbra, Fresnel angle sweep, bloom, vignette),
+each with a closed-form expectation computed from textbook formulas. `run_enscape_here.py` builds each scene in Rhino and asks the owner (supervised) to enter the
+manual settings and export the images; `analyse_enscape.py` reads the exports outside the repository and writes statistics only (ROI mean and spread in linear light,
+run-to-run spread over N frames, sub-pixel edge crossings, peak and FWHM). Self-test: `test_analyse_enscape.py`. Start guide: `../OBSERVER_START.md`.

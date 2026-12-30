@@ -1,0 +1,15 @@
+# Statistics only: exported images, captures and photometric scratch files must never enter the repository.
+*.png
+*.jpg
+*.jpeg
+*.exr
+*.hdr
+*.tif
+*.tiff
+*.bmp
+*.ppm
+*.pfm
+*.3dm
+*.ies
+images/
+captures/

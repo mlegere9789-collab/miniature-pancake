@@ -25,10 +25,16 @@
 //     refuses a shared vertex (its documented scope) every edge is chamfered one at a time with ChamferConvexEdge, as picking
 //     the edges one after the other in the app does.
 //
+// A second corpus (parity/oracle/rhino/cases_b.jsonl, test name extra::OracleRhinoB, line prefix D8RESB) goes through the same machinery; its
+// operations live in oracle_rhino_b_ops.h. Kernel routes that do not exist yet answer ok=false / UnsupportedOperation, never a guess, and no
+// Register row is claimed by running either set.
+//
 // The test is a measurement, not an expectation: it only fails when the case file is missing or a record is lost. It runs only
 // when DINO8_TEST_FILTER names it (so the ordinary full kernel run is not slowed); D8_ORACLE_CASES overrides the case file.
 
 #include <algorithm>
+#include <array>
+#include <cctype>
 #include <cerrno>
 #include <chrono>
 #include <cmath>
@@ -485,6 +491,10 @@ void MeasureCurve(const NurbsCurve& c, const std::vector<std::string>& want, Rec
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
+// Operations of the second corpus (cases_b.jsonl); see the header for the contract.
+#include "oracle_rhino_b_ops.h"
+
+// ---------------------------------------------------------------------------------------------------------------------
 // One case -> record (throws on refusal).
 void RunCase(const J& c, Rec& rec) {
   const std::string& op = c.at("op").str();
@@ -553,7 +563,7 @@ void RunCase(const J& c, Rec& rec) {
     NurbsCurve out;
     out.raw() = n;
     MeasureCurve(out, want, rec);
-  } else {
+  } else if (!RunCaseB(op, args, want, rec)) {
     throw Refusal("UnknownOperation", "the runner has no route for " + op);
   }
 }
@@ -674,7 +684,8 @@ std::string RunIsolated(const J& c, int timeout_s, const std::string& build, boo
   return Render(id, false, error, rec, ms, build);
 }
 
-std::string FindCases() {
+// The case file of a set: set "a" is cases.jsonl, set "b" is cases_b.jsonl; D8_ORACLE_CASES overrides either.
+std::string FindCases(const char* file) {
   std::vector<std::string> cand;
   if (const char* e = std::getenv("D8_ORACLE_CASES")) cand.push_back(e);
   std::string here = __FILE__;  // <repo>/dino8-kernel/tests/extra/oracle_rhino.cpp
@@ -683,8 +694,9 @@ std::string FindCases() {
     if (p == std::string::npos) break;
     here = here.substr(0, p);
   }
-  cand.push_back(here + "/parity/oracle/rhino/cases.jsonl");
-  for (const char* rel : {"parity/oracle/rhino/cases.jsonl", "../parity/oracle/rhino/cases.jsonl", "../../parity/oracle/rhino/cases.jsonl"}) cand.push_back(rel);
+  const std::string rel = std::string("parity/oracle/rhino/") + file;
+  cand.push_back(here + "/" + rel);
+  for (const char* pre : {"", "../", "../../"}) cand.push_back(std::string(pre) + rel);
   for (const auto& p : cand) {
     std::ifstream f(p);
     if (f.good()) return p;
@@ -692,23 +704,32 @@ std::string FindCases() {
   return "";
 }
 
-}  // namespace
+// True when `filter` names the test `name` as a whole word (so "OracleRhino" does not select "OracleRhinoB").
+bool NamesTest(const char* filter, const char* name) {
+  const size_t n = std::strlen(name);
+  for (const char* p = std::strstr(filter, name); p; p = std::strstr(p + 1, name)) {
+    const char next = p[n];
+    if (!(std::isalnum(static_cast<unsigned char>(next)) || next == '_')) return true;
+  }
+  return false;
+}
 
-D8_EXTRA_TEST(OracleRhino) {
+// One sweep over a case file; `tag` is the line prefix ("D8RES" for set a, "D8RESB" for set b) that fetch_dino_results.py reads.
+void RunOracleSet(const char* test_name, const char* case_file, const char* tag) {
   const char* filter = std::getenv("DINO8_TEST_FILTER");
-  if (!filter || !std::strstr(filter, "OracleRhino")) {
-    d8test::Check(true, "oracle rhino: skipped (run it with DINO8_TEST_FILTER=OracleRhino)");
+  if (!filter || !NamesTest(filter, test_name)) {
+    d8test::Check(true, (std::string("oracle rhino: skipped (run it with DINO8_TEST_FILTER=") + test_name + ")").c_str());
     return;
   }
-  const std::string path = FindCases();
-  d8test::Check(!path.empty(), "oracle rhino: cases.jsonl found");
+  const std::string path = FindCases(case_file);
+  d8test::Check(!path.empty(), "oracle rhino: case file found");
   if (path.empty()) return;
   const std::string build = Build();
   std::ifstream in(path);
   std::string line;
   int total = 0, written = 0;
   const auto start = std::chrono::steady_clock::now();
-  std::printf("D8RES-BEGIN build=%s cases=%s\n", build.c_str(), path.c_str());
+  std::printf("%s-BEGIN build=%s cases=%s\n", tag, build.c_str(), path.c_str());
   while (std::getline(in, line)) {
     if (line.find_first_not_of(" \t\r\n") == std::string::npos) continue;
     ++total;
@@ -726,10 +747,18 @@ D8_EXTRA_TEST(OracleRhino) {
       std::printf("D8ERR line %d: %s\n", total, e.what());
       continue;
     }
-    std::printf("D8RES %s\n", rec.c_str());
+    std::printf("%s %s\n", tag, rec.c_str());
     std::fflush(stdout);
     ++written;
   }
-  std::printf("D8RES-END cases=%d records=%d\n", total, written);
+  std::printf("%s-END cases=%d records=%d\n", tag, total, written);
   d8test::Check(total > 0 && written == total, "oracle rhino: one record per case");
 }
+
+}  // namespace
+
+D8_EXTRA_TEST(OracleRhino) { RunOracleSet("OracleRhino", "cases.jsonl", "D8RES"); }
+
+// Corpus B (cases_b.jsonl): same record shape, prefix D8RESB. DINO8_TEST_FILTER=OracleRhinoB selects it; the filter is matched as a whole
+// word, so "OracleRhino" still selects only set a and "OracleRhinoB" only set b.
+D8_EXTRA_TEST(OracleRhinoB) { RunOracleSet("OracleRhinoB", "cases_b.jsonl", "D8RESB"); }
