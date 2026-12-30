@@ -74,7 +74,14 @@ inline void CheckSeries(const char* row, const char* node, const std::vector<Ser
     r.Set(2, sq6n::I(c.count));
     sq6n::BothWays(r, c.label, [&](sq6n::Rig& x, const std::string& w) {
       const std::vector<double> got = x.Numbers(0);
-      Ck(got.size() == c.want.size(), row, w.c_str(), "item count " + std::to_string(got.size()) + ", want " + std::to_string(c.want.size()));
+      Ck(static_cast<int>(got.size()) == c.want_count, row, w.c_str(), "item count " + std::to_string(got.size()) + ", want " + std::to_string(c.want_count));
+      if (c.compact) {
+        if (!got.empty() && c.want.size() == 2) {
+          Ck(Close(got.front(), c.want[0], c.tol), row, w.c_str(), "first item got " + Num(got.front()) + ", want " + Num(c.want[0]));
+          Ck(Close(got.back(), c.want[1], c.tol), row, w.c_str(), "last item got " + Num(got.back()) + ", want " + Num(c.want[1]));
+        }
+        return;
+      }
       for (size_t i = 0; i < got.size() && i < c.want.size(); ++i) Ck(Close(got[i], c.want[i], c.tol), row, w.c_str(), "item " + std::to_string(i) + " got " + Num(got[i]) + ", want " + Num(c.want[i]));
     });
   }

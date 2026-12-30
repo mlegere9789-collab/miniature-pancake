@@ -127,6 +127,8 @@ D8_EXTRA_TEST(FamCensusTenSeries) {
   fam_censusten::CheckSeries("D8-REVIT-CENSUS-1472", "Series", fam_censusten::k_series, "c4");
   // clause: D8-REVIT-CENSUS-1472 c5
   fam_censusten::CheckSeries("D8-REVIT-CENSUS-1472", "Series", fam_censusten::k_series, "c5");
+  // clause: D8-REVIT-CENSUS-1472 c6
+  fam_censusten::CheckSeries("D8-REVIT-CENSUS-1472", "Series", fam_censusten::k_series, "c6");
 }
 
 D8_EXTRA_TEST(FamCensusTenMassAddition) {

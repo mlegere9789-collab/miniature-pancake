@@ -141,7 +141,10 @@ def build_series():
     for lab, c, a, s, n in [("five from zero", "c1", 0.0, 1.0, 5), ("negative step", "c1", 10.0, -2.5, 4), ("zero step", "c2", 3.0, 0.0, 3), ("one item", "c2", 2.0, 4.0, 1), ("start and step both fractions", "c3", -1.5, 0.25, 6),
                             ("count zero", "c4", 5.0, 1.0, 0), ("count negative", "c4", 5.0, 1.0, -3), ("tenth steps without drift", "c5", 0.0, 0.1, 10), ("large start small step", "c5", 1e6, 0.001, 5)]:
         want = [a + s * i for i in range(max(n, 0))]
-        put("k_series", "SeriesCase", c, "{%s, %s, %s, %s, %d, {%s}, 1e-9}" % (cs(lab), cs(c), cd(a), cd(s), n, ", ".join(cd(x) for x in want)))
+        put("k_series", "SeriesCase", c, "{%s, %s, %s, %s, %d, false, %d, {%s}, 1e-9}" % (cs(lab), cs(c), cd(a), cd(s), n, len(want), ", ".join(cd(x) for x in want)))
+    for lab, a, s, n in [("exactly 100000 items", 0.0, 1.0, 100000), ("one more than the limit", 0.0, 1.0, 100001), ("a million asked", 2.0, 0.5, 1000000)]:
+        cnt = min(n, 100000)
+        put("k_series", "SeriesCase", "c6", "{%s, %s, %s, %s, %d, true, %d, {%s, %s}, 1e-6}" % (cs(lab), cs("c6"), cd(a), cd(s), n, cnt, cd(a), cd(a + s * (cnt - 1))))
 
 
 def build_sum():
@@ -216,7 +219,7 @@ def build_add(t):
 
 def build_point(t):
     for lab, c, p, n in [("x y z", "c1", (1, 2, 3), 3), ("negative and fractional", "c1", (-4.5, 0.25, 1e3), 3), ("distinct axes", "c2", (7, 11, 13), 3), ("only x given", "c3", (5, 0, 0), 1), ("x and y given", "c3", (5, 6, 0), 2),
-                         ("all zero", "c3", (0, 0, 0), 3)]:
+                         ("all zero", "c3", (0, 0, 0), 3), ("nothing given", "c3", (0, 0, 0), 0)]:
         put(t, "PointCase", c, "{%s, %s, %d, %s, %s}" % (cs(lab), cs(c), n, vec(p), vec(p)))
 
 
@@ -291,9 +294,9 @@ def define():
       {"c1": "0 to 10 factorial exactly", "c2": "12, 15 and 20 factorial exactly", "c3": "21, 25, 50, 100 and 170 factorial to 1e-13 relative", "c4": "-1, -5, 171 and 1000 are refused with an error and no result"},
       "the warning text above 20 factorial, non-integer inputs, lists item by item, the node description", "exact integer factorial (Python math.factorial)", "exact up to 20 factorial, 1e-13 relative above; refusals have an error message and no output")
     S("D8-REVIT-CENSUS-1472", "FamCensusTenSeries", "Series", "Series", "k_series", ["Series"],
-      "Dino 8's Series component (the Flow engine) gives Count numbers Start + Step x i for i from 0: any sign and fraction of Start and Step, a zero step (repeats Start), a count of 1, and no numbers for a count of 0 or below; each item is worked out from its index so that tenth steps do not drift.",
-      {"c1": "five items from 0 step 1 and a negative step", "c2": "a zero step and a single item", "c3": "fractional start and step", "c4": "count 0 and count -3 give an empty list", "c5": "ten tenths and a large start with a tiny step agree with Start + Step x i to 1e-9"},
-      "the 100000-item limit, the default values, lists of starts or steps matched item by item, the node description", "the closed form Start + Step x i in Python floats", "numbers within 1e-9 of the closed form (counts and emptiness exact)", checker="CheckSeries")
+      "Dino 8's Series component (the Flow engine) gives Count numbers Start + Step x i for i from 0: any sign and fraction of Start and Step, a zero step (repeats Start), a count of 1, and no numbers for a count of 0 or below; each item is worked out from its index so that tenth steps do not drift; at most 100000 numbers come out, whatever count is asked.",
+      {"c1": "five items from 0 step 1 and a negative step", "c2": "a zero step and a single item", "c3": "fractional start and step", "c4": "count 0 and count -3 give an empty list", "c5": "ten tenths and a large start with a tiny step agree with Start + Step x i to 1e-9", "c6": "counts of 100000, 100001 and a million give 100000 numbers, the first being Start and the last Start + Step x 99999"},
+      "the default values, lists of starts or steps matched item by item, the node description", "the closed form Start + Step x i in Python floats", "numbers within 1e-9 of the closed form (counts and emptiness exact)", checker="CheckSeries")
     S("D8-REVIT-CENSUS-1462", "FamCensusTenMassAddition", "Mass Addition", "Mass Addition", "k_sum", ["Mass Addition"],
       "Dino 8's Mass Addition component (the Flow engine) gives the sum of a list of numbers and, as a second output, the running sums after each item in order: [1, 2, 3] gives 6 and 1, 3, 6; negative items subtract and a single item gives itself.",
       {"c1": "the sum and running sums of short integer lists and a single item", "c2": "negative items and fractions", "c3": "the running sums follow the order of the list", "c4": "ten tenths and a large and small mix agree with sequential addition to 1e-9"},

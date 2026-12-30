@@ -30,6 +30,8 @@ struct SeriesCase {
   double start;
   double step;
   int count;
+  bool compact;    // compact: want holds only the first and the last item
+  int want_count;  // the number of items that must come out
   std::vector<double> want;
   double tol;
 };

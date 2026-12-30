@@ -178,15 +178,18 @@ inline const std::vector<ScalarCase> k_fact = {
 };
 
 inline const std::vector<SeriesCase> k_series = {
-    {"five from zero", "c1", 0.0, 1.0, 5, {0.0, 1.0, 2.0, 3.0, 4.0}, 1e-9},
-    {"negative step", "c1", 10.0, -2.5, 4, {10.0, 7.5, 5.0, 2.5}, 1e-9},
-    {"zero step", "c2", 3.0, 0.0, 3, {3.0, 3.0, 3.0}, 1e-9},
-    {"one item", "c2", 2.0, 4.0, 1, {2.0}, 1e-9},
-    {"start and step both fractions", "c3", -1.5, 0.25, 6, {-1.5, -1.25, -1.0, -0.75, -0.5, -0.25}, 1e-9},
-    {"count zero", "c4", 5.0, 1.0, 0, {}, 1e-9},
-    {"count negative", "c4", 5.0, 1.0, -3, {}, 1e-9},
-    {"tenth steps without drift", "c5", 0.0, 0.1, 10, {0.0, 0.1, 0.2, 0.30000000000000004, 0.4, 0.5, 0.6000000000000001, 0.7000000000000001, 0.8, 0.9}, 1e-9},
-    {"large start small step", "c5", 1000000.0, 0.001, 5, {1000000.0, 1000000.001, 1000000.002, 1000000.003, 1000000.004}, 1e-9},
+    {"five from zero", "c1", 0.0, 1.0, 5, false, 5, {0.0, 1.0, 2.0, 3.0, 4.0}, 1e-9},
+    {"negative step", "c1", 10.0, -2.5, 4, false, 4, {10.0, 7.5, 5.0, 2.5}, 1e-9},
+    {"zero step", "c2", 3.0, 0.0, 3, false, 3, {3.0, 3.0, 3.0}, 1e-9},
+    {"one item", "c2", 2.0, 4.0, 1, false, 1, {2.0}, 1e-9},
+    {"start and step both fractions", "c3", -1.5, 0.25, 6, false, 6, {-1.5, -1.25, -1.0, -0.75, -0.5, -0.25}, 1e-9},
+    {"count zero", "c4", 5.0, 1.0, 0, false, 0, {}, 1e-9},
+    {"count negative", "c4", 5.0, 1.0, -3, false, 0, {}, 1e-9},
+    {"tenth steps without drift", "c5", 0.0, 0.1, 10, false, 10, {0.0, 0.1, 0.2, 0.30000000000000004, 0.4, 0.5, 0.6000000000000001, 0.7000000000000001, 0.8, 0.9}, 1e-9},
+    {"large start small step", "c5", 1000000.0, 0.001, 5, false, 5, {1000000.0, 1000000.001, 1000000.002, 1000000.003, 1000000.004}, 1e-9},
+    {"exactly 100000 items", "c6", 0.0, 1.0, 100000, true, 100000, {0.0, 99999.0}, 1e-6},
+    {"one more than the limit", "c6", 0.0, 1.0, 100001, true, 100000, {0.0, 99999.0}, 1e-6},
+    {"a million asked", "c6", 2.0, 0.5, 1000000, true, 100000, {2.0, 50001.5}, 1e-6},
 };
 
 inline const std::vector<SumCase> k_sum = {
@@ -268,6 +271,7 @@ inline const std::vector<PointCase> k_pt = {
     {"only x given", "c3", 1, {5.0, 0.0, 0.0}, {5.0, 0.0, 0.0}},
     {"x and y given", "c3", 2, {5.0, 6.0, 0.0}, {5.0, 6.0, 0.0}},
     {"all zero", "c3", 3, {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}},
+    {"nothing given", "c3", 0, {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}},
 };
 
 inline const std::vector<SplitCase> k_split = {
