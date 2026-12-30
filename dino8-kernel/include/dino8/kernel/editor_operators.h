@@ -9,7 +9,9 @@
 #include <cstddef>
 #include <cstdio>
 #include <cstdlib>
+#include <algorithm>
 #include <map>
+#include <optional>
 #include <sstream>
 #include <string>
 #include <utility>
@@ -62,21 +64,20 @@ struct Status {
 };
 inline Status Fail(const std::string& m) { return {false, m}; }
 
-inline bool ParseDouble(const std::string& s, double* out) {
-  if (s.empty() || std::isspace(static_cast<unsigned char>(s[0]))) return false;
+// A whole decimal text (no leading space, nothing after the number) that is a finite number; whole numbers are limited to +-1000000.
+inline std::optional<double> ParseDouble(const std::string& s) {
+  if (s.empty() || std::isspace(static_cast<unsigned char>(s[0]))) return std::nullopt;
   char* end = nullptr;
   const double v = std::strtod(s.c_str(), &end);
-  if (end != s.c_str() + s.size() || !std::isfinite(v)) return false;
-  *out = v;
-  return true;
+  if (end != s.c_str() + s.size() || !std::isfinite(v)) return std::nullopt;
+  return v;
 }
-inline bool ParseInt(const std::string& s, int* out) {
-  if (s.empty() || std::isspace(static_cast<unsigned char>(s[0]))) return false;
+inline std::optional<int> ParseInt(const std::string& s) {
+  if (s.empty() || std::isspace(static_cast<unsigned char>(s[0]))) return std::nullopt;
   char* end = nullptr;
   const long v = std::strtol(s.c_str(), &end, 10);
-  if (end != s.c_str() + s.size() || v < -1000000 || v > 1000000) return false;
-  *out = static_cast<int>(v);
-  return true;
+  if (end != s.c_str() + s.size() || v < -1000000 || v > 1000000) return std::nullopt;
+  return static_cast<int>(v);
 }
 inline bool ValidName(const std::string& s) {
   if (s.empty()) return false;
@@ -116,7 +117,10 @@ inline Status Load(const std::string& text, Document* out) {
     } else if (w[0] == "collection" && w.size() == 4 && w[2].rfind("active=", 0) == 0 && w[3].rfind("next=", 0) == 0) {
       if (!ValidName(w[1]) || d.collections.count(w[1])) return Fail("bad collection name");
       Collection c;
-      if (!ParseInt(w[2].substr(7), &c.active) || !ParseInt(w[3].substr(5), &c.next_id) || c.active < 0 || c.next_id < 1) return Fail("bad collection header");
+      const std::optional<int> active = ParseInt(w[2].substr(7)), next = ParseInt(w[3].substr(5));
+      if (!active || !next || *active < 0 || *next < 1) return Fail("bad collection header");
+      c.active = *active;
+      c.next_id = *next;
       cur = &(d.collections[w[1]] = c);
     } else if (w[0] == "item" && w.size() == 14) {
       if (!cur) return Fail("item before any collection");
@@ -137,9 +141,17 @@ inline Status Load(const std::string& text, Document* out) {
       it.hid = flags[1] != 0;
       it.lock = flags[2] != 0;
       it.mute = flags[3] != 0;
-      if (!ParseInt(v[0], &it.id) || it.id < 1 || !ValidName(v[1]) || !ParseInt(v[6], &it.group) || !ParseInt(v[7], &it.kind) || !ParseInt(v[8], &it.tag) ||
-          !ParseDouble(v[9], &it.x) || !ParseDouble(v[10], &it.y) || !ParseDouble(v[11], &it.a) || !ParseDouble(v[12], &it.b))
-        return Fail("bad item value");
+      const std::optional<int> id = ParseInt(v[0]), group = ParseInt(v[6]), kind = ParseInt(v[7]), tag = ParseInt(v[8]);
+      const std::optional<double> x = ParseDouble(v[9]), y = ParseDouble(v[10]), a = ParseDouble(v[11]), b = ParseDouble(v[12]);
+      if (!id || *id < 1 || !ValidName(v[1]) || !group || !kind || !tag || !x || !y || !a || !b) return Fail("bad item value");
+      it.id = *id;
+      it.group = *group;
+      it.kind = *kind;
+      it.tag = *tag;
+      it.x = *x;
+      it.y = *y;
+      it.a = *a;
+      it.b = *b;
       it.name = v[1];
       for (const Item& o : cur->items)
         if (o.id == it.id) return Fail("repeated item id");
@@ -387,7 +399,9 @@ inline Status ApplyToDocument(Document& d, const OperatorSpec& op, const Call& c
     }
     case Kind::SelectEnds: {
       if (c.items.empty()) return Fail("no items");
-      for (std::size_t i = 0; i < c.items.size(); ++i) c.items[i].sel = i == 0 || i + 1 == c.items.size();
+      for (Item& it : c.items) it.sel = false;
+      c.items.front().sel = true;
+      c.items.back().sel = true;
       return {};
     }
     case Kind::SelectAlternate: {
@@ -414,22 +428,22 @@ inline Status ApplyToDocument(Document& d, const OperatorSpec& op, const Call& c
       return {};
     }
     case Kind::SelectKindArg: {
-      int k = 0;
       const std::string* s = ArgOf(args, "kind");
-      if (!s || !ParseInt(*s, &k) || k < 0) return Fail("argument kind must be a whole number from 0");
-      for (Item& it : c.items) it.sel = it.kind == k;
+      const std::optional<int> k = s ? ParseInt(*s) : std::nullopt;
+      if (!k || *k < 0) return Fail("argument kind must be a whole number from 0");
+      for (Item& it : c.items) it.sel = it.kind == *k;
       return {};
     }
     case Kind::SelectBox:
     case Kind::SelectCircle: {
       const bool box = op.kind == Kind::SelectBox;
-      const char* const keys[4] = {box ? "x0" : "cx", box ? "y0" : "cy", box ? "x1" : "r", "y1"};
+      const std::vector<const char*> keys = box ? std::vector<const char*>{"x0", "y0", "x1", "y1"} : std::vector<const char*>{"cx", "cy", "r"};
       std::vector<double> shape;
-      for (int k = 0; k < (box ? 4 : 3); ++k) {
-        double v = 0.0;
-        const std::string* s = ArgOf(args, keys[k]);
-        if (!s || !ParseDouble(*s, &v)) return Fail(std::string("argument ") + keys[k] + " must be a finite number");
-        shape.push_back(v);
+      for (const char* key : keys) {
+        const std::string* s = ArgOf(args, key);
+        const std::optional<double> v = s ? ParseDouble(*s) : std::nullopt;
+        if (!v) return Fail(std::string("argument ") + key + " must be a finite number");
+        shape.push_back(*v);
       }
       if (!box && !(shape[2] > 0.0)) return Fail("radius must be above zero");
       return ApplyRegion(c, args, box ? InBox : InCircle, shape);
@@ -440,12 +454,13 @@ inline Status ApplyToDocument(Document& d, const OperatorSpec& op, const Call& c
       std::vector<double> shape;
       for (const std::string& pt : Split(*s, ';')) {
         const std::vector<std::string> xy = Split(pt, ',');
-        double x = 0.0, y = 0.0;
-        if (xy.size() != 2 || !ParseDouble(xy[0], &x) || !ParseDouble(xy[1], &y)) return Fail("a lasso point must be x,y");
-        shape.push_back(x);
-        shape.push_back(y);
+        const std::optional<double> x = xy.size() == 2 ? ParseDouble(xy[0]) : std::nullopt;
+        const std::optional<double> y = xy.size() == 2 ? ParseDouble(xy[1]) : std::nullopt;
+        if (!x || !y) return Fail("a lasso point must be x,y");
+        shape.push_back(*x);
+        shape.push_back(*y);
       }
-      if (shape.size() < 6) return Fail("a lasso needs at least three points");
+      if (shape.size() / 2 < 3) return Fail("a lasso needs at least three points");
       return ApplyRegion(c, args, InPolygon, shape);
     }
     case Kind::Remove: {
@@ -470,7 +485,9 @@ inline Status ApplyToDocument(Document& d, const OperatorSpec& op, const Call& c
       }
       int kind = op.value;
       if (const std::string* k = ArgOf(args, "kind")) {
-        if (!ParseInt(*k, &kind) || kind < 0 || kind > 15) return Fail("kind must be a whole number from 0 to 15");
+        const std::optional<int> parsed = ParseInt(*k);
+        if (!parsed || *parsed < 0 || *parsed > 15) return Fail("kind must be a whole number from 0 to 15");
+        kind = *parsed;
       }
       Item it;
       it.id = c.next_id++;
@@ -493,7 +510,6 @@ inline Status ApplyToDocument(Document& d, const OperatorSpec& op, const Call& c
       for (Item cp : copies) {
         cp.id = c.next_id++;
         cp.name = UniqueName(c, cp.name);
-        cp.sel = true;
         c.active = cp.id;
         c.items.push_back(cp);
       }
@@ -512,11 +528,16 @@ inline Status ApplyToDocument(Document& d, const OperatorSpec& op, const Call& c
       return {};
     }
     case Kind::ReverseSelected: {
-      std::vector<std::size_t> at;
-      for (std::size_t i = 0; i < c.items.size(); ++i)
-        if (c.items[i].sel) at.push_back(i);
-      if (at.size() < 2) return Fail("select at least two items");
-      for (std::size_t i = 0, j = at.size() - 1; i < j; ++i, --j) std::swap(c.items[at[i]], c.items[at[j]]);
+      std::vector<Item*> slots;
+      std::vector<Item> picked;
+      for (Item& it : c.items)
+        if (it.sel) {
+          slots.push_back(&it);
+          picked.push_back(it);
+        }
+      if (picked.size() < 2) return Fail("select at least two items");
+      std::reverse(picked.begin(), picked.end());
+      for (std::size_t i = 0; i < picked.size(); ++i) *slots[i] = picked[i];
       return {};
     }
     case Kind::SetField: {
@@ -524,57 +545,56 @@ inline Status ApplyToDocument(Document& d, const OperatorSpec& op, const Call& c
       if (!s) return Fail("argument value is missing");
       const std::string field = op.text;
       const bool real = field == "a" || field == "b";
-      double dv = 0.0;
-      int iv = 0;
+      std::optional<double> val;
       if (op.names[0] != '\0') {
         const std::vector<std::string> names = Split(op.names, '|');
-        bool found = false;
-        for (std::size_t i = 0; i < names.size(); ++i)
-          if (names[i] == *s) {
-            iv = static_cast<int>(i);
-            found = true;
-          }
-        if (!found) return Fail("value is not one of " + std::string(op.names));
+        const auto at = std::find(names.begin(), names.end(), *s);
+        if (at == names.end()) return Fail("value is not one of " + std::string(op.names));
+        val = static_cast<double>(at - names.begin());
       } else if (real) {
-        if (!ParseDouble(*s, &dv) || dv < op.lo || dv > op.hi) return Fail("value must be a number from " + Num(op.lo) + " to " + Num(op.hi));
+        val = ParseDouble(*s);
+        if (!val || *val < op.lo || *val > op.hi) return Fail("value must be a number from " + Num(op.lo) + " to " + Num(op.hi));
       } else {
-        if (!ParseInt(*s, &iv) || iv < op.lo || iv > op.hi) return Fail("value must be a whole number from " + Num(op.lo) + " to " + Num(op.hi));
+        const std::optional<int> iv = ParseInt(*s);
+        if (!iv || *iv < op.lo || *iv > op.hi) return Fail("value must be a whole number from " + Num(op.lo) + " to " + Num(op.hi));
+        val = *iv;
       }
       bool any = false;
       for (Item& it : c.items) {
         if (!it.sel) continue;
         any = true;
-        if (field == "tag") it.tag = iv;
-        else if (field == "kind") it.kind = iv;
-        else if (field == "group") it.group = iv;
-        else if (field == "a") it.a = dv;
-        else it.b = dv;
+        if (field == "tag") it.tag = static_cast<int>(*val);
+        else if (field == "kind") it.kind = static_cast<int>(*val);
+        else if (field == "group") it.group = static_cast<int>(*val);
+        else if (field == "a") it.a = *val;
+        else it.b = *val;
       }
       if (!any) return Fail("nothing selected");
       return {};
     }
     case Kind::RangeToItems: {
-      bool any = false;
-      double lo = 0.0, hi = 0.0;
-      for (const Item& it : c.items) {
-        if (!it.sel) continue;
-        if (!any || it.a < lo) lo = it.a;
-        if (!any || it.a + it.b > hi) hi = it.a + it.b;
-        any = true;
-      }
-      if (!any) return Fail("nothing selected");
+      const Item* first = nullptr;
+      for (const Item& it : c.items)
+        if (it.sel && !first) first = &it;
+      if (!first) return Fail("nothing selected");
+      double lo = first->a, hi = first->a + first->b;
+      for (const Item& it : c.items)
+        if (it.sel) {
+          lo = std::min(lo, it.a);
+          hi = std::max(hi, it.a + it.b);
+        }
       d.settings["range_start"] = Num(lo);
       d.settings["range_end"] = Num(hi);
       return {};
     }
     case Kind::SnapSelected: {
-      double to = 0.0;
       const std::string* s = ArgOf(args, "to");
-      if (!s || !ParseDouble(*s, &to)) return Fail("argument to must be a finite number");
+      const std::optional<double> to = s ? ParseDouble(*s) : std::nullopt;
+      if (!to) return Fail("argument to must be a finite number");
       bool any = false;
       for (Item& it : c.items)
         if (it.sel) {
-          it.a = to;
+          it.a = *to;
           any = true;
         }
       if (!any) return Fail("nothing selected");
