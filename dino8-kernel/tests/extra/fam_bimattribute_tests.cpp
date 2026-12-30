@@ -103,7 +103,7 @@ std::vector<std::string> RunLayers(const std::vector<std::string>& script) {
     const std::vector<std::string> p = Split(line, ' ');
     const std::string& op = p[0];
     if (op == "add") {
-      out.push_back(Ok(t.Add(p[1])));
+      out.push_back(Ok(t.Add(p[1] == "-" ? "" : p[1])));
     } else if (op == "del") {
       out.push_back(Ok(t.Delete(p[1])));
     } else if (op == "assign") {
@@ -693,8 +693,10 @@ D8_EXTRA_TEST(BimAttrBoxStretchSkew) {
     ba::Box2 box{c.d[1], c.d[2], c.d[3], c.d[4]};
     std::vector<double> got;
     if (c.d[0] == 0) {
+      const ba::Box2 before = box;
       const bool ok = ba::StretchBox(&box, SideOf(c.d[5]), c.d[6], c.d[7] != 0);
       got.push_back(ok ? 1.0 : 0.0);
+      if (!ok) Note(box.x0 == before.x0 && box.y0 == before.y0 && box.x1 == before.x1 && box.y1 == before.y1, row, c, "a refused stretch leaves the box as it was");
       if (ok) got.insert(got.end(), {box.x0, box.y0, box.x1, box.y1});
       // clause: D8-ARCHICAD-TOOLBOX-0126 c1
       // clause: D8-ARCHICAD-TOOLBOX-0126 c2

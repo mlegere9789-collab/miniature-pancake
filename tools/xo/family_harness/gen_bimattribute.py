@@ -72,11 +72,12 @@ def layers_run(script):
         p = line.split(" ")
         op = p[0]
         if op == "add":
-            if len(p) < 2 or p[1] == "" or p[1] in st:
+            nm = "" if p[1] == "-" else p[1]
+            if nm == "" or nm in st:
                 out.append("no")
             else:
-                order.append(p[1])
-                st[p[1]] = [True, False]
+                order.append(nm)
+                st[nm] = [True, False]
                 out.append("ok")
         elif op == "del":
             n = p[1]
@@ -177,6 +178,7 @@ def layer_case(key, label, script):
 def gen_layers():
     k = "layers_basic"
     layer_case(k, "add duplicates and empties", ["add A", "add A", "add B", "add Default", "dump"])
+    layer_case(k, "empty layer name refused and the list unchanged", ["add -", "dump", "add A", "add -", "assign e1 A", "dump", "status -", "add -", "del A", "dump"])
     layer_case(k, "elements on exactly one layer, moving", ["add A", "add B", "assign e1 A", "assign e2 -", "assign e3 Z", "assign e1 B", "assign - A", "dump"])
     layer_case(k, "delete moves elements to the fallback", ["add A", "add B", "assign e1 A", "assign e2 A", "assign e3 B", "del A", "dump", "del A", "del Default", "del Z", "dump"])
     layer_case(k, "flags", ["add A", "show A 0", "lock A 1", "show Z 1", "lock Z 0", "show Default 0", "dump", "show A 1", "lock A 0", "dump"])
@@ -414,6 +416,7 @@ def gen_faces():
     face_case(k, "a negative face count is no face", ["init -3 Brick Gen", "ov 0 Glass", "surf 0", "all Glass", "surf 0"])
     face_case(k, "zero faces", ["init 0 Brick Gen", "surf 0", "ov 0 Glass", "all Glass", "surf 0"])
     face_case(k, "the general surface shows the pen colour, others their own", ["init 3 Brick Gen", "own Brick=aa0000,Glass=00bb00", "pen 112233", "colour 0", "ov 1 Glass", "colour 1", "ov 2 Gen", "colour 2", "ov 2 Unknown", "colour 2", "mat -", "colour 0"])
+    face_case(k, "an own colour registered under the general surface name is not shown", ["init 2 Brick Gen", "own Brick=aa0000,Gen=ff00ff", "pen 112233", "colour 0", "ov 0 Gen", "colour 0", "ov 1 Brick", "colour 1", "mat -", "colour 0"])
     face_case(k, "pen colour changes with the element", ["init 1 - Gen", "pen 010203", "colour 0", "pen ffffff", "colour 0", "surf 5", "colour 5"])
 
 
@@ -509,6 +512,8 @@ def gen_pens():
     case(k, "rename: the standard set stays, names stay unique, assignments follow", s=s, ws=pens_run(s))
     s = ["dup Standard A", "dup Standard B", "assign layout B", "del A", "getpen A 1", "del B", "del Standard", "del Nope", "names", "assign layout Standard", "del B", "getpen B 1", "dup Standard B", "names"]
     case(k, "delete: not the standard set, not an assigned set", s=s, ws=pens_run(s))
+    s = ["dup Standard A", "assign model A", "assign layout A", "assigned model", "assigned layout", "del Standard", "names", "getpen Standard 1", "dup Standard B", "assign model B", "del Standard", "names"]
+    case(k, "the standard set is not deleted even when no view uses it", s=s, ws=pens_run(s))
     s = ["dup Standard A", "assigned model", "assigned layout", "assigned drawing:d1", "assign drawing:d1 A", "assigned drawing:d1", "assigned drawing:d2", "assign model A", "assigned drawing:d2", "assigned view", "assign view A", "assign x Nope", "assign - A", "assigned x"]
     case(k, "a different set for model views, layout and one drawing", s=s, ws=pens_run(s))
 
@@ -763,11 +768,11 @@ def gen_beam():
 
 def gen_slabedge():
     k = "slabedge"
-    for t, ang, ln in [(0.2, 0, 5), (0.2, 30, 5), (0.2, -30, 5), (0.25, 45, 2.5), (0.3, 60, 0), (0.3, 89.0, 1), (0.3, 90.0, 1), (0.3, -90.0, 1), (0.0, 10, 1), (-0.1, 10, 1), (0.2, 10, -1), (0.35, 15, 12.5), (0.2, 88.0, 1)]:
+    for t, ang, ln in [(0.2, 0, 5), (0.2, 30, 5), (0.2, -30, 5), (0.25, 45, 2.5), (0.3, 60, 0), (0.3, 89.0, 1), (0.3, 89.9995, 1), (0.3, -89.9995, 1), (0.3, 90.0, 1), (0.3, -90.0, 1), (0.0, 10, 1), (-0.1, 10, 1), (0.2, 10, -1), (0.35, 15, 12.5), (0.2, 88.0, 1)]:
         if t <= 0 or ln < 0 or abs(ang) >= 90:
             w = [0.0]
         else:
-            off = t * math.tan(math.radians(ang))
+            off = t * math.tan(ang * math.pi / 180.0)  # same operation order as the code under test: tan is steep near 90 degrees, one rounding step matters
             width = math.sqrt(t * t + off * off)
             w = [1.0, off, width, ln * width]
         case(k, "t %g angle %g length %g" % (t, ang, ln), d=[t, ang, ln], w=w)
@@ -909,6 +914,11 @@ def gen_slabholes():
 def gen_stairs():
     k = "stairrule"
     defaults = [0.19, 0.10, 0.25, 1.0, 0.60, 0.66]
+    comf = [0.2, 0.1, 0.1, 1.0, 0.5, 0.75]
+    beyond = []
+    for e in (1.05e-9, 1.1e-9, 1.2e-9):  # just beyond the 1e-9 slack of each limit: every one is a violation
+        beyond += [(0.19 + e, 0.25, 1.0, defaults), (0.10 - e, 0.40, 1.0, defaults), (0.17, 0.25 - e, 1.0, defaults), (0.17, 0.29, 1.0 - e, defaults),
+                   (0.125, 0.25 - e, 1.0, comf), (0.125, 0.5 + e, 1.0, comf)]
     for riser, tread, width, rules in [(0.17, 0.29, 1.2, defaults), (0.19, 0.25, 1.0, defaults), (0.19 + 0.5e-9, 0.25, 1.0, defaults), (0.19 + 2e-9, 0.25, 1.0, defaults),
                                       (0.10 - 0.5e-9, 0.40, 1.0, defaults), (0.10 - 2e-9, 0.40, 1.0, defaults), (0.17, 0.25 - 0.5e-9, 1.0, defaults), (0.17, 0.25 - 2e-9, 1.0, defaults),
                                       (0.17, 0.29, 1.0 - 0.5e-9, defaults), (0.17, 0.29, 1.0 - 2e-9, defaults),
@@ -916,7 +926,7 @@ def gen_stairs():
                                       (0.125, 0.5 - 1e-9 - 0.25, 1.0, [0.2, 0.1, 0.1, 1.0, 0.5, 0.75]), (0.125, 0.75 + 1e-9 - 0.25, 1.0, [0.2, 0.1, 0.1, 1.0, 0.5, 0.75]),
                                       (0.125, 0.5 - 2e-9 - 0.25, 1.0, [0.2, 0.1, 0.1, 1.0, 0.5, 0.75]), (0.125, 0.75 + 2e-9 - 0.25, 1.0, [0.2, 0.1, 0.1, 1.0, 0.5, 0.75]), (0.125, 0.25, 1.0, [0.2, 0.1, 0.1, 1.0, 0.5, 0.75]),
                                       (0.125, 0.5, 1.0, [0.2, 0.1, 0.1, 1.0, 0.5, 0.75]), (0.17, 0.26, 1.2, defaults), (0.17, 0.32, 1.2, defaults), (0.17, 0.33, 1.2, defaults),
-                                      (0.17, 0.25, 1.2, defaults), (0.2, 0.2, 0.8, defaults), (0.15, 0.3, 1.1, [0.18, 0.12, 0.28, 0.9, 0.58, 0.62])]:
+                                      (0.17, 0.25, 1.2, defaults), (0.2, 0.2, 0.8, defaults), (0.15, 0.3, 1.1, [0.18, 0.12, 0.28, 0.9, 0.58, 0.62])] + beyond:
         mx, mn, mt, mw, bl, bh = rules
         ri = not (riser > mx + 1e-9) and not (riser < mn - 1e-9)
         ti = not (tread < mt - 1e-9)
@@ -928,6 +938,9 @@ def gen_stairs():
         nv = (1 if riser > mx + 1e-9 else 0) + (1 if riser < mn - 1e-9 else 0) + (0 if ti else 1) + (0 if wi else 1) + (0 if bi else 1)
         case(k, "riser %.10g tread %.10g width %.10g" % (riser, tread, width), d=[0, riser, tread, width] + rules,
              w=[1.0 if (ri and ti and wi and bi) else 0.0, 1.0 if ri else 0.0, 1.0 if ti else 0.0, 1.0 if wi else 0.0, 1.0 if bi else 0.0, b, float(nv)])
+    beyond_opts = []
+    for e in (1.05e-9, 1.1e-9, 1.2e-9):
+        beyond_opts += [(0.19 + e, 0, 0, defaults), (0.125, 0.25 - e, 0, comf), (0.125, 0.5 + e, 0, comf)]
     for total, pref, ref, rules in [(3.0, 0, 0, defaults), (2.8, 0, 0, defaults), (2.8, 0.28, 0, defaults), (2.8, 0.31, 0, defaults), (2.8, 0, 16, defaults), (2.8, 0, 14, defaults), (2.8, 0, 15, defaults),
                                    (0.0, 0, 0, defaults), (-1.0, 0, 0, defaults), (0.95, 0, 0, defaults), (0.19, 0, 0, defaults), (0.1, 0, 0, defaults), (0.2, 0, 1, defaults),
                                    (3.0, 0, 0, [0.20, 0.15, 0.22, 1.0, 0.60, 0.66]), (3.0, 0.2, 0, [0.20, 0.15, 0.22, 1.0, 0.60, 0.66]), (2.0, 0, 0, [0.19, 0.0, 0.25, 1.0, 0.6, 0.66]),
@@ -936,7 +949,7 @@ def gen_stairs():
                                    (0.125, 0.25 - 1e-9, 0, [0.2, 0.1, 0.25, 1.0, 0.4, 0.75]), (0.125, 0.25 - 2e-9, 0, [0.2, 0.1, 0.25, 1.0, 0.4, 0.75]), (0.125, 0.25, 0, [0.2, 0.1, 0.1, 1.0, 0.5, 0.75]),
                                    (0.125, 0.5 - 2e-9 - 0.25, 0, [0.2, 0.1, 0.1, 1.0, 0.5, 0.75]), (0.125, 0.75 + 2e-9 - 0.25, 0, [0.2, 0.1, 0.1, 1.0, 0.5, 0.75]),
                                    (0.125, 0.0, 0, [0.2, 0.1, 0.0, 1.0, 0.2, 0.7]), (2.85, 0, 0, [0.19, 0.10, 0.30, 1.0, 0.60, 0.66]), (2.85, 0, 17, [0.19, 0.10, 0.30, 1.0, 0.60, 0.66]),
-                                   (3.0, 0.27, 0, defaults), (3.0, 0.26, 0, defaults), (3.0, 0.2, 0, defaults), (2.0, 0.0, 12, defaults)]:
+                                   (3.0, 0.27, 0, defaults), (3.0, 0.26, 0, defaults), (3.0, 0.2, 0, defaults), (2.0, 0.0, 12, defaults)] + beyond_opts:
         mx, mn, mt, mw, bl, bh = rules
         opts = []
         if total > 0 and mn > 0:
@@ -1035,6 +1048,14 @@ def gen_box():
             case(k, "stretch limit %s %g centre %d" % (side, delta, centre), d=[0, box[0], box[1], box[2], box[3], sides[side], delta, centre], w=[1.0, x0, y0, x1, y1] if ok else [0.0])
     case(k, "stretch of an empty box", d=[0, 1, 1, 1, 3, 1, 1.0, 0], w=[0.0])
     case(k, "stretch of a box without height", d=[0, 1, 1, 5, 1, 1, 1.0, 0], w=[0.0])
+    for side in "TB":
+        for centre in (0, 1):
+            case(k, "stretch %s of a box without height, grown, centre %d" % (side, centre), d=[0, 1, 1, 5, 1, sides[side], 1.0, centre], w=[0.0])
+    for side in "LR":
+        for centre in (0, 1):
+            case(k, "stretch %s of a box without width, grown, centre %d" % (side, centre), d=[0, 1, 1, 1, 4, sides[side], 1.0, centre], w=[0.0])
+    case(k, "stretch of a box with reversed height", d=[0, 1, 4, 5, 2, 3, 3.0, 0], w=[0.0])
+    case(k, "stretch of a box with reversed width", d=[0, 5, 1, 2, 4, 0, 3.0, 0], w=[0.0])
     for side in "LRBT":
         for px, py in [(1.0, 2.0), (5.0, 4.0), (3.0, 3.0), (2.0, 2.5), (1.0, 4.0), (5.0, 2.0), (0.0, 0.0)]:
             delta = 0.8
@@ -1065,6 +1086,10 @@ def gen_wallnet():
         ("opening below the base refused", 6.0, 3.0, [(1, -0.001, 2, 1)]),
         ("opening above the top refused", 6.0, 3.0, [(1, 1, 2, 3.001)]),
         ("opening before the start refused", 6.0, 3.0, [(-0.001, 1, 2, 2)]),
+        ("opening beyond the end by 1e-9 refused", 6.0, 3.0, [(5, 0, 6.0 + 1e-9, 1)]),
+        ("opening below the base by 1e-9 refused", 6.0, 3.0, [(1, -1e-9, 2, 1)]),
+        ("opening above the top by 1e-9 refused", 6.0, 3.0, [(1, 1, 2, 3.0 + 1e-9)]),
+        ("opening before the start by 1e-9 refused", 6.0, 3.0, [(-1e-9, 1, 2, 2)]),
         ("zero width refused", 6.0, 3.0, [(1, 1, 1, 2)]),
         ("zero height refused", 6.0, 3.0, [(1, 1, 2, 1)]),
         ("reversed corners refused", 6.0, 3.0, [(2, 1, 1, 2)]),
