@@ -67,6 +67,14 @@
 "file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
 "line": 153,
 "original": "values_[sp->key] = canon;",
+"mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "Load later line equal to the default is ignored"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 153,
+"original": "values_[sp->key] = canon;",
 "mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
 "status": "killed",
 "round": "Load first non-default line of a key wins"
