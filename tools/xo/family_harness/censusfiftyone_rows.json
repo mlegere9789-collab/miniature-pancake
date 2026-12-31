@@ -1451,8 +1451,8 @@
   "split_id": "D8-RHINO-SPLITB-10536",
   "test": "extra::FamCensusFiftyOneMaterialIor",
   "program": "rhino",
-  "op": "the canvas and view option material.ior as a decimal number above 0 up to 3, default 1.5",
-  "statement": "Dino 8 keeps the Material index of refraction setting (bending of light inside transparent material) as the canvas and view option material.ior, a decimal number above 0 up to 3, default 1.5: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "op": "the canvas and view option material.ior as a decimal number above 1 up to 3, default 1.5",
+  "statement": "Dino 8 keeps the Material index of refraction setting (bending of light inside transparent material) as the canvas and view option material.ior, a decimal number above 1 up to 3, default 1.5: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
   "corpus": "fam_censusfiftyone_tests.cpp: material.ior offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -1485,7 +1485,7 @@
    }
   ],
   "rest": "what the setting does in the application (bending of light inside transparent material), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census51 2026-12-31: test extra::FamCensusFiftyOneMaterialIor in dino8-kernel/tests/extra/fam_censusfiftyone_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the canvas and view option material.ior as a decimal number above 0 up to 3, default 1.5, remainder in open row D8-RHINO-SPLITB-10536"
+  "notes": "P2 census51 2026-12-31: test extra::FamCensusFiftyOneMaterialIor in dino8-kernel/tests/extra/fam_censusfiftyone_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the canvas and view option material.ior as a decimal number above 1 up to 3, default 1.5, remainder in open row D8-RHINO-SPLITB-10536"
  },
  {
   "id": "D8-RHINO-CENSUS-0499",
@@ -1533,8 +1533,8 @@
   "split_id": "D8-RHINO-SPLITB-10538",
   "test": "extra::FamCensusFiftyOneMaterialBumpMap",
   "program": "rhino",
-  "op": "the canvas and view option material.bump_map as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\"",
-  "statement": "Dino 8 keeps the Material bump map setting (texture that fakes small surface relief) as the canvas and view option material.bump_map, text of at most 64 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "op": "the canvas and view option material.bump_map as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"none\"",
+  "statement": "Dino 8 keeps the Material bump map setting (texture that fakes small surface relief) as the canvas and view option material.bump_map, text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"none\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
   "corpus": "fam_censusfiftyone_tests.cpp: material.bump_map offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -1567,7 +1567,7 @@
    }
   ],
   "rest": "what the setting does in the application (texture that fakes small surface relief), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census51 2026-12-31: test extra::FamCensusFiftyOneMaterialBumpMap in dino8-kernel/tests/extra/fam_censusfiftyone_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the canvas and view option material.bump_map as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\", remainder in open row D8-RHINO-SPLITB-10538"
+  "notes": "P2 census51 2026-12-31: test extra::FamCensusFiftyOneMaterialBumpMap in dino8-kernel/tests/extra/fam_censusfiftyone_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the canvas and view option material.bump_map as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"none\", remainder in open row D8-RHINO-SPLITB-10538"
  },
  {
   "id": "D8-RHINO-CENSUS-0523",
