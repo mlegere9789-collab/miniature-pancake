@@ -1,0 +1,2066 @@
+[
+ {
+  "id": "D8-REVIT-CENSUS-0598",
+  "test": "extra::FamCensusThirtyFourViewTemplateModelCategoryOverrides",
+  "op": "ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table",
+  "statement": "Dino 8 view template include flag for model category overrides (kernel setting_tables): the template has an include flag model_category_overrides (default off, accepting only on and off) and a value for the view parameter model_category_overrides (a whole number from 0 to 500 with default 0); applying the template to a view copies that value into the view only when the flag is on and leaves every other parameter of the view as it is, as one undo step; the template saves to text and loads back to the same state, a refused text or line giving a message that names the setting.",
+  "rest": "the dialog where users tick the include flag, the drawn effect of the view parameter itself, the other parameters a template can control, applying a template to several views or by view type, and equality of results with the reference application's view templates",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the view parameter model_category_overrides is declared in the template model as a whole number from 0 to 500 with default 0: every declared value is accepted and stored in its canonical text (6 accepted texts), 13 other texts are refused with a message that names model_category_overrides and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+   },
+   {
+    "id": "c2",
+    "text": "the include flag model_category_overrides exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+   },
+   {
+    "id": "c3",
+    "text": "applying a template whose flag model_category_overrides is on copies the template's value of model_category_overrides into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+   },
+   {
+    "id": "c4",
+    "text": "applying a template whose flag model_category_overrides is off leaves the view's model_category_overrides as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only model_category_overrides is left out"
+   },
+   {
+    "id": "c5",
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+   }
+  ],
+  "cases": 52,
+  "corpus": "tables of 52 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8801",
+  "group": "viewtemplate",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8801; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0599",
+  "test": "extra::FamCensusThirtyFourViewTemplateAnnotationCategoryOverrides",
+  "op": "ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table",
+  "statement": "Dino 8 view template include flag for annotation category overrides (kernel setting_tables): the template has an include flag annotation_category_overrides (default off, accepting only on and off) and a value for the view parameter annotation_category_overrides (a whole number from 0 to 500 with default 0); applying the template to a view copies that value into the view only when the flag is on and leaves every other parameter of the view as it is, as one undo step; the template saves to text and loads back to the same state, a refused text or line giving a message that names the setting.",
+  "rest": "the dialog where users tick the include flag, the drawn effect of the view parameter itself, the other parameters a template can control, applying a template to several views or by view type, and equality of results with the reference application's view templates",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the view parameter annotation_category_overrides is declared in the template model as a whole number from 0 to 500 with default 0: every declared value is accepted and stored in its canonical text (6 accepted texts), 13 other texts are refused with a message that names annotation_category_overrides and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+   },
+   {
+    "id": "c2",
+    "text": "the include flag annotation_category_overrides exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+   },
+   {
+    "id": "c3",
+    "text": "applying a template whose flag annotation_category_overrides is on copies the template's value of annotation_category_overrides into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+   },
+   {
+    "id": "c4",
+    "text": "applying a template whose flag annotation_category_overrides is off leaves the view's annotation_category_overrides as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only annotation_category_overrides is left out"
+   },
+   {
+    "id": "c5",
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+   }
+  ],
+  "cases": 52,
+  "corpus": "tables of 52 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8802",
+  "group": "viewtemplate",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8802; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0600",
+  "test": "extra::FamCensusThirtyFourViewTemplateAnalyticalCategoryOverrides",
+  "op": "ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table",
+  "statement": "Dino 8 view template include flag for analytical category overrides (kernel setting_tables): the template has an include flag analytical_category_overrides (default off, accepting only on and off) and a value for the view parameter analytical_category_overrides (a whole number from 0 to 500 with default 0); applying the template to a view copies that value into the view only when the flag is on and leaves every other parameter of the view as it is, as one undo step; the template saves to text and loads back to the same state, a refused text or line giving a message that names the setting.",
+  "rest": "the dialog where users tick the include flag, the drawn effect of the view parameter itself, the other parameters a template can control, applying a template to several views or by view type, and equality of results with the reference application's view templates",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the view parameter analytical_category_overrides is declared in the template model as a whole number from 0 to 500 with default 0: every declared value is accepted and stored in its canonical text (6 accepted texts), 13 other texts are refused with a message that names analytical_category_overrides and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+   },
+   {
+    "id": "c2",
+    "text": "the include flag analytical_category_overrides exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+   },
+   {
+    "id": "c3",
+    "text": "applying a template whose flag analytical_category_overrides is on copies the template's value of analytical_category_overrides into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+   },
+   {
+    "id": "c4",
+    "text": "applying a template whose flag analytical_category_overrides is off leaves the view's analytical_category_overrides as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only analytical_category_overrides is left out"
+   },
+   {
+    "id": "c5",
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+   }
+  ],
+  "cases": 52,
+  "corpus": "tables of 52 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8803",
+  "group": "viewtemplate",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8803; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0601",
+  "test": "extra::FamCensusThirtyFourViewTemplateImportCategoryOverrides",
+  "op": "ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table",
+  "statement": "Dino 8 view template include flag for import category overrides (kernel setting_tables): the template has an include flag import_category_overrides (default off, accepting only on and off) and a value for the view parameter import_category_overrides (a whole number from 0 to 500 with default 0); applying the template to a view copies that value into the view only when the flag is on and leaves every other parameter of the view as it is, as one undo step; the template saves to text and loads back to the same state, a refused text or line giving a message that names the setting.",
+  "rest": "the dialog where users tick the include flag, the drawn effect of the view parameter itself, the other parameters a template can control, applying a template to several views or by view type, and equality of results with the reference application's view templates",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the view parameter import_category_overrides is declared in the template model as a whole number from 0 to 500 with default 0: every declared value is accepted and stored in its canonical text (6 accepted texts), 13 other texts are refused with a message that names import_category_overrides and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+   },
+   {
+    "id": "c2",
+    "text": "the include flag import_category_overrides exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+   },
+   {
+    "id": "c3",
+    "text": "applying a template whose flag import_category_overrides is on copies the template's value of import_category_overrides into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+   },
+   {
+    "id": "c4",
+    "text": "applying a template whose flag import_category_overrides is off leaves the view's import_category_overrides as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only import_category_overrides is left out"
+   },
+   {
+    "id": "c5",
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+   }
+  ],
+  "cases": 52,
+  "corpus": "tables of 52 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8804",
+  "group": "viewtemplate",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8804; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0602",
+  "test": "extra::FamCensusThirtyFourViewTemplateFilterOverrides",
+  "op": "ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table",
+  "statement": "Dino 8 view template include flag for filter overrides (kernel setting_tables): the template has an include flag filter_overrides (default off, accepting only on and off) and a value for the view parameter filter_overrides (a whole number from 0 to 200 with default 0); applying the template to a view copies that value into the view only when the flag is on and leaves every other parameter of the view as it is, as one undo step; the template saves to text and loads back to the same state, a refused text or line giving a message that names the setting.",
+  "rest": "the dialog where users tick the include flag, the drawn effect of the view parameter itself, the other parameters a template can control, applying a template to several views or by view type, and equality of results with the reference application's view templates",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the view parameter filter_overrides is declared in the template model as a whole number from 0 to 200 with default 0: every declared value is accepted and stored in its canonical text (6 accepted texts), 13 other texts are refused with a message that names filter_overrides and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+   },
+   {
+    "id": "c2",
+    "text": "the include flag filter_overrides exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+   },
+   {
+    "id": "c3",
+    "text": "applying a template whose flag filter_overrides is on copies the template's value of filter_overrides into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+   },
+   {
+    "id": "c4",
+    "text": "applying a template whose flag filter_overrides is off leaves the view's filter_overrides as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only filter_overrides is left out"
+   },
+   {
+    "id": "c5",
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+   }
+  ],
+  "cases": 52,
+  "corpus": "tables of 52 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8805",
+  "group": "viewtemplate",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8805; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0603",
+  "test": "extra::FamCensusThirtyFourViewTemplateWorksetOverrides",
+  "op": "ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table",
+  "statement": "Dino 8 view template include flag for workset overrides (kernel setting_tables): the template has an include flag workset_overrides (default off, accepting only on and off) and a value for the view parameter workset_overrides (a whole number from 0 to 200 with default 0); applying the template to a view copies that value into the view only when the flag is on and leaves every other parameter of the view as it is, as one undo step; the template saves to text and loads back to the same state, a refused text or line giving a message that names the setting.",
+  "rest": "the dialog where users tick the include flag, the drawn effect of the view parameter itself, the other parameters a template can control, applying a template to several views or by view type, and equality of results with the reference application's view templates",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the view parameter workset_overrides is declared in the template model as a whole number from 0 to 200 with default 0: every declared value is accepted and stored in its canonical text (6 accepted texts), 13 other texts are refused with a message that names workset_overrides and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+   },
+   {
+    "id": "c2",
+    "text": "the include flag workset_overrides exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+   },
+   {
+    "id": "c3",
+    "text": "applying a template whose flag workset_overrides is on copies the template's value of workset_overrides into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+   },
+   {
+    "id": "c4",
+    "text": "applying a template whose flag workset_overrides is off leaves the view's workset_overrides as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only workset_overrides is left out"
+   },
+   {
+    "id": "c5",
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+   }
+  ],
+  "cases": 52,
+  "corpus": "tables of 52 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8806",
+  "group": "viewtemplate",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8806; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0604",
+  "test": "extra::FamCensusThirtyFourViewTemplateLinkOverrides",
+  "op": "ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table",
+  "statement": "Dino 8 view template include flag for link overrides (kernel setting_tables): the template has an include flag link_overrides (default off, accepting only on and off) and a value for the view parameter link_overrides (a whole number from 0 to 200 with default 0); applying the template to a view copies that value into the view only when the flag is on and leaves every other parameter of the view as it is, as one undo step; the template saves to text and loads back to the same state, a refused text or line giving a message that names the setting.",
+  "rest": "the dialog where users tick the include flag, the drawn effect of the view parameter itself, the other parameters a template can control, applying a template to several views or by view type, and equality of results with the reference application's view templates",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the view parameter link_overrides is declared in the template model as a whole number from 0 to 200 with default 0: every declared value is accepted and stored in its canonical text (6 accepted texts), 13 other texts are refused with a message that names link_overrides and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+   },
+   {
+    "id": "c2",
+    "text": "the include flag link_overrides exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+   },
+   {
+    "id": "c3",
+    "text": "applying a template whose flag link_overrides is on copies the template's value of link_overrides into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+   },
+   {
+    "id": "c4",
+    "text": "applying a template whose flag link_overrides is off leaves the view's link_overrides as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only link_overrides is left out"
+   },
+   {
+    "id": "c5",
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+   }
+  ],
+  "cases": 52,
+  "corpus": "tables of 52 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8807",
+  "group": "viewtemplate",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8807; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0605",
+  "test": "extra::FamCensusThirtyFourViewTemplateModelDisplay",
+  "op": "ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table",
+  "statement": "Dino 8 view template include flag for model display (kernel setting_tables): the template has an include flag model_display (default off, accepting only on and off) and a value for the view parameter model_display (one of wireframe, hidden, shaded, flat, realistic with default shaded); applying the template to a view copies that value into the view only when the flag is on and leaves every other parameter of the view as it is, as one undo step; the template saves to text and loads back to the same state, a refused text or line giving a message that names the setting.",
+  "rest": "the dialog where users tick the include flag, the drawn effect of the view parameter itself, the other parameters a template can control, applying a template to several views or by view type, and equality of results with the reference application's view templates",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the view parameter model_display is declared in the template model as one of wireframe, hidden, shaded, flat, realistic with default shaded: every declared value is accepted and stored in its canonical text (5 accepted texts), 7 other texts are refused with a message that names model_display and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+   },
+   {
+    "id": "c2",
+    "text": "the include flag model_display exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+   },
+   {
+    "id": "c3",
+    "text": "applying a template whose flag model_display is on copies the template's value of model_display into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+   },
+   {
+    "id": "c4",
+    "text": "applying a template whose flag model_display is off leaves the view's model_display as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only model_display is left out"
+   },
+   {
+    "id": "c5",
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+   }
+  ],
+  "cases": 45,
+  "corpus": "tables of 45 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8808",
+  "group": "viewtemplate",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8808; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0606",
+  "test": "extra::FamCensusThirtyFourViewTemplateShadows",
+  "op": "ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table",
+  "statement": "Dino 8 view template include flag for shadows (kernel setting_tables): the template has an include flag shadows (default off, accepting only on and off) and a value for the view parameter shadows (an on/off flag with default off); applying the template to a view copies that value into the view only when the flag is on and leaves every other parameter of the view as it is, as one undo step; the template saves to text and loads back to the same state, a refused text or line giving a message that names the setting.",
+  "rest": "the dialog where users tick the include flag, the drawn effect of the view parameter itself, the other parameters a template can control, applying a template to several views or by view type, and equality of results with the reference application's view templates",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the view parameter shadows is declared in the template model as an on/off flag with default off: every declared value is accepted and stored in its canonical text (2 accepted texts), 8 other texts are refused with a message that names shadows and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+   },
+   {
+    "id": "c2",
+    "text": "the include flag shadows exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+   },
+   {
+    "id": "c3",
+    "text": "applying a template whose flag shadows is on copies the template's value of shadows into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+   },
+   {
+    "id": "c4",
+    "text": "applying a template whose flag shadows is off leaves the view's shadows as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only shadows is left out"
+   },
+   {
+    "id": "c5",
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+   }
+  ],
+  "cases": 43,
+  "corpus": "tables of 43 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8809",
+  "group": "viewtemplate",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8809; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0607",
+  "test": "extra::FamCensusThirtyFourViewTemplateSketchyLines",
+  "op": "ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table",
+  "statement": "Dino 8 view template include flag for sketchy lines (kernel setting_tables): the template has an include flag sketchy_lines (default off, accepting only on and off) and a value for the view parameter sketchy_lines (an on/off flag with default off); applying the template to a view copies that value into the view only when the flag is on and leaves every other parameter of the view as it is, as one undo step; the template saves to text and loads back to the same state, a refused text or line giving a message that names the setting.",
+  "rest": "the dialog where users tick the include flag, the drawn effect of the view parameter itself, the other parameters a template can control, applying a template to several views or by view type, and equality of results with the reference application's view templates",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the view parameter sketchy_lines is declared in the template model as an on/off flag with default off: every declared value is accepted and stored in its canonical text (2 accepted texts), 8 other texts are refused with a message that names sketchy_lines and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+   },
+   {
+    "id": "c2",
+    "text": "the include flag sketchy_lines exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+   },
+   {
+    "id": "c3",
+    "text": "applying a template whose flag sketchy_lines is on copies the template's value of sketchy_lines into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+   },
+   {
+    "id": "c4",
+    "text": "applying a template whose flag sketchy_lines is off leaves the view's sketchy_lines as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only sketchy_lines is left out"
+   },
+   {
+    "id": "c5",
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+   }
+  ],
+  "cases": 43,
+  "corpus": "tables of 43 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8810",
+  "group": "viewtemplate",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8810; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0608",
+  "test": "extra::FamCensusThirtyFourViewTemplateLighting",
+  "op": "ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table",
+  "statement": "Dino 8 view template include flag for lighting (kernel setting_tables): the template has an include flag lighting (default off, accepting only on and off) and a value for the view parameter lighting (one of none, sun, artificial, both with default sun); applying the template to a view copies that value into the view only when the flag is on and leaves every other parameter of the view as it is, as one undo step; the template saves to text and loads back to the same state, a refused text or line giving a message that names the setting.",
+  "rest": "the dialog where users tick the include flag, the drawn effect of the view parameter itself, the other parameters a template can control, applying a template to several views or by view type, and equality of results with the reference application's view templates",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the view parameter lighting is declared in the template model as one of none, sun, artificial, both with default sun: every declared value is accepted and stored in its canonical text (4 accepted texts), 7 other texts are refused with a message that names lighting and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+   },
+   {
+    "id": "c2",
+    "text": "the include flag lighting exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+   },
+   {
+    "id": "c3",
+    "text": "applying a template whose flag lighting is on copies the template's value of lighting into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+   },
+   {
+    "id": "c4",
+    "text": "applying a template whose flag lighting is off leaves the view's lighting as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only lighting is left out"
+   },
+   {
+    "id": "c5",
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+   }
+  ],
+  "cases": 44,
+  "corpus": "tables of 44 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8811",
+  "group": "viewtemplate",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8811; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0609",
+  "test": "extra::FamCensusThirtyFourViewTemplateExposure",
+  "op": "ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table",
+  "statement": "Dino 8 view template include flag for exposure (kernel setting_tables): the template has an include flag exposure (default off, accepting only on and off) and a value for the view parameter exposure (a number from -5 to 5 with default 0); applying the template to a view copies that value into the view only when the flag is on and leaves every other parameter of the view as it is, as one undo step; the template saves to text and loads back to the same state, a refused text or line giving a message that names the setting.",
+  "rest": "the dialog where users tick the include flag, the drawn effect of the view parameter itself, the other parameters a template can control, applying a template to several views or by view type, and equality of results with the reference application's view templates",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the view parameter exposure is declared in the template model as a number from -5 to 5 with default 0: every declared value is accepted and stored in its canonical text (7 accepted texts), 14 other texts are refused with a message that names exposure and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+   },
+   {
+    "id": "c2",
+    "text": "the include flag exposure exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+   },
+   {
+    "id": "c3",
+    "text": "applying a template whose flag exposure is on copies the template's value of exposure into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+   },
+   {
+    "id": "c4",
+    "text": "applying a template whose flag exposure is off leaves the view's exposure as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only exposure is left out"
+   },
+   {
+    "id": "c5",
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+   }
+  ],
+  "cases": 54,
+  "corpus": "tables of 54 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8812",
+  "group": "viewtemplate",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8812; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0610",
+  "test": "extra::FamCensusThirtyFourViewTemplateDepthCueing",
+  "op": "ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table",
+  "statement": "Dino 8 view template include flag for depth cueing (kernel setting_tables): the template has an include flag depth_cueing (default off, accepting only on and off) and a value for the view parameter depth_cueing (an on/off flag with default off); applying the template to a view copies that value into the view only when the flag is on and leaves every other parameter of the view as it is, as one undo step; the template saves to text and loads back to the same state, a refused text or line giving a message that names the setting.",
+  "rest": "the dialog where users tick the include flag, the drawn effect of the view parameter itself, the other parameters a template can control, applying a template to several views or by view type, and equality of results with the reference application's view templates",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the view parameter depth_cueing is declared in the template model as an on/off flag with default off: every declared value is accepted and stored in its canonical text (2 accepted texts), 8 other texts are refused with a message that names depth_cueing and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+   },
+   {
+    "id": "c2",
+    "text": "the include flag depth_cueing exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+   },
+   {
+    "id": "c3",
+    "text": "applying a template whose flag depth_cueing is on copies the template's value of depth_cueing into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+   },
+   {
+    "id": "c4",
+    "text": "applying a template whose flag depth_cueing is off leaves the view's depth_cueing as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only depth_cueing is left out"
+   },
+   {
+    "id": "c5",
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+   }
+  ],
+  "cases": 43,
+  "corpus": "tables of 43 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8813",
+  "group": "viewtemplate",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8813; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0611",
+  "test": "extra::FamCensusThirtyFourViewTemplateDetailLevel",
+  "op": "ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table",
+  "statement": "Dino 8 view template include flag for detail level (kernel setting_tables): the template has an include flag detail_level (default off, accepting only on and off) and a value for the view parameter detail_level (one of coarse, medium, fine with default medium); applying the template to a view copies that value into the view only when the flag is on and leaves every other parameter of the view as it is, as one undo step; the template saves to text and loads back to the same state, a refused text or line giving a message that names the setting.",
+  "rest": "the dialog where users tick the include flag, the drawn effect of the view parameter itself, the other parameters a template can control, applying a template to several views or by view type, and equality of results with the reference application's view templates",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the view parameter detail_level is declared in the template model as one of coarse, medium, fine with default medium: every declared value is accepted and stored in its canonical text (3 accepted texts), 7 other texts are refused with a message that names detail_level and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+   },
+   {
+    "id": "c2",
+    "text": "the include flag detail_level exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+   },
+   {
+    "id": "c3",
+    "text": "applying a template whose flag detail_level is on copies the template's value of detail_level into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+   },
+   {
+    "id": "c4",
+    "text": "applying a template whose flag detail_level is off leaves the view's detail_level as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only detail_level is left out"
+   },
+   {
+    "id": "c5",
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+   }
+  ],
+  "cases": 43,
+  "corpus": "tables of 43 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8814",
+  "group": "viewtemplate",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8814; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0612",
+  "test": "extra::FamCensusThirtyFourViewTemplateScale",
+  "op": "ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table",
+  "statement": "Dino 8 view template include flag for scale (kernel setting_tables): the template has an include flag scale (default off, accepting only on and off) and a value for the view parameter scale (a whole number from 1 to 10000 with default 100); applying the template to a view copies that value into the view only when the flag is on and leaves every other parameter of the view as it is, as one undo step; the template saves to text and loads back to the same state, a refused text or line giving a message that names the setting.",
+  "rest": "the dialog where users tick the include flag, the drawn effect of the view parameter itself, the other parameters a template can control, applying a template to several views or by view type, and equality of results with the reference application's view templates",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the view parameter scale is declared in the template model as a whole number from 1 to 10000 with default 100: every declared value is accepted and stored in its canonical text (7 accepted texts), 13 other texts are refused with a message that names scale and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+   },
+   {
+    "id": "c2",
+    "text": "the include flag scale exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+   },
+   {
+    "id": "c3",
+    "text": "applying a template whose flag scale is on copies the template's value of scale into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+   },
+   {
+    "id": "c4",
+    "text": "applying a template whose flag scale is off leaves the view's scale as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only scale is left out"
+   },
+   {
+    "id": "c5",
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+   }
+  ],
+  "cases": 53,
+  "corpus": "tables of 53 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8815",
+  "group": "viewtemplate",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8815; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0613",
+  "test": "extra::FamCensusThirtyFourViewTemplateViewRange",
+  "op": "ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table",
+  "statement": "Dino 8 view template include flag for view range (kernel setting_tables): the template has an include flag view_range_cut_height (default off, accepting only on and off) and a value for the view parameter view_range_cut_height (a number from 0 to 10 with default 1.2); applying the template to a view copies that value into the view only when the flag is on and leaves every other parameter of the view as it is, as one undo step; the template saves to text and loads back to the same state, a refused text or line giving a message that names the setting.",
+  "rest": "the dialog where users tick the include flag, the drawn effect of the view parameter itself, the other parameters a template can control, applying a template to several views or by view type, and equality of results with the reference application's view templates",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the view parameter view_range_cut_height is declared in the template model as a number from 0 to 10 with default 1.2: every declared value is accepted and stored in its canonical text (8 accepted texts), 14 other texts are refused with a message that names view_range_cut_height and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+   },
+   {
+    "id": "c2",
+    "text": "the include flag view_range_cut_height exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+   },
+   {
+    "id": "c3",
+    "text": "applying a template whose flag view_range_cut_height is on copies the template's value of view_range_cut_height into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+   },
+   {
+    "id": "c4",
+    "text": "applying a template whose flag view_range_cut_height is off leaves the view's view_range_cut_height as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only view_range_cut_height is left out"
+   },
+   {
+    "id": "c5",
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+   }
+  ],
+  "cases": 55,
+  "corpus": "tables of 55 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8816",
+  "group": "viewtemplate",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8816; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0614",
+  "test": "extra::FamCensusThirtyFourViewTemplatePhaseFilter",
+  "op": "ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table",
+  "statement": "Dino 8 view template include flag for phase filter (kernel setting_tables): the template has an include flag phase_filter (default off, accepting only on and off) and a value for the view parameter phase_filter (one of show_all, show_new, show_existing, show_demolished with default show_all); applying the template to a view copies that value into the view only when the flag is on and leaves every other parameter of the view as it is, as one undo step; the template saves to text and loads back to the same state, a refused text or line giving a message that names the setting.",
+  "rest": "the dialog where users tick the include flag, the drawn effect of the view parameter itself, the other parameters a template can control, applying a template to several views or by view type, and equality of results with the reference application's view templates",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the view parameter phase_filter is declared in the template model as one of show_all, show_new, show_existing, show_demolished with default show_all: every declared value is accepted and stored in its canonical text (4 accepted texts), 7 other texts are refused with a message that names phase_filter and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+   },
+   {
+    "id": "c2",
+    "text": "the include flag phase_filter exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+   },
+   {
+    "id": "c3",
+    "text": "applying a template whose flag phase_filter is on copies the template's value of phase_filter into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+   },
+   {
+    "id": "c4",
+    "text": "applying a template whose flag phase_filter is off leaves the view's phase_filter as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only phase_filter is left out"
+   },
+   {
+    "id": "c5",
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+   }
+  ],
+  "cases": 44,
+  "corpus": "tables of 44 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8817",
+  "group": "viewtemplate",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8817; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0615",
+  "test": "extra::FamCensusThirtyFourViewTemplateDiscipline",
+  "op": "ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table",
+  "statement": "Dino 8 view template include flag for discipline (kernel setting_tables): the template has an include flag discipline (default off, accepting only on and off) and a value for the view parameter discipline (one of architecture, structure, mechanical, electrical, plumbing, coordination with default coordination); applying the template to a view copies that value into the view only when the flag is on and leaves every other parameter of the view as it is, as one undo step; the template saves to text and loads back to the same state, a refused text or line giving a message that names the setting.",
+  "rest": "the dialog where users tick the include flag, the drawn effect of the view parameter itself, the other parameters a template can control, applying a template to several views or by view type, and equality of results with the reference application's view templates",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the view parameter discipline is declared in the template model as one of architecture, structure, mechanical, electrical, plumbing, coordination with default coordination: every declared value is accepted and stored in its canonical text (6 accepted texts), 7 other texts are refused with a message that names discipline and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+   },
+   {
+    "id": "c2",
+    "text": "the include flag discipline exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+   },
+   {
+    "id": "c3",
+    "text": "applying a template whose flag discipline is on copies the template's value of discipline into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+   },
+   {
+    "id": "c4",
+    "text": "applying a template whose flag discipline is off leaves the view's discipline as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only discipline is left out"
+   },
+   {
+    "id": "c5",
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+   }
+  ],
+  "cases": 46,
+  "corpus": "tables of 46 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8818",
+  "group": "viewtemplate",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8818; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0616",
+  "test": "extra::FamCensusThirtyFourViewTemplateUnderlayOrientation",
+  "op": "ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table",
+  "statement": "Dino 8 view template include flag for underlay orientation (kernel setting_tables): the template has an include flag underlay_orientation (default off, accepting only on and off) and a value for the view parameter underlay_orientation (one of look_down, look_up with default look_down); applying the template to a view copies that value into the view only when the flag is on and leaves every other parameter of the view as it is, as one undo step; the template saves to text and loads back to the same state, a refused text or line giving a message that names the setting.",
+  "rest": "the dialog where users tick the include flag, the drawn effect of the view parameter itself, the other parameters a template can control, applying a template to several views or by view type, and equality of results with the reference application's view templates",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the view parameter underlay_orientation is declared in the template model as one of look_down, look_up with default look_down: every declared value is accepted and stored in its canonical text (2 accepted texts), 7 other texts are refused with a message that names underlay_orientation and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+   },
+   {
+    "id": "c2",
+    "text": "the include flag underlay_orientation exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+   },
+   {
+    "id": "c3",
+    "text": "applying a template whose flag underlay_orientation is on copies the template's value of underlay_orientation into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+   },
+   {
+    "id": "c4",
+    "text": "applying a template whose flag underlay_orientation is off leaves the view's underlay_orientation as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only underlay_orientation is left out"
+   },
+   {
+    "id": "c5",
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+   }
+  ],
+  "cases": 42,
+  "corpus": "tables of 42 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8819",
+  "group": "viewtemplate",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8819; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0617",
+  "test": "extra::FamCensusThirtyFourViewTemplateFarClipping",
+  "op": "ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table",
+  "statement": "Dino 8 view template include flag for far clipping (kernel setting_tables): the template has an include flag far_clipping (default off, accepting only on and off) and a value for the view parameter far_clipping (one of none, clip_without_line, clip_with_line with default none); applying the template to a view copies that value into the view only when the flag is on and leaves every other parameter of the view as it is, as one undo step; the template saves to text and loads back to the same state, a refused text or line giving a message that names the setting.",
+  "rest": "the dialog where users tick the include flag, the drawn effect of the view parameter itself, the other parameters a template can control, applying a template to several views or by view type, and equality of results with the reference application's view templates",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the view parameter far_clipping is declared in the template model as one of none, clip_without_line, clip_with_line with default none: every declared value is accepted and stored in its canonical text (3 accepted texts), 7 other texts are refused with a message that names far_clipping and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+   },
+   {
+    "id": "c2",
+    "text": "the include flag far_clipping exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+   },
+   {
+    "id": "c3",
+    "text": "applying a template whose flag far_clipping is on copies the template's value of far_clipping into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+   },
+   {
+    "id": "c4",
+    "text": "applying a template whose flag far_clipping is off leaves the view's far_clipping as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only far_clipping is left out"
+   },
+   {
+    "id": "c5",
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+   }
+  ],
+  "cases": 43,
+  "corpus": "tables of 43 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8820",
+  "group": "viewtemplate",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8820; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0618",
+  "test": "extra::FamCensusThirtyFourViewTemplatePartsVisibility",
+  "op": "ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table",
+  "statement": "Dino 8 view template include flag for parts visibility (kernel setting_tables): the template has an include flag parts_visibility (default off, accepting only on and off) and a value for the view parameter parts_visibility (one of parts, original, both with default original); applying the template to a view copies that value into the view only when the flag is on and leaves every other parameter of the view as it is, as one undo step; the template saves to text and loads back to the same state, a refused text or line giving a message that names the setting.",
+  "rest": "the dialog where users tick the include flag, the drawn effect of the view parameter itself, the other parameters a template can control, applying a template to several views or by view type, and equality of results with the reference application's view templates",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the view parameter parts_visibility is declared in the template model as one of parts, original, both with default original: every declared value is accepted and stored in its canonical text (3 accepted texts), 7 other texts are refused with a message that names parts_visibility and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+   },
+   {
+    "id": "c2",
+    "text": "the include flag parts_visibility exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+   },
+   {
+    "id": "c3",
+    "text": "applying a template whose flag parts_visibility is on copies the template's value of parts_visibility into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+   },
+   {
+    "id": "c4",
+    "text": "applying a template whose flag parts_visibility is off leaves the view's parts_visibility as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only parts_visibility is left out"
+   },
+   {
+    "id": "c5",
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+   }
+  ],
+  "cases": 43,
+  "corpus": "tables of 43 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8821",
+  "group": "viewtemplate",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8821; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0619",
+  "test": "extra::FamCensusThirtyFourViewTemplateShowHiddenLines",
+  "op": "ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table",
+  "statement": "Dino 8 view template include flag for hidden lines (kernel setting_tables): the template has an include flag show_hidden_lines (default off, accepting only on and off) and a value for the view parameter show_hidden_lines (one of by_discipline, all, none with default by_discipline); applying the template to a view copies that value into the view only when the flag is on and leaves every other parameter of the view as it is, as one undo step; the template saves to text and loads back to the same state, a refused text or line giving a message that names the setting.",
+  "rest": "the dialog where users tick the include flag, the drawn effect of the view parameter itself, the other parameters a template can control, applying a template to several views or by view type, and equality of results with the reference application's view templates",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the view parameter show_hidden_lines is declared in the template model as one of by_discipline, all, none with default by_discipline: every declared value is accepted and stored in its canonical text (3 accepted texts), 7 other texts are refused with a message that names show_hidden_lines and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+   },
+   {
+    "id": "c2",
+    "text": "the include flag show_hidden_lines exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+   },
+   {
+    "id": "c3",
+    "text": "applying a template whose flag show_hidden_lines is on copies the template's value of show_hidden_lines into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+   },
+   {
+    "id": "c4",
+    "text": "applying a template whose flag show_hidden_lines is off leaves the view's show_hidden_lines as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only show_hidden_lines is left out"
+   },
+   {
+    "id": "c5",
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+   }
+  ],
+  "cases": 43,
+  "corpus": "tables of 43 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8822",
+  "group": "viewtemplate",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8822; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0620",
+  "test": "extra::FamCensusThirtyFourViewTemplateColorSchemeLocation",
+  "op": "ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table",
+  "statement": "Dino 8 view template include flag for colour scheme location (kernel setting_tables): the template has an include flag color_scheme_location (default off, accepting only on and off) and a value for the view parameter color_scheme_location (one of background, foreground with default background); applying the template to a view copies that value into the view only when the flag is on and leaves every other parameter of the view as it is, as one undo step; the template saves to text and loads back to the same state, a refused text or line giving a message that names the setting.",
+  "rest": "the dialog where users tick the include flag, the drawn effect of the view parameter itself, the other parameters a template can control, applying a template to several views or by view type, and equality of results with the reference application's view templates",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the view parameter color_scheme_location is declared in the template model as one of background, foreground with default background: every declared value is accepted and stored in its canonical text (2 accepted texts), 7 other texts are refused with a message that names color_scheme_location and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+   },
+   {
+    "id": "c2",
+    "text": "the include flag color_scheme_location exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+   },
+   {
+    "id": "c3",
+    "text": "applying a template whose flag color_scheme_location is on copies the template's value of color_scheme_location into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+   },
+   {
+    "id": "c4",
+    "text": "applying a template whose flag color_scheme_location is off leaves the view's color_scheme_location as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only color_scheme_location is left out"
+   },
+   {
+    "id": "c5",
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+   }
+  ],
+  "cases": 42,
+  "corpus": "tables of 42 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8823",
+  "group": "viewtemplate",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8823; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0621",
+  "test": "extra::FamCensusThirtyFourViewTemplateColorSchemeName",
+  "op": "ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table",
+  "statement": "Dino 8 view template include flag for colour scheme (kernel setting_tables): the template has an include flag color_scheme (default off, accepting only on and off) and a value for the view parameter color_scheme (one of none, rooms, areas, departments with default none); applying the template to a view copies that value into the view only when the flag is on and leaves every other parameter of the view as it is, as one undo step; the template saves to text and loads back to the same state, a refused text or line giving a message that names the setting.",
+  "rest": "the dialog where users tick the include flag, the drawn effect of the view parameter itself, the other parameters a template can control, applying a template to several views or by view type, and equality of results with the reference application's view templates",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the view parameter color_scheme is declared in the template model as one of none, rooms, areas, departments with default none: every declared value is accepted and stored in its canonical text (4 accepted texts), 7 other texts are refused with a message that names color_scheme and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+   },
+   {
+    "id": "c2",
+    "text": "the include flag color_scheme exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+   },
+   {
+    "id": "c3",
+    "text": "applying a template whose flag color_scheme is on copies the template's value of color_scheme into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+   },
+   {
+    "id": "c4",
+    "text": "applying a template whose flag color_scheme is off leaves the view's color_scheme as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only color_scheme is left out"
+   },
+   {
+    "id": "c5",
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+   }
+  ],
+  "cases": 44,
+  "corpus": "tables of 44 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8824",
+  "group": "viewtemplate",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8824; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0622",
+  "test": "extra::FamCensusThirtyFourViewTemplateSystemColorSchemes",
+  "op": "ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table",
+  "statement": "Dino 8 view template include flag for system colour schemes (kernel setting_tables): the template has an include flag system_color_schemes (default off, accepting only on and off) and a value for the view parameter system_color_schemes (an on/off flag with default off); applying the template to a view copies that value into the view only when the flag is on and leaves every other parameter of the view as it is, as one undo step; the template saves to text and loads back to the same state, a refused text or line giving a message that names the setting.",
+  "rest": "the dialog where users tick the include flag, the drawn effect of the view parameter itself, the other parameters a template can control, applying a template to several views or by view type, and equality of results with the reference application's view templates",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the view parameter system_color_schemes is declared in the template model as an on/off flag with default off: every declared value is accepted and stored in its canonical text (2 accepted texts), 8 other texts are refused with a message that names system_color_schemes and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+   },
+   {
+    "id": "c2",
+    "text": "the include flag system_color_schemes exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+   },
+   {
+    "id": "c3",
+    "text": "applying a template whose flag system_color_schemes is on copies the template's value of system_color_schemes into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+   },
+   {
+    "id": "c4",
+    "text": "applying a template whose flag system_color_schemes is off leaves the view's system_color_schemes as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only system_color_schemes is left out"
+   },
+   {
+    "id": "c5",
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+   }
+  ],
+  "cases": 43,
+  "corpus": "tables of 43 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8825",
+  "group": "viewtemplate",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8825; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0623",
+  "test": "extra::FamCensusThirtyFourViewTemplateAnalysisDisplayStyle",
+  "op": "ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table",
+  "statement": "Dino 8 view template include flag for analysis display style (kernel setting_tables): the template has an include flag analysis_display_style (default off, accepting only on and off) and a value for the view parameter analysis_display_style (one of none, surface, markers, vectors with default none); applying the template to a view copies that value into the view only when the flag is on and leaves every other parameter of the view as it is, as one undo step; the template saves to text and loads back to the same state, a refused text or line giving a message that names the setting.",
+  "rest": "the dialog where users tick the include flag, the drawn effect of the view parameter itself, the other parameters a template can control, applying a template to several views or by view type, and equality of results with the reference application's view templates",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the view parameter analysis_display_style is declared in the template model as one of none, surface, markers, vectors with default none: every declared value is accepted and stored in its canonical text (4 accepted texts), 7 other texts are refused with a message that names analysis_display_style and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+   },
+   {
+    "id": "c2",
+    "text": "the include flag analysis_display_style exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+   },
+   {
+    "id": "c3",
+    "text": "applying a template whose flag analysis_display_style is on copies the template's value of analysis_display_style into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+   },
+   {
+    "id": "c4",
+    "text": "applying a template whose flag analysis_display_style is off leaves the view's analysis_display_style as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only analysis_display_style is left out"
+   },
+   {
+    "id": "c5",
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+   }
+  ],
+  "cases": 44,
+  "corpus": "tables of 44 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8826",
+  "group": "viewtemplate",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8826; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0624",
+  "test": "extra::FamCensusThirtyFourViewTemplateSunPath",
+  "op": "ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table",
+  "statement": "Dino 8 view template include flag for sun path (kernel setting_tables): the template has an include flag sun_path (default off, accepting only on and off) and a value for the view parameter sun_path (an on/off flag with default off); applying the template to a view copies that value into the view only when the flag is on and leaves every other parameter of the view as it is, as one undo step; the template saves to text and loads back to the same state, a refused text or line giving a message that names the setting.",
+  "rest": "the dialog where users tick the include flag, the drawn effect of the view parameter itself, the other parameters a template can control, applying a template to several views or by view type, and equality of results with the reference application's view templates",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the view parameter sun_path is declared in the template model as an on/off flag with default off: every declared value is accepted and stored in its canonical text (2 accepted texts), 8 other texts are refused with a message that names sun_path and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+   },
+   {
+    "id": "c2",
+    "text": "the include flag sun_path exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+   },
+   {
+    "id": "c3",
+    "text": "applying a template whose flag sun_path is on copies the template's value of sun_path into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+   },
+   {
+    "id": "c4",
+    "text": "applying a template whose flag sun_path is off leaves the view's sun_path as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only sun_path is left out"
+   },
+   {
+    "id": "c5",
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+   }
+  ],
+  "cases": 43,
+  "corpus": "tables of 43 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8827",
+  "group": "viewtemplate",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8827; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0625",
+  "test": "extra::FamCensusThirtyFourViewTemplateOrientation",
+  "op": "ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table",
+  "statement": "Dino 8 view template include flag for orientation (kernel setting_tables): the template has an include flag orientation (default off, accepting only on and off) and a value for the view parameter orientation (one of project_north, true_north with default project_north); applying the template to a view copies that value into the view only when the flag is on and leaves every other parameter of the view as it is, as one undo step; the template saves to text and loads back to the same state, a refused text or line giving a message that names the setting.",
+  "rest": "the dialog where users tick the include flag, the drawn effect of the view parameter itself, the other parameters a template can control, applying a template to several views or by view type, and equality of results with the reference application's view templates",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the view parameter orientation is declared in the template model as one of project_north, true_north with default project_north: every declared value is accepted and stored in its canonical text (2 accepted texts), 7 other texts are refused with a message that names orientation and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+   },
+   {
+    "id": "c2",
+    "text": "the include flag orientation exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+   },
+   {
+    "id": "c3",
+    "text": "applying a template whose flag orientation is on copies the template's value of orientation into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+   },
+   {
+    "id": "c4",
+    "text": "applying a template whose flag orientation is off leaves the view's orientation as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only orientation is left out"
+   },
+   {
+    "id": "c5",
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+   }
+  ],
+  "cases": 42,
+  "corpus": "tables of 42 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8828",
+  "group": "viewtemplate",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8828; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0626",
+  "test": "extra::FamCensusThirtyFourViewTemplateVisibleInOption",
+  "op": "ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table",
+  "statement": "Dino 8 view template include flag for visible in option (kernel setting_tables): the template has an include flag visible_in_option (default off, accepting only on and off) and a value for the view parameter visible_in_option (one of primary_only, all_options with default primary_only); applying the template to a view copies that value into the view only when the flag is on and leaves every other parameter of the view as it is, as one undo step; the template saves to text and loads back to the same state, a refused text or line giving a message that names the setting.",
+  "rest": "the dialog where users tick the include flag, the drawn effect of the view parameter itself, the other parameters a template can control, applying a template to several views or by view type, and equality of results with the reference application's view templates",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the view parameter visible_in_option is declared in the template model as one of primary_only, all_options with default primary_only: every declared value is accepted and stored in its canonical text (2 accepted texts), 7 other texts are refused with a message that names visible_in_option and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+   },
+   {
+    "id": "c2",
+    "text": "the include flag visible_in_option exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+   },
+   {
+    "id": "c3",
+    "text": "applying a template whose flag visible_in_option is on copies the template's value of visible_in_option into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+   },
+   {
+    "id": "c4",
+    "text": "applying a template whose flag visible_in_option is off leaves the view's visible_in_option as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only visible_in_option is left out"
+   },
+   {
+    "id": "c5",
+    "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+   }
+  ],
+  "cases": 42,
+  "corpus": "tables of 42 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8829",
+  "group": "viewtemplate",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ViewTemplateParameters, ViewTemplateIncludes, ApplyViewTemplate and Table in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8829; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1150",
+  "test": "extra::FamCensusThirtyFourViewCubeShowCube",
+  "op": "ViewCubeSettings, Table",
+  "statement": "Dino 8 view cube setting show_cube (kernel setting_tables): declared as an on/off flag with default on; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the setting and what is expected and leaves the value as it was; the settings save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the drawn view cube and its mouse behaviour, the interface that edits the setting, and equality of the drawn result with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting show_cube of the view cube settings is declared as an on/off flag with default on: every declared value is accepted and stored in its canonical text (2 accepted texts), 8 other texts are refused with a message that names show_cube and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+   },
+   {
+    "id": "c2",
+    "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+   },
+   {
+    "id": "c3",
+    "text": "changes of show_cube are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 25,
+  "corpus": "tables of 25 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8830",
+  "group": "viewcube",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ViewCubeSettings, Table in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8830; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1151",
+  "test": "extra::FamCensusThirtyFourViewCubeShowCompass",
+  "op": "ViewCubeSettings, Table",
+  "statement": "Dino 8 view cube setting show_compass (kernel setting_tables): declared as an on/off flag with default on; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the setting and what is expected and leaves the value as it was; the settings save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the drawn view cube and its mouse behaviour, the interface that edits the setting, and equality of the drawn result with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting show_compass of the view cube settings is declared as an on/off flag with default on: every declared value is accepted and stored in its canonical text (2 accepted texts), 8 other texts are refused with a message that names show_compass and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+   },
+   {
+    "id": "c2",
+    "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+   },
+   {
+    "id": "c3",
+    "text": "changes of show_compass are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 25,
+  "corpus": "tables of 25 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8831",
+  "group": "viewcube",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ViewCubeSettings, Table in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8831; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1152",
+  "test": "extra::FamCensusThirtyFourViewCubeScreenPosition",
+  "op": "ViewCubeSettings, Table",
+  "statement": "Dino 8 view cube setting screen_position (kernel setting_tables): declared as one of top_right, top_left, bottom_right, bottom_left with default top_right; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the setting and what is expected and leaves the value as it was; the settings save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the drawn view cube and its mouse behaviour, the interface that edits the setting, and equality of the drawn result with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting screen_position of the view cube settings is declared as one of top_right, top_left, bottom_right, bottom_left with default top_right: every declared value is accepted and stored in its canonical text (4 accepted texts), 7 other texts are refused with a message that names screen_position and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+   },
+   {
+    "id": "c2",
+    "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+   },
+   {
+    "id": "c3",
+    "text": "changes of screen_position are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 26,
+  "corpus": "tables of 26 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8832",
+  "group": "viewcube",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ViewCubeSettings, Table in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8832; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1153",
+  "test": "extra::FamCensusThirtyFourViewCubeSize",
+  "op": "ViewCubeSettings, Table",
+  "statement": "Dino 8 view cube setting size (kernel setting_tables): declared as one of tiny, small, normal, large with default normal; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the setting and what is expected and leaves the value as it was; the settings save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the drawn view cube and its mouse behaviour, the interface that edits the setting, and equality of the drawn result with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting size of the view cube settings is declared as one of tiny, small, normal, large with default normal: every declared value is accepted and stored in its canonical text (4 accepted texts), 7 other texts are refused with a message that names size and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+   },
+   {
+    "id": "c2",
+    "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+   },
+   {
+    "id": "c3",
+    "text": "changes of size are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 26,
+  "corpus": "tables of 26 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8833",
+  "group": "viewcube",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ViewCubeSettings, Table in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8833; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1154",
+  "test": "extra::FamCensusThirtyFourViewCubeInactiveOpacity",
+  "op": "ViewCubeSettings, Table",
+  "statement": "Dino 8 view cube setting inactive_opacity (kernel setting_tables): declared as a whole number from 0 to 100 with default 50; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the setting and what is expected and leaves the value as it was; the settings save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the drawn view cube and its mouse behaviour, the interface that edits the setting, and equality of the drawn result with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting inactive_opacity of the view cube settings is declared as a whole number from 0 to 100 with default 50: every declared value is accepted and stored in its canonical text (6 accepted texts), 13 other texts are refused with a message that names inactive_opacity and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+   },
+   {
+    "id": "c2",
+    "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+   },
+   {
+    "id": "c3",
+    "text": "changes of inactive_opacity are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 34,
+  "corpus": "tables of 34 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8834",
+  "group": "viewcube",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ViewCubeSettings, Table in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8834; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1155",
+  "test": "extra::FamCensusThirtyFourViewCubeSnapToClosest",
+  "op": "ViewCubeSettings, Table",
+  "statement": "Dino 8 view cube setting snap_to_closest (kernel setting_tables): declared as an on/off flag with default on; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the setting and what is expected and leaves the value as it was; the settings save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the drawn view cube and its mouse behaviour, the interface that edits the setting, and equality of the drawn result with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting snap_to_closest of the view cube settings is declared as an on/off flag with default on: every declared value is accepted and stored in its canonical text (2 accepted texts), 8 other texts are refused with a message that names snap_to_closest and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+   },
+   {
+    "id": "c2",
+    "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+   },
+   {
+    "id": "c3",
+    "text": "changes of snap_to_closest are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 25,
+  "corpus": "tables of 25 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8835",
+  "group": "viewcube",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ViewCubeSettings, Table in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8835; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1156",
+  "test": "extra::FamCensusThirtyFourViewCubeKeepUpright",
+  "op": "ViewCubeSettings, Table",
+  "statement": "Dino 8 view cube setting keep_upright (kernel setting_tables): declared as an on/off flag with default on; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the setting and what is expected and leaves the value as it was; the settings save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the drawn view cube and its mouse behaviour, the interface that edits the setting, and equality of the drawn result with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting keep_upright of the view cube settings is declared as an on/off flag with default on: every declared value is accepted and stored in its canonical text (2 accepted texts), 8 other texts are refused with a message that names keep_upright and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+   },
+   {
+    "id": "c2",
+    "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+   },
+   {
+    "id": "c3",
+    "text": "changes of keep_upright are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 25,
+  "corpus": "tables of 25 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8836",
+  "group": "viewcube",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ViewCubeSettings, Table in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8836; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1157",
+  "test": "extra::FamCensusThirtyFourViewCubeOrientToView",
+  "op": "ViewCubeSettings, Table",
+  "statement": "Dino 8 view cube setting orient_to_view (kernel setting_tables): declared as an on/off flag with default on; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the setting and what is expected and leaves the value as it was; the settings save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the drawn view cube and its mouse behaviour, the interface that edits the setting, and equality of the drawn result with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting orient_to_view of the view cube settings is declared as an on/off flag with default on: every declared value is accepted and stored in its canonical text (2 accepted texts), 8 other texts are refused with a message that names orient_to_view and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+   },
+   {
+    "id": "c2",
+    "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+   },
+   {
+    "id": "c3",
+    "text": "changes of orient_to_view are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 25,
+  "corpus": "tables of 25 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8837",
+  "group": "viewcube",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ViewCubeSettings, Table in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8837; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1877",
+  "test": "extra::FamCensusThirtyFourScriptEditorShowRunPreview",
+  "op": "ScriptEditorSettings, Table",
+  "statement": "Dino 8 script editor setting show_run_preview (kernel setting_tables): declared as an on/off flag with default off; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the setting and what is expected and leaves the value as it was; the settings save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the visual-programming editor and its preview that the setting acts on, the interface that edits it, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting show_run_preview of the script editor settings is declared as an on/off flag with default off: every declared value is accepted and stored in its canonical text (2 accepted texts), 8 other texts are refused with a message that names show_run_preview and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+   },
+   {
+    "id": "c2",
+    "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+   },
+   {
+    "id": "c3",
+    "text": "changes of show_run_preview are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 25,
+  "corpus": "tables of 25 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8838",
+  "group": "scripting",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ScriptEditorSettings, Table in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8838; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1878",
+  "test": "extra::FamCensusThirtyFourScriptEditorShowEdges",
+  "op": "ScriptEditorSettings, Table",
+  "statement": "Dino 8 script editor setting show_edges (kernel setting_tables): declared as an on/off flag with default off; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the setting and what is expected and leaves the value as it was; the settings save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the visual-programming editor and its preview that the setting acts on, the interface that edits it, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting show_edges of the script editor settings is declared as an on/off flag with default off: every declared value is accepted and stored in its canonical text (2 accepted texts), 8 other texts are refused with a message that names show_edges and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+   },
+   {
+    "id": "c2",
+    "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+   },
+   {
+    "id": "c3",
+    "text": "changes of show_edges are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 25,
+  "corpus": "tables of 25 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8839",
+  "group": "scripting",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ScriptEditorSettings, Table in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8839; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1879",
+  "test": "extra::FamCensusThirtyFourScriptEditorIsolateSelected",
+  "op": "ScriptEditorSettings, Table",
+  "statement": "Dino 8 script editor setting isolate_selected (kernel setting_tables): declared as an on/off flag with default off; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the setting and what is expected and leaves the value as it was; the settings save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the visual-programming editor and its preview that the setting acts on, the interface that edits it, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting isolate_selected of the script editor settings is declared as an on/off flag with default off: every declared value is accepted and stored in its canonical text (2 accepted texts), 8 other texts are refused with a message that names isolate_selected and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+   },
+   {
+    "id": "c2",
+    "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+   },
+   {
+    "id": "c3",
+    "text": "changes of isolate_selected are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 25,
+  "corpus": "tables of 25 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8840",
+  "group": "scripting",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ScriptEditorSettings, Table in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8840; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1880",
+  "test": "extra::FamCensusThirtyFourScriptEditorRenderPrecision",
+  "op": "ScriptEditorSettings, Table",
+  "statement": "Dino 8 script editor setting render_precision (kernel setting_tables): declared as a whole number from 1 to 1000 with default 128; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the setting and what is expected and leaves the value as it was; the settings save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the visual-programming editor and its preview that the setting acts on, the interface that edits it, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting render_precision of the script editor settings is declared as a whole number from 1 to 1000 with default 128: every declared value is accepted and stored in its canonical text (7 accepted texts), 13 other texts are refused with a message that names render_precision and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+   },
+   {
+    "id": "c2",
+    "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+   },
+   {
+    "id": "c3",
+    "text": "changes of render_precision are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 35,
+  "corpus": "tables of 35 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8841",
+  "group": "scripting",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ScriptEditorSettings, Table in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8841; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1883",
+  "test": "extra::FamCensusThirtyFourScriptEditorBackupInterval",
+  "op": "ScriptEditorSettings, Table",
+  "statement": "Dino 8 script editor setting backup_interval (kernel setting_tables): declared as a whole number from 1 to 1440 with default 60; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the setting and what is expected and leaves the value as it was; the settings save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the visual-programming editor and its preview that the setting acts on, the interface that edits it, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting backup_interval of the script editor settings is declared as a whole number from 1 to 1440 with default 60: every declared value is accepted and stored in its canonical text (7 accepted texts), 13 other texts are refused with a message that names backup_interval and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+   },
+   {
+    "id": "c2",
+    "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+   },
+   {
+    "id": "c3",
+    "text": "changes of backup_interval are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 35,
+  "corpus": "tables of 35 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8842",
+  "group": "scripting",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ScriptEditorSettings, Table in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8842; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1884",
+  "test": "extra::FamCensusThirtyFourScriptEditorPythonEngine",
+  "op": "ScriptEditorSettings, Table",
+  "statement": "Dino 8 script editor setting python_engine (kernel setting_tables): declared as one of classic, modern with default modern; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the setting and what is expected and leaves the value as it was; the settings save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the visual-programming editor and its preview that the setting acts on, the interface that edits it, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting python_engine of the script editor settings is declared as one of classic, modern with default modern: every declared value is accepted and stored in its canonical text (2 accepted texts), 7 other texts are refused with a message that names python_engine and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+   },
+   {
+    "id": "c2",
+    "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+   },
+   {
+    "id": "c3",
+    "text": "changes of python_engine are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 24,
+  "corpus": "tables of 24 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8843",
+  "group": "scripting",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ScriptEditorSettings, Table in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8843; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1885",
+  "test": "extra::FamCensusThirtyFourScriptEditorShowPreviewBubbles",
+  "op": "ScriptEditorSettings, Table",
+  "statement": "Dino 8 script editor setting show_preview_bubbles (kernel setting_tables): declared as an on/off flag with default on; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the setting and what is expected and leaves the value as it was; the settings save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the visual-programming editor and its preview that the setting acts on, the interface that edits it, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting show_preview_bubbles of the script editor settings is declared as an on/off flag with default on: every declared value is accepted and stored in its canonical text (2 accepted texts), 8 other texts are refused with a message that names show_preview_bubbles and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+   },
+   {
+    "id": "c2",
+    "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+   },
+   {
+    "id": "c3",
+    "text": "changes of show_preview_bubbles are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 25,
+  "corpus": "tables of 25 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8844",
+  "group": "scripting",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ScriptEditorSettings, Table in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8844; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1886",
+  "test": "extra::FamCensusThirtyFourScriptEditorConnectorType",
+  "op": "ScriptEditorSettings, Table",
+  "statement": "Dino 8 script editor setting connector_type (kernel setting_tables): declared as one of curved, polyline with default curved; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the setting and what is expected and leaves the value as it was; the settings save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the visual-programming editor and its preview that the setting acts on, the interface that edits it, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting connector_type of the script editor settings is declared as one of curved, polyline with default curved: every declared value is accepted and stored in its canonical text (2 accepted texts), 7 other texts are refused with a message that names connector_type and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+   },
+   {
+    "id": "c2",
+    "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+   },
+   {
+    "id": "c3",
+    "text": "changes of connector_type are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 24,
+  "corpus": "tables of 24 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8845",
+  "group": "scripting",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ScriptEditorSettings, Table in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8845; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1090",
+  "test": "extra::FamCensusThirtyFourPrintSetupPaperSize",
+  "op": "PrintSetupSettings, Table",
+  "statement": "Dino 8 print setup setting paper_size (kernel setting_tables): declared as one of a4, a3, a2, a1, a0, letter, tabloid with default a4; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the setting and what is expected and leaves the value as it was; the settings save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the print dialog and the printing itself, the effect of the setting on printed output, the interface that edits it, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting paper_size of the print setup settings is declared as one of a4, a3, a2, a1, a0, letter, tabloid with default a4: every declared value is accepted and stored in its canonical text (7 accepted texts), 7 other texts are refused with a message that names paper_size and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+   },
+   {
+    "id": "c2",
+    "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+   },
+   {
+    "id": "c3",
+    "text": "changes of paper_size are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 29,
+  "corpus": "tables of 29 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8846",
+  "group": "print",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code PrintSetupSettings, Table in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8846; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1091",
+  "test": "extra::FamCensusThirtyFourPrintSetupOrientation",
+  "op": "PrintSetupSettings, Table",
+  "statement": "Dino 8 print setup setting orientation (kernel setting_tables): declared as one of portrait, landscape with default landscape; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the setting and what is expected and leaves the value as it was; the settings save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the print dialog and the printing itself, the effect of the setting on printed output, the interface that edits it, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting orientation of the print setup settings is declared as one of portrait, landscape with default landscape: every declared value is accepted and stored in its canonical text (2 accepted texts), 7 other texts are refused with a message that names orientation and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+   },
+   {
+    "id": "c2",
+    "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+   },
+   {
+    "id": "c3",
+    "text": "changes of orientation are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 24,
+  "corpus": "tables of 24 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8847",
+  "group": "print",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code PrintSetupSettings, Table in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8847; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1092",
+  "test": "extra::FamCensusThirtyFourPrintSetupPaperPlacement",
+  "op": "PrintSetupSettings, Table",
+  "statement": "Dino 8 print setup setting paper_placement (kernel setting_tables): declared as one of center, offset with default center; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the setting and what is expected and leaves the value as it was; the settings save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the print dialog and the printing itself, the effect of the setting on printed output, the interface that edits it, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting paper_placement of the print setup settings is declared as one of center, offset with default center: every declared value is accepted and stored in its canonical text (2 accepted texts), 7 other texts are refused with a message that names paper_placement and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+   },
+   {
+    "id": "c2",
+    "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+   },
+   {
+    "id": "c3",
+    "text": "changes of paper_placement are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 24,
+  "corpus": "tables of 24 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8848",
+  "group": "print",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code PrintSetupSettings, Table in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8848; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1093",
+  "test": "extra::FamCensusThirtyFourPrintSetupHiddenLineViews",
+  "op": "PrintSetupSettings, Table",
+  "statement": "Dino 8 print setup setting hidden_line_views (kernel setting_tables): declared as one of vector, raster with default vector; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the setting and what is expected and leaves the value as it was; the settings save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the print dialog and the printing itself, the effect of the setting on printed output, the interface that edits it, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting hidden_line_views of the print setup settings is declared as one of vector, raster with default vector: every declared value is accepted and stored in its canonical text (2 accepted texts), 7 other texts are refused with a message that names hidden_line_views and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+   },
+   {
+    "id": "c2",
+    "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+   },
+   {
+    "id": "c3",
+    "text": "changes of hidden_line_views are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 24,
+  "corpus": "tables of 24 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8849",
+  "group": "print",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code PrintSetupSettings, Table in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8849; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1094",
+  "test": "extra::FamCensusThirtyFourPrintSetupZoomPercent",
+  "op": "PrintSetupSettings, Table",
+  "statement": "Dino 8 print setup setting zoom_percent (kernel setting_tables): declared as a whole number from 25 to 400 with default 100; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the setting and what is expected and leaves the value as it was; the settings save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the print dialog and the printing itself, the effect of the setting on printed output, the interface that edits it, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting zoom_percent of the print setup settings is declared as a whole number from 25 to 400 with default 100: every declared value is accepted and stored in its canonical text (7 accepted texts), 13 other texts are refused with a message that names zoom_percent and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+   },
+   {
+    "id": "c2",
+    "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+   },
+   {
+    "id": "c3",
+    "text": "changes of zoom_percent are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 35,
+  "corpus": "tables of 35 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8850",
+  "group": "print",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code PrintSetupSettings, Table in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8850; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1097",
+  "test": "extra::FamCensusThirtyFourPrintSetupRasterQuality",
+  "op": "PrintSetupSettings, Table",
+  "statement": "Dino 8 print setup setting raster_quality (kernel setting_tables): declared as one of low, general, high, presentation with default general; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the setting and what is expected and leaves the value as it was; the settings save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the print dialog and the printing itself, the effect of the setting on printed output, the interface that edits it, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting raster_quality of the print setup settings is declared as one of low, general, high, presentation with default general: every declared value is accepted and stored in its canonical text (4 accepted texts), 7 other texts are refused with a message that names raster_quality and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+   },
+   {
+    "id": "c2",
+    "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+   },
+   {
+    "id": "c3",
+    "text": "changes of raster_quality are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 26,
+  "corpus": "tables of 26 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8851",
+  "group": "print",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code PrintSetupSettings, Table in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8851; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1098",
+  "test": "extra::FamCensusThirtyFourPrintSetupColors",
+  "op": "PrintSetupSettings, Table",
+  "statement": "Dino 8 print setup setting colors (kernel setting_tables): declared as one of color, gray_scale, black_lines with default color; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the setting and what is expected and leaves the value as it was; the settings save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the print dialog and the printing itself, the effect of the setting on printed output, the interface that edits it, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting colors of the print setup settings is declared as one of color, gray_scale, black_lines with default color: every declared value is accepted and stored in its canonical text (3 accepted texts), 7 other texts are refused with a message that names colors and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+   },
+   {
+    "id": "c2",
+    "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+   },
+   {
+    "id": "c3",
+    "text": "changes of colors are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 25,
+  "corpus": "tables of 25 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8852",
+  "group": "print",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code PrintSetupSettings, Table in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8852; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1326",
+  "test": "extra::FamCensusThirtyFourScheduleDisplayItemizeEveryInstance",
+  "op": "ScheduleDisplaySettings, Table and ScheduleLines",
+  "statement": "Dino 8 schedule display setting itemize_every_instance (kernel setting_tables): declared as an on/off flag with default on; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the setting and what is expected and leaves the value as it was; the settings save to text and load back to the same state, and every change is one undo step that can be redone; and the option changes the plain-text layout of a two-column schedule (title, header, blank row, data rows, grand total, outline) exactly as the closed-form layout in the generator says.",
+  "rest": "the schedule dialog, the full schedule layout beyond two columns (fields, sorting, formatting, headers and footers, images), drawn grid lines and frames, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting itemize_every_instance of the schedule display settings is declared as an on/off flag with default on: every declared value is accepted and stored in its canonical text (2 accepted texts), 8 other texts are refused with a message that names itemize_every_instance and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+   },
+   {
+    "id": "c2",
+    "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+   },
+   {
+    "id": "c3",
+    "text": "changes of itemize_every_instance are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   },
+   {
+    "id": "c4",
+    "text": "the setting itemize_every_instance changes the plain-text layout of a two-column schedule (lines for title, header, blank row, data rows, grand total and outline) exactly as the closed-form layout says, with the other options at their defaults, all on and all off, for an empty schedule and for one type"
+   }
+  ],
+  "cases": 33,
+  "corpus": "tables of 33 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 4 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8853",
+  "group": "schedule",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ScheduleDisplaySettings, Table and ScheduleLines in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8853; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1327",
+  "test": "extra::FamCensusThirtyFourScheduleDisplayGrandTotals",
+  "op": "ScheduleDisplaySettings, Table and ScheduleLines",
+  "statement": "Dino 8 schedule display setting grand_totals (kernel setting_tables): declared as an on/off flag with default off; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the setting and what is expected and leaves the value as it was; the settings save to text and load back to the same state, and every change is one undo step that can be redone; and the option changes the plain-text layout of a two-column schedule (title, header, blank row, data rows, grand total, outline) exactly as the closed-form layout in the generator says.",
+  "rest": "the schedule dialog, the full schedule layout beyond two columns (fields, sorting, formatting, headers and footers, images), drawn grid lines and frames, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting grand_totals of the schedule display settings is declared as an on/off flag with default off: every declared value is accepted and stored in its canonical text (2 accepted texts), 8 other texts are refused with a message that names grand_totals and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+   },
+   {
+    "id": "c2",
+    "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+   },
+   {
+    "id": "c3",
+    "text": "changes of grand_totals are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   },
+   {
+    "id": "c4",
+    "text": "the setting grand_totals changes the plain-text layout of a two-column schedule (lines for title, header, blank row, data rows, grand total and outline) exactly as the closed-form layout says, with the other options at their defaults, all on and all off, for an empty schedule and for one type"
+   }
+  ],
+  "cases": 33,
+  "corpus": "tables of 33 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 4 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8854",
+  "group": "schedule",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ScheduleDisplaySettings, Table and ScheduleLines in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8854; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1329",
+  "test": "extra::FamCensusThirtyFourScheduleDisplayGridLines",
+  "op": "ScheduleDisplaySettings, Table and ScheduleLines",
+  "statement": "Dino 8 schedule display setting grid_lines (kernel setting_tables): declared as an on/off flag with default on; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the setting and what is expected and leaves the value as it was; the settings save to text and load back to the same state, and every change is one undo step that can be redone; and the option changes the plain-text layout of a two-column schedule (title, header, blank row, data rows, grand total, outline) exactly as the closed-form layout in the generator says.",
+  "rest": "the schedule dialog, the full schedule layout beyond two columns (fields, sorting, formatting, headers and footers, images), drawn grid lines and frames, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting grid_lines of the schedule display settings is declared as an on/off flag with default on: every declared value is accepted and stored in its canonical text (2 accepted texts), 8 other texts are refused with a message that names grid_lines and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+   },
+   {
+    "id": "c2",
+    "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+   },
+   {
+    "id": "c3",
+    "text": "changes of grid_lines are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   },
+   {
+    "id": "c4",
+    "text": "the setting grid_lines changes the plain-text layout of a two-column schedule (lines for title, header, blank row, data rows, grand total and outline) exactly as the closed-form layout says, with the other options at their defaults, all on and all off, for an empty schedule and for one type"
+   }
+  ],
+  "cases": 33,
+  "corpus": "tables of 33 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 4 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8855",
+  "group": "schedule",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ScheduleDisplaySettings, Table and ScheduleLines in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8855; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1330",
+  "test": "extra::FamCensusThirtyFourScheduleDisplayOutline",
+  "op": "ScheduleDisplaySettings, Table and ScheduleLines",
+  "statement": "Dino 8 schedule display setting outline (kernel setting_tables): declared as an on/off flag with default off; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the setting and what is expected and leaves the value as it was; the settings save to text and load back to the same state, and every change is one undo step that can be redone; and the option changes the plain-text layout of a two-column schedule (title, header, blank row, data rows, grand total, outline) exactly as the closed-form layout in the generator says.",
+  "rest": "the schedule dialog, the full schedule layout beyond two columns (fields, sorting, formatting, headers and footers, images), drawn grid lines and frames, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting outline of the schedule display settings is declared as an on/off flag with default off: every declared value is accepted and stored in its canonical text (2 accepted texts), 8 other texts are refused with a message that names outline and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+   },
+   {
+    "id": "c2",
+    "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+   },
+   {
+    "id": "c3",
+    "text": "changes of outline are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   },
+   {
+    "id": "c4",
+    "text": "the setting outline changes the plain-text layout of a two-column schedule (lines for title, header, blank row, data rows, grand total and outline) exactly as the closed-form layout says, with the other options at their defaults, all on and all off, for an empty schedule and for one type"
+   }
+  ],
+  "cases": 33,
+  "corpus": "tables of 33 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 4 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8856",
+  "group": "schedule",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ScheduleDisplaySettings, Table and ScheduleLines in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8856; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1332",
+  "test": "extra::FamCensusThirtyFourScheduleDisplayShowTitle",
+  "op": "ScheduleDisplaySettings, Table and ScheduleLines",
+  "statement": "Dino 8 schedule display setting show_title (kernel setting_tables): declared as an on/off flag with default on; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the setting and what is expected and leaves the value as it was; the settings save to text and load back to the same state, and every change is one undo step that can be redone; and the option changes the plain-text layout of a two-column schedule (title, header, blank row, data rows, grand total, outline) exactly as the closed-form layout in the generator says.",
+  "rest": "the schedule dialog, the full schedule layout beyond two columns (fields, sorting, formatting, headers and footers, images), drawn grid lines and frames, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting show_title of the schedule display settings is declared as an on/off flag with default on: every declared value is accepted and stored in its canonical text (2 accepted texts), 8 other texts are refused with a message that names show_title and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+   },
+   {
+    "id": "c2",
+    "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+   },
+   {
+    "id": "c3",
+    "text": "changes of show_title are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   },
+   {
+    "id": "c4",
+    "text": "the setting show_title changes the plain-text layout of a two-column schedule (lines for title, header, blank row, data rows, grand total and outline) exactly as the closed-form layout says, with the other options at their defaults, all on and all off, for an empty schedule and for one type"
+   }
+  ],
+  "cases": 33,
+  "corpus": "tables of 33 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 4 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8857",
+  "group": "schedule",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ScheduleDisplaySettings, Table and ScheduleLines in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8857; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1333",
+  "test": "extra::FamCensusThirtyFourScheduleDisplayShowHeaders",
+  "op": "ScheduleDisplaySettings, Table and ScheduleLines",
+  "statement": "Dino 8 schedule display setting show_headers (kernel setting_tables): declared as an on/off flag with default on; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the setting and what is expected and leaves the value as it was; the settings save to text and load back to the same state, and every change is one undo step that can be redone; and the option changes the plain-text layout of a two-column schedule (title, header, blank row, data rows, grand total, outline) exactly as the closed-form layout in the generator says.",
+  "rest": "the schedule dialog, the full schedule layout beyond two columns (fields, sorting, formatting, headers and footers, images), drawn grid lines and frames, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting show_headers of the schedule display settings is declared as an on/off flag with default on: every declared value is accepted and stored in its canonical text (2 accepted texts), 8 other texts are refused with a message that names show_headers and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+   },
+   {
+    "id": "c2",
+    "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+   },
+   {
+    "id": "c3",
+    "text": "changes of show_headers are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   },
+   {
+    "id": "c4",
+    "text": "the setting show_headers changes the plain-text layout of a two-column schedule (lines for title, header, blank row, data rows, grand total and outline) exactly as the closed-form layout says, with the other options at their defaults, all on and all off, for an empty schedule and for one type"
+   }
+  ],
+  "cases": 33,
+  "corpus": "tables of 33 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 4 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8858",
+  "group": "schedule",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ScheduleDisplaySettings, Table and ScheduleLines in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8858; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1334",
+  "test": "extra::FamCensusThirtyFourScheduleDisplayBlankRowBeforeData",
+  "op": "ScheduleDisplaySettings, Table and ScheduleLines",
+  "statement": "Dino 8 schedule display setting blank_row_before_data (kernel setting_tables): declared as an on/off flag with default off; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the setting and what is expected and leaves the value as it was; the settings save to text and load back to the same state, and every change is one undo step that can be redone; and the option changes the plain-text layout of a two-column schedule (title, header, blank row, data rows, grand total, outline) exactly as the closed-form layout in the generator says.",
+  "rest": "the schedule dialog, the full schedule layout beyond two columns (fields, sorting, formatting, headers and footers, images), drawn grid lines and frames, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting blank_row_before_data of the schedule display settings is declared as an on/off flag with default off: every declared value is accepted and stored in its canonical text (2 accepted texts), 8 other texts are refused with a message that names blank_row_before_data and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+   },
+   {
+    "id": "c2",
+    "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+   },
+   {
+    "id": "c3",
+    "text": "changes of blank_row_before_data are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   },
+   {
+    "id": "c4",
+    "text": "the setting blank_row_before_data changes the plain-text layout of a two-column schedule (lines for title, header, blank row, data rows, grand total and outline) exactly as the closed-form layout says, with the other options at their defaults, all on and all off, for an empty schedule and for one type"
+   }
+  ],
+  "cases": 33,
+  "corpus": "tables of 33 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 4 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8859",
+  "group": "schedule",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ScheduleDisplaySettings, Table and ScheduleLines in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8859; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1349",
+  "test": "extra::FamCensusThirtyFourScheduleDisplayTotalsOnly",
+  "op": "ScheduleDisplaySettings, Table and ScheduleLines",
+  "statement": "Dino 8 schedule display setting totals_only (kernel setting_tables): declared as an on/off flag with default off; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the setting and what is expected and leaves the value as it was; the settings save to text and load back to the same state, and every change is one undo step that can be redone; and the option changes the plain-text layout of a two-column schedule (title, header, blank row, data rows, grand total, outline) exactly as the closed-form layout in the generator says.",
+  "rest": "the schedule dialog, the full schedule layout beyond two columns (fields, sorting, formatting, headers and footers, images), drawn grid lines and frames, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting totals_only of the schedule display settings is declared as an on/off flag with default off: every declared value is accepted and stored in its canonical text (2 accepted texts), 8 other texts are refused with a message that names totals_only and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+   },
+   {
+    "id": "c2",
+    "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+   },
+   {
+    "id": "c3",
+    "text": "changes of totals_only are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   },
+   {
+    "id": "c4",
+    "text": "the setting totals_only changes the plain-text layout of a two-column schedule (lines for title, header, blank row, data rows, grand total and outline) exactly as the closed-form layout says, with the other options at their defaults, all on and all off, for an empty schedule and for one type"
+   }
+  ],
+  "cases": 33,
+  "corpus": "tables of 33 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 4 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-8860",
+  "group": "schedule",
+  "notes": "P2 census34 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyfour_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyfour.py) of the kernel code ScheduleDisplaySettings, Table and ScheduleLines in sq34_setting_tables.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-8860; equality with the reference application's own results is not claimed."
+ }
+]
