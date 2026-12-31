@@ -75,6 +75,13 @@ add(635, "WSAUTOSAVE", INT, 0, 0, 1, meaning="whether workspace changes are save
 add(636, "WSCURRENT", TEXT, "Drafting", rule="wsname", meaning="name of the current workspace")
 
 
+# Rows withdrawn from this batch (another branch already claims them); their remainder ids are not reused, the other rows keep their numbers.
+DROPPED = (207, 279, 392, 393, 399, 446, 472, 511, 636)
+ORIGINAL_ORDER = [sp["num"] for sp in S.values()]
+for _n in [k for k, v in S.items() if v["num"] in DROPPED]:
+    del S[_n]
+
+
 # ---------------------------------------------------------------- oracle
 def rule_ltype(s):
     if not re.fullmatch(r"[A-Za-z0-9_$\-]{1,31}", s):
@@ -276,9 +283,10 @@ def cs(s):
 
 def clause_texts(sp):
     ro = sp["ro"]
+    txt = sp["kind"] == TEXT
     c = [("c1", "the setting exists with the declared type and the imperial and metric defaults, and an unknown name next to it is reported as unknown"),
-         ("c2", "the application's own update takes every declared value and the text and number setting is refused as read-only" if ro else "every declared value, at and just inside each bound, is accepted by text and by number and read back in its canonical form"),
-         ("c3", "values outside the declared range are refused as out of range and text that is not a value of the type as of the wrong type, the value staying as it was"),
+         ("c2", "the application's own update takes every declared value and the text and number setting is refused as read-only" if ro else ("every value of the rule is accepted by text and read back in its canonical form" if txt else "every declared value, at and just inside each bound, is accepted by text and by number and read back in its canonical form")),
+         ("c3", "text that breaks the rule is refused as out of range and a number setting of the text setting as the wrong type, the value staying as it was" if txt else "values outside the declared range are refused as out of range and text that is not a value of the type as of the wrong type, the value staying as it was"),
          ("c4", "the drawing text %s and a reload gives the %s" % ("holds the value" if sp["saved"] else "does not hold the setting", "stored value back (the application's own value is not restored by a reload)" if sp["ro"] else ("stored value back, and a reload without it restores the default" if sp["saved"] else "setting as it was, a reload leaves it alone")))]
     return [{"id": i, "text": t} for i, t in c]
 
@@ -303,7 +311,10 @@ def statement(sp):
     if sp["ro"]:
         sv += "the user cannot set it (a text or number setting is refused as read-only) while the application's own update takes the declared values; "
     else:
-        sv += "setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; "
+        if sp["kind"] == TEXT:
+            sv += "setting it by text accepts exactly that rule and refuses text that breaks it as out of range, a number setting of it is refused as the wrong type, and a refusal leaves the value as it was; "
+        else:
+            sv += "setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; "
     if sp["saved"]:
         sv += "it is written to the drawing text%s and a reload restores it (a reload of text without it restores the default)" % (" as the application stored it" if sp["ro"] else "")
     else:
@@ -341,7 +352,8 @@ def main():
              "// One registered test per Register row; each runs only its own row's cases from data/fam_censusthirtyseven_data.h through fam_censusthirtyseven_support.h.",
              '#include "data/fam_censusthirtyseven_data.h"', '#include "fam_censusthirtyseven_support.h"', '#include "test_registry.h"', ""]
     rows_json = []
-    for i, (rid, sp, n2, n3) in enumerate(rows):
+    for _, (rid, sp, n2, n3) in enumerate(rows):
+        i = ORIGINAL_ORDER.index(sp["num"])
         tname = "FamCensusThirtySeven" + camel(sp["name"])
         tests.append("D8_EXTRA_TEST(%s) {" % tname)
         for g, fn in (("c1", "CheckDefaults"), ("c2", "CheckAccepted"), ("c3", "CheckRefused"), ("c4", "CheckPersistence")):
