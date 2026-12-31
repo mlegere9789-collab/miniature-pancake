@@ -1,0 +1,26 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 37,
+"original": "{\"object.light_add\", \"light\", \"Light\"},",
+"mutated": "{\"object.light_add~\", \"light\", \"Light\"},",
+"status": "killed",
+"literal": "\"object.light_add\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 37,
+"original": "{\"object.light_add\", \"light\", \"Light\"},",
+"mutated": "{\"object.light_add\", \"light~\", \"Light\"},",
+"status": "killed",
+"literal": "\"light\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 37,
+"original": "{\"object.light_add\", \"light\", \"Light\"},",
+"mutated": "{\"object.light_add\", \"light\", \"Light~\"},",
+"status": "killed",
+"literal": "\"Light\""
+}
+]

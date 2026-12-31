@@ -1,0 +1,26 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 35,
+"original": "{\"object.empty_add\", \"empty\", \"Empty\"},",
+"mutated": "{\"object.empty_add~\", \"empty\", \"Empty\"},",
+"status": "killed",
+"literal": "\"object.empty_add\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 35,
+"original": "{\"object.empty_add\", \"empty\", \"Empty\"},",
+"mutated": "{\"object.empty_add\", \"empty~\", \"Empty\"},",
+"status": "killed",
+"literal": "\"empty\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 35,
+"original": "{\"object.empty_add\", \"empty\", \"Empty\"},",
+"mutated": "{\"object.empty_add\", \"empty\", \"Empty~\"},",
+"status": "killed",
+"literal": "\"Empty\""
+}
+]

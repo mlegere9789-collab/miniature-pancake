@@ -1,0 +1,26 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 86,
+"original": "{\"weight_proximity\", \"Weight Modifier Proximity\", \"grease_pencil\"},",
+"mutated": "{\"weight_proximity~\", \"Weight Modifier Proximity\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"weight_proximity\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 86,
+"original": "{\"weight_proximity\", \"Weight Modifier Proximity\", \"grease_pencil\"},",
+"mutated": "{\"weight_proximity\", \"Weight Modifier Proximity~\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"Weight Modifier Proximity\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 86,
+"original": "{\"weight_proximity\", \"Weight Modifier Proximity\", \"grease_pencil\"},",
+"mutated": "{\"weight_proximity\", \"Weight Modifier Proximity\", \"grease_pencil~\"},",
+"status": "killed",
+"literal": "\"grease_pencil\""
+}
+]

@@ -1,0 +1,26 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 64,
+"original": "{\"dynamic_paint\", \"Dynamic Paint\", \"mesh\"},",
+"mutated": "{\"dynamic_paint~\", \"Dynamic Paint\", \"mesh\"},",
+"status": "killed",
+"literal": "\"dynamic_paint\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 64,
+"original": "{\"dynamic_paint\", \"Dynamic Paint\", \"mesh\"},",
+"mutated": "{\"dynamic_paint\", \"Dynamic Paint~\", \"mesh\"},",
+"status": "killed",
+"literal": "\"Dynamic Paint\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 64,
+"original": "{\"dynamic_paint\", \"Dynamic Paint\", \"mesh\"},",
+"mutated": "{\"dynamic_paint\", \"Dynamic Paint\", \"mesh~\"},",
+"status": "killed",
+"literal": "\"mesh\""
+}
+]

@@ -1,0 +1,26 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 42,
+"original": "{\"object.text_add\", \"text\", \"Text\"},",
+"mutated": "{\"object.text_add~\", \"text\", \"Text\"},",
+"status": "killed",
+"literal": "\"object.text_add\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 42,
+"original": "{\"object.text_add\", \"text\", \"Text\"},",
+"mutated": "{\"object.text_add\", \"text~\", \"Text\"},",
+"status": "killed",
+"literal": "\"text\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 42,
+"original": "{\"object.text_add\", \"text\", \"Text\"},",
+"mutated": "{\"object.text_add\", \"text\", \"Text~\"},",
+"status": "killed",
+"literal": "\"Text\""
+}
+]

@@ -1,0 +1,26 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 93,
+"original": "{\"particle_instance\", \"ParticleInstance\", \"mesh\"},",
+"mutated": "{\"particle_instance~\", \"ParticleInstance\", \"mesh\"},",
+"status": "killed",
+"literal": "\"particle_instance\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 93,
+"original": "{\"particle_instance\", \"ParticleInstance\", \"mesh\"},",
+"mutated": "{\"particle_instance\", \"ParticleInstance~\", \"mesh\"},",
+"status": "killed",
+"literal": "\"ParticleInstance\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 93,
+"original": "{\"particle_instance\", \"ParticleInstance\", \"mesh\"},",
+"mutated": "{\"particle_instance\", \"ParticleInstance\", \"mesh~\"},",
+"status": "killed",
+"literal": "\"mesh\""
+}
+]

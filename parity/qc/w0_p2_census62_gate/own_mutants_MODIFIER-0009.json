@@ -1,0 +1,26 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 62,
+"original": "{\"corrective_smooth\", \"Corrective Smooth\", \"mesh\"},",
+"mutated": "{\"corrective_smooth~\", \"Corrective Smooth\", \"mesh\"},",
+"status": "killed",
+"literal": "\"corrective_smooth\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 62,
+"original": "{\"corrective_smooth\", \"Corrective Smooth\", \"mesh\"},",
+"mutated": "{\"corrective_smooth\", \"Corrective Smooth~\", \"mesh\"},",
+"status": "killed",
+"literal": "\"Corrective Smooth\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 62,
+"original": "{\"corrective_smooth\", \"Corrective Smooth\", \"mesh\"},",
+"mutated": "{\"corrective_smooth\", \"Corrective Smooth\", \"mesh~\"},",
+"status": "killed",
+"literal": "\"mesh\""
+}
+]
