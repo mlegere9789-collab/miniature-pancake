@@ -1,0 +1,2215 @@
+{
+ "batch_id": "p2-census43",
+ "branch": "w0-p2-census43",
+ "scope_note": "These credits cover 60 Rhino census rows about settings and command options (38 settings and 22 single words of choice settings) that the kernel now holds in one small typed settings model (option_settings_census43.h); each row is rewritten into a measurable clause set (the entry exists with a declared kind, range or words and default; only declared values are accepted; every other value is refused with a message and changes nothing; save and reload round trip; undo and redo; a closed-form effect for some) and pinned by tables from an independent Python oracle; none claims equality with the reference application, which stays in the open remainder rows D8-RHINO-SPLITB-9701 and up.",
+ "claim_map": {
+  "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+  "note": "Claimed code: the whole header option_settings_census43.h from the settings table (line 39) to the last effect function (line 372): the table kSpecs, the readers and range check in detail, Validate, Settings (Set, Get, IndexOf, Undo, Redo, Save, Load), FormatDistance and the closed-form effect functions; no line is excluded. One gate group over all 60 tests of the family, every mutant the tool generates (--max-per-line 100, --max 3000 above the candidate count, so nothing is sampled out), at seed 8123 on the code tip f42fe760 (an earlier tuning run used seed 4301). Only lines executed by the tests get a mutant. The 17 survivors are labelled in censusfortythree_survivor_labels.json: 15 are provably equivalent and 2 are out-of-bounds reads that abort under AddressSanitizer (parity/qc/w0_p2_census43_gate/asan_survivors.txt).",
+  "tests_run": "all 60 tests of the family",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census43_gate/settings.json",
+    "file": "dino8-kernel/include/dino8/kernel/option_settings_census43.h",
+    "lines": "39-371",
+    "what": "settings table, parsers, Validate, Settings store with history, save and load, FormatDistance and effect functions",
+    "excluded": "nothing",
+    "rows": [
+     "D8-RHINO-CENSUS-0005",
+     "D8-RHINO-CENSUS-0007",
+     "D8-RHINO-CENSUS-0009",
+     "D8-RHINO-CENSUS-0011",
+     "D8-RHINO-CENSUS-0012",
+     "D8-RHINO-CENSUS-0015",
+     "D8-RHINO-CENSUS-0018",
+     "D8-RHINO-CENSUS-0023",
+     "D8-RHINO-CENSUS-0033",
+     "D8-RHINO-CENSUS-0034",
+     "D8-RHINO-CENSUS-0036",
+     "D8-RHINO-CENSUS-0037",
+     "D8-RHINO-CENSUS-0038",
+     "D8-RHINO-CENSUS-0039",
+     "D8-RHINO-CENSUS-0040",
+     "D8-RHINO-CENSUS-0042",
+     "D8-RHINO-CENSUS-0046",
+     "D8-RHINO-CENSUS-0052",
+     "D8-RHINO-CENSUS-0053",
+     "D8-RHINO-CENSUS-0055",
+     "D8-RHINO-CENSUS-0056",
+     "D8-RHINO-CENSUS-0057",
+     "D8-RHINO-CENSUS-0058",
+     "D8-RHINO-CENSUS-0063",
+     "D8-RHINO-CENSUS-0065",
+     "D8-RHINO-CENSUS-0066",
+     "D8-RHINO-CENSUS-0067",
+     "D8-RHINO-CENSUS-0070",
+     "D8-RHINO-CENSUS-0071",
+     "D8-RHINO-CENSUS-0072",
+     "D8-RHINO-CENSUS-0073",
+     "D8-RHINO-CENSUS-0076",
+     "D8-RHINO-CENSUS-0077",
+     "D8-RHINO-CENSUS-0405",
+     "D8-RHINO-CENSUS-0421",
+     "D8-RHINO-CENSUS-0422",
+     "D8-RHINO-CENSUS-0442",
+     "D8-RHINO-CENSUS-0468",
+     "D8-RHINO-CENSUS-0550",
+     "D8-RHINO-CENSUS-0551",
+     "D8-RHINO-CENSUS-0552",
+     "D8-RHINO-CENSUS-0444",
+     "D8-RHINO-CENSUS-0445",
+     "D8-RHINO-CENSUS-0446",
+     "D8-RHINO-CENSUS-0447",
+     "D8-RHINO-CENSUS-0448",
+     "D8-RHINO-CENSUS-0449",
+     "D8-RHINO-CENSUS-0553",
+     "D8-RHINO-CENSUS-0554",
+     "D8-RHINO-CENSUS-0555",
+     "D8-RHINO-CENSUS-0556",
+     "D8-RHINO-CENSUS-0557",
+     "D8-RHINO-CENSUS-0558",
+     "D8-RHINO-CENSUS-0559",
+     "D8-RHINO-CENSUS-0560",
+     "D8-RHINO-CENSUS-0561",
+     "D8-RHINO-CENSUS-0562",
+     "D8-RHINO-CENSUS-0563",
+     "D8-RHINO-CENSUS-0564",
+     "D8-RHINO-CENSUS-0565"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-RHINO-CENSUS-0005",
+   "tests": [
+    "extra::FamCensusFortyThreeLanguage"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+    },
+    {
+     "id": "c3",
+     "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9701"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0007",
+   "tests": [
+    "extra::FamCensusFortyThreeBackgroundColor"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+    },
+    {
+     "id": "c3",
+     "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9702"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0009",
+   "tests": [
+    "extra::FamCensusFortyThreeSelectionColor"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+    },
+    {
+     "id": "c3",
+     "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9703"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0011",
+   "tests": [
+    "extra::FamCensusFortyThreeCrosshairColor"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+    },
+    {
+     "id": "c3",
+     "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9704"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0012",
+   "tests": [
+    "extra::FamCensusFortyThreeDoubleClickAction"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+    },
+    {
+     "id": "c3",
+     "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9705"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0015",
+   "tests": [
+    "extra::FamCensusFortyThreeSmartTrackTangentPerpendicular"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+    },
+    {
+     "id": "c3",
+     "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9706"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0018",
+   "tests": [
+    "extra::FamCensusFortyThreeAutoPan"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+    },
+    {
+     "id": "c3",
+     "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9707"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0023",
+   "tests": [
+    "extra::FamCensusFortyThreeSaveSmall"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+    },
+    {
+     "id": "c3",
+     "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9708"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0033",
+   "tests": [
+    "extra::FamCensusFortyThreeRelativeTolerance"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+    },
+    {
+     "id": "c3",
+     "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+    },
+    {
+     "id": "c6",
+     "text": "for relative tolerances and object sizes of the table the absolute tolerance is the stored relative value times the size"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9709"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0034",
+   "tests": [
+    "extra::FamCensusFortyThreeDistanceDisplayMode"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+    },
+    {
+     "id": "c3",
+     "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+    },
+    {
+     "id": "c6",
+     "text": "a length in inches is written in the three display modes at precisions 0, 2, 4 and 8 (round half away from zero for fractions, carry into feet, sign only when the rounded value is not zero), and an unknown mode or a precision outside 0 to 8 gives no text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9710"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0036",
+   "tests": [
+    "extra::FamCensusFortyThreeNorthDirection"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+    },
+    {
+     "id": "c3",
+     "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+    },
+    {
+     "id": "c6",
+     "text": "the compass direction vector (sin a, cos a) of the stored angle for the angles of the table"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9711"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0037",
+   "tests": [
+    "extra::FamCensusFortyThreeModelLatitude"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+    },
+    {
+     "id": "c3",
+     "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9712"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0038",
+   "tests": [
+    "extra::FamCensusFortyThreeModelLongitude"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+    },
+    {
+     "id": "c3",
+     "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9713"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0039",
+   "tests": [
+    "extra::FamCensusFortyThreeModelElevation"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+    },
+    {
+     "id": "c3",
+     "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9714"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0040",
+   "tests": [
+    "extra::FamCensusFortyThreeMinorGridLines"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+    },
+    {
+     "id": "c3",
+     "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+    },
+    {
+     "id": "c6",
+     "text": "the line count and the major and minor lines of spans of 1, 3 and 6 major cells for 1, 4, 5 and 10 divisions"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9715"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0042",
+   "tests": [
+    "extra::FamCensusFortyThreeGridAxes"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+    },
+    {
+     "id": "c3",
+     "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9716"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0046",
+   "tests": [
+    "extra::FamCensusFortyThreeMeshMinimumEdge"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+    },
+    {
+     "id": "c3",
+     "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9717"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0052",
+   "tests": [
+    "extra::FamCensusFortyThreeDimTextHeight"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+    },
+    {
+     "id": "c3",
+     "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9718"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0053",
+   "tests": [
+    "extra::FamCensusFortyThreeDimArrowSize"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+    },
+    {
+     "id": "c3",
+     "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9719"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0055",
+   "tests": [
+    "extra::FamCensusFortyThreeDimExtensionLength"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+    },
+    {
+     "id": "c3",
+     "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9720"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0056",
+   "tests": [
+    "extra::FamCensusFortyThreeDimExtensionOffset"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+    },
+    {
+     "id": "c3",
+     "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9721"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0057",
+   "tests": [
+    "extra::FamCensusFortyThreeDimBaselineSpacing"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+    },
+    {
+     "id": "c3",
+     "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9722"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0058",
+   "tests": [
+    "extra::FamCensusFortyThreeDimTextAlignment"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+    },
+    {
+     "id": "c3",
+     "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9723"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0063",
+   "tests": [
+    "extra::FamCensusFortyThreeDimTolerance"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+    },
+    {
+     "id": "c3",
+     "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9724"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0065",
+   "tests": [
+    "extra::FamCensusFortyThreeDimTextMask"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+    },
+    {
+     "id": "c3",
+     "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9725"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0066",
+   "tests": [
+    "extra::FamCensusFortyThreeDimFont"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+    },
+    {
+     "id": "c3",
+     "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9726"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0067",
+   "tests": [
+    "extra::FamCensusFortyThreeDimTextColor"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+    },
+    {
+     "id": "c3",
+     "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9727"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0070",
+   "tests": [
+    "extra::FamCensusFortyThreeDimMaskOffset"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+    },
+    {
+     "id": "c3",
+     "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9728"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0071",
+   "tests": [
+    "extra::FamCensusFortyThreeHatchRotation"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+    },
+    {
+     "id": "c3",
+     "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+    },
+    {
+     "id": "c6",
+     "text": "the direction vector (cos a, sin a) of the stored angle for the angles of the table"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9729"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0072",
+   "tests": [
+    "extra::FamCensusFortyThreeLinetypeSegments"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+    },
+    {
+     "id": "c3",
+     "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+    },
+    {
+     "id": "c6",
+     "text": "the repeat length of six dash lists, summed exactly"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9730"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0073",
+   "tests": [
+    "extra::FamCensusFortyThreeRenderResolution"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+    },
+    {
+     "id": "c3",
+     "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+    },
+    {
+     "id": "c6",
+     "text": "the pixel count of six resolutions including both edges 1 and 16384"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9731"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0076",
+   "tests": [
+    "extra::FamCensusFortyThreeRenderExposure"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+    },
+    {
+     "id": "c3",
+     "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+    },
+    {
+     "id": "c6",
+     "text": "the factor 2^stops for the stops of the table including both range edges"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9732"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0077",
+   "tests": [
+    "extra::FamCensusFortyThreeRenderGamma"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+    },
+    {
+     "id": "c3",
+     "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+    },
+    {
+     "id": "c6",
+     "text": "v^(1/gamma) for the gammas and linear values of the table"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9733"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0405",
+   "tests": [
+    "extra::FamCensusFortyThreeBackfaceDisplay"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+    },
+    {
+     "id": "c3",
+     "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9734"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0421",
+   "tests": [
+    "extra::FamCensusFortyThreeCameraLocation"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+    },
+    {
+     "id": "c3",
+     "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+    },
+    {
+     "id": "c6",
+     "text": "the distance of five location and target pairs, including equal points and points 2e9 apart"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9735"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0422",
+   "tests": [
+    "extra::FamCensusFortyThreeCameraTarget"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+    },
+    {
+     "id": "c3",
+     "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+    },
+    {
+     "id": "c6",
+     "text": "the distance of five location and target pairs, including equal points and points 2e9 apart"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9736"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0442",
+   "tests": [
+    "extra::FamCensusFortyThreeOffsetCornerStyle"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+    },
+    {
+     "id": "c3",
+     "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9737"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0468",
+   "tests": [
+    "extra::FamCensusFortyThreeExtrudeTaperAngle"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry exists with the declared kind, range or words and default, the default is a valid canonical value and a fresh store holds it"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted input is stored in its canonical text and changes no other entry, at both range edges and just inside them"
+    },
+    {
+     "id": "c3",
+     "text": "every refused input (just outside both edges, wrong shapes, wrong digit counts, other letter case) is refused with a message that starts with the entry name and leaves value, saved text and history unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the saved text reloads to the same value and the same whole text, a loaded document has no history, and a bad text (no equals sign, unknown entry, invalid value) is refused with its line number and leaves the target unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "undo restores the previous value and then the default, redo returns them, setting the same value adds no history, and a new change clears redo"
+    },
+    {
+     "id": "c6",
+     "text": "h tan(angle) for the angles and heights of the table"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9738"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0550",
+   "tests": [
+    "extra::FamCensusFortyThreeDistanceDecimal"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry is declared with these words and default and the word is accepted from a different start word and stored as given"
+    },
+    {
+     "id": "c2",
+     "text": "the saved text holds the line key=word and reloading it gives the word and the same whole text"
+    },
+    {
+     "id": "c3",
+     "text": "undo restores the start word, redo returns the word, and then nothing is left to redo"
+    },
+    {
+     "id": "c4",
+     "text": "near misses of the word are refused with a message that starts with the entry name and change neither the value nor the history"
+    },
+    {
+     "id": "c5",
+     "text": "a length in inches is written in the three display modes at precisions 0, 2, 4 and 8 (round half away from zero for fractions, carry into feet, sign only when the rounded value is not zero), and an unknown mode or a precision outside 0 to 8 gives no text (only the cases of this mode)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9739"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0551",
+   "tests": [
+    "extra::FamCensusFortyThreeDistanceFractional"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry is declared with these words and default and the word is accepted from a different start word and stored as given"
+    },
+    {
+     "id": "c2",
+     "text": "the saved text holds the line key=word and reloading it gives the word and the same whole text"
+    },
+    {
+     "id": "c3",
+     "text": "undo restores the start word, redo returns the word, and then nothing is left to redo"
+    },
+    {
+     "id": "c4",
+     "text": "near misses of the word are refused with a message that starts with the entry name and change neither the value nor the history"
+    },
+    {
+     "id": "c5",
+     "text": "a length in inches is written in the three display modes at precisions 0, 2, 4 and 8 (round half away from zero for fractions, carry into feet, sign only when the rounded value is not zero), and an unknown mode or a precision outside 0 to 8 gives no text (only the cases of this mode)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9740"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0552",
+   "tests": [
+    "extra::FamCensusFortyThreeDistanceFeetInches"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry is declared with these words and default and the word is accepted from a different start word and stored as given"
+    },
+    {
+     "id": "c2",
+     "text": "the saved text holds the line key=word and reloading it gives the word and the same whole text"
+    },
+    {
+     "id": "c3",
+     "text": "undo restores the start word, redo returns the word, and then nothing is left to redo"
+    },
+    {
+     "id": "c4",
+     "text": "near misses of the word are refused with a message that starts with the entry name and change neither the value nor the history"
+    },
+    {
+     "id": "c5",
+     "text": "a length in inches is written in the three display modes at precisions 0, 2, 4 and 8 (round half away from zero for fractions, carry into feet, sign only when the rounded value is not zero), and an unknown mode or a precision outside 0 to 8 gives no text (only the cases of this mode)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9741"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0444",
+   "tests": [
+    "extra::FamCensusFortyThreeLoftNormal"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry is declared with these words and default and the word is accepted from a different start word and stored as given"
+    },
+    {
+     "id": "c2",
+     "text": "the saved text holds the line key=word and reloading it gives the word and the same whole text"
+    },
+    {
+     "id": "c3",
+     "text": "undo restores the start word, redo returns the word, and then nothing is left to redo"
+    },
+    {
+     "id": "c4",
+     "text": "near misses of the word are refused with a message that starts with the entry name and change neither the value nor the history"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9742"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0445",
+   "tests": [
+    "extra::FamCensusFortyThreeLoftLoose"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry is declared with these words and default and the word is accepted from a different start word and stored as given"
+    },
+    {
+     "id": "c2",
+     "text": "the saved text holds the line key=word and reloading it gives the word and the same whole text"
+    },
+    {
+     "id": "c3",
+     "text": "undo restores the start word, redo returns the word, and then nothing is left to redo"
+    },
+    {
+     "id": "c4",
+     "text": "near misses of the word are refused with a message that starts with the entry name and change neither the value nor the history"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9743"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0446",
+   "tests": [
+    "extra::FamCensusFortyThreeLoftTight"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry is declared with these words and default and the word is accepted from a different start word and stored as given"
+    },
+    {
+     "id": "c2",
+     "text": "the saved text holds the line key=word and reloading it gives the word and the same whole text"
+    },
+    {
+     "id": "c3",
+     "text": "undo restores the start word, redo returns the word, and then nothing is left to redo"
+    },
+    {
+     "id": "c4",
+     "text": "near misses of the word are refused with a message that starts with the entry name and change neither the value nor the history"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9744"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0447",
+   "tests": [
+    "extra::FamCensusFortyThreeLoftStraight"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry is declared with these words and default and the word is accepted from a different start word and stored as given"
+    },
+    {
+     "id": "c2",
+     "text": "the saved text holds the line key=word and reloading it gives the word and the same whole text"
+    },
+    {
+     "id": "c3",
+     "text": "undo restores the start word, redo returns the word, and then nothing is left to redo"
+    },
+    {
+     "id": "c4",
+     "text": "near misses of the word are refused with a message that starts with the entry name and change neither the value nor the history"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9745"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0448",
+   "tests": [
+    "extra::FamCensusFortyThreeLoftDevelopable"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry is declared with these words and default and the word is accepted from a different start word and stored as given"
+    },
+    {
+     "id": "c2",
+     "text": "the saved text holds the line key=word and reloading it gives the word and the same whole text"
+    },
+    {
+     "id": "c3",
+     "text": "undo restores the start word, redo returns the word, and then nothing is left to redo"
+    },
+    {
+     "id": "c4",
+     "text": "near misses of the word are refused with a message that starts with the entry name and change neither the value nor the history"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9746"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0449",
+   "tests": [
+    "extra::FamCensusFortyThreeLoftUniform"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry is declared with these words and default and the word is accepted from a different start word and stored as given"
+    },
+    {
+     "id": "c2",
+     "text": "the saved text holds the line key=word and reloading it gives the word and the same whole text"
+    },
+    {
+     "id": "c3",
+     "text": "undo restores the start word, redo returns the word, and then nothing is left to redo"
+    },
+    {
+     "id": "c4",
+     "text": "near misses of the word are refused with a message that starts with the entry name and change neither the value nor the history"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9747"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0553",
+   "tests": [
+    "extra::FamCensusFortyThreeHatchSolid"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry is declared with these words and default and the word is accepted from a different start word and stored as given"
+    },
+    {
+     "id": "c2",
+     "text": "the saved text holds the line key=word and reloading it gives the word and the same whole text"
+    },
+    {
+     "id": "c3",
+     "text": "undo restores the start word, redo returns the word, and then nothing is left to redo"
+    },
+    {
+     "id": "c4",
+     "text": "near misses of the word are refused with a message that starts with the entry name and change neither the value nor the history"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9748"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0554",
+   "tests": [
+    "extra::FamCensusFortyThreeHatchHatch1"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry is declared with these words and default and the word is accepted from a different start word and stored as given"
+    },
+    {
+     "id": "c2",
+     "text": "the saved text holds the line key=word and reloading it gives the word and the same whole text"
+    },
+    {
+     "id": "c3",
+     "text": "undo restores the start word, redo returns the word, and then nothing is left to redo"
+    },
+    {
+     "id": "c4",
+     "text": "near misses of the word are refused with a message that starts with the entry name and change neither the value nor the history"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9749"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0555",
+   "tests": [
+    "extra::FamCensusFortyThreeHatchHatch2"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry is declared with these words and default and the word is accepted from a different start word and stored as given"
+    },
+    {
+     "id": "c2",
+     "text": "the saved text holds the line key=word and reloading it gives the word and the same whole text"
+    },
+    {
+     "id": "c3",
+     "text": "undo restores the start word, redo returns the word, and then nothing is left to redo"
+    },
+    {
+     "id": "c4",
+     "text": "near misses of the word are refused with a message that starts with the entry name and change neither the value nor the history"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9750"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0556",
+   "tests": [
+    "extra::FamCensusFortyThreeHatchHatch3"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry is declared with these words and default and the word is accepted from a different start word and stored as given"
+    },
+    {
+     "id": "c2",
+     "text": "the saved text holds the line key=word and reloading it gives the word and the same whole text"
+    },
+    {
+     "id": "c3",
+     "text": "undo restores the start word, redo returns the word, and then nothing is left to redo"
+    },
+    {
+     "id": "c4",
+     "text": "near misses of the word are refused with a message that starts with the entry name and change neither the value nor the history"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9751"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0557",
+   "tests": [
+    "extra::FamCensusFortyThreeHatchDash"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry is declared with these words and default and the word is accepted from a different start word and stored as given"
+    },
+    {
+     "id": "c2",
+     "text": "the saved text holds the line key=word and reloading it gives the word and the same whole text"
+    },
+    {
+     "id": "c3",
+     "text": "undo restores the start word, redo returns the word, and then nothing is left to redo"
+    },
+    {
+     "id": "c4",
+     "text": "near misses of the word are refused with a message that starts with the entry name and change neither the value nor the history"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9752"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0558",
+   "tests": [
+    "extra::FamCensusFortyThreeHatchGrid"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry is declared with these words and default and the word is accepted from a different start word and stored as given"
+    },
+    {
+     "id": "c2",
+     "text": "the saved text holds the line key=word and reloading it gives the word and the same whole text"
+    },
+    {
+     "id": "c3",
+     "text": "undo restores the start word, redo returns the word, and then nothing is left to redo"
+    },
+    {
+     "id": "c4",
+     "text": "near misses of the word are refused with a message that starts with the entry name and change neither the value nor the history"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9753"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0559",
+   "tests": [
+    "extra::FamCensusFortyThreeHatchGrid60"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry is declared with these words and default and the word is accepted from a different start word and stored as given"
+    },
+    {
+     "id": "c2",
+     "text": "the saved text holds the line key=word and reloading it gives the word and the same whole text"
+    },
+    {
+     "id": "c3",
+     "text": "undo restores the start word, redo returns the word, and then nothing is left to redo"
+    },
+    {
+     "id": "c4",
+     "text": "near misses of the word are refused with a message that starts with the entry name and change neither the value nor the history"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9754"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0560",
+   "tests": [
+    "extra::FamCensusFortyThreeHatchPlus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry is declared with these words and default and the word is accepted from a different start word and stored as given"
+    },
+    {
+     "id": "c2",
+     "text": "the saved text holds the line key=word and reloading it gives the word and the same whole text"
+    },
+    {
+     "id": "c3",
+     "text": "undo restores the start word, redo returns the word, and then nothing is left to redo"
+    },
+    {
+     "id": "c4",
+     "text": "near misses of the word are refused with a message that starts with the entry name and change neither the value nor the history"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9755"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0561",
+   "tests": [
+    "extra::FamCensusFortyThreeHatchSquares"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry is declared with these words and default and the word is accepted from a different start word and stored as given"
+    },
+    {
+     "id": "c2",
+     "text": "the saved text holds the line key=word and reloading it gives the word and the same whole text"
+    },
+    {
+     "id": "c3",
+     "text": "undo restores the start word, redo returns the word, and then nothing is left to redo"
+    },
+    {
+     "id": "c4",
+     "text": "near misses of the word are refused with a message that starts with the entry name and change neither the value nor the history"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9756"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0562",
+   "tests": [
+    "extra::FamCensusFortyThreeArrowSolidTriangle"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry is declared with these words and default and the word is accepted from a different start word and stored as given"
+    },
+    {
+     "id": "c2",
+     "text": "the saved text holds the line key=word and reloading it gives the word and the same whole text"
+    },
+    {
+     "id": "c3",
+     "text": "undo restores the start word, redo returns the word, and then nothing is left to redo"
+    },
+    {
+     "id": "c4",
+     "text": "near misses of the word are refused with a message that starts with the entry name and change neither the value nor the history"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9757"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0563",
+   "tests": [
+    "extra::FamCensusFortyThreeArrowDot"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry is declared with these words and default and the word is accepted from a different start word and stored as given"
+    },
+    {
+     "id": "c2",
+     "text": "the saved text holds the line key=word and reloading it gives the word and the same whole text"
+    },
+    {
+     "id": "c3",
+     "text": "undo restores the start word, redo returns the word, and then nothing is left to redo"
+    },
+    {
+     "id": "c4",
+     "text": "near misses of the word are refused with a message that starts with the entry name and change neither the value nor the history"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9758"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0564",
+   "tests": [
+    "extra::FamCensusFortyThreeArrowTick"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry is declared with these words and default and the word is accepted from a different start word and stored as given"
+    },
+    {
+     "id": "c2",
+     "text": "the saved text holds the line key=word and reloading it gives the word and the same whole text"
+    },
+    {
+     "id": "c3",
+     "text": "undo restores the start word, redo returns the word, and then nothing is left to redo"
+    },
+    {
+     "id": "c4",
+     "text": "near misses of the word are refused with a message that starts with the entry name and change neither the value nor the history"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9759"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0565",
+   "tests": [
+    "extra::FamCensusFortyThreeArrowShortTriangle"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the entry is declared with these words and default and the word is accepted from a different start word and stored as given"
+    },
+    {
+     "id": "c2",
+     "text": "the saved text holds the line key=word and reloading it gives the word and the same whole text"
+    },
+    {
+     "id": "c3",
+     "text": "undo restores the start word, redo returns the word, and then nothing is left to redo"
+    },
+    {
+     "id": "c4",
+     "text": "near misses of the word are refused with a message that starts with the entry name and change neither the value nor the history"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census43_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-9760"
+   ]
+  }
+ ]
+}

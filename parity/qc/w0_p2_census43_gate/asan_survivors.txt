@@ -1,0 +1,4 @@
+AddressSanitizer runs of the two out-of-bounds survivors of the settings gate (g++ -std=c++17 -fsanitize=address, a 6-line program that builds a Settings,
+sets an unknown key and one valid key and saves it; the mutated header differs from the committed one in the single line named).
+line 226  (Settings constructor, loop bound i < kSpecCount -> i <= kSpecCount): ERROR: AddressSanitizer: SEGV on unknown address 0x000000000001 ... in __strlen_evex  -> aborts, counted as killed
+line 230  (Settings::IndexOf, loop bound i < kSpecCount -> i <= kSpecCount): ERROR: AddressSanitizer: SEGV on unknown address 0x000000000001 ... in __strlen_evex  -> aborts, counted as killed
