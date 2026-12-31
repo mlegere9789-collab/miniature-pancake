@@ -1,0 +1,53 @@
+{
+ "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+ "note": "Claimed code: the whole header canvas_doc_censuseightythree.h from the helper functions (line 30) to the end of the OptionSet class (line 948): Words, ValidName, ParseNumber, NumText, ParseIndex, the Doc class (Exec and every command, Save, Dump, Load and LoadLine, undo and redo, the view fit) and the option side (ValidOptionName, ParseWhole, CanonOption, OptionSet with Exec, Define, Assign, presets, Save, Load, undo and redo); no line is excluded. One gate group over all 32 tests of the family, every mutant the tool generates (--max-per-line 100, --max 3000 above the candidate count, nothing sampled out), final seed 7741 at the code tip 4e9b4b17c (earlier tuning runs used seeds 101 and 5309 before tests were added: 24-character numbers, six-digit positions, single-character last lines, selection clearing, group name equal to a member name, tiny view boxes, undo history after a definition). The 32 survivors are all labelled equivalent in censuseightythree_survivor_labels.json (out-parameter initial values that are always overwritten, strict versus non-strict bounds that read the string terminator, null pointer returns, view-fit starts and zero-side terms that cannot change the result). The mutation tool does not mutate string literals, so the word lists (parameter types, access words, formats, object kinds), every line of the six presets and the option-name length limit were also mutated by hand in the table sweep (70 valid mutants, 70 killed; parity/qc/w0_p2_census83_gate/table_sweep.json, tools/xo/family_harness/sweep_census83_table.py; run at the commit before the final one-line change of the Cluster member scan, which touches no literal table).",
+ "tests_run": "all 32 tests of the family",
+ "groups": [
+  {
+   "gate": "parity/qc/w0_p2_census83_gate/census83.json",
+   "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+   "lines": "30-948",
+   "what": "canvas document model with command lines, undo and redo, view fits, save and load; option set model with presets",
+   "excluded": "nothing",
+   "rows": [
+    "D8-GH-CENSUS-0052",
+    "D8-GH-CENSUS-0053",
+    "D8-GH-CENSUS-0055",
+    "D8-GH-CENSUS-0056",
+    "D8-GH-CENSUS-0063",
+    "D8-GH-CENSUS-0064",
+    "D8-GH-CENSUS-0065",
+    "D8-GH-CENSUS-0066",
+    "D8-GH-CENSUS-0067",
+    "D8-GH-CENSUS-0068",
+    "D8-GH-CENSUS-0069",
+    "D8-GH-CENSUS-0079",
+    "D8-GH-CENSUS-0085",
+    "D8-GH-CENSUS-0086",
+    "D8-GH-CENSUS-0087",
+    "D8-GH-CENSUS-0112",
+    "D8-GH-CENSUS-0113",
+    "D8-GH-CENSUS-0125",
+    "D8-GH-CENSUS-0126",
+    "D8-GH-CENSUS-0127",
+    "D8-GH-CENSUS-0128",
+    "D8-RHINO-CENSUS-0163",
+    "D8-RHINO-CENSUS-0196",
+    "D8-RHINO-CENSUS-0208",
+    "D8-RHINO-CENSUS-0295",
+    "D8-RHINO-CENSUS-0297",
+    "D8-RHINO-CENSUS-0298",
+    "D8-RHINO-CENSUS-0299",
+    "D8-RHINO-CENSUS-0300",
+    "D8-RHINO-CENSUS-0320",
+    "D8-RHINO-CENSUS-0321",
+    "D8-RHINO-CENSUS-0322"
+   ]
+  }
+ ],
+ "table_sweep": {
+  "record": "parity/qc/w0_p2_census83_gate/table_sweep.json",
+  "script": "tools/xo/family_harness/sweep_census83_table.py",
+  "what": "hand-built mutants of the string-literal word lists and preset tables (70 valid, 70 killed)"
+ }
+}

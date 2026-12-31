@@ -1,0 +1,322 @@
+[
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 60,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "mutated": "  while (i <= s.size() && IsDigit(s[i])) { ++i; ++digits; }",
+  "label": "equivalent",
+  "reason": "std::string operator[] at size() returns the terminating zero character, which is no digit, point, letter e or E, or sign, so the scan stops exactly where it stops with the strict bound"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 62,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "mutated": "  if (i <= s.size() && s[i] == '.') {",
+  "label": "equivalent",
+  "reason": "std::string operator[] at size() returns the terminating zero character, which is no digit, point, letter e or E, or sign, so the scan stops exactly where it stops with the strict bound"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 65,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "mutated": "    while (i <= s.size() && IsDigit(s[i])) { ++i; ++frac; }",
+  "label": "equivalent",
+  "reason": "std::string operator[] at size() returns the terminating zero character, which is no digit, point, letter e or E, or sign, so the scan stops exactly where it stops with the strict bound"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 68,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "mutated": "  if (i <= s.size() && (s[i] == 'e' || s[i] == 'E')) {",
+  "label": "equivalent",
+  "reason": "std::string operator[] at size() returns the terminating zero character, which is no digit, point, letter e or E, or sign, so the scan stops exactly where it stops with the strict bound"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 70,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "mutated": "    if (i <= s.size() && (s[i] == '+' || s[i] == '-')) ++i;",
+  "label": "equivalent",
+  "reason": "std::string operator[] at size() returns the terminating zero character, which is no digit, point, letter e or E, or sign, so the scan stops exactly where it stops with the strict bound"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 72,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "mutated": "    while (i <= s.size() && IsDigit(s[i])) { ++i; ++ex; }",
+  "label": "equivalent",
+  "reason": "std::string operator[] at size() returns the terminating zero character, which is no digit, point, letter e or E, or sign, so the scan stops exactly where it stops with the strict bound"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 89,
+  "operator": "delete-statement",
+  "mutation": "delete statement",
+  "mutated": "  ;",
+  "label": "equivalent",
+  "reason": "both callers of ParseIndex (the document load and vlist-edit) initialise the out value to 0 themselves"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 255,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "mutated": "    while (pos <= text.size()) {",
+  "label": "equivalent",
+  "reason": "at pos == size the search finds no newline, the empty line has no words and is skipped, and the loop ends: no difference in count or state"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 270,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "mutated": "    double a = 0, b = 1, s = 0;",
+  "label": "equivalent",
+  "reason": "the initial value of the out variable is never read: the parse function writes it whenever it returns true and the caller reads it only after true"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 270,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "mutated": "    double a = 1, b = 0, s = 0;",
+  "label": "equivalent",
+  "reason": "the initial value of the out variable is never read: the parse function writes it whenever it returns true and the caller reads it only after true"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 270,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "mutated": "    double a = 0, b = 0, s = 1;",
+  "label": "equivalent",
+  "reason": "the initial value of the out variable is never read: the parse function writes it whenever it returns true and the caller reads it only after true"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 273,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "mutated": "      size_t sol = 1;",
+  "label": "equivalent",
+  "reason": "the initial value of the out variable is never read: the parse function writes it whenever it returns true and the caller reads it only after true"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 291,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "mutated": "      size_t run = 1;",
+  "label": "equivalent",
+  "reason": "the initial value of the out variable is never read: the parse function writes it whenever it returns true and the caller reads it only after true"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 340,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "mutated": "    return {};",
+  "label": "equivalent",
+  "reason": "return {} of a pointer type is the null pointer: identical value"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 357,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "mutated": "    double x = 1, y = 0;",
+  "label": "equivalent",
+  "reason": "the initial value of the out variable is never read: the parse function writes it whenever it returns true and the caller reads it only after true"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 357,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "mutated": "    double x = 0, y = 1;",
+  "label": "equivalent",
+  "reason": "the initial value of the out variable is never read: the parse function writes it whenever it returns true and the caller reads it only after true"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 472,
+  "operator": "literal-int",
+  "mutation": "2 -> 1",
+  "mutated": "      for (size_t j = 1; j < i; ++j)",
+  "label": "equivalent",
+  "reason": "j = 1 would compare the cluster name with the member name; a member exists and the cluster name is not an existing name (NameTaken is checked first), so they never match"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 485,
+  "operator": "literal-int",
+  "mutation": "2 -> 1",
+  "mutated": "      for (size_t j = 1; j < w.size(); ++j)",
+  "label": "equivalent",
+  "reason": "j = 1 would list the cluster name as a member; no object has the cluster name (NameTaken is checked first)"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 560,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "mutated": "    double v = 1;",
+  "label": "equivalent",
+  "reason": "the initial value of the out variable is never read: the parse function writes it whenever it returns true and the caller reads it only after true"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 576,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "mutated": "    size_t idx = 1;",
+  "label": "equivalent",
+  "reason": "the initial value of the out variable is never read: the parse function writes it whenever it returns true and the caller reads it only after true"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 578,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "mutated": "    double v = 1;",
+  "label": "equivalent",
+  "reason": "the initial value of the out variable is never read: the parse function writes it whenever it returns true and the caller reads it only after true"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 604,
+  "operator": "literal-float",
+  "mutation": "1e300 -> 2.0000000000000001e+300",
+  "mutated": "      scale = 2.0000000000000001e+300;",
+  "label": "equivalent",
+  "reason": "the start value is always replaced: inside the branch at least one finite minimum (at most 8e5/1.2 times 1e-9 bounds) is applied, and any finite value of this size is far below it"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 605,
+  "operator": "relational",
+  "mutation": "> -> >=",
+  "mutated": "      if (w >= 0) scale = std::min(scale, kViewW / (w * kMargin));",
+  "label": "equivalent",
+  "reason": "for a zero side the term is 800/0 or 600/0 = +infinity in IEEE arithmetic and std::min leaves the scale unchanged"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 606,
+  "operator": "relational",
+  "mutation": "> -> >=",
+  "mutated": "      if (h >= 0) scale = std::min(scale, kViewH / (h * kMargin));",
+  "label": "equivalent",
+  "reason": "for a zero side the term is 800/0 or 600/0 = +infinity in IEEE arithmetic and std::min leaves the scale unchanged"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 712,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "mutated": "    long v = 1;",
+  "label": "equivalent",
+  "reason": "the initial value of the out variable is never read: the parse function writes it whenever it returns true and the caller reads it only after true"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 719,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "mutated": "    double v = 1;",
+  "label": "equivalent",
+  "reason": "the initial value of the out variable is never read: the parse function writes it whenever it returns true and the caller reads it only after true"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 841,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "mutated": "    while (pos <= text.size()) {",
+  "label": "equivalent",
+  "reason": "at pos == size the search finds no newline, the empty line has no words and is skipped, and the loop ends: no difference in count or state"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 862,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "mutated": "    return {};",
+  "label": "equivalent",
+  "reason": "return {} of a pointer type is the null pointer: identical value"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 898,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "mutated": "      long lo = 0, hi = 1;",
+  "label": "equivalent",
+  "reason": "the initial value of the out variable is never read: the parse function writes it whenever it returns true and the caller reads it only after true"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 898,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "mutated": "      long lo = 1, hi = 0;",
+  "label": "equivalent",
+  "reason": "the initial value of the out variable is never read: the parse function writes it whenever it returns true and the caller reads it only after true"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 899,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "mutated": "      double dl = 0, dh = 1;",
+  "label": "equivalent",
+  "reason": "the initial value of the out variable is never read: the parse function writes it whenever it returns true and the caller reads it only after true"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 899,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "mutated": "      double dl = 1, dh = 0;",
+  "label": "equivalent",
+  "reason": "the initial value of the out variable is never read: the parse function writes it whenever it returns true and the caller reads it only after true"
+ }
+]
