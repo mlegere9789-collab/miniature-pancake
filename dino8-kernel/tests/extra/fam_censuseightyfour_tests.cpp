@@ -79,7 +79,7 @@ D8_EXTRA_TEST(FamCensusEightyFourSiteLatitude) {
   fam_censuseightyfour::CheckUndoRedo("D8-REVIT-CENSUS-0523");
 }
 
-D8_EXTRA_TEST(FamCensusEightyFourSiteLongitude) {
+D8_EXTRA_TEST(FamCensusEightyFourSiteLocationName) {
   // clause: D8-REVIT-CENSUS-0524 c1
   fam_censuseightyfour::CheckDeclared("D8-REVIT-CENSUS-0524");
   // clause: D8-REVIT-CENSUS-0524 c2

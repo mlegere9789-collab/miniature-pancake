@@ -207,11 +207,11 @@
  {
   "id": "D8-REVIT-CENSUS-0524",
   "split_id": "D8-REVIT-SPLITB-6346",
-  "test": "extra::FamCensusEightyFourSiteLongitude",
+  "test": "extra::FamCensusEightyFourSiteLocationName",
   "program": "revit",
-  "op": "the sun and site setting site.longitude as a decimal number from -180 up to 180, default 0",
-  "statement": "Dino 8 keeps the site longitude setting (the longitude of the project in degrees) as the sun and site setting site.longitude, a decimal number from -180 up to 180, default 0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censuseightyfour_tests.cpp: site.longitude offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "op": "the sun and site setting site.location_name as text of at most 80 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\"",
+  "statement": "Dino 8 keeps the location name setting (the name of the place where the project stands) as the sun and site setting site.location_name, text of at most 80 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censuseightyfour_tests.cpp: site.location_name offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -242,8 +242,8 @@
     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
    }
   ],
-  "rest": "what the setting does in the application (the longitude of the project in degrees), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census84 2026-12-31: test extra::FamCensusEightyFourSiteLongitude in dino8-kernel/tests/extra/fam_censuseightyfour_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the sun and site setting site.longitude as a decimal number from -180 up to 180, default 0, remainder in open row D8-REVIT-SPLITB-6346"
+  "rest": "what the setting does in the application (the name of the place where the project stands), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census84 2026-12-31: test extra::FamCensusEightyFourSiteLocationName in dino8-kernel/tests/extra/fam_censuseightyfour_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the sun and site setting site.location_name as text of at most 80 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\", remainder in open row D8-REVIT-SPLITB-6346"
  },
  {
   "id": "D8-REVIT-CENSUS-0525",
@@ -742,8 +742,8 @@
   "split_id": "D8-ENSCAPE-SPLITB-6359",
   "test": "extra::FamCensusEightyFourSkyStarSunAltitude",
   "program": "enscape",
-  "op": "the sun and site setting sky.star_sun_altitude as a decimal number from -90 up to 0, default -12",
-  "statement": "Dino 8 keeps the star threshold setting (how far the sun is below the horizon, in degrees, before stars show) as the sun and site setting sky.star_sun_altitude, a decimal number from -90 up to 0, default -12: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "op": "the sun and site setting sky.star_sun_altitude as a whole number from -90 to 0, default -12",
+  "statement": "Dino 8 keeps the star threshold setting (how many whole degrees the sun is below the horizon before stars show) as the sun and site setting sky.star_sun_altitude, a whole number from -90 to 0, default -12: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
   "corpus": "fam_censuseightyfour_tests.cpp: sky.star_sun_altitude offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -775,8 +775,8 @@
     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
    }
   ],
-  "rest": "what the setting does in the application (how far the sun is below the horizon, in degrees, before stars show), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census84 2026-12-31: test extra::FamCensusEightyFourSkyStarSunAltitude in dino8-kernel/tests/extra/fam_censuseightyfour_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the sun and site setting sky.star_sun_altitude as a decimal number from -90 up to 0, default -12, remainder in open row D8-ENSCAPE-SPLITB-6359"
+  "rest": "what the setting does in the application (how many whole degrees the sun is below the horizon before stars show), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census84 2026-12-31: test extra::FamCensusEightyFourSkyStarSunAltitude in dino8-kernel/tests/extra/fam_censuseightyfour_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the sun and site setting sky.star_sun_altitude as a whole number from -90 to 0, default -12, remainder in open row D8-ENSCAPE-SPLITB-6359"
  },
  {
   "id": "D8-ENSCAPE-CLOUDS-0006",
