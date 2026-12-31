@@ -1,0 +1,1370 @@
+[
+ {
+  "id": "D8-ARCHICAD-CENSUS-0024",
+  "split_id": "D8-ARCHICAD-SPLITB-3251",
+  "test": "extra::FamCensusSeventyTwoGoToNextStory",
+  "program": "archicad",
+  "op": "the move of the active story to the next story up in the kernel StoryTable (GoNext, Select, Set)",
+  "statement": "Dino 8 models the Go to Next Story command as the move of the active story to the next story up in the kernel StoryTable (GoNext, Select, Set): from the lowest story the active story moves up one story at a time through the stories in ascending elevation order; at the top story or with a single story the move is refused with a message and the active story, the table and both undo lists stay as they were; a move is not an undoable change: it leaves the undo and redo depths alone, and undo and redo of a table change restore the active story of that moment; choosing a story by name (letter case and blanks ignored, unknown name refused) sets where the move starts; replacing the table keeps the active story on the same name (letter case ignored) and moves it to the lowest story when the name is gone.",
+  "corpus": "fam_censusseventytwo_tests.cpp: 8 cases of the story family offered to the kernel and compared with the oracle's table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "from the lowest story the active story moves up one story at a time through the stories in ascending elevation order"
+   },
+   {
+    "id": "c2",
+    "text": "at the top story or with a single story the move is refused with a message and the active story, the table and both undo lists stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "a move is not an undoable change: it leaves the undo and redo depths alone, and undo and redo of a table change restore the active story of that moment"
+   },
+   {
+    "id": "c4",
+    "text": "choosing a story by name (letter case and blanks ignored, unknown name refused) sets where the move starts"
+   },
+   {
+    "id": "c5",
+    "text": "replacing the table keeps the active story on the same name (letter case ignored) and moves it to the lowest story when the name is gone"
+   }
+  ],
+  "rest": "the reference application's own definition, panel, values and file format for this feature",
+  "notes": "P2 census72 2026-12-31: test extra::FamCensusSeventyTwoGoToNextStory in dino8-kernel/tests/extra/fam_censusseventytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusseventytwo.py (oracle: independent Python models in gen_censusseventytwo_models.py, exchange formats from python csv, html and xml.sax.saxutils); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the move of the active story to the next story up in the kernel StoryTable (GoNext, Select, Set), remainder in open row D8-ARCHICAD-SPLITB-3251"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0025",
+  "split_id": "D8-ARCHICAD-SPLITB-3252",
+  "test": "extra::FamCensusSeventyTwoGoToPreviousStory",
+  "program": "archicad",
+  "op": "the move of the active story to the next story down in the kernel StoryTable (GoPrev, Select, Set)",
+  "statement": "Dino 8 models the Go to Previous Story command as the move of the active story to the next story down in the kernel StoryTable (GoPrev, Select, Set): from the lowest story the active story moves down one story at a time through the stories in ascending elevation order; at the lowest story or with a single story the move is refused with a message and the active story, the table and both undo lists stay as they were; a move is not an undoable change: it leaves the undo and redo depths alone, and undo and redo of a table change restore the active story of that moment; choosing a story by name (letter case and blanks ignored, unknown name refused) sets where the move starts; replacing the table keeps the active story on the same name (letter case ignored) and moves it to the lowest story when the name is gone.",
+  "corpus": "fam_censusseventytwo_tests.cpp: 8 cases of the story family offered to the kernel and compared with the oracle's table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "from the lowest story the active story moves down one story at a time through the stories in ascending elevation order"
+   },
+   {
+    "id": "c2",
+    "text": "at the lowest story or with a single story the move is refused with a message and the active story, the table and both undo lists stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "a move is not an undoable change: it leaves the undo and redo depths alone, and undo and redo of a table change restore the active story of that moment"
+   },
+   {
+    "id": "c4",
+    "text": "choosing a story by name (letter case and blanks ignored, unknown name refused) sets where the move starts"
+   },
+   {
+    "id": "c5",
+    "text": "replacing the table keeps the active story on the same name (letter case ignored) and moves it to the lowest story when the name is gone"
+   }
+  ],
+  "rest": "the reference application's own definition, panel, values and file format for this feature",
+  "notes": "P2 census72 2026-12-31: test extra::FamCensusSeventyTwoGoToPreviousStory in dino8-kernel/tests/extra/fam_censusseventytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusseventytwo.py (oracle: independent Python models in gen_censusseventytwo_models.py, exchange formats from python csv, html and xml.sax.saxutils); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the move of the active story to the next story down in the kernel StoryTable (GoPrev, Select, Set), remainder in open row D8-ARCHICAD-SPLITB-3252"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0534",
+  "split_id": "D8-ARCHICAD-SPLITB-3253",
+  "test": "extra::FamCensusSeventyTwoGetStories",
+  "program": "archicad",
+  "op": "the story table read as lines index|name|elevation|height (kernel StoryTable Describe, Save, Load)",
+  "statement": "Dino 8 models the API.GetStories call as the story table read as lines index|name|elevation|height (kernel StoryTable Describe, Save, Load): a new table holds one story named Story 0 at elevation 0 with height 0 and the first story active; the stories are listed in ascending elevation with indices from 0, the height of a story is the distance to the next one and the top story has height 0; the listing follows undo and redo of table changes, with the two depths; the saved text is active=<name> then one story=<name>|<elevation> line per story, and loading a saved text gives the same table, the same active story and empty undo lists; loading counts the lines it cannot apply (not a story or active line, no bar, a number that does not parse), a refused set of stories counts every story line and leaves the default table, the last active line wins and an unknown active name gives the lowest story.",
+  "corpus": "fam_censusseventytwo_tests.cpp: 22 cases of the story family offered to the kernel and compared with the oracle's table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a new table holds one story named Story 0 at elevation 0 with height 0 and the first story active"
+   },
+   {
+    "id": "c2",
+    "text": "the stories are listed in ascending elevation with indices from 0, the height of a story is the distance to the next one and the top story has height 0"
+   },
+   {
+    "id": "c3",
+    "text": "the listing follows undo and redo of table changes, with the two depths"
+   },
+   {
+    "id": "c4",
+    "text": "the saved text is active=<name> then one story=<name>|<elevation> line per story, and loading a saved text gives the same table, the same active story and empty undo lists"
+   },
+   {
+    "id": "c5",
+    "text": "loading counts the lines it cannot apply (not a story or active line, no bar, a number that does not parse), a refused set of stories counts every story line and leaves the default table, the last active line wins and an unknown active name gives the lowest story"
+   }
+  ],
+  "rest": "the reference application's own definition, panel, values and file format for this feature",
+  "notes": "P2 census72 2026-12-31: test extra::FamCensusSeventyTwoGetStories in dino8-kernel/tests/extra/fam_censusseventytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusseventytwo.py (oracle: independent Python models in gen_censusseventytwo_models.py, exchange formats from python csv, html and xml.sax.saxutils); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the story table read as lines index|name|elevation|height (kernel StoryTable Describe, Save, Load), remainder in open row D8-ARCHICAD-SPLITB-3253"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0535",
+  "split_id": "D8-ARCHICAD-SPLITB-3254",
+  "test": "extra::FamCensusSeventyTwoSetStories",
+  "program": "archicad",
+  "op": "the replacement of the whole story table, checked first (kernel StoryTable Set)",
+  "statement": "Dino 8 models the API.SetStories call as the replacement of the whole story table, checked first (kernel StoryTable Set): an accepted set is stored sorted by ascending elevation with names trimmed, minus zero stored as 0, and 200 stories accepted; every refused set (empty, name empty, blank, with | = ; , or a control character, 64 bytes, used twice in any letter case, two stories at one elevation, elevation not finite or beyond 100000, more than 200 stories) is refused with a message and the table, the active story and the undo lists stay; both sides of every bound are pinned: a 63 byte name, elevation exactly 100000 and exactly -100000 are accepted; a change is undone and redone, a set equal to the table adds no entry, a change of letter case alone is a change, and a new set after an undo discards the redo list; a table saved and loaded back keeps its stories and active story.",
+  "corpus": "fam_censusseventytwo_tests.cpp: 37 cases of the story family offered to the kernel and compared with the oracle's table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "an accepted set is stored sorted by ascending elevation with names trimmed, minus zero stored as 0, and 200 stories accepted"
+   },
+   {
+    "id": "c2",
+    "text": "every refused set (empty, name empty, blank, with | = ; , or a control character, 64 bytes, used twice in any letter case, two stories at one elevation, elevation not finite or beyond 100000, more than 200 stories) is refused with a message and the table, the active story and the undo lists stay"
+   },
+   {
+    "id": "c3",
+    "text": "both sides of every bound are pinned: a 63 byte name, elevation exactly 100000 and exactly -100000 are accepted"
+   },
+   {
+    "id": "c4",
+    "text": "a change is undone and redone, a set equal to the table adds no entry, a change of letter case alone is a change, and a new set after an undo discards the redo list"
+   },
+   {
+    "id": "c5",
+    "text": "a table saved and loaded back keeps its stories and active story"
+   }
+  ],
+  "rest": "the reference application's own definition, panel, values and file format for this feature",
+  "notes": "P2 census72 2026-12-31: test extra::FamCensusSeventyTwoSetStories in dino8-kernel/tests/extra/fam_censusseventytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusseventytwo.py (oracle: independent Python models in gen_censusseventytwo_models.py, exchange formats from python csv, html and xml.sax.saxutils); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the replacement of the whole story table, checked first (kernel StoryTable Set), remainder in open row D8-ARCHICAD-SPLITB-3254"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0052",
+  "split_id": "D8-REVIT-SPLITB-3255",
+  "test": "extra::FamCensusSeventyTwoBaseConstraint",
+  "program": "revit",
+  "op": "the elevation of a wall base kept on a story: the story's elevation plus the base offset (kernel OffsetElevation over StoryTable)",
+  "statement": "Dino 8 models Base Constraint of a wall as the elevation of a wall base kept on a story: the story's elevation plus the base offset (kernel OffsetElevation over StoryTable): the base elevation is the elevation of the named story (letter case and blanks ignored) plus the offset, for stories above, at and below zero; a name that is no story (empty, a prefix, a longer name, with an extra word) is refused with a message that names the missing story; a refused request leaves the result value untouched and reports a message that names the cause.",
+  "corpus": "fam_censusseventytwo_tests.cpp: 18 cases of the calc family offered to the kernel and compared with the oracle's table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the base elevation is the elevation of the named story (letter case and blanks ignored) plus the offset, for stories above, at and below zero"
+   },
+   {
+    "id": "c2",
+    "text": "a name that is no story (empty, a prefix, a longer name, with an extra word) is refused with a message that names the missing story"
+   },
+   {
+    "id": "c3",
+    "text": "a refused request leaves the result value untouched and reports a message that names the cause"
+   }
+  ],
+  "rest": "the reference application's own definition, panel, values and file format for this feature",
+  "notes": "P2 census72 2026-12-31: test extra::FamCensusSeventyTwoBaseConstraint in dino8-kernel/tests/extra/fam_censusseventytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusseventytwo.py (oracle: independent Python models in gen_censusseventytwo_models.py, exchange formats from python csv, html and xml.sax.saxutils); clauses c1, c2, c3 all asserted; narrowed to the elevation of a wall base kept on a story: the story's elevation plus the base offset (kernel OffsetElevation over StoryTable), remainder in open row D8-REVIT-SPLITB-3255"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0068",
+  "split_id": "D8-REVIT-SPLITB-3256",
+  "test": "extra::FamCensusSeventyTwoHeightOffsetFromLevel",
+  "program": "revit",
+  "op": "the elevation of an element kept at a vertical offset from a story: elevation of the story plus the offset, offsets within 100000 either way (kernel OffsetElevation)",
+  "statement": "Dino 8 models Height Offset From Level as the elevation of an element kept at a vertical offset from a story: elevation of the story plus the offset, offsets within 100000 either way (kernel OffsetElevation): the elevation is the story's elevation plus the offset, for offsets of either sign, zero and fractions; an offset beyond 100000 either way, not a number or infinite is refused, both 100000 and -100000 are accepted; a refused request leaves the result value untouched and reports a message that names the cause.",
+  "corpus": "fam_censusseventytwo_tests.cpp: 20 cases of the calc family offered to the kernel and compared with the oracle's table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the elevation is the story's elevation plus the offset, for offsets of either sign, zero and fractions"
+   },
+   {
+    "id": "c2",
+    "text": "an offset beyond 100000 either way, not a number or infinite is refused, both 100000 and -100000 are accepted"
+   },
+   {
+    "id": "c3",
+    "text": "a refused request leaves the result value untouched and reports a message that names the cause"
+   }
+  ],
+  "rest": "the reference application's own definition, panel, values and file format for this feature",
+  "notes": "P2 census72 2026-12-31: test extra::FamCensusSeventyTwoHeightOffsetFromLevel in dino8-kernel/tests/extra/fam_censusseventytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusseventytwo.py (oracle: independent Python models in gen_censusseventytwo_models.py, exchange formats from python csv, html and xml.sax.saxutils); clauses c1, c2, c3 all asserted; narrowed to the elevation of an element kept at a vertical offset from a story: elevation of the story plus the offset, offsets within 100000 either way (kernel OffsetElevation), remainder in open row D8-REVIT-SPLITB-3256"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0053",
+  "split_id": "D8-REVIT-SPLITB-3257",
+  "test": "extra::FamCensusSeventyTwoTopConstraint",
+  "program": "revit",
+  "op": "the height of a wall between a base story and a top story with an offset at each end (kernel WallHeightBetween)",
+  "statement": "Dino 8 models Top Constraint of a wall as the height of a wall between a base story and a top story with an offset at each end (kernel WallHeightBetween): the height is the top story's elevation plus its offset minus the base story's elevation plus its offset; a top that is not above the base (equal or lower, by any amount), an unknown story at either end or an offset beyond 100000 or not a number is refused; a refused request leaves the result value untouched and reports a message that names the cause.",
+  "corpus": "fam_censusseventytwo_tests.cpp: 27 cases of the calc family offered to the kernel and compared with the oracle's table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the height is the top story's elevation plus its offset minus the base story's elevation plus its offset"
+   },
+   {
+    "id": "c2",
+    "text": "a top that is not above the base (equal or lower, by any amount), an unknown story at either end or an offset beyond 100000 or not a number is refused"
+   },
+   {
+    "id": "c3",
+    "text": "a refused request leaves the result value untouched and reports a message that names the cause"
+   }
+  ],
+  "rest": "the reference application's own definition, panel, values and file format for this feature",
+  "notes": "P2 census72 2026-12-31: test extra::FamCensusSeventyTwoTopConstraint in dino8-kernel/tests/extra/fam_censusseventytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusseventytwo.py (oracle: independent Python models in gen_censusseventytwo_models.py, exchange formats from python csv, html and xml.sax.saxutils); clauses c1, c2, c3 all asserted; narrowed to the height of a wall between a base story and a top story with an offset at each end (kernel WallHeightBetween), remainder in open row D8-REVIT-SPLITB-3257"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0056",
+  "split_id": "D8-REVIT-SPLITB-3258",
+  "test": "extra::FamCensusSeventyTwoUnconnectedHeight",
+  "program": "revit",
+  "op": "the top elevation of a wall with its base on a story and a height of its own above 0 and at most 100000 (kernel WallTopUnconnected)",
+  "statement": "Dino 8 models Unconnected Height of a wall as the top elevation of a wall with its base on a story and a height of its own above 0 and at most 100000 (kernel WallTopUnconnected): the top elevation is the base elevation (story plus offset) plus the height; a height of 0 or below, above 100000, not a number or infinite, an unknown story or a bad offset is refused; a refused request leaves the result value untouched and reports a message that names the cause.",
+  "corpus": "fam_censusseventytwo_tests.cpp: 21 cases of the calc family offered to the kernel and compared with the oracle's table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the top elevation is the base elevation (story plus offset) plus the height"
+   },
+   {
+    "id": "c2",
+    "text": "a height of 0 or below, above 100000, not a number or infinite, an unknown story or a bad offset is refused"
+   },
+   {
+    "id": "c3",
+    "text": "a refused request leaves the result value untouched and reports a message that names the cause"
+   }
+  ],
+  "rest": "the reference application's own definition, panel, values and file format for this feature",
+  "notes": "P2 census72 2026-12-31: test extra::FamCensusSeventyTwoUnconnectedHeight in dino8-kernel/tests/extra/fam_censusseventytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusseventytwo.py (oracle: independent Python models in gen_censusseventytwo_models.py, exchange formats from python csv, html and xml.sax.saxutils); clauses c1, c2, c3 all asserted; narrowed to the top elevation of a wall with its base on a story and a height of its own above 0 and at most 100000 (kernel WallTopUnconnected), remainder in open row D8-REVIT-SPLITB-3258"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0076",
+  "split_id": "D8-REVIT-SPLITB-3259",
+  "test": "extra::FamCensusSeventyTwoSillHeight",
+  "program": "revit",
+  "op": "the elevation of a window sill: the story's elevation plus a sill height of 0 or more, the window having to fit under the wall top (kernel SillElevation)",
+  "statement": "Dino 8 models Sill Height of a window as the elevation of a window sill: the story's elevation plus a sill height of 0 or more, the window having to fit under the wall top (kernel SillElevation): the sill elevation is the story's elevation plus the sill height, with the window height from 0 up to the room under the wall top accepted; a negative sill, a window that does not fit by a hair, a window height of 0 or below, an unknown story or a value that is not a number is refused; a refused request leaves the result value untouched and reports a message that names the cause.",
+  "corpus": "fam_censusseventytwo_tests.cpp: 27 cases of the calc family offered to the kernel and compared with the oracle's table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the sill elevation is the story's elevation plus the sill height, with the window height from 0 up to the room under the wall top accepted"
+   },
+   {
+    "id": "c2",
+    "text": "a negative sill, a window that does not fit by a hair, a window height of 0 or below, an unknown story or a value that is not a number is refused"
+   },
+   {
+    "id": "c3",
+    "text": "a refused request leaves the result value untouched and reports a message that names the cause"
+   }
+  ],
+  "rest": "the reference application's own definition, panel, values and file format for this feature",
+  "notes": "P2 census72 2026-12-31: test extra::FamCensusSeventyTwoSillHeight in dino8-kernel/tests/extra/fam_censusseventytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusseventytwo.py (oracle: independent Python models in gen_censusseventytwo_models.py, exchange formats from python csv, html and xml.sax.saxutils); clauses c1, c2, c3 all asserted; narrowed to the elevation of a window sill: the story's elevation plus a sill height of 0 or more, the window having to fit under the wall top (kernel SillElevation), remainder in open row D8-REVIT-SPLITB-3259"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0858",
+  "split_id": "D8-REVIT-SPLITB-3260",
+  "test": "extra::FamCensusSeventyTwoPasteAlignedSelectedLevels",
+  "program": "revit",
+  "op": "the elevations of copies pasted onto chosen stories at the same height above the story as the original (kernel PasteAligned)",
+  "statement": "Dino 8 models Paste Aligned: Selected Levels as the elevations of copies pasted onto chosen stories at the same height above the story as the original (kernel PasteAligned): the copy on a story is at that story's elevation plus the original's elevation minus the elevation of its own story, in the order the stories are named; no target, an unknown source or target story, a story named twice (letter case and blanks ignored) or an elevation that is not a number is refused; a refused request leaves the result value untouched and reports a message that names the cause.",
+  "corpus": "fam_censusseventytwo_tests.cpp: 19 cases of the calc family offered to the kernel and compared with the oracle's table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the copy on a story is at that story's elevation plus the original's elevation minus the elevation of its own story, in the order the stories are named"
+   },
+   {
+    "id": "c2",
+    "text": "no target, an unknown source or target story, a story named twice (letter case and blanks ignored) or an elevation that is not a number is refused"
+   },
+   {
+    "id": "c3",
+    "text": "a refused request leaves the result value untouched and reports a message that names the cause"
+   }
+  ],
+  "rest": "the reference application's own definition, panel, values and file format for this feature",
+  "notes": "P2 census72 2026-12-31: test extra::FamCensusSeventyTwoPasteAlignedSelectedLevels in dino8-kernel/tests/extra/fam_censusseventytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusseventytwo.py (oracle: independent Python models in gen_censusseventytwo_models.py, exchange formats from python csv, html and xml.sax.saxutils); clauses c1, c2, c3 all asserted; narrowed to the elevations of copies pasted onto chosen stories at the same height above the story as the original (kernel PasteAligned), remainder in open row D8-REVIT-SPLITB-3260"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0784",
+  "split_id": "D8-REVIT-SPLITB-3261",
+  "test": "extra::FamCensusSeventyTwoAssociatedLevel",
+  "program": "revit",
+  "op": "the cut plane of the plan view of a story: its elevation plus a cut height of 0 or more that stays below the next story (kernel PlanCutElevation)",
+  "statement": "Dino 8 models Associated Level of a plan view as the cut plane of the plan view of a story: its elevation plus a cut height of 0 or more that stays below the next story (kernel PlanCutElevation): the cut plane is the story's elevation plus the cut height, the top story having no upper limit; a cut height at or above the distance to the next story, below 0, not a number, or an unknown story is refused; a refused request leaves the result value untouched and reports a message that names the cause.",
+  "corpus": "fam_censusseventytwo_tests.cpp: 28 cases of the calc family offered to the kernel and compared with the oracle's table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the cut plane is the story's elevation plus the cut height, the top story having no upper limit"
+   },
+   {
+    "id": "c2",
+    "text": "a cut height at or above the distance to the next story, below 0, not a number, or an unknown story is refused"
+   },
+   {
+    "id": "c3",
+    "text": "a refused request leaves the result value untouched and reports a message that names the cause"
+   }
+  ],
+  "rest": "the reference application's own definition, panel, values and file format for this feature",
+  "notes": "P2 census72 2026-12-31: test extra::FamCensusSeventyTwoAssociatedLevel in dino8-kernel/tests/extra/fam_censusseventytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusseventytwo.py (oracle: independent Python models in gen_censusseventytwo_models.py, exchange formats from python csv, html and xml.sax.saxutils); clauses c1, c2, c3 all asserted; narrowed to the cut plane of the plan view of a story: its elevation plus a cut height of 0 or more that stays below the next story (kernel PlanCutElevation), remainder in open row D8-REVIT-SPLITB-3261"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0300",
+  "split_id": "D8-REVIT-SPLITB-3262",
+  "test": "extra::FamCensusSeventyTwoLowerLimit",
+  "program": "revit",
+  "op": "the volume of a space between a lower story and an upper story, each with an offset: floor area times the height between them (kernel SpaceVolume)",
+  "statement": "Dino 8 models Lower Limit of a space as the volume of a space between a lower story and an upper story, each with an offset: floor area times the height between them (kernel SpaceVolume): the volume is the area times the upper elevation (story plus offset) minus the lower elevation; an area of 0 or below or not a number, an upper level not above the lower one, an unknown story or an offset that is not a number is refused; a refused request leaves the result value untouched and reports a message that names the cause.",
+  "corpus": "fam_censusseventytwo_tests.cpp: 25 cases of the calc family offered to the kernel and compared with the oracle's table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the volume is the area times the upper elevation (story plus offset) minus the lower elevation"
+   },
+   {
+    "id": "c2",
+    "text": "an area of 0 or below or not a number, an upper level not above the lower one, an unknown story or an offset that is not a number is refused"
+   },
+   {
+    "id": "c3",
+    "text": "a refused request leaves the result value untouched and reports a message that names the cause"
+   }
+  ],
+  "rest": "the reference application's own definition, panel, values and file format for this feature",
+  "notes": "P2 census72 2026-12-31: test extra::FamCensusSeventyTwoLowerLimit in dino8-kernel/tests/extra/fam_censusseventytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusseventytwo.py (oracle: independent Python models in gen_censusseventytwo_models.py, exchange formats from python csv, html and xml.sax.saxutils); clauses c1, c2, c3 all asserted; narrowed to the volume of a space between a lower story and an upper story, each with an offset: floor area times the height between them (kernel SpaceVolume), remainder in open row D8-REVIT-SPLITB-3262"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0520",
+  "split_id": "D8-ARCHICAD-SPLITB-3263",
+  "test": "extra::FamCensusSeventyTwoGetAttributesByType",
+  "program": "archicad",
+  "op": "the list of the records of one attribute kind in index order (kernel AttributeStore List)",
+  "statement": "Dino 8 models the API.GetAttributesByType call as the list of the records of one attribute kind in index order (kernel AttributeStore List): the list of a kind holds one line index|name per record in creation order, indices from 1, for each of the nine kinds; an unknown kind (empty, other spelling, other letter case, with blanks) is refused with a message, a known kind with no record lists nothing; kinds keep separate lists, and a loaded text and an emptying load change what is listed.",
+  "corpus": "fam_censusseventytwo_tests.cpp: 3 cases of the attr_list family offered to the kernel and compared with the oracle's table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the list of a kind holds one line index|name per record in creation order, indices from 1, for each of the nine kinds"
+   },
+   {
+    "id": "c2",
+    "text": "an unknown kind (empty, other spelling, other letter case, with blanks) is refused with a message, a known kind with no record lists nothing"
+   },
+   {
+    "id": "c3",
+    "text": "kinds keep separate lists, and a loaded text and an emptying load change what is listed"
+   }
+  ],
+  "rest": "the reference application's own definition, panel, values and file format for this feature",
+  "notes": "P2 census72 2026-12-31: test extra::FamCensusSeventyTwoGetAttributesByType in dino8-kernel/tests/extra/fam_censusseventytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusseventytwo.py (oracle: independent Python models in gen_censusseventytwo_models.py, exchange formats from python csv, html and xml.sax.saxutils); clauses c1, c2, c3 all asserted; narrowed to the list of the records of one attribute kind in index order (kernel AttributeStore List), remainder in open row D8-ARCHICAD-SPLITB-3263"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0521",
+  "split_id": "D8-ARCHICAD-SPLITB-3264",
+  "test": "extra::FamCensusSeventyTwoGetLayerAttributes",
+  "program": "archicad",
+  "op": "the attribute records of kind layer (name, visible, locked, group 0 to 99) read by index from the kernel AttributeStore",
+  "statement": "Dino 8 models the API.GetLayerAttributes call as the attribute records of kind layer (name, visible, locked, group 0 to 99) read by index from the kernel AttributeStore: a record created with no field named reads back with every field at its declared default, in the kind's field order, under its name and its one-based index, and the kind's list shows the names in index order; every accepted spelling of every field (letter case, blanks, sign, leading zeros, both ends of the range) is stored in its canonical spelling and read back; every refused text (just outside either bound, empty, malformed) is refused with a message that names the field, an unknown field, record or kind is refused, and nothing is added or changed; a read with an index below 1 or above the count, or of an unknown kind, is refused with a message and nothing changes; the store saved as text and loaded back reads the same, loading counts the lines it cannot apply and skips them, and both undo lists are emptied; a field change is undone and redone, a change that keeps the value adds no entry, and a refused change adds none.",
+  "corpus": "fam_censusseventytwo_tests.cpp: 11 cases of the attr_kind family offered to the kernel and compared with the oracle's table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a record created with no field named reads back with every field at its declared default, in the kind's field order, under its name and its one-based index, and the kind's list shows the names in index order"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted spelling of every field (letter case, blanks, sign, leading zeros, both ends of the range) is stored in its canonical spelling and read back"
+   },
+   {
+    "id": "c3",
+    "text": "every refused text (just outside either bound, empty, malformed) is refused with a message that names the field, an unknown field, record or kind is refused, and nothing is added or changed"
+   },
+   {
+    "id": "c4",
+    "text": "a read with an index below 1 or above the count, or of an unknown kind, is refused with a message and nothing changes"
+   },
+   {
+    "id": "c5",
+    "text": "the store saved as text and loaded back reads the same, loading counts the lines it cannot apply and skips them, and both undo lists are emptied"
+   },
+   {
+    "id": "c6",
+    "text": "a field change is undone and redone, a change that keeps the value adds no entry, and a refused change adds none"
+   }
+  ],
+  "rest": "the reference application's own definition, panel, values and file format for this feature",
+  "notes": "P2 census72 2026-12-31: test extra::FamCensusSeventyTwoGetLayerAttributes in dino8-kernel/tests/extra/fam_censusseventytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusseventytwo.py (oracle: independent Python models in gen_censusseventytwo_models.py, exchange formats from python csv, html and xml.sax.saxutils); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the attribute records of kind layer (name, visible, locked, group 0 to 99) read by index from the kernel AttributeStore, remainder in open row D8-ARCHICAD-SPLITB-3264"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0522",
+  "split_id": "D8-ARCHICAD-SPLITB-3265",
+  "test": "extra::FamCensusSeventyTwoGetBuildingMaterialAttributes",
+  "program": "archicad",
+  "op": "the attribute records of kind building_material (name, priority 0 to 9999, density above 0 up to 30000, category one of four words) read by index from the kernel AttributeStore",
+  "statement": "Dino 8 models the API.GetBuildingMaterialAttributes call as the attribute records of kind building_material (name, priority 0 to 9999, density above 0 up to 30000, category one of four words) read by index from the kernel AttributeStore: a record created with no field named reads back with every field at its declared default, in the kind's field order, under its name and its one-based index, and the kind's list shows the names in index order; every accepted spelling of every field (letter case, blanks, sign, leading zeros, both ends of the range) is stored in its canonical spelling and read back; every refused text (just outside either bound, empty, malformed) is refused with a message that names the field, an unknown field, record or kind is refused, and nothing is added or changed; a read with an index below 1 or above the count, or of an unknown kind, is refused with a message and nothing changes; the store saved as text and loaded back reads the same, loading counts the lines it cannot apply and skips them, and both undo lists are emptied; a field change is undone and redone, a change that keeps the value adds no entry, and a refused change adds none.",
+  "corpus": "fam_censusseventytwo_tests.cpp: 11 cases of the attr_kind family offered to the kernel and compared with the oracle's table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a record created with no field named reads back with every field at its declared default, in the kind's field order, under its name and its one-based index, and the kind's list shows the names in index order"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted spelling of every field (letter case, blanks, sign, leading zeros, both ends of the range) is stored in its canonical spelling and read back"
+   },
+   {
+    "id": "c3",
+    "text": "every refused text (just outside either bound, empty, malformed) is refused with a message that names the field, an unknown field, record or kind is refused, and nothing is added or changed"
+   },
+   {
+    "id": "c4",
+    "text": "a read with an index below 1 or above the count, or of an unknown kind, is refused with a message and nothing changes"
+   },
+   {
+    "id": "c5",
+    "text": "the store saved as text and loaded back reads the same, loading counts the lines it cannot apply and skips them, and both undo lists are emptied"
+   },
+   {
+    "id": "c6",
+    "text": "a field change is undone and redone, a change that keeps the value adds no entry, and a refused change adds none"
+   }
+  ],
+  "rest": "the reference application's own definition, panel, values and file format for this feature",
+  "notes": "P2 census72 2026-12-31: test extra::FamCensusSeventyTwoGetBuildingMaterialAttributes in dino8-kernel/tests/extra/fam_censusseventytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusseventytwo.py (oracle: independent Python models in gen_censusseventytwo_models.py, exchange formats from python csv, html and xml.sax.saxutils); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the attribute records of kind building_material (name, priority 0 to 9999, density above 0 up to 30000, category one of four words) read by index from the kernel AttributeStore, remainder in open row D8-ARCHICAD-SPLITB-3265"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0523",
+  "split_id": "D8-ARCHICAD-SPLITB-3266",
+  "test": "extra::FamCensusSeventyTwoGetCompositeAttributes",
+  "program": "archicad",
+  "op": "the attribute records of kind composite (name and 1 to 24 skins naming building materials, thickness above 0 up to 10, total thickness the sum) read by index from the kernel AttributeStore",
+  "statement": "Dino 8 models the API.GetCompositeAttributes call as the attribute records of kind composite (name and 1 to 24 skins naming building materials, thickness above 0 up to 10, total thickness the sum) read by index from the kernel AttributeStore: a record created with no field named reads back with every field at its declared default, in the kind's field order, under its name and its one-based index, and the kind's list shows the names in index order; a composite takes 1 to 24 skins, each naming an existing building material (letter case ignored) with a thickness above 0 up to 10 in any accepted spelling, and reads them back with the sum of the thicknesses; a composite without skins, with more than 24, with an unknown material or a thickness just outside (0, 10] is refused with a message and nothing is added; a read with an index below 1 or above the count, or of an unknown kind, is refused with a message and nothing changes; the store saved as text and loaded back reads the same, loading counts the lines it cannot apply and skips them, and both undo lists are emptied.",
+  "corpus": "fam_censusseventytwo_tests.cpp: 5 cases of the attr_kind family offered to the kernel and compared with the oracle's table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a record created with no field named reads back with every field at its declared default, in the kind's field order, under its name and its one-based index, and the kind's list shows the names in index order"
+   },
+   {
+    "id": "c2",
+    "text": "a composite takes 1 to 24 skins, each naming an existing building material (letter case ignored) with a thickness above 0 up to 10 in any accepted spelling, and reads them back with the sum of the thicknesses"
+   },
+   {
+    "id": "c3",
+    "text": "a composite without skins, with more than 24, with an unknown material or a thickness just outside (0, 10] is refused with a message and nothing is added"
+   },
+   {
+    "id": "c4",
+    "text": "a read with an index below 1 or above the count, or of an unknown kind, is refused with a message and nothing changes"
+   },
+   {
+    "id": "c5",
+    "text": "the store saved as text and loaded back reads the same, loading counts the lines it cannot apply and skips them, and both undo lists are emptied"
+   }
+  ],
+  "rest": "the reference application's own definition, panel, values and file format for this feature",
+  "notes": "P2 census72 2026-12-31: test extra::FamCensusSeventyTwoGetCompositeAttributes in dino8-kernel/tests/extra/fam_censusseventytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusseventytwo.py (oracle: independent Python models in gen_censusseventytwo_models.py, exchange formats from python csv, html and xml.sax.saxutils); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the attribute records of kind composite (name and 1 to 24 skins naming building materials, thickness above 0 up to 10, total thickness the sum) read by index from the kernel AttributeStore, remainder in open row D8-ARCHICAD-SPLITB-3266"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0524",
+  "split_id": "D8-ARCHICAD-SPLITB-3267",
+  "test": "extra::FamCensusSeventyTwoGetFillAttributes",
+  "program": "archicad",
+  "op": "the attribute records of kind fill (name, type one of four words, angle 0 to 360, spacing above 0 up to 1000) read by index from the kernel AttributeStore",
+  "statement": "Dino 8 models the API.GetFillAttributes call as the attribute records of kind fill (name, type one of four words, angle 0 to 360, spacing above 0 up to 1000) read by index from the kernel AttributeStore: a record created with no field named reads back with every field at its declared default, in the kind's field order, under its name and its one-based index, and the kind's list shows the names in index order; every accepted spelling of every field (letter case, blanks, sign, leading zeros, both ends of the range) is stored in its canonical spelling and read back; every refused text (just outside either bound, empty, malformed) is refused with a message that names the field, an unknown field, record or kind is refused, and nothing is added or changed; a read with an index below 1 or above the count, or of an unknown kind, is refused with a message and nothing changes; the store saved as text and loaded back reads the same, loading counts the lines it cannot apply and skips them, and both undo lists are emptied; a field change is undone and redone, a change that keeps the value adds no entry, and a refused change adds none.",
+  "corpus": "fam_censusseventytwo_tests.cpp: 11 cases of the attr_kind family offered to the kernel and compared with the oracle's table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a record created with no field named reads back with every field at its declared default, in the kind's field order, under its name and its one-based index, and the kind's list shows the names in index order"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted spelling of every field (letter case, blanks, sign, leading zeros, both ends of the range) is stored in its canonical spelling and read back"
+   },
+   {
+    "id": "c3",
+    "text": "every refused text (just outside either bound, empty, malformed) is refused with a message that names the field, an unknown field, record or kind is refused, and nothing is added or changed"
+   },
+   {
+    "id": "c4",
+    "text": "a read with an index below 1 or above the count, or of an unknown kind, is refused with a message and nothing changes"
+   },
+   {
+    "id": "c5",
+    "text": "the store saved as text and loaded back reads the same, loading counts the lines it cannot apply and skips them, and both undo lists are emptied"
+   },
+   {
+    "id": "c6",
+    "text": "a field change is undone and redone, a change that keeps the value adds no entry, and a refused change adds none"
+   }
+  ],
+  "rest": "the reference application's own definition, panel, values and file format for this feature",
+  "notes": "P2 census72 2026-12-31: test extra::FamCensusSeventyTwoGetFillAttributes in dino8-kernel/tests/extra/fam_censusseventytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusseventytwo.py (oracle: independent Python models in gen_censusseventytwo_models.py, exchange formats from python csv, html and xml.sax.saxutils); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the attribute records of kind fill (name, type one of four words, angle 0 to 360, spacing above 0 up to 1000) read by index from the kernel AttributeStore, remainder in open row D8-ARCHICAD-SPLITB-3267"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0525",
+  "split_id": "D8-ARCHICAD-SPLITB-3268",
+  "test": "extra::FamCensusSeventyTwoGetLineAttributes",
+  "program": "archicad",
+  "op": "the attribute records of kind line (name, type one of four words, period above 0 up to 1000, weight above 0 up to 100) read by index from the kernel AttributeStore",
+  "statement": "Dino 8 models the API.GetLineAttributes call as the attribute records of kind line (name, type one of four words, period above 0 up to 1000, weight above 0 up to 100) read by index from the kernel AttributeStore: a record created with no field named reads back with every field at its declared default, in the kind's field order, under its name and its one-based index, and the kind's list shows the names in index order; every accepted spelling of every field (letter case, blanks, sign, leading zeros, both ends of the range) is stored in its canonical spelling and read back; every refused text (just outside either bound, empty, malformed) is refused with a message that names the field, an unknown field, record or kind is refused, and nothing is added or changed; a read with an index below 1 or above the count, or of an unknown kind, is refused with a message and nothing changes; the store saved as text and loaded back reads the same, loading counts the lines it cannot apply and skips them, and both undo lists are emptied; a field change is undone and redone, a change that keeps the value adds no entry, and a refused change adds none.",
+  "corpus": "fam_censusseventytwo_tests.cpp: 11 cases of the attr_kind family offered to the kernel and compared with the oracle's table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a record created with no field named reads back with every field at its declared default, in the kind's field order, under its name and its one-based index, and the kind's list shows the names in index order"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted spelling of every field (letter case, blanks, sign, leading zeros, both ends of the range) is stored in its canonical spelling and read back"
+   },
+   {
+    "id": "c3",
+    "text": "every refused text (just outside either bound, empty, malformed) is refused with a message that names the field, an unknown field, record or kind is refused, and nothing is added or changed"
+   },
+   {
+    "id": "c4",
+    "text": "a read with an index below 1 or above the count, or of an unknown kind, is refused with a message and nothing changes"
+   },
+   {
+    "id": "c5",
+    "text": "the store saved as text and loaded back reads the same, loading counts the lines it cannot apply and skips them, and both undo lists are emptied"
+   },
+   {
+    "id": "c6",
+    "text": "a field change is undone and redone, a change that keeps the value adds no entry, and a refused change adds none"
+   }
+  ],
+  "rest": "the reference application's own definition, panel, values and file format for this feature",
+  "notes": "P2 census72 2026-12-31: test extra::FamCensusSeventyTwoGetLineAttributes in dino8-kernel/tests/extra/fam_censusseventytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusseventytwo.py (oracle: independent Python models in gen_censusseventytwo_models.py, exchange formats from python csv, html and xml.sax.saxutils); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the attribute records of kind line (name, type one of four words, period above 0 up to 1000, weight above 0 up to 100) read by index from the kernel AttributeStore, remainder in open row D8-ARCHICAD-SPLITB-3268"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0526",
+  "split_id": "D8-ARCHICAD-SPLITB-3269",
+  "test": "extra::FamCensusSeventyTwoGetSurfaceAttributes",
+  "program": "archicad",
+  "op": "the attribute records of kind surface (name, colour six hex digits, roughness 0 to 1, transparency 0 to 1) read by index from the kernel AttributeStore",
+  "statement": "Dino 8 models the API.GetSurfaceAttributes call as the attribute records of kind surface (name, colour six hex digits, roughness 0 to 1, transparency 0 to 1) read by index from the kernel AttributeStore: a record created with no field named reads back with every field at its declared default, in the kind's field order, under its name and its one-based index, and the kind's list shows the names in index order; every accepted spelling of every field (letter case, blanks, sign, leading zeros, both ends of the range) is stored in its canonical spelling and read back; every refused text (just outside either bound, empty, malformed) is refused with a message that names the field, an unknown field, record or kind is refused, and nothing is added or changed; a read with an index below 1 or above the count, or of an unknown kind, is refused with a message and nothing changes; the store saved as text and loaded back reads the same, loading counts the lines it cannot apply and skips them, and both undo lists are emptied; a field change is undone and redone, a change that keeps the value adds no entry, and a refused change adds none.",
+  "corpus": "fam_censusseventytwo_tests.cpp: 11 cases of the attr_kind family offered to the kernel and compared with the oracle's table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a record created with no field named reads back with every field at its declared default, in the kind's field order, under its name and its one-based index, and the kind's list shows the names in index order"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted spelling of every field (letter case, blanks, sign, leading zeros, both ends of the range) is stored in its canonical spelling and read back"
+   },
+   {
+    "id": "c3",
+    "text": "every refused text (just outside either bound, empty, malformed) is refused with a message that names the field, an unknown field, record or kind is refused, and nothing is added or changed"
+   },
+   {
+    "id": "c4",
+    "text": "a read with an index below 1 or above the count, or of an unknown kind, is refused with a message and nothing changes"
+   },
+   {
+    "id": "c5",
+    "text": "the store saved as text and loaded back reads the same, loading counts the lines it cannot apply and skips them, and both undo lists are emptied"
+   },
+   {
+    "id": "c6",
+    "text": "a field change is undone and redone, a change that keeps the value adds no entry, and a refused change adds none"
+   }
+  ],
+  "rest": "the reference application's own definition, panel, values and file format for this feature",
+  "notes": "P2 census72 2026-12-31: test extra::FamCensusSeventyTwoGetSurfaceAttributes in dino8-kernel/tests/extra/fam_censusseventytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusseventytwo.py (oracle: independent Python models in gen_censusseventytwo_models.py, exchange formats from python csv, html and xml.sax.saxutils); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the attribute records of kind surface (name, colour six hex digits, roughness 0 to 1, transparency 0 to 1) read by index from the kernel AttributeStore, remainder in open row D8-ARCHICAD-SPLITB-3269"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0527",
+  "split_id": "D8-ARCHICAD-SPLITB-3270",
+  "test": "extra::FamCensusSeventyTwoGetProfileAttributes",
+  "program": "archicad",
+  "op": "the attribute records of kind profile (name, width and depth above 0 up to 100000, rotation -180 to 180, area width times depth) read by index from the kernel AttributeStore",
+  "statement": "Dino 8 models the API.GetProfileAttributes call as the attribute records of kind profile (name, width and depth above 0 up to 100000, rotation -180 to 180, area width times depth) read by index from the kernel AttributeStore: a record created with no field named reads back with every field at its declared default, in the kind's field order, under its name and its one-based index, and the kind's list shows the names in index order; every accepted spelling of every field (letter case, blanks, sign, leading zeros, both ends of the range) is stored in its canonical spelling and read back; every refused text (just outside either bound, empty, malformed) is refused with a message that names the field, an unknown field, record or kind is refused, and nothing is added or changed; a read with an index below 1 or above the count, or of an unknown kind, is refused with a message and nothing changes; the store saved as text and loaded back reads the same, loading counts the lines it cannot apply and skips them, and both undo lists are emptied; a field change is undone and redone, a change that keeps the value adds no entry, and a refused change adds none.",
+  "corpus": "fam_censusseventytwo_tests.cpp: 11 cases of the attr_kind family offered to the kernel and compared with the oracle's table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a record created with no field named reads back with every field at its declared default, in the kind's field order, under its name and its one-based index, and the kind's list shows the names in index order"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted spelling of every field (letter case, blanks, sign, leading zeros, both ends of the range) is stored in its canonical spelling and read back"
+   },
+   {
+    "id": "c3",
+    "text": "every refused text (just outside either bound, empty, malformed) is refused with a message that names the field, an unknown field, record or kind is refused, and nothing is added or changed"
+   },
+   {
+    "id": "c4",
+    "text": "a read with an index below 1 or above the count, or of an unknown kind, is refused with a message and nothing changes"
+   },
+   {
+    "id": "c5",
+    "text": "the store saved as text and loaded back reads the same, loading counts the lines it cannot apply and skips them, and both undo lists are emptied"
+   },
+   {
+    "id": "c6",
+    "text": "a field change is undone and redone, a change that keeps the value adds no entry, and a refused change adds none"
+   }
+  ],
+  "rest": "the reference application's own definition, panel, values and file format for this feature",
+  "notes": "P2 census72 2026-12-31: test extra::FamCensusSeventyTwoGetProfileAttributes in dino8-kernel/tests/extra/fam_censusseventytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusseventytwo.py (oracle: independent Python models in gen_censusseventytwo_models.py, exchange formats from python csv, html and xml.sax.saxutils); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the attribute records of kind profile (name, width and depth above 0 up to 100000, rotation -180 to 180, area width times depth) read by index from the kernel AttributeStore, remainder in open row D8-ARCHICAD-SPLITB-3270"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0528",
+  "split_id": "D8-ARCHICAD-SPLITB-3271",
+  "test": "extra::FamCensusSeventyTwoGetPenTableAttributes",
+  "program": "archicad",
+  "op": "the attribute records of kind pen_table (name, pen count 1 to 255, background colour, unit mm or pt, shift -50 to 50) read by index from the kernel AttributeStore",
+  "statement": "Dino 8 models the API.GetPenTableAttributes call as the attribute records of kind pen_table (name, pen count 1 to 255, background colour, unit mm or pt, shift -50 to 50) read by index from the kernel AttributeStore: a record created with no field named reads back with every field at its declared default, in the kind's field order, under its name and its one-based index, and the kind's list shows the names in index order; every accepted spelling of every field (letter case, blanks, sign, leading zeros, both ends of the range) is stored in its canonical spelling and read back; every refused text (just outside either bound, empty, malformed) is refused with a message that names the field, an unknown field, record or kind is refused, and nothing is added or changed; a read with an index below 1 or above the count, or of an unknown kind, is refused with a message and nothing changes; the store saved as text and loaded back reads the same, loading counts the lines it cannot apply and skips them, and both undo lists are emptied; a field change is undone and redone, a change that keeps the value adds no entry, and a refused change adds none.",
+  "corpus": "fam_censusseventytwo_tests.cpp: 13 cases of the attr_kind family offered to the kernel and compared with the oracle's table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a record created with no field named reads back with every field at its declared default, in the kind's field order, under its name and its one-based index, and the kind's list shows the names in index order"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted spelling of every field (letter case, blanks, sign, leading zeros, both ends of the range) is stored in its canonical spelling and read back"
+   },
+   {
+    "id": "c3",
+    "text": "every refused text (just outside either bound, empty, malformed) is refused with a message that names the field, an unknown field, record or kind is refused, and nothing is added or changed"
+   },
+   {
+    "id": "c4",
+    "text": "a read with an index below 1 or above the count, or of an unknown kind, is refused with a message and nothing changes"
+   },
+   {
+    "id": "c5",
+    "text": "the store saved as text and loaded back reads the same, loading counts the lines it cannot apply and skips them, and both undo lists are emptied"
+   },
+   {
+    "id": "c6",
+    "text": "a field change is undone and redone, a change that keeps the value adds no entry, and a refused change adds none"
+   }
+  ],
+  "rest": "the reference application's own definition, panel, values and file format for this feature",
+  "notes": "P2 census72 2026-12-31: test extra::FamCensusSeventyTwoGetPenTableAttributes in dino8-kernel/tests/extra/fam_censusseventytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusseventytwo.py (oracle: independent Python models in gen_censusseventytwo_models.py, exchange formats from python csv, html and xml.sax.saxutils); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the attribute records of kind pen_table (name, pen count 1 to 255, background colour, unit mm or pt, shift -50 to 50) read by index from the kernel AttributeStore, remainder in open row D8-ARCHICAD-SPLITB-3271"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0529",
+  "split_id": "D8-ARCHICAD-SPLITB-3272",
+  "test": "extra::FamCensusSeventyTwoGetZoneCategoryAttributes",
+  "program": "archicad",
+  "op": "the attribute records of kind zone_category (name, colour, code of 1 to 16 characters, minimum area 0 to 1000000, note of at most 32 characters that may be empty) read by index from the kernel AttributeStore",
+  "statement": "Dino 8 models the API.GetZoneCategoryAttributes call as the attribute records of kind zone_category (name, colour, code of 1 to 16 characters, minimum area 0 to 1000000, note of at most 32 characters that may be empty) read by index from the kernel AttributeStore: a record created with no field named reads back with every field at its declared default, in the kind's field order, under its name and its one-based index, and the kind's list shows the names in index order; every accepted spelling of every field (letter case, blanks, sign, leading zeros, both ends of the range) is stored in its canonical spelling and read back; every refused text (just outside either bound, empty, malformed) is refused with a message that names the field, an unknown field, record or kind is refused, and nothing is added or changed; a read with an index below 1 or above the count, or of an unknown kind, is refused with a message and nothing changes; the store saved as text and loaded back reads the same, loading counts the lines it cannot apply and skips them, and both undo lists are emptied; a field change is undone and redone, a change that keeps the value adds no entry, and a refused change adds none.",
+  "corpus": "fam_censusseventytwo_tests.cpp: 13 cases of the attr_kind family offered to the kernel and compared with the oracle's table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a record created with no field named reads back with every field at its declared default, in the kind's field order, under its name and its one-based index, and the kind's list shows the names in index order"
+   },
+   {
+    "id": "c2",
+    "text": "every accepted spelling of every field (letter case, blanks, sign, leading zeros, both ends of the range) is stored in its canonical spelling and read back"
+   },
+   {
+    "id": "c3",
+    "text": "every refused text (just outside either bound, empty, malformed) is refused with a message that names the field, an unknown field, record or kind is refused, and nothing is added or changed"
+   },
+   {
+    "id": "c4",
+    "text": "a read with an index below 1 or above the count, or of an unknown kind, is refused with a message and nothing changes"
+   },
+   {
+    "id": "c5",
+    "text": "the store saved as text and loaded back reads the same, loading counts the lines it cannot apply and skips them, and both undo lists are emptied"
+   },
+   {
+    "id": "c6",
+    "text": "a field change is undone and redone, a change that keeps the value adds no entry, and a refused change adds none"
+   }
+  ],
+  "rest": "the reference application's own definition, panel, values and file format for this feature",
+  "notes": "P2 census72 2026-12-31: test extra::FamCensusSeventyTwoGetZoneCategoryAttributes in dino8-kernel/tests/extra/fam_censusseventytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusseventytwo.py (oracle: independent Python models in gen_censusseventytwo_models.py, exchange formats from python csv, html and xml.sax.saxutils); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the attribute records of kind zone_category (name, colour, code of 1 to 16 characters, minimum area 0 to 1000000, note of at most 32 characters that may be empty) read by index from the kernel AttributeStore, remainder in open row D8-ARCHICAD-SPLITB-3272"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0530",
+  "split_id": "D8-ARCHICAD-SPLITB-3273",
+  "test": "extra::FamCensusSeventyTwoCreateLayerAttributes",
+  "program": "archicad",
+  "op": "the creation of a record of kind layer in the kernel AttributeStore (Create, Undo, Redo, Save, Load)",
+  "statement": "Dino 8 models the API.CreateLayerAttributes call as the creation of a record of kind layer in the kernel AttributeStore (Create, Undo, Redo, Save, Load): creating records gives the indices 1, 2, 3 in order, the kind's list shows them, and another kind keeps its own numbering; a name is stored with blanks around it removed, may be 63 bytes but not 64, is refused when empty, blank or holding | = ; , or a control character, and is refused when another record of the kind has it in any letter case; the fields given at creation are checked like a field change, an unknown field or a refused value refuses the whole creation and adds nothing; a creation is undone and redone, a new creation after an undo discards the redo list, and an undo with nothing to undo reports false; loading saved text counts the lines it cannot apply (broken line, refused field, unknown kind) and keeps the others.",
+  "corpus": "fam_censusseventytwo_tests.cpp: 5 cases of the attr_create family offered to the kernel and compared with the oracle's table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "creating records gives the indices 1, 2, 3 in order, the kind's list shows them, and another kind keeps its own numbering"
+   },
+   {
+    "id": "c2",
+    "text": "a name is stored with blanks around it removed, may be 63 bytes but not 64, is refused when empty, blank or holding | = ; , or a control character, and is refused when another record of the kind has it in any letter case"
+   },
+   {
+    "id": "c3",
+    "text": "the fields given at creation are checked like a field change, an unknown field or a refused value refuses the whole creation and adds nothing"
+   },
+   {
+    "id": "c4",
+    "text": "a creation is undone and redone, a new creation after an undo discards the redo list, and an undo with nothing to undo reports false"
+   },
+   {
+    "id": "c5",
+    "text": "loading saved text counts the lines it cannot apply (broken line, refused field, unknown kind) and keeps the others"
+   }
+  ],
+  "rest": "the reference application's own definition, panel, values and file format for this feature",
+  "notes": "P2 census72 2026-12-31: test extra::FamCensusSeventyTwoCreateLayerAttributes in dino8-kernel/tests/extra/fam_censusseventytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusseventytwo.py (oracle: independent Python models in gen_censusseventytwo_models.py, exchange formats from python csv, html and xml.sax.saxutils); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the creation of a record of kind layer in the kernel AttributeStore (Create, Undo, Redo, Save, Load), remainder in open row D8-ARCHICAD-SPLITB-3273"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0531",
+  "split_id": "D8-ARCHICAD-SPLITB-3274",
+  "test": "extra::FamCensusSeventyTwoCreateBuildingMaterialAttributes",
+  "program": "archicad",
+  "op": "the creation of a record of kind building_material in the kernel AttributeStore (Create, Undo, Redo, Save, Load)",
+  "statement": "Dino 8 models the API.CreateBuildingMaterialAttributes call as the creation of a record of kind building_material in the kernel AttributeStore (Create, Undo, Redo, Save, Load): creating records gives the indices 1, 2, 3 in order, the kind's list shows them, and another kind keeps its own numbering; a name is stored with blanks around it removed, may be 63 bytes but not 64, is refused when empty, blank or holding | = ; , or a control character, and is refused when another record of the kind has it in any letter case; the fields given at creation are checked like a field change, an unknown field or a refused value refuses the whole creation and adds nothing; a creation is undone and redone, a new creation after an undo discards the redo list, and an undo with nothing to undo reports false; loading saved text counts the lines it cannot apply (broken line, refused field, unknown kind) and keeps the others.",
+  "corpus": "fam_censusseventytwo_tests.cpp: 5 cases of the attr_create family offered to the kernel and compared with the oracle's table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "creating records gives the indices 1, 2, 3 in order, the kind's list shows them, and another kind keeps its own numbering"
+   },
+   {
+    "id": "c2",
+    "text": "a name is stored with blanks around it removed, may be 63 bytes but not 64, is refused when empty, blank or holding | = ; , or a control character, and is refused when another record of the kind has it in any letter case"
+   },
+   {
+    "id": "c3",
+    "text": "the fields given at creation are checked like a field change, an unknown field or a refused value refuses the whole creation and adds nothing"
+   },
+   {
+    "id": "c4",
+    "text": "a creation is undone and redone, a new creation after an undo discards the redo list, and an undo with nothing to undo reports false"
+   },
+   {
+    "id": "c5",
+    "text": "loading saved text counts the lines it cannot apply (broken line, refused field, unknown kind) and keeps the others"
+   }
+  ],
+  "rest": "the reference application's own definition, panel, values and file format for this feature",
+  "notes": "P2 census72 2026-12-31: test extra::FamCensusSeventyTwoCreateBuildingMaterialAttributes in dino8-kernel/tests/extra/fam_censusseventytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusseventytwo.py (oracle: independent Python models in gen_censusseventytwo_models.py, exchange formats from python csv, html and xml.sax.saxutils); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the creation of a record of kind building_material in the kernel AttributeStore (Create, Undo, Redo, Save, Load), remainder in open row D8-ARCHICAD-SPLITB-3274"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0532",
+  "split_id": "D8-ARCHICAD-SPLITB-3275",
+  "test": "extra::FamCensusSeventyTwoCreateCompositeAttributes",
+  "program": "archicad",
+  "op": "the creation of a record of kind composite in the kernel AttributeStore (Create, Undo, Redo, Save, Load)",
+  "statement": "Dino 8 models the API.CreateCompositeAttributes call as the creation of a record of kind composite in the kernel AttributeStore (Create, Undo, Redo, Save, Load): creating records gives the indices 1, 2, 3 in order, the kind's list shows them, and another kind keeps its own numbering; a name is stored with blanks around it removed, may be 63 bytes but not 64, is refused when empty, blank or holding | = ; , or a control character, and is refused when another record of the kind has it in any letter case; a composite without skins, with more than 24, with an unknown material or a thickness just outside (0, 10] is refused with a message and adds nothing; 24 skins are accepted; a creation is undone and redone, a new creation after an undo discards the redo list, and an undo with nothing to undo reports false; loading saved text counts the lines it cannot apply (broken line, refused field, unknown kind) and keeps the others.",
+  "corpus": "fam_censusseventytwo_tests.cpp: 5 cases of the attr_create family offered to the kernel and compared with the oracle's table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "creating records gives the indices 1, 2, 3 in order, the kind's list shows them, and another kind keeps its own numbering"
+   },
+   {
+    "id": "c2",
+    "text": "a name is stored with blanks around it removed, may be 63 bytes but not 64, is refused when empty, blank or holding | = ; , or a control character, and is refused when another record of the kind has it in any letter case"
+   },
+   {
+    "id": "c3",
+    "text": "a composite without skins, with more than 24, with an unknown material or a thickness just outside (0, 10] is refused with a message and adds nothing; 24 skins are accepted"
+   },
+   {
+    "id": "c4",
+    "text": "a creation is undone and redone, a new creation after an undo discards the redo list, and an undo with nothing to undo reports false"
+   },
+   {
+    "id": "c5",
+    "text": "loading saved text counts the lines it cannot apply (broken line, refused field, unknown kind) and keeps the others"
+   }
+  ],
+  "rest": "the reference application's own definition, panel, values and file format for this feature",
+  "notes": "P2 census72 2026-12-31: test extra::FamCensusSeventyTwoCreateCompositeAttributes in dino8-kernel/tests/extra/fam_censusseventytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusseventytwo.py (oracle: independent Python models in gen_censusseventytwo_models.py, exchange formats from python csv, html and xml.sax.saxutils); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the creation of a record of kind composite in the kernel AttributeStore (Create, Undo, Redo, Save, Load), remainder in open row D8-ARCHICAD-SPLITB-3275"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0533",
+  "split_id": "D8-ARCHICAD-SPLITB-3276",
+  "test": "extra::FamCensusSeventyTwoCreateSurfaceAttributes",
+  "program": "archicad",
+  "op": "the creation of a record of kind surface in the kernel AttributeStore (Create, Undo, Redo, Save, Load)",
+  "statement": "Dino 8 models the API.CreateSurfaceAttributes call as the creation of a record of kind surface in the kernel AttributeStore (Create, Undo, Redo, Save, Load): creating records gives the indices 1, 2, 3 in order, the kind's list shows them, and another kind keeps its own numbering; a name is stored with blanks around it removed, may be 63 bytes but not 64, is refused when empty, blank or holding | = ; , or a control character, and is refused when another record of the kind has it in any letter case; the fields given at creation are checked like a field change, an unknown field or a refused value refuses the whole creation and adds nothing; a creation is undone and redone, a new creation after an undo discards the redo list, and an undo with nothing to undo reports false; loading saved text counts the lines it cannot apply (broken line, refused field, unknown kind) and keeps the others.",
+  "corpus": "fam_censusseventytwo_tests.cpp: 5 cases of the attr_create family offered to the kernel and compared with the oracle's table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "creating records gives the indices 1, 2, 3 in order, the kind's list shows them, and another kind keeps its own numbering"
+   },
+   {
+    "id": "c2",
+    "text": "a name is stored with blanks around it removed, may be 63 bytes but not 64, is refused when empty, blank or holding | = ; , or a control character, and is refused when another record of the kind has it in any letter case"
+   },
+   {
+    "id": "c3",
+    "text": "the fields given at creation are checked like a field change, an unknown field or a refused value refuses the whole creation and adds nothing"
+   },
+   {
+    "id": "c4",
+    "text": "a creation is undone and redone, a new creation after an undo discards the redo list, and an undo with nothing to undo reports false"
+   },
+   {
+    "id": "c5",
+    "text": "loading saved text counts the lines it cannot apply (broken line, refused field, unknown kind) and keeps the others"
+   }
+  ],
+  "rest": "the reference application's own definition, panel, values and file format for this feature",
+  "notes": "P2 census72 2026-12-31: test extra::FamCensusSeventyTwoCreateSurfaceAttributes in dino8-kernel/tests/extra/fam_censusseventytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusseventytwo.py (oracle: independent Python models in gen_censusseventytwo_models.py, exchange formats from python csv, html and xml.sax.saxutils); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the creation of a record of kind surface in the kernel AttributeStore (Create, Undo, Redo, Save, Load), remainder in open row D8-ARCHICAD-SPLITB-3276"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0579",
+  "split_id": "D8-ARCHICAD-SPLITB-3277",
+  "test": "extra::FamCensusSeventyTwoAttributeGet",
+  "program": "archicad",
+  "op": "the read of an attribute record by kind and index across the nine kinds (kernel AttributeStore Describe)",
+  "statement": "Dino 8 models ACAPI_Attribute_Get as the read of an attribute record by kind and index across the nine kinds (kernel AttributeStore Describe): each of the nine kinds reads back a record created in it, by index, with its fields, and counts and lists agree; a kind that does not exist, in any other spelling, or an index that is not there is refused with a message, and a refused creation adds nothing; reads and counts follow undo and redo across kinds.",
+  "corpus": "fam_censusseventytwo_tests.cpp: 3 cases of the attr_generic family offered to the kernel and compared with the oracle's table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "each of the nine kinds reads back a record created in it, by index, with its fields, and counts and lists agree"
+   },
+   {
+    "id": "c2",
+    "text": "a kind that does not exist, in any other spelling, or an index that is not there is refused with a message, and a refused creation adds nothing"
+   },
+   {
+    "id": "c3",
+    "text": "reads and counts follow undo and redo across kinds"
+   }
+  ],
+  "rest": "the reference application's own definition, panel, values and file format for this feature",
+  "notes": "P2 census72 2026-12-31: test extra::FamCensusSeventyTwoAttributeGet in dino8-kernel/tests/extra/fam_censusseventytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusseventytwo.py (oracle: independent Python models in gen_censusseventytwo_models.py, exchange formats from python csv, html and xml.sax.saxutils); clauses c1, c2, c3 all asserted; narrowed to the read of an attribute record by kind and index across the nine kinds (kernel AttributeStore Describe), remainder in open row D8-ARCHICAD-SPLITB-3277"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0580",
+  "split_id": "D8-ARCHICAD-SPLITB-3278",
+  "test": "extra::FamCensusSeventyTwoAttributeCreate",
+  "program": "archicad",
+  "op": "the creation of an attribute record of any of the nine kinds, returning its one-based index (kernel AttributeStore Create)",
+  "statement": "Dino 8 models ACAPI_Attribute_Create as the creation of an attribute record of any of the nine kinds, returning its one-based index (kernel AttributeStore Create): each of the nine kinds creates records numbered 1 and 2 that read back, and the lists and counts agree; an unknown or differently spelled kind and a name already used in the kind are refused with a message and add nothing; creations in different kinds are undone and redone in the reverse order of creation.",
+  "corpus": "fam_censusseventytwo_tests.cpp: 3 cases of the attr_generic family offered to the kernel and compared with the oracle's table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "each of the nine kinds creates records numbered 1 and 2 that read back, and the lists and counts agree"
+   },
+   {
+    "id": "c2",
+    "text": "an unknown or differently spelled kind and a name already used in the kind are refused with a message and add nothing"
+   },
+   {
+    "id": "c3",
+    "text": "creations in different kinds are undone and redone in the reverse order of creation"
+   }
+  ],
+  "rest": "the reference application's own definition, panel, values and file format for this feature",
+  "notes": "P2 census72 2026-12-31: test extra::FamCensusSeventyTwoAttributeCreate in dino8-kernel/tests/extra/fam_censusseventytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusseventytwo.py (oracle: independent Python models in gen_censusseventytwo_models.py, exchange formats from python csv, html and xml.sax.saxutils); clauses c1, c2, c3 all asserted; narrowed to the creation of an attribute record of any of the nine kinds, returning its one-based index (kernel AttributeStore Create), remainder in open row D8-ARCHICAD-SPLITB-3278"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0581",
+  "split_id": "D8-ARCHICAD-SPLITB-3281",
+  "test": "extra::FamCensusSeventyTwoGetPropertyDefinition",
+  "program": "archicad",
+  "op": "the definition of a property read as name|single or multiple|options (kernel PropertyStore Define, Describe)",
+  "statement": "Dino 8 models ACAPI_Property_GetPropertyDefinition as the definition of a property read as name|single or multiple|options (kernel PropertyStore Define, Describe): a defined property reads back with its trimmed name, its kind and its options in the order given, found by name in any letter case and with blanks around; a name used already (any letter case), an empty or unclean name, no options, more than 64, an option twice, an empty or unclean option or one of 64 bytes is refused with a message, while 64 options and 63 bytes are accepted; a property that is not defined, or a name that is a prefix or an extension of a defined one, is refused with a message.",
+  "corpus": "fam_censusseventytwo_tests.cpp: 3 cases of the prop family offered to the kernel and compared with the oracle's table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a defined property reads back with its trimmed name, its kind and its options in the order given, found by name in any letter case and with blanks around"
+   },
+   {
+    "id": "c2",
+    "text": "a name used already (any letter case), an empty or unclean name, no options, more than 64, an option twice, an empty or unclean option or one of 64 bytes is refused with a message, while 64 options and 63 bytes are accepted"
+   },
+   {
+    "id": "c3",
+    "text": "a property that is not defined, or a name that is a prefix or an extension of a defined one, is refused with a message"
+   }
+  ],
+  "rest": "the reference application's own definition, panel, values and file format for this feature",
+  "notes": "P2 census72 2026-12-31: test extra::FamCensusSeventyTwoGetPropertyDefinition in dino8-kernel/tests/extra/fam_censusseventytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusseventytwo.py (oracle: independent Python models in gen_censusseventytwo_models.py, exchange formats from python csv, html and xml.sax.saxutils); clauses c1, c2, c3 all asserted; narrowed to the definition of a property read as name|single or multiple|options (kernel PropertyStore Define, Describe), remainder in open row D8-ARCHICAD-SPLITB-3281"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0582",
+  "split_id": "D8-ARCHICAD-SPLITB-3282",
+  "test": "extra::FamCensusSeventyTwoGetPropertyValue",
+  "program": "archicad",
+  "op": "the value of a property on an element, empty until set (kernel PropertyStore GetValue)",
+  "statement": "Dino 8 models ACAPI_Property_GetPropertyValue as the value of a property on an element, empty until set (kernel PropertyStore GetValue): a property never set on an element reads as empty text, a set value reads back in the option's spelling, and the element name is matched with blanks removed and in letter case; an empty, blank or unclean element name, one of 64 bytes, and an unknown property are refused with a message, while 63 bytes are accepted; a pick of a single-choice property is accepted in any letter case with blanks around it and stored in the option's spelling, a pick of a multiple-choice property is a comma separated list stored in the option order, and an empty pick, an unknown option, a repeated option or an empty list item is refused with a message and the stored value stays.",
+  "corpus": "fam_censusseventytwo_tests.cpp: 8 cases of the prop family offered to the kernel and compared with the oracle's table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a property never set on an element reads as empty text, a set value reads back in the option's spelling, and the element name is matched with blanks removed and in letter case"
+   },
+   {
+    "id": "c2",
+    "text": "an empty, blank or unclean element name, one of 64 bytes, and an unknown property are refused with a message, while 63 bytes are accepted"
+   },
+   {
+    "id": "c3",
+    "text": "a pick of a single-choice property is accepted in any letter case with blanks around it and stored in the option's spelling, a pick of a multiple-choice property is a comma separated list stored in the option order, and an empty pick, an unknown option, a repeated option or an empty list item is refused with a message and the stored value stays"
+   }
+  ],
+  "rest": "the reference application's own definition, panel, values and file format for this feature",
+  "notes": "P2 census72 2026-12-31: test extra::FamCensusSeventyTwoGetPropertyValue in dino8-kernel/tests/extra/fam_censusseventytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusseventytwo.py (oracle: independent Python models in gen_censusseventytwo_models.py, exchange formats from python csv, html and xml.sax.saxutils); clauses c1, c2, c3 all asserted; narrowed to the value of a property on an element, empty until set (kernel PropertyStore GetValue), remainder in open row D8-ARCHICAD-SPLITB-3282"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0692",
+  "split_id": "D8-ARCHICAD-SPLITB-3283",
+  "test": "extra::FamCensusSeventyTwoWallSchedule",
+  "program": "archicad",
+  "op": "the walls schedule: length, height, thickness, gross face area, area of openings, net area and volume per wall, with totals (kernel WallSchedule)",
+  "statement": "Dino 8 models the Wall Schedule as the walls schedule: length, height, thickness, gross face area, area of openings, net area and volume per wall, with totals (kernel WallSchedule): the schedule lists walls in ascending id order with gross area length times height, net area gross minus openings, volume net times thickness, and one total row; an element that breaks a rule (see the refusal cases: empty or unclean id, an id used twice in any letter case, a size of 0 or below or beyond 1000000 or not a number) is refused with a message and no table results; both sides of every limit are pinned: values exactly at the limit are accepted and values just beyond it refused; an empty element list gives the header and a total row of zeros.",
+  "corpus": "fam_censusseventytwo_tests.cpp: 20 cases of the sched family offered to the kernel and compared with the oracle's table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the schedule lists walls in ascending id order with gross area length times height, net area gross minus openings, volume net times thickness, and one total row"
+   },
+   {
+    "id": "c2",
+    "text": "an element that breaks a rule (see the refusal cases: empty or unclean id, an id used twice in any letter case, a size of 0 or below or beyond 1000000 or not a number) is refused with a message and no table results"
+   },
+   {
+    "id": "c3",
+    "text": "both sides of every limit are pinned: values exactly at the limit are accepted and values just beyond it refused"
+   },
+   {
+    "id": "c4",
+    "text": "an empty element list gives the header and a total row of zeros"
+   }
+  ],
+  "rest": "the reference application's own definition, panel, values and file format for this feature",
+  "notes": "P2 census72 2026-12-31: test extra::FamCensusSeventyTwoWallSchedule in dino8-kernel/tests/extra/fam_censusseventytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusseventytwo.py (oracle: independent Python models in gen_censusseventytwo_models.py, exchange formats from python csv, html and xml.sax.saxutils); clauses c1, c2, c3, c4 all asserted; narrowed to the walls schedule: length, height, thickness, gross face area, area of openings, net area and volume per wall, with totals (kernel WallSchedule), remainder in open row D8-ARCHICAD-SPLITB-3283"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0691",
+  "split_id": "D8-ARCHICAD-SPLITB-3284",
+  "test": "extra::FamCensusSeventyTwoDoorAndWindowSchedule",
+  "program": "archicad",
+  "op": "the openings schedule: area and totals by door and window (kernel OpeningSchedule)",
+  "statement": "Dino 8 models the Door and Window Schedule as the openings schedule: area and totals by door and window (kernel OpeningSchedule): the schedule lists openings in ascending id order with type in lower case, count and area (count times width times height), and one total row for doors and one for windows with the sums of count and area; an element that breaks a rule (unknown type, a count outside 1 to 999, a size of 0 or below or beyond 1000000 or not a number, an empty or unclean id, an id used twice) is refused with a message; counts 1 and 999 are accepted and 0, 1000 and negative counts are refused; an empty list gives the header and two total rows of zeros.",
+  "corpus": "fam_censusseventytwo_tests.cpp: 16 cases of the sched family offered to the kernel and compared with the oracle's table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the schedule lists openings in ascending id order with type in lower case, count and area (count times width times height), and one total row for doors and one for windows with the sums of count and area"
+   },
+   {
+    "id": "c2",
+    "text": "an element that breaks a rule (unknown type, a count outside 1 to 999, a size of 0 or below or beyond 1000000 or not a number, an empty or unclean id, an id used twice) is refused with a message"
+   },
+   {
+    "id": "c3",
+    "text": "counts 1 and 999 are accepted and 0, 1000 and negative counts are refused"
+   },
+   {
+    "id": "c4",
+    "text": "an empty list gives the header and two total rows of zeros"
+   }
+  ],
+  "rest": "the reference application's own definition, panel, values and file format for this feature",
+  "notes": "P2 census72 2026-12-31: test extra::FamCensusSeventyTwoDoorAndWindowSchedule in dino8-kernel/tests/extra/fam_censusseventytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusseventytwo.py (oracle: independent Python models in gen_censusseventytwo_models.py, exchange formats from python csv, html and xml.sax.saxutils); clauses c1, c2, c3, c4 all asserted; narrowed to the openings schedule: area and totals by door and window (kernel OpeningSchedule), remainder in open row D8-ARCHICAD-SPLITB-3284"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0693",
+  "split_id": "D8-ARCHICAD-SPLITB-3285",
+  "test": "extra::FamCensusSeventyTwoZoneSchedule",
+  "program": "archicad",
+  "op": "the zones schedule: area and perimeter of each simple polygon and volume area times height, with totals (kernel PolygonSchedule, PolygonMeasures)",
+  "statement": "Dino 8 models the Zone Schedule as the zones schedule: area and perimeter of each simple polygon and volume area times height, with totals (kernel PolygonSchedule, PolygonMeasures): the schedule lists zones given as polygons in ascending id order with area from the cross products of the vertices (either orientation), perimeter the sum of the edges and volume area times height, and one total row; an element that breaks a rule (see the refusal cases: empty or unclean id, an id used twice in any letter case, a size of 0 or below or beyond 1000000 or not a number) is refused with a message and no table results; both sides of every limit are pinned: values exactly at the limit are accepted and values just beyond it refused; an empty element list gives the header and a total row of zeros.",
+  "corpus": "fam_censusseventytwo_tests.cpp: 20 cases of the sched family offered to the kernel and compared with the oracle's table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the schedule lists zones given as polygons in ascending id order with area from the cross products of the vertices (either orientation), perimeter the sum of the edges and volume area times height, and one total row"
+   },
+   {
+    "id": "c2",
+    "text": "an element that breaks a rule (see the refusal cases: empty or unclean id, an id used twice in any letter case, a size of 0 or below or beyond 1000000 or not a number) is refused with a message and no table results"
+   },
+   {
+    "id": "c3",
+    "text": "both sides of every limit are pinned: values exactly at the limit are accepted and values just beyond it refused"
+   },
+   {
+    "id": "c4",
+    "text": "an empty element list gives the header and a total row of zeros"
+   }
+  ],
+  "rest": "the reference application's own definition, panel, values and file format for this feature",
+  "notes": "P2 census72 2026-12-31: test extra::FamCensusSeventyTwoZoneSchedule in dino8-kernel/tests/extra/fam_censusseventytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusseventytwo.py (oracle: independent Python models in gen_censusseventytwo_models.py, exchange formats from python csv, html and xml.sax.saxutils); clauses c1, c2, c3, c4 all asserted; narrowed to the zones schedule: area and perimeter of each simple polygon and volume area times height, with totals (kernel PolygonSchedule, PolygonMeasures), remainder in open row D8-ARCHICAD-SPLITB-3285"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0696",
+  "split_id": "D8-ARCHICAD-SPLITB-3286",
+  "test": "extra::FamCensusSeventyTwoSlabSchedule",
+  "program": "archicad",
+  "op": "the slabs schedule: area and perimeter of each simple polygon and volume area times thickness, with totals (kernel PolygonSchedule)",
+  "statement": "Dino 8 models the Slab Schedule as the slabs schedule: area and perimeter of each simple polygon and volume area times thickness, with totals (kernel PolygonSchedule): the schedule lists slabs given as polygons in ascending id order with area, perimeter and volume area times thickness, and one total row; an element that breaks a rule (see the refusal cases: empty or unclean id, an id used twice in any letter case, a size of 0 or below or beyond 1000000 or not a number) is refused with a message and no table results; both sides of every limit are pinned: values exactly at the limit are accepted and values just beyond it refused; an empty element list gives the header and a total row of zeros.",
+  "corpus": "fam_censusseventytwo_tests.cpp: 11 cases of the sched family offered to the kernel and compared with the oracle's table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the schedule lists slabs given as polygons in ascending id order with area, perimeter and volume area times thickness, and one total row"
+   },
+   {
+    "id": "c2",
+    "text": "an element that breaks a rule (see the refusal cases: empty or unclean id, an id used twice in any letter case, a size of 0 or below or beyond 1000000 or not a number) is refused with a message and no table results"
+   },
+   {
+    "id": "c3",
+    "text": "both sides of every limit are pinned: values exactly at the limit are accepted and values just beyond it refused"
+   },
+   {
+    "id": "c4",
+    "text": "an empty element list gives the header and a total row of zeros"
+   }
+  ],
+  "rest": "the reference application's own definition, panel, values and file format for this feature",
+  "notes": "P2 census72 2026-12-31: test extra::FamCensusSeventyTwoSlabSchedule in dino8-kernel/tests/extra/fam_censusseventytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusseventytwo.py (oracle: independent Python models in gen_censusseventytwo_models.py, exchange formats from python csv, html and xml.sax.saxutils); clauses c1, c2, c3, c4 all asserted; narrowed to the slabs schedule: area and perimeter of each simple polygon and volume area times thickness, with totals (kernel PolygonSchedule), remainder in open row D8-ARCHICAD-SPLITB-3286"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0694",
+  "split_id": "D8-ARCHICAD-SPLITB-3287",
+  "test": "extra::FamCensusSeventyTwoColumnSchedule",
+  "program": "archicad",
+  "op": "the columns schedule: section area of rectangular and round columns and volume section times height, with a total (kernel ColumnSchedule)",
+  "statement": "Dino 8 models the Column Schedule as the columns schedule: section area of rectangular and round columns and volume section times height, with a total (kernel ColumnSchedule): the schedule lists columns in ascending id order with section area width times depth, or pi times diameter squared over 4 for round, and volume section times height, and one total row; an element that breaks a rule (see the refusal cases: empty or unclean id, an id used twice in any letter case, a size of 0 or below or beyond 1000000 or not a number) is refused with a message and no table results; both sides of every limit are pinned: values exactly at the limit are accepted and values just beyond it refused; an empty element list gives the header and a total row of zeros.",
+  "corpus": "fam_censusseventytwo_tests.cpp: 15 cases of the sched family offered to the kernel and compared with the oracle's table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the schedule lists columns in ascending id order with section area width times depth, or pi times diameter squared over 4 for round, and volume section times height, and one total row"
+   },
+   {
+    "id": "c2",
+    "text": "an element that breaks a rule (see the refusal cases: empty or unclean id, an id used twice in any letter case, a size of 0 or below or beyond 1000000 or not a number) is refused with a message and no table results"
+   },
+   {
+    "id": "c3",
+    "text": "both sides of every limit are pinned: values exactly at the limit are accepted and values just beyond it refused"
+   },
+   {
+    "id": "c4",
+    "text": "an empty element list gives the header and a total row of zeros"
+   }
+  ],
+  "rest": "the reference application's own definition, panel, values and file format for this feature",
+  "notes": "P2 census72 2026-12-31: test extra::FamCensusSeventyTwoColumnSchedule in dino8-kernel/tests/extra/fam_censusseventytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusseventytwo.py (oracle: independent Python models in gen_censusseventytwo_models.py, exchange formats from python csv, html and xml.sax.saxutils); clauses c1, c2, c3, c4 all asserted; narrowed to the columns schedule: section area of rectangular and round columns and volume section times height, with a total (kernel ColumnSchedule), remainder in open row D8-ARCHICAD-SPLITB-3287"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0695",
+  "split_id": "D8-ARCHICAD-SPLITB-3288",
+  "test": "extra::FamCensusSeventyTwoBeamSchedule",
+  "program": "archicad",
+  "op": "the beams schedule: length between the end points, section and volume length times width times depth, with totals (kernel BeamSchedule)",
+  "statement": "Dino 8 models the Beam Schedule as the beams schedule: length between the end points, section and volume length times width times depth, with totals (kernel BeamSchedule): the schedule lists beams in ascending id order with length the Euclidean distance between the end points and volume length times width times depth, and one total row; an element that breaks a rule (see the refusal cases: empty or unclean id, an id used twice in any letter case, a size of 0 or below or beyond 1000000 or not a number) is refused with a message and no table results; both sides of every limit are pinned: values exactly at the limit are accepted and values just beyond it refused; an empty element list gives the header and a total row of zeros.",
+  "corpus": "fam_censusseventytwo_tests.cpp: 14 cases of the sched family offered to the kernel and compared with the oracle's table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the schedule lists beams in ascending id order with length the Euclidean distance between the end points and volume length times width times depth, and one total row"
+   },
+   {
+    "id": "c2",
+    "text": "an element that breaks a rule (see the refusal cases: empty or unclean id, an id used twice in any letter case, a size of 0 or below or beyond 1000000 or not a number) is refused with a message and no table results"
+   },
+   {
+    "id": "c3",
+    "text": "both sides of every limit are pinned: values exactly at the limit are accepted and values just beyond it refused"
+   },
+   {
+    "id": "c4",
+    "text": "an empty element list gives the header and a total row of zeros"
+   }
+  ],
+  "rest": "the reference application's own definition, panel, values and file format for this feature",
+  "notes": "P2 census72 2026-12-31: test extra::FamCensusSeventyTwoBeamSchedule in dino8-kernel/tests/extra/fam_censusseventytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusseventytwo.py (oracle: independent Python models in gen_censusseventytwo_models.py, exchange formats from python csv, html and xml.sax.saxutils); clauses c1, c2, c3, c4 all asserted; narrowed to the beams schedule: length between the end points, section and volume length times width times depth, with totals (kernel BeamSchedule), remainder in open row D8-ARCHICAD-SPLITB-3288"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0249",
+  "split_id": "D8-ARCHICAD-SPLITB-3289",
+  "test": "extra::FamCensusSeventyTwoScheduleExportCsv",
+  "program": "archicad",
+  "op": "the comma-separated text form of a schedule table, records ending in CR LF (kernel ToCsv)",
+  "statement": "Dino 8 models Schedule Export CSV as the comma-separated text form of a schedule table, records ending in CR LF (kernel ToCsv): a schedule is written as comma-separated records ending in CR LF with a header, one entry per row and the total rows after them; fields with a comma, a quote or a line break are quoted with the quote doubled, the others are plain; a table with no total rows, no data rows, no rows at all or empty cells is written without the missing parts and without error; non-ascii text passes through byte for byte.",
+  "corpus": "fam_censusseventytwo_tests.cpp: 10 cases of the export family offered to the kernel and compared with the oracle's table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a schedule is written as comma-separated records ending in CR LF with a header, one entry per row and the total rows after them"
+   },
+   {
+    "id": "c2",
+    "text": "fields with a comma, a quote or a line break are quoted with the quote doubled, the others are plain"
+   },
+   {
+    "id": "c3",
+    "text": "a table with no total rows, no data rows, no rows at all or empty cells is written without the missing parts and without error"
+   },
+   {
+    "id": "c4",
+    "text": "non-ascii text passes through byte for byte"
+   }
+  ],
+  "rest": "the reference application's own definition, panel, values and file format for this feature",
+  "notes": "P2 census72 2026-12-31: test extra::FamCensusSeventyTwoScheduleExportCsv in dino8-kernel/tests/extra/fam_censusseventytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusseventytwo.py (oracle: independent Python models in gen_censusseventytwo_models.py, exchange formats from python csv, html and xml.sax.saxutils); clauses c1, c2, c3, c4 all asserted; narrowed to the comma-separated text form of a schedule table, records ending in CR LF (kernel ToCsv), remainder in open row D8-ARCHICAD-SPLITB-3289"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0250",
+  "split_id": "D8-ARCHICAD-SPLITB-3290",
+  "test": "extra::FamCensusSeventyTwoScheduleExportXml",
+  "program": "archicad",
+  "op": "the XML form of a schedule table with one row element per data and total row and one cell element per column (kernel ToXml)",
+  "statement": "Dino 8 models Schedule Export XML as the XML form of a schedule table with one row element per data and total row and one cell element per column (kernel ToXml): a schedule is written as a schedule element with the name, one row element of kind data or total per row and one cell element per column with a header, one entry per row and the total rows after them; text that needs it is escaped or quoted (the characters & < > double quote and apostrophe; comma, quote and line break for comma-separated text); a table with no total rows, no data rows, no rows at all or empty cells is written without the missing parts and without error; non-ascii text passes through byte for byte and a row longer than the header writes only the columns the header names.",
+  "corpus": "fam_censusseventytwo_tests.cpp: 11 cases of the export family offered to the kernel and compared with the oracle's table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a schedule is written as a schedule element with the name, one row element of kind data or total per row and one cell element per column with a header, one entry per row and the total rows after them"
+   },
+   {
+    "id": "c2",
+    "text": "text that needs it is escaped or quoted (the characters & < > double quote and apostrophe; comma, quote and line break for comma-separated text)"
+   },
+   {
+    "id": "c3",
+    "text": "a table with no total rows, no data rows, no rows at all or empty cells is written without the missing parts and without error"
+   },
+   {
+    "id": "c4",
+    "text": "non-ascii text passes through byte for byte and a row longer than the header writes only the columns the header names"
+   }
+  ],
+  "rest": "the reference application's own definition, panel, values and file format for this feature",
+  "notes": "P2 census72 2026-12-31: test extra::FamCensusSeventyTwoScheduleExportXml in dino8-kernel/tests/extra/fam_censusseventytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusseventytwo.py (oracle: independent Python models in gen_censusseventytwo_models.py, exchange formats from python csv, html and xml.sax.saxutils); clauses c1, c2, c3, c4 all asserted; narrowed to the XML form of a schedule table with one row element per data and total row and one cell element per column (kernel ToXml), remainder in open row D8-ARCHICAD-SPLITB-3290"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0251",
+  "split_id": "D8-ARCHICAD-SPLITB-3291",
+  "test": "extra::FamCensusSeventyTwoScheduleExportHtml",
+  "program": "archicad",
+  "op": "the HTML form of a schedule table (thead, tbody, tfoot) (kernel ToHtml)",
+  "statement": "Dino 8 models Schedule Export HTML as the HTML form of a schedule table (thead, tbody, tfoot) (kernel ToHtml): a schedule is written as a table with a header row, a body and a footer holding the total rows with a header, one entry per row and the total rows after them; text that needs it is escaped or quoted (the characters & < > double quote and apostrophe; comma, quote and line break for comma-separated text); a table with no total rows, no data rows, no rows at all or empty cells is written without the missing parts and without error; non-ascii text passes through byte for byte.",
+  "corpus": "fam_censusseventytwo_tests.cpp: 10 cases of the export family offered to the kernel and compared with the oracle's table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a schedule is written as a table with a header row, a body and a footer holding the total rows with a header, one entry per row and the total rows after them"
+   },
+   {
+    "id": "c2",
+    "text": "text that needs it is escaped or quoted (the characters & < > double quote and apostrophe; comma, quote and line break for comma-separated text)"
+   },
+   {
+    "id": "c3",
+    "text": "a table with no total rows, no data rows, no rows at all or empty cells is written without the missing parts and without error"
+   },
+   {
+    "id": "c4",
+    "text": "non-ascii text passes through byte for byte"
+   }
+  ],
+  "rest": "the reference application's own definition, panel, values and file format for this feature",
+  "notes": "P2 census72 2026-12-31: test extra::FamCensusSeventyTwoScheduleExportHtml in dino8-kernel/tests/extra/fam_censusseventytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusseventytwo.py (oracle: independent Python models in gen_censusseventytwo_models.py, exchange formats from python csv, html and xml.sax.saxutils); clauses c1, c2, c3, c4 all asserted; narrowed to the HTML form of a schedule table (thead, tbody, tfoot) (kernel ToHtml), remainder in open row D8-ARCHICAD-SPLITB-3291"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0343",
+  "split_id": "D8-ARCHICAD-SPLITB-3292",
+  "test": "extra::FamCensusSeventyTwoOpenSpreadsheetData",
+  "program": "archicad",
+  "op": "the reading of comma-separated schedule text into a table (kernel ImportCsv)",
+  "statement": "Dino 8 models Open Spreadsheet Data as the reading of comma-separated schedule text into a table (kernel ImportCsv): text written by the exporter, and plain text with LF or CR LF ends, reads back with the first record as header and the others as rows; quoted fields hold commas, doubled quotes and line breaks, and a quote inside an unquoted field is kept as text; a missing final line end, blank lines, empty fields, a trailing comma and spaces around fields are read as the text says; empty text, a record with another number of fields than the header, an unclosed quote and text after a closing quote are refused with a message.",
+  "corpus": "fam_censusseventytwo_tests.cpp: 33 cases of the import family offered to the kernel and compared with the oracle's table",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "text written by the exporter, and plain text with LF or CR LF ends, reads back with the first record as header and the others as rows"
+   },
+   {
+    "id": "c2",
+    "text": "quoted fields hold commas, doubled quotes and line breaks, and a quote inside an unquoted field is kept as text"
+   },
+   {
+    "id": "c3",
+    "text": "a missing final line end, blank lines, empty fields, a trailing comma and spaces around fields are read as the text says"
+   },
+   {
+    "id": "c4",
+    "text": "empty text, a record with another number of fields than the header, an unclosed quote and text after a closing quote are refused with a message"
+   }
+  ],
+  "rest": "the reference application's own definition, panel, values and file format for this feature",
+  "notes": "P2 census72 2026-12-31: test extra::FamCensusSeventyTwoOpenSpreadsheetData in dino8-kernel/tests/extra/fam_censusseventytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusseventytwo.py (oracle: independent Python models in gen_censusseventytwo_models.py, exchange formats from python csv, html and xml.sax.saxutils); clauses c1, c2, c3, c4 all asserted; narrowed to the reading of comma-separated schedule text into a table (kernel ImportCsv), remainder in open row D8-ARCHICAD-SPLITB-3292"
+ }
+]

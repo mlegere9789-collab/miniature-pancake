@@ -1,0 +1,30 @@
+[
+ {
+  "round": "kind_renamed",
+  "line": 71,
+  "original": "{\"vector_xyz\", \"R:x R:y R:z\", 0},",
+  "mutated": "{\"vector_xyzx\", \"R:x R:y R:z\", 0},",
+  "status": "killed"
+ },
+ {
+  "round": "real_to_length",
+  "line": 71,
+  "original": "{\"vector_xyz\", \"R:x R:y R:z\", 0},",
+  "mutated": "{\"vector_xyz\", \"L:x L:y L:z\", 0},",
+  "status": "killed"
+ },
+ {
+  "round": "arg_names_changed",
+  "line": 71,
+  "original": "{\"vector_xyz\", \"R:x R:y R:z\", 0},",
+  "mutated": "{\"vector_xyz\", \"R:xx R:yx R:zx\", 0},",
+  "status": "killed"
+ },
+ {
+  "round": "first_arg_dropped",
+  "line": 71,
+  "original": "{\"vector_xyz\", \"R:x R:y R:z\", 0},",
+  "mutated": "{\"vector_xyz\", \"R:y R:z\", 0},",
+  "status": "killed"
+ }
+]

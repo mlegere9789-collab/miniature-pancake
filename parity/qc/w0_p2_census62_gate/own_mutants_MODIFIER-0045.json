@@ -1,0 +1,26 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 87,
+"original": "{\"laplacian_deform\", \"Laplacian Deform\", \"mesh\"},",
+"mutated": "{\"laplacian_deform~\", \"Laplacian Deform\", \"mesh\"},",
+"status": "killed",
+"literal": "\"laplacian_deform\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 87,
+"original": "{\"laplacian_deform\", \"Laplacian Deform\", \"mesh\"},",
+"mutated": "{\"laplacian_deform\", \"Laplacian Deform~\", \"mesh\"},",
+"status": "killed",
+"literal": "\"Laplacian Deform\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 87,
+"original": "{\"laplacian_deform\", \"Laplacian Deform\", \"mesh\"},",
+"mutated": "{\"laplacian_deform\", \"Laplacian Deform\", \"mesh~\"},",
+"status": "killed",
+"literal": "\"mesh\""
+}
+]

@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 42,
+"original": "MkWhole(\"ui.eyedropper_sample_size\", 1, 1, 128),",
+"mutated": "MkWhole(\"ui.eyedropper_sample_size\", 2, 1, 128),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 42,
+"original": "MkWhole(\"ui.eyedropper_sample_size\", 1, 1, 128),",
+"mutated": "MkWhole(\"ui.eyedropper_sample_sizex\", 1, 1, 128),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 42,
+"original": "MkWhole(\"ui.eyedropper_sample_size\", 1, 1, 128),",
+"mutated": "MkWhole(\"ui.eyedropper_sample_size\", 1, 2, 128),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 42,
+"original": "MkWhole(\"ui.eyedropper_sample_size\", 1, 1, 128),",
+"mutated": "MkWhole(\"ui.eyedropper_sample_size\", 1, 0, 128),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 42,
+"original": "MkWhole(\"ui.eyedropper_sample_size\", 1, 1, 128),",
+"mutated": "MkWhole(\"ui.eyedropper_sample_size\", 1, 1, 129),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 42,
+"original": "MkWhole(\"ui.eyedropper_sample_size\", 1, 1, 128),",
+"mutated": "MkWhole(\"ui.eyedropper_sample_size\", 1, 1, 127),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

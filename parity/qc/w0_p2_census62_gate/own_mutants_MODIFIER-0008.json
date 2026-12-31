@@ -1,0 +1,26 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 61,
+"original": "{\"collision\", \"Collision\", \"mesh\"},",
+"mutated": "{\"collision~\", \"Collision\", \"mesh\"},",
+"status": "killed",
+"literal": "\"collision\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 61,
+"original": "{\"collision\", \"Collision\", \"mesh\"},",
+"mutated": "{\"collision\", \"Collision~\", \"mesh\"},",
+"status": "killed",
+"literal": "\"Collision\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 61,
+"original": "{\"collision\", \"Collision\", \"mesh\"},",
+"mutated": "{\"collision\", \"Collision\", \"mesh~\"},",
+"status": "killed",
+"literal": "\"mesh\""
+}
+]

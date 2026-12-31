@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 59,
+"original": "MkText(\"view_layer.material_override\", \"\", 64, true),",
+"mutated": "MkText(\"view_layer.material_override\", \"X\", 64, true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 59,
+"original": "MkText(\"view_layer.material_override\", \"\", 64, true),",
+"mutated": "MkText(\"view_layer.material_overridex\", \"\", 64, true),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 59,
+"original": "MkText(\"view_layer.material_override\", \"\", 64, true),",
+"mutated": "MkText(\"view_layer.material_override\", \"\", 65, true),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 59,
+"original": "MkText(\"view_layer.material_override\", \"\", 64, true),",
+"mutated": "MkText(\"view_layer.material_override\", \"\", 63, true),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 59,
+"original": "MkText(\"view_layer.material_override\", \"\", 64, true),",
+"mutated": "MkText(\"view_layer.material_override\", \"\", 64, false),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

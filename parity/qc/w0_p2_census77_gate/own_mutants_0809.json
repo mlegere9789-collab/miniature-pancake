@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 34,
+"original": "MkChoice(\"eevee.shadow_cascade_size\", {\"64\", \"128\", \"256\", \"512\", \"1024\", \"2048\", \"4096\"}, \"1024\"),",
+"mutated": "MkChoice(\"eevee.shadow_cascade_size\", {\"64\", \"128\", \"256\", \"512\", \"1024\", \"2048\", \"4096\"}, \"64\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 34,
+"original": "MkChoice(\"eevee.shadow_cascade_size\", {\"64\", \"128\", \"256\", \"512\", \"1024\", \"2048\", \"4096\"}, \"1024\"),",
+"mutated": "MkChoice(\"eevee.shadow_cascade_sizex\", {\"64\", \"128\", \"256\", \"512\", \"1024\", \"2048\", \"4096\"}, \"1024\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 34,
+"original": "MkChoice(\"eevee.shadow_cascade_size\", {\"64\", \"128\", \"256\", \"512\", \"1024\", \"2048\", \"4096\"}, \"1024\"),",
+"mutated": "MkChoice(\"eevee.shadow_cascade_size\", {\"64z\", \"128\", \"256\", \"512\", \"1024\", \"2048\", \"4096\"}, \"1024\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 34,
+"original": "MkChoice(\"eevee.shadow_cascade_size\", {\"64\", \"128\", \"256\", \"512\", \"1024\", \"2048\", \"4096\"}, \"1024\"),",
+"mutated": "MkChoice(\"eevee.shadow_cascade_size\", {\"64\", \"128\", \"256\", \"512\", \"1024\", \"2048\"}, \"1024\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

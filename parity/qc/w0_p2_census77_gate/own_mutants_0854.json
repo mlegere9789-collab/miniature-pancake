@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 44,
+"original": "MkChoice(\"output.video_codec\", {\"mpeg4\", \"h264\", \"vp9\", \"av1\", \"lossless\"}, \"h264\"),",
+"mutated": "MkChoice(\"output.video_codec\", {\"mpeg4\", \"h264\", \"vp9\", \"av1\", \"lossless\"}, \"mpeg4\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 44,
+"original": "MkChoice(\"output.video_codec\", {\"mpeg4\", \"h264\", \"vp9\", \"av1\", \"lossless\"}, \"h264\"),",
+"mutated": "MkChoice(\"output.video_codecx\", {\"mpeg4\", \"h264\", \"vp9\", \"av1\", \"lossless\"}, \"h264\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 44,
+"original": "MkChoice(\"output.video_codec\", {\"mpeg4\", \"h264\", \"vp9\", \"av1\", \"lossless\"}, \"h264\"),",
+"mutated": "MkChoice(\"output.video_codec\", {\"mpeg4z\", \"h264\", \"vp9\", \"av1\", \"lossless\"}, \"h264\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 44,
+"original": "MkChoice(\"output.video_codec\", {\"mpeg4\", \"h264\", \"vp9\", \"av1\", \"lossless\"}, \"h264\"),",
+"mutated": "MkChoice(\"output.video_codec\", {\"mpeg4\", \"h264\", \"vp9\", \"av1\"}, \"h264\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

@@ -1,0 +1,44 @@
+[
+ {
+  "round": "dim_up",
+  "line": 53,
+  "original": "{\"wall_levels\", \"P:a P:b E:base E:top\", 2},",
+  "mutated": "{\"wall_levels\", \"P:a P:b E:base E:top\", 3},",
+  "status": "killed"
+ },
+ {
+  "round": "dim_down",
+  "line": 53,
+  "original": "{\"wall_levels\", \"P:a P:b E:base E:top\", 2},",
+  "mutated": "{\"wall_levels\", \"P:a P:b E:base E:top\", 1},",
+  "status": "killed"
+ },
+ {
+  "round": "kind_renamed",
+  "line": 53,
+  "original": "{\"wall_levels\", \"P:a P:b E:base E:top\", 2},",
+  "mutated": "{\"wall_levelsx\", \"P:a P:b E:base E:top\", 2},",
+  "status": "killed"
+ },
+ {
+  "round": "first_point_to_real",
+  "line": 53,
+  "original": "{\"wall_levels\", \"P:a P:b E:base E:top\", 2},",
+  "mutated": "{\"wall_levels\", \"R:a P:b E:base E:top\", 2},",
+  "status": "killed"
+ },
+ {
+  "round": "arg_names_changed",
+  "line": 53,
+  "original": "{\"wall_levels\", \"P:a P:b E:base E:top\", 2},",
+  "mutated": "{\"wall_levels\", \"P:ax P:bx E:basex E:topx\", 2},",
+  "status": "killed"
+ },
+ {
+  "round": "first_arg_dropped",
+  "line": 53,
+  "original": "{\"wall_levels\", \"P:a P:b E:base E:top\", 2},",
+  "mutated": "{\"wall_levels\", \"P:b E:base E:top\", 2},",
+  "status": "killed"
+ }
+]

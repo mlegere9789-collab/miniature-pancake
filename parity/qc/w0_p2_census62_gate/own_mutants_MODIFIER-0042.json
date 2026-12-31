@@ -1,0 +1,26 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 85,
+"original": "{\"weight_angle\", \"Weight Modifier Angle\", \"grease_pencil\"},",
+"mutated": "{\"weight_angle~\", \"Weight Modifier Angle\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"weight_angle\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 85,
+"original": "{\"weight_angle\", \"Weight Modifier Angle\", \"grease_pencil\"},",
+"mutated": "{\"weight_angle\", \"Weight Modifier Angle~\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"Weight Modifier Angle\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 85,
+"original": "{\"weight_angle\", \"Weight Modifier Angle\", \"grease_pencil\"},",
+"mutated": "{\"weight_angle\", \"Weight Modifier Angle\", \"grease_pencil~\"},",
+"status": "killed",
+"literal": "\"grease_pencil\""
+}
+]

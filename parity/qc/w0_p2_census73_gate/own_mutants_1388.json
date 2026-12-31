@@ -1,0 +1,26 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 258,
+"original": "{\"Ctrl+Shift+P\", \"quick_properties_toggle\"},",
+"mutated": "{\"Ctrl+Alt+Shift+F12\", \"quick_properties_toggle\"},",
+"status": "killed",
+"round": "default chord changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 258,
+"original": "{\"Ctrl+Shift+P\", \"quick_properties_toggle\"},",
+"mutated": "{\"Ctrl+Shift+P\", \"select_all\"},",
+"status": "killed",
+"round": "default command swapped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 258,
+"original": "{\"Ctrl+Shift+P\", \"quick_properties_toggle\"},",
+"mutated": "",
+"status": "killed",
+"round": "default binding removed"
+}
+]

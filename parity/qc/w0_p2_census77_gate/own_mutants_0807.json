@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 37,
+"original": "MkSwitch(\"eevee.soft_shadows\", true),",
+"mutated": "MkSwitch(\"eevee.soft_shadows\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 37,
+"original": "MkSwitch(\"eevee.soft_shadows\", true),",
+"mutated": "MkSwitch(\"eevee.soft_shadowsx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

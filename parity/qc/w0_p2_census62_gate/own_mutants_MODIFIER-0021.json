@@ -1,0 +1,26 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 68,
+"original": "{\"gp_color\", \"Grease Pencil Color\", \"grease_pencil\"},",
+"mutated": "{\"gp_color~\", \"Grease Pencil Color\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"gp_color\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 68,
+"original": "{\"gp_color\", \"Grease Pencil Color\", \"grease_pencil\"},",
+"mutated": "{\"gp_color\", \"Grease Pencil Color~\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"Grease Pencil Color\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 68,
+"original": "{\"gp_color\", \"Grease Pencil Color\", \"grease_pencil\"},",
+"mutated": "{\"gp_color\", \"Grease Pencil Color\", \"grease_pencil~\"},",
+"status": "killed",
+"literal": "\"grease_pencil\""
+}
+]

@@ -1,0 +1,26 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 77,
+"original": "{\"gp_offset\", \"Grease Pencil Offset\", \"grease_pencil\"},",
+"mutated": "{\"gp_offset~\", \"Grease Pencil Offset\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"gp_offset\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 77,
+"original": "{\"gp_offset\", \"Grease Pencil Offset\", \"grease_pencil\"},",
+"mutated": "{\"gp_offset\", \"Grease Pencil Offset~\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"Grease Pencil Offset\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 77,
+"original": "{\"gp_offset\", \"Grease Pencil Offset\", \"grease_pencil\"},",
+"mutated": "{\"gp_offset\", \"Grease Pencil Offset\", \"grease_pencil~\"},",
+"status": "killed",
+"literal": "\"grease_pencil\""
+}
+]

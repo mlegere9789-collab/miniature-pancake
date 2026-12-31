@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 43,
+"original": "MkChoice(\"ui.text_rendering\", {\"none\", \"light\", \"full\"}, \"light\"),",
+"mutated": "MkChoice(\"ui.text_rendering\", {\"none\", \"light\", \"full\"}, \"none\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 43,
+"original": "MkChoice(\"ui.text_rendering\", {\"none\", \"light\", \"full\"}, \"light\"),",
+"mutated": "MkChoice(\"ui.text_renderingx\", {\"none\", \"light\", \"full\"}, \"light\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 43,
+"original": "MkChoice(\"ui.text_rendering\", {\"none\", \"light\", \"full\"}, \"light\"),",
+"mutated": "MkChoice(\"ui.text_rendering\", {\"nonez\", \"light\", \"full\"}, \"light\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 43,
+"original": "MkChoice(\"ui.text_rendering\", {\"none\", \"light\", \"full\"}, \"light\"),",
+"mutated": "MkChoice(\"ui.text_rendering\", {\"none\", \"light\"}, \"light\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

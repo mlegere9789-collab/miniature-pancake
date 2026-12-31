@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 66,
+"original": "MkText(\"stl.export_header_text\", \"\", 79, true),",
+"mutated": "MkText(\"stl.export_header_text\", \"X\", 79, true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 66,
+"original": "MkText(\"stl.export_header_text\", \"\", 79, true),",
+"mutated": "MkText(\"stl.export_header_textx\", \"\", 79, true),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 66,
+"original": "MkText(\"stl.export_header_text\", \"\", 79, true),",
+"mutated": "MkText(\"stl.export_header_text\", \"\", 80, true),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 66,
+"original": "MkText(\"stl.export_header_text\", \"\", 79, true),",
+"mutated": "MkText(\"stl.export_header_text\", \"\", 78, true),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 66,
+"original": "MkText(\"stl.export_header_text\", \"\", 79, true),",
+"mutated": "MkText(\"stl.export_header_text\", \"\", 79, false),",
+"status": "killed",
+"round": "empty text flag flipped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 153,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (seen.find(\"\\x01\" + sp->key + \"\\x01\") == std::string::npos) { seen += \"\\x01\" + sp->key + \"\\x01\"; values_[sp->key] = canon; }",
+"status": "killed",
+"round": "Load first line of a key wins (seen list)"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 153,
+"original": "values_[sp->key] = canon;",
+"mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+"status": "killed",
+"round": "Load first non-default line of a key wins"
+}
+]

@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 42,
+"original": "MkChoice(\"output.encoding_preset\", {\"best\", \"good\", \"realtime\"}, \"good\"),",
+"mutated": "MkChoice(\"output.encoding_preset\", {\"best\", \"good\", \"realtime\"}, \"best\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 42,
+"original": "MkChoice(\"output.encoding_preset\", {\"best\", \"good\", \"realtime\"}, \"good\"),",
+"mutated": "MkChoice(\"output.encoding_presetx\", {\"best\", \"good\", \"realtime\"}, \"good\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 42,
+"original": "MkChoice(\"output.encoding_preset\", {\"best\", \"good\", \"realtime\"}, \"good\"),",
+"mutated": "MkChoice(\"output.encoding_preset\", {\"bestz\", \"good\", \"realtime\"}, \"good\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 42,
+"original": "MkChoice(\"output.encoding_preset\", {\"best\", \"good\", \"realtime\"}, \"good\"),",
+"mutated": "MkChoice(\"output.encoding_preset\", {\"best\", \"good\"}, \"good\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 31,
+"original": "MkSwitch(\"eevee.bloom\", false),",
+"mutated": "MkSwitch(\"eevee.bloom\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 31,
+"original": "MkSwitch(\"eevee.bloom\", false),",
+"mutated": "MkSwitch(\"eevee.bloomx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

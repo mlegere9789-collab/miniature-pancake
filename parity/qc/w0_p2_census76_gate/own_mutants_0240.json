@@ -1,0 +1,66 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 78,
+"original": "MkWhole(\"compat.key_repeat_ms\", 300, 50, 1000),",
+"mutated": "MkWhole(\"compat.key_repeat_ms\", 301, 50, 1000),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 78,
+"original": "MkWhole(\"compat.key_repeat_ms\", 300, 50, 1000),",
+"mutated": "MkWhole(\"compat.key_repeat_msx\", 300, 50, 1000),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 78,
+"original": "MkWhole(\"compat.key_repeat_ms\", 300, 50, 1000),",
+"mutated": "MkWhole(\"compat.key_repeat_ms\", 300, 51, 1000),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 78,
+"original": "MkWhole(\"compat.key_repeat_ms\", 300, 50, 1000),",
+"mutated": "MkWhole(\"compat.key_repeat_ms\", 300, 49, 1000),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 78,
+"original": "MkWhole(\"compat.key_repeat_ms\", 300, 50, 1000),",
+"mutated": "MkWhole(\"compat.key_repeat_ms\", 300, 50, 1001),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 78,
+"original": "MkWhole(\"compat.key_repeat_ms\", 300, 50, 1000),",
+"mutated": "MkWhole(\"compat.key_repeat_ms\", 300, 50, 999),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 76,
+"original": "MkChoice(\"compat.middle_drag\", {\"orbit\", \"pan\"}, \"orbit\"),",
+"mutated": "MkChoice(\"compat.middle_drag\", {\"orbitz\", \"pan\"}, \"orbit\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 76,
+"original": "MkChoice(\"compat.middle_drag\", {\"orbit\", \"pan\"}, \"orbit\"),",
+"mutated": "MkChoice(\"compat.middle_drag\", {\"orbit\"}, \"orbit\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

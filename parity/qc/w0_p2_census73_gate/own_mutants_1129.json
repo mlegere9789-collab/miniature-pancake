@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 45,
+"original": "MkSwitch(\"input.continuous_grab\", true),",
+"mutated": "MkSwitch(\"input.continuous_grab\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 45,
+"original": "MkSwitch(\"input.continuous_grab\", true),",
+"mutated": "MkSwitch(\"input.continuous_grabx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

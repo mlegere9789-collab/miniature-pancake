@@ -1,0 +1,82 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 58,
+  "original": "MkChoice(\"physics.particles.children\", {\"none\", \"simple\", \"interpolated\"}, \"none\"),",
+  "mutated": "MkChoice(\"physics.particles.childrenx\", {\"none\", \"simple\", \"interpolated\"}, \"none\"),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 58,
+  "original": "MkChoice(\"physics.particles.children\", {\"none\", \"simple\", \"interpolated\"}, \"none\"),",
+  "mutated": "MkChoice(\"physics.particles.children\", {\"simple\", \"interpolated\"}, \"simple\"),",
+  "status": "killed",
+  "round": "word none removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 58,
+  "original": "MkChoice(\"physics.particles.children\", {\"none\", \"simple\", \"interpolated\"}, \"none\"),",
+  "mutated": "MkChoice(\"physics.particles.children\", {\"nonex\", \"simple\", \"interpolated\"}, \"nonex\"),",
+  "status": "killed",
+  "round": "word none renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 58,
+  "original": "MkChoice(\"physics.particles.children\", {\"none\", \"simple\", \"interpolated\"}, \"none\"),",
+  "mutated": "MkChoice(\"physics.particles.children\", {\"none\", \"interpolated\"}, \"none\"),",
+  "status": "killed",
+  "round": "word simple removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 58,
+  "original": "MkChoice(\"physics.particles.children\", {\"none\", \"simple\", \"interpolated\"}, \"none\"),",
+  "mutated": "MkChoice(\"physics.particles.children\", {\"none\", \"simplex\", \"interpolated\"}, \"none\"),",
+  "status": "killed",
+  "round": "word simple renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 58,
+  "original": "MkChoice(\"physics.particles.children\", {\"none\", \"simple\", \"interpolated\"}, \"none\"),",
+  "mutated": "MkChoice(\"physics.particles.children\", {\"none\", \"simple\"}, \"none\"),",
+  "status": "killed",
+  "round": "word interpolated removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 58,
+  "original": "MkChoice(\"physics.particles.children\", {\"none\", \"simple\", \"interpolated\"}, \"none\"),",
+  "mutated": "MkChoice(\"physics.particles.children\", {\"none\", \"simple\", \"interpolatedx\"}, \"none\"),",
+  "status": "killed",
+  "round": "word interpolated renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 58,
+  "original": "MkChoice(\"physics.particles.children\", {\"none\", \"simple\", \"interpolated\"}, \"none\"),",
+  "mutated": "MkChoice(\"physics.particles.children\", {\"none\", \"simple\", \"interpolated\"}, \"simple\"),",
+  "status": "killed",
+  "round": "default changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 149,
+  "original": "values_[sp->key] = canon;",
+  "mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+  "status": "killed",
+  "round": "load: first valid line wins"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 149,
+  "original": "values_[sp->key] = canon;",
+  "mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+  "status": "killed",
+  "round": "load: a later line equal to the default is ignored"
+ }
+]

@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_library_options.h",
+"line": 39,
+"original": "MkText(\"gdl.keywords\", \"\", 128, true),",
+"mutated": "MkText(\"gdl.keywords\", \"X\", 128, true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_library_options.h",
+"line": 39,
+"original": "MkText(\"gdl.keywords\", \"\", 128, true),",
+"mutated": "MkText(\"gdl.keywordsx\", \"\", 128, true),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_library_options.h",
+"line": 39,
+"original": "MkText(\"gdl.keywords\", \"\", 128, true),",
+"mutated": "MkText(\"gdl.keywords\", \"\", 129, true),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_library_options.h",
+"line": 39,
+"original": "MkText(\"gdl.keywords\", \"\", 128, true),",
+"mutated": "MkText(\"gdl.keywords\", \"\", 127, true),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_library_options.h",
+"line": 39,
+"original": "MkText(\"gdl.keywords\", \"\", 128, true),",
+"mutated": "MkText(\"gdl.keywords\", \"\", 128, false),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

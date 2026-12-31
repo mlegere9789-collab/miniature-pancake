@@ -1,0 +1,26 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 70,
+"original": "{\"gp_envelope\", \"Grease Pencil Envelope\", \"grease_pencil\"},",
+"mutated": "{\"gp_envelope~\", \"Grease Pencil Envelope\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"gp_envelope\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 70,
+"original": "{\"gp_envelope\", \"Grease Pencil Envelope\", \"grease_pencil\"},",
+"mutated": "{\"gp_envelope\", \"Grease Pencil Envelope~\", \"grease_pencil\"},",
+"status": "killed",
+"literal": "\"Grease Pencil Envelope\""
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blenderscene_ops.h",
+"line": 70,
+"original": "{\"gp_envelope\", \"Grease Pencil Envelope\", \"grease_pencil\"},",
+"mutated": "{\"gp_envelope\", \"Grease Pencil Envelope\", \"grease_pencil~\"},",
+"status": "killed",
+"literal": "\"grease_pencil\""
+}
+]

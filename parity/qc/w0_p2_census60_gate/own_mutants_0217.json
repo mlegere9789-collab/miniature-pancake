@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 63,
+"original": "ms::MkColour(\"pen.colour\", \"#000000\"),",
+"mutated": "ms::MkColour(\"pen.colour\", \"#100000\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 63,
+"original": "ms::MkColour(\"pen.colour\", \"#000000\"),",
+"mutated": "ms::MkColour(\"pen.colourx\", \"#000000\"),",
+"status": "killed",
+"round": "key renamed"
+}
+]

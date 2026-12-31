@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 47,
+"original": "MkChoice(\"photorender.engine\", {\"basic\", \"raytraced\", \"physical\"}, \"basic\"),",
+"mutated": "MkChoice(\"photorender.engine\", {\"basic\", \"raytraced\", \"physical\"}, \"raytraced\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 47,
+"original": "MkChoice(\"photorender.engine\", {\"basic\", \"raytraced\", \"physical\"}, \"basic\"),",
+"mutated": "MkChoice(\"photorender.enginex\", {\"basic\", \"raytraced\", \"physical\"}, \"basic\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 47,
+"original": "MkChoice(\"photorender.engine\", {\"basic\", \"raytraced\", \"physical\"}, \"basic\"),",
+"mutated": "MkChoice(\"photorender.engine\", {\"basicz\", \"raytraced\", \"physical\"}, \"basic\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 47,
+"original": "MkChoice(\"photorender.engine\", {\"basic\", \"raytraced\", \"physical\"}, \"basic\"),",
+"mutated": "MkChoice(\"photorender.engine\", {\"basic\", \"raytraced\"}, \"basic\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

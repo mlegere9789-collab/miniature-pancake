@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_library_options.h",
+"line": 27,
+"original": "MkSwitch(\"gdl.param_default_boolean\", false),",
+"mutated": "MkSwitch(\"gdl.param_default_boolean\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_library_options.h",
+"line": 27,
+"original": "MkSwitch(\"gdl.param_default_boolean\", false),",
+"mutated": "MkSwitch(\"gdl.param_default_booleanx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

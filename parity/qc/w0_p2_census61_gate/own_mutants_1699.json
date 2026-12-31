@@ -1,0 +1,30 @@
+[
+ {
+  "round": "kind_renamed",
+  "line": 74,
+  "original": "{\"uv\", \"R:u R:v\", 0},",
+  "mutated": "{\"uvx\", \"R:u R:v\", 0},",
+  "status": "killed"
+ },
+ {
+  "round": "real_to_length",
+  "line": 74,
+  "original": "{\"uv\", \"R:u R:v\", 0},",
+  "mutated": "{\"uv\", \"L:u L:v\", 0},",
+  "status": "killed"
+ },
+ {
+  "round": "arg_names_changed",
+  "line": 74,
+  "original": "{\"uv\", \"R:u R:v\", 0},",
+  "mutated": "{\"uv\", \"R:ux R:vx\", 0},",
+  "status": "killed"
+ },
+ {
+  "round": "first_arg_dropped",
+  "line": 74,
+  "original": "{\"uv\", \"R:u R:v\", 0},",
+  "mutated": "{\"uv\", \"R:v\", 0},",
+  "status": "killed"
+ }
+]

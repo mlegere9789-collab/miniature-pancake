@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 33,
+"original": "MkSwitch(\"eevee.screen_space_reflections\", false),",
+"mutated": "MkSwitch(\"eevee.screen_space_reflections\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 33,
+"original": "MkSwitch(\"eevee.screen_space_reflections\", false),",
+"mutated": "MkSwitch(\"eevee.screen_space_reflectionsx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

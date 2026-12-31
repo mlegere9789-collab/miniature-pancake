@@ -1,0 +1,1116 @@
+[
+ {
+  "id": "D8-SKETCHUP-CENSUS-0362",
+  "split_id": "D8-SKETCHUP-SPLITB-0001",
+  "test": "extra::FamCensusSeventySixEdgeOptions",
+  "program": "sketchup",
+  "op": "the typed options edges.show, edges.show_back, edges.profiles, edges.profile_width, edges.depth_cue, edges.depth_cue_width, edges.extension, edges.extension_length, edges.endpoints, edges.jitter",
+  "statement": "Dino 8 keeps the Edge Settings tab options (edge display options in the Edit tab) as the typed options edges.show, edges.show_back, edges.profiles, edges.profile_width, edges.depth_cue, edges.depth_cue_width, edges.extension, edges.extension_length, edges.endpoints, edges.jitter (edges.show is a switch (true, false, 1, 0, on or off in any letter case), default true; edges.show_back is a switch (true, false, 1, 0, on or off in any letter case), default false; edges.profiles is a switch (true, false, 1, 0, on or off in any letter case), default true; edges.profile_width is a whole number from 1 to 10, default 2; edges.depth_cue is a switch (true, false, 1, 0, on or off in any letter case), default false; edges.depth_cue_width is a whole number from 1 to 10, default 3; edges.extension is a switch (true, false, 1, 0, on or off in any letter case), default false; edges.extension_length is a whole number from 1 to 100, default 6; edges.endpoints is a switch (true, false, 1, 0, on or off in any letter case), default false; edges.jitter is a switch (true, false, 1, 0, on or off in any letter case), default false): each takes only values so declared, refuses every other text with a message naming the option and leaves the stored value unchanged, writes it as one line of the saved options text and restores it on reload, undoes and redoes each change, and the whole group can be put back to its defaults as one undo step.",
+  "corpus": "fam_censusseventysix_tests.cpp: group edges offered the oracle's accepted and refused texts, saved and reloaded, loaded from option texts, walked through an undo script and reset as a group",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text, refusals, counts, names and axis vectors compared exactly; canonical real text is the number printed with %.10g; the isometric vectors within 1e-12; both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "each option of the group is declared with its kind and default, listed with all the other declared options in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the option, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other option at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading options text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   },
+   {
+    "id": "c7",
+    "text": "putting the group back to its defaults is one undo step that reports how many options changed, leaves the options of every other group alone, reports 0 and adds no undo entry when nothing differs, and matches only whole group names"
+   }
+  ],
+  "rest": "what the options do in the application (edge display options in the Edit tab), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census76 2026-12-31: test extra::FamCensusSeventySixEdgeOptions in dino8-kernel/tests/extra/fam_censusseventysix_tests.cpp, tables from tools/xo/family_harness/gen_censusseventysix.py (oracle: a Python model of the option kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines, an undo journal of steps and a group reset); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the typed options edges.show, edges.show_back, edges.profiles, edges.profile_width, edges.depth_cue, edges.depth_cue_width, edges.extension, edges.extension_length, edges.endpoints, edges.jitter, remainder in open row D8-SKETCHUP-SPLITB-0001"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0363",
+  "split_id": "D8-SKETCHUP-SPLITB-0002",
+  "test": "extra::FamCensusSeventySixFaceOptions",
+  "program": "sketchup",
+  "op": "the typed options faces.style, faces.front_color, faces.back_color",
+  "statement": "Dino 8 keeps the Face Settings tab options (face display options in the Edit tab) as the typed options faces.style, faces.front_color, faces.back_color (faces.style is one of the words wireframe, hidden_line, shaded, textured, monochrome (any letter case), default textured; faces.front_color is a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #FAFAFA; faces.back_color is a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #6E7B8B): each takes only values so declared, refuses every other text with a message naming the option and leaves the stored value unchanged, writes it as one line of the saved options text and restores it on reload, undoes and redoes each change, and the whole group can be put back to its defaults as one undo step.",
+  "corpus": "fam_censusseventysix_tests.cpp: group faces offered the oracle's accepted and refused texts, saved and reloaded, loaded from option texts, walked through an undo script and reset as a group",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text, refusals, counts, names and axis vectors compared exactly; canonical real text is the number printed with %.10g; the isometric vectors within 1e-12; both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "each option of the group is declared with its kind and default, listed with all the other declared options in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the option, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other option at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading options text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   },
+   {
+    "id": "c7",
+    "text": "putting the group back to its defaults is one undo step that reports how many options changed, leaves the options of every other group alone, reports 0 and adds no undo entry when nothing differs, and matches only whole group names"
+   }
+  ],
+  "rest": "what the options do in the application (face display options in the Edit tab), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census76 2026-12-31: test extra::FamCensusSeventySixFaceOptions in dino8-kernel/tests/extra/fam_censusseventysix_tests.cpp, tables from tools/xo/family_harness/gen_censusseventysix.py (oracle: a Python model of the option kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines, an undo journal of steps and a group reset); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the typed options faces.style, faces.front_color, faces.back_color, remainder in open row D8-SKETCHUP-SPLITB-0002"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0364",
+  "split_id": "D8-SKETCHUP-SPLITB-0003",
+  "test": "extra::FamCensusSeventySixBackdropOptions",
+  "program": "sketchup",
+  "op": "the typed options backdrop.show_sky, backdrop.show_ground, backdrop.sky_color, backdrop.background_color, backdrop.ground_color, backdrop.ground_opacity",
+  "statement": "Dino 8 keeps the Background Settings tab options (sky, ground and background options) as the typed options backdrop.show_sky, backdrop.show_ground, backdrop.sky_color, backdrop.background_color, backdrop.ground_color, backdrop.ground_opacity (backdrop.show_sky is a switch (true, false, 1, 0, on or off in any letter case), default true; backdrop.show_ground is a switch (true, false, 1, 0, on or off in any letter case), default true; backdrop.sky_color is a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #A0C8F0; backdrop.background_color is a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #FFFFFF; backdrop.ground_color is a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #A09070; backdrop.ground_opacity is a decimal number from 0 up to 1, default 0.5): each takes only values so declared, refuses every other text with a message naming the option and leaves the stored value unchanged, writes it as one line of the saved options text and restores it on reload, undoes and redoes each change, and the whole group can be put back to its defaults as one undo step.",
+  "corpus": "fam_censusseventysix_tests.cpp: group backdrop offered the oracle's accepted and refused texts, saved and reloaded, loaded from option texts, walked through an undo script and reset as a group",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text, refusals, counts, names and axis vectors compared exactly; canonical real text is the number printed with %.10g; the isometric vectors within 1e-12; both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "each option of the group is declared with its kind and default, listed with all the other declared options in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the option, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other option at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading options text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   },
+   {
+    "id": "c7",
+    "text": "putting the group back to its defaults is one undo step that reports how many options changed, leaves the options of every other group alone, reports 0 and adds no undo entry when nothing differs, and matches only whole group names"
+   }
+  ],
+  "rest": "what the options do in the application (sky, ground and background options), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census76 2026-12-31: test extra::FamCensusSeventySixBackdropOptions in dino8-kernel/tests/extra/fam_censusseventysix_tests.cpp, tables from tools/xo/family_harness/gen_censusseventysix.py (oracle: a Python model of the option kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines, an undo journal of steps and a group reset); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the typed options backdrop.show_sky, backdrop.show_ground, backdrop.sky_color, backdrop.background_color, backdrop.ground_color, backdrop.ground_opacity, remainder in open row D8-SKETCHUP-SPLITB-0003"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0366",
+  "split_id": "D8-SKETCHUP-SPLITB-0004",
+  "test": "extra::FamCensusSeventySixModelingOptions",
+  "program": "sketchup",
+  "op": "the typed options modeling.show_hidden_geometry, modeling.show_hidden_objects, modeling.show_guides, modeling.show_section_planes, modeling.show_section_cuts, modeling.show_section_fill, modeling.show_axes",
+  "statement": "Dino 8 keeps the Modeling Settings tab options (visibility switches for hidden geometry, hidden objects, guides, section planes, section cuts, section fill and axes) as the typed options modeling.show_hidden_geometry, modeling.show_hidden_objects, modeling.show_guides, modeling.show_section_planes, modeling.show_section_cuts, modeling.show_section_fill, modeling.show_axes (modeling.show_hidden_geometry is a switch (true, false, 1, 0, on or off in any letter case), default false; modeling.show_hidden_objects is a switch (true, false, 1, 0, on or off in any letter case), default false; modeling.show_guides is a switch (true, false, 1, 0, on or off in any letter case), default true; modeling.show_section_planes is a switch (true, false, 1, 0, on or off in any letter case), default true; modeling.show_section_cuts is a switch (true, false, 1, 0, on or off in any letter case), default true; modeling.show_section_fill is a switch (true, false, 1, 0, on or off in any letter case), default false; modeling.show_axes is a switch (true, false, 1, 0, on or off in any letter case), default true): each takes only values so declared, refuses every other text with a message naming the option and leaves the stored value unchanged, writes it as one line of the saved options text and restores it on reload, undoes and redoes each change, and the whole group can be put back to its defaults as one undo step.",
+  "corpus": "fam_censusseventysix_tests.cpp: group modeling offered the oracle's accepted and refused texts, saved and reloaded, loaded from option texts, walked through an undo script and reset as a group",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text, refusals, counts, names and axis vectors compared exactly; canonical real text is the number printed with %.10g; the isometric vectors within 1e-12; both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "each option of the group is declared with its kind and default, listed with all the other declared options in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the option, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other option at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading options text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   },
+   {
+    "id": "c7",
+    "text": "putting the group back to its defaults is one undo step that reports how many options changed, leaves the options of every other group alone, reports 0 and adds no undo entry when nothing differs, and matches only whole group names"
+   }
+  ],
+  "rest": "what the options do in the application (visibility switches for hidden geometry, hidden objects, guides, section planes, section cuts, section fill and axes), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census76 2026-12-31: test extra::FamCensusSeventySixModelingOptions in dino8-kernel/tests/extra/fam_censusseventysix_tests.cpp, tables from tools/xo/family_harness/gen_censusseventysix.py (oracle: a Python model of the option kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines, an undo journal of steps and a group reset); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the typed options modeling.show_hidden_geometry, modeling.show_hidden_objects, modeling.show_guides, modeling.show_section_planes, modeling.show_section_cuts, modeling.show_section_fill, modeling.show_axes, remainder in open row D8-SKETCHUP-SPLITB-0004"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0208",
+  "split_id": "D8-SKETCHUP-SPLITB-0005",
+  "test": "extra::FamCensusSeventySixAnimationOptions",
+  "program": "sketchup",
+  "op": "the typed options animation.transitions, animation.transition_seconds, animation.scene_delay_seconds",
+  "statement": "Dino 8 keeps the Model Info Animation options (scene transition settings) as the typed options animation.transitions, animation.transition_seconds, animation.scene_delay_seconds (animation.transitions is a switch (true, false, 1, 0, on or off in any letter case), default true; animation.transition_seconds is a decimal number above 0 up to 60, default 2; animation.scene_delay_seconds is a decimal number from 0 up to 60, default 1): each takes only values so declared, refuses every other text with a message naming the option and leaves the stored value unchanged, writes it as one line of the saved options text and restores it on reload, undoes and redoes each change, and the whole group can be put back to its defaults as one undo step.",
+  "corpus": "fam_censusseventysix_tests.cpp: group animation offered the oracle's accepted and refused texts, saved and reloaded, loaded from option texts, walked through an undo script and reset as a group",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text, refusals, counts, names and axis vectors compared exactly; canonical real text is the number printed with %.10g; the isometric vectors within 1e-12; both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "each option of the group is declared with its kind and default, listed with all the other declared options in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the option, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other option at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading options text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   },
+   {
+    "id": "c7",
+    "text": "putting the group back to its defaults is one undo step that reports how many options changed, leaves the options of every other group alone, reports 0 and adds no undo entry when nothing differs, and matches only whole group names"
+   }
+  ],
+  "rest": "what the options do in the application (scene transition settings), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census76 2026-12-31: test extra::FamCensusSeventySixAnimationOptions in dino8-kernel/tests/extra/fam_censusseventysix_tests.cpp, tables from tools/xo/family_harness/gen_censusseventysix.py (oracle: a Python model of the option kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines, an undo journal of steps and a group reset); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the typed options animation.transitions, animation.transition_seconds, animation.scene_delay_seconds, remainder in open row D8-SKETCHUP-SPLITB-0005"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0221",
+  "split_id": "D8-SKETCHUP-SPLITB-0006",
+  "test": "extra::FamCensusSeventySixGeoLocationOptions",
+  "program": "sketchup",
+  "op": "the typed options geo.latitude, geo.longitude, geo.elevation, geo.north_angle, geo.time_zone_offset",
+  "statement": "Dino 8 keeps the Model Info Geo-location options (geographic placement settings) as the typed options geo.latitude, geo.longitude, geo.elevation, geo.north_angle, geo.time_zone_offset (geo.latitude is a decimal number from -90 up to 90, default 0; geo.longitude is a decimal number from -180 up to 180, default 0; geo.elevation is a decimal number from -1000 up to 10000, default 0; geo.north_angle is a decimal number from 0 up to 360, default 0; geo.time_zone_offset is a whole number from -12 to 14, default 0): each takes only values so declared, refuses every other text with a message naming the option and leaves the stored value unchanged, writes it as one line of the saved options text and restores it on reload, undoes and redoes each change, and the whole group can be put back to its defaults as one undo step.",
+  "corpus": "fam_censusseventysix_tests.cpp: group geo offered the oracle's accepted and refused texts, saved and reloaded, loaded from option texts, walked through an undo script and reset as a group",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text, refusals, counts, names and axis vectors compared exactly; canonical real text is the number printed with %.10g; the isometric vectors within 1e-12; both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "each option of the group is declared with its kind and default, listed with all the other declared options in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the option, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other option at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading options text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   },
+   {
+    "id": "c7",
+    "text": "putting the group back to its defaults is one undo step that reports how many options changed, leaves the options of every other group alone, reports 0 and adds no undo entry when nothing differs, and matches only whole group names"
+   }
+  ],
+  "rest": "what the options do in the application (geographic placement settings), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census76 2026-12-31: test extra::FamCensusSeventySixGeoLocationOptions in dino8-kernel/tests/extra/fam_censusseventysix_tests.cpp, tables from tools/xo/family_harness/gen_censusseventysix.py (oracle: a Python model of the option kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines, an undo journal of steps and a group reset); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the typed options geo.latitude, geo.longitude, geo.elevation, geo.north_angle, geo.time_zone_offset, remainder in open row D8-SKETCHUP-SPLITB-0006"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0242",
+  "split_id": "D8-SKETCHUP-SPLITB-0007",
+  "test": "extra::FamCensusSeventySixDrawingOptions",
+  "program": "sketchup",
+  "op": "the typed options drawing.dynamic_tips, drawing.sticky_axes, drawing.rubber_band, drawing.circle_segments",
+  "statement": "Dino 8 keeps the Preferences Drawing options (drawing behaviour options) as the typed options drawing.dynamic_tips, drawing.sticky_axes, drawing.rubber_band, drawing.circle_segments (drawing.dynamic_tips is a switch (true, false, 1, 0, on or off in any letter case), default true; drawing.sticky_axes is a switch (true, false, 1, 0, on or off in any letter case), default false; drawing.rubber_band is a switch (true, false, 1, 0, on or off in any letter case), default true; drawing.circle_segments is a whole number from 3 to 360, default 24): each takes only values so declared, refuses every other text with a message naming the option and leaves the stored value unchanged, writes it as one line of the saved options text and restores it on reload, undoes and redoes each change, and the whole group can be put back to its defaults as one undo step.",
+  "corpus": "fam_censusseventysix_tests.cpp: group drawing offered the oracle's accepted and refused texts, saved and reloaded, loaded from option texts, walked through an undo script and reset as a group",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text, refusals, counts, names and axis vectors compared exactly; canonical real text is the number printed with %.10g; the isometric vectors within 1e-12; both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "each option of the group is declared with its kind and default, listed with all the other declared options in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the option, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other option at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading options text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   },
+   {
+    "id": "c7",
+    "text": "putting the group back to its defaults is one undo step that reports how many options changed, leaves the options of every other group alone, reports 0 and adds no undo entry when nothing differs, and matches only whole group names"
+   }
+  ],
+  "rest": "what the options do in the application (drawing behaviour options), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census76 2026-12-31: test extra::FamCensusSeventySixDrawingOptions in dino8-kernel/tests/extra/fam_censusseventysix_tests.cpp, tables from tools/xo/family_harness/gen_censusseventysix.py (oracle: a Python model of the option kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines, an undo journal of steps and a group reset); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the typed options drawing.dynamic_tips, drawing.sticky_axes, drawing.rubber_band, drawing.circle_segments, remainder in open row D8-SKETCHUP-SPLITB-0007"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0240",
+  "split_id": "D8-SKETCHUP-SPLITB-0008",
+  "test": "extra::FamCensusSeventySixCompatibilityOptions",
+  "program": "sketchup",
+  "op": "the typed options compat.invert_zoom, compat.middle_drag, compat.double_click_edit, compat.key_repeat_ms",
+  "statement": "Dino 8 keeps the Preferences Compatibility options (mouse and key behaviour options) as the typed options compat.invert_zoom, compat.middle_drag, compat.double_click_edit, compat.key_repeat_ms (compat.invert_zoom is a switch (true, false, 1, 0, on or off in any letter case), default false; compat.middle_drag is one of the words orbit, pan (any letter case), default orbit; compat.double_click_edit is a switch (true, false, 1, 0, on or off in any letter case), default true; compat.key_repeat_ms is a whole number from 50 to 1000, default 300): each takes only values so declared, refuses every other text with a message naming the option and leaves the stored value unchanged, writes it as one line of the saved options text and restores it on reload, undoes and redoes each change, and the whole group can be put back to its defaults as one undo step.",
+  "corpus": "fam_censusseventysix_tests.cpp: group compat offered the oracle's accepted and refused texts, saved and reloaded, loaded from option texts, walked through an undo script and reset as a group",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text, refusals, counts, names and axis vectors compared exactly; canonical real text is the number printed with %.10g; the isometric vectors within 1e-12; both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "each option of the group is declared with its kind and default, listed with all the other declared options in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the option, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other option at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading options text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   },
+   {
+    "id": "c7",
+    "text": "putting the group back to its defaults is one undo step that reports how many options changed, leaves the options of every other group alone, reports 0 and adds no undo entry when nothing differs, and matches only whole group names"
+   }
+  ],
+  "rest": "what the options do in the application (mouse and key behaviour options), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census76 2026-12-31: test extra::FamCensusSeventySixCompatibilityOptions in dino8-kernel/tests/extra/fam_censusseventysix_tests.cpp, tables from tools/xo/family_harness/gen_censusseventysix.py (oracle: a Python model of the option kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines, an undo journal of steps and a group reset); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the typed options compat.invert_zoom, compat.middle_drag, compat.double_click_edit, compat.key_repeat_ms, remainder in open row D8-SKETCHUP-SPLITB-0008"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0256",
+  "split_id": "D8-SKETCHUP-SPLITB-0009",
+  "test": "extra::FamCensusSeventySixGeneralOptions",
+  "program": "sketchup",
+  "op": "the typed options general.autosave, general.autosave_interval, general.backup_copy, general.update_check, general.model_check",
+  "statement": "Dino 8 keeps the Preferences General options (saving, updates and model checks) as the typed options general.autosave, general.autosave_interval, general.backup_copy, general.update_check, general.model_check (general.autosave is a switch (true, false, 1, 0, on or off in any letter case), default true; general.autosave_interval is a whole number from 1 to 60, default 10; general.backup_copy is a switch (true, false, 1, 0, on or off in any letter case), default true; general.update_check is a switch (true, false, 1, 0, on or off in any letter case), default true; general.model_check is a switch (true, false, 1, 0, on or off in any letter case), default true): each takes only values so declared, refuses every other text with a message naming the option and leaves the stored value unchanged, writes it as one line of the saved options text and restores it on reload, undoes and redoes each change, and the whole group can be put back to its defaults as one undo step.",
+  "corpus": "fam_censusseventysix_tests.cpp: group general offered the oracle's accepted and refused texts, saved and reloaded, loaded from option texts, walked through an undo script and reset as a group",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text, refusals, counts, names and axis vectors compared exactly; canonical real text is the number printed with %.10g; the isometric vectors within 1e-12; both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "each option of the group is declared with its kind and default, listed with all the other declared options in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the option, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other option at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading options text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   },
+   {
+    "id": "c7",
+    "text": "putting the group back to its defaults is one undo step that reports how many options changed, leaves the options of every other group alone, reports 0 and adds no undo entry when nothing differs, and matches only whole group names"
+   }
+  ],
+  "rest": "what the options do in the application (saving, updates and model checks), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census76 2026-12-31: test extra::FamCensusSeventySixGeneralOptions in dino8-kernel/tests/extra/fam_censusseventysix_tests.cpp, tables from tools/xo/family_harness/gen_censusseventysix.py (oracle: a Python model of the option kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines, an undo journal of steps and a group reset); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the typed options general.autosave, general.autosave_interval, general.backup_copy, general.update_check, general.model_check, remainder in open row D8-SKETCHUP-SPLITB-0009"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0262",
+  "split_id": "D8-SKETCHUP-SPLITB-0010",
+  "test": "extra::FamCensusSeventySixGraphicsOptions",
+  "program": "sketchup",
+  "op": "the typed options graphics.multisample, graphics.max_texture, graphics.use_gpu, graphics.frame_limit",
+  "statement": "Dino 8 keeps the Preferences Graphics options (display hardware settings) as the typed options graphics.multisample, graphics.max_texture, graphics.use_gpu, graphics.frame_limit (graphics.multisample is one of the words off, 2x, 4x, 8x (any letter case), default 4x; graphics.max_texture is one of the words 512, 1024, 2048, 4096 (any letter case), default 2048; graphics.use_gpu is a switch (true, false, 1, 0, on or off in any letter case), default true; graphics.frame_limit is a whole number from 15 to 240, default 60): each takes only values so declared, refuses every other text with a message naming the option and leaves the stored value unchanged, writes it as one line of the saved options text and restores it on reload, undoes and redoes each change, and the whole group can be put back to its defaults as one undo step.",
+  "corpus": "fam_censusseventysix_tests.cpp: group graphics offered the oracle's accepted and refused texts, saved and reloaded, loaded from option texts, walked through an undo script and reset as a group",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text, refusals, counts, names and axis vectors compared exactly; canonical real text is the number printed with %.10g; the isometric vectors within 1e-12; both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "each option of the group is declared with its kind and default, listed with all the other declared options in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the option, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other option at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading options text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   },
+   {
+    "id": "c7",
+    "text": "putting the group back to its defaults is one undo step that reports how many options changed, leaves the options of every other group alone, reports 0 and adds no undo entry when nothing differs, and matches only whole group names"
+   }
+  ],
+  "rest": "what the options do in the application (display hardware settings), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census76 2026-12-31: test extra::FamCensusSeventySixGraphicsOptions in dino8-kernel/tests/extra/fam_censusseventysix_tests.cpp, tables from tools/xo/family_harness/gen_censusseventysix.py (oracle: a Python model of the option kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines, an undo journal of steps and a group reset); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the typed options graphics.multisample, graphics.max_texture, graphics.use_gpu, graphics.frame_limit, remainder in open row D8-SKETCHUP-SPLITB-0010"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0275",
+  "split_id": "D8-SKETCHUP-SPLITB-0011",
+  "test": "extra::FamCensusSeventySixWorkspaceOptions",
+  "program": "sketchup",
+  "op": "the typed options workspace.tray_side, workspace.large_icons, workspace.show_status_bar, workspace.tray_width",
+  "statement": "Dino 8 keeps the Preferences Workspace options (interface and tray options) as the typed options workspace.tray_side, workspace.large_icons, workspace.show_status_bar, workspace.tray_width (workspace.tray_side is one of the words left, right (any letter case), default right; workspace.large_icons is a switch (true, false, 1, 0, on or off in any letter case), default false; workspace.show_status_bar is a switch (true, false, 1, 0, on or off in any letter case), default true; workspace.tray_width is a whole number from 200 to 800, default 300): each takes only values so declared, refuses every other text with a message naming the option and leaves the stored value unchanged, writes it as one line of the saved options text and restores it on reload, undoes and redoes each change, and the whole group can be put back to its defaults as one undo step.",
+  "corpus": "fam_censusseventysix_tests.cpp: group workspace offered the oracle's accepted and refused texts, saved and reloaded, loaded from option texts, walked through an undo script and reset as a group",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text, refusals, counts, names and axis vectors compared exactly; canonical real text is the number printed with %.10g; the isometric vectors within 1e-12; both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "each option of the group is declared with its kind and default, listed with all the other declared options in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the option, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other option at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading options text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   },
+   {
+    "id": "c7",
+    "text": "putting the group back to its defaults is one undo step that reports how many options changed, leaves the options of every other group alone, reports 0 and adds no undo entry when nothing differs, and matches only whole group names"
+   }
+  ],
+  "rest": "what the options do in the application (interface and tray options), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census76 2026-12-31: test extra::FamCensusSeventySixWorkspaceOptions in dino8-kernel/tests/extra/fam_censusseventysix_tests.cpp, tables from tools/xo/family_harness/gen_censusseventysix.py (oracle: a Python model of the option kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines, an undo journal of steps and a group reset); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the typed options workspace.tray_side, workspace.large_icons, workspace.show_status_bar, workspace.tray_width, remainder in open row D8-SKETCHUP-SPLITB-0011"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0248",
+  "split_id": "D8-SKETCHUP-SPLITB-0012",
+  "test": "extra::FamCensusSeventySixFolderOptions",
+  "program": "sketchup",
+  "op": "the typed options files.project_name, files.models_dir, files.components_dir, files.materials_dir, files.styles_dir, files.templates_dir",
+  "statement": "Dino 8 keeps the Preferences Files options (folder locations) as the typed options files.project_name, files.models_dir, files.components_dir, files.materials_dir, files.styles_dir, files.templates_dir (files.project_name is text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Untitled\"; files.models_dir is text of at most 260 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\"; files.components_dir is text of at most 260 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\"; files.materials_dir is text of at most 260 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\"; files.styles_dir is text of at most 260 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\"; files.templates_dir is text of at most 260 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\"): each takes only values so declared, refuses every other text with a message naming the option and leaves the stored value unchanged, writes it as one line of the saved options text and restores it on reload, undoes and redoes each change, and the whole group can be put back to its defaults as one undo step.",
+  "corpus": "fam_censusseventysix_tests.cpp: group files offered the oracle's accepted and refused texts, saved and reloaded, loaded from option texts, walked through an undo script and reset as a group",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text, refusals, counts, names and axis vectors compared exactly; canonical real text is the number printed with %.10g; the isometric vectors within 1e-12; both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "each option of the group is declared with its kind and default, listed with all the other declared options in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the option, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other option at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading options text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   },
+   {
+    "id": "c7",
+    "text": "putting the group back to its defaults is one undo step that reports how many options changed, leaves the options of every other group alone, reports 0 and adds no undo entry when nothing differs, and matches only whole group names"
+   }
+  ],
+  "rest": "what the options do in the application (folder locations), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census76 2026-12-31: test extra::FamCensusSeventySixFolderOptions in dino8-kernel/tests/extra/fam_censusseventysix_tests.cpp, tables from tools/xo/family_harness/gen_censusseventysix.py (oracle: a Python model of the option kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines, an undo journal of steps and a group reset); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the typed options files.project_name, files.models_dir, files.components_dir, files.materials_dir, files.styles_dir, files.templates_dir, remainder in open row D8-SKETCHUP-SPLITB-0012"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0238",
+  "split_id": "D8-SKETCHUP-SPLITB-0013",
+  "test": "extra::FamCensusSeventySixApplicationOptions",
+  "program": "sketchup",
+  "op": "the typed options apps.image_editor",
+  "statement": "Dino 8 keeps the Preferences Applications options (set external image editor) as the typed options apps.image_editor (apps.image_editor is text of at most 260 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\"): each takes only values so declared, refuses every other text with a message naming the option and leaves the stored value unchanged, writes it as one line of the saved options text and restores it on reload, undoes and redoes each change, and the whole group can be put back to its defaults as one undo step.",
+  "corpus": "fam_censusseventysix_tests.cpp: group apps offered the oracle's accepted and refused texts, saved and reloaded, loaded from option texts, walked through an undo script and reset as a group",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text, refusals, counts, names and axis vectors compared exactly; canonical real text is the number printed with %.10g; the isometric vectors within 1e-12; both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "each option of the group is declared with its kind and default, listed with all the other declared options in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the option, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other option at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading options text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   },
+   {
+    "id": "c7",
+    "text": "putting the group back to its defaults is one undo step that reports how many options changed, leaves the options of every other group alone, reports 0 and adds no undo entry when nothing differs, and matches only whole group names"
+   }
+  ],
+  "rest": "what the options do in the application (set external image editor), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census76 2026-12-31: test extra::FamCensusSeventySixApplicationOptions in dino8-kernel/tests/extra/fam_censusseventysix_tests.cpp, tables from tools/xo/family_harness/gen_censusseventysix.py (oracle: a Python model of the option kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines, an undo journal of steps and a group reset); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the typed options apps.image_editor, remainder in open row D8-SKETCHUP-SPLITB-0013"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0273",
+  "split_id": "D8-SKETCHUP-SPLITB-0014",
+  "test": "extra::FamCensusSeventySixTemplateOptions",
+  "program": "sketchup",
+  "op": "the typed options template.default",
+  "statement": "Dino 8 keeps the Preferences Template options (set the default template) as the typed options template.default (template.default is text of at most 260 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\"): each takes only values so declared, refuses every other text with a message naming the option and leaves the stored value unchanged, writes it as one line of the saved options text and restores it on reload, undoes and redoes each change, and the whole group can be put back to its defaults as one undo step.",
+  "corpus": "fam_censusseventysix_tests.cpp: group template offered the oracle's accepted and refused texts, saved and reloaded, loaded from option texts, walked through an undo script and reset as a group",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text, refusals, counts, names and axis vectors compared exactly; canonical real text is the number printed with %.10g; the isometric vectors within 1e-12; both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "each option of the group is declared with its kind and default, listed with all the other declared options in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the option, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other option at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading options text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   },
+   {
+    "id": "c7",
+    "text": "putting the group back to its defaults is one undo step that reports how many options changed, leaves the options of every other group alone, reports 0 and adds no undo entry when nothing differs, and matches only whole group names"
+   }
+  ],
+  "rest": "what the options do in the application (set the default template), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census76 2026-12-31: test extra::FamCensusSeventySixTemplateOptions in dino8-kernel/tests/extra/fam_censusseventysix_tests.cpp, tables from tools/xo/family_harness/gen_censusseventysix.py (oracle: a Python model of the option kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines, an undo journal of steps and a group reset); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the typed options template.default, remainder in open row D8-SKETCHUP-SPLITB-0014"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0277",
+  "split_id": "D8-SKETCHUP-SPLITB-0015",
+  "test": "extra::FamCensusSeventySixResetWorkspace",
+  "program": "sketchup",
+  "op": "the group reset of the typed options workspace.tray_side, workspace.large_icons, workspace.show_status_bar, workspace.tray_width",
+  "statement": "Dino 8 provides Reset Workspace (restore toolbar and tray layout) as a reset of the option group workspace (workspace.tray_side default right, workspace.large_icons default false, workspace.show_status_bar default true, workspace.tray_width default 300): every option of the group returns to its declared default as one undo step that reports how many options changed, options of other groups stay, and nothing is recorded when the group is already at its defaults.",
+  "corpus": "fam_censusseventysix_tests.cpp: group workspace checked against the oracle's declared defaults and keys, then reset as a group (one undo step, other groups untouched, whole-name matching only)",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text, refusals, counts, names and axis vectors compared exactly; canonical real text is the number printed with %.10g; the isometric vectors within 1e-12; both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "each option of the group is declared with its kind and default, listed with all the other declared options in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c7",
+    "text": "putting the group back to its defaults is one undo step that reports how many options changed, leaves the options of every other group alone, reports 0 and adds no undo entry when nothing differs, and matches only whole group names"
+   }
+  ],
+  "rest": "what the command does in the application (restore toolbar and tray layout) beyond resetting these option values, and the reference application's own confirmation and layout files",
+  "notes": "P2 census76 2026-12-31: test extra::FamCensusSeventySixResetWorkspace in dino8-kernel/tests/extra/fam_censusseventysix_tests.cpp, tables from tools/xo/family_harness/gen_censusseventysix.py (oracle: a Python model of the option kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines, an undo journal of steps and a group reset); clauses c1, c7 all asserted; narrowed to the group reset of the typed options workspace.tray_side, workspace.large_icons, workspace.show_status_bar, workspace.tray_width, remainder in open row D8-SKETCHUP-SPLITB-0015"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0216",
+  "split_id": "D8-SKETCHUP-SPLITB-0016",
+  "test": "extra::FamCensusSeventySixCancelCredit",
+  "program": "sketchup",
+  "op": "the group reset of the typed options credit.author, credit.show",
+  "statement": "Dino 8 provides Cancel Credit (remove authorship record) as a reset of the option group credit (credit.author default empty, credit.show default false): every option of the group returns to its declared default as one undo step that reports how many options changed, options of other groups stay, and nothing is recorded when the group is already at its defaults.",
+  "corpus": "fam_censusseventysix_tests.cpp: group credit checked against the oracle's declared defaults and keys, then reset as a group (one undo step, other groups untouched, whole-name matching only)",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text, refusals, counts, names and axis vectors compared exactly; canonical real text is the number printed with %.10g; the isometric vectors within 1e-12; both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "each option of the group is declared with its kind and default, listed with all the other declared options in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c7",
+    "text": "putting the group back to its defaults is one undo step that reports how many options changed, leaves the options of every other group alone, reports 0 and adds no undo entry when nothing differs, and matches only whole group names"
+   }
+  ],
+  "rest": "what the command does in the application (remove authorship record) beyond resetting these option values, and the reference application's own confirmation and layout files",
+  "notes": "P2 census76 2026-12-31: test extra::FamCensusSeventySixCancelCredit in dino8-kernel/tests/extra/fam_censusseventysix_tests.cpp, tables from tools/xo/family_harness/gen_censusseventysix.py (oracle: a Python model of the option kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines, an undo journal of steps and a group reset); clauses c1, c7 all asserted; narrowed to the group reset of the typed options credit.author, credit.show, remainder in open row D8-SKETCHUP-SPLITB-0016"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0044",
+  "split_id": "D8-SKETCHUP-SPLITB-0017",
+  "test": "extra::FamCensusSeventySixViewTop",
+  "program": "sketchup",
+  "op": "the standard camera view Top",
+  "statement": "Dino 8 provides the Top standard camera view (look straight down) as a camera that looks along (0.0, 0.0, -1.0) with screen-up (0.0, 1.0, 0.0), both unit length and perpendicular, keeping the projection it had, distinct from the other six standard views, and that the camera history steps back from and forward to.",
+  "corpus": "fam_censusseventysix_tests.cpp: the view requested from perspective and parallel projections, checked against the oracle's vectors, against the other six views, and through a visit history",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text, refusals, counts, names and axis vectors compared exactly; canonical real text is the number printed with %.10g; the isometric vectors within 1e-12; both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the view looks along the direction (0.0, 0.0, -1.0) with screen-up (0.0, 1.0, 0.0) (exact unit axis vectors, or the isometric pair within 1e-12)"
+   },
+   {
+    "id": "c2",
+    "text": "the look direction and the up direction are unit length and perpendicular within 1e-12"
+   },
+   {
+    "id": "c3",
+    "text": "the projection stays as it was (perspective stays perspective, parallel stays parallel)"
+   },
+   {
+    "id": "c4",
+    "text": "the view differs from each of the other six standard views, and two requests for it give the same view"
+   },
+   {
+    "id": "c5",
+    "text": "visiting the view after another view and stepping back returns to the other view, stepping forward returns to this one"
+   }
+  ],
+  "rest": "the reference application's own camera placement for the view (eye position, field of view, framing of the model, the animated move and the camera of scenes)",
+  "notes": "P2 census76 2026-12-31: test extra::FamCensusSeventySixViewTop in dino8-kernel/tests/extra/fam_censusseventysix_tests.cpp, tables from tools/xo/family_harness/gen_censusseventysix.py (oracle: a Python model of the seven standard views as unit vectors (axes from the row texts, the isometric pair from math.sqrt) and of a visit history); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the standard camera view Top, remainder in open row D8-SKETCHUP-SPLITB-0017"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0045",
+  "split_id": "D8-SKETCHUP-SPLITB-0018",
+  "test": "extra::FamCensusSeventySixViewBottom",
+  "program": "sketchup",
+  "op": "the standard camera view Bottom",
+  "statement": "Dino 8 provides the Bottom standard camera view (look straight up) as a camera that looks along (0.0, 0.0, 1.0) with screen-up (0.0, 1.0, 0.0), both unit length and perpendicular, keeping the projection it had, distinct from the other six standard views, and that the camera history steps back from and forward to.",
+  "corpus": "fam_censusseventysix_tests.cpp: the view requested from perspective and parallel projections, checked against the oracle's vectors, against the other six views, and through a visit history",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text, refusals, counts, names and axis vectors compared exactly; canonical real text is the number printed with %.10g; the isometric vectors within 1e-12; both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the view looks along the direction (0.0, 0.0, 1.0) with screen-up (0.0, 1.0, 0.0) (exact unit axis vectors, or the isometric pair within 1e-12)"
+   },
+   {
+    "id": "c2",
+    "text": "the look direction and the up direction are unit length and perpendicular within 1e-12"
+   },
+   {
+    "id": "c3",
+    "text": "the projection stays as it was (perspective stays perspective, parallel stays parallel)"
+   },
+   {
+    "id": "c4",
+    "text": "the view differs from each of the other six standard views, and two requests for it give the same view"
+   },
+   {
+    "id": "c5",
+    "text": "visiting the view after another view and stepping back returns to the other view, stepping forward returns to this one"
+   }
+  ],
+  "rest": "the reference application's own camera placement for the view (eye position, field of view, framing of the model, the animated move and the camera of scenes)",
+  "notes": "P2 census76 2026-12-31: test extra::FamCensusSeventySixViewBottom in dino8-kernel/tests/extra/fam_censusseventysix_tests.cpp, tables from tools/xo/family_harness/gen_censusseventysix.py (oracle: a Python model of the seven standard views as unit vectors (axes from the row texts, the isometric pair from math.sqrt) and of a visit history); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the standard camera view Bottom, remainder in open row D8-SKETCHUP-SPLITB-0018"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0650",
+  "split_id": "D8-SKETCHUP-SPLITB-0019",
+  "test": "extra::FamCensusSeventySixViewFront",
+  "program": "sketchup",
+  "op": "the standard camera view Front",
+  "statement": "Dino 8 provides the Front standard camera view (look along the green axis from the front) as a camera that looks along (0.0, 1.0, 0.0) with screen-up (0.0, 0.0, 1.0), both unit length and perpendicular, keeping the projection it had, distinct from the other six standard views, and that the camera history steps back from and forward to.",
+  "corpus": "fam_censusseventysix_tests.cpp: the view requested from perspective and parallel projections, checked against the oracle's vectors, against the other six views, and through a visit history",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text, refusals, counts, names and axis vectors compared exactly; canonical real text is the number printed with %.10g; the isometric vectors within 1e-12; both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the view looks along the direction (0.0, 1.0, 0.0) with screen-up (0.0, 0.0, 1.0) (exact unit axis vectors, or the isometric pair within 1e-12)"
+   },
+   {
+    "id": "c2",
+    "text": "the look direction and the up direction are unit length and perpendicular within 1e-12"
+   },
+   {
+    "id": "c3",
+    "text": "the projection stays as it was (perspective stays perspective, parallel stays parallel)"
+   },
+   {
+    "id": "c4",
+    "text": "the view differs from each of the other six standard views, and two requests for it give the same view"
+   },
+   {
+    "id": "c5",
+    "text": "visiting the view after another view and stepping back returns to the other view, stepping forward returns to this one"
+   }
+  ],
+  "rest": "the reference application's own camera placement for the view (eye position, field of view, framing of the model, the animated move and the camera of scenes)",
+  "notes": "P2 census76 2026-12-31: test extra::FamCensusSeventySixViewFront in dino8-kernel/tests/extra/fam_censusseventysix_tests.cpp, tables from tools/xo/family_harness/gen_censusseventysix.py (oracle: a Python model of the seven standard views as unit vectors (axes from the row texts, the isometric pair from math.sqrt) and of a visit history); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the standard camera view Front, remainder in open row D8-SKETCHUP-SPLITB-0019"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0651",
+  "split_id": "D8-SKETCHUP-SPLITB-0020",
+  "test": "extra::FamCensusSeventySixViewBack",
+  "program": "sketchup",
+  "op": "the standard camera view Back",
+  "statement": "Dino 8 provides the Back standard camera view (look from the rear) as a camera that looks along (0.0, -1.0, 0.0) with screen-up (0.0, 0.0, 1.0), both unit length and perpendicular, keeping the projection it had, distinct from the other six standard views, and that the camera history steps back from and forward to.",
+  "corpus": "fam_censusseventysix_tests.cpp: the view requested from perspective and parallel projections, checked against the oracle's vectors, against the other six views, and through a visit history",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text, refusals, counts, names and axis vectors compared exactly; canonical real text is the number printed with %.10g; the isometric vectors within 1e-12; both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the view looks along the direction (0.0, -1.0, 0.0) with screen-up (0.0, 0.0, 1.0) (exact unit axis vectors, or the isometric pair within 1e-12)"
+   },
+   {
+    "id": "c2",
+    "text": "the look direction and the up direction are unit length and perpendicular within 1e-12"
+   },
+   {
+    "id": "c3",
+    "text": "the projection stays as it was (perspective stays perspective, parallel stays parallel)"
+   },
+   {
+    "id": "c4",
+    "text": "the view differs from each of the other six standard views, and two requests for it give the same view"
+   },
+   {
+    "id": "c5",
+    "text": "visiting the view after another view and stepping back returns to the other view, stepping forward returns to this one"
+   }
+  ],
+  "rest": "the reference application's own camera placement for the view (eye position, field of view, framing of the model, the animated move and the camera of scenes)",
+  "notes": "P2 census76 2026-12-31: test extra::FamCensusSeventySixViewBack in dino8-kernel/tests/extra/fam_censusseventysix_tests.cpp, tables from tools/xo/family_harness/gen_censusseventysix.py (oracle: a Python model of the seven standard views as unit vectors (axes from the row texts, the isometric pair from math.sqrt) and of a visit history); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the standard camera view Back, remainder in open row D8-SKETCHUP-SPLITB-0020"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0652",
+  "split_id": "D8-SKETCHUP-SPLITB-0021",
+  "test": "extra::FamCensusSeventySixViewLeft",
+  "program": "sketchup",
+  "op": "the standard camera view Left",
+  "statement": "Dino 8 provides the Left standard camera view (look from the left side) as a camera that looks along (1.0, 0.0, 0.0) with screen-up (0.0, 0.0, 1.0), both unit length and perpendicular, keeping the projection it had, distinct from the other six standard views, and that the camera history steps back from and forward to.",
+  "corpus": "fam_censusseventysix_tests.cpp: the view requested from perspective and parallel projections, checked against the oracle's vectors, against the other six views, and through a visit history",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text, refusals, counts, names and axis vectors compared exactly; canonical real text is the number printed with %.10g; the isometric vectors within 1e-12; both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the view looks along the direction (1.0, 0.0, 0.0) with screen-up (0.0, 0.0, 1.0) (exact unit axis vectors, or the isometric pair within 1e-12)"
+   },
+   {
+    "id": "c2",
+    "text": "the look direction and the up direction are unit length and perpendicular within 1e-12"
+   },
+   {
+    "id": "c3",
+    "text": "the projection stays as it was (perspective stays perspective, parallel stays parallel)"
+   },
+   {
+    "id": "c4",
+    "text": "the view differs from each of the other six standard views, and two requests for it give the same view"
+   },
+   {
+    "id": "c5",
+    "text": "visiting the view after another view and stepping back returns to the other view, stepping forward returns to this one"
+   }
+  ],
+  "rest": "the reference application's own camera placement for the view (eye position, field of view, framing of the model, the animated move and the camera of scenes)",
+  "notes": "P2 census76 2026-12-31: test extra::FamCensusSeventySixViewLeft in dino8-kernel/tests/extra/fam_censusseventysix_tests.cpp, tables from tools/xo/family_harness/gen_censusseventysix.py (oracle: a Python model of the seven standard views as unit vectors (axes from the row texts, the isometric pair from math.sqrt) and of a visit history); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the standard camera view Left, remainder in open row D8-SKETCHUP-SPLITB-0021"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0046",
+  "split_id": "D8-SKETCHUP-SPLITB-0022",
+  "test": "extra::FamCensusSeventySixViewRight",
+  "program": "sketchup",
+  "op": "the standard camera view Right",
+  "statement": "Dino 8 provides the Right standard camera view (look from the right side) as a camera that looks along (-1.0, 0.0, 0.0) with screen-up (0.0, 0.0, 1.0), both unit length and perpendicular, keeping the projection it had, distinct from the other six standard views, and that the camera history steps back from and forward to.",
+  "corpus": "fam_censusseventysix_tests.cpp: the view requested from perspective and parallel projections, checked against the oracle's vectors, against the other six views, and through a visit history",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text, refusals, counts, names and axis vectors compared exactly; canonical real text is the number printed with %.10g; the isometric vectors within 1e-12; both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the view looks along the direction (-1.0, 0.0, 0.0) with screen-up (0.0, 0.0, 1.0) (exact unit axis vectors, or the isometric pair within 1e-12)"
+   },
+   {
+    "id": "c2",
+    "text": "the look direction and the up direction are unit length and perpendicular within 1e-12"
+   },
+   {
+    "id": "c3",
+    "text": "the projection stays as it was (perspective stays perspective, parallel stays parallel)"
+   },
+   {
+    "id": "c4",
+    "text": "the view differs from each of the other six standard views, and two requests for it give the same view"
+   },
+   {
+    "id": "c5",
+    "text": "visiting the view after another view and stepping back returns to the other view, stepping forward returns to this one"
+   }
+  ],
+  "rest": "the reference application's own camera placement for the view (eye position, field of view, framing of the model, the animated move and the camera of scenes)",
+  "notes": "P2 census76 2026-12-31: test extra::FamCensusSeventySixViewRight in dino8-kernel/tests/extra/fam_censusseventysix_tests.cpp, tables from tools/xo/family_harness/gen_censusseventysix.py (oracle: a Python model of the seven standard views as unit vectors (axes from the row texts, the isometric pair from math.sqrt) and of a visit history); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the standard camera view Right, remainder in open row D8-SKETCHUP-SPLITB-0022"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0047",
+  "split_id": "D8-SKETCHUP-SPLITB-0023",
+  "test": "extra::FamCensusSeventySixViewIso",
+  "program": "sketchup",
+  "op": "the standard camera view Iso",
+  "statement": "Dino 8 provides the Iso standard camera view (isometric parallel view) as a camera that looks along (-0.57735, 0.57735, -0.57735) with screen-up (-0.408248, 0.408248, 0.816497), both unit length and perpendicular, parallel in every case, distinct from the other six standard views, and that the camera history steps back from and forward to.",
+  "corpus": "fam_censusseventysix_tests.cpp: the view requested from perspective and parallel projections, checked against the oracle's vectors, against the other six views, and through a visit history",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text, refusals, counts, names and axis vectors compared exactly; canonical real text is the number printed with %.10g; the isometric vectors within 1e-12; both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the view looks along the direction (-0.57735, 0.57735, -0.57735) with screen-up (-0.408248, 0.408248, 0.816497) (exact unit axis vectors, or the isometric pair within 1e-12)"
+   },
+   {
+    "id": "c2",
+    "text": "the look direction and the up direction are unit length and perpendicular within 1e-12"
+   },
+   {
+    "id": "c3",
+    "text": "the view is parallel whether the projection was perspective or parallel before"
+   },
+   {
+    "id": "c4",
+    "text": "the view differs from each of the other six standard views, and two requests for it give the same view"
+   },
+   {
+    "id": "c5",
+    "text": "visiting the view after another view and stepping back returns to the other view, stepping forward returns to this one"
+   }
+  ],
+  "rest": "the reference application's own camera placement for the view (eye position, field of view, framing of the model, the animated move and the camera of scenes)",
+  "notes": "P2 census76 2026-12-31: test extra::FamCensusSeventySixViewIso in dino8-kernel/tests/extra/fam_censusseventysix_tests.cpp, tables from tools/xo/family_harness/gen_censusseventysix.py (oracle: a Python model of the seven standard views as unit vectors (axes from the row texts, the isometric pair from math.sqrt) and of a visit history); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the standard camera view Iso, remainder in open row D8-SKETCHUP-SPLITB-0023"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0042",
+  "split_id": "D8-SKETCHUP-SPLITB-0024",
+  "test": "extra::FamCensusSeventySixHistoryPrevious",
+  "program": "sketchup",
+  "op": "the camera view history command Previous",
+  "statement": "Dino 8 provides the camera Previous command (return to the prior camera view) as a history of visited standard views with a position: Previous steps back one view and answers true, answers false and stays at the first view or when no view was visited, never changes the list, and a visit after stepping back drops the later views.",
+  "corpus": "fam_censusseventysix_tests.cpp: a script of 22 visit, Previous and Next steps compared with the oracle's history model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text, refusals, counts, names and axis vectors compared exactly; canonical real text is the number printed with %.10g; the isometric vectors within 1e-12; both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a history with no view, or at its first view, answers Previous with false and stays; otherwise Previous steps back one view and answers true"
+   },
+   {
+    "id": "c2",
+    "text": "Previous never changes the list of views, only the position; visiting a view after stepping back drops the later views; visiting the view already current adds nothing; a view with the other projection counts as a different view"
+   }
+  ],
+  "rest": "which camera moves the reference application records in its history (orbit, pan, zoom, scene changes), its depth limit, and the animated return",
+  "notes": "P2 census76 2026-12-31: test extra::FamCensusSeventySixHistoryPrevious in dino8-kernel/tests/extra/fam_censusseventysix_tests.cpp, tables from tools/xo/family_harness/gen_censusseventysix.py (oracle: a Python model of the seven standard views as unit vectors (axes from the row texts, the isometric pair from math.sqrt) and of a visit history); clauses c1, c2 all asserted; narrowed to the camera view history command Previous, remainder in open row D8-SKETCHUP-SPLITB-0024"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0043",
+  "split_id": "D8-SKETCHUP-SPLITB-0025",
+  "test": "extra::FamCensusSeventySixHistoryNext",
+  "program": "sketchup",
+  "op": "the camera view history command Next",
+  "statement": "Dino 8 provides the camera Next command (go forward to the later camera view) as a history of visited standard views with a position: Next steps forward one view and answers true, answers false and stays at the last view or when no view was visited, never changes the list, and a visit after stepping back drops the later views.",
+  "corpus": "fam_censusseventysix_tests.cpp: a script of 23 visit, Previous and Next steps compared with the oracle's history model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text, refusals, counts, names and axis vectors compared exactly; canonical real text is the number printed with %.10g; the isometric vectors within 1e-12; both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a history with no view, or at its last view, answers Next with false and stays; otherwise Next steps forward one view and answers true"
+   },
+   {
+    "id": "c2",
+    "text": "Next never changes the list of views, only the position; a visit after stepping back drops the later views, so Next is false right after a visit; visiting the view already current adds nothing"
+   }
+  ],
+  "rest": "which camera moves the reference application records in its history (orbit, pan, zoom, scene changes), its depth limit, and the animated return",
+  "notes": "P2 census76 2026-12-31: test extra::FamCensusSeventySixHistoryNext in dino8-kernel/tests/extra/fam_censusseventysix_tests.cpp, tables from tools/xo/family_harness/gen_censusseventysix.py (oracle: a Python model of the seven standard views as unit vectors (axes from the row texts, the isometric pair from math.sqrt) and of a visit history); clauses c1, c2 all asserted; narrowed to the camera view history command Next, remainder in open row D8-SKETCHUP-SPLITB-0025"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0354",
+  "split_id": "D8-SKETCHUP-SPLITB-0026",
+  "test": "extra::FamCensusSeventySixStyleCreate",
+  "program": "sketchup",
+  "op": "the style set operation Create over the style options",
+  "statement": "Dino 8 provides the Create new style command (save the current look as a new style) as a named copy of the style options (edge, face, backdrop and modeling options): the name is trimmed, 1 to 64 bytes, without control characters and not equal to an existing name ignoring letter case; the new style becomes the selected one and keeps the values the options had when it was made.",
+  "corpus": "fam_censusseventysix_tests.cpp: a script of 23 style, option and scene steps compared with the oracle's dictionary model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text, refusals, counts, names and axis vectors compared exactly; canonical real text is the number printed with %.10g; the isometric vectors within 1e-12; both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a new style takes a copy of the current style options and becomes the selected style; the name has blanks around it removed, is 1 to 64 bytes, has no control character and does not match an existing name in any letter case; otherwise it is refused with a message and nothing changes"
+   },
+   {
+    "id": "c2",
+    "text": "the styles list is the names in byte order and the selected style is the last created; selecting a style puts its saved values back as one undo step, which undo reverts"
+   }
+  ],
+  "rest": "the reference application's style files and libraries, the thumbnails, the full list of settings a style holds, and how scenes and styles interact when a scene is shown",
+  "notes": "P2 census76 2026-12-31: test extra::FamCensusSeventySixStyleCreate in dino8-kernel/tests/extra/fam_censusseventysix_tests.cpp, tables from tools/xo/family_harness/gen_censusseventysix.py (oracle: a Python dictionary model of named styles over the option journal); clauses c1, c2 all asserted; narrowed to the style set operation Create over the style options, remainder in open row D8-SKETCHUP-SPLITB-0026"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0355",
+  "split_id": "D8-SKETCHUP-SPLITB-0027",
+  "test": "extra::FamCensusSeventySixStyleUpdate",
+  "program": "sketchup",
+  "op": "the style set operation Update over the style options",
+  "statement": "Dino 8 provides the Update style command (write edits back to the selected style) as writing the current style options (edge, face, backdrop and modeling options) back into a named style, found ignoring letter case and blanks and refused when unknown, so that selecting it later restores the updated values while other styles keep theirs.",
+  "corpus": "fam_censusseventysix_tests.cpp: a script of 19 style, option and scene steps compared with the oracle's dictionary model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text, refusals, counts, names and axis vectors compared exactly; canonical real text is the number printed with %.10g; the isometric vectors within 1e-12; both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "updating writes the current style options into the named style (found ignoring letter case and blanks) and selects it; an unknown name is refused with a message and nothing changes"
+   },
+   {
+    "id": "c2",
+    "text": "selecting a style afterwards restores exactly the updated values, other styles keep their older values"
+   }
+  ],
+  "rest": "the reference application's style files and libraries, the thumbnails, the full list of settings a style holds, and how scenes and styles interact when a scene is shown",
+  "notes": "P2 census76 2026-12-31: test extra::FamCensusSeventySixStyleUpdate in dino8-kernel/tests/extra/fam_censusseventysix_tests.cpp, tables from tools/xo/family_harness/gen_censusseventysix.py (oracle: a Python dictionary model of named styles over the option journal); clauses c1, c2 all asserted; narrowed to the style set operation Update over the style options, remainder in open row D8-SKETCHUP-SPLITB-0027"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0347",
+  "split_id": "D8-SKETCHUP-SPLITB-0028",
+  "test": "extra::FamCensusSeventySixStyleMix",
+  "program": "sketchup",
+  "op": "the style set operation Mix over the style options",
+  "statement": "Dino 8 provides the Styles Mix tab (combine settings from two styles) as copying one group (edges, faces, backdrop or modeling) of a named style into the current style options as one undo step, refusing an unknown style or any other group name with a message, and leaving the selected style and the other groups as they were.",
+  "corpus": "fam_censusseventysix_tests.cpp: a script of 31 style, option and scene steps compared with the oracle's dictionary model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text, refusals, counts, names and axis vectors compared exactly; canonical real text is the number printed with %.10g; the isometric vectors within 1e-12; both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "mixing copies the saved values of one group (edges, faces, backdrop or modeling) of the named style into the current options as one undo step and leaves the selected style and all other options unchanged"
+   },
+   {
+    "id": "c2",
+    "text": "an unknown style or a group name that is not exactly one of the four is refused with a message and nothing changes; mixing values already equal adds no undo step"
+   }
+  ],
+  "rest": "the reference application's style files and libraries, the thumbnails, the full list of settings a style holds, and how scenes and styles interact when a scene is shown",
+  "notes": "P2 census76 2026-12-31: test extra::FamCensusSeventySixStyleMix in dino8-kernel/tests/extra/fam_censusseventysix_tests.cpp, tables from tools/xo/family_harness/gen_censusseventysix.py (oracle: a Python dictionary model of named styles over the option journal); clauses c1, c2 all asserted; narrowed to the style set operation Mix over the style options, remainder in open row D8-SKETCHUP-SPLITB-0028"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0359",
+  "split_id": "D8-SKETCHUP-SPLITB-0029",
+  "test": "extra::FamCensusSeventySixStylePurge",
+  "program": "sketchup",
+  "op": "the style set operation Purge over the style options",
+  "statement": "Dino 8 provides the Styles Purge unused command (remove unused styles from the model) as removing every style that is neither the selected style nor the style of a scene, answering the number removed, with scene assignments refused for unknown styles.",
+  "corpus": "fam_censusseventysix_tests.cpp: a script of 26 style, option and scene steps compared with the oracle's dictionary model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text, refusals, counts, names and axis vectors compared exactly; canonical real text is the number printed with %.10g; the isometric vectors within 1e-12; both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "purging removes every style that is neither the selected style nor used by a scene and answers how many it removed; a second purge removes none"
+   },
+   {
+    "id": "c2",
+    "text": "a scene assignment names an existing style (found ignoring letter case) or is refused; reassigning a scene releases its old style for the next purge"
+   }
+  ],
+  "rest": "the reference application's style files and libraries, the thumbnails, the full list of settings a style holds, and how scenes and styles interact when a scene is shown",
+  "notes": "P2 census76 2026-12-31: test extra::FamCensusSeventySixStylePurge in dino8-kernel/tests/extra/fam_censusseventysix_tests.cpp, tables from tools/xo/family_harness/gen_censusseventysix.py (oracle: a Python dictionary model of named styles over the option journal); clauses c1, c2 all asserted; narrowed to the style set operation Purge over the style options, remainder in open row D8-SKETCHUP-SPLITB-0029"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0348",
+  "split_id": "D8-SKETCHUP-SPLITB-0030",
+  "test": "extra::FamCensusSeventySixStyleInModel",
+  "program": "sketchup",
+  "op": "the style set operation InModel over the style options",
+  "statement": "Dino 8 provides the Styles In Model list (show styles used in the model) as the names of the styles held by the model, in byte order, with the style assigned to each scene (its stored name) and the selected style.",
+  "corpus": "fam_censusseventysix_tests.cpp: a script of 16 style, option and scene steps compared with the oracle's dictionary model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text, refusals, counts, names and axis vectors compared exactly; canonical real text is the number printed with %.10g; the isometric vectors within 1e-12; both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the styles list holds the names in byte order, always including the selected style, with each name as it was created; Default exists in a new model"
+   },
+   {
+    "id": "c2",
+    "text": "each scene reports the style it was assigned (its stored name, whatever letter case was typed) or an empty name when unassigned"
+   }
+  ],
+  "rest": "the reference application's style files and libraries, the thumbnails, the full list of settings a style holds, and how scenes and styles interact when a scene is shown",
+  "notes": "P2 census76 2026-12-31: test extra::FamCensusSeventySixStyleInModel in dino8-kernel/tests/extra/fam_censusseventysix_tests.cpp, tables from tools/xo/family_harness/gen_censusseventysix.py (oracle: a Python dictionary model of named styles over the option journal); clauses c1, c2 all asserted; narrowed to the style set operation InModel over the style options, remainder in open row D8-SKETCHUP-SPLITB-0030"
+ }
+]

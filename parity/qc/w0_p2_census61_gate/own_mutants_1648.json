@@ -1,0 +1,51 @@
+[
+ {
+  "round": "dim_up",
+  "line": 62,
+  "original": "{\"sphere\", \"P:centre L:radius\", 3},",
+  "mutated": "{\"sphere\", \"P:centre L:radius\", 4},",
+  "status": "killed"
+ },
+ {
+  "round": "dim_down",
+  "line": 62,
+  "original": "{\"sphere\", \"P:centre L:radius\", 3},",
+  "mutated": "{\"sphere\", \"P:centre L:radius\", 2},",
+  "status": "killed"
+ },
+ {
+  "round": "kind_renamed",
+  "line": 62,
+  "original": "{\"sphere\", \"P:centre L:radius\", 3},",
+  "mutated": "{\"spherex\", \"P:centre L:radius\", 3},",
+  "status": "killed"
+ },
+ {
+  "round": "first_point_to_real",
+  "line": 62,
+  "original": "{\"sphere\", \"P:centre L:radius\", 3},",
+  "mutated": "{\"sphere\", \"R:centre L:radius\", 3},",
+  "status": "killed"
+ },
+ {
+  "round": "length_to_real",
+  "line": 62,
+  "original": "{\"sphere\", \"P:centre L:radius\", 3},",
+  "mutated": "{\"sphere\", \"P:centre R:radius\", 3},",
+  "status": "killed"
+ },
+ {
+  "round": "arg_names_changed",
+  "line": 62,
+  "original": "{\"sphere\", \"P:centre L:radius\", 3},",
+  "mutated": "{\"sphere\", \"P:centrex L:radiusx\", 3},",
+  "status": "killed"
+ },
+ {
+  "round": "first_arg_dropped",
+  "line": 62,
+  "original": "{\"sphere\", \"P:centre L:radius\", 3},",
+  "mutated": "{\"sphere\", \"L:radius\", 3},",
+  "status": "killed"
+ }
+]

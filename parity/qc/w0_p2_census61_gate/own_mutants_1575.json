@@ -1,0 +1,44 @@
+[
+ {
+  "round": "dim_up",
+  "line": 68,
+  "original": "{\"polycurve\", \"Q:points:2\", 1},",
+  "mutated": "{\"polycurve\", \"Q:points:2\", 2},",
+  "status": "killed"
+ },
+ {
+  "round": "dim_down",
+  "line": 68,
+  "original": "{\"polycurve\", \"Q:points:2\", 1},",
+  "mutated": "{\"polycurve\", \"Q:points:2\", 0},",
+  "status": "killed"
+ },
+ {
+  "round": "kind_renamed",
+  "line": 68,
+  "original": "{\"polycurve\", \"Q:points:2\", 1},",
+  "mutated": "{\"polycurvex\", \"Q:points:2\", 1},",
+  "status": "killed"
+ },
+ {
+  "round": "list_min_up",
+  "line": 68,
+  "original": "{\"polycurve\", \"Q:points:2\", 1},",
+  "mutated": "{\"polycurve\", \"Q:points:3\", 1},",
+  "status": "killed"
+ },
+ {
+  "round": "list_min_down",
+  "line": 68,
+  "original": "{\"polycurve\", \"Q:points:2\", 1},",
+  "mutated": "{\"polycurve\", \"Q:points:1\", 1},",
+  "status": "killed"
+ },
+ {
+  "round": "arg_names_changed",
+  "line": 68,
+  "original": "{\"polycurve\", \"Q:points:2\", 1},",
+  "mutated": "{\"polycurve\", \"Q:pointsx:2\", 1},",
+  "status": "killed"
+ }
+]

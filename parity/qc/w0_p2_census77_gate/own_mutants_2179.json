@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 73,
+"original": "MkSwitch(\"world.sun_extraction\", false),",
+"mutated": "MkSwitch(\"world.sun_extraction\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 73,
+"original": "MkSwitch(\"world.sun_extraction\", false),",
+"mutated": "MkSwitch(\"world.sun_extractionx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

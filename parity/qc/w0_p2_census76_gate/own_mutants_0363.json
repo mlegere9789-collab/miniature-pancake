@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 49,
+"original": "MkColour(\"faces.back_color\", \"#6E7B8B\"),",
+"mutated": "MkColour(\"faces.back_color\", \"#0E7B8B\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 49,
+"original": "MkColour(\"faces.back_color\", \"#6E7B8B\"),",
+"mutated": "MkColour(\"faces.back_colorx\", \"#6E7B8B\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 47,
+"original": "MkChoice(\"faces.style\", {\"wireframe\", \"hidden_line\", \"shaded\", \"textured\", \"monochrome\"}, \"textured\"),",
+"mutated": "MkChoice(\"faces.style\", {\"wireframez\", \"hidden_line\", \"shaded\", \"textured\", \"monochrome\"}, \"textured\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 47,
+"original": "MkChoice(\"faces.style\", {\"wireframe\", \"hidden_line\", \"shaded\", \"textured\", \"monochrome\"}, \"textured\"),",
+"mutated": "MkChoice(\"faces.style\", {\"wireframe\", \"hidden_line\", \"shaded\", \"textured\"}, \"textured\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

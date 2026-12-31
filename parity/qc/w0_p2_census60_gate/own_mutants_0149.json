@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 41,
+"original": "ms::MkSwitch(\"door.swing_arc\", true),",
+"mutated": "ms::MkSwitch(\"door.swing_arc\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 41,
+"original": "ms::MkSwitch(\"door.swing_arc\", true),",
+"mutated": "ms::MkSwitch(\"door.swing_arcx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]
