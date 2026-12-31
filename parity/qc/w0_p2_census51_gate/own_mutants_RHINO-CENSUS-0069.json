@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/canvas_settings_census51.h",
+"line": 43,
+"original": "MkColour(\"dim.text_mask_color\", \"#FFFFFF\"),",
+"mutated": "MkColour(\"dim.text_mask_color\", \"#0FFFFF\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/canvas_settings_census51.h",
+"line": 43,
+"original": "MkColour(\"dim.text_mask_color\", \"#FFFFFF\"),",
+"mutated": "MkColour(\"dim.text_mask_colorx\", \"#FFFFFF\"),",
+"status": "killed",
+"round": "key renamed"
+}
+]

@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/canvas_settings_census51.h",
+"line": 58,
+"original": "MkText(\"material.bump_map\", \"none\", 64, false),",
+"mutated": "MkText(\"material.bump_map\", \"noneX\", 64, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/canvas_settings_census51.h",
+"line": 58,
+"original": "MkText(\"material.bump_map\", \"none\", 64, false),",
+"mutated": "MkText(\"material.bump_mapx\", \"none\", 64, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/canvas_settings_census51.h",
+"line": 58,
+"original": "MkText(\"material.bump_map\", \"none\", 64, false),",
+"mutated": "MkText(\"material.bump_map\", \"none\", 65, false),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/canvas_settings_census51.h",
+"line": 58,
+"original": "MkText(\"material.bump_map\", \"none\", 64, false),",
+"mutated": "MkText(\"material.bump_map\", \"none\", 63, false),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/canvas_settings_census51.h",
+"line": 58,
+"original": "MkText(\"material.bump_map\", \"none\", 64, false),",
+"mutated": "MkText(\"material.bump_map\", \"none\", 64, true),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

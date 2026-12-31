@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/canvas_settings_census51.h",
+"line": 48,
+"original": "MkSwitch(\"snap.perpendicular_from\", false),",
+"mutated": "MkSwitch(\"snap.perpendicular_from\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/canvas_settings_census51.h",
+"line": 48,
+"original": "MkSwitch(\"snap.perpendicular_from\", false),",
+"mutated": "MkSwitch(\"snap.perpendicular_fromx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

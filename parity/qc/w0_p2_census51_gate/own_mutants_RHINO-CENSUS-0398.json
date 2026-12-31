@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/canvas_settings_census51.h",
+"line": 46,
+"original": "MkSwitch(\"snap.strack\", true),",
+"mutated": "MkSwitch(\"snap.strack\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/canvas_settings_census51.h",
+"line": 46,
+"original": "MkSwitch(\"snap.strack\", true),",
+"mutated": "MkSwitch(\"snap.strackx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

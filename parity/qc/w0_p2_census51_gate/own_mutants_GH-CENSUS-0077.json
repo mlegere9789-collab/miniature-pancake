@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/canvas_settings_census51.h",
+"line": 27,
+"original": "MkSwitch(\"canvas.preview_selected_only\", false),",
+"mutated": "MkSwitch(\"canvas.preview_selected_only\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/canvas_settings_census51.h",
+"line": 27,
+"original": "MkSwitch(\"canvas.preview_selected_only\", false),",
+"mutated": "MkSwitch(\"canvas.preview_selected_onlyx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/canvas_settings_census51.h",
+"line": 42,
+"original": "MkColour(\"dim.line_color\", \"#000000\"),",
+"mutated": "MkColour(\"dim.line_color\", \"#100000\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/canvas_settings_census51.h",
+"line": 42,
+"original": "MkColour(\"dim.line_color\", \"#000000\"),",
+"mutated": "MkColour(\"dim.line_colorx\", \"#000000\"),",
+"status": "killed",
+"round": "key renamed"
+}
+]

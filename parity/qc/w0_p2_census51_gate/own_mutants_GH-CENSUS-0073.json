@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/canvas_settings_census51.h",
+"line": 25,
+"original": "MkSwitch(\"canvas.fancy_wires\", true),",
+"mutated": "MkSwitch(\"canvas.fancy_wires\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/canvas_settings_census51.h",
+"line": 25,
+"original": "MkSwitch(\"canvas.fancy_wires\", true),",
+"mutated": "MkSwitch(\"canvas.fancy_wiresx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

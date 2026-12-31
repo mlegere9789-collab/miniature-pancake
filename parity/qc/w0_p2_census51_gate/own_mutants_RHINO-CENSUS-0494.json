@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/canvas_settings_census51.h",
+"line": 52,
+"original": "MkColour(\"material.base_color\", \"#CCCCCC\"),",
+"mutated": "MkColour(\"material.base_color\", \"#0CCCCC\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/canvas_settings_census51.h",
+"line": 52,
+"original": "MkColour(\"material.base_color\", \"#CCCCCC\"),",
+"mutated": "MkColour(\"material.base_colorx\", \"#CCCCCC\"),",
+"status": "killed",
+"round": "key renamed"
+}
+]

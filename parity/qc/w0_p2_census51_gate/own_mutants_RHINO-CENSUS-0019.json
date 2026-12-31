@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/canvas_settings_census51.h",
+"line": 32,
+"original": "MkSwitch(\"texture.mipmaps\", true),",
+"mutated": "MkSwitch(\"texture.mipmaps\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/canvas_settings_census51.h",
+"line": 32,
+"original": "MkSwitch(\"texture.mipmaps\", true),",
+"mutated": "MkSwitch(\"texture.mipmapsx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

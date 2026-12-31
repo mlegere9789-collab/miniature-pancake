@@ -17,7 +17,7 @@ import subprocess
 import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
-SPLIT0 = 10501
+SPLIT0 = 9801
 BASE_REF = "origin/claude/pdf-audit-i2bvwm"
 
 # (row suffix, key, kind, default, params)

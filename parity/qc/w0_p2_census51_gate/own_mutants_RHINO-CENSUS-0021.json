@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/canvas_settings_census51.h",
+"line": 34,
+"original": "MkSwitch(\"view.gpu_tessellation\", true),",
+"mutated": "MkSwitch(\"view.gpu_tessellation\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/canvas_settings_census51.h",
+"line": 34,
+"original": "MkSwitch(\"view.gpu_tessellation\", true),",
+"mutated": "MkSwitch(\"view.gpu_tessellationx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

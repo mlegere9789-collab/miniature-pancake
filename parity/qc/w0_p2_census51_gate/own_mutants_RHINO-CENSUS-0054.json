@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/canvas_settings_census51.h",
+"line": 41,
+"original": "MkChoice(\"dim.arrowhead\", {\"solid\", \"open\", \"rectangle\", \"long_triangle\", \"long_open\"}, \"solid\"),",
+"mutated": "MkChoice(\"dim.arrowhead\", {\"solid\", \"open\", \"rectangle\", \"long_triangle\", \"long_open\"}, \"open\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/canvas_settings_census51.h",
+"line": 41,
+"original": "MkChoice(\"dim.arrowhead\", {\"solid\", \"open\", \"rectangle\", \"long_triangle\", \"long_open\"}, \"solid\"),",
+"mutated": "MkChoice(\"dim.arrowheadx\", {\"solid\", \"open\", \"rectangle\", \"long_triangle\", \"long_open\"}, \"solid\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/canvas_settings_census51.h",
+"line": 41,
+"original": "MkChoice(\"dim.arrowhead\", {\"solid\", \"open\", \"rectangle\", \"long_triangle\", \"long_open\"}, \"solid\"),",
+"mutated": "MkChoice(\"dim.arrowhead\", {\"solidz\", \"open\", \"rectangle\", \"long_triangle\", \"long_open\"}, \"solid\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/canvas_settings_census51.h",
+"line": 41,
+"original": "MkChoice(\"dim.arrowhead\", {\"solid\", \"open\", \"rectangle\", \"long_triangle\", \"long_open\"}, \"solid\"),",
+"mutated": "MkChoice(\"dim.arrowhead\", {\"solid\", \"open\", \"rectangle\", \"long_triangle\"}, \"solid\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

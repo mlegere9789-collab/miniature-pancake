@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/canvas_settings_census51.h",
+"line": 35,
+"original": "MkSwitch(\"texture.compression\", false),",
+"mutated": "MkSwitch(\"texture.compression\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/canvas_settings_census51.h",
+"line": 35,
+"original": "MkSwitch(\"texture.compression\", false),",
+"mutated": "MkSwitch(\"texture.compressionx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

@@ -35,7 +35,7 @@ def main():
     if not os.path.exists(mini):
         open(os.path.join(scratch, "m.cpp"), "w").write('#include "test_registry.h"\nint main() { d8test::RunExtras(); return d8test::Failures() ? 1 : 0; }\n')
         assert run(base + ["-I" + wt + "/dino8-kernel/include", "-c", os.path.join(scratch, "m.cpp"), "-o", mini]).returncode == 0
-    src = open(os.path.join(wt, H)).read()
+    src = open(os.path.join(wt, H)).read().replace("ms::Mk", "Mk")
     lines = src.split("\n")
     idx = {}
     for k in key_rows:
@@ -182,7 +182,7 @@ def main():
         shutil.rmtree(ovl, ignore_errors=True)
         dst = os.path.join(ovl, os.path.relpath(hfile, "dino8-kernel/include"))
         os.makedirs(os.path.dirname(dst))
-        open(dst, "w").write("\n".join(new))
+        open(dst, "w").write("\n".join(new).replace("Mk", "ms::Mk") if hfile == H else "\n".join(new))
         exe = os.path.join(scratch, "mut.bin")
         c = run(base + ["-I" + ovl, "-I" + wt + "/dino8-kernel/include", wt + "/dino8-kernel/tests/extra/fam_censusfiftyone_tests.cpp", reg, mini, "-o", exe, "-lpthread"])
         if c.returncode != 0:
@@ -197,7 +197,7 @@ def main():
                 print("SURVIVED %s %s: %s -> %s" % (name, rid, orig, mut))
         print("round %s: %d mutants, %d killed" % (name, len(meta), sum(1 for rid in meta if ("FAILED: " + rid) in failed)))
     for rid, recs in per_row.items():
-        json.dump(recs, open(os.path.join(outdir, "own_mutants_%s.json" % rid.split("-")[-1]), "w"), indent=0)
+        json.dump(recs, open(os.path.join(outdir, "own_mutants_%s.json" % rid[3:]), "w"), indent=0)
     print("rows with records: %d, mutants %d, killed %d" % (sum(1 for v in per_row.values() if v), sum(len(v) for v in per_row.values()), sum(1 for v in per_row.values() for x in v if x["status"] == "killed")))
 
 
