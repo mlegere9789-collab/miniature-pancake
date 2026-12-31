@@ -1,12 +1,12 @@
 {
  "file": "dino8-kernel/include/dino8/kernel/command_prompt_census88.h",
- "note": "Claimed code: the whole header command_prompt_census88.h from the Result enum (line 24) to the last declared option set (line 521): result words and their reader, Trim, Lower, the whole and decimal readers, RealText, Classify, the outcome builders, GetNumber, GetString, SplitList, the angle helpers, GetPoint, GetOption, the colour readers, CanonOption, the Prompt class (Apply, Undo, Redo, Save, Load, IndexOf) and the three declared option sets with their builders; no line is excluded. One gate group over all 13 tests of the family, every mutant the tool generates (--max-per-line 100, --max 3000 above the candidate count, so nothing is sampled out). Earlier tuning runs (seeds 7771, 8123, 9007) found 67, 8 and 0 survivors; each survivor was fixed by a test or by removing redundant code (dead initial values, bounds that could not be reached, unused fields), none was labelled away.",
+ "note": "Claimed code: the whole header command_prompt_census88.h from the Result enum (line 21) to the last declared option set (line 528): result words and their reader, Trim, Lower, the whole and decimal readers, RealText, Classify, the outcome builders, GetNumber, GetString, SplitList, the angle helpers, GetPoint, GetOption, the colour readers, CanonOption, the Prompt class (Apply, Undo, Redo, Save, Load, IndexOf) and the three declared option sets with their builders; no line is excluded. One gate group over all 13 tests of the family, every mutant the tool generates (--max-per-line 100, --max 3000 above the candidate count, so nothing is sampled out). Earlier tuning runs (seeds 7771, 8123, 9007) found 67, 8 and 0 survivors; each survivor was fixed by a test or by removing redundant code (dead initial values, bounds that could not be reached, unused fields), none was labelled away.",
  "tests_run": "all 13 tests of the family",
  "groups": [
   {
    "gate": "parity/qc/w0_p2_census88_gate/prompt.json",
    "file": "dino8-kernel/include/dino8/kernel/command_prompt_census88.h",
-   "lines": "24-521",
+   "lines": "21-528",
    "what": "the whole command prompt model header",
    "excluded": "nothing",
    "rows": [
