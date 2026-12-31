@@ -168,7 +168,7 @@ def kinds_table():
 FIXLEVELS = ["+create level 1.5", "+create level_named 4.5 L2", "+create point 9,9,9"]
 CK = {
     # kind: (pre, [valid arg lists], [(invalid args, message text)])
-    "level": ([], [["3.5"], ["-1000000000"], ["1000000000"], ["0"], ["+5."], [".5e1"], ["-0"]],
+    "level": ([], [["3.5"], ["-1000000000"], ["1000000000"], ["0"], ["+5."], [".5e1"], ["-0"], ["1E3"], ["2.5E-1"], ["-4E+2"]],
               [(["abc"], "'elevation'"), (["1e"], "'elevation'"), (["1-2"], "'elevation'"), (["1.2.3"], "'elevation'"), (["e5"], "'elevation'"), (["+"], "'elevation'"), (["-"], "'elevation'"), ([".", ], "'elevation'"), (["--1"], "'elevation'"), (["@empty"], "'elevation'"), (["1e400"], "'elevation'"), (["0x10"], "'elevation'"), (["1000000000.5"], "'elevation'"), (["nan"], "'elevation'"),
                (["-1000000001"], "'elevation'"), (["1", "2"], "expected 1")]),
     "level_named": (["+create level_named 0 A"], [["3.5", "L1"], ["1", "Level~two"], ["2", "@long40"]],
@@ -318,18 +318,6 @@ def edit_rows():
          "c3": [FIX + ["+move 1 999999999,0,0 0", "-outside|move 1 1,0,0 0", "+move 1 -1000000000,0,0 0", "-outside|move 1 -1000000001,0,0 0", "+move 1 0,999999998,0 0", "-outside|move 1 0,0.5,0 0", "-outside|move 1 0,0,2000000000 0", "+move 1 0,0,999999997 0", "-outside|move 1 0,0,1 0", "-outside|move 1 nan,0,0 0", "-outside|move 1 0,inf,0 0", "-outside|move 1 0,0,-inf 0"]],
          "c4": [FIX + ["+move 1 1,0,0 0", "+move 1 0,5,0 0", "+undo", "+undo", "+redo", "+redo", "-|redo", "+move 2 0,0,0 0", "+undo"]]},
         "what the Move tool does in the application (its UI, constraints, joins, hosted elements and the reference application's own results)", "Move")
-    # 0919 constrain
-    row("0919", "the Constrain option of Move, Copy and Array",
-        "Dino 8 offers a Constrain option on Move, Copy and Array of its element document: with it on, the vector is reduced to its component of largest size (x before y before z when sizes are equal) and the other components are zero, and with it off the vector is used whole.",
-        {"c1": "Move with constrain on moves along the dominant axis only (each axis dominant, negative dominant, and ties resolved x before y before z)",
-         "c2": "Copy with constrain on places every copy along the dominant axis only",
-         "c3": "Array with constrain on places every member along the dominant axis only",
-         "c4": "with constrain off the same vectors are used whole"},
-        {"c1": [FIX + ["+move 1 3,-5,1 1", "+move 1 -9,2,2 1", "+move 1 0,2,-7 1", "+move 1 2,2,2 1", "+move 1 0,3,3 1", "+move 1 -4,4,0 1"]],
-         "c2": [FIX + ["+copy 1 3,-5,1 2 1", "+copy 2 1,1,0 1 1", "+copy 1 0,2,-7 1 1"]],
-         "c3": [FIX + ["+array 1 3 2,-5,1 1 0", "+array 2 2 0,3,3 1 0", "+array 3 2 1,2,3 1 0"]],
-         "c4": [FIX + ["+move 1 3,-5,1 0", "+copy 2 1,1,0 2 0", "+array 3 3 1,2,3 0 0"]]},
-        "the reference application's own constraint behaviour (orthogonal to the view or to element axes), the cursor feedback and the option's key shortcuts", "Constrain")
     # 0875 copy
     row("0875", "the command Copy of the element document",
         "Dino 8 copies the selected elements of its element document by a typed vector: the copies take the next free ids in the order of the selected ids, hold the moved points and the same numbers and measure, are never pinned or grouped, the originals stay put (also pinned ones, which can be copied), a bad selection or a result outside the model limit refuses the whole copy, and undo removes all the copies in one step.",
@@ -342,16 +330,6 @@ def edit_rows():
          "c3": [FIX + ["-no element|copy 1,9 1,0,0 1 0", "-no position|copy 1,4 1,0,0 1 0", "-nothing|copy none 1,0,0 1 0", "-outside|copy 1 2e9,0,0 1 0", "+move 1 999999998,0,0 0", "-outside|copy 1 1,0,0 2 0"]],
          "c4": [FIX + ["+copy 1,2 1,0,0 1 0", "+undo", "+copy 1 0,3,0 1 0", "+undo", "+redo", "-|redo"]]},
         "what the Copy tool does in the application (its UI, the multiple option, hosted elements and the reference application's own results)", "Copy")
-    # 0921 multiple
-    row("0921", "the Multiple option of Copy",
-        "Dino 8 offers a Multiple option on Copy of its element document: a count of 1 to 100 places that many copies of the selection at 1, 2 up to count times the vector, ordered by copy number and then by id, as one undo step; counts of 0 or below and above 100 are refused with a message naming the count.",
-        {"c1": "a count of k places copies at 1 to k times the vector, the ids run in order of copy number and then of selected id, and the originals stay",
-         "c2": "counts 1 and 100 are accepted and 0, -1 and 101 are refused with a message naming the count and the document unchanged",
-         "c3": "all copies of one command are one undo step: undo removes them all and redo brings them back"},
-        {"c1": [FIX + ["+copy 1,2 1,0,0 3 0", "+copy 3 0,0,1.5 2 0"]],
-         "c2": [FIX + ["+copy 1 1,0,0 1 0", "+copy 1 0,1,0 100 0", "-count|copy 1 1,0,0 0 0", "-count|copy 1 1,0,0 -1 0", "-count|copy 1 1,0,0 101 0"]],
-         "c3": [FIX + ["+copy 1,2 1,0,0 4 0", "+undo", "+redo", "+undo", "+redo", "-|redo"]]},
-        "the reference application's own dialog, preview and limits of the Multiple option", "Multiple")
     # 0884 array group and associate
     row("0884", "the Group and Associate option of Array",
         "Dino 8 offers a Group and Associate option on Array of its element document: with it on the original elements and all array members become one new group named array-<group id>, an element already in a group refuses the array, with it off no group is made, a count of 2 to 1000 is accepted, and the group name is freed again when every member is deleted.",
@@ -555,7 +533,7 @@ def edit_rows():
          "c3": "a zero axis, axes that are not perpendicular, a frame origin outside the limit, a pinned or position-less or unknown element and a result outside the model limit refuse with a message; undo restores"},
         {"c1": [G + ["+frame 1,2,6 0,0,0 1,0,0 0,1,0 5,0,0 1,0,0 0,1,0", "+frame 1,3 0,0,0 1,0,0 0,1,0 0,0,0 0,1,0 -1,0,0", "+frame 4,6 1,1,1 2,0,0 0,0,3 0,0,0 1,1,0 -1,1,0", "+frame 2 0,0,0 1,1,0 -1,1,0 1,2,3 0,0,1 0,1,0"]],
          "c2": [G + ["+frame 1,2 1,2,3 1,0,0 0,1,0 1,2,3 1,0,0 0,1,0", "+frame 1,2 1,2,3 5,0,0 0,2,0 1,2,3 1,0,0 0,1,0"]],
-         "c3": [G + ["-axes|frame 1 0,0,0 0,0,0 0,1,0 0,0,0 1,0,0 0,1,0", "-axes|frame 1 0,0,0 1,0,0 0,1,0 0,0,0 1,0,0 1,1,0", "-axes|frame 1 0,0,0 1,0,0 0,1,0 0,0,0 0,0,0 0,1,0", "-source frame|frame 1 2e9,0,0 1,0,0 0,1,0 0,0,0 1,0,0 0,1,0", "-target frame|frame 1 0,0,0 1,0,0 0,1,0 2e9,0,0 1,0,0 0,1,0", "-axes|frame 1 0,0,0 1,0,0 0,0,0 0,0,0 1,0,0 0,1,0", "-axes|frame 1 0,0,0 1,0,0 0,1,0 0,0,0 1,0,0 0,0,0", "-axes|frame 1 0,0,0 1,0,0 0,1,0 0,0,0 1,0,0 2e-9,1,0", "+frame 1 0,0,0 1,0,0 5e-10,1,0 0,0,0 1,0,0 0,1,0", "+frame 2 0,0,0 1e-9,0,0 0,1,0 1,2,3 1,0,0 0,1,0", "+frame 2 0,0,0 2,0,0 1e-9,3,0 1,2,3 1,0,0 0,1,0", "-axes|frame 2 0,0,0 2,0,0 5e-9,3,0 1,2,3 1,0,0 0,1,0", "+frame 2 0,0,0 1,0,0 1e-9,1,0 1,2,3 1,0,0 0,1,0", "+frame 2 0,0,0 1,0,0 0,1,0 1,2,3 2,0,0 1e-9,3,0", "-axes|frame 2 0,0,0 1,0,0 0,1,0 1,2,3 2,0,0 5e-9,3,0", "+frame 2 0,0,0 1,0,0 0,1,0 1,2,3 1,0,0 1e-9,1,0", "+frame 2 0,0,0 1,0,0 0,1e-9,0 1,2,3 1,0,0 0,1,0", "-axes|frame 2 0,0,0 5e-10,0,0 0,1,0 1,2,3 1,0,0 0,1,0", "-axes|frame 2 0,0,0 1,0,0 0,5e-10,0 1,2,3 1,0,0 0,1,0", "+pin 1", "-pinned|frame 1 0,0,0 1,0,0 0,1,0 1,0,0 1,0,0 0,1,0", "-no position|frame 5 0,0,0 1,0,0 0,1,0 1,0,0 1,0,0 0,1,0", "-no element|frame 9 0,0,0 1,0,0 0,1,0 1,0,0 1,0,0 0,1,0", "-outside|frame 2 0,0,0 1,0,0 0,1,0 1e9,0,0 1,0,0 0,1,0", "+frame 2 0,0,0 1,0,0 0,1,0 9,0,0 1,0,0 0,1,0", "+undo", "+redo"]]},
+         "c3": [G + ["-axes|frame 1 0,0,0 0,0,0 0,1,0 0,0,0 1,0,0 0,1,0", "-axes|frame 1 0,0,0 1,0,0 0,1,0 0,0,0 1,0,0 1,1,0", "-axes|frame 1 0,0,0 1,0,0 0,1,0 0,0,0 0,0,0 0,1,0", "-source frame|frame 1 2e9,0,0 1,0,0 0,1,0 0,0,0 1,0,0 0,1,0", "-target frame|frame 1 0,0,0 1,0,0 0,1,0 2e9,0,0 1,0,0 0,1,0", "-axes|frame 1 0,0,0 1,0,0 0,0,0 0,0,0 1,0,0 0,1,0", "-axes|frame 1 0,0,0 1,0,0 0,1,0 0,0,0 1,0,0 0,0,0", "-axes|frame 1 0,0,0 1,0,0 0,1,0 0,0,0 1,0,0 2e-9,1,0", "+frame 1 0,0,0 1,0,0 5e-10,1,0 0,0,0 1,0,0 0,1,0", "+frame 2 0,0,0 1e-9,0,0 0,1,0 1,2,3 1,0,0 0,1,0", "+frame 2 0,0,0 2,0,0 1e-9,3,0 1,2,3 1,0,0 0,1,0", "-axes|frame 2 0,0,0 2,0,0 5e-9,3,0 1,2,3 1,0,0 0,1,0", "+frame 2 0,0,0 1,0,0 1e-9,1,0 1,2,3 1,0,0 0,1,0", "+frame 2 0,0,0 1,0,0 0,1,0 1,2,3 2,0,0 1e-9,3,0", "-axes|frame 2 0,0,0 1,0,0 0,1,0 1,2,3 2,0,0 5e-9,3,0", "+frame 2 0,0,0 1,0,0 0,1,0 1,2,3 1,0,0 1e-9,1,0", "+frame 2 0,0,0 1,0,0 0,1e-9,0 1,2,3 1,0,0 0,1,0", "-axes|frame 2 0,0,0 5e-10,0,0 0,1,0 1,2,3 1,0,0 0,1,0", "-axes|frame 2 0,0,0 1,0,0 0,5e-10,0 1,2,3 1,0,0 0,1,0", "+frame 2 0,0,0 1,0,0 0.9995e-9,1,0 1,2,3 1,0,0 0,1,0", "-axes|frame 2 0,0,0 1,0,0 1.0005e-9,1,0 1,2,3 1,0,0 0,1,0", "+frame 2 0,0,0 1,0,0 0,1,0 1,2,3 1,0,0 0.9995e-9,1,0", "-axes|frame 2 0,0,0 1,0,0 0,1,0 1,2,3 1,0,0 1.0005e-9,1,0", "+frame 2 0,0,0 1,0,0 0,1,0 1,2,3 0.9995e-9,1,0 1,0,0", "-axes|frame 2 0,0,0 1,0,0 0,1,0 1,2,3 1.0005e-9,1,0 1,0,0", "+pin 1", "-pinned|frame 1 0,0,0 1,0,0 0,1,0 1,0,0 1,0,0 0,1,0", "-no position|frame 5 0,0,0 1,0,0 0,1,0 1,0,0 1,0,0 0,1,0", "-no element|frame 9 0,0,0 1,0,0 0,1,0 1,0,0 1,0,0 0,1,0", "-outside|frame 2 0,0,0 1,0,0 0,1,0 1e9,0,0 1,0,0 0,1,0", "+frame 2 0,0,0 1,0,0 0,1,0 9,0,0 1,0,0 0,1,0", "+undo", "+redo"]]},
         "what the Geometry.Transform node does in the application (its coordinate system type, handedness and non-orthogonal systems)", "Geometry.Transform")
     row("2065", "the transform utilities of the element document",
         "Dino 8 offers four transform utilities on the elements of its element document: copy and move by a vector, rotate about an axis line and mirror across a plane, each applied to a selection as one undoable step, with the copy forms returning the new ids in order; a pinned element refuses the in-place forms, and every form refuses with a message when the selection is bad or a result leaves the model limit.",

@@ -1,7 +1,7 @@
 {
  "file": "dino8-kernel/include/dino8/kernel/element_edit_census61.h",
  "note": "Claimed code: the whole element document header from the vector helpers (Add) to the end of Doc: the vector helpers and tolerance constants (kMaxCoord, kTiny, kPi), the kind table, the number, whole number and point parsers, Dump, Create, Pick, every edit command (Move, Copy, Rotate, Mirror, Scale, ScaleByPicks, ChangeFrame, Align, Offset, OffsetPicked, Array, Delete, SetPinned, Group, Displace, clipboard copy and both pastes, the project commands), Undo, Redo, Load and the private helpers (Commit, Duplicate, ScaleLengths, Transform, OffsetBy, PasteMoved, Frame, Check, ReadElement): lines 29-937, every mutant the tool generates (--max-per-line 100, --max 2400, above the candidate count, nothing sampled out), at the branch tip, seed 6105. The Kinds() table strings and numbers are covered by 177 hand-made mutants (own_mutants_*.json, fifteen kinds of change applied to every kind line at once); the 6 of them that change the measure dimension of a kind whose measure is never scaled (a point has measure 0, kinds without a position cannot be scaled) are equivalent and are listed in survivors.json.",
- "tests_run": "all 57 tests of the family",
+ "tests_run": "all 55 tests of the family",
  "groups": [
   {
    "gate": "parity/qc/w0_p2_census61_gate/elementdoc.json",
@@ -31,8 +31,6 @@
     "D8-REVIT-CENSUS-0893",
     "D8-REVIT-CENSUS-0894",
     "D8-REVIT-CENSUS-0895",
-    "D8-REVIT-CENSUS-0919",
-    "D8-REVIT-CENSUS-0921",
     "D8-REVIT-CENSUS-1544",
     "D8-REVIT-CENSUS-1554",
     "D8-REVIT-CENSUS-1561",

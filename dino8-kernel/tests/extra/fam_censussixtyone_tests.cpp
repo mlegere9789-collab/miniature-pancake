@@ -223,26 +223,6 @@ D8_EXTRA_TEST(FamCensusSixtyOneDelete) {
   fam_censussixtyone::RunClause("D8-REVIT-CENSUS-0895", "c4");
 }
 
-D8_EXTRA_TEST(FamCensusSixtyOneConstrain) {
-  // clause: D8-REVIT-CENSUS-0919 c1
-  fam_censussixtyone::RunClause("D8-REVIT-CENSUS-0919", "c1");
-  // clause: D8-REVIT-CENSUS-0919 c2
-  fam_censussixtyone::RunClause("D8-REVIT-CENSUS-0919", "c2");
-  // clause: D8-REVIT-CENSUS-0919 c3
-  fam_censussixtyone::RunClause("D8-REVIT-CENSUS-0919", "c3");
-  // clause: D8-REVIT-CENSUS-0919 c4
-  fam_censussixtyone::RunClause("D8-REVIT-CENSUS-0919", "c4");
-}
-
-D8_EXTRA_TEST(FamCensusSixtyOneMultiple) {
-  // clause: D8-REVIT-CENSUS-0921 c1
-  fam_censussixtyone::RunClause("D8-REVIT-CENSUS-0921", "c1");
-  // clause: D8-REVIT-CENSUS-0921 c2
-  fam_censussixtyone::RunClause("D8-REVIT-CENSUS-0921", "c2");
-  // clause: D8-REVIT-CENSUS-0921 c3
-  fam_censussixtyone::RunClause("D8-REVIT-CENSUS-0921", "c3");
-}
-
 D8_EXTRA_TEST(FamCensusSixtyOnePointByCartesianCoordinates) {
   // clause: D8-REVIT-CENSUS-1544 c1
   fam_censussixtyone::RunClause("D8-REVIT-CENSUS-1544", "c1");

@@ -87,7 +87,7 @@
   "file": "element_edit_census61.h",
   "line": 843,
   "kind": "equivalent",
-  "reason": "circle_three: the mutant takes the cross product of (b - a) and (c - b) instead of (b - a) and (c - a); since c - a = (c - b) + (b - a) and u x u = 0 the two cross products are equal in exact arithmetic, and the tests at the 1e-9 threshold (cross length 1e-9 refused, 2e-9 accepted, coordinates of size 1 to 5) sit well away from floating point rounding differences of the order 1e-16, so the verdicts are the same"
+  "reason": "circle_three: the mutant takes the cross product of (b - a) and (c - b) instead of (b - a) and (c - a); since c - a = (c - b) + (b - a) and u x u = 0 the two cross products are equal in exact arithmetic but are NOT bit-identical in floating point (they differ by rounding of the order 1e-16 relative); this label rests on the tests being away from the boundary, not on identity: the tests at the 1e-9 threshold (cross length 1e-9 refused, 2e-9 accepted, coordinates of size 1 to 5) sit well away from floating point rounding differences of the order 1e-16, so the verdicts are the same"
  },
  {
   "file": "element_edit_census61.h",
