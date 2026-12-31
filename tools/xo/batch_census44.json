@@ -143,156 +143,156 @@
    },
    "Model::CycleInt": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "342-354"
+    "lines": "342-356"
    },
    "Model::CycleEnum": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "356-368"
+    "lines": "358-370"
    },
    "Model::ScaleInt": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "370-381"
+    "lines": "372-388"
    },
    "Model::ScaleFloat": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "383-392"
+    "lines": "390-399"
    },
    "Model::ResetToDefault": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "394-401"
+    "lines": "401-408"
    },
    "Model::Unset": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "403-411"
+    "lines": "410-418"
    },
    "Model::OperatorDefaults": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "413-425"
+    "lines": "420-432"
    },
    "Model::Describe": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "427-432"
+    "lines": "434-439"
    },
    "Model::IsSet": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "434-438"
+    "lines": "441-445"
    },
    "Model::DefineKeymap": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "443-451"
+    "lines": "450-458"
    },
    "Model::DefineFactoryItem": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "453-468"
+    "lines": "460-475"
    },
    "Model::KeyitemAdd": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "470-483"
+    "lines": "477-490"
    },
    "Model::KeyitemRemove": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "485-496"
+    "lines": "492-503"
    },
    "Model::KeyitemEdit": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "498-509"
+    "lines": "505-516"
    },
    "Model::KeyitemRestore": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "511-521"
+    "lines": "518-528"
    },
    "Model::KeymapRestore": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "523-534"
+    "lines": "530-541"
    },
    "Model::Conflicts": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "536-550"
+    "lines": "543-557"
    },
    "Model::ListKeymap": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "552-562"
+    "lines": "559-569"
    },
    "Model::ExportKeymaps": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "564-572"
+    "lines": "571-579"
    },
    "Model::ImportKeymaps": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "574-625"
+    "lines": "581-632"
    },
    "Model::DefineWorkspace": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "630-639"
+    "lines": "637-646"
    },
    "Model::WorkspaceDuplicate": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "641-662"
+    "lines": "648-669"
    },
    "Model::WorkspaceDelete": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "664-673"
+    "lines": "671-680"
    },
    "Model::WorkspaceToFront": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "675-683"
+    "lines": "682-690"
    },
    "Model::WorkspaceToBack": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "685-693"
+    "lines": "692-700"
    },
    "Model::WorkspaceCycle": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "695-700"
+    "lines": "702-707"
    },
    "Model::ScreenSet": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "702-708"
+    "lines": "709-715"
    },
    "Model::ScenePinToggle": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "710-716"
+    "lines": "717-723"
    },
    "Model::StatusTextSet": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "718-723"
+    "lines": "725-730"
    },
    "Model::ListWorkspaces": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "725-734"
+    "lines": "732-741"
    },
    "Model::DefineContexts": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "739-752"
+    "lines": "746-759"
    },
    "Model::TogglePin": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "754-759"
+    "lines": "761-766"
    },
    "Model::SpaceContextCycle": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "761-767"
+    "lines": "768-774"
    },
    "Model::ContextChange": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "769-776"
+    "lines": "776-783"
    },
    "Model::StartFilter": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "778-784"
+    "lines": "785-791"
    },
    "Model::ClearFilter": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "786-791"
+    "lines": "793-798"
    },
    "Model::DescribeEditor": {
     "file": "dino8-kernel/src/uisettings_sq44.cpp",
-    "lines": "793-796"
+    "lines": "800-803"
    }
   },
   "test_file": "dino8-kernel/tests/extra/fam_uisettingsmodel_tests.cpp",
   "gate": "parity/qc/w0_p2_census44_gate/uisettings_part1.json",
-  "gate_range": "13-796"
+  "gate_range": "13-803"
  },
  "rows": [
   {
