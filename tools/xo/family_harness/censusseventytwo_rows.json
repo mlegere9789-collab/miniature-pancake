@@ -6,7 +6,7 @@
   "program": "archicad",
   "op": "the move of the active story to the next story up in the kernel StoryTable (GoNext, Select, Set)",
   "statement": "Dino 8 models the Go to Next Story command as the move of the active story to the next story up in the kernel StoryTable (GoNext, Select, Set): from the lowest story the active story moves up one story at a time through the stories in ascending elevation order; at the top story or with a single story the move is refused with a message and the active story, the table and both undo lists stay as they were; a move is not an undoable change: it leaves the undo and redo depths alone, and undo and redo of a table change restore the active story of that moment; choosing a story by name (letter case and blanks ignored, unknown name refused) sets where the move starts; replacing the table keeps the active story on the same name (letter case ignored) and moves it to the lowest story when the name is gone.",
-  "corpus": "fam_censusseventytwo_tests.cpp: 7 cases of the story family offered to the kernel and compared with the oracle's table",
+  "corpus": "fam_censusseventytwo_tests.cpp: 8 cases of the story family offered to the kernel and compared with the oracle's table",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
@@ -43,7 +43,7 @@
   "program": "archicad",
   "op": "the move of the active story to the next story down in the kernel StoryTable (GoPrev, Select, Set)",
   "statement": "Dino 8 models the Go to Previous Story command as the move of the active story to the next story down in the kernel StoryTable (GoPrev, Select, Set): from the lowest story the active story moves down one story at a time through the stories in ascending elevation order; at the lowest story or with a single story the move is refused with a message and the active story, the table and both undo lists stay as they were; a move is not an undoable change: it leaves the undo and redo depths alone, and undo and redo of a table change restore the active story of that moment; choosing a story by name (letter case and blanks ignored, unknown name refused) sets where the move starts; replacing the table keeps the active story on the same name (letter case ignored) and moves it to the lowest story when the name is gone.",
-  "corpus": "fam_censusseventytwo_tests.cpp: 7 cases of the story family offered to the kernel and compared with the oracle's table",
+  "corpus": "fam_censusseventytwo_tests.cpp: 8 cases of the story family offered to the kernel and compared with the oracle's table",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
@@ -117,7 +117,7 @@
   "program": "archicad",
   "op": "the replacement of the whole story table, checked first (kernel StoryTable Set)",
   "statement": "Dino 8 models the API.SetStories call as the replacement of the whole story table, checked first (kernel StoryTable Set): an accepted set is stored sorted by ascending elevation with names trimmed, minus zero stored as 0, and 200 stories accepted; every refused set (empty, name empty, blank, with | = ; , or a control character, 64 bytes, used twice in any letter case, two stories at one elevation, elevation not finite or beyond 100000, more than 200 stories) is refused with a message and the table, the active story and the undo lists stay; both sides of every bound are pinned: a 63 byte name, elevation exactly 100000 and exactly -100000 are accepted; a change is undone and redone, a set equal to the table adds no entry, a change of letter case alone is a change, and a new set after an undo discards the redo list; a table saved and loaded back keeps its stories and active story.",
-  "corpus": "fam_censusseventytwo_tests.cpp: 35 cases of the story family offered to the kernel and compared with the oracle's table",
+  "corpus": "fam_censusseventytwo_tests.cpp: 37 cases of the story family offered to the kernel and compared with the oracle's table",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
@@ -980,64 +980,6 @@
   "notes": "P2 census72 2026-12-31: test extra::FamCensusSeventyTwoAttributeCreate in dino8-kernel/tests/extra/fam_censusseventytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusseventytwo.py (oracle: independent Python models in gen_censusseventytwo_models.py, exchange formats from python csv, html and xml.sax.saxutils); clauses c1, c2, c3 all asserted; narrowed to the creation of an attribute record of any of the nine kinds, returning its one-based index (kernel AttributeStore Create), remainder in open row D8-ARCHICAD-SPLITB-3278"
  },
  {
-  "id": "D8-ARCHICAD-CENSUS-0232",
-  "split_id": "D8-ARCHICAD-SPLITB-3279",
-  "test": "extra::FamCensusSeventyTwoSingleChoiceProperty",
-  "program": "archicad",
-  "op": "a property with an option list from which exactly one option is picked per element (kernel PropertyStore Define, SetValue, GetValue)",
-  "statement": "Dino 8 models the Single Choice Property type as a property with an option list from which exactly one option is picked per element (kernel PropertyStore Define, SetValue, GetValue): a pick is accepted in any letter case with blanks around it and stored with the option's own spelling, and each element keeps its own value; an empty pick, an option that is not in the list (a prefix, a longer word, two options joined by a comma), an element name that is not clean or an unknown property is refused with a message and the stored value stays; several single properties on one element are independent, and a value of another property is not accepted.",
-  "corpus": "fam_censusseventytwo_tests.cpp: 3 cases of the prop family offered to the kernel and compared with the oracle's table",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "a pick is accepted in any letter case with blanks around it and stored with the option's own spelling, and each element keeps its own value"
-   },
-   {
-    "id": "c2",
-    "text": "an empty pick, an option that is not in the list (a prefix, a longer word, two options joined by a comma), an element name that is not clean or an unknown property is refused with a message and the stored value stays"
-   },
-   {
-    "id": "c3",
-    "text": "several single properties on one element are independent, and a value of another property is not accepted"
-   }
-  ],
-  "rest": "the reference application's own definition, panel, values and file format for this feature",
-  "notes": "P2 census72 2026-12-31: test extra::FamCensusSeventyTwoSingleChoiceProperty in dino8-kernel/tests/extra/fam_censusseventytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusseventytwo.py (oracle: independent Python models in gen_censusseventytwo_models.py, exchange formats from python csv, html and xml.sax.saxutils); clauses c1, c2, c3 all asserted; narrowed to a property with an option list from which exactly one option is picked per element (kernel PropertyStore Define, SetValue, GetValue), remainder in open row D8-ARCHICAD-SPLITB-3279"
- },
- {
-  "id": "D8-ARCHICAD-CENSUS-0233",
-  "split_id": "D8-ARCHICAD-SPLITB-3280",
-  "test": "extra::FamCensusSeventyTwoMultipleChoiceProperty",
-  "program": "archicad",
-  "op": "a property with an option list from which any set of options is picked per element, stored in the order of the list (kernel PropertyStore SetValue)",
-  "statement": "Dino 8 models the Multiple Choice Property type as a property with an option list from which any set of options is picked per element, stored in the order of the list (kernel PropertyStore SetValue): picks separated by commas (blanks and letter case ignored) are stored in the order of the option list, an empty pick clears the value; an option twice (in any letter case), an unknown option, an empty item between or after commas or text that is not an option list is refused with a message and the value stays; a single-choice and a multiple-choice property on one element keep separate values and the single one refuses a list.",
-  "corpus": "fam_censusseventytwo_tests.cpp: 3 cases of the prop family offered to the kernel and compared with the oracle's table",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "picks separated by commas (blanks and letter case ignored) are stored in the order of the option list, an empty pick clears the value"
-   },
-   {
-    "id": "c2",
-    "text": "an option twice (in any letter case), an unknown option, an empty item between or after commas or text that is not an option list is refused with a message and the value stays"
-   },
-   {
-    "id": "c3",
-    "text": "a single-choice and a multiple-choice property on one element keep separate values and the single one refuses a list"
-   }
-  ],
-  "rest": "the reference application's own definition, panel, values and file format for this feature",
-  "notes": "P2 census72 2026-12-31: test extra::FamCensusSeventyTwoMultipleChoiceProperty in dino8-kernel/tests/extra/fam_censusseventytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusseventytwo.py (oracle: independent Python models in gen_censusseventytwo_models.py, exchange formats from python csv, html and xml.sax.saxutils); clauses c1, c2, c3 all asserted; narrowed to a property with an option list from which any set of options is picked per element, stored in the order of the list (kernel PropertyStore SetValue), remainder in open row D8-ARCHICAD-SPLITB-3280"
- },
- {
   "id": "D8-ARCHICAD-CENSUS-0581",
   "split_id": "D8-ARCHICAD-SPLITB-3281",
   "test": "extra::FamCensusSeventyTwoGetPropertyDefinition",
@@ -1072,8 +1014,8 @@
   "test": "extra::FamCensusSeventyTwoGetPropertyValue",
   "program": "archicad",
   "op": "the value of a property on an element, empty until set (kernel PropertyStore GetValue)",
-  "statement": "Dino 8 models ACAPI_Property_GetPropertyValue as the value of a property on an element, empty until set (kernel PropertyStore GetValue): a property never set on an element reads as empty text, a set value reads back in the option's spelling, and the element name is matched with blanks removed and in letter case; an empty, blank or unclean element name, one of 64 bytes, and an unknown property are refused with a message, while 63 bytes are accepted.",
-  "corpus": "fam_censusseventytwo_tests.cpp: 2 cases of the prop family offered to the kernel and compared with the oracle's table",
+  "statement": "Dino 8 models ACAPI_Property_GetPropertyValue as the value of a property on an element, empty until set (kernel PropertyStore GetValue): a property never set on an element reads as empty text, a set value reads back in the option's spelling, and the element name is matched with blanks removed and in letter case; an empty, blank or unclean element name, one of 64 bytes, and an unknown property are refused with a message, while 63 bytes are accepted; a pick of a single-choice property is accepted in any letter case with blanks around it and stored in the option's spelling, a pick of a multiple-choice property is a comma separated list stored in the option order, and an empty pick, an unknown option, a repeated option or an empty list item is refused with a message and the stored value stays.",
+  "corpus": "fam_censusseventytwo_tests.cpp: 8 cases of the prop family offered to the kernel and compared with the oracle's table",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
@@ -1086,10 +1028,14 @@
    {
     "id": "c2",
     "text": "an empty, blank or unclean element name, one of 64 bytes, and an unknown property are refused with a message, while 63 bytes are accepted"
+   },
+   {
+    "id": "c3",
+    "text": "a pick of a single-choice property is accepted in any letter case with blanks around it and stored in the option's spelling, a pick of a multiple-choice property is a comma separated list stored in the option order, and an empty pick, an unknown option, a repeated option or an empty list item is refused with a message and the stored value stays"
    }
   ],
   "rest": "the reference application's own definition, panel, values and file format for this feature",
-  "notes": "P2 census72 2026-12-31: test extra::FamCensusSeventyTwoGetPropertyValue in dino8-kernel/tests/extra/fam_censusseventytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusseventytwo.py (oracle: independent Python models in gen_censusseventytwo_models.py, exchange formats from python csv, html and xml.sax.saxutils); clauses c1, c2 all asserted; narrowed to the value of a property on an element, empty until set (kernel PropertyStore GetValue), remainder in open row D8-ARCHICAD-SPLITB-3282"
+  "notes": "P2 census72 2026-12-31: test extra::FamCensusSeventyTwoGetPropertyValue in dino8-kernel/tests/extra/fam_censusseventytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusseventytwo.py (oracle: independent Python models in gen_censusseventytwo_models.py, exchange formats from python csv, html and xml.sax.saxutils); clauses c1, c2, c3 all asserted; narrowed to the value of a property on an element, empty until set (kernel PropertyStore GetValue), remainder in open row D8-ARCHICAD-SPLITB-3282"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0692",
@@ -1098,7 +1044,7 @@
   "program": "archicad",
   "op": "the walls schedule: length, height, thickness, gross face area, area of openings, net area and volume per wall, with totals (kernel WallSchedule)",
   "statement": "Dino 8 models the Wall Schedule as the walls schedule: length, height, thickness, gross face area, area of openings, net area and volume per wall, with totals (kernel WallSchedule): the schedule lists walls in ascending id order with gross area length times height, net area gross minus openings, volume net times thickness, and one total row; an element that breaks a rule (see the refusal cases: empty or unclean id, an id used twice in any letter case, a size of 0 or below or beyond 1000000 or not a number) is refused with a message and no table results; both sides of every limit are pinned: values exactly at the limit are accepted and values just beyond it refused; an empty element list gives the header and a total row of zeros.",
-  "corpus": "fam_censusseventytwo_tests.cpp: 19 cases of the sched family offered to the kernel and compared with the oracle's table",
+  "corpus": "fam_censusseventytwo_tests.cpp: 20 cases of the sched family offered to the kernel and compared with the oracle's table",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
@@ -1131,7 +1077,7 @@
   "program": "archicad",
   "op": "the openings schedule: area and totals by door and window (kernel OpeningSchedule)",
   "statement": "Dino 8 models the Door and Window Schedule as the openings schedule: area and totals by door and window (kernel OpeningSchedule): the schedule lists openings in ascending id order with type in lower case, count and area (count times width times height), and one total row for doors and one for windows with the sums of count and area; an element that breaks a rule (unknown type, a count outside 1 to 999, a size of 0 or below or beyond 1000000 or not a number, an empty or unclean id, an id used twice) is refused with a message; counts 1 and 999 are accepted and 0, 1000 and negative counts are refused; an empty list gives the header and two total rows of zeros.",
-  "corpus": "fam_censusseventytwo_tests.cpp: 15 cases of the sched family offered to the kernel and compared with the oracle's table",
+  "corpus": "fam_censusseventytwo_tests.cpp: 16 cases of the sched family offered to the kernel and compared with the oracle's table",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
@@ -1164,7 +1110,7 @@
   "program": "archicad",
   "op": "the zones schedule: area and perimeter of each simple polygon and volume area times height, with totals (kernel PolygonSchedule, PolygonMeasures)",
   "statement": "Dino 8 models the Zone Schedule as the zones schedule: area and perimeter of each simple polygon and volume area times height, with totals (kernel PolygonSchedule, PolygonMeasures): the schedule lists zones given as polygons in ascending id order with area from the cross products of the vertices (either orientation), perimeter the sum of the edges and volume area times height, and one total row; an element that breaks a rule (see the refusal cases: empty or unclean id, an id used twice in any letter case, a size of 0 or below or beyond 1000000 or not a number) is refused with a message and no table results; both sides of every limit are pinned: values exactly at the limit are accepted and values just beyond it refused; an empty element list gives the header and a total row of zeros.",
-  "corpus": "fam_censusseventytwo_tests.cpp: 19 cases of the sched family offered to the kernel and compared with the oracle's table",
+  "corpus": "fam_censusseventytwo_tests.cpp: 20 cases of the sched family offered to the kernel and compared with the oracle's table",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
@@ -1197,7 +1143,7 @@
   "program": "archicad",
   "op": "the slabs schedule: area and perimeter of each simple polygon and volume area times thickness, with totals (kernel PolygonSchedule)",
   "statement": "Dino 8 models the Slab Schedule as the slabs schedule: area and perimeter of each simple polygon and volume area times thickness, with totals (kernel PolygonSchedule): the schedule lists slabs given as polygons in ascending id order with area, perimeter and volume area times thickness, and one total row; an element that breaks a rule (see the refusal cases: empty or unclean id, an id used twice in any letter case, a size of 0 or below or beyond 1000000 or not a number) is refused with a message and no table results; both sides of every limit are pinned: values exactly at the limit are accepted and values just beyond it refused; an empty element list gives the header and a total row of zeros.",
-  "corpus": "fam_censusseventytwo_tests.cpp: 10 cases of the sched family offered to the kernel and compared with the oracle's table",
+  "corpus": "fam_censusseventytwo_tests.cpp: 11 cases of the sched family offered to the kernel and compared with the oracle's table",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
@@ -1230,7 +1176,7 @@
   "program": "archicad",
   "op": "the columns schedule: section area of rectangular and round columns and volume section times height, with a total (kernel ColumnSchedule)",
   "statement": "Dino 8 models the Column Schedule as the columns schedule: section area of rectangular and round columns and volume section times height, with a total (kernel ColumnSchedule): the schedule lists columns in ascending id order with section area width times depth, or pi times diameter squared over 4 for round, and volume section times height, and one total row; an element that breaks a rule (see the refusal cases: empty or unclean id, an id used twice in any letter case, a size of 0 or below or beyond 1000000 or not a number) is refused with a message and no table results; both sides of every limit are pinned: values exactly at the limit are accepted and values just beyond it refused; an empty element list gives the header and a total row of zeros.",
-  "corpus": "fam_censusseventytwo_tests.cpp: 14 cases of the sched family offered to the kernel and compared with the oracle's table",
+  "corpus": "fam_censusseventytwo_tests.cpp: 15 cases of the sched family offered to the kernel and compared with the oracle's table",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
@@ -1263,7 +1209,7 @@
   "program": "archicad",
   "op": "the beams schedule: length between the end points, section and volume length times width times depth, with totals (kernel BeamSchedule)",
   "statement": "Dino 8 models the Beam Schedule as the beams schedule: length between the end points, section and volume length times width times depth, with totals (kernel BeamSchedule): the schedule lists beams in ascending id order with length the Euclidean distance between the end points and volume length times width times depth, and one total row; an element that breaks a rule (see the refusal cases: empty or unclean id, an id used twice in any letter case, a size of 0 or below or beyond 1000000 or not a number) is refused with a message and no table results; both sides of every limit are pinned: values exactly at the limit are accepted and values just beyond it refused; an empty element list gives the header and a total row of zeros.",
-  "corpus": "fam_censusseventytwo_tests.cpp: 13 cases of the sched family offered to the kernel and compared with the oracle's table",
+  "corpus": "fam_censusseventytwo_tests.cpp: 14 cases of the sched family offered to the kernel and compared with the oracle's table",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
@@ -1296,7 +1242,7 @@
   "program": "archicad",
   "op": "the comma-separated text form of a schedule table, records ending in CR LF (kernel ToCsv)",
   "statement": "Dino 8 models Schedule Export CSV as the comma-separated text form of a schedule table, records ending in CR LF (kernel ToCsv): a schedule is written as comma-separated records ending in CR LF with a header, one entry per row and the total rows after them; fields with a comma, a quote or a line break are quoted with the quote doubled, the others are plain; a table with no total rows, no data rows, no rows at all or empty cells is written without the missing parts and without error; non-ascii text passes through byte for byte.",
-  "corpus": "fam_censusseventytwo_tests.cpp: 8 cases of the export family offered to the kernel and compared with the oracle's table",
+  "corpus": "fam_censusseventytwo_tests.cpp: 10 cases of the export family offered to the kernel and compared with the oracle's table",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
@@ -1329,7 +1275,7 @@
   "program": "archicad",
   "op": "the XML form of a schedule table with one row element per data and total row and one cell element per column (kernel ToXml)",
   "statement": "Dino 8 models Schedule Export XML as the XML form of a schedule table with one row element per data and total row and one cell element per column (kernel ToXml): a schedule is written as a schedule element with the name, one row element of kind data or total per row and one cell element per column with a header, one entry per row and the total rows after them; text that needs it is escaped or quoted (the characters & < > double quote and apostrophe; comma, quote and line break for comma-separated text); a table with no total rows, no data rows, no rows at all or empty cells is written without the missing parts and without error; non-ascii text passes through byte for byte and a row longer than the header writes only the columns the header names.",
-  "corpus": "fam_censusseventytwo_tests.cpp: 9 cases of the export family offered to the kernel and compared with the oracle's table",
+  "corpus": "fam_censusseventytwo_tests.cpp: 11 cases of the export family offered to the kernel and compared with the oracle's table",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
@@ -1362,7 +1308,7 @@
   "program": "archicad",
   "op": "the HTML form of a schedule table (thead, tbody, tfoot) (kernel ToHtml)",
   "statement": "Dino 8 models Schedule Export HTML as the HTML form of a schedule table (thead, tbody, tfoot) (kernel ToHtml): a schedule is written as a table with a header row, a body and a footer holding the total rows with a header, one entry per row and the total rows after them; text that needs it is escaped or quoted (the characters & < > double quote and apostrophe; comma, quote and line break for comma-separated text); a table with no total rows, no data rows, no rows at all or empty cells is written without the missing parts and without error; non-ascii text passes through byte for byte.",
-  "corpus": "fam_censusseventytwo_tests.cpp: 8 cases of the export family offered to the kernel and compared with the oracle's table",
+  "corpus": "fam_censusseventytwo_tests.cpp: 10 cases of the export family offered to the kernel and compared with the oracle's table",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"

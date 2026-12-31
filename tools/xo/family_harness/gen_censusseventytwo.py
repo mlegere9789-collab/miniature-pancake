@@ -19,6 +19,8 @@ import gen_censusseventytwo_models as M  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 SPLIT0 = 3251
+# remainder-row numbers were assigned by the order of the first version of this family; rows withdrawn from it (0232 and 0233, credited by another lane) leave their numbers unused
+WITHDRAWN_AT, WITHDRAWN_N = "D8-ARCHICAD-CENSUS-0581", 2
 PREFIX = "FamCensusSeventyTwo"
 
 REST = ("the reference application's own definition, panel, values and file format for this feature")
@@ -161,16 +163,6 @@ ROWS.append(dict(id=A + "0580", program="archicad", suffix="AttributeCreate", ti
                           "c2": "an unknown or differently spelled kind and a name already used in the kind are refused with a message and add nothing",
                           "c3": "creations in different kinds are undone and redone in the reverse order of creation"}))
 PROP_C = {"c1": "", "c2": "", "c3": ""}
-ROWS.append(dict(id=A + "0232", program="archicad", suffix="SingleChoiceProperty", title="the Single Choice Property type",
-                 op="a property with an option list from which exactly one option is picked per element (kernel PropertyStore Define, SetValue, GetValue)", family="prop", rest=REST,
-                 clauses={"c1": "a pick is accepted in any letter case with blanks around it and stored with the option's own spelling, and each element keeps its own value",
-                          "c2": "an empty pick, an option that is not in the list (a prefix, a longer word, two options joined by a comma), an element name that is not clean or an unknown property is refused with a message and the stored value stays",
-                          "c3": "several single properties on one element are independent, and a value of another property is not accepted"}))
-ROWS.append(dict(id=A + "0233", program="archicad", suffix="MultipleChoiceProperty", title="the Multiple Choice Property type",
-                 op="a property with an option list from which any set of options is picked per element, stored in the order of the list (kernel PropertyStore SetValue)", family="prop", rest=REST,
-                 clauses={"c1": "picks separated by commas (blanks and letter case ignored) are stored in the order of the option list, an empty pick clears the value",
-                          "c2": "an option twice (in any letter case), an unknown option, an empty item between or after commas or text that is not an option list is refused with a message and the value stays",
-                          "c3": "a single-choice and a multiple-choice property on one element keep separate values and the single one refuses a list"}))
 ROWS.append(dict(id=A + "0581", program="archicad", suffix="GetPropertyDefinition", title="ACAPI_Property_GetPropertyDefinition",
                  op="the definition of a property read as name|single or multiple|options (kernel PropertyStore Define, Describe)", family="prop", rest=REST,
                  clauses={"c1": "a defined property reads back with its trimmed name, its kind and its options in the order given, found by name in any letter case and with blanks around",
@@ -179,7 +171,8 @@ ROWS.append(dict(id=A + "0581", program="archicad", suffix="GetPropertyDefinitio
 ROWS.append(dict(id=A + "0582", program="archicad", suffix="GetPropertyValue", title="ACAPI_Property_GetPropertyValue",
                  op="the value of a property on an element, empty until set (kernel PropertyStore GetValue)", family="prop", rest=REST,
                  clauses={"c1": "a property never set on an element reads as empty text, a set value reads back in the option's spelling, and the element name is matched with blanks removed and in letter case",
-                          "c2": "an empty, blank or unclean element name, one of 64 bytes, and an unknown property are refused with a message, while 63 bytes are accepted"}))
+                          "c2": "an empty, blank or unclean element name, one of 64 bytes, and an unknown property are refused with a message, while 63 bytes are accepted",
+                          "c3": "a pick of a single-choice property is accepted in any letter case with blanks around it and stored in the option's spelling, a pick of a multiple-choice property is a comma separated list stored in the option order, and an empty pick, an unknown option, a repeated option or an empty list item is refused with a message and the stored value stays"}))
 SCH_C = lambda what, det: {"c1": "the schedule lists %s in ascending id order with %s, and one total row" % (what, det),
                            "c2": "an element that breaks a rule (see the refusal cases: empty or unclean id, an id used twice in any letter case, a size of 0 or below or beyond 1000000 or not a number) is refused with a message and no table results",
                            "c3": "both sides of every limit are pinned: values exactly at the limit are accepted and values just beyond it refused",
@@ -355,9 +348,10 @@ def tolerance():
 
 def rows_json():
     out = []
+    first = [x["id"] for x in ROWS].index(WITHDRAWN_AT)
     for i, r in enumerate(ROWS):
         prog = r["program"].upper()
-        split = "D8-%s-SPLITB-%d" % (prog, SPLIT0 + i)
+        split = "D8-%s-SPLITB-%d" % (prog, SPLIT0 + i + (WITHDRAWN_N if i >= first else 0))
         stmt = "Dino 8 models %s as %s: %s." % (r["title"], r["op"], "; ".join("%s" % r["clauses"][c] for c in sorted(r["clauses"])))
         n_cases = sum(1 for k, c in case_rows(r))
         notes = ("P2 census72 2026-12-31: test extra::%s%s in dino8-kernel/tests/extra/fam_censusseventytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusseventytwo.py "

@@ -340,24 +340,6 @@ D8_EXTRA_TEST(FamCensusSeventyTwoAttributeCreate) {
   fam_censusseventytwo::RunClause("D8-ARCHICAD-CENSUS-0580", "c3");
 }
 
-D8_EXTRA_TEST(FamCensusSeventyTwoSingleChoiceProperty) {
-  // clause: D8-ARCHICAD-CENSUS-0232 c1
-  fam_censusseventytwo::RunClause("D8-ARCHICAD-CENSUS-0232", "c1");
-  // clause: D8-ARCHICAD-CENSUS-0232 c2
-  fam_censusseventytwo::RunClause("D8-ARCHICAD-CENSUS-0232", "c2");
-  // clause: D8-ARCHICAD-CENSUS-0232 c3
-  fam_censusseventytwo::RunClause("D8-ARCHICAD-CENSUS-0232", "c3");
-}
-
-D8_EXTRA_TEST(FamCensusSeventyTwoMultipleChoiceProperty) {
-  // clause: D8-ARCHICAD-CENSUS-0233 c1
-  fam_censusseventytwo::RunClause("D8-ARCHICAD-CENSUS-0233", "c1");
-  // clause: D8-ARCHICAD-CENSUS-0233 c2
-  fam_censusseventytwo::RunClause("D8-ARCHICAD-CENSUS-0233", "c2");
-  // clause: D8-ARCHICAD-CENSUS-0233 c3
-  fam_censusseventytwo::RunClause("D8-ARCHICAD-CENSUS-0233", "c3");
-}
-
 D8_EXTRA_TEST(FamCensusSeventyTwoGetPropertyDefinition) {
   // clause: D8-ARCHICAD-CENSUS-0581 c1
   fam_censusseventytwo::RunClause("D8-ARCHICAD-CENSUS-0581", "c1");
@@ -372,6 +354,8 @@ D8_EXTRA_TEST(FamCensusSeventyTwoGetPropertyValue) {
   fam_censusseventytwo::RunClause("D8-ARCHICAD-CENSUS-0582", "c1");
   // clause: D8-ARCHICAD-CENSUS-0582 c2
   fam_censusseventytwo::RunClause("D8-ARCHICAD-CENSUS-0582", "c2");
+  // clause: D8-ARCHICAD-CENSUS-0582 c3
+  fam_censusseventytwo::RunClause("D8-ARCHICAD-CENSUS-0582", "c3");
 }
 
 D8_EXTRA_TEST(FamCensusSeventyTwoWallSchedule) {

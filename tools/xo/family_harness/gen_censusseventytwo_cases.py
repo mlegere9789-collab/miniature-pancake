@@ -50,6 +50,8 @@ def story_rows(R):
             (row, "c2", "end of the table", [("S", A3)] + c2),
             (row, "c2", "one story only", [(fwd, None), (fwd, None)]),
             (row, "c3", "not an undoable change", [("S", A3)] + go + [(fwd, None), (fwd, None), ("U", None), ("R", None), ("U", None), ("U", None)]),
+            (row, "c3", "undo and redo restore the active story of their moment",
+             [("S", A3), ("L", "Roof"), ("S", A3 + [("Attic", "20")]), ("L", "Attic"), ("U", None), ("L", "Ground"), ("R", None), ("L", "First"), ("U", None), ("N", None), ("P", None), ("R", None), ("U", None), ("U", None), ("R", None), ("R", None)]),
             (row, "c4", "select then move", [("S", A3), ("N", None), ("N", None), ("L", "ground"), (fwd, None), ("L", "second"), (fwd, None), ("L", " First "), (fwd, None), ("L", "Nowhere"), (fwd, None), ("L", ""), ("L", "Firs")]),
             (row, "c5", "set keeps the active name", [("S", A3), ("N", None), ("N", None), ("S", A3 + [("Attic", "20")]), (fwd, None), ("S", [("Ground", "0"), ("First", "3")]), (fwd, None)]),
             (row, "c5", "set keeps the active name, case", [("S", A3), ("L", "Roof"), ("S", [("roof", "10"), ("Ground", "0")]), ("Z", None), ("S", [("ROOF", "11"), ("Ground", "0")]), ("Z", None)]),
@@ -87,7 +89,7 @@ def story_rows(R):
     story(r, "c1", "stable names kept as typed", [("S", [("Ground", "0"), ("ground floor", "3")]), ("Z", None)])
     for lab, items in [("empty list", []), ("empty name", [("", "1")]), ("blank name", [("  ", "1")]), ("name with bar", [("a|b", "1")]),
                        ("name with equals", [("a=b", "1")]), ("name with semicolon", [("a;b", "1")]), ("name with comma", [("a,b", "1")]),
-                       ("name with control", [("a\x01b", "1")]), ("name 64 bytes", [("n" * 64, "1")]), ("name 63 bytes", [("n" * 63, "1")]),
+                       ("name with control", [("a\x01b", "1")]), ("name 64 bytes", [("n" * 64, "1")]), ("name 64 bytes multibyte", [("\u00e9" * 32, "1")]), ("name 63 bytes multibyte", [("\u00e9" * 31 + "a", "1")]), ("name 63 bytes", [("n" * 63, "1")]),
                        ("duplicate name letters", [("Aa", "1"), ("aA", "2")]), ("duplicate name blanks", [("Aa", "1"), (" Aa ", "2")]),
                        ("same elevation", [("A", "1"), ("B", "1")]), ("same elevation minus zero", [("A", "0"), ("B", "-0")]),
                        ("elevation nan", [("A", "nan")]), ("elevation inf", [("A", "inf")]), ("elevation minus inf", [("A", "-inf")]),
@@ -95,7 +97,7 @@ def story_rows(R):
                        ("elevation minus 100000", [("A", "-100000")]), ("elevation just below", [("A", "-100000.001")]),
                        ("201 stories", [("S%03d" % i, str(i)) for i in range(201)]), ("second story refused", [("A", "1"), ("B", "nan")]),
                        ("first bad name before bad elevation", [("", "nan"), ("B", "1")])]:
-        story(r, "c2" if lab not in ("name 63 bytes", "elevation 100000", "elevation minus 100000") else "c3", lab, [("S", A3), ("S", items), ("Z", None), ("U", None)])
+        story(r, "c2" if lab not in ("name 63 bytes", "name 63 bytes multibyte", "elevation 100000", "elevation minus 100000") else "c3", lab, [("S", A3), ("S", items), ("Z", None), ("U", None)])
     story(r, "c3", "bounds on both sides", [("S", [("lo", "-100000"), ("hi", "100000")]), ("Z", None)])
     story(r, "c4", "undo and redo", [("S", A3), ("S", [("A", "1")]), ("S", [("A", "1"), ("B", "2")]), ("U", None), ("U", None), ("U", None), ("U", None), ("R", None), ("R", None), ("R", None), ("R", None)])
     story(r, "c4", "unchanged set adds no entry", [("S", A3), ("S", A3), ("S", list(reversed(A3))), ("Z", None), ("U", None), ("U", None)])
@@ -451,13 +453,13 @@ class PropSim:
 def prop_rows():
     P = "D8-ARCHICAD-CENSUS-"
     OPTS = ["Red", "Green", "Blue"]
-    r = P + "0232"
-    s = PropSim(r, "c1", "one pick")
+    r = P + "0582"
+    s = PropSim(r, "c3", "one pick")
     s.add("D", "Colour", "single", OPTS)
     for t in ["Red", "green", " BLUE ", "\tred"]:
         s.add("S", "w1", "colour", t).add("G", "w1", "Colour")
     s.add("S", "w2", "COLOUR", "Green").add("G", "w2", "colour").add("G", "w1", "colour").add("G", "w3", "colour").done()
-    s = PropSim(r, "c2", "refused picks")
+    s = PropSim(r, "c3", "refused picks")
     s.add("D", "Colour", "single", OPTS).add("S", "w1", "colour", "Green")
     for t in ["", "  ", "Yellow", "Red,Green", "Gree", "Greens", "Red,", ",Red", "Red Green"]:
         s.add("S", "w1", "colour", t).add("G", "w1", "colour")
@@ -465,13 +467,13 @@ def prop_rows():
     s = PropSim(r, "c3", "options with commas in other properties")
     s.add("D", "Size", "single", ["S", "M", "L"]).add("D", "Colour", "single", OPTS)
     s.add("S", "w1", "Size", "m").add("S", "w1", "Colour", "blue").add("G", "w1", "Size").add("G", "w1", "Colour").add("S", "w1", "Size", "Blue").add("G", "w1", "Size").done()
-    r = P + "0233"
-    s = PropSim(r, "c1", "several picks in option order")
+    r = P + "0582"
+    s = PropSim(r, "c3", "several picks in option order")
     s.add("D", "Tags", "multi", ["a", "b", "c", "d"])
     for t in ["a", "c, a", " d , b,c", "A,B,C,D", "d,c,b,a", ""]:
         s.add("S", "w1", "tags", t).add("G", "w1", "Tags")
     s.add("S", "w2", "Tags", "b").add("G", "w1", "Tags").add("G", "w2", "Tags").add("G", "w9", "Tags").done()
-    s = PropSim(r, "c2", "refused picks")
+    s = PropSim(r, "c3", "refused picks")
     s.add("D", "Tags", "multi", ["a", "b", "c"]).add("S", "w1", "tags", "a,b")
     for t in ["a,a", "A, a", "a,x", "x", "a,,b", "a,", ",a", " , ", "a b", "a;b"]:
         s.add("S", "w1", "tags", t).add("G", "w1", "tags")
@@ -524,6 +526,7 @@ def sched_rows():
     sched(r, "c1", "one wall with many openings", "wall", [("Wall A", 7.25, 2.8, 0.15, [1.89, 2.1, 0.0])])
     sched(r, "c1", "ids order by bytes", "wall", [("b", 1.0, 1.0, 1.0, []), ("B", 2.0, 1.0, 1.0, []), ("a", 3.0, 1.0, 1.0, []), ("10", 1.0, 2.0, 1.0, []), ("9", 1.0, 3.0, 1.0, [])])
     sched(r, "c4", "no walls", "wall", [])
+    sched(r, "c1", "ids differing in letter case order by bytes", "wall", [("b", 1.0, 1.0, 1.0, []), ("A", 2.0, 1.0, 1.0, []), ("C", 3.0, 1.0, 1.0, [])])
     sched(r, "c3", "openings fill the face", "wall", [("w", 2.0, 3.0, 0.1, [2.0, 4.0])])
     sched(r, "c3", "openings just over", "wall", [("w", 2.0, 3.0, 0.1, [2.0, 4.001])])
     sched(r, "c3", "dimension limit", "wall", [("w", 1000000.0, 1000000.0, 1000000.0, [])])
@@ -538,6 +541,7 @@ def sched_rows():
     sched(r, "c1", "doors and windows", "open", [("w1", "window", 1.2, 1.5, 3), ("d1", "door", 0.9, 2.1, 1), ("d2", "Door", 1.8, 2.1, 2)])
     sched(r, "c1", "windows only", "open", [("a", " WINDOW ", 0.6, 0.6, 999)])
     sched(r, "c4", "nothing listed", "open", [])
+    sched(r, "c1", "ids differing in letter case order by bytes", "open", [("b", "door", 1.0, 1.0, 1), ("A", "window", 2.0, 1.0, 2), ("C", "door", 3.0, 1.0, 3)])
     sched(r, "c3", "count limits", "open", [("a", "door", 1.0, 1.0, 1), ("b", "door", 1.0, 1.0, 999)])
     for lab, e in [("count 0", ("b", "door", 1.0, 1.0, 0)), ("count 1000", ("b", "door", 1.0, 1.0, 1000)), ("count negative", ("b", "door", 1.0, 1.0, -1)),
                    ("type gate", ("b", "gate", 1.0, 1.0, 1)), ("empty type", ("b", "", 1.0, 1.0, 1)), ("zero width", ("b", "door", 0.0, 1.0, 1)), ("negative height", ("b", "door", 1.0, -1.0, 1)),
@@ -552,6 +556,7 @@ def sched_rows():
     sched(r, "c1", "far from the origin", "zone", [("far", [(1000.5, 2000.25), (1004.5, 2000.25), (1004.5, 2003.25), (1000.5, 2003.25)], 3.0)])
     sched(r, "c1", "concave with a dent", "zone", [("c", [(0.0, 0.0), (5.0, 0.0), (5.0, 5.0), (3.0, 5.0), (3.0, 2.0), (2.0, 2.0), (2.0, 5.0), (0.0, 5.0)], 1.5)])
     sched(r, "c4", "no zones", "zone", [])
+    sched(r, "c1", "ids differing in letter case order by bytes", "zone", [("b", sq, 2.0), ("A", [(0.0, 0.0), (3.0, 0.0), (0.0, 4.0)], 3.0), ("C", sq, 1.0)])
     sched(r, "c3", "height at the limit", "zone", [("a", sq, 1000000.0)])
     sched(r, "c3", "height over the limit", "zone", [("a", sq, 1000000.5)])
     sched(r, "c3", "vertex at the limit", "zone", [("a", [(0.0, 0.0), (1000000.0, 0.0), (0.0, 1000000.0)], 1.0)])
@@ -567,6 +572,7 @@ def sched_rows():
     sched(r, "c1", "slabs", "slab", [("s2", sq, 0.25), ("s1", [(0.0, 0.0), (10.0, 0.0), (10.0, 6.5), (0.0, 6.5)], 0.3)])
     sched(r, "c1", "triangle slab", "slab", [("t", [(0.0, 0.0), (6.0, 0.0), (0.0, 8.0)], 0.18)])
     sched(r, "c4", "no slabs", "slab", [])
+    sched(r, "c1", "ids differing in letter case order by bytes", "slab", [("b", sq, 0.2), ("A", [(0.0, 0.0), (3.0, 0.0), (0.0, 4.0)], 0.3), ("C", sq, 0.1)])
     sched(r, "c3", "thickness limits", "slab", [("a", sq, 1000000.0), ("b", sq, 1e-6)])
     for lab, e in [("thickness over", ("b", sq, 1000000.5)), ("thickness zero", ("b", sq, 0.0)), ("collinear", ("b", [(0.0, 0.0), (1.0, 0.0), (3.0, 0.0)], 1.0)),
                    ("too few vertices", ("b", [(0.0, 0.0), (1.0, 0.0)], 1.0)), ("inf thickness", ("b", sq, float("inf")))]:
@@ -575,6 +581,7 @@ def sched_rows():
     r = P + "0694"
     sched(r, "c1", "rect and round", "col", [("c2", "round", 0.4, 0.0, 3.0), ("c1", "rect", 0.3, 0.5, 2.8), ("c3", " Round ", 1.0, 0.0, 1.0)])
     sched(r, "c4", "no columns", "col", [])
+    sched(r, "c1", "ids differing in letter case order by bytes", "col", [("b", "rect", 0.3, 0.5, 2.8), ("A", "round", 0.4, 0.0, 3.0), ("C", "rect", 0.2, 0.2, 2.0)])
     sched(r, "c3", "limits", "col", [("a", "rect", 1000000.0, 1.0, 1000000.0), ("b", "round", 1e-3, 0.0, 1e-3)])
     for lab, e in [("round with second size", ("b", "round", 0.4, 0.1, 3.0)), ("rect without depth", ("b", "rect", 0.4, 0.0, 3.0)), ("zero height", ("b", "rect", 0.4, 0.4, 0.0)),
                    ("shape oval", ("b", "oval", 0.4, 0.4, 3.0)), ("empty shape", ("b", "", 0.4, 0.4, 3.0)), ("zero diameter", ("b", "round", 0.0, 0.0, 3.0)),
@@ -587,6 +594,7 @@ def sched_rows():
     sched(r, "c1", "negative direction and far point", "beam", [("b", [10.0, -5.0, 2.5, -2.0, -5.0, 2.5], 0.25, 0.5)])
     sched(r, "c1", "all coordinates differ", "beam", [("b", [1.0, 2.0, 3.0, 4.0, 6.0, 15.0], 0.5, 0.25), ("a", [-1.0, 2.0, -3.0, 3.0, -1.0, 9.0], 0.1, 0.2)])
     sched(r, "c4", "no beams", "beam", [])
+    sched(r, "c1", "ids differing in letter case order by bytes", "beam", [("b", [0.0, 0.0, 0.0, 3.0, 4.0, 0.0], 0.2, 0.4), ("A", [0.0, 0.0, 0.0, 0.0, 0.0, 2.0], 0.3, 0.3), ("C", [1.0, 1.0, 1.0, 1.0, 1.0, 5.0], 0.1, 0.1)])
     sched(r, "c3", "limits", "beam", [("a", [-1000000.0, 0.0, 0.0, 1000000.0, 0.0, 0.0], 1000000.0, 1e-3)])
     for lab, e in [("zero length", ("b", [1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 0.2, 0.2)), ("end over limit", ("b", [0.0, 0.0, 0.0, 1000000.5, 0.0, 0.0], 0.2, 0.2)),
                    ("z over limit", ("b", [0.0, 0.0, -1000000.5, 0.0, 0.0, 0.0], 0.2, 0.2)), ("nan coordinate", ("b", [0.0, float("nan"), 0.0, 1.0, 0.0, 0.0], 0.2, 0.2)),
@@ -613,6 +621,8 @@ def export_rows():
         table(r, "c1", "a wall schedule", "Wall Schedule", head, rows, totals)
         table(r, "c1", "one cell", "S", ["a"], [["1"]], [])
         table(r, "c2", "special characters", "T <&> \"q\" 'a'", ["id", "note, with comma", "q\"uote"], [["a,b", "say \"hi\"", "line\nbreak"], ["<tag>&amp;", "it's", "x\r\ny"], ["plain", "", " lead and trail "]], [["TOTAL", "5", "'"]])
+        table(r, "c2", "lone CR and apostrophes in the header", "H'n", ["it's", "a<b&c", "q\"x\"", "'"], [["one\rtwo", "a'b", ">", "&"], ["\r", "", "x", "'"]], [["tot'al", "\r", "", "<"]])
+        table(r, "c2", "header with a lone CR", "Hcr", ["a\rb", "c"], [["1", "2"]], [])
         table(r, "c3", "no total rows", "No totals", ["a", "b"], [["1", "2"], ["3", "4"]], [])
         table(r, "c3", "no rows, only totals", "Only totals", ["a", "b"], [], [["T", "9"]])
         table(r, "c3", "header only", "Empty", ["a", "b", "c"], [], [])

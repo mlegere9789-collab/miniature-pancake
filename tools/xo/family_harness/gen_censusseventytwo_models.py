@@ -21,7 +21,7 @@ def clean_name(raw):
     t = raw.strip(" \t")
     if t == "":
         return None, "name must not be empty"
-    if len(t.encode("latin-1", "replace")) > 63:
+    if len(t.encode("utf-8")) > 63:
         return None, "longer than 63"
     for c in t:
         if ord(c) < 0x20 or ord(c) == 0x7F or c in BAD_NAME_CHARS:
