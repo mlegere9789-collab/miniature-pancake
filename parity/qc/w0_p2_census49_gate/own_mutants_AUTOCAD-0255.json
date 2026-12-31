@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
+"line": 45,
+"original": "MkColour(\"autocad.crossingareacolor\", \"#00FF00\"),",
+"mutated": "MkColour(\"autocad.crossingareacolor\", \"#10FF00\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
+"line": 45,
+"original": "MkColour(\"autocad.crossingareacolor\", \"#00FF00\"),",
+"mutated": "MkColour(\"autocad.crossingareacolorx\", \"#00FF00\"),",
+"status": "killed",
+"round": "key renamed"
+}
+]

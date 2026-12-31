@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
+"line": 48,
+"original": "MkColour(\"autocad.interferecolor\", \"#FF00FF\"),",
+"mutated": "MkColour(\"autocad.interferecolor\", \"#0F00FF\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
+"line": 48,
+"original": "MkColour(\"autocad.interferecolor\", \"#FF00FF\"),",
+"mutated": "MkColour(\"autocad.interferecolorx\", \"#FF00FF\"),",
+"status": "killed",
+"round": "key renamed"
+}
+]

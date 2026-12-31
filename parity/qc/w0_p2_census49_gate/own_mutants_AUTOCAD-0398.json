@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
+"line": 40,
+"original": "MkSwitch(\"autocad.hpquickpreview\", true),",
+"mutated": "MkSwitch(\"autocad.hpquickpreview\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
+"line": 40,
+"original": "MkSwitch(\"autocad.hpquickpreview\", true),",
+"mutated": "MkSwitch(\"autocad.hpquickpreviewx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

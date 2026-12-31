@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
+"line": 76,
+"original": "MkChoice(\"revit.link_reference_type\", {\"overlay\", \"attachment\"}, \"overlay\"),",
+"mutated": "MkChoice(\"revit.link_reference_type\", {\"overlay\", \"attachment\"}, \"attachment\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
+"line": 76,
+"original": "MkChoice(\"revit.link_reference_type\", {\"overlay\", \"attachment\"}, \"overlay\"),",
+"mutated": "MkChoice(\"revit.link_reference_typex\", {\"overlay\", \"attachment\"}, \"overlay\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
+"line": 76,
+"original": "MkChoice(\"revit.link_reference_type\", {\"overlay\", \"attachment\"}, \"overlay\"),",
+"mutated": "MkChoice(\"revit.link_reference_type\", {\"overlayz\", \"attachment\"}, \"overlay\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
+"line": 76,
+"original": "MkChoice(\"revit.link_reference_type\", {\"overlay\", \"attachment\"}, \"overlay\"),",
+"mutated": "MkChoice(\"revit.link_reference_type\", {\"overlay\"}, \"overlay\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

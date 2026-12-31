@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
+"line": 64,
+"original": "MkWhole(\"autocad.splinesegs\", 8, 1, 200),",
+"mutated": "MkWhole(\"autocad.splinesegs\", 9, 1, 200),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
+"line": 64,
+"original": "MkWhole(\"autocad.splinesegs\", 8, 1, 200),",
+"mutated": "MkWhole(\"autocad.splinesegsx\", 8, 1, 200),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
+"line": 64,
+"original": "MkWhole(\"autocad.splinesegs\", 8, 1, 200),",
+"mutated": "MkWhole(\"autocad.splinesegs\", 8, 2, 200),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
+"line": 64,
+"original": "MkWhole(\"autocad.splinesegs\", 8, 1, 200),",
+"mutated": "MkWhole(\"autocad.splinesegs\", 8, 0, 200),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
+"line": 64,
+"original": "MkWhole(\"autocad.splinesegs\", 8, 1, 200),",
+"mutated": "MkWhole(\"autocad.splinesegs\", 8, 1, 201),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
+"line": 64,
+"original": "MkWhole(\"autocad.splinesegs\", 8, 1, 200),",
+"mutated": "MkWhole(\"autocad.splinesegs\", 8, 1, 199),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

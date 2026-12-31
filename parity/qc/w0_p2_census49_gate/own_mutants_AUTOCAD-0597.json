@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
+"line": 51,
+"original": "MkColour(\"autocad.vsedgecolor\", \"#000000\"),",
+"mutated": "MkColour(\"autocad.vsedgecolor\", \"#100000\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
+"line": 51,
+"original": "MkColour(\"autocad.vsedgecolor\", \"#000000\"),",
+"mutated": "MkColour(\"autocad.vsedgecolorx\", \"#000000\"),",
+"status": "killed",
+"round": "key renamed"
+}
+]

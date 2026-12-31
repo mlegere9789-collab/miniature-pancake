@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
+"line": 37,
+"original": "MkSwitch(\"autocad.erhighlight\", true),",
+"mutated": "MkSwitch(\"autocad.erhighlight\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
+"line": 37,
+"original": "MkSwitch(\"autocad.erhighlight\", true),",
+"mutated": "MkSwitch(\"autocad.erhighlightx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]
