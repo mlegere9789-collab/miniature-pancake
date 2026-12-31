@@ -19,7 +19,7 @@ def run(cmd, **kw):
 def main():
     wt, scratch, out = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2]), os.path.abspath(sys.argv[3])
     os.makedirs(scratch, exist_ok=True)
-    flags = ["-std=gnu++17", "-O1", "-g", "-fsanitize=address,undefined", "-fno-sanitize-recover=all", "-D_GLIBCXX_ASSERTIONS", "-fno-omit-frame-pointer"]
+    flags = ["-std=gnu++17", "-O1", "-g", "-fsanitize=address,undefined", "-fno-sanitize-recover=all", "-fno-omit-frame-pointer"]
     T = os.path.join(wt, "dino8-kernel", "tests")
     inc = os.path.join(wt, "dino8-kernel", "include")
     main_cpp = os.path.join(scratch, "san_main.cpp")

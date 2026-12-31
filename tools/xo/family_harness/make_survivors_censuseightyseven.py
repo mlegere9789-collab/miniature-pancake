@@ -6,7 +6,7 @@
 
 Every survivor of every gate must be accounted for: either a label (file name and line, kind 'equivalent' with a proof, or
 'outside_claim' with the reason the rows do not claim it) or a sanitizer run that killed it (an out-of-range loop bound is undefined
-behaviour; abort under the sanitizers plus the standard library assertions (-D_GLIBCXX_ASSERTIONS) = kill). A survivor without either makes the script exit 1 and nothing is written. The number of
+behaviour; abort under the address and undefined-behaviour sanitizers = kill). A survivor without either makes the script exit 1 and nothing is written. The number of
 survivors behind each label comes from the gate files, never from the label file.
 """
 import argparse
@@ -60,7 +60,7 @@ if stale:
     print("labels without a survivor in these gate files:", stale)
     sys.exit(1)
 
-out = {"note": "Survivors of the mutgate2 runs at the branch tip%s. Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a checked run: the mutated file linked with the family tests under -fsanitize=address,undefined together with -D_GLIBCXX_ASSERTIONS. The plain sanitizers alone do NOT kill the model_settings_table.h line 39 mutant (the out-of-range read happens inside an uninstrumented library call and survived in a run without the flag); it is the standard library assertion on string indexing that aborts. Nothing is excluded from the gated ranges; counts per label are taken from the gate files." % ((" (seed %s)" % a.seed) if a.seed else ""),
+out = {"note": "Survivors of the mutgate2 runs at the branch tip%s. Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a checked run: the mutated file linked with the family tests under -fsanitize=address,undefined (plain sanitizers, no library assertion flag; the family tests offer an empty text held in heap storage so that the read before the first byte is seen by the address sanitizer). A plain build without sanitizers cannot see that read: for the model_settings_table.h line 39 mutant the kill exists only in a sanitizer build, and the claim of the rows does not rest on it (the trimming result is identical for every non-empty text). Nothing is excluded from the gated ranges; counts per label are taken from the gate files." % ((" (seed %s)" % a.seed) if a.seed else ""),
        "gate_groups": groups,
        "sanitizer_runs": [],
        "equivalent": [], "outside_claim": []}
@@ -77,8 +77,7 @@ for grp, s in asan_used:
     run = [r for r in asan_runs if (os.path.basename(r["file"]), r["line"], r["mutated"].strip()) == key and r.get("status", "").startswith("killed")][0]
     run = dict(run)
     run["group"] = grp
-    run["method"] = ("the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
-                     if "assertion" in run["status"] else "the mutated file compiled with -fsanitize=address and linked with the family tests (abort = kill)")
+    run["method"] = ("the mutated file compiled with -fsanitize=address,undefined (no library assertion flag) and linked with the family tests (abort = kill)")
     out["sanitizer_runs"].append(run)
 os.makedirs(os.path.dirname(a.out), exist_ok=True)
 with open(a.out, "w", encoding="utf-8", newline="\n") as f:
