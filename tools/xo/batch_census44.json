@@ -575,19 +575,19 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "every main case of the table gives exactly the transcript of the independent oracle: scaling a declared integer property multiplies it by a finite factor, rounds half away from zero and clamps the result to the declared range; a non-finite factor, an undeclared name and a property of another type are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+     "text": "every main case of the table gives exactly the transcript of the independent oracle: scaling a declared integer property multiplies it by a finite factor, rounds half away from zero and clamps the result to the declared range (any declared range up to the full long long range, the product being formed in double precision, so values and products that double precision holds exactly are pinned); a non-finite factor, an undeclared name and a property of another type are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
     },
     {
      "id": "c2",
-     "text": "the boundary and edge cases of the table (bounds on both sides, ties, repeats, empty and single-element inputs) give the oracle transcript: scaling a declared integer property multiplies it by a finite factor, rounds half away from zero and clamps the result to the declared range; a non-finite factor, an undeclared name and a property of another type are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+     "text": "the boundary and edge cases of the table (bounds on both sides, ties, repeats, empty and single-element inputs) give the oracle transcript: scaling a declared integer property multiplies it by a finite factor, rounds half away from zero and clamps the result to the declared range (any declared range up to the full long long range, the product being formed in double precision, so values and products that double precision holds exactly are pinned); a non-finite factor, an undeclared name and a property of another type are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
     },
     {
      "id": "c3",
-     "text": "every refused case gives the oracle's message and leaves the state unchanged (checked by later reads and the history depth): scaling a declared integer property multiplies it by a finite factor, rounds half away from zero and clamps the result to the declared range; a non-finite factor, an undeclared name and a property of another type are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+     "text": "every refused case gives the oracle's message and leaves the state unchanged (checked by later reads and the history depth): scaling a declared integer property multiplies it by a finite factor, rounds half away from zero and clamps the result to the declared range (any declared range up to the full long long range, the product being formed in double precision, so values and products that double precision holds exactly are pinned); a non-finite factor, an undeclared name and a property of another type are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
     },
     {
      "id": "c4",
-     "text": "undo and redo restore and reapply the state exactly, with the oracle's history depths: scaling a declared integer property multiplies it by a finite factor, rounds half away from zero and clamps the result to the declared range; a non-finite factor, an undeclared name and a property of another type are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+     "text": "undo and redo restore and reapply the state exactly, with the oracle's history depths: scaling a declared integer property multiplies it by a finite factor, rounds half away from zero and clamps the result to the declared range (any declared range up to the full long long range, the product being formed in double precision, so values and products that double precision holds exactly are pinned); a non-finite factor, an undeclared name and a property of another type are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
     }
    ],
    "gate_files": [
