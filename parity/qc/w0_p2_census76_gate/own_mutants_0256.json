@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 83,
+"original": "MkSwitch(\"general.model_check\", true),",
+"mutated": "MkSwitch(\"general.model_check\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 83,
+"original": "MkSwitch(\"general.model_check\", true),",
+"mutated": "MkSwitch(\"general.model_checkx\", true),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 80,
+"original": "MkWhole(\"general.autosave_interval\", 10, 1, 60),",
+"mutated": "MkWhole(\"general.autosave_interval\", 10, 2, 60),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 80,
+"original": "MkWhole(\"general.autosave_interval\", 10, 1, 60),",
+"mutated": "MkWhole(\"general.autosave_interval\", 10, 0, 60),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 80,
+"original": "MkWhole(\"general.autosave_interval\", 10, 1, 60),",
+"mutated": "MkWhole(\"general.autosave_interval\", 10, 1, 61),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 80,
+"original": "MkWhole(\"general.autosave_interval\", 10, 1, 60),",
+"mutated": "MkWhole(\"general.autosave_interval\", 10, 1, 59),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

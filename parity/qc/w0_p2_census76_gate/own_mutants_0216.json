@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 101,
+"original": "MkSwitch(\"credit.show\", false),",
+"mutated": "MkSwitch(\"credit.show\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/view_options_table.h",
+"line": 101,
+"original": "MkSwitch(\"credit.show\", false),",
+"mutated": "MkSwitch(\"credit.showx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]
