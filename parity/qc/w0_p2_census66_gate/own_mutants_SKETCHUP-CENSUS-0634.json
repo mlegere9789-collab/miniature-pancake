@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 77,
+"original": "MkWhole(\"animation.width\", 1280, 16, 8192),",
+"mutated": "MkWhole(\"animation.width\", 1281, 16, 8192),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 77,
+"original": "MkWhole(\"animation.width\", 1280, 16, 8192),",
+"mutated": "MkWhole(\"animation.widthx\", 1280, 16, 8192),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 77,
+"original": "MkWhole(\"animation.width\", 1280, 16, 8192),",
+"mutated": "MkWhole(\"animation.width\", 1280, 17, 8192),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 77,
+"original": "MkWhole(\"animation.width\", 1280, 16, 8192),",
+"mutated": "MkWhole(\"animation.width\", 1280, 15, 8192),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 77,
+"original": "MkWhole(\"animation.width\", 1280, 16, 8192),",
+"mutated": "MkWhole(\"animation.width\", 1280, 16, 8193),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 77,
+"original": "MkWhole(\"animation.width\", 1280, 16, 8192),",
+"mutated": "MkWhole(\"animation.width\", 1280, 16, 8191),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

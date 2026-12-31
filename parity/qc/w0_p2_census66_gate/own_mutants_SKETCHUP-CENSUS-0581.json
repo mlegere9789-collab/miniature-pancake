@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 50,
+"original": "MkSwitch(\"viewport.fog\", false),",
+"mutated": "MkSwitch(\"viewport.fog\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 50,
+"original": "MkSwitch(\"viewport.fog\", false),",
+"mutated": "MkSwitch(\"viewport.fogx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

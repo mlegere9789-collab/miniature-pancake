@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 28,
+"original": "MkSwitch(\"view.monochrome\", false),",
+"mutated": "MkSwitch(\"view.monochrome\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 28,
+"original": "MkSwitch(\"view.monochrome\", false),",
+"mutated": "MkSwitch(\"view.monochromex\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

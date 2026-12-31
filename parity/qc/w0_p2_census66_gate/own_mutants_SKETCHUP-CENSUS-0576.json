@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 48,
+"original": "MkSwitch(\"viewport.keep_scale\", true),",
+"mutated": "MkSwitch(\"viewport.keep_scale\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 48,
+"original": "MkSwitch(\"viewport.keep_scale\", true),",
+"mutated": "MkSwitch(\"viewport.keep_scalex\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

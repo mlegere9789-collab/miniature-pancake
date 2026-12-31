@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 37,
+"original": "MkChoice(\"dimension.text_position\", {\"above\", \"centered\", \"outside\"}, \"above\"),",
+"mutated": "MkChoice(\"dimension.text_position\", {\"above\", \"centered\", \"outside\"}, \"centered\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 37,
+"original": "MkChoice(\"dimension.text_position\", {\"above\", \"centered\", \"outside\"}, \"above\"),",
+"mutated": "MkChoice(\"dimension.text_positionx\", {\"above\", \"centered\", \"outside\"}, \"above\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 37,
+"original": "MkChoice(\"dimension.text_position\", {\"above\", \"centered\", \"outside\"}, \"above\"),",
+"mutated": "MkChoice(\"dimension.text_position\", {\"abovez\", \"centered\", \"outside\"}, \"above\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 37,
+"original": "MkChoice(\"dimension.text_position\", {\"above\", \"centered\", \"outside\"}, \"above\"),",
+"mutated": "MkChoice(\"dimension.text_position\", {\"above\", \"centered\"}, \"above\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

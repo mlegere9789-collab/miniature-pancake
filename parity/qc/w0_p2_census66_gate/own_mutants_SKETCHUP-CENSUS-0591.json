@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 57,
+"original": "MkSwitch(\"text.underline\", false),",
+"mutated": "MkSwitch(\"text.underline\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 57,
+"original": "MkSwitch(\"text.underline\", false),",
+"mutated": "MkSwitch(\"text.underlinex\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

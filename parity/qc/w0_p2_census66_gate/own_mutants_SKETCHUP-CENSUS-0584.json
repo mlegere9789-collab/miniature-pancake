@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 52,
+"original": "MkColour(\"shape.stroke_color\", \"#000000\"),",
+"mutated": "MkColour(\"shape.stroke_color\", \"#100000\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 52,
+"original": "MkColour(\"shape.stroke_color\", \"#000000\"),",
+"mutated": "MkColour(\"shape.stroke_colorx\", \"#000000\"),",
+"status": "killed",
+"round": "key renamed"
+}
+]

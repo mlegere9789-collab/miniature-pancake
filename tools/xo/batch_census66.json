@@ -1,0 +1,2585 @@
+{
+ "batch_id": "p2-census66",
+ "branch": "w0-p2-census66",
+ "scope_note": "These credits cover 59 SketchUp and Grasshopper census settings rows (view, dimension, text, print, animation, layout and shape settings and two canvas settings) whose feature the kernel has as a typed settings table; each row is rewritten into a measurable clause set (declared kind and default, accepted and refused texts, save and reload, load counting, undo and redo) and pinned by tables from an independent Python model; none claims equality with the reference application.",
+ "claim_map": {
+  "file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+  "note": "Claimed code: all of sketch_settings_census66.h from the declared settings table (line 22) to the end of Store (line 180), and the parts of model_settings_table.h that the table and the store use: TrimBlanks, Lower, MkSwitch, MkChoice, MkWhole, RealText, MkReal, MkColour, MkText (lines 36-110) and Canonical for all six kinds with AllDigits (lines 184-267). The sketch registry, Registry/FindSpec and the Model class of that header (lines 111-183, 269-353) are not claimed and not run by these tests. Every mutant the tool generates (--max-per-line 100, --max 3000 above the candidate count, nothing sampled out), final seeds 6611 and 6612 at the branch code tip 12a8501b5 (later commits change no code), clean worktree. Initialiser lines of the table are also covered by 237 own mutants (own_mutants_censussixtysix.py: default, key, word list, bounds, length limit, empty flag, precision of the real text, for every setting at once, all killed). Survivors are labelled in censussixtysix_survivor_labels.json; the survivor at line 39 of model_settings_table.h reads before the start of an empty string (undefined behaviour) and is killed by a library assertion abort (-D_GLIBCXX_ASSERTIONS with -fsanitize=address,undefined).",
+  "tests_run": "all 59 tests of the family",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census66_gate/sk66.json",
+    "file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+    "lines": "22-180",
+    "what": "declared settings table, registry lookup, Store (Set, Undo, Redo, Save, Load)",
+    "excluded": "nothing",
+    "rows": [
+     "D8-SKETCHUP-CENSUS-0031",
+     "D8-SKETCHUP-CENSUS-0032",
+     "D8-SKETCHUP-CENSUS-0033",
+     "D8-SKETCHUP-CENSUS-0034",
+     "D8-SKETCHUP-CENSUS-0035",
+     "D8-SKETCHUP-CENSUS-0050",
+     "D8-SKETCHUP-CENSUS-0137",
+     "D8-SKETCHUP-CENSUS-0144",
+     "D8-SKETCHUP-CENSUS-0145",
+     "D8-SKETCHUP-CENSUS-0146",
+     "D8-SKETCHUP-CENSUS-0150",
+     "D8-SKETCHUP-CENSUS-0151",
+     "D8-SKETCHUP-CENSUS-0152",
+     "D8-SKETCHUP-CENSUS-0155",
+     "D8-SKETCHUP-CENSUS-0156",
+     "D8-SKETCHUP-CENSUS-0157",
+     "D8-SKETCHUP-CENSUS-0158",
+     "D8-SKETCHUP-CENSUS-0164",
+     "D8-SKETCHUP-CENSUS-0169",
+     "D8-SKETCHUP-CENSUS-0111",
+     "D8-SKETCHUP-CENSUS-0112",
+     "D8-SKETCHUP-CENSUS-0626",
+     "D8-SKETCHUP-CENSUS-0627",
+     "D8-SKETCHUP-CENSUS-0628",
+     "D8-SKETCHUP-CENSUS-0630",
+     "D8-SKETCHUP-CENSUS-0631",
+     "D8-SKETCHUP-CENSUS-0632",
+     "D8-SKETCHUP-CENSUS-0633",
+     "D8-SKETCHUP-CENSUS-0634",
+     "D8-SKETCHUP-CENSUS-0635",
+     "D8-SKETCHUP-CENSUS-0636",
+     "D8-SKETCHUP-CENSUS-0637",
+     "D8-SKETCHUP-CENSUS-0534",
+     "D8-SKETCHUP-CENSUS-0535",
+     "D8-SKETCHUP-CENSUS-0536",
+     "D8-SKETCHUP-CENSUS-0576",
+     "D8-SKETCHUP-CENSUS-0577",
+     "D8-SKETCHUP-CENSUS-0581",
+     "D8-SKETCHUP-CENSUS-0583",
+     "D8-SKETCHUP-CENSUS-0584",
+     "D8-SKETCHUP-CENSUS-0587",
+     "D8-SKETCHUP-CENSUS-0588",
+     "D8-SKETCHUP-CENSUS-0589",
+     "D8-SKETCHUP-CENSUS-0590",
+     "D8-SKETCHUP-CENSUS-0591",
+     "D8-SKETCHUP-CENSUS-0592",
+     "D8-SKETCHUP-CENSUS-0594",
+     "D8-SKETCHUP-CENSUS-0595",
+     "D8-SKETCHUP-CENSUS-0612",
+     "D8-SKETCHUP-CENSUS-0616",
+     "D8-SKETCHUP-CENSUS-0618",
+     "D8-SKETCHUP-CENSUS-0619",
+     "D8-SKETCHUP-CENSUS-0605",
+     "D8-SKETCHUP-CENSUS-0606",
+     "D8-SKETCHUP-CENSUS-0608",
+     "D8-SKETCHUP-CENSUS-0609",
+     "D8-SKETCHUP-CENSUS-0610",
+     "D8-GH-CENSUS-0089",
+     "D8-GH-CENSUS-0088"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census66_gate/ms66.json",
+    "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+    "lines": "36-110,184-267",
+    "what": "shared helpers, builders and the Canonical checker for all six kinds",
+    "excluded": "the sketch registry (111-183) and the Model class (269-353), not used by these rows",
+    "rows": [
+     "D8-SKETCHUP-CENSUS-0031",
+     "D8-SKETCHUP-CENSUS-0032",
+     "D8-SKETCHUP-CENSUS-0033",
+     "D8-SKETCHUP-CENSUS-0034",
+     "D8-SKETCHUP-CENSUS-0035",
+     "D8-SKETCHUP-CENSUS-0050",
+     "D8-SKETCHUP-CENSUS-0137",
+     "D8-SKETCHUP-CENSUS-0144",
+     "D8-SKETCHUP-CENSUS-0145",
+     "D8-SKETCHUP-CENSUS-0146",
+     "D8-SKETCHUP-CENSUS-0150",
+     "D8-SKETCHUP-CENSUS-0151",
+     "D8-SKETCHUP-CENSUS-0152",
+     "D8-SKETCHUP-CENSUS-0155",
+     "D8-SKETCHUP-CENSUS-0156",
+     "D8-SKETCHUP-CENSUS-0157",
+     "D8-SKETCHUP-CENSUS-0158",
+     "D8-SKETCHUP-CENSUS-0164",
+     "D8-SKETCHUP-CENSUS-0169",
+     "D8-SKETCHUP-CENSUS-0111",
+     "D8-SKETCHUP-CENSUS-0112",
+     "D8-SKETCHUP-CENSUS-0626",
+     "D8-SKETCHUP-CENSUS-0627",
+     "D8-SKETCHUP-CENSUS-0628",
+     "D8-SKETCHUP-CENSUS-0630",
+     "D8-SKETCHUP-CENSUS-0631",
+     "D8-SKETCHUP-CENSUS-0632",
+     "D8-SKETCHUP-CENSUS-0633",
+     "D8-SKETCHUP-CENSUS-0634",
+     "D8-SKETCHUP-CENSUS-0635",
+     "D8-SKETCHUP-CENSUS-0636",
+     "D8-SKETCHUP-CENSUS-0637",
+     "D8-SKETCHUP-CENSUS-0534",
+     "D8-SKETCHUP-CENSUS-0535",
+     "D8-SKETCHUP-CENSUS-0536",
+     "D8-SKETCHUP-CENSUS-0576",
+     "D8-SKETCHUP-CENSUS-0577",
+     "D8-SKETCHUP-CENSUS-0581",
+     "D8-SKETCHUP-CENSUS-0583",
+     "D8-SKETCHUP-CENSUS-0584",
+     "D8-SKETCHUP-CENSUS-0587",
+     "D8-SKETCHUP-CENSUS-0588",
+     "D8-SKETCHUP-CENSUS-0589",
+     "D8-SKETCHUP-CENSUS-0590",
+     "D8-SKETCHUP-CENSUS-0591",
+     "D8-SKETCHUP-CENSUS-0592",
+     "D8-SKETCHUP-CENSUS-0594",
+     "D8-SKETCHUP-CENSUS-0595",
+     "D8-SKETCHUP-CENSUS-0612",
+     "D8-SKETCHUP-CENSUS-0616",
+     "D8-SKETCHUP-CENSUS-0618",
+     "D8-SKETCHUP-CENSUS-0619",
+     "D8-SKETCHUP-CENSUS-0605",
+     "D8-SKETCHUP-CENSUS-0606",
+     "D8-SKETCHUP-CENSUS-0608",
+     "D8-SKETCHUP-CENSUS-0609",
+     "D8-SKETCHUP-CENSUS-0610",
+     "D8-GH-CENSUS-0089",
+     "D8-GH-CENSUS-0088"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-SKETCHUP-CENSUS-0031",
+   "tests": [
+    "extra::FamCensusSixtySixViewEdges"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2900"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0032",
+   "tests": [
+    "extra::FamCensusSixtySixViewBackEdges"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2901"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0033",
+   "tests": [
+    "extra::FamCensusSixtySixViewMonochrome"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2902"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0034",
+   "tests": [
+    "extra::FamCensusSixtySixContextRestOfModel"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every declared word in any letter case and with blanks around it is accepted and stored in its lower-case spelling"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a declared word, another word, a number, empty, blanks only) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2903"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0035",
+   "tests": [
+    "extra::FamCensusSixtySixContextSimilarInstances"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every declared word in any letter case and with blanks around it is accepted and stored in its lower-case spelling"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a declared word, another word, a number, empty, blanks only) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2904"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0050",
+   "tests": [
+    "extra::FamCensusSixtySixViewPhotoOverlay"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2905"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0137",
+   "tests": [
+    "extra::FamCensusSixtySixTextureProjected"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2906"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0144",
+   "tests": [
+    "extra::FamCensusSixtySixDimensionTextAlignScreen"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every declared word in any letter case and with blanks around it is accepted and stored in its lower-case spelling"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a declared word, another word, a number, empty, blanks only) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the word screen is one of the declared words: it is accepted, stored and written to the saved text under this key"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2907"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0145",
+   "tests": [
+    "extra::FamCensusSixtySixDimensionTextAlignLine"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every declared word in any letter case and with blanks around it is accepted and stored in its lower-case spelling"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a declared word, another word, a number, empty, blanks only) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the word line is one of the declared words: it is accepted, stored and written to the saved text under this key"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2908"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0146",
+   "tests": [
+    "extra::FamCensusSixtySixDimensionHighlightUnanchored"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2909"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0150",
+   "tests": [
+    "extra::FamCensusSixtySixDimensionTextPosition"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every declared word in any letter case and with blanks around it is accepted and stored in its lower-case spelling"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a declared word, another word, a number, empty, blanks only) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2910"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0151",
+   "tests": [
+    "extra::FamCensusSixtySixLeaderAnchorPushpin"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every declared word in any letter case and with blanks around it is accepted and stored in its lower-case spelling"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a declared word, another word, a number, empty, blanks only) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the word pushpin is one of the declared words: it is accepted, stored and written to the saved text under this key"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2911"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0152",
+   "tests": [
+    "extra::FamCensusSixtySixLeaderAnchorViewBased"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every declared word in any letter case and with blanks around it is accepted and stored in its lower-case spelling"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a declared word, another word, a number, empty, blanks only) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the word view_based is one of the declared words: it is accepted, stored and written to the saved text under this key"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2912"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0155",
+   "tests": [
+    "extra::FamCensusSixtySixText3dHeight"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 10,
+   "own_killed": 10,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2913"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0156",
+   "tests": [
+    "extra::FamCensusSixtySixText3dExtruded"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2914"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0157",
+   "tests": [
+    "extra::FamCensusSixtySixText3dFilled"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2915"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0158",
+   "tests": [
+    "extra::FamCensusSixtySixText3dAlign"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every declared word in any letter case and with blanks around it is accepted and stored in its lower-case spelling"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a declared word, another word, a number, empty, blanks only) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2916"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0164",
+   "tests": [
+    "extra::FamCensusSixtySixSectionPlaneSymbol"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2917"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0169",
+   "tests": [
+    "extra::FamCensusSixtySixPhotoOpacity"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 10,
+   "own_killed": 10,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2918"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0111",
+   "tests": [
+    "extra::FamCensusSixtySixDrawClickDragRelease"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2919"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0112",
+   "tests": [
+    "extra::FamCensusSixtySixDrawContinueLine"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2920"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0626",
+   "tests": [
+    "extra::FamCensusSixtySixPrintFitToPage"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2921"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0627",
+   "tests": [
+    "extra::FamCensusSixtySixPrintUseModelExtents"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2922"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0628",
+   "tests": [
+    "extra::FamCensusSixtySixPrintScale"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 10,
+   "own_killed": 10,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2923"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0630",
+   "tests": [
+    "extra::FamCensusSixtySixPrintHighAccuracyLines"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2924"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0631",
+   "tests": [
+    "extra::FamCensusSixtySixPrintQuality"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every declared word in any letter case and with blanks around it is accepted and stored in its lower-case spelling"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a declared word, another word, a number, empty, blanks only) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2925"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0632",
+   "tests": [
+    "extra::FamCensusSixtySixPrintPaperSize"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every declared word in any letter case and with blanks around it is accepted and stored in its lower-case spelling"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a declared word, another word, a number, empty, blanks only) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2926"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0633",
+   "tests": [
+    "extra::FamCensusSixtySixPrintOrientation"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every declared word in any letter case and with blanks around it is accepted and stored in its lower-case spelling"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a declared word, another word, a number, empty, blanks only) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2927"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0634",
+   "tests": [
+    "extra::FamCensusSixtySixAnimationWidth"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2928"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0635",
+   "tests": [
+    "extra::FamCensusSixtySixAnimationLoopToStart"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2929"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0636",
+   "tests": [
+    "extra::FamCensusSixtySixAnimationSmoothFrames"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2930"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0637",
+   "tests": [
+    "extra::FamCensusSixtySixAnimationAskEachTime"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2931"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0534",
+   "tests": [
+    "extra::FamCensusSixtySixLayoutShowGrid"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2932"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0535",
+   "tests": [
+    "extra::FamCensusSixtySixLayoutSnapToGrid"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2933"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0536",
+   "tests": [
+    "extra::FamCensusSixtySixLayoutShowMargins"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2934"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0576",
+   "tests": [
+    "extra::FamCensusSixtySixViewportKeepScale"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2935"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0577",
+   "tests": [
+    "extra::FamCensusSixtySixViewportResolution"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every declared word in any letter case and with blanks around it is accepted and stored in its lower-case spelling"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a declared word, another word, a number, empty, blanks only) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2936"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0581",
+   "tests": [
+    "extra::FamCensusSixtySixViewportFog"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2937"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0583",
+   "tests": [
+    "extra::FamCensusSixtySixShapeFillColor"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "six hexadecimal digits, with or without a leading # and in either letter case, are accepted and stored as # followed by six capital digits"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (five or seven digits, a character that is not a hexadecimal digit, a doubled #, empty, another notation) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2938"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0584",
+   "tests": [
+    "extra::FamCensusSixtySixShapeStrokeColor"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "six hexadecimal digits, with or without a leading # and in either letter case, are accepted and stored as # followed by six capital digits"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (five or seven digits, a character that is not a hexadecimal digit, a doubled #, empty, another notation) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2939"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0587",
+   "tests": [
+    "extra::FamCensusSixtySixTextFont"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2940"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0588",
+   "tests": [
+    "extra::FamCensusSixtySixTextSize"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 10,
+   "own_killed": 10,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2941"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0589",
+   "tests": [
+    "extra::FamCensusSixtySixTextBold"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2942"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0590",
+   "tests": [
+    "extra::FamCensusSixtySixTextItalic"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2943"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0591",
+   "tests": [
+    "extra::FamCensusSixtySixTextUnderline"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2944"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0592",
+   "tests": [
+    "extra::FamCensusSixtySixTextAlignment"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every declared word in any letter case and with blanks around it is accepted and stored in its lower-case spelling"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a declared word, another word, a number, empty, blanks only) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2945"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0594",
+   "tests": [
+    "extra::FamCensusSixtySixLayoutDimensionDigits"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2946"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0595",
+   "tests": [
+    "extra::FamCensusSixtySixLayoutDimensionOffset"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 10,
+   "own_killed": 10,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2947"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0612",
+   "tests": [
+    "extra::FamCensusSixtySixTextLineSpacing"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 10,
+   "own_killed": 10,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2948"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0616",
+   "tests": [
+    "extra::FamCensusSixtySixShapeDashScale"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 10,
+   "own_killed": 10,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2949"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0618",
+   "tests": [
+    "extra::FamCensusSixtySixShapeArrowSize"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 10,
+   "own_killed": 10,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2950"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0619",
+   "tests": [
+    "extra::FamCensusSixtySixShapeOpacity"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 10,
+   "own_killed": 10,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2951"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0605",
+   "tests": [
+    "extra::FamCensusSixtySixExportCadVersion"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every declared word in any letter case and with blanks around it is accepted and stored in its lower-case spelling"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a declared word, another word, a number, empty, blanks only) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2952"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0606",
+   "tests": [
+    "extra::FamCensusSixtySixExportCadUnits"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every declared word in any letter case and with blanks around it is accepted and stored in its lower-case spelling"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a declared word, another word, a number, empty, blanks only) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2953"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0608",
+   "tests": [
+    "extra::FamCensusSixtySixLayerShared"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2954"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0609",
+   "tests": [
+    "extra::FamCensusSixtySixLayerVisible"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2955"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0610",
+   "tests": [
+    "extra::FamCensusSixtySixLayerLocked"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-2956"
+   ]
+  },
+  {
+   "id": "D8-GH-CENSUS-0089",
+   "tests": [
+    "extra::FamCensusSixtySixParameterUnitize"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-GH-SPLITB-2957"
+   ]
+  },
+  {
+   "id": "D8-GH-CENSUS-0088",
+   "tests": [
+    "extra::FamCensusSixtySixObjectDisplayName"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census66_gate/sk66.json",
+    "parity/qc/w0_p2_census66_gate/ms66.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5,
+   "split_rows": [
+    "D8-GH-SPLITB-2958"
+   ]
+  }
+ ]
+}

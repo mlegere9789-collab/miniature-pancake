@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 74,
+"original": "MkChoice(\"print.quality\", {\"draft\", \"normal\", \"high\"}, \"normal\"),",
+"mutated": "MkChoice(\"print.quality\", {\"draft\", \"normal\", \"high\"}, \"draft\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 74,
+"original": "MkChoice(\"print.quality\", {\"draft\", \"normal\", \"high\"}, \"normal\"),",
+"mutated": "MkChoice(\"print.qualityx\", {\"draft\", \"normal\", \"high\"}, \"normal\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 74,
+"original": "MkChoice(\"print.quality\", {\"draft\", \"normal\", \"high\"}, \"normal\"),",
+"mutated": "MkChoice(\"print.quality\", {\"draftz\", \"normal\", \"high\"}, \"normal\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 74,
+"original": "MkChoice(\"print.quality\", {\"draft\", \"normal\", \"high\"}, \"normal\"),",
+"mutated": "MkChoice(\"print.quality\", {\"draft\", \"normal\"}, \"normal\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

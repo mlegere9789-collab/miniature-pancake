@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 56,
+"original": "MkSwitch(\"text.italic\", false),",
+"mutated": "MkSwitch(\"text.italic\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 56,
+"original": "MkSwitch(\"text.italic\", false),",
+"mutated": "MkSwitch(\"text.italicx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

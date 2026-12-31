@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 31,
+"original": "MkSwitch(\"view.photo_overlay\", true),",
+"mutated": "MkSwitch(\"view.photo_overlay\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 31,
+"original": "MkSwitch(\"view.photo_overlay\", true),",
+"mutated": "MkSwitch(\"view.photo_overlayx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

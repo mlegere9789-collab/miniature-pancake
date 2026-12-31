@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 35,
+"original": "MkChoice(\"dimension.text_align\", {\"screen\", \"line\"}, \"screen\"),",
+"mutated": "MkChoice(\"dimension.text_align\", {\"screen\", \"line\"}, \"line\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 35,
+"original": "MkChoice(\"dimension.text_align\", {\"screen\", \"line\"}, \"screen\"),",
+"mutated": "MkChoice(\"dimension.text_alignx\", {\"screen\", \"line\"}, \"screen\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 35,
+"original": "MkChoice(\"dimension.text_align\", {\"screen\", \"line\"}, \"screen\"),",
+"mutated": "MkChoice(\"dimension.text_align\", {\"screenz\", \"line\"}, \"screen\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 35,
+"original": "MkChoice(\"dimension.text_align\", {\"screen\", \"line\"}, \"screen\"),",
+"mutated": "MkChoice(\"dimension.text_align\", {\"screen\"}, \"screen\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

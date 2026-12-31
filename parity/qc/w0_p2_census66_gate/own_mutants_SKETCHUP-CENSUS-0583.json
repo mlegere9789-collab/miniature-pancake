@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 51,
+"original": "MkColour(\"shape.fill_color\", \"#FFFFFF\"),",
+"mutated": "MkColour(\"shape.fill_color\", \"#0FFFFF\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 51,
+"original": "MkColour(\"shape.fill_color\", \"#FFFFFF\"),",
+"mutated": "MkColour(\"shape.fill_colorx\", \"#FFFFFF\"),",
+"status": "killed",
+"round": "key renamed"
+}
+]

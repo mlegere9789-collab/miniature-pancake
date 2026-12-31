@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 46,
+"original": "MkSwitch(\"layout.snap_to_grid\", true),",
+"mutated": "MkSwitch(\"layout.snap_to_grid\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 46,
+"original": "MkSwitch(\"layout.snap_to_grid\", true),",
+"mutated": "MkSwitch(\"layout.snap_to_gridx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

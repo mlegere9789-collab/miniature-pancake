@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 36,
+"original": "MkSwitch(\"dimension.highlight_unanchored\", false),",
+"mutated": "MkSwitch(\"dimension.highlight_unanchored\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 36,
+"original": "MkSwitch(\"dimension.highlight_unanchored\", false),",
+"mutated": "MkSwitch(\"dimension.highlight_unanchoredx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 55,
+"original": "MkSwitch(\"text.bold\", false),",
+"mutated": "MkSwitch(\"text.bold\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 55,
+"original": "MkSwitch(\"text.bold\", false),",
+"mutated": "MkSwitch(\"text.boldx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 80,
+"original": "MkSwitch(\"animation.ask_each_time\", true),",
+"mutated": "MkSwitch(\"animation.ask_each_time\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 80,
+"original": "MkSwitch(\"animation.ask_each_time\", true),",
+"mutated": "MkSwitch(\"animation.ask_each_timex\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 26,
+"original": "MkSwitch(\"view.edges\", true),",
+"mutated": "MkSwitch(\"view.edges\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 26,
+"original": "MkSwitch(\"view.edges\", true),",
+"mutated": "MkSwitch(\"view.edgesx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 73,
+"original": "MkSwitch(\"print.high_accuracy_lines\", false),",
+"mutated": "MkSwitch(\"print.high_accuracy_lines\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 73,
+"original": "MkSwitch(\"print.high_accuracy_lines\", false),",
+"mutated": "MkSwitch(\"print.high_accuracy_linesx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

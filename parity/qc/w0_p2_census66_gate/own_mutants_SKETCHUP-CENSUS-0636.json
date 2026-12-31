@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 79,
+"original": "MkSwitch(\"animation.smooth_frames\", true),",
+"mutated": "MkSwitch(\"animation.smooth_frames\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 79,
+"original": "MkSwitch(\"animation.smooth_frames\", true),",
+"mutated": "MkSwitch(\"animation.smooth_framesx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

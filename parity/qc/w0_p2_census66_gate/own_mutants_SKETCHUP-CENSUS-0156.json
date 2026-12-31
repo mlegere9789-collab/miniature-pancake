@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 40,
+"original": "MkSwitch(\"text3d.extruded\", false),",
+"mutated": "MkSwitch(\"text3d.extruded\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 40,
+"original": "MkSwitch(\"text3d.extruded\", false),",
+"mutated": "MkSwitch(\"text3d.extrudedx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

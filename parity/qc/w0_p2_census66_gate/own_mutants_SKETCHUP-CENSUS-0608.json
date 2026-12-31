@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 63,
+"original": "MkSwitch(\"layer.shared\", false),",
+"mutated": "MkSwitch(\"layer.shared\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 63,
+"original": "MkSwitch(\"layer.shared\", false),",
+"mutated": "MkSwitch(\"layer.sharedx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

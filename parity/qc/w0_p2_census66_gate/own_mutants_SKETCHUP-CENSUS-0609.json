@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 64,
+"original": "MkSwitch(\"layer.visible\", true),",
+"mutated": "MkSwitch(\"layer.visible\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 64,
+"original": "MkSwitch(\"layer.visible\", true),",
+"mutated": "MkSwitch(\"layer.visiblex\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

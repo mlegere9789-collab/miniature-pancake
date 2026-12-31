@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 65,
+"original": "MkSwitch(\"layer.locked\", false),",
+"mutated": "MkSwitch(\"layer.locked\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 65,
+"original": "MkSwitch(\"layer.locked\", false),",
+"mutated": "MkSwitch(\"layer.lockedx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

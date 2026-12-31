@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 45,
+"original": "MkSwitch(\"layout.show_grid\", false),",
+"mutated": "MkSwitch(\"layout.show_grid\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 45,
+"original": "MkSwitch(\"layout.show_grid\", false),",
+"mutated": "MkSwitch(\"layout.show_gridx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

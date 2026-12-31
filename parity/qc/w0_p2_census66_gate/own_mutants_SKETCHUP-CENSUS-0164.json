@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 43,
+"original": "MkText(\"section.plane_symbol\", \"\", 8, true),",
+"mutated": "MkText(\"section.plane_symbol\", \"X\", 8, true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 43,
+"original": "MkText(\"section.plane_symbol\", \"\", 8, true),",
+"mutated": "MkText(\"section.plane_symbolx\", \"\", 8, true),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 43,
+"original": "MkText(\"section.plane_symbol\", \"\", 8, true),",
+"mutated": "MkText(\"section.plane_symbol\", \"\", 9, true),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 43,
+"original": "MkText(\"section.plane_symbol\", \"\", 8, true),",
+"mutated": "MkText(\"section.plane_symbol\", \"\", 7, true),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 43,
+"original": "MkText(\"section.plane_symbol\", \"\", 8, true),",
+"mutated": "MkText(\"section.plane_symbol\", \"\", 8, false),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

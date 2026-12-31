@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 76,
+"original": "MkChoice(\"print.orientation\", {\"portrait\", \"landscape\"}, \"portrait\"),",
+"mutated": "MkChoice(\"print.orientation\", {\"portrait\", \"landscape\"}, \"landscape\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 76,
+"original": "MkChoice(\"print.orientation\", {\"portrait\", \"landscape\"}, \"portrait\"),",
+"mutated": "MkChoice(\"print.orientationx\", {\"portrait\", \"landscape\"}, \"portrait\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 76,
+"original": "MkChoice(\"print.orientation\", {\"portrait\", \"landscape\"}, \"portrait\"),",
+"mutated": "MkChoice(\"print.orientation\", {\"portraitz\", \"landscape\"}, \"portrait\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 76,
+"original": "MkChoice(\"print.orientation\", {\"portrait\", \"landscape\"}, \"portrait\"),",
+"mutated": "MkChoice(\"print.orientation\", {\"portrait\"}, \"portrait\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

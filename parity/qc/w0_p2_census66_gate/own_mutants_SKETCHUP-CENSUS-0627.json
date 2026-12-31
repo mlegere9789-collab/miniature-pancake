@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 71,
+"original": "MkSwitch(\"print.use_model_extents\", false),",
+"mutated": "MkSwitch(\"print.use_model_extents\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 71,
+"original": "MkSwitch(\"print.use_model_extents\", false),",
+"mutated": "MkSwitch(\"print.use_model_extentsx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

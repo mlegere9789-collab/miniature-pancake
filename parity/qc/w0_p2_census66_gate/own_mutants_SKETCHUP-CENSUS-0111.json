@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 32,
+"original": "MkSwitch(\"draw.click_drag_release\", false),",
+"mutated": "MkSwitch(\"draw.click_drag_release\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 32,
+"original": "MkSwitch(\"draw.click_drag_release\", false),",
+"mutated": "MkSwitch(\"draw.click_drag_releasex\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

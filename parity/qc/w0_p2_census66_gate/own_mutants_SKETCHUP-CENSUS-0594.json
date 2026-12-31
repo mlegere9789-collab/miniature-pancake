@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 59,
+"original": "MkWhole(\"layout.dimension_digits\", 2, 0, 8),",
+"mutated": "MkWhole(\"layout.dimension_digits\", 3, 0, 8),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 59,
+"original": "MkWhole(\"layout.dimension_digits\", 2, 0, 8),",
+"mutated": "MkWhole(\"layout.dimension_digitsx\", 2, 0, 8),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 59,
+"original": "MkWhole(\"layout.dimension_digits\", 2, 0, 8),",
+"mutated": "MkWhole(\"layout.dimension_digits\", 2, 1, 8),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 59,
+"original": "MkWhole(\"layout.dimension_digits\", 2, 0, 8),",
+"mutated": "MkWhole(\"layout.dimension_digits\", 2, -1, 8),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 59,
+"original": "MkWhole(\"layout.dimension_digits\", 2, 0, 8),",
+"mutated": "MkWhole(\"layout.dimension_digits\", 2, 0, 9),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 59,
+"original": "MkWhole(\"layout.dimension_digits\", 2, 0, 8),",
+"mutated": "MkWhole(\"layout.dimension_digits\", 2, 0, 7),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

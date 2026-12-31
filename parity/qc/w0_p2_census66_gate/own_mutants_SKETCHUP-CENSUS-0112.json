@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 33,
+"original": "MkSwitch(\"draw.continue_line\", false),",
+"mutated": "MkSwitch(\"draw.continue_line\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/sketch_settings_census66.h",
+"line": 33,
+"original": "MkSwitch(\"draw.continue_line\", false),",
+"mutated": "MkSwitch(\"draw.continue_linex\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]
