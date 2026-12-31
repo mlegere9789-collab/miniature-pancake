@@ -175,6 +175,7 @@ def prop_rows():
         C(2, "negative factor in a symmetric range", "set_int wm.neg 2", "scale_int wm.neg -1", "get wm.neg"),
         C(2, "wide range keeps large exact values", "decl_int big.v -1152921504606846976 1152921504606846976 1152921504606846976", "scale_int big.v 1", "get big.v", "scale_int big.v 0.5", "get big.v", "scale_int big.v 4", "get big.v", "scale_int big.v -8", "get big.v"),
         C(2, "limits of the long long range clamp", "decl_int ext.v -9223372036854775808 9223372036854775807 5", "scale_int ext.v 1e30", "get ext.v", "scale_int ext.v 1", "get ext.v", "scale_int ext.v -1e30", "get ext.v", "scale_int ext.v 1", "get ext.v", "scale_int ext.v 0.5", "get ext.v"),
+        C(2, "product just beyond the lower limit clamps", "decl_int ext.v -9223372036854775808 9223372036854775807 9223372036854775807", "scale_int ext.v -1.5", "get ext.v", "scale_int ext.v -1", "get ext.v"),
         C(2, "huge factor on a small value", "set_int wm.count 3", "scale_int wm.count 1e300", "get wm.count", "scale_int wm.count -1e300", "get wm.count"),
         C(3, "not a number factor", "scale_int wm.count nan", "get wm.count", "depth"),
         C(3, "infinite factor", "scale_int wm.count inf", "scale_int wm.count -inf", "get wm.count", "depth"),

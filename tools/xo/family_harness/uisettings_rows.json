@@ -330,11 +330,11 @@
   "rest": "context path lookup, the reference application's own rounding and limit rules for this operator, the exact rounding of stored values or products beyond 2 to the power 53 that double precision cannot hold, and the report line",
   "counts": {
    "1": 4,
-   "2": 9,
+   "2": 10,
    "3": 4,
    "4": 1
   },
-  "corpus": "18 scripted cases (4 main, 9 edge, 4 refusal, 1 undo and redo) run against the kernel model, expected transcripts from tools/xo/family_harness/oracle_uisettings.py",
+  "corpus": "19 scripted cases (4 main, 10 edge, 4 refusal, 1 undo and redo) run against the kernel model, expected transcripts from tools/xo/family_harness/oracle_uisettings.py",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every transcript line is compared as exact text; floats are printed with 12 significant digits"
