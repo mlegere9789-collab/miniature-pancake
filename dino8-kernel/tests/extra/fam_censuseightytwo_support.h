@@ -151,6 +151,16 @@ inline void CheckSaveReload(const char* row) {
   Ck(back.Get(c.key) == alt.second, row, "load", "the value comes back as " + alt.second + ", got " + back.Get(c.key));
   Ck(back.UndoDepth() == 0 && back.RedoDepth() == 0, row, "load", "a loaded model starts with empty lists");
   Ck(back.Save() == text, row, "load", "the loaded model saves the same text");
+  // every accepted value round-trips through the saved text, texts with an equals sign or a leading hash included
+  for (const auto& a : c.accept) {
+    ms::Model one;
+    std::string m1;
+    Ck(one.Set(c.key, a.first, m1), row, Short(a.first).c_str(), "accepted before the round trip");
+    ms::Model two;
+    Ck(two.Load(one.Save()) == 0, row, Short(a.first).c_str(), "the saved text loads without a bad line");
+    Ck(two.Get(c.key) == a.second, row, Short(a.first).c_str(), "the round trip keeps " + std::string(a.second) + ", got " + two.Get(c.key));
+    Ck(two.Save() == one.Save(), row, Short(a.first).c_str(), "the round trip saves the same text");
+  }
 }
 
 inline void CheckLoad(const char* row) {

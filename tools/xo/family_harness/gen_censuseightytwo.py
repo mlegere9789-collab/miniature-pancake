@@ -235,7 +235,8 @@ def offers(spec):
         cands = ["#a1B2c3", "a1B2c3", "#000000", "#FFFFFF", " #ff00ff ", "123456", "#abcdef", "ABCDEF", "", "#fff", "#12345", "#1234567", "#GGGGGG", "##112233", "12 456", "#12345g", "rgb(1,2,3)", "#", "0x112233", "#12-456"]
     elif kind == "t":
         mx, empty = par
-        cands = ["x", "  padded  ", "a b", "a" * mx, "a" * (mx + 1), "", "   ", "tab\tinside", "line\nbreak", "ctl\001", "del\177", "\tlead", "trail \t", " ", "\t", "\t\t", "caf\u00e9", "\u00e9" * (mx // 2), "\u00e9" * (mx // 2 + 1), "a" * (mx - 1) + " "]
+        cands = ["x", "  padded  ", "a b", "a" * mx, "a" * (mx + 1), "", "   ", "tab\tinside", "line\nbreak", "ctl\001", "del\177", "\tlead", "trail \t", " ", "\t", "\t\t", "caf\u00e9", "\u00e9" * (mx // 2), "\u00e9" * (mx // 2 + 1), "a" * (mx - 1) + " ",
+                "a=b", "k=v=w", "#hash", "=lead", "trail=", "x=#y", " # spaced hash", "=", "a==b"]
     acc, rej, seen = [], [], set()
     for c in cands:
         if c in seen:
@@ -308,13 +309,31 @@ def undo_script(spec, acc):
         do_undo()
         setv(v1)
     do_redo()
+    # a deep chain: eight changes that alternate over the default and the distinct accepted values, then undo all, redo all, undo all again
+    pool = [d] + vals
+    for i in range(8):
+        nxt = [p for p in pool if p != cur]
+        setv(nxt[i % len(nxt)])
+    for _ in range(8):
+        do_undo()
+    for _ in range(8):
+        do_redo()
+    for _ in range(8):
+        do_undo()
+    do_undo()  # past the start after the long walk
+    for _ in range(8):
+        do_redo()
+    do_redo()  # past the end after the long walk
     return out
 
 
 def load_cases(spec, acc, rej):
     """texts for Load: (text, bad lines, value of the key afterwards)"""
     key, d = spec[1], default_text(spec)
-    vals = [c for _, c in acc if c != d]
+    vals = []
+    for _, c in acc:
+        if c != d and c not in vals:
+            vals.append(c)
     a1 = vals[0]
     a2 = vals[1] if len(vals) > 1 else a1
     bad_value = rej[0] if rej else None
@@ -349,6 +368,17 @@ def load_cases(spec, acc, rej):
     texts = ["", "%s=%s\n" % (key, a1), "%s=%s\n%s=%s\n" % (key, a1, key, a2), "nosuch.key=1\n%s=%s\n" % (key, a1), "%s %s\n" % (key, a1), "  %s = %s  \r\n# comment\n\n%s\n" % (key, a1, "   "),
              "%s=%s\nx" % (key, a1), "%s=%s\n\n\n" % (key, a1), "\n%s=%s" % (key, a1), "x", "%s=%s\r\n%s=zz\r\n" % (key, a1, key), "junk\n%s=%s\n" % (key, a1), "%s=%s\njunk\n" % (key, a1),
              "%s\n" % key, "=%s\n" % a1, "%s=%s" % (key, a1), "# %s=%s\n" % (key, a1)]
+    # the later of two lines for one key wins, whichever of the two is the default or the other value
+    texts.append("%s=%s\n%s=%s\n" % (key, a1, key, d))
+    texts.append("%s=%s\n%s=%s\n" % (key, d, key, a1))
+    if a2 != a1:
+        texts.append("%s=%s\n%s=%s\n" % (key, a2, key, a1))
+    texts.append("%s=%s\n%s=%s\n%s=%s\n" % (key, a1, key, a2, key, d))
+    # values that hold an equals sign or start with a hash: the line is split at the first equals sign and only a line that starts with a hash is a comment
+    for v in vals:
+        if "=" in v or v.startswith("#"):
+            texts.append("%s=%s\n" % (key, v))
+            texts.append("  %s = %s  \r\n" % (key, v))
     if bad_value is not None:
         texts.append("%s=%s\n" % (key, bad_value.replace("\n", "").replace("\r", "")) if "\n" not in bad_value and "\r" not in bad_value else "%s=zz\n" % key)
         texts.append("%s=%s\n%s=%s\n" % (key, a1, key, "zz" if spec[2] != "t" else "a\001"))
