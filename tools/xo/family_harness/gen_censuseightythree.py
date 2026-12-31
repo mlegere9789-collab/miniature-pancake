@@ -1082,6 +1082,7 @@ def preset_cases(pname, rid):
     run_case(rid, "reject", ["preset " + pname, "preset " + pname, "preset nosuch", "preset", "preset Meshing", "toggle Extra on", "undo", "redo"], 1)
     run_case(rid, "reject", ["toggle Extra on", "preset " + pname], 1)
     acc, rej, flips = [], [], []
+    ext, lastacc = [], []
     for l in lines:
         w = l.split()
         k, n = w[0], w[1]
@@ -1091,26 +1092,47 @@ def preset_cases(pname, rid):
             acc += ["set %s %s" % (n, lo), "set %s %s" % (n, hi)]
             below = "%.15g" % (lov - max(abs(lov), 1e-3) * 1e-6) if k == "number" else str(int(lov) - 1)
             above = "%.15g" % (hiv + max(abs(hiv), 1e-3) * 1e-6) if k == "number" else str(int(hiv) + 1)
-            rej += ["set %s %s" % (n, below), "set %s %s" % (n, above), "set %s abc" % n]
+            rej += ["set %s %s" % (n, below), "set %s %s" % (n, above), "set %s abc" % n, "pick %s" % n, "pick %s abc" % n]
             if k == "integer":
-                rej.append("set %s 1.5" % n)
+                rej += ["set %s 1.5" % n, "set %s +" % n, "set %s -" % n, "set %s 0000000005" % n, "set %s -+5" % n, "set %s 1e1" % n]
             mid = ntext((lov + hiv) / 2) if k == "number" else str((int(lov) + int(hiv)) // 2)
             acc.append("set %s %s" % (n, mid))
+            ext.append("pick %s %s" % (n, lo))
+            if k == "integer":
+                ext += ["set %s %09d" % (n, int(mid)), "set %s +%d" % (n, int(lo))]
         elif k == "toggle":
             acc += ["pick " + n, "pick " + n, "set %s on" % n, "set %s off" % n]
             rej += ["set %s maybe" % n]
+            ext += ["set %s TRUE" % n, "set %s 0" % n, "set %s 1" % n, "set %s false" % n, "set %s ON" % n, "set %s Off" % n, "pick %s on" % n, "pick %s off" % n]
         elif k == "choice":
             for x in w[3].split("|"):
                 acc.append("set %s %s" % (n, x))
-            rej += ["set %s %s" % (n, w[3].split("|")[0].upper()), "set %s nosuchword" % n]
+            rej += ["set %s %s" % (n, w[3].split("|")[0].upper()), "set %s nosuchword" % n, "pick %s" % n, "pick %s nosuchword" % n]
+            ext.append("pick %s %s" % (n, w[3].split("|")[-1]))
         elif k == "colour":
             acc += ["set %s #00ff7f" % n, "set %s 123abc" % n]
-            rej += ["set %s #12345" % n, "set %s #12345g" % n]
-    run_case(rid, "effect", ["preset " + pname] + acc, 1)
+            rej += ["set %s #12345" % n, "set %s #12345g" % n, "pick %s" % n]
+            ext.append("pick %s #A1b2C3" % n)
+        lastacc = [a for a in acc + ext if a.split()[1] == n]
+    rej += ["", "set", "set NoSuch", "set NoSuch 1", "set %s 1 2" % lines[0].split()[1], "pick", "pick NoSuch", "pick NoSuch 1", "pick %s 1 2" % lines[0].split()[1], "reset now", "undo now", "redo now",
+            "frobnicate", "preset", "preset %s extra" % pname]
+    run_case(rid, "effect", ["preset " + pname] + acc + ext, 1)
     run_case(rid, "reject", ["preset " + pname] + rej, 1)
     run_case(rid, "undo", ["preset " + pname] + acc[:4] + ["undo", "undo", "redo", "reset", "undo", "undo", "undo", "undo", "undo", "redo", "redo"] + acc[4:6] + ["reset", "reset", "undo", "redo"], 1)
+    run_case(rid, "undo", ["preset " + pname] + lastacc + ["undo", "undo", "redo", "undo", "undo", "undo", "redo", "reset", "undo", "redo"], 1)
+    run_case(rid, "undo", ["preset " + pname, acc[0], acc[1], "undo", acc[2], "redo", "undo", "undo", "redo", "redo", "redo"], 1)
     run_case(rid, "effect", ["preset " + pname, "reset"] + acc[:3] + ["reset", "reset", "undo"], 1)
     run_case(rid, "effect", ["preset " + pname] + acc + ["pick %s" % lines[-1].split()[1]], 1)
+    o = POptions()
+    for l in ["preset " + pname] + acc[:3] + lastacc:
+        o.exec(l)
+    good = o.save()
+    run_load(rid, [], good, 1)
+    run_load(rid, ["toggle Old on", "set Old off"], good, 1, ["undo", "redo"])
+    run_load(rid, ["toggle Old on"], "\n  \n" + good.replace("\n", "\n\n") + "   \n", 1, ["undo"])
+    run_load(rid, ["toggle Old on", "set Old off"], good + "set Zz 1\n", 1, ["undo"])
+    run_load(rid, ["toggle Old on"], good + "frob\n" + good, 1)
+    run_load(rid, ["toggle Old on"], "", 1)
 
 
 def option_loads():

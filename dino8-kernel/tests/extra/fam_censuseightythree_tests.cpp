@@ -257,6 +257,7 @@ D8_EXTRA_TEST(FamCensusEightyThreeApplicationSettings) {
   fam_censuseightythree::CheckCases("D8-RHINO-CENSUS-0163", "effect", fam_censuseightythree::k_cases);
   // clause: D8-RHINO-CENSUS-0163 c3
   fam_censuseightythree::CheckCases("D8-RHINO-CENSUS-0163", "reject", fam_censuseightythree::k_cases);
+  fam_censuseightythree::CheckLoads("D8-RHINO-CENSUS-0163", fam_censuseightythree::k_loads);
   // clause: D8-RHINO-CENSUS-0163 c4
   fam_censuseightythree::CheckRoundTrip("D8-RHINO-CENSUS-0163", fam_censuseightythree::k_cases);
   // clause: D8-RHINO-CENSUS-0163 c5
@@ -270,6 +271,7 @@ D8_EXTRA_TEST(FamCensusEightyThreeMeshingParameters) {
   fam_censuseightythree::CheckCases("D8-RHINO-CENSUS-0196", "effect", fam_censuseightythree::k_cases);
   // clause: D8-RHINO-CENSUS-0196 c3
   fam_censuseightythree::CheckCases("D8-RHINO-CENSUS-0196", "reject", fam_censuseightythree::k_cases);
+  fam_censuseightythree::CheckLoads("D8-RHINO-CENSUS-0196", fam_censuseightythree::k_loads);
   // clause: D8-RHINO-CENSUS-0196 c4
   fam_censuseightythree::CheckRoundTrip("D8-RHINO-CENSUS-0196", fam_censuseightythree::k_cases);
   // clause: D8-RHINO-CENSUS-0196 c5
@@ -283,6 +285,7 @@ D8_EXTRA_TEST(FamCensusEightyThreeSubDDisplayParameters) {
   fam_censuseightythree::CheckCases("D8-RHINO-CENSUS-0208", "effect", fam_censuseightythree::k_cases);
   // clause: D8-RHINO-CENSUS-0208 c3
   fam_censuseightythree::CheckCases("D8-RHINO-CENSUS-0208", "reject", fam_censuseightythree::k_cases);
+  fam_censuseightythree::CheckLoads("D8-RHINO-CENSUS-0208", fam_censuseightythree::k_loads);
   // clause: D8-RHINO-CENSUS-0208 c4
   fam_censuseightythree::CheckRoundTrip("D8-RHINO-CENSUS-0208", fam_censuseightythree::k_cases);
   // clause: D8-RHINO-CENSUS-0208 c5
