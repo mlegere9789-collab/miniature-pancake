@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 33,
+"original": "MkText(\"zone.name\", \"Zone\", 64, false),",
+"mutated": "MkText(\"zone.name\", \"ZoneX\", 64, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 33,
+"original": "MkText(\"zone.name\", \"Zone\", 64, false),",
+"mutated": "MkText(\"zone.namex\", \"Zone\", 64, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 33,
+"original": "MkText(\"zone.name\", \"Zone\", 64, false),",
+"mutated": "MkText(\"zone.name\", \"Zone\", 65, false),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 33,
+"original": "MkText(\"zone.name\", \"Zone\", 64, false),",
+"mutated": "MkText(\"zone.name\", \"Zone\", 63, false),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 33,
+"original": "MkText(\"zone.name\", \"Zone\", 64, false),",
+"mutated": "MkText(\"zone.name\", \"Zone\", 64, true),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

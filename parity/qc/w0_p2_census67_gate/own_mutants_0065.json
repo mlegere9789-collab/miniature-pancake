@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 26,
+"original": "MkWhole(\"wall.top_link_offset\", 1, -50, 50),",
+"mutated": "MkWhole(\"wall.top_link_offset\", 2, -50, 50),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 26,
+"original": "MkWhole(\"wall.top_link_offset\", 1, -50, 50),",
+"mutated": "MkWhole(\"wall.top_link_offsetx\", 1, -50, 50),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 26,
+"original": "MkWhole(\"wall.top_link_offset\", 1, -50, 50),",
+"mutated": "MkWhole(\"wall.top_link_offset\", 1, -49, 50),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 26,
+"original": "MkWhole(\"wall.top_link_offset\", 1, -50, 50),",
+"mutated": "MkWhole(\"wall.top_link_offset\", 1, -51, 50),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 26,
+"original": "MkWhole(\"wall.top_link_offset\", 1, -50, 50),",
+"mutated": "MkWhole(\"wall.top_link_offset\", 1, -50, 51),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 26,
+"original": "MkWhole(\"wall.top_link_offset\", 1, -50, 50),",
+"mutated": "MkWhole(\"wall.top_link_offset\", 1, -50, 49),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

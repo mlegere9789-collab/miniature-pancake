@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 56,
+"original": "MkChoice(\"detail.boundary_shape\", {\"rectangle\", \"polygon\", \"ellipse\"}, \"rectangle\"),",
+"mutated": "MkChoice(\"detail.boundary_shape\", {\"rectangle\", \"polygon\", \"ellipse\"}, \"polygon\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 56,
+"original": "MkChoice(\"detail.boundary_shape\", {\"rectangle\", \"polygon\", \"ellipse\"}, \"rectangle\"),",
+"mutated": "MkChoice(\"detail.boundary_shapex\", {\"rectangle\", \"polygon\", \"ellipse\"}, \"rectangle\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 56,
+"original": "MkChoice(\"detail.boundary_shape\", {\"rectangle\", \"polygon\", \"ellipse\"}, \"rectangle\"),",
+"mutated": "MkChoice(\"detail.boundary_shape\", {\"rectanglez\", \"polygon\", \"ellipse\"}, \"rectangle\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 56,
+"original": "MkChoice(\"detail.boundary_shape\", {\"rectangle\", \"polygon\", \"ellipse\"}, \"rectangle\"),",
+"mutated": "MkChoice(\"detail.boundary_shape\", {\"rectangle\", \"polygon\"}, \"rectangle\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

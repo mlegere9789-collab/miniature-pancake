@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 49,
+"original": "MkChoice(\"text.list_style\", {\"none\", \"bullet\", \"numbered\"}, \"none\"),",
+"mutated": "MkChoice(\"text.list_style\", {\"none\", \"bullet\", \"numbered\"}, \"bullet\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 49,
+"original": "MkChoice(\"text.list_style\", {\"none\", \"bullet\", \"numbered\"}, \"none\"),",
+"mutated": "MkChoice(\"text.list_stylex\", {\"none\", \"bullet\", \"numbered\"}, \"none\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 49,
+"original": "MkChoice(\"text.list_style\", {\"none\", \"bullet\", \"numbered\"}, \"none\"),",
+"mutated": "MkChoice(\"text.list_style\", {\"nonez\", \"bullet\", \"numbered\"}, \"none\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_options.h",
+"line": 49,
+"original": "MkChoice(\"text.list_style\", {\"none\", \"bullet\", \"numbered\"}, \"none\"),",
+"mutated": "MkChoice(\"text.list_style\", {\"none\", \"bullet\"}, \"none\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]
