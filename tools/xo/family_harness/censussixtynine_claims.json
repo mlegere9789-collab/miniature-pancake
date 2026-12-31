@@ -1,0 +1,92 @@
+{
+ "file": "dino8-kernel/include/dino8/kernel/collab_session_model.h",
+ "note": "Claimed code: the whole new collaboration and project-session model header (collab_session_model.h, lines 29-1475: the text helpers TrimBlanks, CleanName, CleanPath, Lower, Join, ParseWhole, ParseReal, Num, ValidHex and the Cat/Str builders; the Worksharing, EditSession and ProjectStore classes with every operation the rows use). Every mutant the tool generates (--max-per-line 100, --max 3000, above the candidate count, nothing sampled out), run in three line ranges that together cover the file, at the branch tip's code commit, seed 6931. The helpers are in the first range and are exercised by the tests of all three models. No code of the header is excluded.",
+ "tests_run": "all 58 tests of the family",
+ "groups": [
+  {
+   "gate": "parity/qc/w0_p2_census69_gate/ws.json",
+   "file": "dino8-kernel/include/dino8/kernel/collab_session_model.h",
+   "lines": "29-678",
+   "what": "text helpers and the worksharing model",
+   "excluded": "nothing",
+   "rows": [
+    "D8-REVIT-CENSUS-0534",
+    "D8-REVIT-CENSUS-0535",
+    "D8-REVIT-CENSUS-0536",
+    "D8-REVIT-CENSUS-0580",
+    "D8-REVIT-CENSUS-0537",
+    "D8-REVIT-CENSUS-0539",
+    "D8-REVIT-CENSUS-0540",
+    "D8-REVIT-CENSUS-0541",
+    "D8-REVIT-CENSUS-0542",
+    "D8-REVIT-CENSUS-0543",
+    "D8-REVIT-CENSUS-0544",
+    "D8-REVIT-CENSUS-0545",
+    "D8-REVIT-CENSUS-0546",
+    "D8-REVIT-CENSUS-0547",
+    "D8-REVIT-CENSUS-0548",
+    "D8-REVIT-CENSUS-0549",
+    "D8-REVIT-CENSUS-0554",
+    "D8-REVIT-CENSUS-0563",
+    "D8-REVIT-CENSUS-0564",
+    "D8-REVIT-CENSUS-0565",
+    "D8-REVIT-CENSUS-0566",
+    "D8-REVIT-CENSUS-0567",
+    "D8-REVIT-CENSUS-0569",
+    "D8-REVIT-CENSUS-0570",
+    "D8-REVIT-CENSUS-0571",
+    "D8-REVIT-CENSUS-0572",
+    "D8-REVIT-CENSUS-0573",
+    "D8-REVIT-CENSUS-0574",
+    "D8-REVIT-CENSUS-0575",
+    "D8-REVIT-CENSUS-0576",
+    "D8-REVIT-CENSUS-0577",
+    "D8-REVIT-CENSUS-0593",
+    "D8-REVIT-CENSUS-0594",
+    "D8-REVIT-CENSUS-0595"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_census69_gate/es.json",
+   "file": "dino8-kernel/include/dino8/kernel/collab_session_model.h",
+   "lines": "679-1079",
+   "what": "the edit-session model",
+   "excluded": "nothing",
+   "rows": [
+    "D8-FORMA-CENSUS-0010",
+    "D8-FORMA-CENSUS-0011",
+    "D8-FORMA-CENSUS-0012",
+    "D8-FORMA-CENSUS-0014",
+    "D8-FORMA-CENSUS-0015",
+    "D8-FORMA-CENSUS-0016",
+    "D8-FORMA-CENSUS-0017",
+    "D8-FORMA-CENSUS-0018",
+    "D8-FORMA-CENSUS-0019",
+    "D8-FORMA-CENSUS-0020",
+    "D8-FORMA-CENSUS-0021",
+    "D8-FORMA-CENSUS-0024",
+    "D8-FORMA-CENSUS-0052",
+    "D8-FORMA-CENSUS-0039"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_census69_gate/ps.json",
+   "file": "dino8-kernel/include/dino8/kernel/collab_session_model.h",
+   "lines": "1080-1475",
+   "what": "the project-store model",
+   "excluded": "nothing",
+   "rows": [
+    "D8-REVIT-CENSUS-0587",
+    "D8-FORMA-CENSUS-0031",
+    "D8-FORMA-CENSUS-0033",
+    "D8-FORMA-CENSUS-0001",
+    "D8-FORMA-CENSUS-0002",
+    "D8-FORMA-CENSUS-0004",
+    "D8-FORMA-CENSUS-0053",
+    "D8-FORMA-CENSUS-0036",
+    "D8-FORMA-CENSUS-0037",
+    "D8-FORMA-CENSUS-0040"
+   ]
+  }
+ ]
+}
