@@ -44,7 +44,7 @@ def main():
         c = run(["g++"] + flags + ["-I" + ovl, "-I" + inc, "-I" + T, "-I" + os.path.join(T, "extra"), main_cpp, os.path.join(T, "test_registry.cpp"),
                                    os.path.join(T, "extra", "fam_censussixtyfive_tests.cpp"), "-o", exe, "-lpthread"])
         assert c.returncode == 0, c.stdout[-1500:]
-        r = run([exe], env=dict(os.environ, DINO8_TEST_FILTER="FamCensusThirtyEight"))
+        r = run([exe], env=dict(os.environ, DINO8_TEST_FILTER="FamCensusSixtyFive"))
         txt = r.stdout
         san = [ln for ln in txt.split("\n") if "ERROR: AddressSanitizer" in ln or "runtime error" in ln or "Assertion" in ln]
         failed = [ln for ln in txt.split("\n") if ln.startswith("FAILED:")]
