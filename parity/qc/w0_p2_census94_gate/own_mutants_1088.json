@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 60,
+"original": "ms::MkChoice(\"print.range\", {\"current_window\", \"visible_portion\", \"selected_views_sheets\"}, \"selected_views_sheets\"),",
+"mutated": "ms::MkChoice(\"print.range\", {\"current_window\", \"visible_portion\", \"selected_views_sheets\"}, \"current_window\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 60,
+"original": "ms::MkChoice(\"print.range\", {\"current_window\", \"visible_portion\", \"selected_views_sheets\"}, \"selected_views_sheets\"),",
+"mutated": "ms::MkChoice(\"print.rangex\", {\"current_window\", \"visible_portion\", \"selected_views_sheets\"}, \"selected_views_sheets\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 60,
+"original": "ms::MkChoice(\"print.range\", {\"current_window\", \"visible_portion\", \"selected_views_sheets\"}, \"selected_views_sheets\"),",
+"mutated": "ms::MkChoice(\"print.range\", {\"current_windowz\", \"visible_portion\", \"selected_views_sheets\"}, \"selected_views_sheets\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 60,
+"original": "ms::MkChoice(\"print.range\", {\"current_window\", \"visible_portion\", \"selected_views_sheets\"}, \"selected_views_sheets\"),",
+"mutated": "ms::MkChoice(\"print.range\", {\"visible_portion\", \"selected_views_sheets\"}, \"selected_views_sheets\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 60,
+"original": "ms::MkChoice(\"print.range\", {\"current_window\", \"visible_portion\", \"selected_views_sheets\"}, \"selected_views_sheets\"),",
+"mutated": "ms::MkChoice(\"print.range\", {\"current_window\", \"visible_portion\", \"selected_views_sheets\", \"zz\"}, \"selected_views_sheets\"),",
+"status": "killed",
+"round": "word added"
+}
+]

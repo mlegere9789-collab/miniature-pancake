@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 38,
+"original": "ms::MkSwitch(\"publish.log_single_file\", false),",
+"mutated": "ms::MkSwitch(\"publish.log_single_file\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 38,
+"original": "ms::MkSwitch(\"publish.log_single_file\", false),",
+"mutated": "ms::MkSwitch(\"publish.log_single_filex\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

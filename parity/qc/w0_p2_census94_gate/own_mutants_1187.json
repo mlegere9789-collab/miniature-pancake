@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 54,
+"original": "ms::MkSwitch(\"layer.plot\", true),",
+"mutated": "ms::MkSwitch(\"layer.plot\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 54,
+"original": "ms::MkSwitch(\"layer.plot\", true),",
+"mutated": "ms::MkSwitch(\"layer.plotx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 55,
+"original": "ms::MkSwitch(\"block.match_layout_orientation\", false),",
+"mutated": "ms::MkSwitch(\"block.match_layout_orientation\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 55,
+"original": "ms::MkSwitch(\"block.match_layout_orientation\", false),",
+"mutated": "ms::MkSwitch(\"block.match_layout_orientationx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

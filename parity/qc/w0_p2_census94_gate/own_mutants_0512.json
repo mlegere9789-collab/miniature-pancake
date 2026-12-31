@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 69,
+"original": "ms::MkChoice(\"layout.export_image_format\", {\"png\", \"jpg\", \"tif\"}, \"png\"),",
+"mutated": "ms::MkChoice(\"layout.export_image_format\", {\"png\", \"jpg\", \"tif\"}, \"jpg\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 69,
+"original": "ms::MkChoice(\"layout.export_image_format\", {\"png\", \"jpg\", \"tif\"}, \"png\"),",
+"mutated": "ms::MkChoice(\"layout.export_image_formatx\", {\"png\", \"jpg\", \"tif\"}, \"png\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 69,
+"original": "ms::MkChoice(\"layout.export_image_format\", {\"png\", \"jpg\", \"tif\"}, \"png\"),",
+"mutated": "ms::MkChoice(\"layout.export_image_format\", {\"pngz\", \"jpg\", \"tif\"}, \"png\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 69,
+"original": "ms::MkChoice(\"layout.export_image_format\", {\"png\", \"jpg\", \"tif\"}, \"png\"),",
+"mutated": "ms::MkChoice(\"layout.export_image_format\", {\"png\", \"jpg\"}, \"png\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 69,
+"original": "ms::MkChoice(\"layout.export_image_format\", {\"png\", \"jpg\", \"tif\"}, \"png\"),",
+"mutated": "ms::MkChoice(\"layout.export_image_format\", {\"png\", \"jpg\", \"tif\", \"zz\"}, \"png\"),",
+"status": "killed",
+"round": "word added"
+}
+]

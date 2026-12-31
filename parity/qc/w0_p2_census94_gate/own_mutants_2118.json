@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 65,
+"original": "ms::MkChoice(\"print.destination\", {\"printer\", \"file\", \"combined_file\"}, \"printer\"),",
+"mutated": "ms::MkChoice(\"print.destination\", {\"printer\", \"file\", \"combined_file\"}, \"file\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 65,
+"original": "ms::MkChoice(\"print.destination\", {\"printer\", \"file\", \"combined_file\"}, \"printer\"),",
+"mutated": "ms::MkChoice(\"print.destinationx\", {\"printer\", \"file\", \"combined_file\"}, \"printer\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 65,
+"original": "ms::MkChoice(\"print.destination\", {\"printer\", \"file\", \"combined_file\"}, \"printer\"),",
+"mutated": "ms::MkChoice(\"print.destination\", {\"printerz\", \"file\", \"combined_file\"}, \"printer\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 65,
+"original": "ms::MkChoice(\"print.destination\", {\"printer\", \"file\", \"combined_file\"}, \"printer\"),",
+"mutated": "ms::MkChoice(\"print.destination\", {\"printer\", \"file\"}, \"printer\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 65,
+"original": "ms::MkChoice(\"print.destination\", {\"printer\", \"file\", \"combined_file\"}, \"printer\"),",
+"mutated": "ms::MkChoice(\"print.destination\", {\"printer\", \"file\", \"combined_file\", \"zz\"}, \"printer\"),",
+"status": "killed",
+"round": "word added"
+}
+]
