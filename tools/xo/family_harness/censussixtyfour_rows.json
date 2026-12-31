@@ -1865,8 +1865,8 @@
   "split_id": "D8-AUTOCAD-SPLITB-6260",
   "test": "extra::FamCensusSixtyFourVarLoftmag2",
   "program": "autocad",
-  "op": "the model setting var.loftmag2 as a decimal number from 0 up to 10000, default 0",
-  "statement": "Dino 8 keeps the LOFTMAG2 drawing variable (magnitude of last section draft angle) as the model setting var.loftmag2, a decimal number from 0 up to 10000, default 0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "op": "the model setting var.loftmag2 as a decimal number from -10000 up to 10000, default 0",
+  "statement": "Dino 8 keeps the LOFTMAG2 drawing variable (magnitude of last section draft angle) as the model setting var.loftmag2, a decimal number from -10000 up to 10000, default 0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
   "corpus": "fam_censussixtyfour_tests.cpp: var.loftmag2 offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -1899,7 +1899,7 @@
    }
   ],
   "rest": "what the setting does in the application (magnitude of last section draft angle), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census64 2026-12-31: test extra::FamCensusSixtyFourVarLoftmag2 in dino8-kernel/tests/extra/fam_censussixtyfour_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting var.loftmag2 as a decimal number from 0 up to 10000, default 0, remainder in open row D8-AUTOCAD-SPLITB-6260"
+  "notes": "P2 census64 2026-12-31: test extra::FamCensusSixtyFourVarLoftmag2 in dino8-kernel/tests/extra/fam_censussixtyfour_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting var.loftmag2 as a decimal number from -10000 up to 10000, default 0, remainder in open row D8-AUTOCAD-SPLITB-6260"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0378",

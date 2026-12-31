@@ -73,7 +73,7 @@ inline std::vector<Spec> BuildRegistry() {
       MkReal("var.facetratio", 0, 0, 10, false),
       MkReal("var.msolescale", 1, 0, 1000000, true),
       MkReal("var.tracewid", 0.05, 0, 1000, true),
-      MkReal("var.loftmag2", 0, 0, 10000, false),
+      MkReal("var.loftmag2", 0, -10000, 10000, false),
       MkColour("var.gripcontour", "#808080"),
       MkColour("var.gripdyncolor", "#A0A0A0"),
       MkColour("var.griphover", "#FF8000"),

@@ -69,7 +69,7 @@ SPEC = [
     ("0358", "var.facetratio", "r", 0.0, (0.0, 10.0, False)),
     ("0443", "var.msolescale", "r", 1.0, (0.0, 1000000.0, True)),
     ("0570", "var.tracewid", "r", 0.05, (0.0, 1000.0, True)),
-    ("0427", "var.loftmag2", "r", 0.0, (0.0, 10000.0, False)),
+    ("0427", "var.loftmag2", "r", 0.0, (-10000.0, 10000.0, False)),
     ("0378", "var.gripcontour", "k", "#808080", None),
     ("0379", "var.gripdyncolor", "k", "#A0A0A0", None),
     ("0381", "var.griphover", "k", "#FF8000", None),
