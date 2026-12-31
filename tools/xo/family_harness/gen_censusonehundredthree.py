@@ -381,7 +381,7 @@ row("D8-ARCHICAD-CENSUS-0006", "ArchicadRevertToLastSaved", "revert", "Revert to
      S(SQ, "save", "save", "revert"), S(SQ, "save", "move_node 1 1 1 1", "save", "revert"), S(SQ, "save", "move_node 1 1 1 1", "save", "move_node 1 1 -1 -1", "revert"), S(SQ, "save", "move_node 1 1 1 1", "undo", "revert"),
      S(SQ, "save", "move_node 1 1 1 1", "undo", "redo", "revert"), S(SQ, "save", "fit_window", "revert"), S(SQ, "save", "move_node 1 1 1 1", "fit_window", "revert"), S("save", SQ, "revert", "poly_new 0 0 2 0 2 2"),
      S(SQ, "save x"), S(SQ, "save 1"), S(SQ, "save "), S(SQ, "move_node 1 1 1 1", "revert x"), S(SQ, "move_node 1 1 1 1", "revert 1"), S(SQ, "move_node 1 1 1 1", "REVERT"), S(SQ, "move_node 1 1 1 1", "revert\t"), S(SQ, "move_node 1 1 1 1", "revert "),
-     S(SQ, "move_node 1 1 1 1", "revert\xa0"), S(SQ, "move_node 1 1 1 1", "revert\r"), S(SQ, "move_node 1 1 1 1", "revert\x00"), S(SQ, "move_node 1 1 1 1", "revert\f"), S(SQ, "SAVE"), S(SQ, "save\t")] +
+     S(SQ, "move_node 1 1 1 1", "revert\xa0"), S(SQ, "move_node 1 1 1 1", "revert\r"), S(SQ, "move_node 1 1 1 1", "revert\x1f"), S(SQ, "move_node 1 1 1 1", "revert\f"), S(SQ, "SAVE"), S(SQ, "save\t")] +
     [ur(S(SQ, "save"), "move_node 1 1 1 1", "revert", "move_node 1 2 1 0", "move_node 1 3 0 1"), ur(S(LS, "save"), "poly_new 0 0 4 0 4 4", "poly_new 0 0 5 0 5 5", "poly_new 0 0 6 0 6 6", "revert"),
      S(SQ, "save", "move_node 1 1 1 1", "undo", "revert"), S(SQ, "save", "move_node 1 1 1 1", "revert", "undo", "undo", "redo", "redo")])
 
@@ -397,7 +397,7 @@ row("D8-ARCHICAD-CENSUS-0028", "ArchicadFitInWindow", "fit_window", "Fit in Wind
      S(QUAD, "fit_window", "fit_window"), S(QUAD, "fit_window", "fit_window", "fit_window"), S(QUAD, "curve_edge 1 1 3", "fit_window"), S(QUAD, "morph_new 1 0 99", "fit_window"), S(MESH5, "fit_window"), S(QUAD, "move_node 1 1 -5 -5", "fit_window"),
      S("fit_window"), S(MESH5, "fit_window"), S(QUAD, "fit_window", "undo"), S(QUAD, "fit_window", "undo", "redo"), S(QUAD, "fit_window", "save", "revert"), S(QUAD, "save", "move_node 1 1 1 1", "fit_window", "revert", "fit_window"),
      S(QUAD, "fit_window", "move_node 1 1 1 1", "undo", "fit_window"), S(QUAD, "fit_window x"), S(QUAD, "fit_window 1"), S(QUAD, "fit_window "), S(QUAD, "FIT_WINDOW"), S(QUAD, "fit_window\t"), S(QUAD, "fit_window\xa0"), S(QUAD, "fit_window\r"),
-     S(QUAD, "fit_window\f"), S(QUAD, "fit_window\x00"), S(QUAD, " fit_window"), S(QUAD, "fit_window  "), S(QUAD, "fit_windows")] +
+     S(QUAD, "fit_window\f"), S(QUAD, "fit_window\x1f"), S(QUAD, " fit_window"), S(QUAD, "fit_window  "), S(QUAD, "fit_windows")] +
     [S(QUAD, "poly_new 0 0 4 0 4 4 0 4", "poly_new 0 0 5 0 5 5 0 5", "poly_new 0 0 6 0 6 6 0 6", "undo", "undo", "fit_window", "redo", "fit_window", "redo", "fit_window"),
      S(QUAD, "fit_window", "poly_new 50 50 60 50 60 60 50 60", "fit_window", "undo", "fit_window", "redo", "undo", "undo", "fit_window", "redo", "redo")])
 
@@ -411,7 +411,7 @@ row("D8-ARCHICAD-CENSUS-0029", "ArchicadFitSelectionInWindow", "fit_selection", 
      S("poly_new 0 0 30 0 0 40", "select 1", "fit_selection"), S(QUAD, "select 1", "move_node 1 1 -5 -5", "fit_selection"), S(QUAD, "select 1", "move_node 1 3 0 -9", "fit_selection"),
      S(QUAD, "select 1", "fit_selection", "undo"), S(QUAD, "select 1", "fit_selection", "undo", "redo"), S(QUAD, "select 1", "fit_selection", "fit_selection"), S(QUAD, "poly_new 100 100 130 100 100 120", "select 2", "undo", "fit_selection"),
      S(QUAD, "poly_new 100 100 130 100 100 120", "select 2", "undo", "fit_selection", "redo", "fit_selection"), S("fit_selection"), S(QUAD, "select 1", "fit_selection x"), S(QUAD, "select 1", "fit_selection "), S(QUAD, "select 1", "FIT_SELECTION"),
-     S(QUAD, "select 1", "fit_selection\t"), S(QUAD, "select 1", "fit_selection\xa0"), S(QUAD, "select 1", "fit_selection\r"), S(QUAD, "select 1", "fit_selection\x00"), S(QUAD, "select 1", "fit_selections"), S(QUAD, "select 1", " fit_selection")] +
+     S(QUAD, "select 1", "fit_selection\t"), S(QUAD, "select 1", "fit_selection\xa0"), S(QUAD, "select 1", "fit_selection\r"), S(QUAD, "select 1", "fit_selection\x1f"), S(QUAD, "select 1", "fit_selections"), S(QUAD, "select 1", " fit_selection")] +
     [S(QUAD, "select 1", "poly_new 0 0 4 0 4 4 0 4", "poly_new 0 0 5 0 5 5 0 5", "poly_new 0 0 6 0 6 6 0 6", "undo", "undo", "fit_selection", "redo", "fit_selection", "redo", "fit_selection"),
      S(QUAD, "select 1", "fit_selection", "poly_new 50 50 60 50 60 60 50 60", "select 2", "fit_selection", "undo", "fit_selection", "redo", "undo", "undo", "fit_selection", "redo", "redo")])
 
@@ -424,7 +424,7 @@ row("D8-ARCHICAD-CENSUS-0030", "ArchicadPreviousZoom", "previous_zoom", "Previou
      S(QUAD, "fit_window", "fit_window", "fit_window", "previous_zoom", "previous_zoom", "previous_zoom", "previous_zoom"), S(QUAD, "fit_window", "previous_zoom", "undo"), S(QUAD, "fit_window", "previous_zoom", "undo", "redo"),
      S(QUAD, "fit_window", "undo", "previous_zoom"), S(QUAD, "fit_window", "move_node 1 1 -3 -3", "fit_window", "undo", "previous_zoom", "previous_zoom"), S(QUAD, "fit_window", "poly_new 0 0 50 0 50 5 0 5", "fit_window", "previous_zoom", "undo", "previous_zoom"),
      S(QUAD, "fit_window", "previous_zoom", "previous_zoom"), S(QUAD, "fit_window", "previous_zoom x"), S(QUAD, "fit_window", "previous_zoom 1"), S(QUAD, "fit_window", "previous_zoom "), S(QUAD, "fit_window", "PREVIOUS_ZOOM"), S(QUAD, "fit_window", "previous_zoom\t"),
-     S(QUAD, "fit_window", "previous_zoom\xa0"), S(QUAD, "fit_window", "previous_zoom\r"), S(QUAD, "fit_window", "previous_zoom\x00"), S(QUAD, "fit_window", " previous_zoom"), S(QUAD, "fit_window", "previous_zooms"),
+     S(QUAD, "fit_window", "previous_zoom\xa0"), S(QUAD, "fit_window", "previous_zoom\r"), S(QUAD, "fit_window", "previous_zoom\x1f"), S(QUAD, "fit_window", " previous_zoom"), S(QUAD, "fit_window", "previous_zooms"),
      S(QUAD, "fit_window", "save", "poly_new 0 0 9 0 9 9 0 9", "revert", "previous_zoom")] +
     [S(QUAD, "poly_new 0 0 4 0 4 4 0 4", "poly_new 0 0 5 0 5 5 0 5", "fit_window", "poly_new 0 0 6 0 6 6 0 6", "undo", "undo", "previous_zoom", "fit_window", "previous_zoom", "redo", "previous_zoom", "redo"),
      S(QUAD, "fit_window", "poly_new 50 50 60 50 60 60 50 60", "fit_window", "undo", "previous_zoom", "undo", "previous_zoom", "redo", "redo", "previous_zoom")])
