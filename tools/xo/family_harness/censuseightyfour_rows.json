@@ -1,0 +1,1150 @@
+[
+ {
+  "id": "D8-REVIT-CENSUS-0486",
+  "split_id": "D8-REVIT-SPLITB-6341",
+  "test": "extra::FamCensusEightyFourSunStudyType",
+  "program": "revit",
+  "op": "the sun and site setting sun.study_type as one of the words still, single_day, multi_day (any letter case), default still",
+  "statement": "Dino 8 keeps the sun study type setting (which kind of solar study a view is set up for) as the sun and site setting sun.study_type, one of the words still, single_day, multi_day (any letter case), default still: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censuseightyfour_tests.cpp: sun.study_type offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (which kind of solar study a view is set up for), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census84 2026-12-31: test extra::FamCensusEightyFourSunStudyType in dino8-kernel/tests/extra/fam_censuseightyfour_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the sun and site setting sun.study_type as one of the words still, single_day, multi_day (any letter case), default still, remainder in open row D8-REVIT-SPLITB-6341"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0669",
+  "split_id": "D8-REVIT-SPLITB-6342",
+  "test": "extra::FamCensusEightyFourSunViewAzimuth",
+  "program": "revit",
+  "op": "the sun and site setting sun.view_azimuth as a decimal number from 0 up to 360, default 180",
+  "statement": "Dino 8 keeps the sun azimuth of a view setting (the compass direction of the sun in degrees) as the sun and site setting sun.view_azimuth, a decimal number from 0 up to 360, default 180: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censuseightyfour_tests.cpp: sun.view_azimuth offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (the compass direction of the sun in degrees), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census84 2026-12-31: test extra::FamCensusEightyFourSunViewAzimuth in dino8-kernel/tests/extra/fam_censuseightyfour_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the sun and site setting sun.view_azimuth as a decimal number from 0 up to 360, default 180, remainder in open row D8-REVIT-SPLITB-6342"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0674",
+  "split_id": "D8-REVIT-SPLITB-6343",
+  "test": "extra::FamCensusEightyFourShadowIntensity",
+  "program": "revit",
+  "op": "the sun and site setting shadow.intensity as a whole number from 0 to 100, default 50",
+  "statement": "Dino 8 keeps the shadow intensity setting (how dark the shadows are drawn, in per cent) as the sun and site setting shadow.intensity, a whole number from 0 to 100, default 50: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censuseightyfour_tests.cpp: shadow.intensity offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (how dark the shadows are drawn, in per cent), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census84 2026-12-31: test extra::FamCensusEightyFourShadowIntensity in dino8-kernel/tests/extra/fam_censuseightyfour_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the sun and site setting shadow.intensity as a whole number from 0 to 100, default 50, remainder in open row D8-REVIT-SPLITB-6343"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0514",
+  "split_id": "D8-REVIT-SPLITB-6344",
+  "test": "extra::FamCensusEightyFourSiteContourInterval",
+  "program": "revit",
+  "op": "the sun and site setting site.contour_interval as a decimal number above 0 up to 1000, default 1",
+  "statement": "Dino 8 keeps the contour interval setting (the height step between drawn terrain contour lines) as the sun and site setting site.contour_interval, a decimal number above 0 up to 1000, default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censuseightyfour_tests.cpp: site.contour_interval offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (the height step between drawn terrain contour lines), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census84 2026-12-31: test extra::FamCensusEightyFourSiteContourInterval in dino8-kernel/tests/extra/fam_censuseightyfour_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the sun and site setting site.contour_interval as a decimal number above 0 up to 1000, default 1, remainder in open row D8-REVIT-SPLITB-6344"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0523",
+  "split_id": "D8-REVIT-SPLITB-6345",
+  "test": "extra::FamCensusEightyFourSiteLatitude",
+  "program": "revit",
+  "op": "the sun and site setting site.latitude as a decimal number from -90 up to 90, default 0",
+  "statement": "Dino 8 keeps the site latitude setting (the latitude of the project in degrees) as the sun and site setting site.latitude, a decimal number from -90 up to 90, default 0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censuseightyfour_tests.cpp: site.latitude offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (the latitude of the project in degrees), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census84 2026-12-31: test extra::FamCensusEightyFourSiteLatitude in dino8-kernel/tests/extra/fam_censuseightyfour_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the sun and site setting site.latitude as a decimal number from -90 up to 90, default 0, remainder in open row D8-REVIT-SPLITB-6345"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0524",
+  "split_id": "D8-REVIT-SPLITB-6346",
+  "test": "extra::FamCensusEightyFourSiteLongitude",
+  "program": "revit",
+  "op": "the sun and site setting site.longitude as a decimal number from -180 up to 180, default 0",
+  "statement": "Dino 8 keeps the site longitude setting (the longitude of the project in degrees) as the sun and site setting site.longitude, a decimal number from -180 up to 180, default 0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censuseightyfour_tests.cpp: site.longitude offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (the longitude of the project in degrees), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census84 2026-12-31: test extra::FamCensusEightyFourSiteLongitude in dino8-kernel/tests/extra/fam_censuseightyfour_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the sun and site setting site.longitude as a decimal number from -180 up to 180, default 0, remainder in open row D8-REVIT-SPLITB-6346"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0525",
+  "split_id": "D8-REVIT-SPLITB-6347",
+  "test": "extra::FamCensusEightyFourSiteWeatherStation",
+  "program": "revit",
+  "op": "the sun and site setting site.weather_station as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\"",
+  "statement": "Dino 8 keeps the weather station setting (the name of the weather data station set with the location) as the sun and site setting site.weather_station, text of at most 64 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censuseightyfour_tests.cpp: site.weather_station offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (the name of the weather data station set with the location), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census84 2026-12-31: test extra::FamCensusEightyFourSiteWeatherStation in dino8-kernel/tests/extra/fam_censuseightyfour_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the sun and site setting site.weather_station as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\", remainder in open row D8-REVIT-SPLITB-6347"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0530",
+  "split_id": "D8-REVIT-SPLITB-6348",
+  "test": "extra::FamCensusEightyFourSitePositionMode",
+  "program": "revit",
+  "op": "the sun and site setting site.position_mode as one of the words origin, project_base, survey_point (any letter case), default origin",
+  "statement": "Dino 8 keeps the project position mode setting (which reference point places the project in shared coordinates) as the sun and site setting site.position_mode, one of the words origin, project_base, survey_point (any letter case), default origin: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censuseightyfour_tests.cpp: site.position_mode offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (which reference point places the project in shared coordinates), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census84 2026-12-31: test extra::FamCensusEightyFourSitePositionMode in dino8-kernel/tests/extra/fam_censuseightyfour_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the sun and site setting site.position_mode as one of the words origin, project_base, survey_point (any letter case), default origin, remainder in open row D8-REVIT-SPLITB-6348"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0494",
+  "split_id": "D8-REVIT-SPLITB-6349",
+  "test": "extra::FamCensusEightyFourMassVisible",
+  "program": "revit",
+  "op": "the sun and site setting mass.visible as a switch (true, false, 1, 0, on or off in any letter case), default false",
+  "statement": "Dino 8 keeps the mass visibility setting (whether mass elements are shown in a view) as the sun and site setting mass.visible, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censuseightyfour_tests.cpp: mass.visible offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (whether mass elements are shown in a view), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census84 2026-12-31: test extra::FamCensusEightyFourMassVisible in dino8-kernel/tests/extra/fam_censuseightyfour_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the sun and site setting mass.visible as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-REVIT-SPLITB-6349"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2116",
+  "split_id": "D8-REVIT-SPLITB-6350",
+  "test": "extra::FamCensusEightyFourSunShadowsVisible",
+  "program": "revit",
+  "op": "the sun and site setting sun.shadows_visible as a switch (true, false, 1, 0, on or off in any letter case), default false",
+  "statement": "Dino 8 keeps the shadows switch of a view setting (whether shadows are shown in a view) as the sun and site setting sun.shadows_visible, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censuseightyfour_tests.cpp: sun.shadows_visible offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (whether shadows are shown in a view), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census84 2026-12-31: test extra::FamCensusEightyFourSunShadowsVisible in dino8-kernel/tests/extra/fam_censuseightyfour_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the sun and site setting sun.shadows_visible as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-REVIT-SPLITB-6350"
+ },
+ {
+  "id": "D8-ENSCAPE-FOLIAGE-0005",
+  "split_id": "D8-ENSCAPE-SPLITB-6351",
+  "test": "extra::FamCensusEightyFourWindGrassStrength",
+  "program": "enscape",
+  "op": "the sun and site setting wind.grass_strength as a decimal number from 0 up to 1, default 0.5",
+  "statement": "Dino 8 keeps the grass wind strength setting (how strongly grass sways in the wind) as the sun and site setting wind.grass_strength, a decimal number from 0 up to 1, default 0.5: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censuseightyfour_tests.cpp: wind.grass_strength offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (how strongly grass sways in the wind), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census84 2026-12-31: test extra::FamCensusEightyFourWindGrassStrength in dino8-kernel/tests/extra/fam_censuseightyfour_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the sun and site setting wind.grass_strength as a decimal number from 0 up to 1, default 0.5, remainder in open row D8-ENSCAPE-SPLITB-6351"
+ },
+ {
+  "id": "D8-ENSCAPE-FOLIAGE-0007",
+  "split_id": "D8-ENSCAPE-SPLITB-6352",
+  "test": "extra::FamCensusEightyFourWindLeafFollowsStrength",
+  "program": "enscape",
+  "op": "the sun and site setting wind.leaf_follows_strength as a switch (true, false, 1, 0, on or off in any letter case), default true",
+  "statement": "Dino 8 keeps the leaf wind link setting (whether leaves move with the same wind strength as the grass) as the sun and site setting wind.leaf_follows_strength, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censuseightyfour_tests.cpp: wind.leaf_follows_strength offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (whether leaves move with the same wind strength as the grass), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census84 2026-12-31: test extra::FamCensusEightyFourWindLeafFollowsStrength in dino8-kernel/tests/extra/fam_censuseightyfour_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the sun and site setting wind.leaf_follows_strength as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-ENSCAPE-SPLITB-6352"
+ },
+ {
+  "id": "D8-ENSCAPE-SKY-0019",
+  "split_id": "D8-ENSCAPE-SPLITB-6353",
+  "test": "extra::FamCensusEightyFourSkyHaze",
+  "program": "enscape",
+  "op": "the sun and site setting sky.haze as a decimal number from 0 up to 1, default 0.2",
+  "statement": "Dino 8 keeps the sky haze setting (how hazy the sky is) as the sun and site setting sky.haze, a decimal number from 0 up to 1, default 0.2: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censuseightyfour_tests.cpp: sky.haze offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (how hazy the sky is), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census84 2026-12-31: test extra::FamCensusEightyFourSkyHaze in dino8-kernel/tests/extra/fam_censuseightyfour_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the sun and site setting sky.haze as a decimal number from 0 up to 1, default 0.2, remainder in open row D8-ENSCAPE-SPLITB-6353"
+ },
+ {
+  "id": "D8-ENSCAPE-QUALITY-0009",
+  "split_id": "D8-ENSCAPE-SPLITB-6354",
+  "test": "extra::FamCensusEightyFourShadowQuality",
+  "program": "enscape",
+  "op": "the sun and site setting shadow.quality as one of the words low, medium, high, ultra (any letter case), default medium",
+  "statement": "Dino 8 keeps the shadow quality setting (how smooth the edges of shadows are drawn) as the sun and site setting shadow.quality, one of the words low, medium, high, ultra (any letter case), default medium: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censuseightyfour_tests.cpp: shadow.quality offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (how smooth the edges of shadows are drawn), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census84 2026-12-31: test extra::FamCensusEightyFourShadowQuality in dino8-kernel/tests/extra/fam_censuseightyfour_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the sun and site setting shadow.quality as one of the words low, medium, high, ultra (any letter case), default medium, remainder in open row D8-ENSCAPE-SPLITB-6354"
+ },
+ {
+  "id": "D8-ENSCAPE-LIGHT-0028",
+  "split_id": "D8-ENSCAPE-SPLITB-6355",
+  "test": "extra::FamCensusEightyFourLightCastShadows",
+  "program": "enscape",
+  "op": "the sun and site setting light.cast_shadows as a switch (true, false, 1, 0, on or off in any letter case), default true",
+  "statement": "Dino 8 keeps the light shadow casting setting (whether one light casts shadows) as the sun and site setting light.cast_shadows, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censuseightyfour_tests.cpp: light.cast_shadows offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (whether one light casts shadows), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census84 2026-12-31: test extra::FamCensusEightyFourLightCastShadows in dino8-kernel/tests/extra/fam_censuseightyfour_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the sun and site setting light.cast_shadows as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-ENSCAPE-SPLITB-6355"
+ },
+ {
+  "id": "D8-ENSCAPE-LIGHT-0022",
+  "split_id": "D8-ENSCAPE-SPLITB-6356",
+  "test": "extra::FamCensusEightyFourLightShow",
+  "program": "enscape",
+  "op": "the sun and site setting light.show as one of the words both, daylight, artificial (any letter case), default both",
+  "statement": "Dino 8 keeps the light display setting (which kinds of light are shown) as the sun and site setting light.show, one of the words both, daylight, artificial (any letter case), default both: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censuseightyfour_tests.cpp: light.show offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (which kinds of light are shown), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census84 2026-12-31: test extra::FamCensusEightyFourLightShow in dino8-kernel/tests/extra/fam_censuseightyfour_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the sun and site setting light.show as one of the words both, daylight, artificial (any letter case), default both, remainder in open row D8-ENSCAPE-SPLITB-6356"
+ },
+ {
+  "id": "D8-ENSCAPE-HOST-0014",
+  "split_id": "D8-ENSCAPE-SPLITB-6357",
+  "test": "extra::FamCensusEightyFourSiteNorthAngle",
+  "program": "enscape",
+  "op": "the sun and site setting site.north_angle as a decimal number from 0 up to 360, default 0",
+  "statement": "Dino 8 keeps the north direction setting (the angle of north on the plan in degrees) as the sun and site setting site.north_angle, a decimal number from 0 up to 360, default 0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censuseightyfour_tests.cpp: site.north_angle offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (the angle of north on the plan in degrees), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census84 2026-12-31: test extra::FamCensusEightyFourSiteNorthAngle in dino8-kernel/tests/extra/fam_censuseightyfour_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the sun and site setting site.north_angle as a decimal number from 0 up to 360, default 0, remainder in open row D8-ENSCAPE-SPLITB-6357"
+ },
+ {
+  "id": "D8-ENSCAPE-HOST-0020",
+  "split_id": "D8-ENSCAPE-SPLITB-6358",
+  "test": "extra::FamCensusEightyFourObjectCastShadow",
+  "program": "enscape",
+  "op": "the sun and site setting object.cast_shadow as a switch (true, false, 1, 0, on or off in any letter case), default true",
+  "statement": "Dino 8 keeps the object shadow casting setting (whether one object casts a shadow) as the sun and site setting object.cast_shadow, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censuseightyfour_tests.cpp: object.cast_shadow offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (whether one object casts a shadow), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census84 2026-12-31: test extra::FamCensusEightyFourObjectCastShadow in dino8-kernel/tests/extra/fam_censuseightyfour_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the sun and site setting object.cast_shadow as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-ENSCAPE-SPLITB-6358"
+ },
+ {
+  "id": "D8-ENSCAPE-SKY-0017",
+  "split_id": "D8-ENSCAPE-SPLITB-6359",
+  "test": "extra::FamCensusEightyFourSkyStarSunAltitude",
+  "program": "enscape",
+  "op": "the sun and site setting sky.star_sun_altitude as a decimal number from -90 up to 0, default -12",
+  "statement": "Dino 8 keeps the star threshold setting (how far the sun is below the horizon, in degrees, before stars show) as the sun and site setting sky.star_sun_altitude, a decimal number from -90 up to 0, default -12: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censuseightyfour_tests.cpp: sky.star_sun_altitude offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (how far the sun is below the horizon, in degrees, before stars show), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census84 2026-12-31: test extra::FamCensusEightyFourSkyStarSunAltitude in dino8-kernel/tests/extra/fam_censuseightyfour_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the sun and site setting sky.star_sun_altitude as a decimal number from -90 up to 0, default -12, remainder in open row D8-ENSCAPE-SPLITB-6359"
+ },
+ {
+  "id": "D8-ENSCAPE-CLOUDS-0006",
+  "split_id": "D8-ENSCAPE-SPLITB-6360",
+  "test": "extra::FamCensusEightyFourCloudShadowStrength",
+  "program": "enscape",
+  "op": "the sun and site setting cloud.shadow_strength as a decimal number from 0 up to 1, default 0.5",
+  "statement": "Dino 8 keeps the cloud shadow strength setting (how strongly cloud shadows darken the ground) as the sun and site setting cloud.shadow_strength, a decimal number from 0 up to 1, default 0.5: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censuseightyfour_tests.cpp: cloud.shadow_strength offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (how strongly cloud shadows darken the ground), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census84 2026-12-31: test extra::FamCensusEightyFourCloudShadowStrength in dino8-kernel/tests/extra/fam_censuseightyfour_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the sun and site setting cloud.shadow_strength as a decimal number from 0 up to 1, default 0.5, remainder in open row D8-ENSCAPE-SPLITB-6360"
+ },
+ {
+  "id": "D8-ENSCAPE-GLASS-0009",
+  "split_id": "D8-ENSCAPE-SPLITB-6361",
+  "test": "extra::FamCensusEightyFourGlassTintedShadow",
+  "program": "enscape",
+  "op": "the sun and site setting glass.tinted_shadow as a switch (true, false, 1, 0, on or off in any letter case), default true",
+  "statement": "Dino 8 keeps the glass tinted shadow setting (whether glass lets sunlight through with its tint) as the sun and site setting glass.tinted_shadow, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censuseightyfour_tests.cpp: glass.tinted_shadow offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (whether glass lets sunlight through with its tint), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census84 2026-12-31: test extra::FamCensusEightyFourGlassTintedShadow in dino8-kernel/tests/extra/fam_censuseightyfour_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the sun and site setting glass.tinted_shadow as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-ENSCAPE-SPLITB-6361"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0985",
+  "split_id": "D8-BLENDER-SPLITB-6362",
+  "test": "extra::FamCensusEightyFourObjectDisplayShadow",
+  "program": "blender",
+  "op": "the sun and site setting object.display_shadow as a switch (true, false, 1, 0, on or off in any letter case), default false",
+  "statement": "Dino 8 keeps the object shadow display setting (whether the shadow of an object is displayed) as the sun and site setting object.display_shadow, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censuseightyfour_tests.cpp: object.display_shadow offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (whether the shadow of an object is displayed), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census84 2026-12-31: test extra::FamCensusEightyFourObjectDisplayShadow in dino8-kernel/tests/extra/fam_censuseightyfour_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the sun and site setting object.display_shadow as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-BLENDER-SPLITB-6362"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0976",
+  "split_id": "D8-BLENDER-SPLITB-6363",
+  "test": "extra::FamCensusEightyFourObjectShadowCatcher",
+  "program": "blender",
+  "op": "the sun and site setting object.shadow_catcher as a switch (true, false, 1, 0, on or off in any letter case), default false",
+  "statement": "Dino 8 keeps the shadow catcher object setting (whether an object only receives shadows) as the sun and site setting object.shadow_catcher, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censuseightyfour_tests.cpp: object.shadow_catcher offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (whether an object only receives shadows), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census84 2026-12-31: test extra::FamCensusEightyFourObjectShadowCatcher in dino8-kernel/tests/extra/fam_censuseightyfour_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the sun and site setting object.shadow_catcher as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-BLENDER-SPLITB-6363"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0914",
+  "split_id": "D8-BLENDER-SPLITB-6364",
+  "test": "extra::FamCensusEightyFourLayerPassShadowCatcher",
+  "program": "blender",
+  "op": "the sun and site setting layer.pass_shadow_catcher as a switch (true, false, 1, 0, on or off in any letter case), default false",
+  "statement": "Dino 8 keeps the shadow catcher pass setting (whether the shadow catcher pass is written) as the sun and site setting layer.pass_shadow_catcher, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censuseightyfour_tests.cpp: layer.pass_shadow_catcher offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (whether the shadow catcher pass is written), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census84 2026-12-31: test extra::FamCensusEightyFourLayerPassShadowCatcher in dino8-kernel/tests/extra/fam_censuseightyfour_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the sun and site setting layer.pass_shadow_catcher as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-BLENDER-SPLITB-6364"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1667",
+  "split_id": "D8-BLENDER-SPLITB-6365",
+  "test": "extra::FamCensusEightyFourViewportSolidShadows",
+  "program": "blender",
+  "op": "the sun and site setting viewport.solid_shadows as a switch (true, false, 1, 0, on or off in any letter case), default false",
+  "statement": "Dino 8 keeps the solid mode shadows setting (whether shadows show in solid mode) as the sun and site setting viewport.solid_shadows, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censuseightyfour_tests.cpp: viewport.solid_shadows offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (whether shadows show in solid mode), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census84 2026-12-31: test extra::FamCensusEightyFourViewportSolidShadows in dino8-kernel/tests/extra/fam_censuseightyfour_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the sun and site setting viewport.solid_shadows as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-BLENDER-SPLITB-6365"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0256",
+  "split_id": "D8-AUTOCAD-SPLITB-6366",
+  "test": "extra::FamCensusEightyFourCshadowMode",
+  "program": "autocad",
+  "op": "the sun and site setting cshadow.mode as one of the words cast_and_receive, cast, receive, none (any letter case), default cast_and_receive",
+  "statement": "Dino 8 keeps the shadow display of a 3D object setting (whether an object casts and receives shadows) as the sun and site setting cshadow.mode, one of the words cast_and_receive, cast, receive, none (any letter case), default cast_and_receive: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censuseightyfour_tests.cpp: cshadow.mode offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (whether an object casts and receives shadows), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census84 2026-12-31: test extra::FamCensusEightyFourCshadowMode in dino8-kernel/tests/extra/fam_censuseightyfour_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the sun and site setting cshadow.mode as one of the words cast_and_receive, cast, receive, none (any letter case), default cast_and_receive, remainder in open row D8-AUTOCAD-SPLITB-6366"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0528",
+  "split_id": "D8-AUTOCAD-SPLITB-6367",
+  "test": "extra::FamCensusEightyFourShadowPlaneLocation",
+  "program": "autocad",
+  "op": "the sun and site setting shadow_plane.location as a decimal number from -1000000 up to 1000000, default 0",
+  "statement": "Dino 8 keeps the shadow plane location setting (the height of the plane that shows shadows) as the sun and site setting shadow_plane.location, a decimal number from -1000000 up to 1000000, default 0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censuseightyfour_tests.cpp: shadow_plane.location offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (the height of the plane that shows shadows), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census84 2026-12-31: test extra::FamCensusEightyFourShadowPlaneLocation in dino8-kernel/tests/extra/fam_censuseightyfour_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the sun and site setting shadow_plane.location as a decimal number from -1000000 up to 1000000, default 0, remainder in open row D8-AUTOCAD-SPLITB-6367"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0580",
+  "split_id": "D8-SKETCHUP-SPLITB-6368",
+  "test": "extra::FamCensusEightyFourLayoutViewportShadows",
+  "program": "sketchup",
+  "op": "the sun and site setting layout.viewport_shadows as a switch (true, false, 1, 0, on or off in any letter case), default false",
+  "statement": "Dino 8 keeps the viewport shadows setting (whether shadows show in a viewport) as the sun and site setting layout.viewport_shadows, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censuseightyfour_tests.cpp: layout.viewport_shadows offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (whether shadows show in a viewport), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census84 2026-12-31: test extra::FamCensusEightyFourLayoutViewportShadows in dino8-kernel/tests/extra/fam_censuseightyfour_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the sun and site setting layout.viewport_shadows as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-SKETCHUP-SPLITB-6368"
+ }
+]
