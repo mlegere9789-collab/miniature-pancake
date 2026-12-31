@@ -209,6 +209,7 @@ add_library(dino8_kernel STATIC
   src/units.cpp
   src/ux_select.cpp
   src/ux_settings.cpp
+  src/interop_profile.cpp
   src/ux_snap.cpp
   src/ux_limits.cpp
   src/ux_text.cpp
