@@ -56,7 +56,7 @@ for rel in gates:
 def row_gates(rid):
     """the gate files of the claim groups that name this row (all gate files when no claim map names it)"""
     mine = [g["gate"] for g in claims.get("groups", []) if rid in g.get("rows", [])]
-    return mine or gates
+    return list(dict.fromkeys(mine)) or gates
 
 
 manifest = {"batch_id": a.batch_id, "branch": a.branch,
