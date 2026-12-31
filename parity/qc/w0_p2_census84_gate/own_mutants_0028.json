@@ -1,0 +1,26 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 28,
+  "original": "ms::MkSwitch(\"light.cast_shadows\", true),",
+  "mutated": "ms::MkSwitch(\"light.cast_shadowsx\", true),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 28,
+  "original": "ms::MkSwitch(\"light.cast_shadows\", true),",
+  "mutated": "ms::MkSwitch(\"ight.cast_shadows\", true),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 28,
+  "original": "ms::MkSwitch(\"light.cast_shadows\", true),",
+  "mutated": "ms::MkSwitch(\"light.cast_shadows\", false),",
+  "status": "killed",
+  "round": "default flipped"
+ }
+]

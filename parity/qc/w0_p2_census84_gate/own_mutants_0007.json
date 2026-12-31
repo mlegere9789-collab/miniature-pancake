@@ -1,0 +1,26 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 48,
+  "original": "ms::MkSwitch(\"wind.leaf_follows_strength\", true),",
+  "mutated": "ms::MkSwitch(\"wind.leaf_follows_strengthx\", true),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 48,
+  "original": "ms::MkSwitch(\"wind.leaf_follows_strength\", true),",
+  "mutated": "ms::MkSwitch(\"ind.leaf_follows_strength\", true),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 48,
+  "original": "ms::MkSwitch(\"wind.leaf_follows_strength\", true),",
+  "mutated": "ms::MkSwitch(\"wind.leaf_follows_strength\", false),",
+  "status": "killed",
+  "round": "default flipped"
+ }
+]

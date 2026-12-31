@@ -1,0 +1,26 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 25,
+  "original": "ms::MkSwitch(\"layer.pass_shadow_catcher\", false),",
+  "mutated": "ms::MkSwitch(\"layer.pass_shadow_catcherx\", false),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 25,
+  "original": "ms::MkSwitch(\"layer.pass_shadow_catcher\", false),",
+  "mutated": "ms::MkSwitch(\"ayer.pass_shadow_catcher\", false),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 25,
+  "original": "ms::MkSwitch(\"layer.pass_shadow_catcher\", false),",
+  "mutated": "ms::MkSwitch(\"layer.pass_shadow_catcher\", true),",
+  "status": "killed",
+  "round": "default flipped"
+ }
+]

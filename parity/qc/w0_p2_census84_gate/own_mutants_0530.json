@@ -1,0 +1,74 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 40,
+  "original": "ms::MkChoice(\"site.position_mode\", {\"origin\", \"project_base\", \"survey_point\"}, \"origin\"),",
+  "mutated": "ms::MkChoice(\"site.position_modex\", {\"origin\", \"project_base\", \"survey_point\"}, \"origin\"),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 40,
+  "original": "ms::MkChoice(\"site.position_mode\", {\"origin\", \"project_base\", \"survey_point\"}, \"origin\"),",
+  "mutated": "ms::MkChoice(\"ite.position_mode\", {\"origin\", \"project_base\", \"survey_point\"}, \"origin\"),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 40,
+  "original": "ms::MkChoice(\"site.position_mode\", {\"origin\", \"project_base\", \"survey_point\"}, \"origin\"),",
+  "mutated": "ms::MkChoice(\"site.position_mode\", {\"origin\", \"project_base\"}, \"origin\"),",
+  "status": "killed",
+  "round": "word dropped"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 40,
+  "original": "ms::MkChoice(\"site.position_mode\", {\"origin\", \"project_base\", \"survey_point\"}, \"origin\"),",
+  "mutated": "ms::MkChoice(\"site.position_mode\", {\"origin\", \"project_base\", \"survey_point\", \"zz\"}, \"origin\"),",
+  "status": "killed",
+  "round": "word added"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 40,
+  "original": "ms::MkChoice(\"site.position_mode\", {\"origin\", \"project_base\", \"survey_point\"}, \"origin\"),",
+  "mutated": "ms::MkChoice(\"site.position_mode\", {\"origin\", \"project_base\", \"survey_point\", \"base\"}, \"origin\"),",
+  "status": "killed",
+  "round": "neighbour word added: base"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 40,
+  "original": "ms::MkChoice(\"site.position_mode\", {\"origin\", \"project_base\", \"survey_point\"}, \"origin\"),",
+  "mutated": "ms::MkChoice(\"site.position_mode\", {\"origin\", \"project_base\", \"survey_point\", \"survey\"}, \"origin\"),",
+  "status": "killed",
+  "round": "neighbour word added: survey"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 40,
+  "original": "ms::MkChoice(\"site.position_mode\", {\"origin\", \"project_base\", \"survey_point\"}, \"origin\"),",
+  "mutated": "ms::MkChoice(\"site.position_mode\", {\"origin\", \"project_base\", \"survey_point\", \"project\"}, \"origin\"),",
+  "status": "killed",
+  "round": "neighbour word added: project"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 40,
+  "original": "ms::MkChoice(\"site.position_mode\", {\"origin\", \"project_base\", \"survey_point\"}, \"origin\"),",
+  "mutated": "ms::MkChoice(\"site.position_mode\", {\"originx\", \"project_base\", \"survey_point\"}, \"origin\"),",
+  "status": "killed",
+  "round": "first word renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 40,
+  "original": "ms::MkChoice(\"site.position_mode\", {\"origin\", \"project_base\", \"survey_point\"}, \"origin\"),",
+  "mutated": "ms::MkChoice(\"site.position_mode\", {\"origin\", \"project_base\", \"survey_point\"}, \"project_base\"),",
+  "status": "killed",
+  "round": "default changed"
+ }
+]

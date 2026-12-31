@@ -1,0 +1,42 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 38,
+  "original": "ms::MkText(\"site.location_name\", \"\", 80, true),",
+  "mutated": "ms::MkText(\"site.location_namex\", \"\", 80, true),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 38,
+  "original": "ms::MkText(\"site.location_name\", \"\", 80, true),",
+  "mutated": "ms::MkText(\"ite.location_name\", \"\", 80, true),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 38,
+  "original": "ms::MkText(\"site.location_name\", \"\", 80, true),",
+  "mutated": "ms::MkText(\"site.location_name\", \"\", 79, true),",
+  "status": "killed",
+  "round": "max length changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 38,
+  "original": "ms::MkText(\"site.location_name\", \"\", 80, true),",
+  "mutated": "ms::MkText(\"site.location_name\", \"\", 80, false),",
+  "status": "killed",
+  "round": "empty rule flipped"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 38,
+  "original": "ms::MkText(\"site.location_name\", \"\", 80, true),",
+  "mutated": "ms::MkText(\"site.location_name\", \"x\", 80, true),",
+  "status": "killed",
+  "round": "default changed"
+ }
+]

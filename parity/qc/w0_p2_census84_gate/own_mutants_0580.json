@@ -1,0 +1,26 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 26,
+  "original": "ms::MkSwitch(\"layout.viewport_shadows\", false),",
+  "mutated": "ms::MkSwitch(\"layout.viewport_shadowsx\", false),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 26,
+  "original": "ms::MkSwitch(\"layout.viewport_shadows\", false),",
+  "mutated": "ms::MkSwitch(\"ayout.viewport_shadows\", false),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/solar_site_settings_table.h",
+  "line": 26,
+  "original": "ms::MkSwitch(\"layout.viewport_shadows\", false),",
+  "mutated": "ms::MkSwitch(\"layout.viewport_shadows\", true),",
+  "status": "killed",
+  "round": "default flipped"
+ }
+]
