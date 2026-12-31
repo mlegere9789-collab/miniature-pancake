@@ -43,7 +43,7 @@ def num(v):
 
 
 def fine(v):
-    return abs(v) <= 10 ** 12 and (v * 64).denominator == 1
+    return abs(v) <= 10 ** 10 and (v * 64).denominator == 1
 
 
 class Board:
@@ -136,7 +136,7 @@ class Board:
 
     def item(self, ident, kind=None, what=""):
         for it in self.d["items"]:
-            if it["id"] == ident and ident >= 1:
+            if it["id"] == ident:
                 if kind and it["kind"] != kind:
                     raise Refused("item %d is not %s" % (ident, what))
                 return it
@@ -434,7 +434,7 @@ class Board:
             ident = int(x)
             it = None
             for cand in d["items"]:
-                if cand["id"] == ident and ident >= 1:
+                if cand["id"] == ident:
                     it = cand
             if it is None:
                 raise Refused("no item with number %d" % ident)

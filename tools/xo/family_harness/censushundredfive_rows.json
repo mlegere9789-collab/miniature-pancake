@@ -7,7 +7,7 @@
   "statement": "Dino 8 keeps the Bring to Front feature as the command bring_to_front of its layout and modelling edit model: it moves every selected rectangle to the top of its own layer's stack, keeping the order among the selected, so that the order of the other rectangles of that layer is unchanged, and is refused when nothing is selected, when the selection holds anything but rectangles, or when no rectangle would change place; one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
   "split_id": "D8-SKETCHUP-SPLITB-6551",
   "rest": "the reference program's own stacking across layers and page-level z order",
-  "corpus": "fam_censushundredfive_tests.cpp: 169 scripted calls in 21 cases of the model command bring_to_front (137 accepted, 113 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censushundredfive_tests.cpp: 177 scripted calls in 22 cases of the model command bring_to_front (144 accepted, 119 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "board texts, messages and depths compared exactly"
@@ -36,7 +36,7 @@
   "statement": "Dino 8 keeps the Bring Forward feature as the command bring_forward of its layout and modelling edit model: it swaps every selected rectangle that has an unselected rectangle directly above it on its layer with that neighbour, scanning from the top, so a selected block moves up one place at a time, and is refused when nothing is selected, when the selection holds anything but rectangles, or when no rectangle would change place; one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
   "split_id": "D8-SKETCHUP-SPLITB-6552",
   "rest": "the reference program's definition of one place for entities of different kinds",
-  "corpus": "fam_censushundredfive_tests.cpp: 169 scripted calls in 21 cases of the model command bring_forward (138 accepted, 114 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censushundredfive_tests.cpp: 177 scripted calls in 22 cases of the model command bring_forward (145 accepted, 120 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "board texts, messages and depths compared exactly"
@@ -65,7 +65,7 @@
   "statement": "Dino 8 keeps the Send Backward feature as the command send_backward of its layout and modelling edit model: it swaps every selected rectangle that has an unselected rectangle directly below it on its layer with that neighbour, scanning from the bottom, and is refused when nothing is selected, when the selection holds anything but rectangles, or when no rectangle would change place; one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
   "split_id": "D8-SKETCHUP-SPLITB-6553",
   "rest": "the reference program's definition of one place for entities of different kinds",
-  "corpus": "fam_censushundredfive_tests.cpp: 169 scripted calls in 21 cases of the model command send_backward (137 accepted, 113 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censushundredfive_tests.cpp: 177 scripted calls in 22 cases of the model command send_backward (145 accepted, 120 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "board texts, messages and depths compared exactly"
@@ -94,7 +94,7 @@
   "statement": "Dino 8 keeps the Send to Back feature as the command send_to_back of its layout and modelling edit model: it moves every selected rectangle to the bottom of its own layer's stack, keeping the order among the selected, and is refused when nothing is selected, when the selection holds anything but rectangles, or when no rectangle would change place; one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
   "split_id": "D8-SKETCHUP-SPLITB-6554",
   "rest": "the reference program's own stacking across layers and page-level z order",
-  "corpus": "fam_censushundredfive_tests.cpp: 169 scripted calls in 21 cases of the model command send_to_back (136 accepted, 112 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censushundredfive_tests.cpp: 177 scripted calls in 22 cases of the model command send_to_back (144 accepted, 119 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "board texts, messages and depths compared exactly"
@@ -355,7 +355,7 @@
   "statement": "Dino 8 keeps the Move to Layer feature as the command move_to_layer of its layout and modelling edit model: it moves every selected rectangle to the named layer and places the moved ones, in their old relative order, directly above the topmost rectangle left on that layer (at the end of the list when the layer has none), and is refused for a bad or unknown layer name, an empty or non-rectangle selection, or when every selected rectangle is already there; one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
   "split_id": "D8-SKETCHUP-SPLITB-6563",
   "rest": "the reference program's layer lock, visibility and sharing rules",
-  "corpus": "fam_censushundredfive_tests.cpp: 350 scripted calls in 44 cases of the model command move_to_layer (324 accepted, 277 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censushundredfive_tests.cpp: 362 scripted calls in 46 cases of the model command move_to_layer (336 accepted, 287 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "board texts, messages and depths compared exactly"
@@ -442,7 +442,7 @@
   "statement": "Dino 8 keeps the Flip Along Group's Red feature as the command flip_group_red of its layout and modelling edit model: it mirrors every selected group about its own local x axis through the centre of its local box (the matrix column of that axis changes sign and the translation moves by twice the box centre times that column, so the world position of the box centre stays), and is refused when nothing is selected or the selection holds anything but groups; one undo step, and two flips restore the matrix; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
   "split_id": "D8-SKETCHUP-SPLITB-6566",
   "rest": "the reference program's own axis definition for groups and components, nested instances and the context menu",
-  "corpus": "fam_censushundredfive_tests.cpp: 134 scripted calls in 16 cases of the model command flip_group_red (109 accepted, 87 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censushundredfive_tests.cpp: 150 scripted calls in 18 cases of the model command flip_group_red (123 accepted, 98 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "board texts, messages and depths compared exactly"
@@ -471,7 +471,7 @@
   "statement": "Dino 8 keeps the Flip Along Group's Green feature as the command flip_group_green of its layout and modelling edit model: it mirrors every selected group about its own local y axis through the centre of its local box (the matrix column of that axis changes sign and the translation moves by twice the box centre times that column, so the world position of the box centre stays), and is refused when nothing is selected or the selection holds anything but groups; one undo step, and two flips restore the matrix; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
   "split_id": "D8-SKETCHUP-SPLITB-6567",
   "rest": "the reference program's own axis definition for groups and components, nested instances and the context menu",
-  "corpus": "fam_censushundredfive_tests.cpp: 134 scripted calls in 16 cases of the model command flip_group_green (109 accepted, 87 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censushundredfive_tests.cpp: 150 scripted calls in 18 cases of the model command flip_group_green (124 accepted, 99 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "board texts, messages and depths compared exactly"
@@ -500,7 +500,7 @@
   "statement": "Dino 8 keeps the Flip Along Group's Blue feature as the command flip_group_blue of its layout and modelling edit model: it mirrors every selected group about its own local z axis through the centre of its local box (the matrix column of that axis changes sign and the translation moves by twice the box centre times that column, so the world position of the box centre stays), and is refused when nothing is selected or the selection holds anything but groups; one undo step, and two flips restore the matrix; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
   "split_id": "D8-SKETCHUP-SPLITB-6568",
   "rest": "the reference program's own axis definition for groups and components, nested instances and the context menu",
-  "corpus": "fam_censushundredfive_tests.cpp: 134 scripted calls in 16 cases of the model command flip_group_blue (109 accepted, 87 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censushundredfive_tests.cpp: 150 scripted calls in 18 cases of the model command flip_group_blue (124 accepted, 99 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "board texts, messages and depths compared exactly"
@@ -529,7 +529,7 @@
   "statement": "Dino 8 keeps the Flip Along Component's Red feature as the command flip_component_red of its layout and modelling edit model: it mirrors every selected component about its own local x axis through the centre of its local box (the matrix column of that axis changes sign and the translation moves by twice the box centre times that column, so the world position of the box centre stays), and is refused when nothing is selected or the selection holds anything but components; one undo step, and two flips restore the matrix; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
   "split_id": "D8-SKETCHUP-SPLITB-6569",
   "rest": "the reference program's own axis definition for groups and components, nested instances and the context menu",
-  "corpus": "fam_censushundredfive_tests.cpp: 134 scripted calls in 16 cases of the model command flip_component_red (108 accepted, 86 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censushundredfive_tests.cpp: 150 scripted calls in 18 cases of the model command flip_component_red (122 accepted, 97 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "board texts, messages and depths compared exactly"
@@ -558,7 +558,7 @@
   "statement": "Dino 8 keeps the Flip Along Component's Green feature as the command flip_component_green of its layout and modelling edit model: it mirrors every selected component about its own local y axis through the centre of its local box (the matrix column of that axis changes sign and the translation moves by twice the box centre times that column, so the world position of the box centre stays), and is refused when nothing is selected or the selection holds anything but components; one undo step, and two flips restore the matrix; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
   "split_id": "D8-SKETCHUP-SPLITB-6570",
   "rest": "the reference program's own axis definition for groups and components, nested instances and the context menu",
-  "corpus": "fam_censushundredfive_tests.cpp: 134 scripted calls in 16 cases of the model command flip_component_green (108 accepted, 86 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censushundredfive_tests.cpp: 150 scripted calls in 18 cases of the model command flip_component_green (123 accepted, 98 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "board texts, messages and depths compared exactly"
@@ -587,7 +587,7 @@
   "statement": "Dino 8 keeps the Flip Along Component's Blue feature as the command flip_component_blue of its layout and modelling edit model: it mirrors every selected component about its own local z axis through the centre of its local box (the matrix column of that axis changes sign and the translation moves by twice the box centre times that column, so the world position of the box centre stays), and is refused when nothing is selected or the selection holds anything but components; one undo step, and two flips restore the matrix; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
   "split_id": "D8-SKETCHUP-SPLITB-6571",
   "rest": "the reference program's own axis definition for groups and components, nested instances and the context menu",
-  "corpus": "fam_censushundredfive_tests.cpp: 134 scripted calls in 16 cases of the model command flip_component_blue (108 accepted, 86 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censushundredfive_tests.cpp: 150 scripted calls in 18 cases of the model command flip_component_blue (123 accepted, 98 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "board texts, messages and depths compared exactly"
@@ -616,7 +616,7 @@
   "statement": "Dino 8 keeps the Copy toggle (Ctrl) feature as the command copy_toggle of its layout and modelling edit model: it flips the copy mode (shown on the modes line, not an undo step); with the mode off, move and rotate_z change the selected groups and components in place (move adds the vector to the translation, rotate_z turns the matrix by whole quarter turns about the vertical line through the given point), with it on they leave the originals and add copies, with the next free numbers in ascending source order, that have the moved or rotated matrix and make the copies the selection; a zero move, a whole number of full turns, an empty or other-kind selection and a result beyond the number range are refused; one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
   "split_id": "D8-SKETCHUP-SPLITB-6572",
   "rest": "the modifier key itself, the tool state of the reference program and the preview of the copy while the tool is active",
-  "corpus": "fam_censushundredfive_tests.cpp: 218 scripted calls in 32 cases of the model command copy_toggle (206 accepted, 156 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censushundredfive_tests.cpp: 384 scripted calls in 50 cases of the model command copy_toggle (366 accepted, 294 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "board texts, messages and depths compared exactly"
@@ -645,7 +645,7 @@
   "statement": "Dino 8 keeps the Uniform scale (Shift) feature as the command uniform_toggle of its layout and modelling edit model: it flips the uniform mode (shown on the modes line, not an undo step); scale_grip with an axis x, y or z and a factor n or n/d (n from 1 to 999, d one of 1, 2, 4, 8) scales every selected group or component about the centre of its local box, along that axis only when the mode is off and along all three axes when it is on, by multiplying the matrix columns and moving the translation so that the local box centre stays; a factor of one, a bad axis or factor, an empty or other-kind selection, and a result finer than 1/64 or beyond 1e12 are refused; one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
   "split_id": "D8-SKETCHUP-SPLITB-6573",
   "rest": "the grip handles, the live preview and the mouse-driven scaling of the reference program",
-  "corpus": "fam_censushundredfive_tests.cpp: 253 scripted calls in 38 cases of the model command uniform_toggle (232 accepted, 181 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censushundredfive_tests.cpp: 253 scripted calls in 38 cases of the model command uniform_toggle (230 accepted, 179 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "board texts, messages and depths compared exactly"
@@ -674,7 +674,7 @@
   "statement": "Dino 8 keeps the Push/Pull new face (Ctrl) feature as the command pushpull_keep of its layout and modelling edit model: it pushpull_keep extrudes the face with the given non-zero distance into a new box item (base at the face elevation, height the distance, a negative distance goes down, volume = area times distance size) and leaves the original face where it was, whereas plain pushpull consumes the face and takes it out of the selection; the distance is remembered for the repeat command; a missing or non-face item, a zero distance or a malformed argument is refused; one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
   "split_id": "D8-SKETCHUP-SPLITB-6574",
   "rest": "the interactive preview, the Ctrl key itself, faces that are not axis-aligned rectangles and the merging of coplanar faces in the reference program",
-  "corpus": "fam_censushundredfive_tests.cpp: 148 scripted calls in 29 cases of the model command pushpull_keep (123 accepted, 113 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censushundredfive_tests.cpp: 161 scripted calls in 30 cases of the model command pushpull_keep (132 accepted, 122 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "board texts, messages and depths compared exactly"
@@ -732,7 +732,7 @@
   "statement": "Dino 8 keeps the Offset double-click repeat feature as the command offset_repeat of its layout and modelling edit model: it offset adds, for the given non-zero distance, a new face on the same plane whose rectangle is the original grown by the distance on every side (a negative distance shrinks it, a result with no area is refused) and keeps the original; offset_repeat does the same to the named face with the remembered distance of the last offset (restored by undo) and is refused when none has been used, for a missing or non-face item; one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
   "split_id": "D8-SKETCHUP-SPLITB-6576",
   "rest": "the double-click gesture, non-rectangular faces and the reference program's own offset of curves and holes",
-  "corpus": "fam_censushundredfive_tests.cpp: 131 scripted calls in 27 cases of the model command offset_repeat (110 accepted, 105 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censushundredfive_tests.cpp: 131 scripted calls in 27 cases of the model command offset_repeat (107 accepted, 102 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "board texts, messages and depths compared exactly"
@@ -790,7 +790,7 @@
   "statement": "Dino 8 keeps the Soften with Eraser (Ctrl) feature as the command erase_soften of its layout and modelling edit model: it sets the soft flag of the named edge and leaves it in place (nothing is deleted or hidden), and is refused for a missing item, a malformed number, an item that is not an edge, or an edge that is already soft; one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
   "split_id": "D8-SKETCHUP-SPLITB-6578",
   "rest": "the modifier key itself, smoothing of the adjoining faces and the reference program's own soften angle rule",
-  "corpus": "fam_censushundredfive_tests.cpp: 163 scripted calls in 20 cases of the model command erase_soften (140 accepted, 135 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censushundredfive_tests.cpp: 166 scripted calls in 21 cases of the model command erase_soften (143 accepted, 138 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "board texts, messages and depths compared exactly"
@@ -819,7 +819,7 @@
   "statement": "Dino 8 keeps the Toggle selection (Shift) feature as the command select_toggle of its layout and modelling edit model: it flips the selection state of every distinct item number listed (a number named twice counts once) and keeps the selection in ascending order, refuses the whole call when a number is missing or malformed or the list is empty, and is not an undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
   "split_id": "D8-SKETCHUP-SPLITB-6579",
   "rest": "the click-based gesture and what the reference program does with items inside open groups",
-  "corpus": "fam_censushundredfive_tests.cpp: 153 scripted calls in 24 cases of the model command select_toggle (134 accepted, 101 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censushundredfive_tests.cpp: 178 scripted calls in 26 cases of the model command select_toggle (140 accepted, 105 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "board texts, messages and depths compared exactly"
@@ -848,7 +848,7 @@
   "statement": "Dino 8 keeps the Reverse (section plane) feature as the command section_reverse of its layout and modelling edit model: it flips the cut side of the named section plane (side +1 becomes -1 and back; the plane normal and offset stay), so that the query section_side ID PX PY PZ, which answers cut when side * (normal . point - offset) is positive, kept when negative and on when zero, answers the opposite for every point off the plane and the same for a point on it; refused for a missing item, a malformed number or an item that is not a section plane; one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
   "split_id": "D8-SKETCHUP-SPLITB-6580",
   "rest": "the interactive cut display, fill and the reference program's own definition of which side is cut",
-  "corpus": "fam_censushundredfive_tests.cpp: 105 scripted calls in 22 cases of the model command section_reverse (86 accepted, 59 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censushundredfive_tests.cpp: 110 scripted calls in 23 cases of the model command section_reverse (91 accepted, 61 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "board texts, messages and depths compared exactly"
@@ -935,7 +935,7 @@
   "statement": "Dino 8 keeps the Texture > Reset Position feature as the command texture_reset of its layout and modelling edit model: it sets the texture angle and the texture offset (changed by texture_move ID DX DY) of the named face back to zero, and is refused when they already are zero, for a missing item, a malformed number or an item that is not a face; one undo step (undo brings the angle and offset back); it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were.",
   "split_id": "D8-SKETCHUP-SPLITB-6583",
   "rest": "the position of the texture image on the face and projected textures in the reference program",
-  "corpus": "fam_censushundredfive_tests.cpp: 91 scripted calls in 22 cases of the model command texture_reset (77 accepted, 72 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
+  "corpus": "fam_censushundredfive_tests.cpp: 135 scripted calls in 25 cases of the model command texture_reset (118 accepted, 113 undo steps, 1 with two redo entries pending; refused, undone, redone) replayed against the independent model's texts",
   "tolerance": {
    "class": "EXACT",
    "threshold": "board texts, messages and depths compared exactly"

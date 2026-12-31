@@ -4,7 +4,7 @@
 // (reverse the cut side) and an edit context, changed by one-line text commands. Every command either succeeds or is refused with a message that starts with
 // the command name; a refused command changes nothing and records nothing. Commands that change the document are one undo step each; selection, mode,
 // query and context commands are not. Numbers are whole numbers of at most 9 digits with an optional leading '-'; every stored number is a multiple of 1/64 of
-// magnitude at most 1e12, so all arithmetic is exact in double precision.
+// magnitude at most 1e10, so all arithmetic is exact in double precision.
 #pragma once
 
 #include <algorithm>
@@ -80,7 +80,7 @@ inline std::string NumText(double v) {
   return s;
 }
 
-inline bool Fine(double v) { return std::fabs(v) <= 1e12 && v * 64.0 == std::floor(v * 64.0); }
+inline bool Fine(double v) { return std::fabs(v) <= 1e10 && v * 64.0 == std::floor(v * 64.0); }
 
 class Board {
  public:
@@ -260,7 +260,7 @@ class Board {
   // A factor n or n/d with n from 1 to 999 and d one of 1, 2, 4, 8, as a double.
   static bool Factor(const std::string& cmd, const std::vector<std::string>& w, size_t k, double& f, Reply& bad) {
     const size_t slash = w[k].find('/');
-    long long num = 0, den = 1;
+    long long num{}, den = 1;
     bool ok = ParseInt(w[k].substr(0, slash), num) && num >= 1 && num <= 999;
     if (ok && slash != std::string::npos) ok = ParseInt(w[k].substr(slash + 1), den) && (den == 1 || den == 2 || den == 4 || den == 8);
     if (!ok) {
@@ -288,7 +288,7 @@ class Board {
     return true;
   }
   bool Existing(const std::string& cmd, long long id, const char* kind, const char* what, Item*& it, Reply& bad) {
-    it = id >= 1 && id <= 999999999 ? Find(static_cast<int>(id)) : nullptr;
+    it = Find(static_cast<int>(id));   // a whole number of at most 9 digits fits an int; numbers below 1 name no item
     if (!it) {
       bad = Refuse(cmd, "no item with number " + std::to_string(id));
       return false;
@@ -305,11 +305,6 @@ class Board {
     it.kind = kind;
     d_.items.push_back(it);
     return d_.items.back();
-  }
-  static bool Ordered(const long long* v, int pairs) {
-    for (int i = 0; i < pairs; ++i)
-      if (!(v[i] < v[i + pairs])) return false;
-    return true;
   }
   static bool MatrixFine(const Item& it) {
     for (double v : it.m)
@@ -330,8 +325,7 @@ class Board {
     if (cmd == "add_rect") {
       if (!Name(cmd, w, 1, bad) || !Ints(cmd, w, 2, 4, v, bad)) return bad;
       if (!HasLayer(w[1])) return Refuse(cmd, "no layer named " + w[1]);
-      const long long o[4] = {v[0], v[1], v[2], v[3]};
-      if (!Ordered(o, 2)) return Refuse(cmd, "the corner values must satisfy first < second on every axis");
+      if (!(v[0] < v[2] && v[1] < v[3])) return Refuse(cmd, "the corner values must satisfy first < second on every axis");
       Item& it = Add("rect");
       it.layer = w[1];
       it.box[0] = static_cast<double>(v[0]), it.box[1] = static_cast<double>(v[1]), it.box[3] = static_cast<double>(v[2]), it.box[4] = static_cast<double>(v[3]);
@@ -435,7 +429,7 @@ class Board {
       for (const Item* it : sel) mn = std::min(mn, it->box[lo]), mx = std::max(mx, it->box[hi]);
       bool moved = false;
       for (Item* it : sel) {
-        double shift = 0;
+        double shift{};
         if (flip) {
           const double a = mn + mx - it->box[hi], b = mn + mx - it->box[lo];
           it->box[lo] = a, it->box[hi] = b;
@@ -520,9 +514,9 @@ class Board {
       return Done(cmd);
     }
     if (cmd == "move" || cmd == "rotate_z" || cmd == "scale_grip") {
-      long long k = 0;
-      double f = 1;
-      int axis = 0;
+      long long k{};
+      double f{};
+      int axis{};
       if (cmd == "scale_grip") {
         if (!Axis(cmd, w, 1, axis, bad) || !Factor(cmd, w, 2, f, bad)) return bad;
       } else if (!Ints(cmd, w, 1, 3, v, bad)) {
@@ -578,7 +572,7 @@ class Board {
     }
     // ---- faces
     if (cmd == "pushpull" || cmd == "pushpull_keep" || cmd == "pushpull_repeat" || cmd == "offset" || cmd == "offset_repeat") {
-      const bool repeat = cmd.size() > 7 && cmd.compare(cmd.size() - 7, 7, "_repeat") == 0;
+      const bool repeat = cmd.find("_repeat") != std::string::npos;
       const bool push = cmd[0] == 'p';
       if (!Ints(cmd, w, 1, repeat ? 1 : 2, v, bad)) return bad;
       Item* face;
@@ -654,7 +648,7 @@ class Board {
     }
     if (cmd == "edit_open") {
       if (!Ints(cmd, w, 1, 1, v, bad)) return bad;
-      Item* it = v[0] >= 1 && v[0] <= 999999999 ? Find(static_cast<int>(v[0])) : nullptr;
+      Item* it = Find(static_cast<int>(v[0]));
       if (!it) return Refuse(cmd, "no item with number " + std::to_string(v[0]));
       if (it->kind != "group" && it->kind != "component") return Refuse(cmd, "item " + std::to_string(v[0]) + " is not a group or a component");
       if (std::find(ctx_.begin(), ctx_.end(), it->id) != ctx_.end()) return Refuse(cmd, "item " + std::to_string(v[0]) + " is already open");
