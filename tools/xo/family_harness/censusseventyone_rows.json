@@ -535,11 +535,11 @@
  {
   "id": "D8-ARCHICAD-CENSUS-0305",
   "split_id": "D8-ARCHICAD-SPLITB-0114",
-  "test": "extra::FamCensusSeventyOneObjExportPrecision",
+  "test": "extra::FamCensusSeventyOneObjExportGroupVertexLimit",
   "program": "archicad",
-  "op": "the model setting obj.export_precision as a whole number from 1 to 12, default 6",
-  "statement": "Dino 8 models the exchange feature described as \"Save as OBJ (Interoperability > Model 3D Formats) that exports model as Wavefront OBJ\" by one typed option, the model setting obj.export_precision, a whole number from 1 to 12, default 6: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusseventyone_tests.cpp: obj.export_precision offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "op": "the model setting obj.export_group_vertex_limit as a whole number from 1 to 100000, default 65535",
+  "statement": "Dino 8 models the exchange feature described as \"Save as OBJ (Interoperability > Model 3D Formats) that exports model as Wavefront OBJ\" by one typed option, the model setting obj.export_group_vertex_limit, a whole number from 1 to 100000, default 65535: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusseventyone_tests.cpp: obj.export_group_vertex_limit offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -571,7 +571,7 @@
    }
   ],
   "rest": "what the setting does in the application (Save as OBJ (Interoperability > Model 3D Formats) that exports model as Wavefront OBJ), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneObjExportPrecision in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting obj.export_precision as a whole number from 1 to 12, default 6, remainder in open row D8-ARCHICAD-SPLITB-0114"
+  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneObjExportGroupVertexLimit in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting obj.export_group_vertex_limit as a whole number from 1 to 100000, default 65535, remainder in open row D8-ARCHICAD-SPLITB-0114"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0307",
@@ -1316,8 +1316,8 @@
   "split_id": "D8-REVIT-SPLITB-0133",
   "test": "extra::FamCensusSeventyOneDwgExportLineScale",
   "program": "revit",
-  "op": "the model setting dwg.export_line_scale as a decimal number above 0 up to 1000, default 1",
-  "statement": "Dino 8 models the exchange feature described as \"DWG Export: Lines, i.e. tab for line scaling and patterns\" by one typed option, the model setting dwg.export_line_scale, a decimal number above 0 up to 1000, default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "op": "the model setting dwg.export_line_scale as a decimal number from 0.01 up to 100, default 1",
+  "statement": "Dino 8 models the exchange feature described as \"DWG Export: Lines, i.e. tab for line scaling and patterns\" by one typed option, the model setting dwg.export_line_scale, a decimal number from 0.01 up to 100, default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
   "corpus": "fam_censusseventyone_tests.cpp: dwg.export_line_scale offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -1350,7 +1350,7 @@
    }
   ],
   "rest": "what the setting does in the application (DWG Export: Lines, i.e. tab for line scaling and patterns), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneDwgExportLineScale in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting dwg.export_line_scale as a decimal number above 0 up to 1000, default 1, remainder in open row D8-REVIT-SPLITB-0133"
+  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneDwgExportLineScale in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting dwg.export_line_scale as a decimal number from 0.01 up to 100, default 1, remainder in open row D8-REVIT-SPLITB-0133"
  },
  {
   "id": "D8-REVIT-CENSUS-2423",
@@ -1519,11 +1519,11 @@
  {
   "id": "D8-REVIT-CENSUS-2428",
   "split_id": "D8-REVIT-SPLITB-0138",
-  "test": "extra::FamCensusSeventyOneDwgExportCoordinateSystem",
+  "test": "extra::FamCensusSeventyOneDwgExportRoundingDigits",
   "program": "revit",
-  "op": "the model setting dwg.export_coordinate_system as one of the words model, shared (any letter case), default model",
-  "statement": "Dino 8 models the exchange feature described as \"DWG Export: General, i.e. tab for general export options\" by one typed option, the model setting dwg.export_coordinate_system, one of the words model, shared (any letter case), default model: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusseventyone_tests.cpp: dwg.export_coordinate_system offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "op": "the model setting dwg.export_rounding_digits as a whole number from -3 to 8, default 3",
+  "statement": "Dino 8 models the exchange feature described as \"DWG Export: General, i.e. tab for general export options\" by one typed option, the model setting dwg.export_rounding_digits, a whole number from -3 to 8, default 3: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusseventyone_tests.cpp: dwg.export_rounding_digits offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1555,7 +1555,7 @@
    }
   ],
   "rest": "what the setting does in the application (DWG Export: General, i.e. tab for general export options), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneDwgExportCoordinateSystem in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting dwg.export_coordinate_system as one of the words model, shared (any letter case), default model, remainder in open row D8-REVIT-SPLITB-0138"
+  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneDwgExportRoundingDigits in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting dwg.export_rounding_digits as a whole number from -3 to 8, default 3, remainder in open row D8-REVIT-SPLITB-0138"
  },
  {
   "id": "D8-REVIT-CENSUS-2432",

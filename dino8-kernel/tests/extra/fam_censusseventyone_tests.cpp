@@ -199,7 +199,7 @@ D8_EXTRA_TEST(FamCensusSeventyOneCadXrefMode) {
   fam_censusseventyone::CheckUndoRedo("D8-ARCHICAD-CENSUS-0301");
 }
 
-D8_EXTRA_TEST(FamCensusSeventyOneObjExportPrecision) {
+D8_EXTRA_TEST(FamCensusSeventyOneObjExportGroupVertexLimit) {
   // clause: D8-ARCHICAD-CENSUS-0305 c1
   fam_censusseventyone::CheckDeclared("D8-ARCHICAD-CENSUS-0305");
   // clause: D8-ARCHICAD-CENSUS-0305 c2
@@ -559,7 +559,7 @@ D8_EXTRA_TEST(FamCensusSeventyOneDwgExportSolidMode) {
   fam_censusseventyone::CheckUndoRedo("D8-REVIT-CENSUS-2426");
 }
 
-D8_EXTRA_TEST(FamCensusSeventyOneDwgExportCoordinateSystem) {
+D8_EXTRA_TEST(FamCensusSeventyOneDwgExportRoundingDigits) {
   // clause: D8-REVIT-CENSUS-2428 c1
   fam_censusseventyone::CheckDeclared("D8-REVIT-CENSUS-2428");
   // clause: D8-REVIT-CENSUS-2428 c2
