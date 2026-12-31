@@ -64,6 +64,8 @@ inline std::vector<Spec> BuildRegistry() {
       ms::MkText("dwf.export_setup_name", "Default", 64, false),
       ms::MkChoice("print.destination", {"printer", "file", "combined_file"}, "printer"),
       ms::MkChoice("print.orientation", {"portrait", "landscape"}, "portrait"),
+      ms::MkWhole("print.copies", 1, 1, 999),
+      ms::MkReal("view.sheet_size_zoom_factor", 1, 0, 16, true),
       ms::MkChoice("layout.export_image_format", {"png", "jpg", "tif"}, "png"),
   };
 }

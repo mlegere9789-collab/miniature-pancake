@@ -66,6 +66,8 @@ SPEC = [
     ("D8-REVIT-CENSUS-1086", "dwf.export_setup_name", "t", "Default", (64, False)),
     ("D8-REVIT-CENSUS-2118", "print.destination", "c", "printer", ["printer", "file", "combined_file"]),
     ("D8-SKETCHUP-CENSUS-0012", "print.orientation", "c", "portrait", ["portrait", "landscape"]),
+    ("D8-SKETCHUP-CENSUS-0014", "print.copies", "i", 1, (1, 999)),
+    ("D8-REVIT-CENSUS-0757", "view.sheet_size_zoom_factor", "r", 1.0, (0.0, 16.0, True)),
     ("D8-SKETCHUP-CENSUS-0512", "layout.export_image_format", "c", "png", ["png", "jpg", "tif"]),
 ]
 TOKEN = {"D8-AUTOCAD-CENSUS-1163": "window", "D8-AUTOCAD-CENSUS-1167": "draft", "D8-AUTOCAD-CENSUS-1168": "preview", "D8-AUTOCAD-CENSUS-1170": "presentation",
@@ -186,6 +188,7 @@ def offers(spec):
             cands += [str(v)]
         cands += ["+%d" % hi, " %d " % mid, "00%d" % hi, str(lo - 1), str(hi + 1), str(hi * 10 + 3), "-" + str(hi + 1), "1.5", str(mid) + ".0", "", "abc", "1e2", "0x10", "--1", "1 2", "99999999999999999999",
                   "+", "-", " ", "5-", "٣", "0" * 12 + str(mid), "+" + "0" * 12 + str(hi), "9" * 9, "1" + "0" * 9, "0" * 9 + str(lo if lo > 0 else hi), "-" + "0" * 9 + "1", "\t" + str(mid), str(mid) + "\t"]
+        cands += [str(v) for v in (9, 19, 29, 90, 99, 909) if lo <= v <= hi]
         if lo >= 1:
             cands.append("0")
         if lo <= 0:
@@ -201,6 +204,7 @@ def offers(spec):
             for sgn in ("", "-"):
                 for m10 in ("1.2345678907", "1.2345678901234", "1.234567890149", "9.876543210987654", "1.00000000004"):
                     cands.append("%s%se%d" % (sgn, m10, e))
+        cands += [x for x in ("1e-9", "9e-9", "5e9", "1.9e+9", "9") if lo <= float(x) <= hi]
         cands += ["12.345678901234", "0.12345678901", "0.123456789012345", "-12.345678901234", "-0.12345678901", "0.99999999994", "0.99999999996"]
         cands += ["%.3e" % mid,"+" + repr(mid), " " + repr(mid) + " ", "." + "5", "5.", "0", "-0", "-0.0", str(int(hi)), str(int(hi) + 1), "1e999", "-1e999", "nan", "inf", "-inf", "", "abc", "1.2.3",
                   "0x1p3", "1,5", "1 2", "e5", ".", "+", "1e", "1e+", "--1", "1d2", "1f", "٣", g12(mid) + "e0", g12(mid) + "E+0", g12(mid) + "e-0", g12(mid) + "e00", g12(mid / 10.0) + "e1", g12(mid * 10.0) + "e-1", "\t" + g12(mid), g12(mid) + "\t"]

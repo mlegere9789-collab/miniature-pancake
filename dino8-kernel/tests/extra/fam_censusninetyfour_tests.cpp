@@ -646,6 +646,36 @@ D8_EXTRA_TEST(FamCensusNinetyFourPrintOrientation) {
   fam_censusninetyfour::CheckUndoRedo("D8-SKETCHUP-CENSUS-0012");
 }
 
+D8_EXTRA_TEST(FamCensusNinetyFourPrintCopies) {
+  // clause: D8-SKETCHUP-CENSUS-0014 c1
+  fam_censusninetyfour::CheckDeclared("D8-SKETCHUP-CENSUS-0014");
+  // clause: D8-SKETCHUP-CENSUS-0014 c2
+  fam_censusninetyfour::CheckAccepts("D8-SKETCHUP-CENSUS-0014");
+  // clause: D8-SKETCHUP-CENSUS-0014 c3
+  fam_censusninetyfour::CheckRefuses("D8-SKETCHUP-CENSUS-0014");
+  // clause: D8-SKETCHUP-CENSUS-0014 c4
+  fam_censusninetyfour::CheckSaveReload("D8-SKETCHUP-CENSUS-0014");
+  // clause: D8-SKETCHUP-CENSUS-0014 c5
+  fam_censusninetyfour::CheckLoad("D8-SKETCHUP-CENSUS-0014");
+  // clause: D8-SKETCHUP-CENSUS-0014 c6
+  fam_censusninetyfour::CheckUndoRedo("D8-SKETCHUP-CENSUS-0014");
+}
+
+D8_EXTRA_TEST(FamCensusNinetyFourViewSheetSizeZoomFactor) {
+  // clause: D8-REVIT-CENSUS-0757 c1
+  fam_censusninetyfour::CheckDeclared("D8-REVIT-CENSUS-0757");
+  // clause: D8-REVIT-CENSUS-0757 c2
+  fam_censusninetyfour::CheckAccepts("D8-REVIT-CENSUS-0757");
+  // clause: D8-REVIT-CENSUS-0757 c3
+  fam_censusninetyfour::CheckRefuses("D8-REVIT-CENSUS-0757");
+  // clause: D8-REVIT-CENSUS-0757 c4
+  fam_censusninetyfour::CheckSaveReload("D8-REVIT-CENSUS-0757");
+  // clause: D8-REVIT-CENSUS-0757 c5
+  fam_censusninetyfour::CheckLoad("D8-REVIT-CENSUS-0757");
+  // clause: D8-REVIT-CENSUS-0757 c6
+  fam_censusninetyfour::CheckUndoRedo("D8-REVIT-CENSUS-0757");
+}
+
 D8_EXTRA_TEST(FamCensusNinetyFourLayoutExportImageFormat) {
   // clause: D8-SKETCHUP-CENSUS-0512 c1
   fam_censusninetyfour::CheckDeclared("D8-SKETCHUP-CENSUS-0512");
