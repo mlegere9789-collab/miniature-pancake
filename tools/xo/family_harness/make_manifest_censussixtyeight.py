@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes the presubmit manifest and the QC mutants record of the censussixtyeight family (AutoCAD rows) from censussixtyeight_rows.json and the mutation-gate JSONs.
+"""Writes the presubmit manifest and the QC mutants record of the censussixtyeight family (Blender rows) from censussixtyeight_rows.json and the mutation-gate JSONs.
 
     python3 tools/xo/family_harness/make_manifest_censussixtyeight.py --gate normals=S/g/normals.json --gate rings=S/g/rings.json ...
         [--claims claims.json] [--justify TEXT ...] [--scope TEXT]
@@ -60,7 +60,7 @@ def row_gates(rid):
 
 
 manifest = {"batch_id": a.batch_id, "branch": a.branch,
-            "scope_note": "These credits cover 60 SketchUp census settings rows (Entity Info, Model Info, Preferences and Styles settings) whose feature the kernel has as a typed settings table; each row is rewritten into a measurable clause set (declared kind and default, accepted and refused texts, save and reload, load counting, undo and redo) and pinned by tables from an independent Python model; none claims equality with the reference application.",
+            "scope_note": "These credits cover 60 Blender census settings rows (light, camera, world, scene and output settings) whose feature the kernel has as a typed scene settings table; each row is rewritten into a measurable clause set (declared kind and default, accepted and refused texts, save and reload, load counting, undo and redo, and for the focal length row the field of view) and pinned by tables from an independent Python model; none claims equality with the reference application. The reused text checker of the model settings table (census38 header) is gated again here.",
             "claim_map": claims, "rows": []}
 lines = []
 for r in rows:

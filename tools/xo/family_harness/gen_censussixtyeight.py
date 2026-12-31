@@ -218,7 +218,7 @@ def offers(spec):
         lo, hi, excl = par
         mid = (lo + hi) / 2.0
         span = max(abs(lo), abs(hi), 1.0)
-        for v in (lo, hi, mid, lo + 0.001 * span, hi - 0.001 * span, lo - 0.001 * span, hi + 0.001 * span, lo - 1e-9 * span, hi + 1e-9 * span, lo + 1e-9 * span, hi - 1e-9 * span):
+        for v in (lo, hi, mid, lo + 0.001 * span, hi - 0.001 * span, lo - 0.001 * span, hi + 0.001 * span, lo - 1e-9 * span, hi + 1e-9 * span, lo - 5e-4, hi + 5e-4, lo + 1e-9 * span, hi - 1e-9 * span):
             cands += [repr(v)]
         # more than ten significant digits: canonical real text is a ten digit rounding (kills a wider precision), 11 digits just above the limit
         for e in (-2, -1, 0, 1, 2, 4, 5):
