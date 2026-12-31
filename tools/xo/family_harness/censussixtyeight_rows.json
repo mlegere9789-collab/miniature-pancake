@@ -5,7 +5,7 @@
   "test": "extra::FamCensusSixtyEightLightTypePoint",
   "program": "blender",
   "op": "the scene setting light.type as one of the words point, sun, spot, area (any letter case), default point",
-  "statement": "Dino 8 keeps the Light Type Point setting (omnidirectional light) as the scene setting light.type, one of the words point, sun, spot, area (any letter case), default point: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "statement": "Dino 8 keeps the Light Type Point setting (omnidirectional light) as the scene setting light.type, one of the words point, sun, spot, area (any letter case), default point: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change, and the word point is one of its declared words.",
   "corpus": "fam_censussixtyeight_tests.cpp: light.type offered the oracle's accepted and refused texts, saved and reloaded, loaded from seventeen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -50,7 +50,7 @@
   "test": "extra::FamCensusSixtyEightLightTypeSun",
   "program": "blender",
   "op": "the scene setting light.type as one of the words point, sun, spot, area (any letter case), default point",
-  "statement": "Dino 8 keeps the Light Type Sun setting (parallel light) as the scene setting light.type, one of the words point, sun, spot, area (any letter case), default point: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "statement": "Dino 8 keeps the Light Type Sun setting (parallel light) as the scene setting light.type, one of the words point, sun, spot, area (any letter case), default point: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change, and the word sun is one of its declared words.",
   "corpus": "fam_censussixtyeight_tests.cpp: light.type offered the oracle's accepted and refused texts, saved and reloaded, loaded from seventeen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -95,7 +95,7 @@
   "test": "extra::FamCensusSixtyEightLightTypeSpot",
   "program": "blender",
   "op": "the scene setting light.type as one of the words point, sun, spot, area (any letter case), default point",
-  "statement": "Dino 8 keeps the Light Type Spot setting (cone light) as the scene setting light.type, one of the words point, sun, spot, area (any letter case), default point: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "statement": "Dino 8 keeps the Light Type Spot setting (cone light) as the scene setting light.type, one of the words point, sun, spot, area (any letter case), default point: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change, and the word spot is one of its declared words.",
   "corpus": "fam_censussixtyeight_tests.cpp: light.type offered the oracle's accepted and refused texts, saved and reloaded, loaded from seventeen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -140,7 +140,7 @@
   "test": "extra::FamCensusSixtyEightLightTypeArea",
   "program": "blender",
   "op": "the scene setting light.type as one of the words point, sun, spot, area (any letter case), default point",
-  "statement": "Dino 8 keeps the Light Type Area setting (rectangle light) as the scene setting light.type, one of the words point, sun, spot, area (any letter case), default point: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "statement": "Dino 8 keeps the Light Type Area setting (rectangle light) as the scene setting light.type, one of the words point, sun, spot, area (any letter case), default point: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change, and the word area is one of its declared words.",
   "corpus": "fam_censussixtyeight_tests.cpp: light.type offered the oracle's accepted and refused texts, saved and reloaded, loaded from seventeen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -718,7 +718,7 @@
   "test": "extra::FamCensusSixtyEightCameraFocalLength",
   "program": "blender",
   "op": "the scene setting camera.focal_length as a decimal number above 0 up to 5000, default 50",
-  "statement": "Dino 8 keeps the Camera Focal Length setting (lens focal length) as the scene setting camera.focal_length, a decimal number above 0 up to 5000, default 50: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "statement": "Dino 8 keeps the Camera Focal Length setting (lens focal length) as the scene setting camera.focal_length, a decimal number above 0 up to 5000, default 50: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change, and, from the held camera.sensor_width and this focal length, gives the field of view in degrees as two times the arctangent of the sensor width over twice the focal length.",
   "corpus": "fam_censussixtyeight_tests.cpp: camera.focal_length offered the oracle's accepted and refused texts, saved and reloaded, loaded from seventeen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",

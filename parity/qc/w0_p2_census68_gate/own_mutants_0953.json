@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"line": 63,
+"original": "mst::MkSwitch(\"world.sun_shadow\", true),",
+"mutated": "mst::MkSwitch(\"world.sun_shadow\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"line": 63,
+"original": "mst::MkSwitch(\"world.sun_shadow\", true),",
+"mutated": "mst::MkSwitch(\"world.sun_shadowx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

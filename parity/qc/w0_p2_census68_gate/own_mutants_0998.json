@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"line": 29,
+"original": "mst::MkSwitch(\"light.soft_falloff\", true),",
+"mutated": "mst::MkSwitch(\"light.soft_falloff\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"line": 29,
+"original": "mst::MkSwitch(\"light.soft_falloff\", true),",
+"mutated": "mst::MkSwitch(\"light.soft_falloffx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

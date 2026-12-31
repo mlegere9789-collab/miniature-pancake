@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"line": 84,
+"original": "mst::MkSwitch(\"output.metadata_lens\", false),",
+"mutated": "mst::MkSwitch(\"output.metadata_lens\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"line": 84,
+"original": "mst::MkSwitch(\"output.metadata_lens\", false),",
+"mutated": "mst::MkSwitch(\"output.metadata_lensx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

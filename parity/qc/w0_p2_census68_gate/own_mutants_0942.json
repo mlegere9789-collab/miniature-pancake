@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"line": 77,
+"original": "mst::MkSwitch(\"scene.rigid_body_world\", false),",
+"mutated": "mst::MkSwitch(\"scene.rigid_body_world\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"line": 77,
+"original": "mst::MkSwitch(\"scene.rigid_body_world\", false),",
+"mutated": "mst::MkSwitch(\"scene.rigid_body_worldx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

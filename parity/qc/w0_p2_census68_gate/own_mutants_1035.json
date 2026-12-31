@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"line": 55,
+"original": "mst::MkSwitch(\"camera.show_sensor\", false),",
+"mutated": "mst::MkSwitch(\"camera.show_sensor\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"line": 55,
+"original": "mst::MkSwitch(\"camera.show_sensor\", false),",
+"mutated": "mst::MkSwitch(\"camera.show_sensorx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

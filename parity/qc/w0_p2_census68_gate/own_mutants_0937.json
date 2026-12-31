@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"line": 74,
+"original": "mst::MkText(\"scene.active_keying_set\", \"\", 64, true),",
+"mutated": "mst::MkText(\"scene.active_keying_set\", \"X\", 64, true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"line": 74,
+"original": "mst::MkText(\"scene.active_keying_set\", \"\", 64, true),",
+"mutated": "mst::MkText(\"scene.active_keying_setx\", \"\", 64, true),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"line": 74,
+"original": "mst::MkText(\"scene.active_keying_set\", \"\", 64, true),",
+"mutated": "mst::MkText(\"scene.active_keying_set\", \"\", 65, true),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"line": 74,
+"original": "mst::MkText(\"scene.active_keying_set\", \"\", 64, true),",
+"mutated": "mst::MkText(\"scene.active_keying_set\", \"\", 63, true),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"line": 74,
+"original": "mst::MkText(\"scene.active_keying_set\", \"\", 64, true),",
+"mutated": "mst::MkText(\"scene.active_keying_set\", \"\", 64, false),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

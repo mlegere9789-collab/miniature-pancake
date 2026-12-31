@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"line": 38,
+"original": "mst::MkSwitch(\"light.is_portal\", false),",
+"mutated": "mst::MkSwitch(\"light.is_portal\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"line": 38,
+"original": "mst::MkSwitch(\"light.is_portal\", false),",
+"mutated": "mst::MkSwitch(\"light.is_portalx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

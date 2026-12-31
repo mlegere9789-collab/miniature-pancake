@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"line": 26,
+"original": "mst::MkChoice(\"light.type\", {\"point\", \"sun\", \"spot\", \"area\"}, \"point\"),",
+"mutated": "mst::MkChoice(\"light.type\", {\"point\", \"sun\", \"spot\", \"area\"}, \"sun\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"line": 26,
+"original": "mst::MkChoice(\"light.type\", {\"point\", \"sun\", \"spot\", \"area\"}, \"point\"),",
+"mutated": "mst::MkChoice(\"light.typex\", {\"point\", \"sun\", \"spot\", \"area\"}, \"point\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"line": 26,
+"original": "mst::MkChoice(\"light.type\", {\"point\", \"sun\", \"spot\", \"area\"}, \"point\"),",
+"mutated": "mst::MkChoice(\"light.type\", {\"pointz\", \"sun\", \"spot\", \"area\"}, \"point\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"line": 26,
+"original": "mst::MkChoice(\"light.type\", {\"point\", \"sun\", \"spot\", \"area\"}, \"point\"),",
+"mutated": "mst::MkChoice(\"light.type\", {\"point\", \"sun\", \"spot\"}, \"point\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

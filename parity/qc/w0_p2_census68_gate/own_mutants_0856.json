@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"line": 81,
+"original": "mst::MkChoice(\"output.video_codec\", {\"h264\", \"vp9\", \"av1\", \"prores\", \"none\"}, \"h264\"),",
+"mutated": "mst::MkChoice(\"output.video_codec\", {\"h264\", \"vp9\", \"av1\", \"prores\", \"none\"}, \"vp9\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"line": 81,
+"original": "mst::MkChoice(\"output.video_codec\", {\"h264\", \"vp9\", \"av1\", \"prores\", \"none\"}, \"h264\"),",
+"mutated": "mst::MkChoice(\"output.video_codecx\", {\"h264\", \"vp9\", \"av1\", \"prores\", \"none\"}, \"h264\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"line": 81,
+"original": "mst::MkChoice(\"output.video_codec\", {\"h264\", \"vp9\", \"av1\", \"prores\", \"none\"}, \"h264\"),",
+"mutated": "mst::MkChoice(\"output.video_codec\", {\"h264z\", \"vp9\", \"av1\", \"prores\", \"none\"}, \"h264\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"line": 81,
+"original": "mst::MkChoice(\"output.video_codec\", {\"h264\", \"vp9\", \"av1\", \"prores\", \"none\"}, \"h264\"),",
+"mutated": "mst::MkChoice(\"output.video_codec\", {\"h264\", \"vp9\", \"av1\", \"prores\"}, \"h264\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

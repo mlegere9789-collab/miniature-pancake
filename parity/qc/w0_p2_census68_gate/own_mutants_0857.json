@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"line": 82,
+"original": "mst::MkChoice(\"output.audio_codec\", {\"none\", \"aac\", \"opus\", \"flac\", \"pcm\"}, \"none\"),",
+"mutated": "mst::MkChoice(\"output.audio_codec\", {\"none\", \"aac\", \"opus\", \"flac\", \"pcm\"}, \"aac\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"line": 82,
+"original": "mst::MkChoice(\"output.audio_codec\", {\"none\", \"aac\", \"opus\", \"flac\", \"pcm\"}, \"none\"),",
+"mutated": "mst::MkChoice(\"output.audio_codecx\", {\"none\", \"aac\", \"opus\", \"flac\", \"pcm\"}, \"none\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"line": 82,
+"original": "mst::MkChoice(\"output.audio_codec\", {\"none\", \"aac\", \"opus\", \"flac\", \"pcm\"}, \"none\"),",
+"mutated": "mst::MkChoice(\"output.audio_codec\", {\"nonez\", \"aac\", \"opus\", \"flac\", \"pcm\"}, \"none\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"line": 82,
+"original": "mst::MkChoice(\"output.audio_codec\", {\"none\", \"aac\", \"opus\", \"flac\", \"pcm\"}, \"none\"),",
+"mutated": "mst::MkChoice(\"output.audio_codec\", {\"none\", \"aac\", \"opus\", \"flac\"}, \"none\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

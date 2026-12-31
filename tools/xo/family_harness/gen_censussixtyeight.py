@@ -415,6 +415,11 @@ def build_rows(reg):
             "rest": "what the setting does in the application (%s), the reference application's own panel, values, ranges and defaults, and its own file format" % does,
             "corpus": "fam_censussixtyeight_tests.cpp: %s offered the oracle's accepted and refused texts, saved and reloaded, loaded from seventeen settings texts, and walked through an undo and redo script" % key,
         })
+    for r in rows:
+        if r["suffix"] == "1013":
+            r["statement"] = r["statement"][:-1] + ", and, from the held camera.sensor_width and this focal length, gives the field of view in degrees as two times the arctangent of the sensor width over twice the focal length."
+        if r["token"]:
+            r["statement"] = r["statement"][:-1] + ", and the word %s is one of its declared words." % r["token"]
     return rows
 
 

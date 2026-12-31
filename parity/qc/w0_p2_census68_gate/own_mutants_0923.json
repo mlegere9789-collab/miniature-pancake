@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"line": 70,
+"original": "mst::MkText(\"scene.camera\", \"Camera\", 64, false),",
+"mutated": "mst::MkText(\"scene.camera\", \"CameraX\", 64, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"line": 70,
+"original": "mst::MkText(\"scene.camera\", \"Camera\", 64, false),",
+"mutated": "mst::MkText(\"scene.camerax\", \"Camera\", 64, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"line": 70,
+"original": "mst::MkText(\"scene.camera\", \"Camera\", 64, false),",
+"mutated": "mst::MkText(\"scene.camera\", \"Camera\", 65, false),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"line": 70,
+"original": "mst::MkText(\"scene.camera\", \"Camera\", 64, false),",
+"mutated": "mst::MkText(\"scene.camera\", \"Camera\", 63, false),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"line": 70,
+"original": "mst::MkText(\"scene.camera\", \"Camera\", 64, false),",
+"mutated": "mst::MkText(\"scene.camera\", \"Camera\", 64, true),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]
