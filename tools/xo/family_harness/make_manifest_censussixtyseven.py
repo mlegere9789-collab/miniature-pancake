@@ -60,7 +60,7 @@ def row_gates(rid):
 
 
 manifest = {"batch_id": a.batch_id, "branch": a.branch,
-            "scope_note": "These credits cover 60 SketchUp census settings rows (Entity Info, Model Info, Preferences and Styles settings) whose feature the kernel has as a typed settings table; each row is rewritten into a measurable clause set (declared kind and default, accepted and refused texts, save and reload, load counting, undo and redo) and pinned by tables from an independent Python model; none claims equality with the reference application.",
+            "scope_note": "These credits cover 60 Archicad census rows (tool and command options) whose option the kernel holds as a typed options table (document state); each row is rewritten into a measurable clause set (declared kind and default, accepted and refused texts, save and reload, load counting, undo and redo) and pinned by tables from an independent Python model; none claims equality with the reference application.",
             "claim_map": claims, "rows": []}
 lines = []
 for r in rows:
