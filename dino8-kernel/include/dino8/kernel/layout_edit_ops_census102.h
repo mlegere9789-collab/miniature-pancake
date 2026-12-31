@@ -84,7 +84,7 @@ inline Nums AlignOrFlip(const Nums& r, int kind) {
     else if (kind == 4) x = (b.left + b.right) / 2 - w / 2;
     else if (kind == 5) y = (b.bottom + b.top) / 2 - h / 2;
     else if (kind == 6) x = b.left + b.right - (x + w);
-    else y = b.bottom + b.top - (y + h);
+    else if (kind == 7) y = b.bottom + b.top - (y + h);
   }
   return o;
 }
@@ -113,7 +113,7 @@ inline Nums Distribute(const Nums& r, int axis) {
 // ---------------------------------------------------------------- stacking order: in = n, n identifiers (back to front), m, m identifiers to move
 struct StackInput {
   Nums ids;
-  std::vector<char> sel;  // 1 for a moved identifier
+  std::vector<char> sel;  // true for a moved identifier
 };
 
 inline bool ReadStack(const Nums& in, StackInput& s, std::string& why) {
@@ -127,13 +127,13 @@ inline bool ReadStack(const Nums& in, StackInput& s, std::string& why) {
     s.ids.push_back(id);
   }
   if (!rd.Count(m, 0)) { why = "the count of moved identifiers is missing or not a whole number"; return false; }
-  s.sel.assign(n, 0);
+  s.sel.assign(n, false);
   for (size_t k = 0; k < m; ++k) {
     double id;
     if (!rd.Id(id)) { why = "fewer moved identifiers than the count says"; return false; }
     const auto at = std::find(s.ids.begin(), s.ids.end(), id);
     if (at == s.ids.end()) { why = "a moved identifier is not in the list"; return false; }
-    s.sel[static_cast<size_t>(at - s.ids.begin())] = 1;
+    s.sel[static_cast<size_t>(at - s.ids.begin())] = true;
   }
   if (!rd.Done()) { why = "numbers are left over after the moved identifiers"; return false; }
   return true;
@@ -330,15 +330,13 @@ inline bool AreaSum(const Nums& in, Nums& out, std::string& why) {
 // in = two corners of the box, the entity count, then id, x, y, w, h of each entity: the entities fully inside the box (touching the edges counts)
 inline bool WindowSelect(const Nums& in, Nums& out, std::string& why) {
   Reader rd(in);
-  double c[4] = {0, 0, 0, 0};
+  double ax = 0, ay = 0, bx = 0, by = 0;
   size_t n = 0;
-  bool ok = true;
-  for (double& v : c) ok = ok && rd.Take(v);
-  ok = ok && rd.Count(n, 0);
+  bool ok = rd.Take(ax) && rd.Take(ay) && rd.Take(bx) && rd.Take(by) && rd.Count(n, 0);
   for (size_t i = 0; ok && i < n; ++i) {
     double id = 0, x = 0, y = 0, w = 0, h = 0;
     ok = rd.Id(id) && rd.Take(x) && rd.Take(y) && rd.Take(w) && rd.Take(h) && w >= 0 && h >= 0;
-    if (ok && x >= std::min(c[0], c[2]) && x + w <= std::max(c[0], c[2]) && y >= std::min(c[1], c[3]) && y + h <= std::max(c[1], c[3])) out.push_back(id);
+    if (ok && x >= std::min(ax, bx) && x + w <= std::max(ax, bx) && y >= std::min(ay, by) && y + h <= std::max(ay, by)) out.push_back(id);
   }
   if (!ok || !rd.Done()) { why = "expected the box corners, an entity count and a whole id with x, y, w, h (w and h not below 0) for each entity"; return false; }
   return true;
