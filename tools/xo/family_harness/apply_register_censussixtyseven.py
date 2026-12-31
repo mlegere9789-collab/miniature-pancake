@@ -28,7 +28,7 @@ for prog in sorted({r["program"] for r in rows.values()}):
                     old = (r.get("notes") or "").strip()
                     if "P2 census67" in old:
                         old = old[:old.index("P2 census67")].strip()
-                    r["notes"] = (old + " " if old else "") + p["notes"]
+                    r["notes"] = (old.rstrip(";. ") + "; " if old else "") + p["notes"]
                     ln = json.dumps(r, ensure_ascii=False)
                     done.add(r["id"])
                     changed = True

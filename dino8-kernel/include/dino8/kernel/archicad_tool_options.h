@@ -1,13 +1,13 @@
 #pragma once
 
-// Typed tool and command options (header only, namespace dino8::kernel::archicadtooloptions).
-// The option declarations are this table's own: a key, a kind (switch, one of a fixed list of words, whole number, real number, colour,
-// text), a default and the values it accepts. The kinds and the checking of typed text come from the typed settings table in
-// model_settings_table.h (Spec, the Mk builders, Canonical); this header adds the declared options of the drafting tools and commands and a
-// document-state model: Set takes typed text, stores the canonical spelling or refuses it with a message that names the option, every change
-// is journaled for Undo and Redo, Save writes one "key=value" line per option in key order and Load reads such text back.
+// Typed tool and command options (header only, namespace dino8::kernel::archicadtooloptions). The option declarations are this table's own: a key,
+// a kind (switch, one of a fixed list of words, whole number, real number, colour, text), a default and the values it accepts. The kinds and the
+// checking of typed text come from the typed settings table in model_settings_table.h (Spec, the Mk builders, Canonical); this header adds the declared
+// options of the drafting tools and commands and a document-state model: Set takes typed text, stores the canonical spelling or refuses it with a message
+// that names the option, every change is journaled for Undo and Redo, Save writes one "key=value" line per option in key order and Load reads it back.
 
 #include <cstddef>
+#include <cstdlib>
 #include <map>
 #include <string>
 #include <vector>

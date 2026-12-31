@@ -6,7 +6,7 @@
 
 Every survivor of every gate must be accounted for: either a label (file name and line, kind 'equivalent' with a proof, or
 'outside_claim' with the reason the rows do not claim it) or a sanitizer run that killed it (an out-of-range loop bound is undefined
-behaviour; AddressSanitizer abort = kill). A survivor without either makes the script exit 1 and nothing is written. The number of
+behaviour; abort under the sanitizers plus the standard library assertions (-D_GLIBCXX_ASSERTIONS) = kill). A survivor without either makes the script exit 1 and nothing is written. The number of
 survivors behind each label comes from the gate files, never from the label file.
 """
 import argparse
@@ -60,7 +60,7 @@ if stale:
     print("labels without a survivor in these gate files:", stale)
     sys.exit(1)
 
-out = {"note": "Survivors of the mutgate2 runs at the branch tip%s. Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files." % ((" (seed %s)" % a.seed) if a.seed else ""),
+out = {"note": "Survivors of the mutgate2 runs at the branch tip%s. Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a checked run: the mutated file linked with the family tests under -fsanitize=address,undefined together with -D_GLIBCXX_ASSERTIONS. The plain sanitizers alone do NOT kill the model_settings_table.h line 39 mutant (the out-of-range read happens inside an uninstrumented library call and survived in a run without the flag); it is the standard library assertion on string indexing that aborts. Nothing is excluded from the gated ranges; counts per label are taken from the gate files." % ((" (seed %s)" % a.seed) if a.seed else ""),
        "gate_groups": groups,
        "sanitizer_runs": [],
        "equivalent": [], "outside_claim": []}
