@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
+"line": 32,
+"original": "MkSwitch(\"autocad.clistate\", true),",
+"mutated": "MkSwitch(\"autocad.clistate\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
+"line": 32,
+"original": "MkSwitch(\"autocad.clistate\", true),",
+"mutated": "MkSwitch(\"autocad.clistatex\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

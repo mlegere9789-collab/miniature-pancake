@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
+"line": 48,
+"original": "MkColour(\"autocad.intersectioncolor\", \"#FFFF00\"),",
+"mutated": "MkColour(\"autocad.intersectioncolor\", \"#0FFF00\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
+"line": 48,
+"original": "MkColour(\"autocad.intersectioncolor\", \"#FFFF00\"),",
+"mutated": "MkColour(\"autocad.intersectioncolorx\", \"#FFFF00\"),",
+"status": "killed",
+"round": "key renamed"
+}
+]

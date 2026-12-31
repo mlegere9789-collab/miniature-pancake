@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
+"line": 29,
+"original": "MkSwitch(\"autocad.bdependencyhighlight\", true),",
+"mutated": "MkSwitch(\"autocad.bdependencyhighlight\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
+"line": 29,
+"original": "MkSwitch(\"autocad.bdependencyhighlight\", true),",
+"mutated": "MkSwitch(\"autocad.bdependencyhighlightx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

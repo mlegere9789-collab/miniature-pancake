@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
+"line": 34,
+"original": "MkSwitch(\"autocad.dimconstrainticon\", true),",
+"mutated": "MkSwitch(\"autocad.dimconstrainticon\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
+"line": 34,
+"original": "MkSwitch(\"autocad.dimconstrainticon\", true),",
+"mutated": "MkSwitch(\"autocad.dimconstrainticonx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]
