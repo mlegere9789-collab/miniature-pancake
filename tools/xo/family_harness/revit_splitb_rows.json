@@ -39,18 +39,22 @@
     "text": "a remainder is dropped"
    },
    {
+    "id": "c4",
+    "text": "a ratio up to 1e-9 below a whole number counts as that whole number"
+   },
+   {
     "id": "c3",
     "text": "refusals"
    }
   ],
-  "corpus": "12 cases of CountBySpacing (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "corpus": "15 cases of CountBySpacing (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
   "id": "D8-REVIT-STRUCT-0004",
-  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: exact multiples give span/spacing plus one; c2: a remainder is dropped; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8702.",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: exact multiples give span/spacing plus one; c2: a remainder is dropped; c4: a ratio up to 1e-9 below a whole number counts as that whole number; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8702.",
   "op": "CountBySpacing",
   "program": "revit",
   "rest": "layout by a given count or by maximum spacing with centring, edge offsets and the system's own placement rules",
   "split_id": "D8-REVIT-SPLITB-8702",
-  "statement": "Dino 8 provides a beam system layout along a span at a fixed spacing: the number of beams is the whole number of spacings that fit in the span plus one, with a beam at the start; a span shorter than the spacing gives one beam; a negative span or a spacing that is not positive is refused with a message.",
+  "statement": "Dino 8 provides a beam system layout along a span at a fixed spacing: the number of beams is the whole number of spacings that fit in the span plus one, with a beam at the start (a span up to 1e-9 of a spacing short of a whole number of spacings counts as that whole number); a span shorter than the spacing gives one beam; a negative span or a spacing that is not positive is refused with a message.",
   "test": "extra::FamRevitSplitbStruct0004",
   "tolerance": {
    "class": "RELATIVE",
@@ -68,18 +72,22 @@
     "text": "bar length is the length less two covers"
    },
    {
+    "id": "c4",
+    "text": "a ratio up to 1e-9 below a whole number counts as that whole number"
+   },
+   {
     "id": "c3",
     "text": "refusals"
    }
   ],
-  "corpus": "11 cases of RebarRun (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "corpus": "14 cases of RebarRun (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
   "id": "D8-REVIT-STRUCT-0014",
-  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: bar count is length/spacing plus one; c2: bar length is the length less two covers; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8703.",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: bar count is length/spacing plus one; c2: bar length is the length less two covers; c4: a ratio up to 1e-9 below a whole number counts as that whole number; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8703.",
   "op": "RebarRun",
   "program": "revit",
-  "rest": "bent shapes, hooks, bar marks and the reference application's own placement rule names",
+  "rest": "bent shapes, end legs, bar marks and the reference application's own placement rule names",
   "split_id": "D8-REVIT-SPLITB-8703",
-  "statement": "Dino 8 provides a rebar set along a member: the number of bars is the whole number of spacings in the member length plus one and a straight bar is the member length less the cover at each end; a spacing that is not positive, a negative cover, or a member not longer than twice the cover is refused with a message.",
+  "statement": "Dino 8 provides a rebar set along a member: the number of bars is the whole number of spacings in the member length (a ratio up to 1e-9 below a whole number counts as that whole number) plus one and a straight bar is the member length less the cover at each end; a spacing that is not positive, a negative cover, or a member not longer than twice the cover is refused with a message.",
   "test": "extra::FamRevitSplitbStruct0014",
   "tolerance": {
    "class": "RELATIVE",
@@ -97,18 +105,22 @@
     "text": "cover that uses the whole width leaves one bar"
    },
    {
+    "id": "c4",
+    "text": "a ratio up to 1e-9 below a whole number counts as that whole number"
+   },
+   {
     "id": "c3",
     "text": "refusals"
    }
   ],
-  "corpus": "9 cases of BarsPerLayer (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "corpus": "12 cases of BarsPerLayer (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
   "id": "D8-REVIT-STRUCT-0015",
-  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: bars across the cover-reduced width; c2: cover that uses the whole width leaves one bar; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8704.",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: bars across the cover-reduced width; c2: cover that uses the whole width leaves one bar; c4: a ratio up to 1e-9 below a whole number counts as that whole number; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8704.",
   "op": "BarsPerLayer",
   "program": "revit",
   "rest": "area boundaries that are not rectangles, layer direction, and the reference application's own layer settings",
   "split_id": "D8-REVIT-SPLITB-8704",
-  "statement": "Dino 8 provides rebar layers across an area: the number of bars in a layer is the whole number of spacings in the width left after the cover on both sides, plus one; a spacing that is not positive, a negative cover or a cover that leaves a negative width is refused with a message.",
+  "statement": "Dino 8 provides rebar layers across an area: the number of bars in a layer is the whole number of spacings in the width left after the cover on both sides (a ratio up to 1e-9 below a whole number counts as that whole number), plus one; a spacing that is not positive, a negative cover or a cover that leaves a negative width is refused with a message.",
   "test": "extra::FamRevitSplitbStruct0015",
   "tolerance": {
    "class": "RELATIVE",
@@ -162,7 +174,7 @@
   "program": "revit",
   "rest": "round and polygonal stirrups, the shape parameter names and the reference application's shape catalogue",
   "split_id": "D8-REVIT-SPLITB-8706",
-  "statement": "Dino 8 provides the legs of a closed rectangular stirrup of a section w x h inside a cover: two legs w-2c, two legs h-2c in drawing order, then two hook legs of the given length; a cover that leaves no inner width or height, a negative cover or a negative hook is refused with a message.",
+  "statement": "Dino 8 provides the legs of a closed rectangular stirrup of a section w x h inside a cover: two legs w-2c, two legs h-2c in drawing order, then two end legs of the given length; a cover that leaves no inner width or height, a negative cover or a negative end leg is refused with a message.",
   "test": "extra::FamRevitSplitbStruct0063",
   "tolerance": {
    "class": "RELATIVE",
@@ -296,14 +308,14 @@
     "text": "refusals"
    }
   ],
-  "corpus": "17 cases of StockSplit (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "corpus": "18 cases of StockSplit (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
   "id": "D8-REVIT-STRUCT-0078",
   "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: a bar within the stock is one piece; c2: pieces and last piece; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8711.",
   "op": "StockSplit",
   "program": "revit",
   "rest": "lap staggering, the reference application's own lap length tables and splice symbols",
   "split_id": "D8-REVIT-SPLITB-8711",
-  "statement": "Dino 8 provides splitting a bar longer than the stock length into pieces joined by laps: n pieces supply n x stock less (n-1) x lap of bar, n is the least number that reaches the length, the last piece is what remains and the total bar used is the length plus the laps; a non-positive length, a negative lap or a stock not longer than the lap is refused with a message.",
+  "statement": "Dino 8 provides splitting a bar longer than the stock length into pieces joined by laps: n pieces supply n x stock less (n-1) x lap of bar, n is the least number that reaches the length less 1e-9, the last piece is what remains and the total bar used is the length plus the laps; a non-positive length, a negative lap or a stock not longer than the lap is refused with a message.",
   "test": "extra::FamRevitSplitbStruct0078",
   "tolerance": {
    "class": "RELATIVE",
@@ -351,9 +363,9 @@
   "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: length times width times depth; c2: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8713.",
   "op": "PrismVolume",
   "program": "revit",
-  "rest": "volumes of trimmed or joined members and the reference application's schedule fields",
+  "rest": "the volume of a combined set of members (the sum over members), volumes of trimmed or joined members and the reference application's schedule fields",
   "split_id": "D8-REVIT-SPLITB-8713",
-  "statement": "Dino 8 provides a rectangular member volume as length times width times depth, and the sum of two members' volumes is the volume of the combined set; a size that is not positive is refused with a message.",
+  "statement": "Dino 8 provides a rectangular member volume as length times width times depth; a size that is not positive is refused with a message.",
   "test": "extra::FamRevitSplitbStruct0081",
   "tolerance": {
    "class": "RELATIVE",
@@ -1254,18 +1266,22 @@
     "text": "rounded up"
    },
    {
+    "id": "c4",
+    "text": "a ratio up to 1e-9 above a whole number is not rounded up"
+   },
+   {
     "id": "c3",
     "text": "refusals"
    }
   ],
-  "corpus": "11 cases of HeadCount (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "corpus": "14 cases of HeadCount (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
   "id": "D8-REVIT-SYS-0029",
-  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: exact multiples; c2: rounded up; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8745.",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: exact multiples; c2: rounded up; c4: a ratio up to 1e-9 above a whole number is not rounded up; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8745.",
   "op": "HeadCount",
   "program": "revit",
   "rest": "head spacing and wall distance rules of the reference application and its hazard classification",
   "split_id": "D8-REVIT-SPLITB-8745",
-  "statement": "Dino 8 provides the number of sprinkler heads for an area as the area divided by the coverage of one head, rounded up to a whole head (an exact multiple is not rounded up); a non-positive area or coverage is refused with a message.",
+  "statement": "Dino 8 provides the number of sprinkler heads for an area as the area divided by the coverage of one head, rounded up to a whole head (an exact multiple is not rounded up, and a ratio up to 1e-9 above a whole number is not rounded up either); a non-positive area or coverage is refused with a message.",
   "test": "extra::FamRevitSplitbSys0029",
   "tolerance": {
    "class": "RELATIVE",

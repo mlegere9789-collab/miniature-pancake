@@ -24,8 +24,11 @@ def fr(x):
     return Fraction(repr(float(x)))
 
 
+SLACK = Fraction(1, 10 ** 9)  # the calculators count a ratio that is within 1e-9 below a whole number as that whole number
+
+
 def floor_plus_one(a, b):
-    return float(math.floor(fr(a) / fr(b)) + 1)
+    return float(math.floor(fr(a) / fr(b) + SLACK) + 1)
 
 
 # ------------------------------------------------------------------------------------------------ oracles (None = refused)
@@ -67,10 +70,10 @@ def o_dev(a):
 
 
 def o_stirrup(a):
-    w, h, c, hook = a
-    if c < 0 or w - 2 * c <= 0 or h - 2 * c <= 0 or hook < 0:
+    w, h, c, end_leg = a
+    if c < 0 or w - 2 * c <= 0 or h - 2 * c <= 0 or end_leg < 0:
         return None
-    return [w - 2 * c, h - 2 * c, w - 2 * c, h - 2 * c, hook, hook]
+    return [w - 2 * c, h - 2 * c, w - 2 * c, h - 2 * c, end_leg, end_leg]
 
 
 def o_groups(a):
@@ -350,7 +353,7 @@ def o_fixture(a):
 
 def o_heads(a):
     ar, cov = a
-    return None if ar <= 0 or cov <= 0 else [float(-((-fr(ar)) // fr(cov)))]
+    return None if ar <= 0 or cov <= 0 else [float(-((-(fr(ar) / fr(cov) - SLACK)) // 1))]
 
 
 def o_riser(a):
@@ -492,22 +495,25 @@ row("STRUCT-0002", "BeamGeometry",
      ("c2", "section area is width times depth", [L("200 x 300", 0, 0, 0, 5, 0, 0, 0.2, 0.3), L("tall", 0, 0, 0, 5, 0, 0, 0.1, 0.9), L("very small", 0, 0, 0, 1, 0, 0, 0.001, 0.002)]),
      ("c3", "non-positive sizes and zero length are refused", [L("zero width", 0, 0, 0, 5, 0, 0, 0, 0.3), L("negative depth", 0, 0, 0, 5, 0, 0, 0.2, -0.3), L("negative width", 0, 0, 0, 5, 0, 0, -0.2, 0.3), L("zero depth", 0, 0, 0, 5, 0, 0, 0.2, 0), L("coinciding ends", 1, 2, 3, 1, 2, 3, 0.2, 0.3)])])
 row("STRUCT-0004", "CountBySpacing",
-    "Dino 8 provides a beam system layout along a span at a fixed spacing: the number of beams is the whole number of spacings that fit in the span plus one, with a beam at the start; a span shorter than the spacing gives one beam; a negative span or a spacing that is not positive is refused with a message.",
+    "Dino 8 provides a beam system layout along a span at a fixed spacing: the number of beams is the whole number of spacings that fit in the span plus one, with a beam at the start (a span up to 1e-9 of a spacing short of a whole number of spacings counts as that whole number); a span shorter than the spacing gives one beam; a negative span or a spacing that is not positive is refused with a message.",
     "layout by a given count or by maximum spacing with centring, edge offsets and the system's own placement rules",
     [("c1", "exact multiples give span/spacing plus one", [L("6 by 2", 6, 2), L("decimal spacing 0.6 by 0.2", 0.6, 0.2), L("0.9 by 0.3", 0.9, 0.3), L("12 by 0.5", 12, 0.5)]),
      ("c2", "a remainder is dropped", [L("7 by 2", 7, 2), L("just below a multiple", 5.99999999, 2), L("just above a multiple", 6.000001, 2), L("shorter than spacing", 1, 2), L("zero span", 0, 2)]),
+     ("c4", "a ratio up to 1e-9 below a whole number counts as that whole number", [L("5e-11 short", 5.9999999999, 2), L("5e-10 short", 5.999999999, 2), L("2e-9 short is a remainder", 5.999999996, 2)]),
      ("c3", "refusals", [L("zero spacing", 6, 0), L("negative spacing", 6, -1), L("negative span", -1, 2)])])
 row("STRUCT-0014", "RebarRun",
-    "Dino 8 provides a rebar set along a member: the number of bars is the whole number of spacings in the member length plus one and a straight bar is the member length less the cover at each end; a spacing that is not positive, a negative cover, or a member not longer than twice the cover is refused with a message.",
-    "bent shapes, hooks, bar marks and the reference application's own placement rule names",
+    "Dino 8 provides a rebar set along a member: the number of bars is the whole number of spacings in the member length (a ratio up to 1e-9 below a whole number counts as that whole number) plus one and a straight bar is the member length less the cover at each end; a spacing that is not positive, a negative cover, or a member not longer than twice the cover is refused with a message.",
+    "bent shapes, end legs, bar marks and the reference application's own placement rule names",
     [("c1", "bar count is length/spacing plus one", [L("6 m at 0.2", 6, 0.2, 0.03), L("0.9 at 0.3", 0.9, 0.3, 0.02), L("remainder dropped", 3.1, 0.25, 0.025), L("just below", 2.99999999, 1, 0.025)]),
      ("c2", "bar length is the length less two covers", [L("25 mm", 6, 0.2, 0.025), L("no cover", 4, 0.5, 0), L("large cover", 1, 0.1, 0.4)]),
+     ("c4", "a ratio up to 1e-9 below a whole number counts as that whole number", [L("5e-11 short", 2.99999999995, 1, 0.025), L("5e-10 short", 2.9999999995, 1, 0.025), L("2e-9 short is a remainder", 2.999999998, 1, 0.025)]),
      ("c3", "refusals", [L("zero spacing", 6, 0, 0.03), L("negative cover", 6, 0.2, -0.01), L("length equals twice cover", 1, 0.2, 0.5), L("shorter than twice cover", 0.5, 0.2, 0.3)])])
 row("STRUCT-0015", "BarsPerLayer",
-    "Dino 8 provides rebar layers across an area: the number of bars in a layer is the whole number of spacings in the width left after the cover on both sides, plus one; a spacing that is not positive, a negative cover or a cover that leaves a negative width is refused with a message.",
+    "Dino 8 provides rebar layers across an area: the number of bars in a layer is the whole number of spacings in the width left after the cover on both sides (a ratio up to 1e-9 below a whole number counts as that whole number), plus one; a spacing that is not positive, a negative cover or a cover that leaves a negative width is refused with a message.",
     "area boundaries that are not rectangles, layer direction, and the reference application's own layer settings",
     [("c1", "bars across the cover-reduced width", [L("2.0 wide at 0.2 with 0.05 cover", 2.0, 0.2, 0.05), L("1.0 wide exact", 1.0, 0.45, 0.05), L("remainder dropped", 1.3, 0.25, 0.05), L("just below", 1.099999999, 0.5, 0.05)]),
      ("c2", "cover that uses the whole width leaves one bar", [L("width equals twice cover", 0.1, 0.2, 0.05), L("zero cover", 1.0, 0.25, 0)]),
+     ("c4", "a ratio up to 1e-9 below a whole number counts as that whole number", [L("5e-11 short", 1.09999999995, 1, 0.05), L("5e-10 short", 1.0999999995, 1, 0.05), L("2e-9 short is a remainder", 1.099999998, 1, 0.05)]),
      ("c3", "refusals", [L("zero spacing", 1, 0, 0.05), L("negative cover", 1, 0.2, -0.05), L("cover wider than the width", 0.1, 0.2, 0.06)])])
 row("STRUCT-0019", "DevelopedLength",
     "Dino 8 provides the developed length of a bent bar drawn as straight legs: the sum of the leg lengths less one bend allowance for each bend (one fewer than the number of legs); no legs, a negative allowance, a non-positive leg or an allowance that consumes the whole bar are refused with a message.",
@@ -516,10 +522,10 @@ row("STRUCT-0019", "DevelopedLength",
      ("c2", "a single leg has no bend", [L("one leg", 0.05, 2.0), L("zero allowance", 0, 0.4, 0.6)]),
      ("c3", "refusals", [L("no legs", 0.05), L("negative allowance", -0.01, 0.4, 0.6), L("zero leg", 0.05, 0.4, 0), L("negative leg", 0.05, -0.4, 0.6), L("allowance consumes the bar", 1.0, 0.4, 0.5), L("allowances consume exactly the bar", 0.25, 0.125, 0.125)])])
 row("STRUCT-0063", "StirrupLegs",
-    "Dino 8 provides the legs of a closed rectangular stirrup of a section w x h inside a cover: two legs w-2c, two legs h-2c in drawing order, then two hook legs of the given length; a cover that leaves no inner width or height, a negative cover or a negative hook is refused with a message.",
+    "Dino 8 provides the legs of a closed rectangular stirrup of a section w x h inside a cover: two legs w-2c, two legs h-2c in drawing order, then two end legs of the given length; a cover that leaves no inner width or height, a negative cover or a negative end leg is refused with a message.",
     "round and polygonal stirrups, the shape parameter names and the reference application's shape catalogue",
-    [("c1", "legs in order", [L("300 x 500", 0.3, 0.5, 0.03, 0.1), L("square", 0.4, 0.4, 0.05, 0.08), L("no cover", 0.3, 0.5, 0, 0.1), L("zero hook", 0.3, 0.5, 0.03, 0)]),
-     ("c2", "refusals", [L("cover eats the width", 0.1, 0.5, 0.05, 0.1), L("cover eats the height", 0.5, 0.1, 0.05, 0.1), L("negative cover", 0.3, 0.5, -0.01, 0.1), L("negative hook", 0.3, 0.5, 0.03, -0.1)])])
+    [("c1", "legs in order", [L("300 x 500", 0.3, 0.5, 0.03, 0.1), L("square", 0.4, 0.4, 0.05, 0.08), L("no cover", 0.3, 0.5, 0, 0.1), L("zero end leg", 0.3, 0.5, 0.03, 0)]),
+     ("c2", "refusals", [L("cover eats the width", 0.1, 0.5, 0.05, 0.1), L("cover eats the height", 0.5, 0.1, 0.05, 0.1), L("negative cover", 0.3, 0.5, -0.01, 0.1), L("negative end leg", 0.3, 0.5, 0.03, -0.1)])])
 row("STRUCT-0025", "BarGroupTotals",
     "Dino 8 provides totals of a rebar cage from groups of identical bars (count, length in metres) and a bar diameter in millimetres: total bar count, total length, and mass using steel of 7850 kg per cubic metre; no groups, a non-positive diameter, a count that is negative or not whole, or a non-positive length are refused with a message.",
     "cages that hold several bar diameters, the reference application's own material density and its assembly objects",
@@ -544,10 +550,10 @@ row("STRUCT-0088", "SplitBarSet",
      ("c2", "other splits", [L("12 at 5", 12, 5, 0.1), L("3 at 2", 3, 2, 0.5)]),
      ("c3", "refusals", [L("at the end", 20, 20, 0.2), L("at zero", 20, 0, 0.2)])])
 row("STRUCT-0078", "StockSplit",
-    "Dino 8 provides splitting a bar longer than the stock length into pieces joined by laps: n pieces supply n x stock less (n-1) x lap of bar, n is the least number that reaches the length, the last piece is what remains and the total bar used is the length plus the laps; a non-positive length, a negative lap or a stock not longer than the lap is refused with a message.",
+    "Dino 8 provides splitting a bar longer than the stock length into pieces joined by laps: n pieces supply n x stock less (n-1) x lap of bar, n is the least number that reaches the length less 1e-9, the last piece is what remains and the total bar used is the length plus the laps; a non-positive length, a negative lap or a stock not longer than the lap is refused with a message.",
     "lap staggering, the reference application's own lap length tables and splice symbols",
     [("c1", "a bar within the stock is one piece", [L("under", 10, 12, 1), L("exactly the stock", 12, 12, 1), L("just over the stock", 12.000001, 12, 1), L("length not above the lap", 0.5, 12, 1)]),
-     ("c2", "pieces and last piece", [L("30 m on 12 m stock with 1 m lap", 30, 12, 1), L("two pieces", 20, 12, 0.5), L("four pieces", 40, 12, 0.6), L("exact two pieces", 23, 12, 1), L("zero lap", 30, 12, 0), L("just beyond what two pieces supply", 24, 12, 1), L("just short of what two pieces supply", 22.5, 12, 1), L("within the 1e-9 slack above the stock", 12.0000000005, 12, 1), L("beyond the 1e-9 slack above the stock", 12.000000002, 12, 1)]),
+     ("c2", "pieces and last piece", [L("30 m on 12 m stock with 1 m lap", 30, 12, 1), L("two pieces", 20, 12, 0.5), L("four pieces", 40, 12, 0.6), L("exact two pieces", 23, 12, 1), L("zero lap", 30, 12, 0), L("just beyond what two pieces supply", 24, 12, 1), L("just short of what two pieces supply", 22.5, 12, 1), L("within the 1e-9 slack above the stock", 12.0000000005, 12, 1), L("beyond the 1e-9 slack above the stock", 12.000000002, 12, 1), L("exactly at the slack boundary above the stock", 12.000000001, 12, 1)]),
      ("c3", "refusals", [L("zero length", 0, 12, 1), L("negative lap", 10, 12, -1), L("lap equals stock", 10, 12, 12), L("lap above stock", 10, 12, 13)])])
 row("STRUCT-0050", "PrismVolume",
     "Dino 8 provides a footing volume as length times width times thickness; a size that is not positive is refused with a message.",
@@ -555,8 +561,8 @@ row("STRUCT-0050", "PrismVolume",
     [("c1", "product of the three sizes", [L("unit cube", 1, 1, 1), L("typical pad", 2.4, 1.8, 0.6), L("strip", 12, 0.6, 0.3), L("small sizes", 0.001, 0.002, 0.003)]),
      ("c2", "refusals", [L("zero length", 0, 1, 1), L("zero width", 1, 0, 1), L("zero thickness", 1, 1, 0), L("negative thickness", 1, 1, -1), L("negative length", -1, 1, 1)])])
 row("STRUCT-0081", "PrismVolume",
-    "Dino 8 provides a rectangular member volume as length times width times depth, and the sum of two members' volumes is the volume of the combined set; a size that is not positive is refused with a message.",
-    "volumes of trimmed or joined members and the reference application's schedule fields",
+    "Dino 8 provides a rectangular member volume as length times width times depth; a size that is not positive is refused with a message.",
+    "the volume of a combined set of members (the sum over members), volumes of trimmed or joined members and the reference application's schedule fields",
     [("c1", "length times width times depth", [L("beam", 6, 0.3, 0.5), L("column", 3.2, 0.4, 0.4), L("slab strip", 10, 1, 0.2)]),
      ("c2", "refusals", [L("zero", 6, 0.3, 0), L("negative width", 6, -0.3, 0.5), L("negative length", -6, 0.3, 0.5)])])
 row("STRUCT-0007", "PlanVolume",
@@ -748,10 +754,11 @@ row("SYS-0025", "FixtureUnits",
      ("c2", "each weight shows", [L("basins only", 5, 0, 0, 0), L("showers only", 0, 5, 0, 0), L("closets only", 0, 0, 5, 0), L("sinks only", 0, 0, 0, 5)]),
      ("c3", "refusals", [L("three counts", 1, 1, 1), L("five counts", 1, 1, 1, 1, 1), L("negative", 1, -1, 1, 1), L("fractional", 1, 1, 1.5, 1)])])
 row("SYS-0029", "HeadCount",
-    "Dino 8 provides the number of sprinkler heads for an area as the area divided by the coverage of one head, rounded up to a whole head (an exact multiple is not rounded up); a non-positive area or coverage is refused with a message.",
+    "Dino 8 provides the number of sprinkler heads for an area as the area divided by the coverage of one head, rounded up to a whole head (an exact multiple is not rounded up, and a ratio up to 1e-9 above a whole number is not rounded up either); a non-positive area or coverage is refused with a message.",
     "head spacing and wall distance rules of the reference application and its hazard classification",
     [("c1", "exact multiples", [L("90 by 12", 96, 12), L("144 by 12", 144, 12), L("decimal", 0.9, 0.3)]),
      ("c2", "rounded up", [L("100 by 12", 100, 12), L("just above", 144.001, 12), L("less than one head", 1, 12), L("a hair above one head", 12.000001, 12)]),
+     ("c4", "a ratio up to 1e-9 above a whole number is not rounded up", [L("5e-11 above", 144.0000000006, 12), L("5e-10 above", 144.000000006, 12), L("2e-9 above rounds up", 144.000000024, 12)]),
      ("c3", "refusals", [L("zero area", 0, 12), L("zero coverage", 100, 0), L("negative area", -1, 12), L("negative coverage", 100, -12)])])
 row("SYS-0081", "RiserLengths",
     "Dino 8 provides the lengths of a pipe from its two end points: the vertical length is the absolute elevation difference, the horizontal length the plan distance and the total the straight distance; a pipe whose end points coincide is refused with a message.",

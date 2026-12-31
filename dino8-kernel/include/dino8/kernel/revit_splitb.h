@@ -84,13 +84,13 @@ inline Calc DevelopedLength(double allowance, const std::vector<double>& legs) {
   return Done({dev});
 }
 
-// closed rectangular stirrup inside the cover: four sides of the inner rectangle and two hook legs
-inline Calc StirrupLegs(double width, double height, double cover, double hook) {
+// closed rectangular stirrup inside the cover: four sides of the inner rectangle and two end legs
+inline Calc StirrupLegs(double width, double height, double cover, double end_leg) {
   const double a = width - 2.0 * cover;
   const double b = height - 2.0 * cover;
   if (!(cover >= 0.0) || !(a > 0.0) || !(b > 0.0)) return Refuse("the cover leaves no room for the stirrup");
-  if (!(hook >= 0.0)) return Refuse("the hook leg must not be negative");
-  return Done({a, b, a, b, hook, hook});
+  if (!(end_leg >= 0.0)) return Refuse("the end leg must not be negative");
+  return Done({a, b, a, b, end_leg, end_leg});
 }
 
 // groups of identical bars (count, length in m): total bar count, total length, mass of steel of density 7850 kg/m3

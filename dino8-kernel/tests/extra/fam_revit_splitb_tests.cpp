@@ -18,6 +18,8 @@ D8_EXTRA_TEST(FamRevitSplitbStruct0004) {
   fam_revit_splitb::CheckClause("D8-REVIT-STRUCT-0004", "c1");
   // clause: D8-REVIT-STRUCT-0004 c2
   fam_revit_splitb::CheckClause("D8-REVIT-STRUCT-0004", "c2");
+  // clause: D8-REVIT-STRUCT-0004 c4
+  fam_revit_splitb::CheckClause("D8-REVIT-STRUCT-0004", "c4");
   // clause: D8-REVIT-STRUCT-0004 c3
   fam_revit_splitb::CheckClause("D8-REVIT-STRUCT-0004", "c3");
 }
@@ -27,6 +29,8 @@ D8_EXTRA_TEST(FamRevitSplitbStruct0014) {
   fam_revit_splitb::CheckClause("D8-REVIT-STRUCT-0014", "c1");
   // clause: D8-REVIT-STRUCT-0014 c2
   fam_revit_splitb::CheckClause("D8-REVIT-STRUCT-0014", "c2");
+  // clause: D8-REVIT-STRUCT-0014 c4
+  fam_revit_splitb::CheckClause("D8-REVIT-STRUCT-0014", "c4");
   // clause: D8-REVIT-STRUCT-0014 c3
   fam_revit_splitb::CheckClause("D8-REVIT-STRUCT-0014", "c3");
 }
@@ -36,6 +40,8 @@ D8_EXTRA_TEST(FamRevitSplitbStruct0015) {
   fam_revit_splitb::CheckClause("D8-REVIT-STRUCT-0015", "c1");
   // clause: D8-REVIT-STRUCT-0015 c2
   fam_revit_splitb::CheckClause("D8-REVIT-STRUCT-0015", "c2");
+  // clause: D8-REVIT-STRUCT-0015 c4
+  fam_revit_splitb::CheckClause("D8-REVIT-STRUCT-0015", "c4");
   // clause: D8-REVIT-STRUCT-0015 c3
   fam_revit_splitb::CheckClause("D8-REVIT-STRUCT-0015", "c3");
 }
@@ -389,6 +395,8 @@ D8_EXTRA_TEST(FamRevitSplitbSys0029) {
   fam_revit_splitb::CheckClause("D8-REVIT-SYS-0029", "c1");
   // clause: D8-REVIT-SYS-0029 c2
   fam_revit_splitb::CheckClause("D8-REVIT-SYS-0029", "c2");
+  // clause: D8-REVIT-SYS-0029 c4
+  fam_revit_splitb::CheckClause("D8-REVIT-SYS-0029", "c4");
   // clause: D8-REVIT-SYS-0029 c3
   fam_revit_splitb::CheckClause("D8-REVIT-SYS-0029", "c3");
 }
