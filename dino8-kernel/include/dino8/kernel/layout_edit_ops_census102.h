@@ -113,7 +113,7 @@ inline Nums Distribute(const Nums& r, int axis) {
 // ---------------------------------------------------------------- stacking order: in = n, n identifiers (back to front), m, m identifiers to move
 struct StackInput {
   Nums ids;
-  std::vector<bool> sel;
+  std::vector<char> sel;  // 1 for a moved identifier
 };
 
 inline bool ReadStack(const Nums& in, StackInput& s, std::string& why) {
@@ -127,13 +127,13 @@ inline bool ReadStack(const Nums& in, StackInput& s, std::string& why) {
     s.ids.push_back(id);
   }
   if (!rd.Count(m, 0)) { why = "the count of moved identifiers is missing or not a whole number"; return false; }
-  s.sel.assign(n, false);
+  s.sel.assign(n, 0);
   for (size_t k = 0; k < m; ++k) {
     double id;
     if (!rd.Id(id)) { why = "fewer moved identifiers than the count says"; return false; }
     const auto at = std::find(s.ids.begin(), s.ids.end(), id);
     if (at == s.ids.end()) { why = "a moved identifier is not in the list"; return false; }
-    s.sel[static_cast<size_t>(at - s.ids.begin())] = true;
+    s.sel[static_cast<size_t>(at - s.ids.begin())] = 1;
   }
   if (!rd.Done()) { why = "numbers are left over after the moved identifiers"; return false; }
   return true;
