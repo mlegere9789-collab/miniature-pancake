@@ -25,7 +25,8 @@
     "id": "c3",
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourArchicadCreateColumns in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model of the document commands with a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command create_column of the document model, remainder in open row D8-ARCHICAD-SPLITB-7901"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0543",
@@ -53,7 +54,8 @@
     "id": "c3",
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourArchicadCreateSlabs in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model of the document commands with a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command create_slab of the document model, remainder in open row D8-ARCHICAD-SPLITB-7902"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0544",
@@ -81,7 +83,8 @@
     "id": "c3",
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourArchicadCreateZones in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model of the document commands with a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command create_zone of the document model, remainder in open row D8-ARCHICAD-SPLITB-7903"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0545",
@@ -109,7 +112,8 @@
     "id": "c3",
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourArchicadCreateMeshes in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model of the document commands with a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command create_mesh of the document model, remainder in open row D8-ARCHICAD-SPLITB-7904"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0016",
@@ -137,7 +141,8 @@
     "id": "c3",
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourArchicadClear in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model of the document commands with a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command clear of the document model, remainder in open row D8-ARCHICAD-SPLITB-7905"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0548",
@@ -165,7 +170,8 @@
     "id": "c3",
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourArchicadDeleteElements in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model of the document commands with a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command delete_ids of the document model, remainder in open row D8-ARCHICAD-SPLITB-7906"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0549",
@@ -193,7 +199,8 @@
     "id": "c3",
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourArchicadMoveElements in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model of the document commands with a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command move_ids of the document model, remainder in open row D8-ARCHICAD-SPLITB-7907"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0017",
@@ -221,7 +228,8 @@
     "id": "c3",
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourArchicadSelectAll in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model of the document commands with a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command select_all of the document model, remainder in open row D8-ARCHICAD-SPLITB-7908"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0550",
@@ -249,7 +257,8 @@
     "id": "c3",
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourArchicadChangeSelection in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model of the document commands with a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command change_selection of the document model, remainder in open row D8-ARCHICAD-SPLITB-7909"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0574",
@@ -277,7 +286,8 @@
     "id": "c3",
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourArchicadElementSelect in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model of the document commands with a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command element_select of the document model, remainder in open row D8-ARCHICAD-SPLITB-7910"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0019",
@@ -305,7 +315,8 @@
     "id": "c3",
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourArchicadUngroup in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model of the document commands with a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command ungroup of the document model, remainder in open row D8-ARCHICAD-SPLITB-7911"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0577",
@@ -333,7 +344,8 @@
     "id": "c3",
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourArchicadElementTool in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model of the document commands with a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command lock of the document model, remainder in open row D8-ARCHICAD-SPLITB-7912"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0584",
@@ -361,7 +373,8 @@
     "id": "c3",
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourArchicadUndoableCommand in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model of the document commands with a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command group of the document model, remainder in open row D8-ARCHICAD-SPLITB-7913"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0021",
@@ -389,7 +402,8 @@
     "id": "c3",
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourArchicadCreateStory in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model of the document commands with a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command story_add of the document model, remainder in open row D8-ARCHICAD-SPLITB-7914"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0023",
@@ -417,7 +431,8 @@
     "id": "c3",
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourArchicadInsertStory in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model of the document commands with a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command story_insert of the document model, remainder in open row D8-ARCHICAD-SPLITB-7915"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0022",
@@ -445,7 +460,8 @@
     "id": "c3",
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourArchicadDeleteStory in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model of the document commands with a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command story_delete of the document model, remainder in open row D8-ARCHICAD-SPLITB-7916"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0020",
@@ -473,7 +489,8 @@
     "id": "c3",
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourArchicadGoToStory in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model of the document commands with a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command story_switch of the document model, remainder in open row D8-ARCHICAD-SPLITB-7917"
  },
  {
   "id": "D8-SKETCHUP-CENSUS-0649",
@@ -501,7 +518,8 @@
     "id": "c3",
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourSketchupDelete in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model of the document commands with a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command delete of the document model, remainder in open row D8-SKETCHUP-SPLITB-7918"
  },
  {
   "id": "D8-SKETCHUP-CENSUS-0023",
@@ -529,7 +547,8 @@
     "id": "c3",
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourSketchupSelectNone in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model of the document commands with a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command select_none of the document model, remainder in open row D8-SKETCHUP-SPLITB-7919"
  },
  {
   "id": "D8-SKETCHUP-CENSUS-0515",
@@ -557,7 +576,8 @@
     "id": "c3",
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourSketchupSelectAllUnlocked in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model of the document commands with a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command select_all_unlocked of the document model, remainder in open row D8-SKETCHUP-SPLITB-7920"
  },
  {
   "id": "D8-SKETCHUP-CENSUS-0101",
@@ -585,7 +605,8 @@
     "id": "c3",
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourSketchupSelectSameTag in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model of the document commands with a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command select_same_tag of the document model, remainder in open row D8-SKETCHUP-SPLITB-7921"
  },
  {
   "id": "D8-SKETCHUP-CENSUS-0648",
@@ -613,7 +634,8 @@
     "id": "c3",
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourSketchupCopy in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model of the document commands with a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command copy of the document model, remainder in open row D8-SKETCHUP-SPLITB-7922"
  },
  {
   "id": "D8-SKETCHUP-CENSUS-0020",
@@ -641,7 +663,8 @@
     "id": "c3",
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourSketchupCut in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model of the document commands with a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command cut of the document model, remainder in open row D8-SKETCHUP-SPLITB-7923"
  },
  {
   "id": "D8-SKETCHUP-CENSUS-0021",
@@ -669,7 +692,8 @@
     "id": "c3",
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourSketchupPaste in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model of the document commands with a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command paste of the document model, remainder in open row D8-SKETCHUP-SPLITB-7924"
  },
  {
   "id": "D8-SKETCHUP-CENSUS-0022",
@@ -697,7 +721,8 @@
     "id": "c3",
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourSketchupPasteInPlace in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model of the document commands with a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command paste_in_place of the document model, remainder in open row D8-SKETCHUP-SPLITB-7925"
  },
  {
   "id": "D8-SKETCHUP-CENSUS-0024",
@@ -725,7 +750,8 @@
     "id": "c3",
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourSketchupUnhideSelected in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model of the document commands with a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command unhide_selected of the document model, remainder in open row D8-SKETCHUP-SPLITB-7926"
  },
  {
   "id": "D8-SKETCHUP-CENSUS-0026",
@@ -753,7 +779,8 @@
     "id": "c3",
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourSketchupUnhideAll in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model of the document commands with a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command unhide_all of the document model, remainder in open row D8-SKETCHUP-SPLITB-7927"
  },
  {
   "id": "D8-SKETCHUP-CENSUS-0027",
@@ -781,7 +808,8 @@
     "id": "c3",
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourSketchupUnlockSelected in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model of the document commands with a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command unlock_selected of the document model, remainder in open row D8-SKETCHUP-SPLITB-7928"
  },
  {
   "id": "D8-SKETCHUP-CENSUS-0028",
@@ -809,7 +837,8 @@
     "id": "c3",
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourSketchupUnlockAll in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model of the document commands with a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command unlock_all of the document model, remainder in open row D8-SKETCHUP-SPLITB-7929"
  },
  {
   "id": "D8-SKETCHUP-CENSUS-0410",
@@ -837,7 +866,8 @@
     "id": "c3",
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourSketchupAddTag in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model of the document commands with a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command tag_create of the document model, remainder in open row D8-SKETCHUP-SPLITB-7930"
  },
  {
   "id": "D8-SKETCHUP-CENSUS-0414",
@@ -865,7 +895,8 @@
     "id": "c3",
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourSketchupDeleteTag in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model of the document commands with a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command tag_delete of the document model, remainder in open row D8-SKETCHUP-SPLITB-7931"
  },
  {
   "id": "D8-SKETCHUP-CENSUS-0413",
@@ -893,7 +924,8 @@
     "id": "c3",
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourSketchupPurgeUnusedTags in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model of the document commands with a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command tag_purge_unused of the document model, remainder in open row D8-SKETCHUP-SPLITB-7932"
  },
  {
   "id": "D8-SKETCHUP-CENSUS-0037",
@@ -921,7 +953,8 @@
     "id": "c3",
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourSketchupDeleteScene in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model of the document commands with a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command scene_delete of the document model, remainder in open row D8-SKETCHUP-SPLITB-7933"
  },
  {
   "id": "D8-SKETCHUP-CENSUS-0394",
@@ -949,7 +982,8 @@
     "id": "c3",
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourSketchupRemoveScene in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model of the document commands with a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command scene_remove of the document model, remainder in open row D8-SKETCHUP-SPLITB-7934"
  },
  {
   "id": "D8-SKETCHUP-CENSUS-0395",
@@ -977,7 +1011,8 @@
     "id": "c3",
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourSketchupMoveSceneUp in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model of the document commands with a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command scene_move_up of the document model, remainder in open row D8-SKETCHUP-SPLITB-7935"
  },
  {
   "id": "D8-SKETCHUP-CENSUS-0396",
@@ -1005,7 +1040,8 @@
     "id": "c3",
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourSketchupMoveSceneDown in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model of the document commands with a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command scene_move_down of the document model, remainder in open row D8-SKETCHUP-SPLITB-7936"
  },
  {
   "id": "D8-SKETCHUP-CENSUS-0038",
@@ -1033,7 +1069,8 @@
     "id": "c3",
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourSketchupPreviousScene in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model of the document commands with a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command scene_prev of the document model, remainder in open row D8-SKETCHUP-SPLITB-7937"
  },
  {
   "id": "D8-SKETCHUP-CENSUS-0039",
@@ -1061,7 +1098,8 @@
     "id": "c3",
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourSketchupNextScene in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model of the document commands with a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command scene_next of the document model, remainder in open row D8-SKETCHUP-SPLITB-7938"
  },
  {
   "id": "D8-SKETCHUP-CENSUS-0537",
@@ -1089,7 +1127,8 @@
     "id": "c3",
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourSketchupAddPage in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model of the document commands with a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command page_add of the document model, remainder in open row D8-SKETCHUP-SPLITB-7939"
  },
  {
   "id": "D8-SKETCHUP-CENSUS-0538",
@@ -1117,7 +1156,8 @@
     "id": "c3",
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourSketchupDeletePage in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model of the document commands with a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command page_delete of the document model, remainder in open row D8-SKETCHUP-SPLITB-7940"
  },
  {
   "id": "D8-SKETCHUP-CENSUS-0539",
@@ -1145,7 +1185,8 @@
     "id": "c3",
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourSketchupDuplicatePage in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model of the document commands with a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command page_duplicate of the document model, remainder in open row D8-SKETCHUP-SPLITB-7941"
  },
  {
   "id": "D8-SKETCHUP-CENSUS-0540",
@@ -1173,7 +1214,8 @@
     "id": "c3",
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourSketchupNextPage in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model of the document commands with a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command page_next of the document model, remainder in open row D8-SKETCHUP-SPLITB-7942"
  },
  {
   "id": "D8-SKETCHUP-CENSUS-0541",
@@ -1201,7 +1243,8 @@
     "id": "c3",
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourSketchupPreviousPage in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model of the document commands with a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command page_prev of the document model, remainder in open row D8-SKETCHUP-SPLITB-7943"
  },
  {
   "id": "D8-SKETCHUP-CENSUS-0513",
@@ -1229,7 +1272,8 @@
     "id": "c3",
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourSketchupUndo in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model of the document commands with a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command undo of the document model, remainder in open row D8-SKETCHUP-SPLITB-7944"
  },
  {
   "id": "D8-SKETCHUP-CENSUS-0514",
@@ -1257,7 +1301,8 @@
     "id": "c3",
     "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourSketchupRedo in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model of the document commands with a copied-state undo journal); clauses c1, c2, c3 all asserted; narrowed to the model command redo of the document model, remainder in open row D8-SKETCHUP-SPLITB-7945"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0400",
@@ -1285,7 +1330,8 @@
     "id": "c3",
     "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourGdlAddX in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model with 4x4 homogeneous matrices and Rodrigues rotations); clauses c1, c2, c3 all asserted; narrowed to the model command addx of the transformation script, remainder in open row D8-ARCHICAD-SPLITB-7946"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0401",
@@ -1313,7 +1359,8 @@
     "id": "c3",
     "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourGdlAddY in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model with 4x4 homogeneous matrices and Rodrigues rotations); clauses c1, c2, c3 all asserted; narrowed to the model command addy of the transformation script, remainder in open row D8-ARCHICAD-SPLITB-7947"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0402",
@@ -1341,7 +1388,8 @@
     "id": "c3",
     "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourGdlAddZ in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model with 4x4 homogeneous matrices and Rodrigues rotations); clauses c1, c2, c3 all asserted; narrowed to the model command addz of the transformation script, remainder in open row D8-ARCHICAD-SPLITB-7948"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0403",
@@ -1369,7 +1417,8 @@
     "id": "c3",
     "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourGdlAdd2 in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model with 4x4 homogeneous matrices and Rodrigues rotations); clauses c1, c2, c3 all asserted; narrowed to the model command add2 of the transformation script, remainder in open row D8-ARCHICAD-SPLITB-7949"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0404",
@@ -1397,7 +1446,8 @@
     "id": "c3",
     "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourGdlMulX in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model with 4x4 homogeneous matrices and Rodrigues rotations); clauses c1, c2, c3 all asserted; narrowed to the model command mulx of the transformation script, remainder in open row D8-ARCHICAD-SPLITB-7950"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0405",
@@ -1425,7 +1475,8 @@
     "id": "c3",
     "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourGdlMulY in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model with 4x4 homogeneous matrices and Rodrigues rotations); clauses c1, c2, c3 all asserted; narrowed to the model command muly of the transformation script, remainder in open row D8-ARCHICAD-SPLITB-7951"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0406",
@@ -1453,7 +1504,8 @@
     "id": "c3",
     "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourGdlMulZ in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model with 4x4 homogeneous matrices and Rodrigues rotations); clauses c1, c2, c3 all asserted; narrowed to the model command mulz of the transformation script, remainder in open row D8-ARCHICAD-SPLITB-7952"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0407",
@@ -1481,7 +1533,8 @@
     "id": "c3",
     "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourGdlMul2 in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model with 4x4 homogeneous matrices and Rodrigues rotations); clauses c1, c2, c3 all asserted; narrowed to the model command mul2 of the transformation script, remainder in open row D8-ARCHICAD-SPLITB-7953"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0408",
@@ -1509,7 +1562,8 @@
     "id": "c3",
     "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourGdlRotX in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model with 4x4 homogeneous matrices and Rodrigues rotations); clauses c1, c2, c3 all asserted; narrowed to the model command rotx of the transformation script, remainder in open row D8-ARCHICAD-SPLITB-7954"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0409",
@@ -1537,7 +1591,8 @@
     "id": "c3",
     "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourGdlRotY in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model with 4x4 homogeneous matrices and Rodrigues rotations); clauses c1, c2, c3 all asserted; narrowed to the model command roty of the transformation script, remainder in open row D8-ARCHICAD-SPLITB-7955"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0410",
@@ -1565,7 +1620,8 @@
     "id": "c3",
     "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourGdlRotZ in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model with 4x4 homogeneous matrices and Rodrigues rotations); clauses c1, c2, c3 all asserted; narrowed to the model command rotz of the transformation script, remainder in open row D8-ARCHICAD-SPLITB-7956"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0411",
@@ -1593,7 +1649,8 @@
     "id": "c3",
     "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourGdlRot2 in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model with 4x4 homogeneous matrices and Rodrigues rotations); clauses c1, c2, c3 all asserted; narrowed to the model command rot2 of the transformation script, remainder in open row D8-ARCHICAD-SPLITB-7957"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0412",
@@ -1621,7 +1678,8 @@
     "id": "c3",
     "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourGdlXform in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model with 4x4 homogeneous matrices and Rodrigues rotations); clauses c1, c2, c3 all asserted; narrowed to the model command xform of the transformation script, remainder in open row D8-ARCHICAD-SPLITB-7958"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0413",
@@ -1649,6 +1707,7 @@
     "id": "c3",
     "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
    }
-  ]
+  ],
+  "notes": "P2 census54 2026-12-31: test extra::FamCensusFiftyFourGdlNtr in dino8-kernel/tests/extra/fam_censusfiftyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyfour.py (oracle: censusfiftyfour_oracle.py, a Python model with 4x4 homogeneous matrices and Rodrigues rotations); clauses c1, c2, c3 all asserted; narrowed to the model command ntr of the transformation script, remainder in open row D8-ARCHICAD-SPLITB-7959"
  }
 ]
