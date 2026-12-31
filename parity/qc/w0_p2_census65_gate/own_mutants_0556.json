@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
+"line": 42,
+"original": "MkSwitch(\"workset.opened\", true),",
+"mutated": "MkSwitch(\"workset.opened\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
+"line": 42,
+"original": "MkSwitch(\"workset.opened\", true),",
+"mutated": "MkSwitch(\"workset.openedx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

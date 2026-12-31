@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
+"line": 27,
+"original": "MkChoice(\"units.length\", {\"mm\", \"cm\", \"m\", \"in\", \"ft\"}, \"mm\"),",
+"mutated": "MkChoice(\"units.length\", {\"mm\", \"cm\", \"m\", \"in\", \"ft\"}, \"cm\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
+"line": 27,
+"original": "MkChoice(\"units.length\", {\"mm\", \"cm\", \"m\", \"in\", \"ft\"}, \"mm\"),",
+"mutated": "MkChoice(\"units.lengthx\", {\"mm\", \"cm\", \"m\", \"in\", \"ft\"}, \"mm\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
+"line": 27,
+"original": "MkChoice(\"units.length\", {\"mm\", \"cm\", \"m\", \"in\", \"ft\"}, \"mm\"),",
+"mutated": "MkChoice(\"units.length\", {\"mmz\", \"cm\", \"m\", \"in\", \"ft\"}, \"mm\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_options_table.h",
+"line": 27,
+"original": "MkChoice(\"units.length\", {\"mm\", \"cm\", \"m\", \"in\", \"ft\"}, \"mm\"),",
+"mutated": "MkChoice(\"units.length\", {\"mm\", \"cm\", \"m\", \"in\"}, \"mm\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]
