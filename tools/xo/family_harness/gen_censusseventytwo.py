@@ -18,7 +18,7 @@ import gen_censusseventytwo_cases as C  # noqa: E402
 import gen_censusseventytwo_models as M  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
-SPLIT0 = 3101
+SPLIT0 = 3251
 PREFIX = "FamCensusSeventyTwo"
 
 REST = ("the reference application's own definition, panel, values and file format for this feature")
