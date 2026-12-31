@@ -64,7 +64,7 @@ SPEC = [
     (R + "0957", "workset.status_bar_shown", "b", True, None, "Worksets Drop-Down", "the status bar control for the active workset"),
     (R + "1021", "units.mass_density", "c", "kg_m3", ["kg_m3", "g_cm3", "lb_ft3"], "Units: Mass Density", "the density unit setting"),
     (R + "1022", "units.number_layout", "c", "dot_comma", ["dot_comma", "comma_dot", "comma_space"], "Decimal Symbol / Digit Grouping", "the symbols used for digits in numbers"),
-    (R + "1033", "phase.view_phase", "i", 1, (1, 32), "Phasing", "the phases, phase filters and graphic overrides of a view"),
+    (R + "1033", "phase.view_phase", "i", 1, (1, 99), "Phasing", "the phases, phase filters and graphic overrides of a view"),
     (R + "1066", "save.open_workset", "c", "last_viewed", ["all", "editable", "last_viewed", "ask"], "Save Options: Open Default Workset", "the default workset on open"),
     (R + "1847", "scaling.geometry", "c", "medium", ["small", "medium", "large"], "Geometry Scaling: Small", "the scale for geometry smaller than ten units"),
     (R + "1848", "scaling.geometry", "c", "medium", ["small", "medium", "large"], "Geometry Scaling: Medium", "the scale for geometry in the hundreds of units"),
@@ -77,8 +77,8 @@ SPEC = [
     (R + "2110", "linepattern.name", "t", "Pattern 1", (40, False), "LinePatternElement", "the line pattern element"),
     (R + "2322", "objectstyle.model_weight", "i", 1, (1, 16), "Object Styles: Model Objects", "the tab listing line weight of model categories"),
     (R + "2329", "linepattern.dash_length", "r", 3.0, (0.0, 1000.0, True), "Line Pattern: Dash", "the line pattern element drawn as a stroke"),
-    (R + "2330", "linepattern.dot_length", "r", 0.5, (0.0, 1000.0, True), "Line Pattern: Dot", "the line pattern element drawn as a dot"),
-    (R + "2331", "linepattern.space_length", "r", 1.5, (0.0, 1000.0, True), "Line Pattern: Space", "the line pattern element drawn as a gap"),
+    (R + "2330", "linepattern.dot_length", "r", 0.5, (0.01, 1000.0, False), "Line Pattern: Dot", "the line pattern element drawn as a dot"),
+    (R + "2331", "linepattern.space_length", "r", 1.5, (0.0, 1000.0, False), "Line Pattern: Space", "the line pattern element drawn as a gap"),
     (R + "2427", "dwgexport.units", "c", "mm", LEN, "DWG Export: Units", "the unit basis of a drawing export"),
     ("D8-REVIT-PAIN-0058", "phase.name", "t", "Phase 1", (40, False), "Phase and demolition naming", "makes phases and demolition states renameable"),
     ("D8-REVIT-REQ-0020", "workset.workgroup", "t", "", (40, True), "Workgroup ownership of worksets", "lets a workgroup own worksets and elements"),
@@ -206,7 +206,7 @@ def offers(spec):
         mid = (lo + hi) // 2
         for v in (lo, hi, mid, lo + 1, hi - 1):
             cands += [str(v)]
-        cands += ["+%d" % hi, " %d " % mid, "00%d" % hi, str(lo - 1), str(hi + 1), str(hi * 10 + 3), "-" + str(hi + 1), "1.5", str(mid) + ".0", "", "abc", "1e2", "0x10", "--1", "1 2", "99999999999999999999",
+        cands += ["+%d" % hi, " %d " % mid, "00%d" % hi, str(lo - 1), str(hi + 1), str(hi * 10 + 3), "-" + str(hi + 1), "1.5", str(mid) + ".0", "1/", "0:", "0/", "1:", "", "abc", "1e2", "0x10", "--1", "1 2", "99999999999999999999",
                   "+", "-", " ", "5-", "٣", "0" * 12 + str(mid), "+" + "0" * 12 + str(hi), "9" * 9, "1" + "0" * 9, "0" * 9 + str(lo if lo > 0 else hi), "-" + "0" * 9 + "1", "\t" + str(mid), str(mid) + "\t"]
         if lo >= 1:
             cands.append("0")

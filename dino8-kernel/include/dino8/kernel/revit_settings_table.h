@@ -31,7 +31,7 @@ inline std::vector<Spec> BuildRegistry() {
       MkSwitch("dimension.override_project_units", false),
       MkChoice("dwgexport.units", {"mm", "cm", "m", "in", "ft"}, "mm"),
       // phasing
-      MkWhole("phase.view_phase", 1, 1, 32),
+      MkWhole("phase.view_phase", 1, 1, 99),
       MkChoice("phase.filter", {"show_all", "show_new", "show_existing", "show_demolished"}, "show_all"),
       MkChoice("phase.status_filter", {"new", "existing", "demolished", "temporary"}, "new"),
       MkSwitch("phase.demolish_mode", false),
@@ -59,8 +59,8 @@ inline std::vector<Spec> BuildRegistry() {
       MkWhole("linestyle.silhouette_weight", 4, 1, 16),
       MkText("linepattern.name", "Pattern 1", 40, false),
       MkReal("linepattern.dash_length", 3, 0, 1000, true),
-      MkReal("linepattern.dot_length", 0.5, 0, 1000, true),
-      MkReal("linepattern.space_length", 1.5, 0, 1000, true),
+      MkReal("linepattern.dot_length", 0.5, 0.01, 1000, false),
+      MkReal("linepattern.space_length", 1.5, 0, 1000, false),
       MkWhole("objectstyle.model_weight", 1, 1, 16),
       // snaps
       MkSwitch("snap.enabled", true),

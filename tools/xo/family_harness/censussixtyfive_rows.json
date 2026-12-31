@@ -1566,8 +1566,8 @@
   "split_id": "D8-REVIT-SPLITB-2239",
   "test": "extra::FamCensusSixtyFivePhaseViewPhase",
   "program": "revit",
-  "op": "the model setting phase.view_phase as a whole number from 1 to 32, default 1",
-  "statement": "Dino 8 keeps the Phasing setting (the phases, phase filters and graphic overrides of a view) as the model setting phase.view_phase, a whole number from 1 to 32, default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "op": "the model setting phase.view_phase as a whole number from 1 to 99, default 1",
+  "statement": "Dino 8 keeps the Phasing setting (the phases, phase filters and graphic overrides of a view) as the model setting phase.view_phase, a whole number from 1 to 99, default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
   "corpus": "fam_censussixtyfive_tests.cpp: phase.view_phase offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -1600,7 +1600,7 @@
    }
   ],
   "rest": "what the setting does in the application (the phases, phase filters and graphic overrides of a view), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census65 2026-12-31: test extra::FamCensusSixtyFivePhaseViewPhase in dino8-kernel/tests/extra/fam_censussixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting phase.view_phase as a whole number from 1 to 32, default 1, remainder in open row D8-REVIT-SPLITB-2239"
+  "notes": "P2 census65 2026-12-31: test extra::FamCensusSixtyFivePhaseViewPhase in dino8-kernel/tests/extra/fam_censussixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting phase.view_phase as a whole number from 1 to 99, default 1, remainder in open row D8-REVIT-SPLITB-2239"
  },
  {
   "id": "D8-REVIT-CENSUS-1066",
@@ -2111,8 +2111,8 @@
   "split_id": "D8-REVIT-SPLITB-2252",
   "test": "extra::FamCensusSixtyFiveLinepatternDotLength",
   "program": "revit",
-  "op": "the model setting linepattern.dot_length as a decimal number above 0 up to 1000, default 0.5",
-  "statement": "Dino 8 keeps the Line Pattern: Dot setting (the line pattern element drawn as a dot) as the model setting linepattern.dot_length, a decimal number above 0 up to 1000, default 0.5: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "op": "the model setting linepattern.dot_length as a decimal number from 0.01 up to 1000, default 0.5",
+  "statement": "Dino 8 keeps the Line Pattern: Dot setting (the line pattern element drawn as a dot) as the model setting linepattern.dot_length, a decimal number from 0.01 up to 1000, default 0.5: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
   "corpus": "fam_censussixtyfive_tests.cpp: linepattern.dot_length offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -2145,15 +2145,15 @@
    }
   ],
   "rest": "what the setting does in the application (the line pattern element drawn as a dot), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census65 2026-12-31: test extra::FamCensusSixtyFiveLinepatternDotLength in dino8-kernel/tests/extra/fam_censussixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting linepattern.dot_length as a decimal number above 0 up to 1000, default 0.5, remainder in open row D8-REVIT-SPLITB-2252"
+  "notes": "P2 census65 2026-12-31: test extra::FamCensusSixtyFiveLinepatternDotLength in dino8-kernel/tests/extra/fam_censussixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting linepattern.dot_length as a decimal number from 0.01 up to 1000, default 0.5, remainder in open row D8-REVIT-SPLITB-2252"
  },
  {
   "id": "D8-REVIT-CENSUS-2331",
   "split_id": "D8-REVIT-SPLITB-2253",
   "test": "extra::FamCensusSixtyFiveLinepatternSpaceLength",
   "program": "revit",
-  "op": "the model setting linepattern.space_length as a decimal number above 0 up to 1000, default 1.5",
-  "statement": "Dino 8 keeps the Line Pattern: Space setting (the line pattern element drawn as a gap) as the model setting linepattern.space_length, a decimal number above 0 up to 1000, default 1.5: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "op": "the model setting linepattern.space_length as a decimal number from 0 up to 1000, default 1.5",
+  "statement": "Dino 8 keeps the Line Pattern: Space setting (the line pattern element drawn as a gap) as the model setting linepattern.space_length, a decimal number from 0 up to 1000, default 1.5: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
   "corpus": "fam_censussixtyfive_tests.cpp: linepattern.space_length offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -2186,7 +2186,7 @@
    }
   ],
   "rest": "what the setting does in the application (the line pattern element drawn as a gap), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census65 2026-12-31: test extra::FamCensusSixtyFiveLinepatternSpaceLength in dino8-kernel/tests/extra/fam_censussixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting linepattern.space_length as a decimal number above 0 up to 1000, default 1.5, remainder in open row D8-REVIT-SPLITB-2253"
+  "notes": "P2 census65 2026-12-31: test extra::FamCensusSixtyFiveLinepatternSpaceLength in dino8-kernel/tests/extra/fam_censussixtyfive_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting linepattern.space_length as a decimal number from 0 up to 1000, default 1.5, remainder in open row D8-REVIT-SPLITB-2253"
  },
  {
   "id": "D8-REVIT-CENSUS-2427",
