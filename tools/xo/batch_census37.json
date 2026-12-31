@@ -4,7 +4,7 @@
  "scope_note": "These credits cover 48 Register rows for drafting, hatch, gradient, linetype, interface and export settings of the 2D drafting registry (cad2d_sysvars.h): each setting exists with a declared type, defaults in both unit systems and a declared value domain, refuses other input with a distinct error, and is or is not written to the drawing text and restored by a reload; the table of every case comes from an independent Python oracle with its own copy of the setting table; none claims equality with the reference application or says what the interface does with the setting.",
  "claim_map": {
   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
-  "note": "Claimed code: the three text rules of cad2d_census37_rules.h (all lines), the census37 block of the setting table in cad2d_sysvars.h (lines 311-359, every one of the 48 settings), the text and number parsers and Trim they use (lines 68-95), Find (363-368) and the plain-setting paths of the registry class: the three setters, the two readers and the short readers, SaveDrawing and LoadDrawing for settings that are not per viewport or per space, Format and Key and Current for plain settings, NumberOk without the extra value rule, and Put for the text, whole-number and real kinds. Not claimed (no census37 setting uses them): per-viewport and per-space settings (SaveDrawing lines 443 and 445-449, LoadDrawing lines 459-465, 476-485 and 488-491, 493-494, Key lines 508-509), point settings (Format line 503, Put lines 530-532, ParsePoint), mirrored settings (Current line 513) and the extra value rule of NumberOk (line 521). Every other mutant the tool generates in the claimed lines was run (--max-per-line 100, --max 3000, both above the candidate count) at the branch tip.",
+  "note": "Claimed code: the three text rules of cad2d_census37_rules.h (all lines), the census37 block of the setting table in cad2d_sysvars.h (lines 311-358 except the nine lines of the settings withdrawn from this batch, every one of the 39 settings), the Def struct with its builders Min, MinExcl, Max, Metric, Ro, Saved and TextRule and the constructors MkInt, MkReal and MkText (lines 37-51, 54-55, 60-61, 63-65), the text and number parsers and Trim they use (lines 68-95), Find (363-368) and the plain-setting paths of the registry class: the three setters, the two readers and the short readers, SaveDrawing and LoadDrawing for settings that are not per viewport or per space, Format and Key and Current for plain settings, NumberOk without the extra value rule, and Put for the text, whole-number and real kinds. Not claimed (no census37 setting uses them): the builders MetricPt, MetricText, PerVp, PerSpace, Mirror and Rule and MkPt (lines 52-53, 56-59, 66), per-viewport and per-space settings (SaveDrawing lines 443 and 445-449, LoadDrawing lines 459-465, 476-485 and 488-491, 493-494, Key lines 508-509), point settings (Format line 503, Put lines 530-532, ParsePoint), mirrored settings (Current line 513) and the extra value rule of NumberOk (line 521). Every other mutant the tool generates in the claimed lines was run (--max-per-line 100, --max 3000, both above the candidate count) at the branch tip.",
   "tests_run": "all 48 tests of the family (filter FamCensusThirtySeven)",
   "groups": [
    {
@@ -15,11 +15,9 @@
     "excluded": "none",
     "rows": [
      "D8-AUTOCAD-CENSUS-0196",
-     "D8-AUTOCAD-CENSUS-0207",
      "D8-AUTOCAD-CENSUS-0233",
      "D8-AUTOCAD-CENSUS-0253",
      "D8-AUTOCAD-CENSUS-0269",
-     "D8-AUTOCAD-CENSUS-0279",
      "D8-AUTOCAD-CENSUS-0300",
      "D8-AUTOCAD-CENSUS-0301",
      "D8-AUTOCAD-CENSUS-0302",
@@ -29,27 +27,21 @@
      "D8-AUTOCAD-CENSUS-0370",
      "D8-AUTOCAD-CENSUS-0371",
      "D8-AUTOCAD-CENSUS-0372",
-     "D8-AUTOCAD-CENSUS-0392",
-     "D8-AUTOCAD-CENSUS-0393",
      "D8-AUTOCAD-CENSUS-0395",
      "D8-AUTOCAD-CENSUS-0397",
-     "D8-AUTOCAD-CENSUS-0399",
      "D8-AUTOCAD-CENSUS-0414",
      "D8-AUTOCAD-CENSUS-0423",
      "D8-AUTOCAD-CENSUS-0435",
      "D8-AUTOCAD-CENSUS-0442",
-     "D8-AUTOCAD-CENSUS-0446",
      "D8-AUTOCAD-CENSUS-0464",
      "D8-AUTOCAD-CENSUS-0468",
      "D8-AUTOCAD-CENSUS-0469",
-     "D8-AUTOCAD-CENSUS-0472",
      "D8-AUTOCAD-CENSUS-0476",
      "D8-AUTOCAD-CENSUS-0481",
      "D8-AUTOCAD-CENSUS-0483",
      "D8-AUTOCAD-CENSUS-0488",
      "D8-AUTOCAD-CENSUS-0492",
      "D8-AUTOCAD-CENSUS-0510",
-     "D8-AUTOCAD-CENSUS-0511",
      "D8-AUTOCAD-CENSUS-0512",
      "D8-AUTOCAD-CENSUS-0513",
      "D8-AUTOCAD-CENSUS-0531",
@@ -60,23 +52,20 @@
      "D8-AUTOCAD-CENSUS-0569",
      "D8-AUTOCAD-CENSUS-0610",
      "D8-AUTOCAD-CENSUS-0619",
-     "D8-AUTOCAD-CENSUS-0635",
-     "D8-AUTOCAD-CENSUS-0636"
+     "D8-AUTOCAD-CENSUS-0635"
     ]
    },
    {
     "gate": "parity/qc/w0_p2_census37_gate/tab.json",
     "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
-    "lines": "68-95,311-359,363-368",
-    "what": "the census37 setting table block, the parsers and Trim, Find",
+    "lines": "37-51,54-55,60-61,63-65,68-95,311-312,314-316,318-326,329-330,332-335,337-339,341-346,348-358,363-368",
+    "what": "the Def struct and its builders (Min, MinExcl, Max, Metric, Ro, Saved, TextRule) and MkInt, MkReal, MkText, the census37 setting table lines, the parsers and Trim, Find",
     "excluded": "none",
     "rows": [
      "D8-AUTOCAD-CENSUS-0196",
-     "D8-AUTOCAD-CENSUS-0207",
      "D8-AUTOCAD-CENSUS-0233",
      "D8-AUTOCAD-CENSUS-0253",
      "D8-AUTOCAD-CENSUS-0269",
-     "D8-AUTOCAD-CENSUS-0279",
      "D8-AUTOCAD-CENSUS-0300",
      "D8-AUTOCAD-CENSUS-0301",
      "D8-AUTOCAD-CENSUS-0302",
@@ -86,27 +75,21 @@
      "D8-AUTOCAD-CENSUS-0370",
      "D8-AUTOCAD-CENSUS-0371",
      "D8-AUTOCAD-CENSUS-0372",
-     "D8-AUTOCAD-CENSUS-0392",
-     "D8-AUTOCAD-CENSUS-0393",
      "D8-AUTOCAD-CENSUS-0395",
      "D8-AUTOCAD-CENSUS-0397",
-     "D8-AUTOCAD-CENSUS-0399",
      "D8-AUTOCAD-CENSUS-0414",
      "D8-AUTOCAD-CENSUS-0423",
      "D8-AUTOCAD-CENSUS-0435",
      "D8-AUTOCAD-CENSUS-0442",
-     "D8-AUTOCAD-CENSUS-0446",
      "D8-AUTOCAD-CENSUS-0464",
      "D8-AUTOCAD-CENSUS-0468",
      "D8-AUTOCAD-CENSUS-0469",
-     "D8-AUTOCAD-CENSUS-0472",
      "D8-AUTOCAD-CENSUS-0476",
      "D8-AUTOCAD-CENSUS-0481",
      "D8-AUTOCAD-CENSUS-0483",
      "D8-AUTOCAD-CENSUS-0488",
      "D8-AUTOCAD-CENSUS-0492",
      "D8-AUTOCAD-CENSUS-0510",
-     "D8-AUTOCAD-CENSUS-0511",
      "D8-AUTOCAD-CENSUS-0512",
      "D8-AUTOCAD-CENSUS-0513",
      "D8-AUTOCAD-CENSUS-0531",
@@ -117,8 +100,7 @@
      "D8-AUTOCAD-CENSUS-0569",
      "D8-AUTOCAD-CENSUS-0610",
      "D8-AUTOCAD-CENSUS-0619",
-     "D8-AUTOCAD-CENSUS-0635",
-     "D8-AUTOCAD-CENSUS-0636"
+     "D8-AUTOCAD-CENSUS-0635"
     ]
    },
    {
@@ -129,11 +111,9 @@
     "excluded": "per-viewport, per-space, point, mirrored settings and the extra value rule (see note)",
     "rows": [
      "D8-AUTOCAD-CENSUS-0196",
-     "D8-AUTOCAD-CENSUS-0207",
      "D8-AUTOCAD-CENSUS-0233",
      "D8-AUTOCAD-CENSUS-0253",
      "D8-AUTOCAD-CENSUS-0269",
-     "D8-AUTOCAD-CENSUS-0279",
      "D8-AUTOCAD-CENSUS-0300",
      "D8-AUTOCAD-CENSUS-0301",
      "D8-AUTOCAD-CENSUS-0302",
@@ -143,27 +123,21 @@
      "D8-AUTOCAD-CENSUS-0370",
      "D8-AUTOCAD-CENSUS-0371",
      "D8-AUTOCAD-CENSUS-0372",
-     "D8-AUTOCAD-CENSUS-0392",
-     "D8-AUTOCAD-CENSUS-0393",
      "D8-AUTOCAD-CENSUS-0395",
      "D8-AUTOCAD-CENSUS-0397",
-     "D8-AUTOCAD-CENSUS-0399",
      "D8-AUTOCAD-CENSUS-0414",
      "D8-AUTOCAD-CENSUS-0423",
      "D8-AUTOCAD-CENSUS-0435",
      "D8-AUTOCAD-CENSUS-0442",
-     "D8-AUTOCAD-CENSUS-0446",
      "D8-AUTOCAD-CENSUS-0464",
      "D8-AUTOCAD-CENSUS-0468",
      "D8-AUTOCAD-CENSUS-0469",
-     "D8-AUTOCAD-CENSUS-0472",
      "D8-AUTOCAD-CENSUS-0476",
      "D8-AUTOCAD-CENSUS-0481",
      "D8-AUTOCAD-CENSUS-0483",
      "D8-AUTOCAD-CENSUS-0488",
      "D8-AUTOCAD-CENSUS-0492",
      "D8-AUTOCAD-CENSUS-0510",
-     "D8-AUTOCAD-CENSUS-0511",
      "D8-AUTOCAD-CENSUS-0512",
      "D8-AUTOCAD-CENSUS-0513",
      "D8-AUTOCAD-CENSUS-0531",
@@ -174,8 +148,7 @@
      "D8-AUTOCAD-CENSUS-0569",
      "D8-AUTOCAD-CENSUS-0610",
      "D8-AUTOCAD-CENSUS-0619",
-     "D8-AUTOCAD-CENSUS-0635",
-     "D8-AUTOCAD-CENSUS-0636"
+     "D8-AUTOCAD-CENSUS-0635"
     ]
    }
   ]
@@ -213,40 +186,6 @@
    "own_killed": 0,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9101"
-   ]
-  },
-  {
-   "id": "D8-AUTOCAD-CENSUS-0207",
-   "tests": [
-    "extra::FamCensusThirtySevenAttdia"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the setting exists with the declared type and the imperial and metric defaults, and an unknown name next to it is reported as unknown"
-    },
-    {
-     "id": "c2",
-     "text": "every declared value, at and just inside each bound, is accepted by text and by number and read back in its canonical form"
-    },
-    {
-     "id": "c3",
-     "text": "values outside the declared range are refused as out of range and text that is not a value of the type as of the wrong type, the value staying as it was"
-    },
-    {
-     "id": "c4",
-     "text": "the drawing text holds the value and a reload gives the stored value back, and a reload without it restores the default"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census37_gate/rules.json",
-    "parity/qc/w0_p2_census37_gate/tab.json",
-    "parity/qc/w0_p2_census37_gate/store.json"
-   ],
-   "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-9102"
    ]
   },
   {
@@ -352,40 +291,6 @@
    ]
   },
   {
-   "id": "D8-AUTOCAD-CENSUS-0279",
-   "tests": [
-    "extra::FamCensusThirtySevenDimanno"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the setting exists with the declared type and the imperial and metric defaults, and an unknown name next to it is reported as unknown"
-    },
-    {
-     "id": "c2",
-     "text": "the application's own update takes every declared value and the text and number setting is refused as read-only"
-    },
-    {
-     "id": "c3",
-     "text": "values outside the declared range are refused as out of range and text that is not a value of the type as of the wrong type, the value staying as it was"
-    },
-    {
-     "id": "c4",
-     "text": "the drawing text holds the value and a reload gives the stored value back (the application's own value is not restored by a reload)"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census37_gate/rules.json",
-    "parity/qc/w0_p2_census37_gate/tab.json",
-    "parity/qc/w0_p2_census37_gate/store.json"
-   ],
-   "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-9106"
-   ]
-  },
-  {
    "id": "D8-AUTOCAD-CENSUS-0300",
    "tests": [
     "extra::FamCensusThirtySevenDimltex1"
@@ -397,11 +302,11 @@
     },
     {
      "id": "c2",
-     "text": "every declared value, at and just inside each bound, is accepted by text and by number and read back in its canonical form"
+     "text": "every value of the rule is accepted by text and read back in its canonical form"
     },
     {
      "id": "c3",
-     "text": "values outside the declared range are refused as out of range and text that is not a value of the type as of the wrong type, the value staying as it was"
+     "text": "text that breaks the rule is refused as out of range and a number setting of the text setting as the wrong type, the value staying as it was"
     },
     {
      "id": "c4",
@@ -431,11 +336,11 @@
     },
     {
      "id": "c2",
-     "text": "every declared value, at and just inside each bound, is accepted by text and by number and read back in its canonical form"
+     "text": "every value of the rule is accepted by text and read back in its canonical form"
     },
     {
      "id": "c3",
-     "text": "values outside the declared range are refused as out of range and text that is not a value of the type as of the wrong type, the value staying as it was"
+     "text": "text that breaks the rule is refused as out of range and a number setting of the text setting as the wrong type, the value staying as it was"
     },
     {
      "id": "c4",
@@ -465,11 +370,11 @@
     },
     {
      "id": "c2",
-     "text": "every declared value, at and just inside each bound, is accepted by text and by number and read back in its canonical form"
+     "text": "every value of the rule is accepted by text and read back in its canonical form"
     },
     {
      "id": "c3",
-     "text": "values outside the declared range are refused as out of range and text that is not a value of the type as of the wrong type, the value staying as it was"
+     "text": "text that breaks the rule is refused as out of range and a number setting of the text setting as the wrong type, the value staying as it was"
     },
     {
      "id": "c4",
@@ -533,11 +438,11 @@
     },
     {
      "id": "c2",
-     "text": "every declared value, at and just inside each bound, is accepted by text and by number and read back in its canonical form"
+     "text": "every value of the rule is accepted by text and read back in its canonical form"
     },
     {
      "id": "c3",
-     "text": "values outside the declared range are refused as out of range and text that is not a value of the type as of the wrong type, the value staying as it was"
+     "text": "text that breaks the rule is refused as out of range and a number setting of the text setting as the wrong type, the value staying as it was"
     },
     {
      "id": "c4",
@@ -567,11 +472,11 @@
     },
     {
      "id": "c2",
-     "text": "every declared value, at and just inside each bound, is accepted by text and by number and read back in its canonical form"
+     "text": "every value of the rule is accepted by text and read back in its canonical form"
     },
     {
      "id": "c3",
-     "text": "values outside the declared range are refused as out of range and text that is not a value of the type as of the wrong type, the value staying as it was"
+     "text": "text that breaks the rule is refused as out of range and a number setting of the text setting as the wrong type, the value staying as it was"
     },
     {
      "id": "c4",
@@ -692,74 +597,6 @@
    ]
   },
   {
-   "id": "D8-AUTOCAD-CENSUS-0392",
-   "tests": [
-    "extra::FamCensusThirtySevenHpboundretain"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the setting exists with the declared type and the imperial and metric defaults, and an unknown name next to it is reported as unknown"
-    },
-    {
-     "id": "c2",
-     "text": "every declared value, at and just inside each bound, is accepted by text and by number and read back in its canonical form"
-    },
-    {
-     "id": "c3",
-     "text": "values outside the declared range are refused as out of range and text that is not a value of the type as of the wrong type, the value staying as it was"
-    },
-    {
-     "id": "c4",
-     "text": "the drawing text holds the value and a reload gives the stored value back, and a reload without it restores the default"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census37_gate/rules.json",
-    "parity/qc/w0_p2_census37_gate/tab.json",
-    "parity/qc/w0_p2_census37_gate/store.json"
-   ],
-   "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-9116"
-   ]
-  },
-  {
-   "id": "D8-AUTOCAD-CENSUS-0393",
-   "tests": [
-    "extra::FamCensusThirtySevenHpdouble"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the setting exists with the declared type and the imperial and metric defaults, and an unknown name next to it is reported as unknown"
-    },
-    {
-     "id": "c2",
-     "text": "every declared value, at and just inside each bound, is accepted by text and by number and read back in its canonical form"
-    },
-    {
-     "id": "c3",
-     "text": "values outside the declared range are refused as out of range and text that is not a value of the type as of the wrong type, the value staying as it was"
-    },
-    {
-     "id": "c4",
-     "text": "the drawing text holds the value and a reload gives the stored value back, and a reload without it restores the default"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census37_gate/rules.json",
-    "parity/qc/w0_p2_census37_gate/tab.json",
-    "parity/qc/w0_p2_census37_gate/store.json"
-   ],
-   "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-9117"
-   ]
-  },
-  {
    "id": "D8-AUTOCAD-CENSUS-0395",
    "tests": [
     "extra::FamCensusThirtySevenHpislanddetectionmode"
@@ -825,40 +662,6 @@
    "own_killed": 0,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9119"
-   ]
-  },
-  {
-   "id": "D8-AUTOCAD-CENSUS-0399",
-   "tests": [
-    "extra::FamCensusThirtySevenHpspace"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the setting exists with the declared type and the imperial and metric defaults, and an unknown name next to it is reported as unknown"
-    },
-    {
-     "id": "c2",
-     "text": "every declared value, at and just inside each bound, is accepted by text and by number and read back in its canonical form"
-    },
-    {
-     "id": "c3",
-     "text": "values outside the declared range are refused as out of range and text that is not a value of the type as of the wrong type, the value staying as it was"
-    },
-    {
-     "id": "c4",
-     "text": "the drawing text holds the value and a reload gives the stored value back, and a reload without it restores the default"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census37_gate/rules.json",
-    "parity/qc/w0_p2_census37_gate/tab.json",
-    "parity/qc/w0_p2_census37_gate/store.json"
-   ],
-   "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-9120"
    ]
   },
   {
@@ -998,40 +801,6 @@
    ]
   },
   {
-   "id": "D8-AUTOCAD-CENSUS-0446",
-   "tests": [
-    "extra::FamCensusThirtySevenMtexttoolbar"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the setting exists with the declared type and the imperial and metric defaults, and an unknown name next to it is reported as unknown"
-    },
-    {
-     "id": "c2",
-     "text": "every declared value, at and just inside each bound, is accepted by text and by number and read back in its canonical form"
-    },
-    {
-     "id": "c3",
-     "text": "values outside the declared range are refused as out of range and text that is not a value of the type as of the wrong type, the value staying as it was"
-    },
-    {
-     "id": "c4",
-     "text": "the drawing text does not hold the setting and a reload gives the setting as it was, a reload leaves it alone"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census37_gate/rules.json",
-    "parity/qc/w0_p2_census37_gate/tab.json",
-    "parity/qc/w0_p2_census37_gate/store.json"
-   ],
-   "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-9125"
-   ]
-  },
-  {
    "id": "D8-AUTOCAD-CENSUS-0464",
    "tests": [
     "extra::FamCensusThirtySevenObscuredltype"
@@ -1043,11 +812,11 @@
     },
     {
      "id": "c2",
-     "text": "every declared value, at and just inside each bound, is accepted by text and by number and read back in its canonical form"
+     "text": "every value of the rule is accepted by text and read back in its canonical form"
     },
     {
      "id": "c3",
-     "text": "values outside the declared range are refused as out of range and text that is not a value of the type as of the wrong type, the value staying as it was"
+     "text": "text that breaks the rule is refused as out of range and a number setting of the text setting as the wrong type, the value staying as it was"
     },
     {
      "id": "c4",
@@ -1131,40 +900,6 @@
    "own_killed": 0,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9128"
-   ]
-  },
-  {
-   "id": "D8-AUTOCAD-CENSUS-0472",
-   "tests": [
-    "extra::FamCensusThirtySevenPaletteopaque"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the setting exists with the declared type and the imperial and metric defaults, and an unknown name next to it is reported as unknown"
-    },
-    {
-     "id": "c2",
-     "text": "every declared value, at and just inside each bound, is accepted by text and by number and read back in its canonical form"
-    },
-    {
-     "id": "c3",
-     "text": "values outside the declared range are refused as out of range and text that is not a value of the type as of the wrong type, the value staying as it was"
-    },
-    {
-     "id": "c4",
-     "text": "the drawing text does not hold the setting and a reload gives the setting as it was, a reload leaves it alone"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census37_gate/rules.json",
-    "parity/qc/w0_p2_census37_gate/tab.json",
-    "parity/qc/w0_p2_census37_gate/store.json"
-   ],
-   "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-9129"
    ]
   },
   {
@@ -1369,40 +1104,6 @@
    "own_killed": 0,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9135"
-   ]
-  },
-  {
-   "id": "D8-AUTOCAD-CENSUS-0511",
-   "tests": [
-    "extra::FamCensusThirtySevenRibbondockedheight"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the setting exists with the declared type and the imperial and metric defaults, and an unknown name next to it is reported as unknown"
-    },
-    {
-     "id": "c2",
-     "text": "every declared value, at and just inside each bound, is accepted by text and by number and read back in its canonical form"
-    },
-    {
-     "id": "c3",
-     "text": "values outside the declared range are refused as out of range and text that is not a value of the type as of the wrong type, the value staying as it was"
-    },
-    {
-     "id": "c4",
-     "text": "the drawing text does not hold the setting and a reload gives the setting as it was, a reload leaves it alone"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census37_gate/rules.json",
-    "parity/qc/w0_p2_census37_gate/tab.json",
-    "parity/qc/w0_p2_census37_gate/store.json"
-   ],
-   "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-9136"
    ]
   },
   {
@@ -1689,11 +1390,11 @@
     },
     {
      "id": "c2",
-     "text": "every declared value, at and just inside each bound, is accepted by text and by number and read back in its canonical form"
+     "text": "every value of the rule is accepted by text and read back in its canonical form"
     },
     {
      "id": "c3",
-     "text": "values outside the declared range are refused as out of range and text that is not a value of the type as of the wrong type, the value staying as it was"
+     "text": "text that breaks the rule is refused as out of range and a number setting of the text setting as the wrong type, the value staying as it was"
     },
     {
      "id": "c4",
@@ -1723,11 +1424,11 @@
     },
     {
      "id": "c2",
-     "text": "every declared value, at and just inside each bound, is accepted by text and by number and read back in its canonical form"
+     "text": "every value of the rule is accepted by text and read back in its canonical form"
     },
     {
      "id": "c3",
-     "text": "values outside the declared range are refused as out of range and text that is not a value of the type as of the wrong type, the value staying as it was"
+     "text": "text that breaks the rule is refused as out of range and a number setting of the text setting as the wrong type, the value staying as it was"
     },
     {
      "id": "c4",
@@ -1777,40 +1478,6 @@
    "own_killed": 0,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-9147"
-   ]
-  },
-  {
-   "id": "D8-AUTOCAD-CENSUS-0636",
-   "tests": [
-    "extra::FamCensusThirtySevenWscurrent"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the setting exists with the declared type and the imperial and metric defaults, and an unknown name next to it is reported as unknown"
-    },
-    {
-     "id": "c2",
-     "text": "every declared value, at and just inside each bound, is accepted by text and by number and read back in its canonical form"
-    },
-    {
-     "id": "c3",
-     "text": "values outside the declared range are refused as out of range and text that is not a value of the type as of the wrong type, the value staying as it was"
-    },
-    {
-     "id": "c4",
-     "text": "the drawing text does not hold the setting and a reload gives the setting as it was, a reload leaves it alone"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census37_gate/rules.json",
-    "parity/qc/w0_p2_census37_gate/tab.json",
-    "parity/qc/w0_p2_census37_gate/store.json"
-   ],
-   "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-9148"
    ]
   }
  ]
