@@ -1,5 +1,5 @@
 {
- "note": "Survivors of the mutgate2 runs at the branch tip (seed 6459). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
+ "note": "Survivors of the mutgate2 runs at the branch tip (seed 7351). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a run with -fsanitize=address,undefined plus -D_GLIBCXX_ASSERTIONS (the library assertion abort is the kill; plain AddressSanitizer does not detect it). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
  "gate_groups": {
   "table": {
    "tried": 257,
@@ -7,7 +7,7 @@
    "survived": 8,
    "compile_failed": 16,
    "kill_rate": 0.9668,
-   "seed": "6459"
+   "seed": "7351"
   },
   "autocad": {
    "tried": 81,
@@ -15,7 +15,7 @@
    "survived": 2,
    "compile_failed": 5,
    "kill_rate": 0.9737,
-   "seed": "6459"
+   "seed": "7351"
   }
  },
  "sanitizer_runs": [
@@ -28,7 +28,7 @@
    "status": "killed (sanitizer or library assertion abort)",
    "abort": "ok: D8-AUTOCAD-CENSUS-0197 [refu/usr/include/c++/13/bits/basic_string.h:1238: std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::const_reference std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::operator[](size_type) const [with _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::all",
    "group": "table",
-   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
+   "method": "the mutated file compiled with -fsanitize=address,undefined -D_GLIBCXX_ASSERTIONS and linked with the family tests; the mutant reads s[-1] of an empty std::string. Plain -fsanitize=address alone does NOT abort on it (checked: exit 0, no report), because the read happens through an uninstrumented library accessor; the kill is the libstdc++ assertion in basic_string::operator[], enabled by -D_GLIBCXX_ASSERTIONS, so the claim depends on that flag"
   }
  ],
  "equivalent": [
