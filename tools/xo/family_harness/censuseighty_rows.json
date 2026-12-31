@@ -291,8 +291,8 @@
   "split_id": "D8-REVIT-SPLITB-7247",
   "test": "extra::FamCensusEightyTextnoteWidthFactor",
   "program": "revit",
-  "op": "the model setting textnote.width_factor as a decimal number above 0 up to 10, default 1",
-  "statement": "Dino 8 keeps the Text Width Factor setting (the stretch factor of text) as the model setting textnote.width_factor, a decimal number above 0 up to 10, default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "op": "the model setting textnote.width_factor as a decimal number from 0.1 up to 10, default 1",
+  "statement": "Dino 8 keeps the Text Width Factor setting (the stretch factor of text) as the model setting textnote.width_factor, a decimal number from 0.1 up to 10, default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
   "corpus": "fam_censuseighty_tests.cpp: textnote.width_factor offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -325,7 +325,7 @@
    }
   ],
   "rest": "what the setting does in the application (the stretch factor of text), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census80 2026-12-31: test extra::FamCensusEightyTextnoteWidthFactor in dino8-kernel/tests/extra/fam_censuseighty_tests.cpp, tables from tools/xo/family_harness/gen_censuseighty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting textnote.width_factor as a decimal number above 0 up to 10, default 1, remainder in open row D8-REVIT-SPLITB-7247"
+  "notes": "P2 census80 2026-12-31: test extra::FamCensusEightyTextnoteWidthFactor in dino8-kernel/tests/extra/fam_censuseighty_tests.cpp, tables from tools/xo/family_harness/gen_censuseighty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting textnote.width_factor as a decimal number from 0.1 up to 10, default 1, remainder in open row D8-REVIT-SPLITB-7247"
  },
  {
   "id": "D8-REVIT-CENSUS-0452",
@@ -824,8 +824,8 @@
   "split_id": "D8-REVIT-SPLITB-7260",
   "test": "extra::FamCensusEightyDimensionTempTextSize",
   "program": "revit",
-  "op": "the model setting dimension.temp_text_size as a decimal number above 0 up to 100, default 2",
-  "statement": "Dino 8 keeps the Temporary Dimension Text Appearance setting (the text size of temporary dimensions) as the model setting dimension.temp_text_size, a decimal number above 0 up to 100, default 2: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "op": "the model setting dimension.temp_text_size as a decimal number from 0.5 up to 100, default 2",
+  "statement": "Dino 8 keeps the Temporary Dimension Text Appearance setting (the text size of temporary dimensions) as the model setting dimension.temp_text_size, a decimal number from 0.5 up to 100, default 2: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
   "corpus": "fam_censuseighty_tests.cpp: dimension.temp_text_size offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -858,7 +858,7 @@
    }
   ],
   "rest": "what the setting does in the application (the text size of temporary dimensions), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census80 2026-12-31: test extra::FamCensusEightyDimensionTempTextSize in dino8-kernel/tests/extra/fam_censuseighty_tests.cpp, tables from tools/xo/family_harness/gen_censuseighty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting dimension.temp_text_size as a decimal number above 0 up to 100, default 2, remainder in open row D8-REVIT-SPLITB-7260"
+  "notes": "P2 census80 2026-12-31: test extra::FamCensusEightyDimensionTempTextSize in dino8-kernel/tests/extra/fam_censuseighty_tests.cpp, tables from tools/xo/family_harness/gen_censuseighty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting dimension.temp_text_size as a decimal number from 0.5 up to 100, default 2, remainder in open row D8-REVIT-SPLITB-7260"
  },
  {
   "id": "D8-REVIT-CENSUS-0735",
@@ -986,11 +986,11 @@
  {
   "id": "D8-REVIT-CENSUS-0739",
   "split_id": "D8-REVIT-SPLITB-7264",
-  "test": "extra::FamCensusEightyViewportRotation",
+  "test": "extra::FamCensusEightyViewportRotationDegrees",
   "program": "revit",
-  "op": "the model setting viewport.rotation as one of the words none, clockwise_90, counter_90 (any letter case), default none",
-  "statement": "Dino 8 keeps the Rotation on Sheet setting (the rotation of a viewport on a sheet) as the model setting viewport.rotation, one of the words none, clockwise_90, counter_90 (any letter case), default none: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censuseighty_tests.cpp: viewport.rotation offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
+  "op": "the model setting viewport.rotation_degrees as a decimal number from -180 up to 180, default 0",
+  "statement": "Dino 8 keeps the Rotation on Sheet setting (the rotation of a viewport on a sheet) as the model setting viewport.rotation_degrees, a decimal number from -180 up to 180, default 0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censuseighty_tests.cpp: viewport.rotation_degrees offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1022,7 +1022,7 @@
    }
   ],
   "rest": "what the setting does in the application (the rotation of a viewport on a sheet), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census80 2026-12-31: test extra::FamCensusEightyViewportRotation in dino8-kernel/tests/extra/fam_censuseighty_tests.cpp, tables from tools/xo/family_harness/gen_censuseighty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting viewport.rotation as one of the words none, clockwise_90, counter_90 (any letter case), default none, remainder in open row D8-REVIT-SPLITB-7264"
+  "notes": "P2 census80 2026-12-31: test extra::FamCensusEightyViewportRotationDegrees in dino8-kernel/tests/extra/fam_censuseighty_tests.cpp, tables from tools/xo/family_harness/gen_censuseighty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting viewport.rotation_degrees as a decimal number from -180 up to 180, default 0, remainder in open row D8-REVIT-SPLITB-7264"
  },
  {
   "id": "D8-REVIT-CENSUS-0729",
@@ -1109,11 +1109,11 @@
  {
   "id": "D8-REVIT-CENSUS-0733",
   "split_id": "D8-REVIT-SPLITB-7267",
-  "test": "extra::FamCensusEightySheetGuideGrid",
+  "test": "extra::FamCensusEightySheetGuideGridOffsetMm",
   "program": "revit",
-  "op": "the model setting sheet.guide_grid as text of at most 40 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\"",
-  "statement": "Dino 8 keeps the Guide Grid setting (a sheet alignment grid) as the model setting sheet.guide_grid, text of at most 40 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censuseighty_tests.cpp: sheet.guide_grid offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
+  "op": "the model setting sheet.guide_grid_offset_mm as a whole number from -1000 to 1000, default 0",
+  "statement": "Dino 8 keeps the Guide Grid setting (a sheet alignment grid) as the model setting sheet.guide_grid_offset_mm, a whole number from -1000 to 1000, default 0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censuseighty_tests.cpp: sheet.guide_grid_offset_mm offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1145,7 +1145,7 @@
    }
   ],
   "rest": "what the setting does in the application (a sheet alignment grid), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census80 2026-12-31: test extra::FamCensusEightySheetGuideGrid in dino8-kernel/tests/extra/fam_censuseighty_tests.cpp, tables from tools/xo/family_harness/gen_censuseighty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting sheet.guide_grid as text of at most 40 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\", remainder in open row D8-REVIT-SPLITB-7267"
+  "notes": "P2 census80 2026-12-31: test extra::FamCensusEightySheetGuideGridOffsetMm in dino8-kernel/tests/extra/fam_censuseighty_tests.cpp, tables from tools/xo/family_harness/gen_censuseighty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting sheet.guide_grid_offset_mm as a whole number from -1000 to 1000, default 0, remainder in open row D8-REVIT-SPLITB-7267"
  },
  {
   "id": "D8-REVIT-CENSUS-0776",
@@ -1191,11 +1191,11 @@
  {
   "id": "D8-REVIT-CENSUS-1328",
   "split_id": "D8-REVIT-SPLITB-7269",
-  "test": "extra::FamCensusEightyScheduleBlankLine",
+  "test": "extra::FamCensusEightyScheduleBlankLines",
   "program": "revit",
-  "op": "the model setting schedule.blank_line as a switch (true, false, 1, 0, on or off in any letter case), default false",
-  "statement": "Dino 8 keeps the Schedule: Header Footer Blank Line setting (the options for header, footer and blank lines) as the model setting schedule.blank_line, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censuseighty_tests.cpp: schedule.blank_line offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
+  "op": "the model setting schedule.blank_lines as a whole number from 0 to 5, default 1",
+  "statement": "Dino 8 keeps the Schedule: Header Footer Blank Line setting (the options for header, footer and blank lines) as the model setting schedule.blank_lines, a whole number from 0 to 5, default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censuseighty_tests.cpp: schedule.blank_lines offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1227,7 +1227,7 @@
    }
   ],
   "rest": "what the setting does in the application (the options for header, footer and blank lines), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census80 2026-12-31: test extra::FamCensusEightyScheduleBlankLine in dino8-kernel/tests/extra/fam_censuseighty_tests.cpp, tables from tools/xo/family_harness/gen_censuseighty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting schedule.blank_line as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-REVIT-SPLITB-7269"
+  "notes": "P2 census80 2026-12-31: test extra::FamCensusEightyScheduleBlankLines in dino8-kernel/tests/extra/fam_censuseighty_tests.cpp, tables from tools/xo/family_harness/gen_censuseighty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting schedule.blank_lines as a whole number from 0 to 5, default 1, remainder in open row D8-REVIT-SPLITB-7269"
  },
  {
   "id": "D8-REVIT-CENSUS-1335",

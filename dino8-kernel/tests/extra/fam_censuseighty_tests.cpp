@@ -364,7 +364,7 @@ D8_EXTRA_TEST(FamCensusEightySheetPlaceholder) {
   fam_censuseighty::CheckUndoRedo("D8-REVIT-CENSUS-0738");
 }
 
-D8_EXTRA_TEST(FamCensusEightyViewportRotation) {
+D8_EXTRA_TEST(FamCensusEightyViewportRotationDegrees) {
   // clause: D8-REVIT-CENSUS-0739 c1
   fam_censuseighty::CheckDeclared("D8-REVIT-CENSUS-0739");
   // clause: D8-REVIT-CENSUS-0739 c2
@@ -409,7 +409,7 @@ D8_EXTRA_TEST(FamCensusEightyViewportLabel) {
   fam_censuseighty::CheckUndoRedo("D8-REVIT-CENSUS-0730");
 }
 
-D8_EXTRA_TEST(FamCensusEightySheetGuideGrid) {
+D8_EXTRA_TEST(FamCensusEightySheetGuideGridOffsetMm) {
   // clause: D8-REVIT-CENSUS-0733 c1
   fam_censuseighty::CheckDeclared("D8-REVIT-CENSUS-0733");
   // clause: D8-REVIT-CENSUS-0733 c2
@@ -439,7 +439,7 @@ D8_EXTRA_TEST(FamCensusEightyViewCropSize) {
   fam_censuseighty::CheckUndoRedo("D8-REVIT-CENSUS-0776");
 }
 
-D8_EXTRA_TEST(FamCensusEightyScheduleBlankLine) {
+D8_EXTRA_TEST(FamCensusEightyScheduleBlankLines) {
   // clause: D8-REVIT-CENSUS-1328 c1
   fam_censuseighty::CheckDeclared("D8-REVIT-CENSUS-1328");
   // clause: D8-REVIT-CENSUS-1328 c2

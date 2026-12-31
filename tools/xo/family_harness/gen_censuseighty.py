@@ -33,7 +33,7 @@ SPEC = [
     (R + "0440", "revision.show", "c", "cloud_and_tag", ["none", "cloud", "cloud_and_tag"], "Revision Show", "shows a revision as none, cloud or cloud and tag"),
     (R + "0446", "textnote.leader_style", "c", "none", ["none", "straight", "arc"], "Text Note Leader", "adds an attached leader to a text note"),
     (R + "0449", "textnote.type", "t", "Text", (40, False), "Text Type", "the system type for text notes"),
-    (R + "0451", "textnote.width_factor", "r", 1.0, (0.0, 10.0, True), "Text Width Factor", "the stretch factor of text"),
+    (R + "0451", "textnote.width_factor", "r", 1.0, (0.1, 10.0, False), "Text Width Factor", "the stretch factor of text"),
     (R + "0452", "textnote.leader_arrow", "c", "arrow", ["none", "arrow", "dot", "tick"], "Text Leader Arrowhead", "the arrowhead used on a text leader"),
     (R + "0453", "textnote.leader_attach", "c", "middle", ["top", "middle", "bottom"], "Leader Attachment", "where a leader meets the text"),
     (R + "0454", "textnote.align", "c", "left", ["left", "centre", "right"], "Text Alignment", "left, centre and right alignment"),
@@ -46,16 +46,16 @@ SPEC = [
     (R + "0386", "dimension.replace_text", "t", "", (40, True), "Replace With Text", "overrides the dimension value by custom text"),
     (R + "0387", "dimension.leader", "b", True, None, "Dimension Leader", "a leader line displayed with a moved dimension text"),
     (R + "0389", "dimension.tick_mark", "c", "arrow", ["arrow", "tick", "dot", "slash"], "Tick Mark", "the arrowhead style used for dimension ends"),
-    (R + "1134", "dimension.temp_text_size", "r", 2.0, (0.0, 100.0, True), "Temporary Dimension Text Appearance", "the text size of temporary dimensions"),
+    (R + "1134", "dimension.temp_text_size", "r", 2.0, (0.5, 100.0, False), "Temporary Dimension Text Appearance", "the text size of temporary dimensions"),
     (R + "0735", "sheet.number", "t", "A101", (40, False), "Sheet Number", "the identifier of a sheet"),
     (R + "0737", "sheet.reference", "b", False, None, "Reference Sheet", "a sheet that is not included in the sheet list"),
     (R + "0738", "sheet.placeholder", "b", False, None, "Placeholder Sheet", "a sheet that has no views and is used for planning"),
-    (R + "0739", "viewport.rotation", "c", "none", ["none", "clockwise_90", "counter_90"], "Rotation on Sheet", "the rotation of a viewport on a sheet"),
+    (R + "0739", "viewport.rotation_degrees", "r", 0.0, (-180.0, 180.0, False), "Rotation on Sheet", "the rotation of a viewport on a sheet"),
     (R + "0729", "viewport.title_shown", "b", True, None, "Viewport Title", "the label displayed beneath a viewport"),
     (R + "0730", "viewport.label", "t", "", (40, True), "Viewport Label", "the label showing view name and number"),
-    (R + "0733", "sheet.guide_grid", "t", "", (40, True), "Guide Grid", "a sheet alignment grid"),
+    (R + "0733", "sheet.guide_grid_offset_mm", "i", 0, (-1000, 1000), "Guide Grid", "a sheet alignment grid"),
     (R + "0776", "view.crop_size", "c", "view", ["view", "annotation"], "Crop Region Size", "sizes the crop to the view or the annotation"),
-    (R + "1328", "schedule.blank_line", "b", False, None, "Schedule: Header Footer Blank Line", "the options for header, footer and blank lines"),
+    (R + "1328", "schedule.blank_lines", "i", 1, (0, 5), "Schedule: Header Footer Blank Line", "the options for header, footer and blank lines"),
     (R + "1335", "schedule.calculated_formula", "t", "", (128, True), "Schedule: Calculated Value", "a formula-based schedule field"),
     (R + "1340", "schedule.column_hidden", "b", False, None, "Schedule: Hide Column", "hides a column in a schedule"),
     (R + "1345", "schedule.header_group", "t", "", (40, True), "Schedule: Group Headers", "groups column headers under a parent header"),
@@ -209,7 +209,7 @@ def offers(spec):
         mid = (lo + hi) // 2
         for v in (lo, hi, mid, lo + 1, hi - 1):
             cands += [str(v)]
-        cands += ["+%d" % hi, " %d " % mid, "00%d" % hi, str(lo - 1), str(hi + 1), str(hi * 10 + 3), "-" + str(hi + 1), "1.5", str(mid) + ".0", "1/", "0:", "0/", "1:", "", "abc", "1e2", "0x10", "--1", "1 2", "99999999999999999999",
+        cands += ["-" + str(mid), "-" + str(lo), "+%d" % hi, " %d " % mid, "00%d" % hi, str(lo - 1), str(hi + 1), str(hi * 10 + 3), "-" + str(hi + 1), "1.5", str(mid) + ".0", "1/", "0:", "0/", "1:", "", "abc", "1e2", "0x10", "--1", "1 2", "99999999999999999999",
                   "+", "-", " ", "5-", "٣", "0" * 12 + str(mid), "+" + "0" * 12 + str(hi), "9" * 9, "1" + "0" * 9, "0" * 9 + str(lo if lo > 0 else hi), "-" + "0" * 9 + "1", "\t" + str(mid), str(mid) + "\t"]
         if lo >= 1:
             cands.append("0")
