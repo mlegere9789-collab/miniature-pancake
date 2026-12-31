@@ -1139,6 +1139,7 @@ def preset_cases(pname, rid):
     run_load(rid, ["toggle Old on"], "", 1)
     run_load(rid, ["toggle Old on"], good.rstrip("\n"), 1)
     run_load(rid, ["toggle Old on"], good + "frob", 1)
+    run_load(rid, ["toggle Old on"], good + "x", 1)
     run_load(rid, ["toggle Old on", "set Old off"], "undo\nredo\nreset\npick A\npreset meshing\n", 1)
     run_load(rid, ["toggle Old on", "set Old off"], "toggle A on\npick A\n", 1)
     run_load(rid, ["toggle Old on"], good + "reset\n", 1)
