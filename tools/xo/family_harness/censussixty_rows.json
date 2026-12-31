@@ -1,7 +1,7 @@
 [
  {
   "id": "D8-ARCHICAD-CENSUS-0040",
-  "split_id": "D8-ARCHICAD-SPLITB-1200",
+  "split_id": "D8-ARCHICAD-SPLITB-1000",
   "test": "extra::FamCensusSixtyDocumentDrawingScale",
   "program": "archicad",
   "op": "the option document.drawing_scale as a whole number from 1 to 100000, default 100",
@@ -38,11 +38,11 @@
    }
   ],
   "rest": "what the setting does in the application (sets scale of the current floor plan or view), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyDocumentDrawingScale in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option document.drawing_scale as a whole number from 1 to 100000, default 100, remainder in open row D8-ARCHICAD-SPLITB-1200"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyDocumentDrawingScale in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option document.drawing_scale as a whole number from 1 to 100000, default 100, remainder in open row D8-ARCHICAD-SPLITB-1000"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0064",
-  "split_id": "D8-ARCHICAD-SPLITB-1201",
+  "split_id": "D8-ARCHICAD-SPLITB-1001",
   "test": "extra::FamCensusSixtyWallLinkToHomeStory",
   "program": "archicad",
   "op": "the option wall.link_to_home_story as a switch (true, false, 1, 0, on or off in any letter case), default true",
@@ -79,11 +79,11 @@
    }
   ],
   "rest": "what the setting does in the application (binds the element bottom to a story), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyWallLinkToHomeStory in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option wall.link_to_home_story as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-ARCHICAD-SPLITB-1201"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyWallLinkToHomeStory in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option wall.link_to_home_story as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-ARCHICAD-SPLITB-1001"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0066",
-  "split_id": "D8-ARCHICAD-SPLITB-1202",
+  "split_id": "D8-ARCHICAD-SPLITB-1002",
   "test": "extra::FamCensusSixtyWallTopOffset",
   "program": "archicad",
   "op": "the option wall.top_offset as a whole number from -100000 to 100000, default 0",
@@ -120,11 +120,11 @@
    }
   ],
   "rest": "what the setting does in the application (vertical offset of the element top), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyWallTopOffset in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option wall.top_offset as a whole number from -100000 to 100000, default 0, remainder in open row D8-ARCHICAD-SPLITB-1202"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyWallTopOffset in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option wall.top_offset as a whole number from -100000 to 100000, default 0, remainder in open row D8-ARCHICAD-SPLITB-1002"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0083",
-  "split_id": "D8-ARCHICAD-SPLITB-1203",
+  "split_id": "D8-ARCHICAD-SPLITB-1003",
   "test": "extra::FamCensusSixtySlabOffsetToHomeStory",
   "program": "archicad",
   "op": "the option slab.offset_to_home_story as a decimal number from -100000 up to 100000, default 0",
@@ -161,11 +161,11 @@
    }
   ],
   "rest": "what the setting does in the application (vertical position relative to its story), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtySlabOffsetToHomeStory in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option slab.offset_to_home_story as a decimal number from -100000 up to 100000, default 0, remainder in open row D8-ARCHICAD-SPLITB-1203"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtySlabOffsetToHomeStory in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option slab.offset_to_home_story as a decimal number from -100000 up to 100000, default 0, remainder in open row D8-ARCHICAD-SPLITB-1003"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0084",
-  "split_id": "D8-ARCHICAD-SPLITB-1204",
+  "split_id": "D8-ARCHICAD-SPLITB-1004",
   "test": "extra::FamCensusSixtySlabStructureType",
   "program": "archicad",
   "op": "the option slab.structure_type as one of the words basic, composite (any letter case), default basic",
@@ -202,11 +202,11 @@
    }
   ],
   "rest": "what the setting does in the application (basic or composite slab construction), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtySlabStructureType in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option slab.structure_type as one of the words basic, composite (any letter case), default basic, remainder in open row D8-ARCHICAD-SPLITB-1204"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtySlabStructureType in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option slab.structure_type as one of the words basic, composite (any letter case), default basic, remainder in open row D8-ARCHICAD-SPLITB-1004"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0093",
-  "split_id": "D8-ARCHICAD-SPLITB-1205",
+  "split_id": "D8-ARCHICAD-SPLITB-1005",
   "test": "extra::FamCensusSixtyRoofThickness",
   "program": "archicad",
   "op": "the option roof.thickness as a decimal number above 0 up to 100000, default 300",
@@ -243,11 +243,11 @@
    }
   ],
   "rest": "what the setting does in the application (thickness of roof plane), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyRoofThickness in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option roof.thickness as a decimal number above 0 up to 100000, default 300, remainder in open row D8-ARCHICAD-SPLITB-1205"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyRoofThickness in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option roof.thickness as a decimal number above 0 up to 100000, default 300, remainder in open row D8-ARCHICAD-SPLITB-1005"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0111",
-  "split_id": "D8-ARCHICAD-SPLITB-1206",
+  "split_id": "D8-ARCHICAD-SPLITB-1006",
   "test": "extra::FamCensusSixtyMeshSkirtHeight",
   "program": "archicad",
   "op": "the option mesh.skirt_height as a decimal number from 0 up to 100000, default 0",
@@ -284,11 +284,11 @@
    }
   ],
   "rest": "what the setting does in the application (vertical extent of mesh side skirt), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyMeshSkirtHeight in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option mesh.skirt_height as a decimal number from 0 up to 100000, default 0, remainder in open row D8-ARCHICAD-SPLITB-1206"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyMeshSkirtHeight in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option mesh.skirt_height as a decimal number from 0 up to 100000, default 0, remainder in open row D8-ARCHICAD-SPLITB-1006"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0112",
-  "split_id": "D8-ARCHICAD-SPLITB-1207",
+  "split_id": "D8-ARCHICAD-SPLITB-1007",
   "test": "extra::FamCensusSixtyMeshBaseLevel",
   "program": "archicad",
   "op": "the option mesh.base_level as a decimal number from -100000 up to 100000, default 0",
@@ -325,11 +325,11 @@
    }
   ],
   "rest": "what the setting does in the application (elevation of the mesh bottom), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyMeshBaseLevel in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option mesh.base_level as a decimal number from -100000 up to 100000, default 0, remainder in open row D8-ARCHICAD-SPLITB-1207"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyMeshBaseLevel in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option mesh.base_level as a decimal number from -100000 up to 100000, default 0, remainder in open row D8-ARCHICAD-SPLITB-1007"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0114",
-  "split_id": "D8-ARCHICAD-SPLITB-1208",
+  "split_id": "D8-ARCHICAD-SPLITB-1008",
   "test": "extra::FamCensusSixtyMeshPointElevation",
   "program": "archicad",
   "op": "the option mesh.point_elevation as a decimal number from -100000 up to 100000, default 0",
@@ -366,11 +366,11 @@
    }
   ],
   "rest": "what the setting does in the application (height value at a mesh vertex), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyMeshPointElevation in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option mesh.point_elevation as a decimal number from -100000 up to 100000, default 0, remainder in open row D8-ARCHICAD-SPLITB-1208"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyMeshPointElevation in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option mesh.point_elevation as a decimal number from -100000 up to 100000, default 0, remainder in open row D8-ARCHICAD-SPLITB-1008"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0116",
-  "split_id": "D8-ARCHICAD-SPLITB-1209",
+  "split_id": "D8-ARCHICAD-SPLITB-1009",
   "test": "extra::FamCensusSixtyMeshEdgeSurface",
   "program": "archicad",
   "op": "the option mesh.edge_surface as text of at most 40 bytes with blanks around it removed, no control characters, an empty text is refused, default \"General\"",
@@ -407,11 +407,11 @@
    }
   ],
   "rest": "what the setting does in the application (surface applied to the mesh skirt), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyMeshEdgeSurface in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option mesh.edge_surface as text of at most 40 bytes with blanks around it removed, no control characters, an empty text is refused, default \"General\", remainder in open row D8-ARCHICAD-SPLITB-1209"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyMeshEdgeSurface in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option mesh.edge_surface as text of at most 40 bytes with blanks around it removed, no control characters, an empty text is refused, default \"General\", remainder in open row D8-ARCHICAD-SPLITB-1009"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0122",
-  "split_id": "D8-ARCHICAD-SPLITB-1210",
+  "split_id": "D8-ARCHICAD-SPLITB-1010",
   "test": "extra::FamCensusSixtyZoneManualArea",
   "program": "archicad",
   "op": "the option zone.manual_area as a decimal number from 0 up to 1000000, default 0",
@@ -448,11 +448,11 @@
    }
   ],
   "rest": "what the setting does in the application (area typed in by the user), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyZoneManualArea in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option zone.manual_area as a decimal number from 0 up to 1000000, default 0, remainder in open row D8-ARCHICAD-SPLITB-1210"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyZoneManualArea in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option zone.manual_area as a decimal number from 0 up to 1000000, default 0, remainder in open row D8-ARCHICAD-SPLITB-1010"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0126",
-  "split_id": "D8-ARCHICAD-SPLITB-1211",
+  "split_id": "D8-ARCHICAD-SPLITB-1011",
   "test": "extra::FamCensusSixtyStairRiserType",
   "program": "archicad",
   "op": "the option stair.riser_type as one of the words open, closed, slanted (any letter case), default closed",
@@ -489,11 +489,11 @@
    }
   ],
   "rest": "what the setting does in the application (open, closed or slanted riser), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyStairRiserType in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option stair.riser_type as one of the words open, closed, slanted (any letter case), default closed, remainder in open row D8-ARCHICAD-SPLITB-1211"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyStairRiserType in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option stair.riser_type as one of the words open, closed, slanted (any letter case), default closed, remainder in open row D8-ARCHICAD-SPLITB-1011"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0127",
-  "split_id": "D8-ARCHICAD-SPLITB-1212",
+  "split_id": "D8-ARCHICAD-SPLITB-1012",
   "test": "extra::FamCensusSixtyStairNosing",
   "program": "archicad",
   "op": "the option stair.nosing as a decimal number from 0 up to 1000, default 0",
@@ -530,11 +530,11 @@
    }
   ],
   "rest": "what the setting does in the application (tread projection beyond the riser), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyStairNosing in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option stair.nosing as a decimal number from 0 up to 1000, default 0, remainder in open row D8-ARCHICAD-SPLITB-1212"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyStairNosing in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option stair.nosing as a decimal number from 0 up to 1000, default 0, remainder in open row D8-ARCHICAD-SPLITB-1012"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0128",
-  "split_id": "D8-ARCHICAD-SPLITB-1213",
+  "split_id": "D8-ARCHICAD-SPLITB-1013",
   "test": "extra::FamCensusSixtyStairReferenceLine",
   "program": "archicad",
   "op": "the option stair.reference_line as one of the words left, centre, right (any letter case), default centre",
@@ -571,11 +571,11 @@
    }
   ],
   "rest": "what the setting does in the application (line to which the stair is anchored), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyStairReferenceLine in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option stair.reference_line as one of the words left, centre, right (any letter case), default centre, remainder in open row D8-ARCHICAD-SPLITB-1213"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyStairReferenceLine in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option stair.reference_line as one of the words left, centre, right (any letter case), default centre, remainder in open row D8-ARCHICAD-SPLITB-1013"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0148",
-  "split_id": "D8-ARCHICAD-SPLITB-1214",
+  "split_id": "D8-ARCHICAD-SPLITB-1014",
   "test": "extra::FamCensusSixtyDoorOpeningDirectionRightOut",
   "program": "archicad",
   "op": "the option door.opening_direction as one of the words left_in, left_out, right_in, right_out (any letter case), default left_in",
@@ -616,11 +616,11 @@
    }
   ],
   "rest": "what the setting does in the application (hand and swing of the door), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyDoorOpeningDirectionRightOut in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the option door.opening_direction as one of the words left_in, left_out, right_in, right_out (any letter case), default left_in, remainder in open row D8-ARCHICAD-SPLITB-1214"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyDoorOpeningDirectionRightOut in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the option door.opening_direction as one of the words left_in, left_out, right_in, right_out (any letter case), default left_in, remainder in open row D8-ARCHICAD-SPLITB-1014"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0149",
-  "split_id": "D8-ARCHICAD-SPLITB-1215",
+  "split_id": "D8-ARCHICAD-SPLITB-1015",
   "test": "extra::FamCensusSixtyDoorSwingArc",
   "program": "archicad",
   "op": "the option door.swing_arc as a switch (true, false, 1, 0, on or off in any letter case), default true",
@@ -657,11 +657,11 @@
    }
   ],
   "rest": "what the setting does in the application (2D plan symbol of door opening), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyDoorSwingArc in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option door.swing_arc as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-ARCHICAD-SPLITB-1215"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyDoorSwingArc in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option door.swing_arc as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-ARCHICAD-SPLITB-1015"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0150",
-  "split_id": "D8-ARCHICAD-SPLITB-1216",
+  "split_id": "D8-ARCHICAD-SPLITB-1016",
   "test": "extra::FamCensusSixtyWindowSillHeight",
   "program": "archicad",
   "op": "the option window.sill_height as a decimal number from 0 up to 100000, default 900",
@@ -698,11 +698,11 @@
    }
   ],
   "rest": "what the setting does in the application (height from floor to window bottom), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyWindowSillHeight in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option window.sill_height as a decimal number from 0 up to 100000, default 900, remainder in open row D8-ARCHICAD-SPLITB-1216"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyWindowSillHeight in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option window.sill_height as a decimal number from 0 up to 100000, default 900, remainder in open row D8-ARCHICAD-SPLITB-1016"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0151",
-  "split_id": "D8-ARCHICAD-SPLITB-1217",
+  "split_id": "D8-ARCHICAD-SPLITB-1017",
   "test": "extra::FamCensusSixtyDoorHeadHeight",
   "program": "archicad",
   "op": "the option door.head_height as a decimal number above 0 up to 100000, default 2100",
@@ -739,11 +739,11 @@
    }
   ],
   "rest": "what the setting does in the application (height from floor to door top), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyDoorHeadHeight in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option door.head_height as a decimal number above 0 up to 100000, default 2100, remainder in open row D8-ARCHICAD-SPLITB-1217"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyDoorHeadHeight in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option door.head_height as a decimal number above 0 up to 100000, default 2100, remainder in open row D8-ARCHICAD-SPLITB-1017"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0152",
-  "split_id": "D8-ARCHICAD-SPLITB-1218",
+  "split_id": "D8-ARCHICAD-SPLITB-1018",
   "test": "extra::FamCensusSixtyOpeningRevealDepth",
   "program": "archicad",
   "op": "the option opening.reveal_depth as a decimal number from 0 up to 10000, default 0",
@@ -780,11 +780,11 @@
    }
   ],
   "rest": "what the setting does in the application (depth of wall inset around a door or window), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyOpeningRevealDepth in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option opening.reveal_depth as a decimal number from 0 up to 10000, default 0, remainder in open row D8-ARCHICAD-SPLITB-1218"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyOpeningRevealDepth in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option opening.reveal_depth as a decimal number from 0 up to 10000, default 0, remainder in open row D8-ARCHICAD-SPLITB-1018"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0166",
-  "split_id": "D8-ARCHICAD-SPLITB-1219",
+  "split_id": "D8-ARCHICAD-SPLITB-1019",
   "test": "extra::FamCensusSixtyTextFrame",
   "program": "archicad",
   "op": "the option text.frame as one of the words none, rectangle, rounded (any letter case), default none",
@@ -821,11 +821,11 @@
    }
   ],
   "rest": "what the setting does in the application (border around text block), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyTextFrame in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option text.frame as one of the words none, rectangle, rounded (any letter case), default none, remainder in open row D8-ARCHICAD-SPLITB-1219"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyTextFrame in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option text.frame as one of the words none, rectangle, rounded (any letter case), default none, remainder in open row D8-ARCHICAD-SPLITB-1019"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0167",
-  "split_id": "D8-ARCHICAD-SPLITB-1220",
+  "split_id": "D8-ARCHICAD-SPLITB-1020",
   "test": "extra::FamCensusSixtyTextJustification",
   "program": "archicad",
   "op": "the option text.justification as one of the words left, centre, right, justified (any letter case), default left",
@@ -862,11 +862,11 @@
    }
   ],
   "rest": "what the setting does in the application (left, centre, right or justified alignment), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyTextJustification in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option text.justification as one of the words left, centre, right, justified (any letter case), default left, remainder in open row D8-ARCHICAD-SPLITB-1220"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyTextJustification in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option text.justification as one of the words left, centre, right, justified (any letter case), default left, remainder in open row D8-ARCHICAD-SPLITB-1020"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0170",
-  "split_id": "D8-ARCHICAD-SPLITB-1221",
+  "split_id": "D8-ARCHICAD-SPLITB-1021",
   "test": "extra::FamCensusSixtyTextLineSpacing",
   "program": "archicad",
   "op": "the option text.line_spacing as a decimal number from 0.5 up to 10, default 1.2",
@@ -903,11 +903,11 @@
    }
   ],
   "rest": "what the setting does in the application (distance between text lines), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyTextLineSpacing in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option text.line_spacing as a decimal number from 0.5 up to 10, default 1.2, remainder in open row D8-ARCHICAD-SPLITB-1221"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyTextLineSpacing in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option text.line_spacing as a decimal number from 0.5 up to 10, default 1.2, remainder in open row D8-ARCHICAD-SPLITB-1021"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0173",
-  "split_id": "D8-ARCHICAD-SPLITB-1222",
+  "split_id": "D8-ARCHICAD-SPLITB-1022",
   "test": "extra::FamCensusSixtyLabelLeaderLine",
   "program": "archicad",
   "op": "the option label.leader_line as a switch (true, false, 1, 0, on or off in any letter case), default true",
@@ -944,11 +944,11 @@
    }
   ],
   "rest": "what the setting does in the application (pointer line from label to element), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyLabelLeaderLine in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option label.leader_line as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-ARCHICAD-SPLITB-1222"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyLabelLeaderLine in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option label.leader_line as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-ARCHICAD-SPLITB-1022"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0174",
-  "split_id": "D8-ARCHICAD-SPLITB-1223",
+  "split_id": "D8-ARCHICAD-SPLITB-1023",
   "test": "extra::FamCensusSixtyLabelFrame",
   "program": "archicad",
   "op": "the option label.frame as one of the words none, rectangle, rounded (any letter case), default none",
@@ -985,11 +985,11 @@
    }
   ],
   "rest": "what the setting does in the application (border around label content), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyLabelFrame in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option label.frame as one of the words none, rectangle, rounded (any letter case), default none, remainder in open row D8-ARCHICAD-SPLITB-1223"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyLabelFrame in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option label.frame as one of the words none, rectangle, rounded (any letter case), default none, remainder in open row D8-ARCHICAD-SPLITB-1023"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0176",
-  "split_id": "D8-ARCHICAD-SPLITB-1224",
+  "split_id": "D8-ARCHICAD-SPLITB-1024",
   "test": "extra::FamCensusSixtyFillFramePen",
   "program": "archicad",
   "op": "the option fill.frame_pen as a whole number from 1 to 255, default 1",
@@ -1026,11 +1026,11 @@
    }
   ],
   "rest": "what the setting does in the application (outline pen and line of a fill), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyFillFramePen in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option fill.frame_pen as a whole number from 1 to 255, default 1, remainder in open row D8-ARCHICAD-SPLITB-1224"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyFillFramePen in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option fill.frame_pen as a whole number from 1 to 255, default 1, remainder in open row D8-ARCHICAD-SPLITB-1024"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0186",
-  "split_id": "D8-ARCHICAD-SPLITB-1225",
+  "split_id": "D8-ARCHICAD-SPLITB-1025",
   "test": "extra::FamCensusSixtySectionDepthRange",
   "program": "archicad",
   "op": "the option section.depth_range as a decimal number above 0 up to 1000000, default 5000",
@@ -1067,11 +1067,11 @@
    }
   ],
   "rest": "what the setting does in the application (horizontal and vertical extent seen in a section), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtySectionDepthRange in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option section.depth_range as a decimal number above 0 up to 1000000, default 5000, remainder in open row D8-ARCHICAD-SPLITB-1225"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtySectionDepthRange in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option section.depth_range as a decimal number above 0 up to 1000000, default 5000, remainder in open row D8-ARCHICAD-SPLITB-1025"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0193",
-  "split_id": "D8-ARCHICAD-SPLITB-1226",
+  "split_id": "D8-ARCHICAD-SPLITB-1026",
   "test": "extra::FamCensusSixtySunIntensity",
   "program": "archicad",
   "op": "the option sun.intensity as a decimal number from 0 up to 10, default 1",
@@ -1108,11 +1108,11 @@
    }
   ],
   "rest": "what the setting does in the application (light strength of the sun), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtySunIntensity in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option sun.intensity as a decimal number from 0 up to 10, default 1, remainder in open row D8-ARCHICAD-SPLITB-1226"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtySunIntensity in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option sun.intensity as a decimal number from 0 up to 10, default 1, remainder in open row D8-ARCHICAD-SPLITB-1026"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0199",
-  "split_id": "D8-ARCHICAD-SPLITB-1227",
+  "split_id": "D8-ARCHICAD-SPLITB-1027",
   "test": "extra::FamCensusSixtyLinetypeScaleMode",
   "program": "archicad",
   "op": "the option linetype.scale_mode as one of the words drawing, paper (any letter case), default drawing",
@@ -1149,11 +1149,11 @@
    }
   ],
   "rest": "what the setting does in the application (scale with drawing or fixed on paper), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyLinetypeScaleMode in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option linetype.scale_mode as one of the words drawing, paper (any letter case), default drawing, remainder in open row D8-ARCHICAD-SPLITB-1227"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyLinetypeScaleMode in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option linetype.scale_mode as one of the words drawing, paper (any letter case), default drawing, remainder in open row D8-ARCHICAD-SPLITB-1027"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0200",
-  "split_id": "D8-ARCHICAD-SPLITB-1228",
+  "split_id": "D8-ARCHICAD-SPLITB-1028",
   "test": "extra::FamCensusSixtyFilltypeScaleMode",
   "program": "archicad",
   "op": "the option filltype.scale_mode as one of the words drawing, paper (any letter case), default drawing",
@@ -1190,11 +1190,11 @@
    }
   ],
   "rest": "what the setting does in the application (pattern scales with drawing or stays fixed on paper), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyFilltypeScaleMode in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option filltype.scale_mode as one of the words drawing, paper (any letter case), default drawing, remainder in open row D8-ARCHICAD-SPLITB-1228"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyFilltypeScaleMode in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option filltype.scale_mode as one of the words drawing, paper (any letter case), default drawing, remainder in open row D8-ARCHICAD-SPLITB-1028"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0207",
-  "split_id": "D8-ARCHICAD-SPLITB-1229",
+  "split_id": "D8-ARCHICAD-SPLITB-1029",
   "test": "extra::FamCensusSixtySurfaceTransparency",
   "program": "archicad",
   "op": "the option surface.transparency as a decimal number from 0 up to 100, default 0",
@@ -1231,11 +1231,11 @@
    }
   ],
   "rest": "what the setting does in the application (how see-through a surface is), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtySurfaceTransparency in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option surface.transparency as a decimal number from 0 up to 100, default 0, remainder in open row D8-ARCHICAD-SPLITB-1229"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtySurfaceTransparency in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option surface.transparency as a decimal number from 0 up to 100, default 0, remainder in open row D8-ARCHICAD-SPLITB-1029"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0208",
-  "split_id": "D8-ARCHICAD-SPLITB-1230",
+  "split_id": "D8-ARCHICAD-SPLITB-1030",
   "test": "extra::FamCensusSixtySurfaceShininess",
   "program": "archicad",
   "op": "the option surface.shininess as a decimal number from 0 up to 100, default 0",
@@ -1272,11 +1272,11 @@
    }
   ],
   "rest": "what the setting does in the application (specular strength of a surface), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtySurfaceShininess in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option surface.shininess as a decimal number from 0 up to 100, default 0, remainder in open row D8-ARCHICAD-SPLITB-1230"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtySurfaceShininess in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option surface.shininess as a decimal number from 0 up to 100, default 0, remainder in open row D8-ARCHICAD-SPLITB-1030"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0209",
-  "split_id": "D8-ARCHICAD-SPLITB-1231",
+  "split_id": "D8-ARCHICAD-SPLITB-1031",
   "test": "extra::FamCensusSixtySurfaceGlowColour",
   "program": "archicad",
   "op": "the option surface.glow_colour as a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #000000",
@@ -1313,11 +1313,11 @@
    }
   ],
   "rest": "what the setting does in the application (self-illumination colour of a surface), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtySurfaceGlowColour in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option surface.glow_colour as a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #000000, remainder in open row D8-ARCHICAD-SPLITB-1231"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtySurfaceGlowColour in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option surface.glow_colour as a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #000000, remainder in open row D8-ARCHICAD-SPLITB-1031"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0212",
-  "split_id": "D8-ARCHICAD-SPLITB-1232",
+  "split_id": "D8-ARCHICAD-SPLITB-1032",
   "test": "extra::FamCensusSixtyMaterialThermalConductivity",
   "program": "archicad",
   "op": "the option material.thermal_conductivity as a decimal number above 0 up to 1000, default 1",
@@ -1354,11 +1354,11 @@
    }
   ],
   "rest": "what the setting does in the application (heat conductivity value for energy calculation), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyMaterialThermalConductivity in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option material.thermal_conductivity as a decimal number above 0 up to 1000, default 1, remainder in open row D8-ARCHICAD-SPLITB-1232"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyMaterialThermalConductivity in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option material.thermal_conductivity as a decimal number above 0 up to 1000, default 1, remainder in open row D8-ARCHICAD-SPLITB-1032"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0213",
-  "split_id": "D8-ARCHICAD-SPLITB-1233",
+  "split_id": "D8-ARCHICAD-SPLITB-1033",
   "test": "extra::FamCensusSixtyMaterialDensity",
   "program": "archicad",
   "op": "the option material.density as a decimal number above 0 up to 30000, default 1000",
@@ -1395,11 +1395,11 @@
    }
   ],
   "rest": "what the setting does in the application (mass density value for the material), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyMaterialDensity in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option material.density as a decimal number above 0 up to 30000, default 1000, remainder in open row D8-ARCHICAD-SPLITB-1233"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyMaterialDensity in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option material.density as a decimal number above 0 up to 30000, default 1000, remainder in open row D8-ARCHICAD-SPLITB-1033"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0214",
-  "split_id": "D8-ARCHICAD-SPLITB-1234",
+  "split_id": "D8-ARCHICAD-SPLITB-1034",
   "test": "extra::FamCensusSixtyMaterialHeatCapacity",
   "program": "archicad",
   "op": "the option material.heat_capacity as a decimal number above 0 up to 100000, default 1000",
@@ -1436,11 +1436,11 @@
    }
   ],
   "rest": "what the setting does in the application (specific heat value for the material), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyMaterialHeatCapacity in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option material.heat_capacity as a decimal number above 0 up to 100000, default 1000, remainder in open row D8-ARCHICAD-SPLITB-1234"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyMaterialHeatCapacity in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option material.heat_capacity as a decimal number above 0 up to 100000, default 1000, remainder in open row D8-ARCHICAD-SPLITB-1034"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0215",
-  "split_id": "D8-ARCHICAD-SPLITB-1235",
+  "split_id": "D8-ARCHICAD-SPLITB-1035",
   "test": "extra::FamCensusSixtyLayerLock",
   "program": "archicad",
   "op": "the option layer.lock as a switch (true, false, 1, 0, on or off in any letter case), default false",
@@ -1477,11 +1477,11 @@
    }
   ],
   "rest": "what the setting does in the application (prevents changes to elements on a layer), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyLayerLock in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option layer.lock as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-ARCHICAD-SPLITB-1235"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyLayerLock in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option layer.lock as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-ARCHICAD-SPLITB-1035"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0216",
-  "split_id": "D8-ARCHICAD-SPLITB-1236",
+  "split_id": "D8-ARCHICAD-SPLITB-1036",
   "test": "extra::FamCensusSixtyPenWeight",
   "program": "archicad",
   "op": "the option pen.weight as a decimal number above 0 up to 10, default 0.25",
@@ -1518,11 +1518,11 @@
    }
   ],
   "rest": "what the setting does in the application (printed line width of a pen), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyPenWeight in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option pen.weight as a decimal number above 0 up to 10, default 0.25, remainder in open row D8-ARCHICAD-SPLITB-1236"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyPenWeight in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option pen.weight as a decimal number above 0 up to 10, default 0.25, remainder in open row D8-ARCHICAD-SPLITB-1036"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0217",
-  "split_id": "D8-ARCHICAD-SPLITB-1237",
+  "split_id": "D8-ARCHICAD-SPLITB-1037",
   "test": "extra::FamCensusSixtyPenColour",
   "program": "archicad",
   "op": "the option pen.colour as a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #000000",
@@ -1559,11 +1559,11 @@
    }
   ],
   "rest": "what the setting does in the application (colour of a pen), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyPenColour in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option pen.colour as a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #000000, remainder in open row D8-ARCHICAD-SPLITB-1237"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyPenColour in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option pen.colour as a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #000000, remainder in open row D8-ARCHICAD-SPLITB-1037"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0643",
-  "split_id": "D8-ARCHICAD-SPLITB-1238",
+  "split_id": "D8-ARCHICAD-SPLITB-1038",
   "test": "extra::FamCensusSixtyPrintPenSet",
   "program": "archicad",
   "op": "the option print.pen_set as text of at most 40 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Standard\"",
@@ -1600,11 +1600,11 @@
    }
   ],
   "rest": "what the setting does in the application (pen set used when printing), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyPrintPenSet in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option print.pen_set as text of at most 40 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Standard\", remainder in open row D8-ARCHICAD-SPLITB-1238"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyPrintPenSet in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option print.pen_set as text of at most 40 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Standard\", remainder in open row D8-ARCHICAD-SPLITB-1038"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0241",
-  "split_id": "D8-ARCHICAD-SPLITB-1239",
+  "split_id": "D8-ARCHICAD-SPLITB-1039",
   "test": "extra::FamCensusSixtyLayoutAutoNumber",
   "program": "archicad",
   "op": "the option layout.auto_number as a switch (true, false, 1, 0, on or off in any letter case), default true",
@@ -1641,11 +1641,11 @@
    }
   ],
   "rest": "what the setting does in the application (sheet identifier automatically numbered), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyLayoutAutoNumber in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option layout.auto_number as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-ARCHICAD-SPLITB-1239"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyLayoutAutoNumber in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option layout.auto_number as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-ARCHICAD-SPLITB-1039"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0254",
-  "split_id": "D8-ARCHICAD-SPLITB-1240",
+  "split_id": "D8-ARCHICAD-SPLITB-1040",
   "test": "extra::FamCensusSixtyView3dStyleEngine",
   "program": "archicad",
   "op": "the option view3d.style_engine as one of the words fast, standard, detailed (any letter case), default standard",
@@ -1682,11 +1682,11 @@
    }
   ],
   "rest": "what the setting does in the application (chooses the rendering engine for a 3D style), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyView3dStyleEngine in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option view3d.style_engine as one of the words fast, standard, detailed (any letter case), default standard, remainder in open row D8-ARCHICAD-SPLITB-1240"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyView3dStyleEngine in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option view3d.style_engine as one of the words fast, standard, detailed (any letter case), default standard, remainder in open row D8-ARCHICAD-SPLITB-1040"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0275",
-  "split_id": "D8-ARCHICAD-SPLITB-1241",
+  "split_id": "D8-ARCHICAD-SPLITB-1041",
   "test": "extra::FamCensusSixtyIfcExportHotlinkContent",
   "program": "archicad",
   "op": "the option ifc.export_hotlink_content as a switch (true, false, 1, 0, on or off in any letter case), default false",
@@ -1723,11 +1723,11 @@
    }
   ],
   "rest": "what the setting does in the application (includes hotlinked modules in IFC export), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyIfcExportHotlinkContent in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option ifc.export_hotlink_content as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-ARCHICAD-SPLITB-1241"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyIfcExportHotlinkContent in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option ifc.export_hotlink_content as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-ARCHICAD-SPLITB-1041"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0284",
-  "split_id": "D8-ARCHICAD-SPLITB-1242",
+  "split_id": "D8-ARCHICAD-SPLITB-1042",
   "test": "extra::FamCensusSixtyIfcKeepElementId",
   "program": "archicad",
   "op": "the option ifc.keep_element_id as a switch (true, false, 1, 0, on or off in any letter case), default true",
@@ -1764,11 +1764,11 @@
    }
   ],
   "rest": "what the setting does in the application (keeps the element's exchange identifier for round trips), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyIfcKeepElementId in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option ifc.keep_element_id as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-ARCHICAD-SPLITB-1242"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyIfcKeepElementId in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option ifc.keep_element_id as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-ARCHICAD-SPLITB-1042"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0288",
-  "split_id": "D8-ARCHICAD-SPLITB-1243",
+  "split_id": "D8-ARCHICAD-SPLITB-1043",
   "test": "extra::FamCensusSixtyIssueStatus",
   "program": "archicad",
   "op": "the option issue.status as one of the words open, assigned, closed (any letter case), default open",
@@ -1805,11 +1805,11 @@
    }
   ],
   "rest": "what the setting does in the application (open, assigned, closed state of an issue), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyIssueStatus in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option issue.status as one of the words open, assigned, closed (any letter case), default open, remainder in open row D8-ARCHICAD-SPLITB-1243"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyIssueStatus in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option issue.status as one of the words open, assigned, closed (any letter case), default open, remainder in open row D8-ARCHICAD-SPLITB-1043"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0289",
-  "split_id": "D8-ARCHICAD-SPLITB-1244",
+  "split_id": "D8-ARCHICAD-SPLITB-1044",
   "test": "extra::FamCensusSixtyIssueAssignee",
   "program": "archicad",
   "op": "the option issue.assignee as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\"",
@@ -1846,11 +1846,11 @@
    }
   ],
   "rest": "what the setting does in the application (user responsible for an issue), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyIssueAssignee in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option issue.assignee as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\", remainder in open row D8-ARCHICAD-SPLITB-1244"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyIssueAssignee in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option issue.assignee as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\", remainder in open row D8-ARCHICAD-SPLITB-1044"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0299",
-  "split_id": "D8-ARCHICAD-SPLITB-1245",
+  "split_id": "D8-ARCHICAD-SPLITB-1045",
   "test": "extra::FamCensusSixtyDwgPaperSpaceExport",
   "program": "archicad",
   "op": "the option dwg.paper_space_export as a switch (true, false, 1, 0, on or off in any letter case), default true",
@@ -1887,11 +1887,11 @@
    }
   ],
   "rest": "what the setting does in the application (writes layouts as paper space sheets), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyDwgPaperSpaceExport in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option dwg.paper_space_export as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-ARCHICAD-SPLITB-1245"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyDwgPaperSpaceExport in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option dwg.paper_space_export as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-ARCHICAD-SPLITB-1045"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0326",
-  "split_id": "D8-ARCHICAD-SPLITB-1246",
+  "split_id": "D8-ARCHICAD-SPLITB-1046",
   "test": "extra::FamCensusSixtyBimxNavigationMode",
   "program": "archicad",
   "op": "the option bimx.navigation_mode as one of the words walk, fly (any letter case), default walk",
@@ -1928,11 +1928,11 @@
    }
   ],
   "rest": "what the setting does in the application (walk and fly control modes in the viewer), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyBimxNavigationMode in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option bimx.navigation_mode as one of the words walk, fly (any letter case), default walk, remainder in open row D8-ARCHICAD-SPLITB-1246"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyBimxNavigationMode in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option bimx.navigation_mode as one of the words walk, fly (any letter case), default walk, remainder in open row D8-ARCHICAD-SPLITB-1046"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0352",
-  "split_id": "D8-ARCHICAD-SPLITB-1247",
+  "split_id": "D8-ARCHICAD-SPLITB-1047",
   "test": "extra::FamCensusSixtyMepFlowDirection",
   "program": "archicad",
   "op": "the option mep.flow_direction as one of the words forward, reverse (any letter case), default forward",
@@ -1969,11 +1969,11 @@
    }
   ],
   "rest": "what the setting does in the application (direction of medium flow in a part), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyMepFlowDirection in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option mep.flow_direction as one of the words forward, reverse (any letter case), default forward, remainder in open row D8-ARCHICAD-SPLITB-1247"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyMepFlowDirection in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option mep.flow_direction as one of the words forward, reverse (any letter case), default forward, remainder in open row D8-ARCHICAD-SPLITB-1047"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0361",
-  "split_id": "D8-ARCHICAD-SPLITB-1248",
+  "split_id": "D8-ARCHICAD-SPLITB-1048",
   "test": "extra::FamCensusSixtyStructureFunctionFilterNonLoadBearing",
   "program": "archicad",
   "op": "the option structure.function_filter as one of the words all, load_bearing, non_load_bearing (any letter case), default all",
@@ -2014,11 +2014,11 @@
    }
   ],
   "rest": "what the setting does in the application (selects load-bearing or non-load-bearing elements), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyStructureFunctionFilterNonLoadBearing in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the option structure.function_filter as one of the words all, load_bearing, non_load_bearing (any letter case), default all, remainder in open row D8-ARCHICAD-SPLITB-1248"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyStructureFunctionFilterNonLoadBearing in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the option structure.function_filter as one of the words all, load_bearing, non_load_bearing (any letter case), default all, remainder in open row D8-ARCHICAD-SPLITB-1048"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0367",
-  "split_id": "D8-ARCHICAD-SPLITB-1249",
+  "split_id": "D8-ARCHICAD-SPLITB-1049",
   "test": "extra::FamCensusSixtyTeamworkShowReservedByMe",
   "program": "archicad",
   "op": "the option teamwork.show_reserved_by_me as a switch (true, false, 1, 0, on or off in any letter case), default false",
@@ -2055,11 +2055,11 @@
    }
   ],
   "rest": "what the setting does in the application (highlights elements owned by current user), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyTeamworkShowReservedByMe in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option teamwork.show_reserved_by_me as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-ARCHICAD-SPLITB-1249"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyTeamworkShowReservedByMe in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option teamwork.show_reserved_by_me as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-ARCHICAD-SPLITB-1049"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0368",
-  "split_id": "D8-ARCHICAD-SPLITB-1250",
+  "split_id": "D8-ARCHICAD-SPLITB-1050",
   "test": "extra::FamCensusSixtyTeamworkShowReservedByOthers",
   "program": "archicad",
   "op": "the option teamwork.show_reserved_by_others as a switch (true, false, 1, 0, on or off in any letter case), default false",
@@ -2096,11 +2096,11 @@
    }
   ],
   "rest": "what the setting does in the application (highlights elements owned by other users), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyTeamworkShowReservedByOthers in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option teamwork.show_reserved_by_others as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-ARCHICAD-SPLITB-1250"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyTeamworkShowReservedByOthers in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option teamwork.show_reserved_by_others as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-ARCHICAD-SPLITB-1050"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0369",
-  "split_id": "D8-ARCHICAD-SPLITB-1251",
+  "split_id": "D8-ARCHICAD-SPLITB-1051",
   "test": "extra::FamCensusSixtyTeamworkShowUnreserved",
   "program": "archicad",
   "op": "the option teamwork.show_unreserved as a switch (true, false, 1, 0, on or off in any letter case), default false",
@@ -2137,11 +2137,11 @@
    }
   ],
   "rest": "what the setting does in the application (highlights elements nobody owns), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyTeamworkShowUnreserved in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option teamwork.show_unreserved as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-ARCHICAD-SPLITB-1251"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyTeamworkShowUnreserved in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option teamwork.show_unreserved as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-ARCHICAD-SPLITB-1051"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0629",
-  "split_id": "D8-ARCHICAD-SPLITB-1252",
+  "split_id": "D8-ARCHICAD-SPLITB-1052",
   "test": "extra::FamCensusSixtyFlythroughFrameRate",
   "program": "archicad",
   "op": "the option flythrough.frame_rate as a whole number from 1 to 120, default 25",
@@ -2178,11 +2178,11 @@
    }
   ],
   "rest": "what the setting does in the application (frames per second for animation output), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyFlythroughFrameRate in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option flythrough.frame_rate as a whole number from 1 to 120, default 25, remainder in open row D8-ARCHICAD-SPLITB-1252"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyFlythroughFrameRate in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option flythrough.frame_rate as a whole number from 1 to 120, default 25, remainder in open row D8-ARCHICAD-SPLITB-1052"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0633",
-  "split_id": "D8-ARCHICAD-SPLITB-1253",
+  "split_id": "D8-ARCHICAD-SPLITB-1053",
   "test": "extra::FamCensusSixtyRenderOutputFormatTiff",
   "program": "archicad",
   "op": "the option render.output_format as one of the words png, jpg, tiff, bmp (any letter case), default png",
@@ -2223,11 +2223,11 @@
    }
   ],
   "rest": "what the setting does in the application (file format of rendered image), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyRenderOutputFormatTiff in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the option render.output_format as one of the words png, jpg, tiff, bmp (any letter case), default png, remainder in open row D8-ARCHICAD-SPLITB-1253"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyRenderOutputFormatTiff in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the option render.output_format as one of the words png, jpg, tiff, bmp (any letter case), default png, remainder in open row D8-ARCHICAD-SPLITB-1053"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0644",
-  "split_id": "D8-ARCHICAD-SPLITB-1254",
+  "split_id": "D8-ARCHICAD-SPLITB-1054",
   "test": "extra::FamCensusSixtyPrintBlackAndWhite",
   "program": "archicad",
   "op": "the option print.black_and_white as a switch (true, false, 1, 0, on or off in any letter case), default false",
@@ -2264,11 +2264,11 @@
    }
   ],
   "rest": "what the setting does in the application (outputs colours as black and white), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyPrintBlackAndWhite in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option print.black_and_white as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-ARCHICAD-SPLITB-1254"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyPrintBlackAndWhite in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option print.black_and_white as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-ARCHICAD-SPLITB-1054"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0654",
-  "split_id": "D8-ARCHICAD-SPLITB-1255",
+  "split_id": "D8-ARCHICAD-SPLITB-1055",
   "test": "extra::FamCensusSixtyTraceOpacity",
   "program": "archicad",
   "op": "the option trace.opacity as a decimal number from 0 up to 1, default 0.5",
@@ -2305,11 +2305,11 @@
    }
   ],
   "rest": "what the setting does in the application (transparency of the traced reference), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyTraceOpacity in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option trace.opacity as a decimal number from 0 up to 1, default 0.5, remainder in open row D8-ARCHICAD-SPLITB-1255"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyTraceOpacity in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option trace.opacity as a decimal number from 0 up to 1, default 0.5, remainder in open row D8-ARCHICAD-SPLITB-1055"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0655",
-  "split_id": "D8-ARCHICAD-SPLITB-1256",
+  "split_id": "D8-ARCHICAD-SPLITB-1056",
   "test": "extra::FamCensusSixtyTraceColour",
   "program": "archicad",
   "op": "the option trace.colour as a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #FF0000",
@@ -2346,11 +2346,11 @@
    }
   ],
   "rest": "what the setting does in the application (tint colour of the trace reference), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyTraceColour in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option trace.colour as a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #FF0000, remainder in open row D8-ARCHICAD-SPLITB-1256"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyTraceColour in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option trace.colour as a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #FF0000, remainder in open row D8-ARCHICAD-SPLITB-1056"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0698",
-  "split_id": "D8-ARCHICAD-SPLITB-1257",
+  "split_id": "D8-ARCHICAD-SPLITB-1057",
   "test": "extra::FamCensusSixtyLampIntensity",
   "program": "archicad",
   "op": "the option lamp.intensity as a decimal number from 0 up to 1000000, default 1",
@@ -2387,11 +2387,11 @@
    }
   ],
   "rest": "what the setting does in the application (brightness of a light source), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyLampIntensity in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option lamp.intensity as a decimal number from 0 up to 1000000, default 1, remainder in open row D8-ARCHICAD-SPLITB-1257"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyLampIntensity in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option lamp.intensity as a decimal number from 0 up to 1000000, default 1, remainder in open row D8-ARCHICAD-SPLITB-1057"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0699",
-  "split_id": "D8-ARCHICAD-SPLITB-1258",
+  "split_id": "D8-ARCHICAD-SPLITB-1058",
   "test": "extra::FamCensusSixtyLampColourTemperature",
   "program": "archicad",
   "op": "the option lamp.colour_temperature as a whole number from 1000 to 12000, default 4000",
@@ -2428,11 +2428,11 @@
    }
   ],
   "rest": "what the setting does in the application (warmth of light colour), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyLampColourTemperature in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option lamp.colour_temperature as a whole number from 1000 to 12000, default 4000, remainder in open row D8-ARCHICAD-SPLITB-1258"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyLampColourTemperature in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option lamp.colour_temperature as a whole number from 1000 to 12000, default 4000, remainder in open row D8-ARCHICAD-SPLITB-1058"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0700",
-  "split_id": "D8-ARCHICAD-SPLITB-1259",
+  "split_id": "D8-ARCHICAD-SPLITB-1059",
   "test": "extra::FamCensusSixtyLampConeAngle",
   "program": "archicad",
   "op": "the option lamp.cone_angle as a decimal number above 0 up to 180, default 45",
@@ -2469,6 +2469,6 @@
    }
   ],
   "rest": "what the setting does in the application (opening angle of a spotlight), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyLampConeAngle in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option lamp.cone_angle as a decimal number above 0 up to 180, default 45, remainder in open row D8-ARCHICAD-SPLITB-1259"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyLampConeAngle in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option lamp.cone_angle as a decimal number above 0 up to 180, default 45, remainder in open row D8-ARCHICAD-SPLITB-1059"
  }
 ]
