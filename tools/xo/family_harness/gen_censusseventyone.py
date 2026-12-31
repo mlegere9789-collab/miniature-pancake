@@ -341,7 +341,12 @@ def load_cases(spec, acc, rej):
     if bad_value is not None:
         texts.append("%s=%s\n" % (key, bad_value.replace("\n", "").replace("\r", "")) if "\n" not in bad_value and "\r" not in bad_value else "%s=zz\n" % key)
         texts.append("%s=%s\n%s=%s\n" % (key, a1, key, "zz" if spec[2] != "t" else "a\001"))
+    texts.append("%s=%s\n%s=%s\n" % (key, a1, key, d))  # non-default first, default second: the later default line must win
+    seen = set()
     for t in texts:
+        if t in seen:
+            continue
+        seen.add(t)
         v, b = model(t)
         cs.append((t, b, v))
     return cs

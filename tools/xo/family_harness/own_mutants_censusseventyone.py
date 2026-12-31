@@ -176,6 +176,7 @@ def main():
     assert len(ld) == 1 and bd, (ld, bd)
     for name, edits in (("Load first line of a key wins (seen list)", {bd[0]: lines[bd[0]] + " std::string seen;",
                                                                         ld[0]: '      if (seen.find("\\x01" + sp->key + "\\x01") == std::string::npos) { seen += "\\x01" + sp->key + "\\x01"; values_[sp->key] = canon; }'}),
+                        ("Load later line equal to the default is ignored", {ld[0]: "      if (canon != sp->def) values_[sp->key] = canon;"}),
                         ("Load first non-default line of a key wins", {ld[0]: "      if (values_[sp->key] == sp->def) values_[sp->key] = canon;"})):
         new = list(lines)
         for n, t in edits.items():
