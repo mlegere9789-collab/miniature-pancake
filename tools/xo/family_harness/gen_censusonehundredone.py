@@ -241,8 +241,11 @@ def offers(spec):
         cands = ["x", "  padded  ", "a b", "a" * mx, "a" * (mx + 1), "", "   ", "tab\tinside", "line\nbreak", "ctl\001", "del\177", "\tlead", "trail \t", " ", "\t", "\t\t", "caf\u00e9", "\u00e9" * (mx // 2), "\u00e9" * (mx // 2 + 1), "a" * (mx - 1) + " "]
     # padding that is not a blank or a tab (form feed, carriage return, vertical tab, no-break space, newline) is part of the text and is refused;
     # a NUL byte cannot be written into this table, the test builds those cases itself from the first accepted text
-    if kind in ("b", "c", "r"):
-        x = {"b": "true", "c": par[0] if kind == "c" else "", "r": "0.5"}[kind]
+    if kind == "t":
+        # control characters at the lower boundary (0x1f refused, 0x20 a blank, 0x7e kept, 0x7f refused) and inside the text
+        cands += ["unit\037sep", "edge\037", "\037edge", "tilde~mark", "~", "del\177tail", "\177", "sp ace", "a\fb", "a\rb", "a\vb"]
+    if kind in ("b", "c", "r", "i", "t"):
+        x = {"b": "true", "c": par[0] if kind == "c" else "", "r": "0.5", "i": "1", "t": "ab"}[kind]
         for pad in ("\f", "\r", "\v", "\n", "\u00a0"):
             cands += [pad + x, x + pad, pad + x + pad]
     acc, rej, seen = [], [], set()

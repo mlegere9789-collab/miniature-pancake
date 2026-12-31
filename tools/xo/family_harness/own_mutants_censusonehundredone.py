@@ -199,11 +199,21 @@ def main():
         new_lines = list(lines38)
         new_lines[pn[0]] = lines38[pn[0]].replace("%.10g", lit)
         rounds.append((name, new_lines, {rid: (pn[0] + 1, lines38[pn[0]].strip(), new_lines[pn[0]].strip()) for rid in real_rows}))
+    # the control character test of the text kind: lower boundary 0x20 (0x1f refused, a blank kept), the delete character 0x7f, and the length limit comparison
+    text_rows = [rid for k, ids in key_rows.items() if re.search(r'^\s+MkText\("%s",' % re.escape(k), lines[idx[k]]) for rid in ids]
+    cn = [n for n, l in enumerate(lines38) if "< 0x20 || c == 0x7f" in l]
+    assert len(cn) == 1 and text_rows, (cn, text_rows)
+    for name, a, b in (("table text lower control bound lowered", "< 0x20 ||", "< 0x1f ||"), ("table text lower control bound raised", "< 0x20 ||", "<= 0x20 ||"),
+                       ("table text delete character moved", "c == 0x7f", "c == 0x7e"), ("table text delete character dropped", " || c == 0x7f", "")):
+        new_lines = list(lines38)
+        new_lines[cn[0]] = lines38[cn[0]].replace(a, b)
+        assert new_lines[cn[0]] != lines38[cn[0]]
+        rounds.append((name, new_lines, {rid: (cn[0] + 1, lines38[cn[0]].strip(), new_lines[cn[0]].strip()) for rid in text_rows}))
     per_row = {r["id"]: [] for r in rows}
     ovl = os.path.join(scratch, "ovl")
     for name, new, meta in rounds:
         shutil.rmtree(ovl, ignore_errors=True)
-        target = H38 if name.startswith("real text precision") else H
+        target = H38 if name.startswith(("real text precision", "table text")) else H
         dst = os.path.join(ovl, os.path.relpath(target, "dino8-kernel/include"))
         os.makedirs(os.path.dirname(dst))
         open(dst, "w").write("\n".join(new))
@@ -216,7 +226,7 @@ def main():
         failed = r.stderr + r.stdout
         for rid, (ln, orig, mut) in meta.items():
             dead = ("FAILED: " + rid) in failed
-            per_row[rid].append({"file": (H38 if name.startswith("real text precision") else H), "line": ln, "original": orig, "mutated": mut, "status": "killed" if dead else "survived", "round": name})
+            per_row[rid].append({"file": (H38 if name.startswith(("real text precision", "table text")) else H), "line": ln, "original": orig, "mutated": mut, "status": "killed" if dead else "survived", "round": name})
             if not dead:
                 print("SURVIVED %s %s: %s -> %s" % (name, rid, orig, mut))
         print("round %s: %d mutants, %d killed" % (name, len(meta), sum(1 for rid in meta if ("FAILED: " + rid) in failed)))
