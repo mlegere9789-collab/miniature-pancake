@@ -36,12 +36,6 @@
   "reason": "Real grammar exponent sign: at i == size the read t[size()] is the terminating NUL, not a sign, so nothing is skipped as before"
  },
  {
-  "file": "model_settings_table.h",
-  "line": 39,
-  "kind": "equivalent",
-  "reason": "TrimBlanks trailing-blank loop: with 'b >= a' the extra pass at a == b reads s[b - 1], one place before the start when the text is empty or all blanks (an out-of-range read, undefined behaviour); that mutant was compiled with -fsanitize=address and run under the family tests and aborts, so it is killed in the sanitizer run (parity/qc/w0_p2_census73_gate/survivors.json), not left as a survivor"
- },
- {
   "file": "ui_preferences_table.h",
   "line": 84,
   "kind": "equivalent",

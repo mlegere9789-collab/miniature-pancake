@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 53,
+"original": "MkSwitch(\"input.invert_zoom_drag\", false),",
+"mutated": "MkSwitch(\"input.invert_zoom_drag\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 53,
+"original": "MkSwitch(\"input.invert_zoom_drag\", false),",
+"mutated": "MkSwitch(\"input.invert_zoom_dragx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 34,
+"original": "MkSwitch(\"ui.translate_tooltips\", true),",
+"mutated": "MkSwitch(\"ui.translate_tooltips\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 34,
+"original": "MkSwitch(\"ui.translate_tooltips\", true),",
+"mutated": "MkSwitch(\"ui.translate_tooltipsx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 48,
+"original": "MkSwitch(\"input.reverse_wheel_zoom\", false),",
+"mutated": "MkSwitch(\"input.reverse_wheel_zoom\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 48,
+"original": "MkSwitch(\"input.reverse_wheel_zoom\", false),",
+"mutated": "MkSwitch(\"input.reverse_wheel_zoomx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]
