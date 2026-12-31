@@ -66,8 +66,7 @@ bool ValidKey(const std::string& key) {
   if (key.size() >= 2 && key.size() <= 3 && key[0] == 'F') {
     for (std::size_t i = 1; i < key.size(); ++i)
       if (key[i] < '0' || key[i] > '9') return false;
-    const int n = std::stoi(key.substr(1));
-    return key[1] != '0' && n >= 1 && n <= 12;
+    return key[1] != '0' && std::stoi(key.substr(1)) <= 12;
   }
   return false;
 }
@@ -179,18 +178,19 @@ Outcome Model::Redo() {
   return Done();
 }
 
-const Decl* Model::Lookup(const std::string& name, Kind kind, Outcome& fail, std::size_t& index) const {
+// Index of the declared property, or decl_names_.size() with `fail` filled in when the name or its type is wrong.
+std::size_t Model::Lookup(const std::string& name, Kind kind, Outcome& fail) const {
   const auto it = std::find(decl_names_.begin(), decl_names_.end(), name);
   if (it == decl_names_.end()) {
     fail = Fail("unknown property: " + name);
-    return nullptr;
+    return decl_names_.size();
   }
-  index = static_cast<std::size_t>(it - decl_names_.begin());
+  const std::size_t index = static_cast<std::size_t>(it - decl_names_.begin());
   if (decls_[index].kind != kind) {
     fail = Fail("property " + name + " is not " + KindWord(kind));
-    return nullptr;
+    return decl_names_.size();
   }
-  return &decls_[index];
+  return index;
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -209,8 +209,7 @@ Outcome Model::AddDecl(const std::string& name, const Decl& d, const Value& def)
 }
 
 Outcome Model::DeclareBool(const std::string& name, bool def) {
-  Decl d;
-  d.kind = Kind::Boolean;
+  Decl d;  // a default Decl is a boolean
   Value v;
   v.i = def ? 1 : 0;
   return AddDecl(name, d, v);
@@ -257,7 +256,6 @@ Outcome Model::DeclareEnum(const std::string& name, const std::vector<std::strin
   }
   Decl d;
   d.kind = Kind::Enum;
-  d.lo = 0;
   d.hi = static_cast<long long>(items.size()) - 1;
   d.items = items;
   Value v;
@@ -270,8 +268,8 @@ Outcome Model::DeclareEnum(const std::string& name, const std::vector<std::strin
 
 Outcome Model::WriteValue(const std::string& name, Kind kind, const Value& v, bool mark_set) {
   Outcome fail;
-  std::size_t at = 0;
-  if (!Lookup(name, kind, fail, at)) return fail;
+  const std::size_t at = Lookup(name, kind, fail);
+  if (at == decl_names_.size()) return fail;
   State next = state_;
   next.values[at] = v;
   if (mark_set) next.is_set[at] = true;
@@ -286,9 +284,9 @@ Outcome Model::SetBool(const std::string& name, bool v) {
 
 Outcome Model::SetInt(const std::string& name, long long v) {
   Outcome fail;
-  std::size_t at = 0;
-  const Decl* d = Lookup(name, Kind::Integer, fail, at);
-  if (!d) return fail;
+  const std::size_t at = Lookup(name, Kind::Integer, fail);
+  if (at == decl_names_.size()) return fail;
+  const Decl* d = &decls_[at];
   if (v < d->lo || v > d->hi) return Fail("value out of range for " + name);
   Value x;
   x.i = v;
@@ -297,9 +295,9 @@ Outcome Model::SetInt(const std::string& name, long long v) {
 
 Outcome Model::SetFloat(const std::string& name, double v) {
   Outcome fail;
-  std::size_t at = 0;
-  const Decl* d = Lookup(name, Kind::Float, fail, at);
-  if (!d) return fail;
+  const std::size_t at = Lookup(name, Kind::Float, fail);
+  if (at == decl_names_.size()) return fail;
+  const Decl* d = &decls_[at];
   if (!std::isfinite(v)) return Fail("value is not finite");
   if (v < d->flo || v > d->fhi) return Fail("value out of range for " + name);
   Value x;
@@ -309,9 +307,9 @@ Outcome Model::SetFloat(const std::string& name, double v) {
 
 Outcome Model::SetString(const std::string& name, const std::string& v) {
   Outcome fail;
-  std::size_t at = 0;
-  const Decl* d = Lookup(name, Kind::String, fail, at);
-  if (!d) return fail;
+  const std::size_t at = Lookup(name, Kind::String, fail);
+  if (at == decl_names_.size()) return fail;
+  const Decl* d = &decls_[at];
   if (v.size() > d->max_len) return Fail("text too long for " + name);
   Value x;
   x.s = v;
@@ -320,9 +318,9 @@ Outcome Model::SetString(const std::string& name, const std::string& v) {
 
 Outcome Model::SetEnum(const std::string& name, const std::string& item) {
   Outcome fail;
-  std::size_t at = 0;
-  const Decl* d = Lookup(name, Kind::Enum, fail, at);
-  if (!d) return fail;
+  const std::size_t at = Lookup(name, Kind::Enum, fail);
+  if (at == decl_names_.size()) return fail;
+  const Decl* d = &decls_[at];
   const auto it = std::find(d->items.begin(), d->items.end(), item);
   if (it == d->items.end()) return Fail("not a declared item of " + name + ": " + item);
   Value x;
@@ -332,8 +330,8 @@ Outcome Model::SetEnum(const std::string& name, const std::string& item) {
 
 Outcome Model::Toggle(const std::string& name) {
   Outcome fail;
-  std::size_t at = 0;
-  if (!Lookup(name, Kind::Boolean, fail, at)) return fail;
+  const std::size_t at = Lookup(name, Kind::Boolean, fail);
+  if (at == decl_names_.size()) return fail;
   Value x;
   x.i = state_.values[at].i != 0 ? 0 : 1;
   return WriteValue(name, Kind::Boolean, x, true);
@@ -341,9 +339,9 @@ Outcome Model::Toggle(const std::string& name) {
 
 Outcome Model::CycleInt(const std::string& name, bool forward, bool wrap) {
   Outcome fail;
-  std::size_t at = 0;
-  const Decl* d = Lookup(name, Kind::Integer, fail, at);
-  if (!d) return fail;
+  const std::size_t at = Lookup(name, Kind::Integer, fail);
+  if (at == decl_names_.size()) return fail;
+  const Decl* d = &decls_[at];
   Value x;
   x.i = state_.values[at].i + (forward ? 1 : -1);
   if (x.i > d->hi || x.i < d->lo) {
@@ -355,9 +353,9 @@ Outcome Model::CycleInt(const std::string& name, bool forward, bool wrap) {
 
 Outcome Model::CycleEnum(const std::string& name, bool forward, bool wrap) {
   Outcome fail;
-  std::size_t at = 0;
-  const Decl* d = Lookup(name, Kind::Enum, fail, at);
-  if (!d) return fail;
+  const std::size_t at = Lookup(name, Kind::Enum, fail);
+  if (at == decl_names_.size()) return fail;
+  const Decl* d = &decls_[at];
   Value x;
   x.i = state_.values[at].i + (forward ? 1 : -1);
   if (x.i > d->hi || x.i < d->lo) {
@@ -369,9 +367,9 @@ Outcome Model::CycleEnum(const std::string& name, bool forward, bool wrap) {
 
 Outcome Model::ScaleInt(const std::string& name, double factor) {
   Outcome fail;
-  std::size_t at = 0;
-  const Decl* d = Lookup(name, Kind::Integer, fail, at);
-  if (!d) return fail;
+  const std::size_t at = Lookup(name, Kind::Integer, fail);
+  if (at == decl_names_.size()) return fail;
+  const Decl* d = &decls_[at];
   if (!std::isfinite(factor)) return Fail("factor is not finite");
   double r = std::round(static_cast<double>(state_.values[at].i) * factor);
   r = std::min(std::max(r, static_cast<double>(d->lo)), static_cast<double>(d->hi));
@@ -382,9 +380,9 @@ Outcome Model::ScaleInt(const std::string& name, double factor) {
 
 Outcome Model::ScaleFloat(const std::string& name, double factor) {
   Outcome fail;
-  std::size_t at = 0;
-  const Decl* d = Lookup(name, Kind::Float, fail, at);
-  if (!d) return fail;
+  const std::size_t at = Lookup(name, Kind::Float, fail);
+  if (at == decl_names_.size()) return fail;
+  const Decl* d = &decls_[at];
   if (!std::isfinite(factor)) return Fail("factor is not finite");
   Value x;
   x.d = std::min(std::max(state_.values[at].d * factor, d->flo), d->fhi);
@@ -458,7 +456,7 @@ Outcome Model::DefineFactoryItem(const std::string& map, const std::string& op, 
   if (!check.ok) return check;
   KeyItem it;
   it.id = state_.next_id++;
-  it.op = it.fop = op;
+  it.op = op;
   it.key = it.fkey = key;
   it.mods = it.fmods = canon;
   it.factory = true;
@@ -514,7 +512,6 @@ Outcome Model::KeyitemRestore(const std::string& map, int id) {
   KeyItem* it = FindItem(*FindMap(next, map), id);
   if (!it) return Fail("no such item: " + std::to_string(id));
   if (!it->factory) return Fail("not a factory item: " + std::to_string(id));
-  it->op = it->fop;
   it->key = it->fkey;
   it->mods = it->fmods;
   it->removed = false;
@@ -527,7 +524,6 @@ Outcome Model::KeymapRestore(const std::string& map) {
   KeyMap& m = *FindMap(next, map);
   m.items.erase(std::remove_if(m.items.begin(), m.items.end(), [](const KeyItem& k) { return !k.factory; }), m.items.end());
   for (KeyItem& it : m.items) {
-    it.op = it.fop;
     it.key = it.fkey;
     it.mods = it.fmods;
     it.removed = false;

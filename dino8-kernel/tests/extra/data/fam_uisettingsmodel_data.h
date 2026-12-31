@@ -30,6 +30,10 @@ static const std::vector<Case> k0136_SetBool = {
      "err invalid declaration: bad-name\nerr invalid declaration: "},
     {"undo and redo", 4, "decl_bool wm.flag 0\ndecl_bool ui.on 1\ndecl_bool wmx.val 0\ndecl_int wm.count 0 10 5\ndecl_int wm.neg -3 3 0\ndecl_int ui.level 1 3 2\ndecl_float wm.ratio -1.5 4 1\ndecl_float wm.small 0 1 0.25\ndecl_string wm.label 5 abc\ndecl_enum wm.mode 1 red,green,blue\ndecl_enum wm.solo 0 only\nset_bool wm.flag 1\ndepth\nget wm.flag\nisset wm.flag\nundo\ndepth\nget wm.flag\nisset wm.flag\nredo\ndepth\nget wm.flag\nisset wm.flag\nundo\nundo\ndepth",
      "ok\nok 1/0\nok true\nok true\nok\nok 0/1\nok false\nok false\nok\nok 1/0\nok true\nok true\nok\nerr nothing to undo\nok 0/1"},
+    {"a new command after an undo empties the redo list", 4, "decl_bool wm.flag 0\ndecl_bool ui.on 1\ndecl_bool wmx.val 0\ndecl_int wm.count 0 10 5\ndecl_int wm.neg -3 3 0\ndecl_int ui.level 1 3 2\ndecl_float wm.ratio -1.5 4 1\ndecl_float wm.small 0 1 0.25\ndecl_string wm.label 5 abc\ndecl_enum wm.mode 1 red,green,blue\ndecl_enum wm.solo 0 only\nset_bool wm.flag 1\nundo\ndepth\nset_bool wm.flag 0\ndepth\nredo\nget wm.flag",
+     "ok\nok\nok 0/1\nok\nok 1/0\nerr nothing to redo\nok false"},
+    {"a declaration empties both lists", 4, "decl_bool wm.flag 0\ndecl_bool ui.on 1\ndecl_bool wmx.val 0\ndecl_int wm.count 0 10 5\ndecl_int wm.neg -3 3 0\ndecl_int ui.level 1 3 2\ndecl_float wm.ratio -1.5 4 1\ndecl_float wm.small 0 1 0.25\ndecl_string wm.label 5 abc\ndecl_enum wm.mode 1 red,green,blue\ndecl_enum wm.solo 0 only\nset_bool wm.flag 1\ndepth\ndecl_bool late.one 0\ndepth\nset_bool wm.flag 0\nundo\ndepth\ndecl_bool late.two 0\ndepth\nredo",
+     "ok\nok 1/0\nok 0/0\nok\nok\nok 0/1\nok 0/0\nerr nothing to redo"},
 };
 
 static const std::vector<Case> k0140_SetInt = {
@@ -379,8 +383,8 @@ static const std::vector<Case> k0157_KeyitemAdd = {
      "ok 1\nok 2\nok 3\nok 4\nok 5\nok 6\nok 7\nok 8\nok 9"},
     {"modifiers are put in canonical order", 1, "keymap global\nkeymap view\nfactory global file.save S c\nfactory global file.open O c\nfactory global edit.undo Z c\nfactory global edit.redo Z cs\nfactory view view.all A -\nfactory view view.zoom SPACE s\nkey_add global a.b A sc\nkey_add global a.c A asc\nkey_add global a.d A as\nkey_add global a.e A ca\nlist global",
      "ok 1\nok 2\nok 3\nok 4\nok 5\nok 6\nok 7\nok 8\nok 9\nok 10\nok 1:file.save:S:c:f 2:file.open:O:c:f 3:edit.undo:Z:c:f 4:edit.redo:Z:cs:f 7:a.b:A:cs:u 8:a.c:A:csa:u 9:a.d:A:sa:u 10:a.e:A:ca:u"},
-    {"every kind of key", 2, "keymap global\nkeymap view\nfactory global file.save S c\nfactory global file.open O c\nfactory global edit.undo Z c\nfactory global edit.redo Z cs\nfactory view view.all A -\nfactory view view.zoom SPACE s\nkey_add global k.a F1 -\nkey_add global k.b F12 -\nkey_add global k.c 0 -\nkey_add global k.d 9 -\nkey_add global k.e Z -\nkey_add global k.f SPACE -\nkey_add global k.g TAB -\nkey_add global k.h RET -\nkey_add global k.i ESC -\nlist view\nlist global",
-     "ok 1\nok 2\nok 3\nok 4\nok 5\nok 6\nok 7\nok 8\nok 9\nok 10\nok 11\nok 12\nok 13\nok 14\nok 15\nok 5:view.all:A:-:f 6:view.zoom:SPACE:s:f\nok 1:file.save:S:c:f 2:file.open:O:c:f 3:edit.undo:Z:c:f 4:edit.redo:Z:cs:f 7:k.a:F1:-:u 8:k.b:F12:-:u 9:k.c:0:-:u 10:k.d:9:-:u 11:k.e:Z:-:u 12:k.f:SPACE:-:u 13:k.g:TAB:-:u 14:k.h:RET:-:u 15:k.i:ESC:-:u"},
+    {"every kind of key", 2, "keymap global\nkeymap view\nfactory global file.save S c\nfactory global file.open O c\nfactory global edit.undo Z c\nfactory global edit.redo Z cs\nfactory view view.all A -\nfactory view view.zoom SPACE s\nkey_add global k.a F1 -\nkey_add global k.b F12 -\nkey_add global k.c 0 -\nkey_add global k.d 9 -\nkey_add global k.e Z -\nkey_add global k.f SPACE -\nkey_add global k.j F9 -\nkey_add global k.k F10 -\nkey_add global k.l F11 -\nkey_add global k.g TAB -\nkey_add global k.h RET -\nkey_add global k.i ESC -\nlist view\nlist global",
+     "ok 1\nok 2\nok 3\nok 4\nok 5\nok 6\nok 7\nok 8\nok 9\nok 10\nok 11\nok 12\nok 13\nok 14\nok 15\nok 16\nok 17\nok 18\nok 5:view.all:A:-:f 6:view.zoom:SPACE:s:f\nok 1:file.save:S:c:f 2:file.open:O:c:f 3:edit.undo:Z:c:f 4:edit.redo:Z:cs:f 7:k.a:F1:-:u 8:k.b:F12:-:u 9:k.c:0:-:u 10:k.d:9:-:u 11:k.e:Z:-:u 12:k.f:SPACE:-:u 13:k.j:F9:-:u 14:k.k:F10:-:u 15:k.l:F11:-:u 16:k.g:TAB:-:u 17:k.h:RET:-:u 18:k.i:ESC:-:u"},
     {"operator name characters", 2, "keymap global\nkeymap view\nfactory global file.save S c\nfactory global file.open O c\nfactory global edit.undo Z c\nfactory global edit.redo Z cs\nfactory view view.all A -\nfactory view view.zoom SPACE s\nkey_add global A_b.9 A -\nlist global",
      "ok 1\nok 2\nok 3\nok 4\nok 5\nok 6\nok 7\nok 1:file.save:S:c:f 2:file.open:O:c:f 3:edit.undo:Z:c:f 4:edit.redo:Z:cs:f 7:A_b.9:A:-:u"},
     {"function key past the last", 3, "keymap global\nkeymap view\nfactory global file.save S c\nfactory global file.open O c\nfactory global edit.undo Z c\nfactory global edit.redo Z cs\nfactory view view.all A -\nfactory view view.zoom SPACE s\nkey_add global a.b F13 -\nkey_add global a.b F0 -\nkey_add global a.b F01 -\nkey_add global a.b F99 -\ndepth",
@@ -391,12 +395,14 @@ static const std::vector<Case> k0157_KeyitemAdd = {
      "ok 1\nok 2\nok 3\nok 4\nok 5\nok 6\nerr invalid modifiers: cc\nerr invalid modifiers: x\nerr invalid modifiers: c-\nerr invalid modifiers: \nerr invalid modifiers: ccs\nok 0/0"},
     {"bad operator name", 3, "keymap global\nkeymap view\nfactory global file.save S c\nfactory global file.open O c\nfactory global edit.undo Z c\nfactory global edit.redo Z cs\nfactory view view.all A -\nfactory view view.zoom SPACE s\nkey_add global a-b A -\nkey_add global ~ A -\nkey_add global a\\_b A -\ndepth",
      "ok 1\nok 2\nok 3\nok 4\nok 5\nok 6\nerr invalid operator name: a-b\nerr invalid operator name: \nerr invalid operator name: a b\nok 0/0"},
-    {"unknown keymap", 3, "keymap global\nkeymap view\nfactory global file.save S c\nfactory global file.open O c\nfactory global edit.undo Z c\nfactory global edit.redo Z cs\nfactory view view.all A -\nfactory view view.zoom SPACE s\nkey_add nomap a.b A -\ndepth",
-     "ok 1\nok 2\nok 3\nok 4\nok 5\nok 6\nerr unknown keymap: nomap\nok 0/0"},
+    {"unknown keymap", 3, "keymap global\nkeymap view\nfactory global file.save S c\nfactory global file.open O c\nfactory global edit.undo Z c\nfactory global edit.redo Z cs\nfactory view view.all A -\nfactory view view.zoom SPACE s\nkey_add nomap a.b A -\nlist nomap\ndepth",
+     "ok 1\nok 2\nok 3\nok 4\nok 5\nok 6\nerr unknown keymap: nomap\nerr unknown keymap: nomap\nok 0/0"},
     {"factory definitions are checked too", 3, "keymap global\nkeymap view\nfactory global file.save S c\nfactory global file.open O c\nfactory global edit.undo Z c\nfactory global edit.redo Z cs\nfactory view view.all A -\nfactory view view.zoom SPACE s\nfactory global bad-op A -\nfactory global a.b ~ -\nfactory global a.b A zz\nfactory nomap a.b A -\nkeymap global\nkeymap bad-map\nkeymap ~\nlist global",
      "ok 1\nok 2\nok 3\nok 4\nok 5\nok 6\nerr invalid operator name: bad-op\nerr invalid key: \nerr invalid modifiers: zz\nerr unknown keymap: nomap\nerr already defined: global\nerr invalid keymap name: bad-map\nerr invalid keymap name: \nok 1:file.save:S:c:f 2:file.open:O:c:f 3:edit.undo:Z:c:f 4:edit.redo:Z:cs:f"},
     {"undo and redo", 4, "keymap global\nkeymap view\nfactory global file.save S c\nfactory global file.open O c\nfactory global edit.undo Z c\nfactory global edit.redo Z cs\nfactory view view.all A -\nfactory view view.zoom SPACE s\nkey_add global a.b A c\ndepth\nlist global\nundo\ndepth\nlist global\nredo\ndepth\nlist global\nundo\nundo\ndepth",
      "ok 1\nok 2\nok 3\nok 4\nok 5\nok 6\nok 7\nok 1/0\nok 1:file.save:S:c:f 2:file.open:O:c:f 3:edit.undo:Z:c:f 4:edit.redo:Z:cs:f 7:a.b:A:c:u\nok\nok 0/1\nok 1:file.save:S:c:f 2:file.open:O:c:f 3:edit.undo:Z:c:f 4:edit.redo:Z:cs:f\nok\nok 1/0\nok 1:file.save:S:c:f 2:file.open:O:c:f 3:edit.undo:Z:c:f 4:edit.redo:Z:cs:f 7:a.b:A:c:u\nok\nerr nothing to undo\nok 0/1"},
+    {"keymap and factory definitions empty both lists", 4, "keymap global\nkeymap view\nfactory global file.save S c\nfactory global file.open O c\nfactory global edit.undo Z c\nfactory global edit.redo Z cs\nfactory view view.all A -\nfactory view view.zoom SPACE s\nkey_add global a.b A c\ndepth\nkeymap extra\ndepth\nkey_add global a.b B c\nundo\ndepth\nkeymap more\ndepth\nkey_add global a.b C c\ndepth\nfactory global x.y B -\ndepth\nkey_add global a.b D c\nundo\ndepth\nfactory global x.y C -\ndepth\nlist global",
+     "ok 1\nok 2\nok 3\nok 4\nok 5\nok 6\nok 7\nok 1/0\nok 0/0\nok 8\nok\nok 0/1\nok 0/0\nok 8\nok 1/0\nok 9\nok 0/0\nok 10\nok\nok 0/1\nok 10\nok 0/0\nok 1:file.save:S:c:f 2:file.open:O:c:f 3:edit.undo:Z:c:f 4:edit.redo:Z:cs:f 7:a.b:A:c:u 8:a.b:C:c:u 9:x.y:B:-:f 10:x.y:C:-:f"},
 };
 
 static const std::vector<Case> k0158_KeyitemRemove = {
@@ -574,6 +580,8 @@ static const std::vector<Case> k0232_WorkspaceDuplicate = {
      "err duplicate workspace: Layout\nerr empty workspace name\nerr name too long\nok Layout* Modeling Sculpting UV Shading"},
     {"undo and redo", 4, "workspace Layout\nworkspace Modeling\nworkspace Sculpting\nworkspace UV\nworkspace Shading\nws_dup Layout\ndepth\nws_list\nundo\ndepth\nws_list\nredo\ndepth\nws_list\nundo\nundo\ndepth",
      "ok Layout.001\nok 1/0\nok Layout* Layout.001 Modeling Sculpting UV Shading\nok\nok 0/1\nok Layout* Modeling Sculpting UV Shading\nok\nok 1/0\nok Layout* Layout.001 Modeling Sculpting UV Shading\nok\nerr nothing to undo\nok 0/1"},
+    {"a workspace definition empties both lists", 4, "workspace Layout\nworkspace Modeling\nworkspace Sculpting\nworkspace UV\nworkspace Shading\nws_dup Layout\ndepth\nworkspace Extra\ndepth\nws_dup Layout\nundo\ndepth\nworkspace More\ndepth\nws_list",
+     "ok Layout.001\nok 1/0\nok 0/0\nok Layout.002\nok\nok 0/1\nok 0/0\nok Layout* Layout.001 Modeling Sculpting UV Shading Extra More"},
 };
 
 static const std::vector<Case> k0231_WorkspaceDelete = {
@@ -758,6 +766,8 @@ static const std::vector<Case> k0165_ContextChange = {
      "err duplicate context: a\nerr invalid context name: b-c\nerr invalid context name: \nok ctx=tool pinned=0 filter="},
     {"undo and redo", 4, "contexts tool,render,output,scene,world\nctx_change world\ndepth\neditor\nundo\ndepth\neditor\nredo\ndepth\neditor\nundo\nundo\ndepth",
      "ok\nok 1/0\nok ctx=world pinned=0 filter=\nok\nok 0/1\nok ctx=tool pinned=0 filter=\nok\nok 1/0\nok ctx=world pinned=0 filter=\nok\nerr nothing to undo\nok 0/1"},
+    {"a context definition empties both lists", 4, "contexts tool,render,output,scene,world\nctx_change world\ndepth\ncontexts a,b\ndepth\ntoggle_pin\nundo\ndepth\ncontexts c,d\ndepth\neditor",
+     "ok\nok 1/0\nok 0/0\nok\nok\nok 0/1\nok 0/0\nok ctx=c pinned=0 filter="},
 };
 
 static const std::vector<Case> k0062_StartFilter = {

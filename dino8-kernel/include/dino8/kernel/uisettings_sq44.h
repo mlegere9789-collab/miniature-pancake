@@ -37,7 +37,7 @@ struct KeyItem {
   int id = 0;
   std::string op, key, mods;  // mods in canonical order c, s, a or "-"
   bool factory = false, removed = false;
-  std::string fop, fkey, fmods;  // the factory definition of a factory item
+  std::string fkey, fmods;  // the factory key and modifiers of a factory item
 };
 
 struct KeyMap {
@@ -135,7 +135,7 @@ class Model {
  private:
   Outcome Commit(const State& next, const std::string& detail = std::string());
   void ClearHistory();
-  const Decl* Lookup(const std::string& name, Kind kind, Outcome& fail, std::size_t& index) const;
+  std::size_t Lookup(const std::string& name, Kind kind, Outcome& fail) const;
   Outcome AddDecl(const std::string& name, const Decl& d, const Value& def);
   Outcome WriteValue(const std::string& name, Kind kind, const Value& v, bool mark_set);
 

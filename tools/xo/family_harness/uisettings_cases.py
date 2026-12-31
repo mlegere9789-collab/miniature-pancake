@@ -42,6 +42,8 @@ def prop_rows():
         C(3, "duplicate declaration", "decl_bool wm.flag 1", "get wm.flag"),
         C(3, "bad declaration name", "decl_bool bad-name 1", "decl_bool ~ 1"),
         C(4, "undo and redo", *U(["set_bool wm.flag 1"], "get wm.flag", "isset wm.flag")),
+        C(4, "a new command after an undo empties the redo list", "set_bool wm.flag 1", "undo", "depth", "set_bool wm.flag 0", "depth", "redo", "get wm.flag"),
+        C(4, "a declaration empties both lists", "set_bool wm.flag 1", "depth", "decl_bool late.one 0", "depth", "set_bool wm.flag 0", "undo", "depth", "decl_bool late.two 0", "depth", "redo"),
     ])
     # ---- set integer
     R["set_int"] = ("props", [
@@ -241,15 +243,17 @@ def key_rows():
         C(1, "second map independent", "key_add view v.x F5 c", "list view", "list global"),
         C(1, "ids continue after the factory items", "key_add global a.b A -", "key_add view c.d B s", "key_add global e.f C a"),
         C(1, "modifiers are put in canonical order", "key_add global a.b A sc", "key_add global a.c A asc", "key_add global a.d A as", "key_add global a.e A ca", "list global"),
-        C(2, "every kind of key", "key_add global k.a F1 -", "key_add global k.b F12 -", "key_add global k.c 0 -", "key_add global k.d 9 -", "key_add global k.e Z -", "key_add global k.f SPACE -", "key_add global k.g TAB -", "key_add global k.h RET -", "key_add global k.i ESC -", "list view", "list global"),
+        C(2, "every kind of key", "key_add global k.a F1 -", "key_add global k.b F12 -", "key_add global k.c 0 -", "key_add global k.d 9 -", "key_add global k.e Z -", "key_add global k.f SPACE -", "key_add global k.j F9 -", "key_add global k.k F10 -", "key_add global k.l F11 -", "key_add global k.g TAB -", "key_add global k.h RET -", "key_add global k.i ESC -", "list view", "list global"),
         C(2, "operator name characters", "key_add global A_b.9 A -", "list global"),
         C(3, "function key past the last", "key_add global a.b F13 -", "key_add global a.b F0 -", "key_add global a.b F01 -", "key_add global a.b F99 -", "depth"),
         C(3, "bad key text", "key_add global a.b a -", "key_add global a.b AB -", "key_add global a.b ~ -", "key_add global a.b F -", "key_add global a.b @ -", "depth"),
         C(3, "bad modifiers", "key_add global a.b A cc", "key_add global a.b A x", "key_add global a.b A c-", "key_add global a.b A ~", "key_add global a.b A ccs", "depth"),
         C(3, "bad operator name", "key_add global a-b A -", "key_add global ~ A -", "key_add global a\\_b A -", "depth"),
-        C(3, "unknown keymap", "key_add nomap a.b A -", "depth"),
+        C(3, "unknown keymap", "key_add nomap a.b A -", "list nomap", "depth"),
         C(3, "factory definitions are checked too", "factory global bad-op A -", "factory global a.b ~ -", "factory global a.b A zz", "factory nomap a.b A -", "keymap global", "keymap bad-map", "keymap ~", "list global"),
         C(4, "undo and redo", *U(["key_add global a.b A c"], "list global")),
+        C(4, "keymap and factory definitions empty both lists", "key_add global a.b A c", "depth", "keymap extra", "depth", "key_add global a.b B c", "undo", "depth", "keymap more", "depth",
+          "key_add global a.b C c", "depth", "factory global x.y B -", "depth", "key_add global a.b D c", "undo", "depth", "factory global x.y C -", "depth", "list global"),
     ])
     R["key_remove"] = ("keys", [
         C(1, "remove a user item", "key_add global a.b A -", "key_remove global 7", "list global"),
@@ -347,6 +351,7 @@ def ws_rows():
         C(3, "unknown tab", "ws_dup Nothing", "depth"),
         C(3, "setup refusals", "workspace Layout", "workspace ~", "workspace " + "q" * 64, "ws_list"),
         C(4, "undo and redo", *U(["ws_dup Layout"], "ws_list")),
+        C(4, "a workspace definition empties both lists", "ws_dup Layout", "depth", "workspace Extra", "depth", "ws_dup Layout", "undo", "depth", "workspace More", "depth", "ws_list"),
     ])
     R["ws_delete"] = ("work", [
         C(1, "an inactive tab", "ws_delete UV", "ws_list"),
@@ -449,6 +454,7 @@ def edit_rows():
         C(3, "unknown context is reported before the pin", "toggle_pin", "ctx_change nothing", "depth"),
         C(3, "definition refusals", "contexts a,a", "contexts a,b-c", "contexts a,,b", "editor"),
         C(4, "undo and redo", *U(["ctx_change world"], "editor")),
+        C(4, "a context definition empties both lists", "ctx_change world", "depth", "contexts a,b", "depth", "toggle_pin", "undo", "depth", "contexts c,d", "depth", "editor"),
     ])
     R["filter_start"] = ("edit", [
         C(1, "plain filter", "filter_start abc", "editor"),
