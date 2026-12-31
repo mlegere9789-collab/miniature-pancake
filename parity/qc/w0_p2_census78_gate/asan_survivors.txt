@@ -1,3 +1,3 @@
 AddressSanitizer runs of the out-of-bounds survivors of the census78 settings gate (g++ -std=c++17 -fsanitize=address, the family tests compiled with the single mutated copy of the header; the mutated header differs from the committed one in the single line named).
-line 199  (Settings): < -> <= -> ==5686==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000001 (pc 0x7fea72f9b8dc bp 0x7fff9af2b5f0 sp 0x7fff9af2ad78 T0) -> aborts, counted as killed
-line 283  (VisibleKeys): < -> <= -> ==5713==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000001 (pc 0x7effbf39b8dc bp 0x7ffc486b6400 sp 0x7ffc486b5b88 T0) -> aborts, counted as killed
+line 199  (Settings): < -> <= -> ==16288==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000001 (pc 0x7fadb939b8dc bp 0x7ffe23c7f390 sp 0x7ffe23c7eb18 T0) -> aborts, counted as killed
+line 283  (VisibleKeys): < -> <= -> ==16307==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000001 (pc 0x7f325639b8dc bp 0x7ffc7e6012a0 sp 0x7ffc7e600a28 T0) -> aborts, counted as killed
