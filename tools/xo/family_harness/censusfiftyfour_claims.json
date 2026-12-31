@@ -1,6 +1,6 @@
 {
  "file": "dino8-kernel/include/dino8/kernel/document_commands.h; dino8-kernel/include/dino8/kernel/transform_stack.h",
- "note": "Claimed code: both new headers in full, every mutant the tool generates (--max-per-line 100, --max 6000, above the candidate counts, nothing sampled out): document_commands.h lines 1-705 (the document model: names, whole-number and id parsing, the command dispatcher, every command, undo and redo, the text dump) for the 45 document rows, and transform_stack.h lines 1-141 (matrix composition, number parsing, the script commands, the step stack and the point image) for the 14 script rows. Gate runs at the branch tip, seeds 5431 (transform_stack.h) and 5432 (document_commands.h); 94 and 13 mutants did not compile and are not counted.",
+ "note": "Claimed code: both new headers in full, every mutant the tool generates (--max-per-line 100, --max 6000, above the candidate counts, nothing sampled out): document_commands.h lines 1-705 (the document model: names, whole-number and id parsing, the command dispatcher, every command, undo and redo, the text dump) for the 45 document rows, and transform_stack.h lines 1-141 (matrix composition, number parsing, the script commands, the step stack and the point image) for the 14 script rows. Gate runs at the branch tip, seeds 5442 (transform_stack.h) and 5441 (document_commands.h); 94 and 13 mutants did not compile and are not counted.",
  "tests_run": "all 59 tests of the family",
  "groups": [
   {
