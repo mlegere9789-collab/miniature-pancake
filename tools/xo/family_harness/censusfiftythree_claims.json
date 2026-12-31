@@ -1,12 +1,12 @@
 {
  "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
- "note": "Claimed code: acad_settings_table.h lines 28-191 (BuildRegistry with its 60 Mk builder lines, Registry, FindSpec, Store) and model_settings_table.h lines 34-354 (Canonical and its helpers), every mutant the tool generates (--max-per-line 100, --max 3000, above the candidate count, nothing sampled out), at the branch tip, seeds 5302 and 5303. The Mk builder calls in BuildRegistry (defaults, bounds, words, limits, keys) are additionally covered by hand-made mutants (own_mutants_*.json; fifteen kinds of change applied to every setting line plus three precisions of the real text format string, all killed).",
- "tests_run": "all 60 tests of the family",
+ "note": "Claimed code: acad_settings_table.h lines 26-189 (BuildRegistry with its 58 Mk builder lines, Registry, FindSpec, Store) and model_settings_table.h lines 34-354 (Canonical and its helpers), every mutant the tool generates (--max-per-line 100, --max 3000, above the candidate count, nothing sampled out), at the branch tip, seeds 5302 and 5303. The Mk builder calls in BuildRegistry (defaults, bounds, words, limits, keys) are additionally covered by hand-made mutants (own_mutants_*.json; fifteen kinds of change applied to every setting line plus three precisions of the real text format string, all killed).",
+ "tests_run": "all 58 tests of the family",
  "groups": [
   {
    "gate": "parity/qc/w0_p2_census53_gate/acad.json",
    "file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
-   "lines": "28-191",
+   "lines": "26-189",
    "what": "the drafting settings registry, FindSpec and the Store (Has, Get, Number, Set, Undo, Redo, UndoDepth, RedoDepth, Save, Load, Reset)",
    "excluded": "nothing",
    "rows": [

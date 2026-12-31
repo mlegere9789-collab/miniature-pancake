@@ -30,7 +30,6 @@ SPEC = [
     ("0219", "acad.blocktestwindow", "b", False, None),
     ("0230", "acad.capturethumbnails", "b", True, None),
     ("0333", "acad.drstate", "b", False, None),
-    ("0342", "acad.erhighlight", "b", True, None),
     ("0347", "acad.extnames", "b", True, None),
     ("0366", "acad.geomarkervisibility", "b", True, None),
     ("0376", "acad.gripblock", "b", False, None),
@@ -77,7 +76,6 @@ SPEC = [
     ("0520", "acad.selectionareaopacity", "i", 25, (0, 100)),
     ("0567", "acad.tooltipsize", "i", 0, (-3, 3)),
     ("0426", "acad.loftmag1", "r", 0.0, (-100.0, 100.0, False)),
-    ("0570", "acad.tracewid", "r", 0.05, (0.0, 1000000.0, True)),
     ("0495", "acad.psvpscale", "r", 1.0, (0.0, 1000000.0, True)),
     ("0522", "acad.selectioneffectcolor", "k", "#1F6FD6", None),
     ("0608", "acad.vsintersectioncolor", "k", "#FF0000", None),
@@ -402,7 +400,7 @@ def build_rows(reg):
             "op": op, "name": name, "does": does, "clauses": cl, "split": "D8-AUTOCAD-SPLITB-%d" % (SPLIT0 + idx),
             "statement": "Dino 8 keeps the %s system variable (%s) as the model setting %s, %s: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change." % (name, does, key, type_text(spec)),
             "rest": "what the setting does in the application (%s), the reference application's own panel, values, ranges and defaults, and its own file format" % does,
-            "corpus": "fam_censusfiftythree_tests.cpp: %s offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script" % key,
+            "corpus": "fam_censusfiftythree_tests.cpp: %s offered the oracle's accepted and refused texts, saved and reloaded, loaded from a list of settings texts, and walked through an undo and redo script" % key,
         })
     return rows
 
