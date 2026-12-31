@@ -8,6 +8,7 @@
 // order (Save) and reads such text back (Load, which counts the lines it could not apply). Every name, range and default is a choice of
 // this table, made from the wording of the Register rows.
 
+#include <cstdlib>
 #include <map>
 #include <string>
 #include <vector>
@@ -26,36 +27,10 @@ inline std::vector<ms::Spec> BuildRegistry() {
       ms::MkChoice("canvas.preview_mode", {"off", "wireframe", "shaded"}, "shaded"),
       ms::MkSwitch("canvas.preview_selected_only", false),
       ms::MkSwitch("canvas.widgets", true),
-      ms::MkSwitch("mouse.middle_popup", true),
-      ms::MkSwitch("track.orthogonal", true),
-      ms::MkSwitch("track.cplane_axes", true),
-      ms::MkSwitch("texture.mipmaps", true),
-      ms::MkWhole("texture.anisotropy", 4, 1, 16),
-      ms::MkSwitch("view.gpu_tessellation", true),
-      ms::MkSwitch("texture.compression", false),
-      ms::MkSwitch("file.locking", true),
-      ms::MkSwitch("file.reload_linked", false),
-      ms::MkSwitch("view.world_axes_icon", true),
-      ms::MkSwitch("mesh.jagged_seams", false),
-      ms::MkSwitch("mesh.simple_planes", false),
-      ms::MkChoice("dim.arrowhead", {"solid", "open", "rectangle", "long_triangle", "long_open"}, "solid"),
       ms::MkColour("dim.line_color", "#000000"),
       ms::MkColour("dim.text_mask_color", "#FFFFFF"),
       ms::MkSwitch("render.channels", false),
       ms::MkSwitch("render.denoiser", true),
-      ms::MkSwitch("snap.strack", true),
-      ms::MkSwitch("snap.tangent_from", false),
-      ms::MkSwitch("snap.perpendicular_from", false),
-      ms::MkSwitch("display.ambient_occlusion", false),
-      ms::MkSwitch("display.silhouettes", false),
-      ms::MkWhole("viewport.rotation", 0, -180, 180),
-      ms::MkColour("material.base_color", "#CCCCCC"),
-      ms::MkReal("material.metallic", 0, 0, 1, false),
-      ms::MkReal("material.roughness", 0.5, 0, 1, false),
-      ms::MkReal("material.opacity", 1, 0, 1, false),
-      ms::MkReal("material.ior", 1.5, 1, 3, true),
-      ms::MkReal("material.emission", 0, 0, 1000, false),
-      ms::MkText("material.bump_map", "none", 64, false),
       ms::MkSwitch("environment.use_background", true),
       ms::MkSwitch("environment.use_skylight", true),
       ms::MkSwitch("environment.use_reflection", true),

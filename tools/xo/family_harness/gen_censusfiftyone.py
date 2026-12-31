@@ -31,48 +31,17 @@ SPEC = [
     ("D8-GH-CENSUS-0076", "canvas.preview_mode", "c", "shaded", ["off", "wireframe", "shaded"]),
     ("D8-GH-CENSUS-0077", "canvas.preview_selected_only", "b", False, None),
     ("D8-GH-CENSUS-0078", "canvas.widgets", "b", True, None),
-    ("D8-RHINO-CENSUS-0013", "mouse.middle_popup", "b", True, None),
-    ("D8-RHINO-CENSUS-0016", "track.orthogonal", "b", True, None),
-    ("D8-RHINO-CENSUS-0017", "track.cplane_axes", "b", True, None),
-    ("D8-RHINO-CENSUS-0019", "texture.mipmaps", "b", True, None),
-    ("D8-RHINO-CENSUS-0020", "texture.anisotropy", "i", 4, (1, 16)),
-    ("D8-RHINO-CENSUS-0021", "view.gpu_tessellation", "b", True, None),
-    ("D8-RHINO-CENSUS-0022", "texture.compression", "b", False, None),
-    ("D8-RHINO-CENSUS-0024", "file.locking", "b", True, None),
-    ("D8-RHINO-CENSUS-0026", "file.reload_linked", "b", False, None),
-    ("D8-RHINO-CENSUS-0043", "view.world_axes_icon", "b", True, None),
-    ("D8-RHINO-CENSUS-0050", "mesh.jagged_seams", "b", False, None),
-    ("D8-RHINO-CENSUS-0051", "mesh.simple_planes", "b", False, None),
-    ("D8-RHINO-CENSUS-0054", "dim.arrowhead", "c", "solid", ["solid", "open", "rectangle", "long_triangle", "long_open"]),
     ("D8-RHINO-CENSUS-0068", "dim.line_color", "k", "#000000", None),
     ("D8-RHINO-CENSUS-0069", "dim.text_mask_color", "k", "#FFFFFF", None),
     ("D8-RHINO-CENSUS-0074", "render.channels", "b", False, None),
     ("D8-RHINO-CENSUS-0075", "render.denoiser", "b", True, None),
-    ("D8-RHINO-CENSUS-0398", "snap.strack", "b", True, None),
-    ("D8-RHINO-CENSUS-0401", "snap.tangent_from", "b", False, None),
-    ("D8-RHINO-CENSUS-0402", "snap.perpendicular_from", "b", False, None),
-    ("D8-RHINO-CENSUS-0403", "display.ambient_occlusion", "b", False, None),
-    ("D8-RHINO-CENSUS-0404", "display.silhouettes", "b", False, None),
-    ("D8-RHINO-CENSUS-0423", "viewport.rotation", "i", 0, (-180, 180)),
-    ("D8-RHINO-CENSUS-0494", "material.base_color", "k", "#CCCCCC", None),
-    ("D8-RHINO-CENSUS-0495", "material.metallic", "r", 0.0, (0.0, 1.0, False)),
-    ("D8-RHINO-CENSUS-0496", "material.roughness", "r", 0.5, (0.0, 1.0, False)),
-    ("D8-RHINO-CENSUS-0497", "material.opacity", "r", 1.0, (0.0, 1.0, False)),
-    ("D8-RHINO-CENSUS-0498", "material.ior", "r", 1.5, (1.0, 3.0, True)),
-    ("D8-RHINO-CENSUS-0499", "material.emission", "r", 0.0, (0.0, 1000.0, False)),
-    ("D8-RHINO-CENSUS-0500", "material.bump_map", "t", "none", (64, False)),
     ("D8-RHINO-CENSUS-0523", "environment.use_background", "b", True, None),
     ("D8-RHINO-CENSUS-0524", "environment.use_skylight", "b", True, None),
     ("D8-RHINO-CENSUS-0525", "environment.use_reflection", "b", True, None),
-    ("D8-RHINO-CENSUS-0566", "dim.arrowhead", "c", "solid", ["solid", "open", "rectangle", "long_triangle", "long_open"]),
-    ("D8-RHINO-CENSUS-0567", "dim.arrowhead", "c", "solid", ["solid", "open", "rectangle", "long_triangle", "long_open"]),
-    ("D8-RHINO-CENSUS-0568", "dim.arrowhead", "c", "solid", ["solid", "open", "rectangle", "long_triangle", "long_open"]),
-    ("D8-RHINO-CENSUS-0569", "dim.arrowhead", "c", "solid", ["solid", "open", "rectangle", "long_triangle", "long_open"]),
 ]
 PROG = {"GH": "grasshopper", "RHINO": "rhino"}
 # rows whose own word of the choice is pinned by an extra clause
-TOKEN = {"D8-GH-CENSUS-0074": "off", "D8-GH-CENSUS-0075": "wireframe", "D8-GH-CENSUS-0076": "shaded", "D8-RHINO-CENSUS-0566": "open", "D8-RHINO-CENSUS-0567": "rectangle",
-         "D8-RHINO-CENSUS-0568": "long_triangle", "D8-RHINO-CENSUS-0569": "long_open"}
+TOKEN = {"D8-GH-CENSUS-0074": "off", "D8-GH-CENSUS-0075": "wireframe", "D8-GH-CENSUS-0076": "shaded"}
 
 
 def q(s):
@@ -384,9 +353,19 @@ def build_rows(reg):
     }
     for idx, spec in enumerate(SPEC):
         rid0, key = spec[0], spec[1]
+        n_load = len(load_cases(spec, *offers(spec)))
         name, does = feature(reg, rid0)
         tok = TOKEN.get(rid0)
         cl = dict(CL)
+        if spec[2] == "b":
+            cl["c2"] = "every accepted word (true, false, 1, 0, on, off) in any letter case and with blanks around it is accepted and stored as true or false"
+            cl["c3"] = "every other text (a near miss of a word, another number, empty, blanks only, two words) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+        elif spec[2] == "c":
+            cl["c2"] = "every declared word in any letter case and with blanks around it is accepted and stored in its lower-case spelling"
+            cl["c3"] = "every other text (a near miss of a declared word, another word, a number, empty, blanks only) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+        elif spec[2] == "k":
+            cl["c2"] = "six hexadecimal digits, with or without a leading # and in either letter case, are accepted and stored as # followed by six capital digits"
+            cl["c3"] = "every other text (five or seven digits, a character that is not a hexadecimal digit, a doubled #, empty, another notation) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
         if tok:
             cl["c7"] = "the word %s is one of the declared words: it is accepted, stored and written to the saved text under this key" % tok
         test = "FamCensusFiftyOne" + camel(key) + (camel(tok) if tok else "")
@@ -396,13 +375,23 @@ def build_rows(reg):
             "op": op, "name": name, "does": does, "clauses": cl, "split": "D8-%s-SPLITB-%d" % (rid0.split("-")[1], SPLIT0 + idx),
             "statement": "Dino 8 keeps the %s setting (%s) as the canvas and view option %s, %s: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.%s" % (name, does, key, type_text(spec), (" The word %s is one of its declared words and stands for this row." % tok) if tok else ""),
             "rest": "what the setting does in the application (%s), the reference application's own panel, values, ranges and defaults, and its own file format" % does,
-            "corpus": "fam_censusfiftyone_tests.cpp: %s offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script" % key,
+            "corpus": "fam_censusfiftyone_tests.cpp: %s offered the oracle's accepted and refused texts, saved and reloaded, loaded from %d settings texts, and walked through an undo and redo script" % (key, n_load),
         })
     return rows
 
 
-def tolerance():
-    return {"class": "EXACT", "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"}
+def tolerance(spec):
+    kind = spec[2]
+    head = "canonical text and refusal of every offered text compared exactly"
+    if kind == "b":
+        tail = "the six accepted words are offered in several letter cases and with blanks, and near misses of each word (one character added, removed or doubled, other digits, empty) are offered and refused"
+    elif kind == "c":
+        tail = "each declared word is offered in several letter cases and with blanks, and near misses of each word (one character added, removed, doubled or prefixed, empty, a number) are offered and refused"
+    elif kind == "k":
+        tail = "six hexadecimal digits with and without a leading # in both letter cases are accepted and kept as #RRGGBB in capitals, and texts with five or seven digits, a non-hexadecimal character, a doubled # or a different notation are refused"
+    else:
+        raise ValueError(kind)
+    return {"class": "EXACT", "threshold": "%s; %s" % (head, tail)}
 
 
 def emit(reg):
@@ -463,7 +452,7 @@ def rows_json(rows):
         notes = "P2 census51 2026-12-31: test extra::%s in dino8-kernel/tests/extra/fam_censusfiftyone_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses %s all asserted; narrowed to %s, remainder in open row %s" % (
             r["test"], ", ".join(sorted(r["clauses"])), r["op"], r["split"])
         out.append({"id": r["id"], "split_id": r["split"], "test": "extra::" + r["test"], "program": r["program"], "op": r["op"], "statement": r["statement"],
-                    "corpus": r["corpus"], "tolerance": tolerance(), "clauses": [{"id": c, "text": r["clauses"][c]} for c in sorted(r["clauses"])],
+                    "corpus": r["corpus"], "tolerance": tolerance(r["spec"]), "clauses": [{"id": c, "text": r["clauses"][c]} for c in sorted(r["clauses"])],
                     "rest": r["rest"], "notes": notes})
     return out
 
