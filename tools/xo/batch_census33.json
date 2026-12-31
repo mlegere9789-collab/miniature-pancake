@@ -1,0 +1,1820 @@
+{
+ "batch_id": "p2-census33",
+ "branch": "w0-p2-census33",
+ "scope_note": "These credits cover 59 Revit rows (structural members and rebar arithmetic, support constraints, duct and pipe geometry and Darcy-Weisbach loss, electrical load sums and demand, grid routing, areas and volumes, carbon and lighting formulas), each rewritten into a measurable clause set and pinned by tables from an independent Python oracle; none claims equality with the reference application output.",
+ "claim_map": {
+  "file": "dino8-kernel/include/dino8/kernel/revit_splitb.h",
+  "note": "Claimed code: every calculator of revit_splitb.h (lines 22-582, the whole new header: the Refuse and Done helpers and 48 calculators), gated with every mutant the tool generates (--max 3000 and --max-per-line 100, both above the candidate count, so nothing is sampled out) in five line ranges of the same file. The ranges 22-120, 251-390, 391-500 and 501-640 were gated at commit 5e0e4da3c (seed 3187) and 121-250 at the branch tip bd828fcc3 (seed 4021); the only change between those commits is one added table case of the stock-split row (generated data), the header is byte-identical. Earlier tuning runs used seeds 5107, 7213 and 9461. Survivors are labelled in revit_splitb_survivor_labels.json.",
+  "tests_run": "all 59 tests of the family",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census33_gate/helpers_and_members.json",
+    "file": "dino8-kernel/include/dino8/kernel/revit_splitb.h",
+    "lines": "22-120",
+    "what": "the calculators Refuse, Done, BeamGeometry, CountBySpacing, RebarRun, BarsPerLayer, DevelopedLength, StirrupLegs, BarGroupTotals, SplitBarSet (the Refuse and Done helpers that every row relies on are in the first range)",
+    "excluded": "nothing inside the listed functions",
+    "rows": [
+     "D8-REVIT-STRUCT-0002",
+     "D8-REVIT-STRUCT-0004",
+     "D8-REVIT-STRUCT-0014",
+     "D8-REVIT-STRUCT-0015",
+     "D8-REVIT-STRUCT-0019",
+     "D8-REVIT-STRUCT-0063",
+     "D8-REVIT-STRUCT-0025",
+     "D8-REVIT-STRUCT-0065",
+     "D8-REVIT-STRUCT-0021",
+     "D8-REVIT-STRUCT-0088",
+     "D8-REVIT-STRUCT-0078",
+     "D8-REVIT-STRUCT-0050",
+     "D8-REVIT-STRUCT-0081",
+     "D8-REVIT-STRUCT-0007",
+     "D8-REVIT-STRUCT-0048",
+     "D8-REVIT-STRUCT-0074",
+     "D8-REVIT-STRUCT-0038",
+     "D8-REVIT-STRUCT-0041",
+     "D8-REVIT-STRUCT-0040",
+     "D8-REVIT-STRUCT-0028",
+     "D8-REVIT-STRUCT-0056",
+     "D8-REVIT-STRUCT-0029",
+     "D8-REVIT-SYS-0001",
+     "D8-REVIT-SYS-0088",
+     "D8-REVIT-SYS-0013",
+     "D8-REVIT-SYS-0014",
+     "D8-REVIT-SYS-0016",
+     "D8-REVIT-SYS-0018",
+     "D8-REVIT-SYS-0058",
+     "D8-REVIT-SYS-0059",
+     "D8-REVIT-SYS-0064",
+     "D8-REVIT-SYS-0047",
+     "D8-REVIT-SYS-0039",
+     "D8-REVIT-SYS-0040",
+     "D8-REVIT-SYS-0041",
+     "D8-REVIT-SYS-0042",
+     "D8-REVIT-ANALYZE-0015",
+     "D8-REVIT-SYS-0070",
+     "D8-REVIT-SYS-0072",
+     "D8-REVIT-SYS-0044",
+     "D8-REVIT-SYS-0048",
+     "D8-REVIT-SYS-0024",
+     "D8-REVIT-SYS-0050",
+     "D8-REVIT-SYS-0025",
+     "D8-REVIT-SYS-0029",
+     "D8-REVIT-SYS-0081",
+     "D8-REVIT-SYS-0043",
+     "D8-REVIT-ANALYZE-0004",
+     "D8-REVIT-ANALYZE-0022",
+     "D8-REVIT-ANALYZE-0023",
+     "D8-REVIT-ANALYZE-0024",
+     "D8-REVIT-ANALYZE-0025",
+     "D8-REVIT-ANALYZE-0029",
+     "D8-REVIT-ANALYZE-0005",
+     "D8-REVIT-ANALYZE-0002",
+     "D8-REVIT-ANALYZE-0006",
+     "D8-REVIT-ANALYZE-0001",
+     "D8-REVIT-ANALYZE-0011",
+     "D8-REVIT-ANALYZE-0026"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census33_gate/plan_and_services_a.json",
+    "file": "dino8-kernel/include/dino8/kernel/revit_splitb.h",
+    "lines": "121-250",
+    "what": "the calculators StockSplit, PrismVolume, PlanVolume, SlantAngle, BoltGrid, RotatedExtent, JustifiedElevations, SupportConstraints, CoverForExposure, DuctGeometry, DarcyLoss, WaterDensity, PipeFall, BreakRun",
+    "excluded": "nothing inside the listed functions",
+    "rows": [
+     "D8-REVIT-STRUCT-0078",
+     "D8-REVIT-STRUCT-0050",
+     "D8-REVIT-STRUCT-0081",
+     "D8-REVIT-STRUCT-0007",
+     "D8-REVIT-STRUCT-0048",
+     "D8-REVIT-STRUCT-0074",
+     "D8-REVIT-STRUCT-0038",
+     "D8-REVIT-STRUCT-0041",
+     "D8-REVIT-STRUCT-0040",
+     "D8-REVIT-STRUCT-0028",
+     "D8-REVIT-STRUCT-0056",
+     "D8-REVIT-STRUCT-0029",
+     "D8-REVIT-SYS-0001",
+     "D8-REVIT-SYS-0088",
+     "D8-REVIT-SYS-0013",
+     "D8-REVIT-SYS-0014",
+     "D8-REVIT-SYS-0016",
+     "D8-REVIT-SYS-0018",
+     "D8-REVIT-SYS-0058",
+     "D8-REVIT-SYS-0043",
+     "D8-REVIT-ANALYZE-0004"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census33_gate/services_b.json",
+    "file": "dino8-kernel/include/dino8/kernel/revit_splitb.h",
+    "lines": "251-390",
+    "what": "the calculators RotateDirection, ShareFlow, SumLoads, PanelTotals, DemandLoad, ClassDemand, RatingCheck, WireByAmpacity, ConduitFill, ZoneArea, SplitSpace, ParallelRun",
+    "excluded": "nothing inside the listed functions",
+    "rows": [
+     "D8-REVIT-SYS-0059",
+     "D8-REVIT-SYS-0064",
+     "D8-REVIT-SYS-0047",
+     "D8-REVIT-SYS-0039",
+     "D8-REVIT-SYS-0040",
+     "D8-REVIT-SYS-0041",
+     "D8-REVIT-SYS-0042",
+     "D8-REVIT-ANALYZE-0015",
+     "D8-REVIT-SYS-0070",
+     "D8-REVIT-SYS-0072",
+     "D8-REVIT-SYS-0044",
+     "D8-REVIT-SYS-0048",
+     "D8-REVIT-SYS-0024",
+     "D8-REVIT-ANALYZE-0023"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census33_gate/routes_and_loads.json",
+    "file": "dino8-kernel/include/dino8/kernel/revit_splitb.h",
+    "lines": "391-500",
+    "what": "the calculators ShortestRoute, FixtureUnits, HeadCount, RiserLengths, ElementCarbon, LevelTotals, Distance3, PointSourceIlluminance",
+    "excluded": "nothing inside the listed functions",
+    "rows": [
+     "D8-REVIT-SYS-0050",
+     "D8-REVIT-SYS-0025",
+     "D8-REVIT-SYS-0029",
+     "D8-REVIT-SYS-0081",
+     "D8-REVIT-ANALYZE-0022",
+     "D8-REVIT-ANALYZE-0024",
+     "D8-REVIT-ANALYZE-0025",
+     "D8-REVIT-ANALYZE-0029"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census33_gate/analysis.json",
+    "file": "dino8-kernel/include/dino8/kernel/revit_splitb.h",
+    "lines": "501-582",
+    "what": "the calculators FaceAreaNormal, BoxSurfaceAreas, OpeningAreas, SteadyLoad, LegendRange, OverlappingPairs",
+    "excluded": "nothing inside the listed functions",
+    "rows": [
+     "D8-REVIT-ANALYZE-0005",
+     "D8-REVIT-ANALYZE-0002",
+     "D8-REVIT-ANALYZE-0006",
+     "D8-REVIT-ANALYZE-0001",
+     "D8-REVIT-ANALYZE-0011",
+     "D8-REVIT-ANALYZE-0026"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-REVIT-STRUCT-0002",
+   "tests": [
+    "extra::FamRevitSplitbStruct0002"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "length equals the end point distance"
+    },
+    {
+     "id": "c2",
+     "text": "section area is width times depth"
+    },
+    {
+     "id": "c3",
+     "text": "non-positive sizes and zero length are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8701"
+   ]
+  },
+  {
+   "id": "D8-REVIT-STRUCT-0004",
+   "tests": [
+    "extra::FamRevitSplitbStruct0004"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "exact multiples give span/spacing plus one"
+    },
+    {
+     "id": "c2",
+     "text": "a remainder is dropped"
+    },
+    {
+     "id": "c3",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8702"
+   ]
+  },
+  {
+   "id": "D8-REVIT-STRUCT-0014",
+   "tests": [
+    "extra::FamRevitSplitbStruct0014"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "bar count is length/spacing plus one"
+    },
+    {
+     "id": "c2",
+     "text": "bar length is the length less two covers"
+    },
+    {
+     "id": "c3",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8703"
+   ]
+  },
+  {
+   "id": "D8-REVIT-STRUCT-0015",
+   "tests": [
+    "extra::FamRevitSplitbStruct0015"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "bars across the cover-reduced width"
+    },
+    {
+     "id": "c2",
+     "text": "cover that uses the whole width leaves one bar"
+    },
+    {
+     "id": "c3",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8704"
+   ]
+  },
+  {
+   "id": "D8-REVIT-STRUCT-0019",
+   "tests": [
+    "extra::FamRevitSplitbStruct0019"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "sum of legs less allowances"
+    },
+    {
+     "id": "c2",
+     "text": "a single leg has no bend"
+    },
+    {
+     "id": "c3",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8705"
+   ]
+  },
+  {
+   "id": "D8-REVIT-STRUCT-0063",
+   "tests": [
+    "extra::FamRevitSplitbStruct0063"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "legs in order"
+    },
+    {
+     "id": "c2",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8706"
+   ]
+  },
+  {
+   "id": "D8-REVIT-STRUCT-0025",
+   "tests": [
+    "extra::FamRevitSplitbStruct0025"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "count and length are sums over the groups"
+    },
+    {
+     "id": "c2",
+     "text": "mass follows the diameter"
+    },
+    {
+     "id": "c3",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8707"
+   ]
+  },
+  {
+   "id": "D8-REVIT-STRUCT-0065",
+   "tests": [
+    "extra::FamRevitSplitbStruct0065"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "total length is the sum of count times length"
+    },
+    {
+     "id": "c2",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8708"
+   ]
+  },
+  {
+   "id": "D8-REVIT-STRUCT-0021",
+   "tests": [
+    "extra::FamRevitSplitbStruct0021"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the two parts hold all the bars"
+    },
+    {
+     "id": "c2",
+     "text": "each part keeps the spacing and the second starts where the first stops"
+    },
+    {
+     "id": "c3",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8709"
+   ]
+  },
+  {
+   "id": "D8-REVIT-STRUCT-0088",
+   "tests": [
+    "extra::FamRevitSplitbStruct0088"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "20 bars at 8 give 8 and 12"
+    },
+    {
+     "id": "c2",
+     "text": "other splits"
+    },
+    {
+     "id": "c3",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8710"
+   ]
+  },
+  {
+   "id": "D8-REVIT-STRUCT-0078",
+   "tests": [
+    "extra::FamRevitSplitbStruct0078"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a bar within the stock is one piece"
+    },
+    {
+     "id": "c2",
+     "text": "pieces and last piece"
+    },
+    {
+     "id": "c3",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json",
+    "parity/qc/w0_p2_census33_gate/plan_and_services_a.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8711"
+   ]
+  },
+  {
+   "id": "D8-REVIT-STRUCT-0050",
+   "tests": [
+    "extra::FamRevitSplitbStruct0050"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "product of the three sizes"
+    },
+    {
+     "id": "c2",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json",
+    "parity/qc/w0_p2_census33_gate/plan_and_services_a.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8712"
+   ]
+  },
+  {
+   "id": "D8-REVIT-STRUCT-0081",
+   "tests": [
+    "extra::FamRevitSplitbStruct0081"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "length times width times depth"
+    },
+    {
+     "id": "c2",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json",
+    "parity/qc/w0_p2_census33_gate/plan_and_services_a.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8713"
+   ]
+  },
+  {
+   "id": "D8-REVIT-STRUCT-0007",
+   "tests": [
+    "extra::FamRevitSplitbStruct0007"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "area times thickness"
+    },
+    {
+     "id": "c2",
+     "text": "winding does not matter"
+    },
+    {
+     "id": "c3",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json",
+    "parity/qc/w0_p2_census33_gate/plan_and_services_a.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8714"
+   ]
+  },
+  {
+   "id": "D8-REVIT-STRUCT-0048",
+   "tests": [
+    "extra::FamRevitSplitbStruct0048"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "angle is atan(offset/height)"
+    },
+    {
+     "id": "c2",
+     "text": "sign follows the offset"
+    },
+    {
+     "id": "c3",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json",
+    "parity/qc/w0_p2_census33_gate/plan_and_services_a.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8715"
+   ]
+  },
+  {
+   "id": "D8-REVIT-STRUCT-0074",
+   "tests": [
+    "extra::FamRevitSplitbStruct0074"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "count is rows times columns"
+    },
+    {
+     "id": "c2",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json",
+    "parity/qc/w0_p2_census33_gate/plan_and_services_a.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8716"
+   ]
+  },
+  {
+   "id": "D8-REVIT-STRUCT-0038",
+   "tests": [
+    "extra::FamRevitSplitbStruct0038"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "plate width and height"
+    },
+    {
+     "id": "c2",
+     "text": "edge distance is added on both sides"
+    },
+    {
+     "id": "c3",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json",
+    "parity/qc/w0_p2_census33_gate/plan_and_services_a.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8717"
+   ]
+  },
+  {
+   "id": "D8-REVIT-STRUCT-0041",
+   "tests": [
+    "extra::FamRevitSplitbStruct0041"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a quarter turn swaps the sizes"
+    },
+    {
+     "id": "c2",
+     "text": "no turn and a half turn keep the sizes"
+    },
+    {
+     "id": "c3",
+     "text": "an oblique angle"
+    },
+    {
+     "id": "c4",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json",
+    "parity/qc/w0_p2_census33_gate/plan_and_services_a.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8718"
+   ]
+  },
+  {
+   "id": "D8-REVIT-STRUCT-0040",
+   "tests": [
+    "extra::FamRevitSplitbStruct0040"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "top justified"
+    },
+    {
+     "id": "c2",
+     "text": "middle and bottom"
+    },
+    {
+     "id": "c3",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json",
+    "parity/qc/w0_p2_census33_gate/plan_and_services_a.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8719"
+   ]
+  },
+  {
+   "id": "D8-REVIT-STRUCT-0028",
+   "tests": [
+    "extra::FamRevitSplitbStruct0028"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "fixed constrains all six"
+    },
+    {
+     "id": "c2",
+     "text": "the other kinds"
+    },
+    {
+     "id": "c3",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json",
+    "parity/qc/w0_p2_census33_gate/plan_and_services_a.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8720"
+   ]
+  },
+  {
+   "id": "D8-REVIT-STRUCT-0056",
+   "tests": [
+    "extra::FamRevitSplitbStruct0056"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "pinned frees the rotations"
+    },
+    {
+     "id": "c2",
+     "text": "fixed keeps the rotations"
+    },
+    {
+     "id": "c3",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json",
+    "parity/qc/w0_p2_census33_gate/plan_and_services_a.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8721"
+   ]
+  },
+  {
+   "id": "D8-REVIT-STRUCT-0029",
+   "tests": [
+    "extra::FamRevitSplitbStruct0029"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "each class gives its table entry"
+    },
+    {
+     "id": "c2",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json",
+    "parity/qc/w0_p2_census33_gate/plan_and_services_a.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8722"
+   ]
+  },
+  {
+   "id": "D8-REVIT-SYS-0001",
+   "tests": [
+    "extra::FamRevitSplitbSys0001"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "length is the end point distance"
+    },
+    {
+     "id": "c2",
+     "text": "area and hydraulic diameter"
+    },
+    {
+     "id": "c3",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json",
+    "parity/qc/w0_p2_census33_gate/plan_and_services_a.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8723"
+   ]
+  },
+  {
+   "id": "D8-REVIT-SYS-0088",
+   "tests": [
+    "extra::FamRevitSplitbSys0088"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "laminar flow"
+    },
+    {
+     "id": "c2",
+     "text": "turbulent smooth and rough pipe"
+    },
+    {
+     "id": "c3",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json",
+    "parity/qc/w0_p2_census33_gate/plan_and_services_a.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8724"
+   ]
+  },
+  {
+   "id": "D8-REVIT-SYS-0013",
+   "tests": [
+    "extra::FamRevitSplitbSys0013"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "loss grows with roughness in turbulent flow"
+    },
+    {
+     "id": "c2",
+     "text": "laminar loss ignores roughness"
+    },
+    {
+     "id": "c3",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json",
+    "parity/qc/w0_p2_census33_gate/plan_and_services_a.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8725"
+   ]
+  },
+  {
+   "id": "D8-REVIT-SYS-0014",
+   "tests": [
+    "extra::FamRevitSplitbSys0014"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "water"
+    },
+    {
+     "id": "c2",
+     "text": "other fluids"
+    },
+    {
+     "id": "c3",
+     "text": "the same flow in a heavier fluid has a larger loss"
+    },
+    {
+     "id": "c4",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json",
+    "parity/qc/w0_p2_census33_gate/plan_and_services_a.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8726"
+   ]
+  },
+  {
+   "id": "D8-REVIT-SYS-0016",
+   "tests": [
+    "extra::FamRevitSplitbSys0016"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "table entries"
+    },
+    {
+     "id": "c2",
+     "text": "interpolation"
+    },
+    {
+     "id": "c3",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json",
+    "parity/qc/w0_p2_census33_gate/plan_and_services_a.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8727"
+   ]
+  },
+  {
+   "id": "D8-REVIT-SYS-0018",
+   "tests": [
+    "extra::FamRevitSplitbSys0018"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "1 percent over 10 m is 100 mm"
+    },
+    {
+     "id": "c2",
+     "text": "other runs"
+    },
+    {
+     "id": "c3",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json",
+    "parity/qc/w0_p2_census33_gate/plan_and_services_a.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8728"
+   ]
+  },
+  {
+   "id": "D8-REVIT-SYS-0058",
+   "tests": [
+    "extra::FamRevitSplitbSys0058"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "two parts sum to the original"
+    },
+    {
+     "id": "c2",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json",
+    "parity/qc/w0_p2_census33_gate/plan_and_services_a.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8729"
+   ]
+  },
+  {
+   "id": "D8-REVIT-SYS-0059",
+   "tests": [
+    "extra::FamRevitSplitbSys0059"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "quarter turns"
+    },
+    {
+     "id": "c2",
+     "text": "oblique angles keep the length"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json",
+    "parity/qc/w0_p2_census33_gate/services_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8730"
+   ]
+  },
+  {
+   "id": "D8-REVIT-SYS-0064",
+   "tests": [
+    "extra::FamRevitSplitbSys0064"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "shares in proportion"
+    },
+    {
+     "id": "c2",
+     "text": "zero total flow"
+    },
+    {
+     "id": "c3",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json",
+    "parity/qc/w0_p2_census33_gate/services_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8731"
+   ]
+  },
+  {
+   "id": "D8-REVIT-SYS-0047",
+   "tests": [
+    "extra::FamRevitSplitbSys0047"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "terminal shares sum to the total"
+    },
+    {
+     "id": "c2",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json",
+    "parity/qc/w0_p2_census33_gate/services_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8732"
+   ]
+  },
+  {
+   "id": "D8-REVIT-SYS-0039",
+   "tests": [
+    "extra::FamRevitSplitbSys0039"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "sum of the device loads"
+    },
+    {
+     "id": "c2",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json",
+    "parity/qc/w0_p2_census33_gate/services_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8733"
+   ]
+  },
+  {
+   "id": "D8-REVIT-SYS-0040",
+   "tests": [
+    "extra::FamRevitSplitbSys0040"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "circuit totals and panel total"
+    },
+    {
+     "id": "c2",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json",
+    "parity/qc/w0_p2_census33_gate/services_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8734"
+   ]
+  },
+  {
+   "id": "D8-REVIT-SYS-0041",
+   "tests": [
+    "extra::FamRevitSplitbSys0041"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "below the threshold nothing is reduced"
+    },
+    {
+     "id": "c2",
+     "text": "above the threshold the factor applies"
+    },
+    {
+     "id": "c3",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json",
+    "parity/qc/w0_p2_census33_gate/services_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8735"
+   ]
+  },
+  {
+   "id": "D8-REVIT-SYS-0042",
+   "tests": [
+    "extra::FamRevitSplitbSys0042"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "lighting"
+    },
+    {
+     "id": "c2",
+     "text": "receptacles"
+    },
+    {
+     "id": "c3",
+     "text": "process"
+    },
+    {
+     "id": "c4",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json",
+    "parity/qc/w0_p2_census33_gate/services_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8736"
+   ]
+  },
+  {
+   "id": "D8-REVIT-ANALYZE-0015",
+   "tests": [
+    "extra::FamRevitSplitbAnalyze0015"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "single phase"
+    },
+    {
+     "id": "c2",
+     "text": "three phase"
+    },
+    {
+     "id": "c3",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json",
+    "parity/qc/w0_p2_census33_gate/services_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8737"
+   ]
+  },
+  {
+   "id": "D8-REVIT-SYS-0070",
+   "tests": [
+    "extra::FamRevitSplitbSys0070"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "smallest sufficient entry"
+    },
+    {
+     "id": "c2",
+     "text": "equal to an ampacity"
+    },
+    {
+     "id": "c3",
+     "text": "just above an ampacity"
+    },
+    {
+     "id": "c4",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json",
+    "parity/qc/w0_p2_census33_gate/services_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8738"
+   ]
+  },
+  {
+   "id": "D8-REVIT-SYS-0072",
+   "tests": [
+    "extra::FamRevitSplitbSys0072"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "allowed share by wire count"
+    },
+    {
+     "id": "c2",
+     "text": "the flag at the limit"
+    },
+    {
+     "id": "c3",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json",
+    "parity/qc/w0_p2_census33_gate/services_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8739"
+   ]
+  },
+  {
+   "id": "D8-REVIT-SYS-0044",
+   "tests": [
+    "extra::FamRevitSplitbSys0044"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "sum of space areas"
+    },
+    {
+     "id": "c2",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json",
+    "parity/qc/w0_p2_census33_gate/services_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8740"
+   ]
+  },
+  {
+   "id": "D8-REVIT-SYS-0048",
+   "tests": [
+    "extra::FamRevitSplitbSys0048"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "vertical separator"
+    },
+    {
+     "id": "c2",
+     "text": "horizontal separator"
+    },
+    {
+     "id": "c3",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json",
+    "parity/qc/w0_p2_census33_gate/services_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8741"
+   ]
+  },
+  {
+   "id": "D8-REVIT-SYS-0024",
+   "tests": [
+    "extra::FamRevitSplitbSys0024"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "points of the copy"
+    },
+    {
+     "id": "c2",
+     "text": "perpendicular distance equals the spacing"
+    },
+    {
+     "id": "c3",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json",
+    "parity/qc/w0_p2_census33_gate/services_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8742"
+   ]
+  },
+  {
+   "id": "D8-REVIT-SYS-0050",
+   "tests": [
+    "extra::FamRevitSplitbSys0050"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a known maze"
+    },
+    {
+     "id": "c2",
+     "text": "open and straight"
+    },
+    {
+     "id": "c3",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json",
+    "parity/qc/w0_p2_census33_gate/routes_and_loads.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8743"
+   ]
+  },
+  {
+   "id": "D8-REVIT-SYS-0025",
+   "tests": [
+    "extra::FamRevitSplitbSys0025"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "weighted sum"
+    },
+    {
+     "id": "c2",
+     "text": "each weight shows"
+    },
+    {
+     "id": "c3",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json",
+    "parity/qc/w0_p2_census33_gate/routes_and_loads.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8744"
+   ]
+  },
+  {
+   "id": "D8-REVIT-SYS-0029",
+   "tests": [
+    "extra::FamRevitSplitbSys0029"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "exact multiples"
+    },
+    {
+     "id": "c2",
+     "text": "rounded up"
+    },
+    {
+     "id": "c3",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json",
+    "parity/qc/w0_p2_census33_gate/routes_and_loads.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8745"
+   ]
+  },
+  {
+   "id": "D8-REVIT-SYS-0081",
+   "tests": [
+    "extra::FamRevitSplitbSys0081"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a pure riser"
+    },
+    {
+     "id": "c2",
+     "text": "mixed"
+    },
+    {
+     "id": "c3",
+     "text": "a level run has no vertical length"
+    },
+    {
+     "id": "c4",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json",
+    "parity/qc/w0_p2_census33_gate/routes_and_loads.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8746"
+   ]
+  },
+  {
+   "id": "D8-REVIT-SYS-0043",
+   "tests": [
+    "extra::FamRevitSplitbSys0043"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "area times height"
+    },
+    {
+     "id": "c2",
+     "text": "winding"
+    },
+    {
+     "id": "c3",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json",
+    "parity/qc/w0_p2_census33_gate/plan_and_services_a.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8747"
+   ]
+  },
+  {
+   "id": "D8-REVIT-ANALYZE-0004",
+   "tests": [
+    "extra::FamRevitSplitbAnalyze0004"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "area times height"
+    },
+    {
+     "id": "c2",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json",
+    "parity/qc/w0_p2_census33_gate/plan_and_services_a.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8748"
+   ]
+  },
+  {
+   "id": "D8-REVIT-ANALYZE-0022",
+   "tests": [
+    "extra::FamRevitSplitbAnalyze0022"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "volume times density times factor"
+    },
+    {
+     "id": "c2",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json",
+    "parity/qc/w0_p2_census33_gate/routes_and_loads.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8749"
+   ]
+  },
+  {
+   "id": "D8-REVIT-ANALYZE-0023",
+   "tests": [
+    "extra::FamRevitSplitbAnalyze0023"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "total is the sum"
+    },
+    {
+     "id": "c2",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json",
+    "parity/qc/w0_p2_census33_gate/services_b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8750"
+   ]
+  },
+  {
+   "id": "D8-REVIT-ANALYZE-0024",
+   "tests": [
+    "extra::FamRevitSplitbAnalyze0024"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "per level sums"
+    },
+    {
+     "id": "c2",
+     "text": "refusals"
+    },
+    {
+     "id": "c3",
+     "text": "the highest level allowed"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json",
+    "parity/qc/w0_p2_census33_gate/routes_and_loads.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8751"
+   ]
+  },
+  {
+   "id": "D8-REVIT-ANALYZE-0025",
+   "tests": [
+    "extra::FamRevitSplitbAnalyze0025"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "known distances"
+    },
+    {
+     "id": "c2",
+     "text": "order and equal points"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json",
+    "parity/qc/w0_p2_census33_gate/routes_and_loads.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8752"
+   ]
+  },
+  {
+   "id": "D8-REVIT-ANALYZE-0029",
+   "tests": [
+    "extra::FamRevitSplitbAnalyze0029"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "inverse square law at normal incidence"
+    },
+    {
+     "id": "c2",
+     "text": "cosine law"
+    },
+    {
+     "id": "c3",
+     "text": "facing away"
+    },
+    {
+     "id": "c4",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json",
+    "parity/qc/w0_p2_census33_gate/routes_and_loads.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8753"
+   ]
+  },
+  {
+   "id": "D8-REVIT-ANALYZE-0005",
+   "tests": [
+    "extra::FamRevitSplitbAnalyze0005"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "axis planes"
+    },
+    {
+     "id": "c2",
+     "text": "tilted and reversed"
+    },
+    {
+     "id": "c3",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json",
+    "parity/qc/w0_p2_census33_gate/analysis.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8754"
+   ]
+  },
+  {
+   "id": "D8-REVIT-ANALYZE-0002",
+   "tests": [
+    "extra::FamRevitSplitbAnalyze0002"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "areas of a box"
+    },
+    {
+     "id": "c2",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json",
+    "parity/qc/w0_p2_census33_gate/analysis.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8755"
+   ]
+  },
+  {
+   "id": "D8-REVIT-ANALYZE-0006",
+   "tests": [
+    "extra::FamRevitSplitbAnalyze0006"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "opening and glazing"
+    },
+    {
+     "id": "c2",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json",
+    "parity/qc/w0_p2_census33_gate/analysis.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8756"
+   ]
+  },
+  {
+   "id": "D8-REVIT-ANALYZE-0001",
+   "tests": [
+    "extra::FamRevitSplitbAnalyze0001"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "fabric loss"
+    },
+    {
+     "id": "c2",
+     "text": "ventilation loss"
+    },
+    {
+     "id": "c3",
+     "text": "zero temperature difference"
+    },
+    {
+     "id": "c4",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json",
+    "parity/qc/w0_p2_census33_gate/analysis.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8757"
+   ]
+  },
+  {
+   "id": "D8-REVIT-ANALYZE-0011",
+   "tests": [
+    "extra::FamRevitSplitbAnalyze0011"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "smallest and largest"
+    },
+    {
+     "id": "c2",
+     "text": "refusal"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json",
+    "parity/qc/w0_p2_census33_gate/analysis.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8758"
+   ]
+  },
+  {
+   "id": "D8-REVIT-ANALYZE-0026",
+   "tests": [
+    "extra::FamRevitSplitbAnalyze0026"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "seeded overlaps"
+    },
+    {
+     "id": "c2",
+     "text": "touching and separate boxes do not count"
+    },
+    {
+     "id": "c3",
+     "text": "refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census33_gate/helpers_and_members.json",
+    "parity/qc/w0_p2_census33_gate/analysis.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8759"
+   ]
+  }
+ ]
+}

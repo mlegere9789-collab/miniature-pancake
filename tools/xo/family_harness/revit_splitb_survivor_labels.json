@@ -1,0 +1,182 @@
+[
+ {
+  "gate": "helpers_and_members",
+  "file": "dino8-kernel/include/dino8/kernel/revit_splitb.h",
+  "line": 102,
+  "operator": "literal-int",
+  "mutation": "2 -> 1",
+  "label": "equivalent",
+  "reason": "the length is a multiple of the group size (checked just above, a list that is not is refused), so for every i that is a multiple of the group size the tests i + k <= size and i + (k-1) <= size agree"
+ },
+ {
+  "gate": "plan_and_services_a",
+  "file": "dino8-kernel/include/dino8/kernel/revit_splitb.h",
+  "line": 126,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "outside the claim",
+  "reason": "the test differs only when n*stock-(n-1)*lap equals length-1e-9 exactly in double arithmetic; the claim is the whole-number piece count within the slack, pinned on both sides of the slack by cases, not at the exact bit pattern"
+ },
+ {
+  "gate": "plan_and_services_a",
+  "file": "dino8-kernel/include/dino8/kernel/revit_splitb.h",
+  "line": 144,
+  "operator": "arith",
+  "mutation": "+= -> -=",
+  "label": "equivalent",
+  "reason": "negating every term negates the whole sum and the result takes its absolute value (fabs), so area and refusal are unchanged"
+ },
+ {
+  "gate": "plan_and_services_a",
+  "file": "dino8-kernel/include/dino8/kernel/revit_splitb.h",
+  "line": 168,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 180.0",
+  "label": "equivalent",
+  "reason": "the angle is only used through |cos| and |sin| (or cos, which is even), which do not change when the angle changes sign"
+ },
+ {
+  "gate": "plan_and_services_a",
+  "file": "dino8-kernel/include/dino8/kernel/revit_splitb.h",
+  "line": 225,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "equivalent",
+  "reason": "re equal to 2300 is refused two lines above (the transition band starts at 2300), so the branch is never taken with re = 2300"
+ },
+ {
+  "gate": "plan_and_services_a",
+  "file": "dino8-kernel/include/dino8/kernel/revit_splitb.h",
+  "line": 233,
+  "operator": "literal-int",
+  "mutation": "3 -> 4",
+  "label": "equivalent",
+  "reason": "the table has a sixth entry equal to the fifth, so at 40 C the index 4 gives rho[4] + (rho[5]-rho[4])*0 = rho[4], the same value as index 3; below 40 C the index is at most 3"
+ },
+ {
+  "gate": "services_b",
+  "file": "dino8-kernel/include/dino8/kernel/revit_splitb.h",
+  "line": 353,
+  "operator": "literal-int",
+  "mutation": "4 -> 3",
+  "label": "equivalent",
+  "reason": "the length is a multiple of the group size (checked just above, a list that is not is refused), so for every i that is a multiple of the group size the tests i + k <= size and i + (k-1) <= size agree"
+ },
+ {
+  "gate": "routes_and_loads",
+  "file": "dino8-kernel/include/dino8/kernel/revit_splitb.h",
+  "line": 395,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "equivalent",
+  "reason": "a list of exactly 7 numbers is refused by the cell count test (rows*cols is at least 1 there, the list would need 8 or more numbers), so the same refusal results either way"
+ },
+ {
+  "gate": "routes_and_loads",
+  "file": "dino8-kernel/include/dino8/kernel/revit_splitb.h",
+  "line": 395,
+  "operator": "literal-int",
+  "mutation": "7 -> 8",
+  "label": "equivalent",
+  "reason": "a list of exactly 7 numbers is refused by the cell count test (rows*cols is at least 1 there, the list would need 8 or more numbers), so the same refusal results either way"
+ },
+ {
+  "gate": "routes_and_loads",
+  "file": "dino8-kernel/include/dino8/kernel/revit_splitb.h",
+  "line": 399,
+  "operator": "literal-float",
+  "mutation": "1.0 -> 0.0",
+  "label": "equivalent",
+  "reason": "a row or column count of zero, or a negative one, only gets past this test with an empty grid, and is then refused by the start and target bounds test (start row and column are at least 0 and must be below the count); the refusal is the same"
+ },
+ {
+  "gate": "routes_and_loads",
+  "file": "dino8-kernel/include/dino8/kernel/revit_splitb.h",
+  "line": 399,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 1.0",
+  "label": "equivalent",
+  "reason": "a row or column count of zero, or a negative one, only gets past this test with an empty grid, and is then refused by the start and target bounds test (start row and column are at least 0 and must be below the count); the refusal is the same"
+ },
+ {
+  "gate": "routes_and_loads",
+  "file": "dino8-kernel/include/dino8/kernel/revit_splitb.h",
+  "line": 399,
+  "operator": "logical",
+  "mutation": "|| -> &&",
+  "label": "equivalent",
+  "reason": "a row or column count of zero, or a negative one, only gets past this test with an empty grid, and is then refused by the start and target bounds test (start row and column are at least 0 and must be below the count); the refusal is the same"
+ },
+ {
+  "gate": "routes_and_loads",
+  "file": "dino8-kernel/include/dino8/kernel/revit_splitb.h",
+  "line": 399,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 1.0",
+  "label": "equivalent",
+  "reason": "a row or column count of zero, or a negative one, only gets past this test with an empty grid, and is then refused by the start and target bounds test (start row and column are at least 0 and must be below the count); the refusal is the same"
+ },
+ {
+  "gate": "routes_and_loads",
+  "file": "dino8-kernel/include/dino8/kernel/revit_splitb.h",
+  "line": 399,
+  "operator": "literal-float",
+  "mutation": "1.0 -> 0.0",
+  "label": "equivalent",
+  "reason": "a row or column count of zero, or a negative one, only gets past this test with an empty grid, and is then refused by the start and target bounds test (start row and column are at least 0 and must be below the count); the refusal is the same"
+ },
+ {
+  "gate": "routes_and_loads",
+  "file": "dino8-kernel/include/dino8/kernel/revit_splitb.h",
+  "line": 478,
+  "operator": "literal-int",
+  "mutation": "2 -> 1",
+  "label": "equivalent",
+  "reason": "the length is a multiple of the group size (checked just above, a list that is not is refused), so for every i that is a multiple of the group size the tests i + k <= size and i + (k-1) <= size agree"
+ },
+ {
+  "gate": "routes_and_loads",
+  "file": "dino8-kernel/include/dino8/kernel/revit_splitb.h",
+  "line": 484,
+  "operator": "literal-int",
+  "mutation": "2 -> 1",
+  "label": "equivalent",
+  "reason": "the length is a multiple of the group size (checked just above, a list that is not is refused), so for every i that is a multiple of the group size the tests i + k <= size and i + (k-1) <= size agree"
+ },
+ {
+  "gate": "routes_and_loads",
+  "file": "dino8-kernel/include/dino8/kernel/revit_splitb.h",
+  "line": 497,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 180.0",
+  "label": "equivalent",
+  "reason": "the angle is only used through |cos| and |sin| (or cos, which is even), which do not change when the angle changes sign"
+ },
+ {
+  "gate": "analysis",
+  "file": "dino8-kernel/include/dino8/kernel/revit_splitb.h",
+  "line": 538,
+  "operator": "literal-int",
+  "mutation": "2 -> 1",
+  "label": "equivalent",
+  "reason": "the length is a multiple of the group size (checked just above, a list that is not is refused), so for every i that is a multiple of the group size the tests i + k <= size and i + (k-1) <= size agree"
+ },
+ {
+  "gate": "analysis",
+  "file": "dino8-kernel/include/dino8/kernel/revit_splitb.h",
+  "line": 558,
+  "operator": "literal-int",
+  "mutation": "6 -> 5",
+  "label": "equivalent",
+  "reason": "the length is a multiple of the group size (checked just above, a list that is not is refused), so for every i that is a multiple of the group size the tests i + k <= size and i + (k-1) <= size agree"
+ },
+ {
+  "gate": "analysis",
+  "file": "dino8-kernel/include/dino8/kernel/revit_splitb.h",
+  "line": 567,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "equivalent",
+  "reason": "for i equal to the box count the inner loop (j from i+1) does not run, so nothing changes"
+ }
+]
