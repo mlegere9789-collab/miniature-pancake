@@ -198,7 +198,7 @@ def main():
         shutil.rmtree(ovl, ignore_errors=True)
         dst = os.path.join(ovl, os.path.relpath(hdr, "dino8-kernel/include"))
         os.makedirs(os.path.dirname(dst))
-        open(dst, "w").write("\n".join(re.sub(r"\bMk(Switch|Choice|Whole|Real|Colour|Text)\(", r"ms::Mk\1(", l) for l in new))
+        open(dst, "w").write("\n".join((re.sub(r"\bMk(Switch|Choice|Whole|Real|Colour|Text)\(", r"ms::Mk\1(", l) if hdr == H else l) for l in new))
         exe = os.path.join(scratch, "mut.bin")
         c = run(base + ["-I" + ovl, "-I" + wt + "/dino8-kernel/include", wt + "/dino8-kernel/tests/extra/fam_censusseventythree_tests.cpp", reg, mini, "-o", exe, "-lpthread"])
         if c.returncode != 0:
