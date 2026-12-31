@@ -22,8 +22,8 @@ BASE_REF = "origin/claude/pdf-audit-i2bvwm"
 # rows to take, in id order (the ones the register still has open and unclaimed)
 SUFFIXES = ["0060", "0075", "0077", "0080", "0081", "0082", "0083", "0085", "0089", "0091", "0092", "0093", "0096", "0098", "0099", "0104", "0107",
             "0108", "0109", "0111", "0116", "0118", "0121", "0122", "0123", "0126", "0128", "0132", "0133", "0134", "0138"]
-# probes of the earlier shipped lists, taken from credited alias rows (alias, command)
-PROBES = [("AL", "ALIGN"), ("BR", "BREAK"), ("PL", "PLINE"), ("REG", "REGION"), ("SU", "SUBTRACT"), ("XL", "XLINE")]
+# probes of the earlier shipped lists (core list and the earlier further lists), alias and command as the shipped text spells them
+PROBES = [("A", "ARC"), ("AA", "AREA"), ("C", "CIRCLE"), ("IMP", "IMPORT"), ("UN", "UNITS"), ("AL", "ALIGN"), ("BR", "BREAK"), ("PL", "PLINE"), ("REG", "REGION"), ("SU", "SUBTRACT"), ("XL", "XLINE")]
 WS = " \t\n\v\f\r"
 
 

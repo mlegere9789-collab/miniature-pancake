@@ -75,6 +75,20 @@ def main():
     l11 = list(src11)
     l11[ln[0]] = l11[ln[0]].replace("*LINE", "*LINEX")
     rounds.append(("core alias L command changed", l11, {alias_row["L"]: (ln[0] + 1, src11[ln[0]].strip(), l11[ln[0]].strip())}, H11))
+    # the concatenations that build the shipped lists (code the rows rely on): one operand dropped, for every row
+    G23 = "dino8-kernel/include/dino8/kernel/cad2d_sq23_alias.h"
+    for name, target, old, newtxt in [
+            ("shipped list without the drafting list", H11, "std::string(DefaultPgpText()) + DraftingAliasPgpText()", "std::string(DefaultPgpText())"),
+            ("shipped list without the core list", H11, "std::string(DefaultPgpText()) + DraftingAliasPgpText()", "std::string(DraftingAliasPgpText())"),
+            ("full list without the editing list", H11, "ShippedPgpText() + EditingAliasPgpText()", "ShippedPgpText()"),
+            ("all list without the leader list", G23, "sq11::FullShippedPgpText() + LeaderPlotAliasPgpText()", "sq11::FullShippedPgpText()"),
+            ("all list without the earlier lists", G23, "sq11::FullShippedPgpText() + LeaderPlotAliasPgpText()", "std::string(LeaderPlotAliasPgpText())")]:
+        srcl = open(os.path.join(wt, target)).read().split("\n")
+        hit = [n for n, l in enumerate(srcl) if old in l]
+        assert len(hit) == 1, (name, hit)
+        newl = list(srcl)
+        newl[hit[0]] = newl[hit[0]].replace(old, newtxt)
+        rounds.append((name, newl, {r["id"]: (hit[0] + 1, srcl[hit[0]].strip(), newl[hit[0]].strip()) for r in rows}, target))
     per_row = {r["id"]: [] for r in rows}
     ovl = os.path.join(scratch, "ovl")
     for name, new, meta, target in rounds:
