@@ -1,32 +1,24 @@
 {
  "batch_id": "p2-census88",
  "branch": "w0-p2-census88",
- "scope_note": "These credits cover 13 Rhino census rows about command-line prompts and options (the result words, the point, number, text and option-word getters, their shared entry reading, the switch, decimal, whole number and colour options, and three declared file option sets) that the kernel now holds in one small command prompt model (command_prompt_census88.h); each row is rewritten into a measurable clause set (declared options with kinds, defaults and ranges; only declared entries accepted; every other entry refused with a message and nothing changed; undo and redo; save and load; closed-form polar points) and pinned by tables from an independent Python oracle; none claims equality with the reference application, which stays in the open remainder rows D8-RHINO-SPLITB-9501 and up.",
+ "scope_note": "These credits cover 5 Rhino census rows about command-line prompts (the result words, the point, number and text getters and their shared entry reading) that the kernel now holds in one small command prompt model (command_prompt_census88.h); each row is rewritten into a measurable clause set and pinned by tables from an independent Python oracle; none claims equality with the reference application, which stays in the open remainder rows D8-RHINO-SPLITB-9501 to 9506.",
  "claim_map": {
   "file": "dino8-kernel/include/dino8/kernel/command_prompt_census88.h",
-  "note": "Claimed code: the whole header command_prompt_census88.h from the Result enum (line 21) to the last declared option set (line 527): result words and their reader, Trim, Lower, the whole and decimal readers, RealText, Classify, the outcome builders, GetNumber, GetString, SplitList, the angle helpers, GetPoint, GetOption, the colour readers, CanonOption, the Prompt class (Apply, Undo, Redo, Save, Load, IndexOf) and the three declared option sets with their builders; no line is excluded. One gate group over all 13 tests of the family, every mutant the tool generates (--max-per-line 100, --max 3000 above the candidate count, so nothing is sampled out). Earlier tuning runs (seeds 7771, 8123, 9007) found 67, 8 and 0 survivors; each survivor was fixed by a test or by removing redundant code (dead initial values, bounds that could not be reached, unused fields), none was labelled away.",
-  "tests_run": "all 13 tests of the family",
+  "note": "Claimed code: the whole header command_prompt_census88.h from the Result enum (line 18) to the end of GetPoint (line 258): result words and their reader, Trim, Lower, the whole and decimal readers, RealText, Classify, the outcome builders, GetNumber, GetString, SplitList, the angle helpers (Turn by exact remainder, CosDeg, SinDeg), Coord, Beyond and GetPoint; no line is excluded. One gate group over all 5 tests of the family, every mutant the tool generates (nothing sampled out). The option word getter and the option set model were withdrawn from this batch (rows 0295, 0297 to 0300, 0320 to 0322 are claimed by another branch) and are no longer in the header.",
+  "tests_run": "all 5 tests of the family",
   "groups": [
    {
     "gate": "parity/qc/w0_p2_census88_gate/prompt.json",
     "file": "dino8-kernel/include/dino8/kernel/command_prompt_census88.h",
-    "lines": "21-527",
-    "what": "the whole command prompt model header",
+    "lines": "18-258",
+    "what": "the command prompt getters header",
     "excluded": "nothing",
     "rows": [
      "D8-RHINO-CENSUS-0289",
      "D8-RHINO-CENSUS-0292",
      "D8-RHINO-CENSUS-0293",
      "D8-RHINO-CENSUS-0294",
-     "D8-RHINO-CENSUS-0295",
-     "D8-RHINO-CENSUS-0296",
-     "D8-RHINO-CENSUS-0297",
-     "D8-RHINO-CENSUS-0298",
-     "D8-RHINO-CENSUS-0299",
-     "D8-RHINO-CENSUS-0300",
-     "D8-RHINO-CENSUS-0320",
-     "D8-RHINO-CENSUS-0321",
-     "D8-RHINO-CENSUS-0322"
+     "D8-RHINO-CENSUS-0296"
     ]
    }
   ]
@@ -68,7 +60,7 @@
     },
     {
      "id": "c2",
-     "text": "polar entries r<a give r times cosine and sine of the angle in degrees, exactly at multiples of 90 degrees and for negative angles and angles of 360 or more"
+     "text": "polar entries r<a give r times cosine and sine of the angle in degrees, exactly at multiples of 90 degrees, for negative angles and for angles of 360 or more, including angles of 17 and more digits (reduced by an exact remainder, so the direction is right up to the largest typed angle, with both a representable axis angle and an angle that rounds to a neighbour pinned)"
     },
     {
      "id": "c3",
@@ -153,38 +145,6 @@
    ]
   },
   {
-   "id": "D8-RHINO-CENSUS-0295",
-   "tests": [
-    "extra::FamCensusEightyEightGetOption"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "exact words are chosen with their position, letter case ignored, even when they are also the start of other words"
-    },
-    {
-     "id": "c2",
-     "text": "a unique start chooses its word, a shared start or an unknown start fails with a message that starts with option"
-    },
-    {
-     "id": "c3",
-     "text": "empty gives nothing and cancel gives cancel; blanks around the entry are ignored"
-    },
-    {
-     "id": "c4",
-     "text": "the word-list options of a prompt set follow the option rules: declared words and defaults, name=word and the bare name stepping with wrap, refusals with the option name, undo and redo, save and load"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census88_gate/prompt.json"
-   ],
-   "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-RHINO-SPLITB-9505"
-   ]
-  },
-  {
    "id": "D8-RHINO-CENSUS-0296",
    "tests": [
     "extra::FamCensusEightyEightGetBaseClass"
@@ -196,7 +156,7 @@
     },
     {
      "id": "c2",
-     "text": "every getter (number with and without default, text with and without default, point, option word) gives cancel for the cancel entry and no message"
+     "text": "every getter (number with and without default, text with and without default, point) gives cancel for the cancel entry and no message"
     },
     {
      "id": "c3",
@@ -210,258 +170,6 @@
    "own_killed": 0,
    "split_rows": [
     "D8-RHINO-SPLITB-9506"
-   ]
-  },
-  {
-   "id": "D8-RHINO-CENSUS-0297",
-   "tests": [
-    "extra::FamCensusEightyEightOptionToggle"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the set declares each option with its kind, default, range or words, a fresh prompt holds the defaults and has no history"
-    },
-    {
-     "id": "c2",
-     "text": "every accepted entry (name alone where the kind allows it, name=value, letter case and blanks as declared, both range edges) sets the canonical text of that option and no other"
-    },
-    {
-     "id": "c3",
-     "text": "every refused entry (just outside both edges, wrong shapes and digit counts, missing value, unknown name) is refused with a message that starts with the option name and leaves values and history unchanged; an empty entry gives nothing"
-    },
-    {
-     "id": "c4",
-     "text": "one undo or redo step walks one changed value back and forth, a new change clears the redo list, and an entry that does not change the value is not a step"
-    },
-    {
-     "id": "c5",
-     "text": "the saved text lists name=value lines in declared order, loads back to the same values, and loading counts the lines it refuses"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census88_gate/prompt.json"
-   ],
-   "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-RHINO-SPLITB-9507"
-   ]
-  },
-  {
-   "id": "D8-RHINO-CENSUS-0298",
-   "tests": [
-    "extra::FamCensusEightyEightOptionDouble"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the set declares each option with its kind, default, range or words, a fresh prompt holds the defaults and has no history"
-    },
-    {
-     "id": "c2",
-     "text": "every accepted entry (name alone where the kind allows it, name=value, letter case and blanks as declared, both range edges) sets the canonical text of that option and no other"
-    },
-    {
-     "id": "c3",
-     "text": "every refused entry (just outside both edges, wrong shapes and digit counts, missing value, unknown name) is refused with a message that starts with the option name and leaves values and history unchanged; an empty entry gives nothing"
-    },
-    {
-     "id": "c4",
-     "text": "one undo or redo step walks one changed value back and forth, a new change clears the redo list, and an entry that does not change the value is not a step"
-    },
-    {
-     "id": "c5",
-     "text": "the saved text lists name=value lines in declared order, loads back to the same values, and loading counts the lines it refuses"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census88_gate/prompt.json"
-   ],
-   "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-RHINO-SPLITB-9508"
-   ]
-  },
-  {
-   "id": "D8-RHINO-CENSUS-0299",
-   "tests": [
-    "extra::FamCensusEightyEightOptionInteger"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the set declares each option with its kind, default, range or words, a fresh prompt holds the defaults and has no history"
-    },
-    {
-     "id": "c2",
-     "text": "every accepted entry (name alone where the kind allows it, name=value, letter case and blanks as declared, both range edges) sets the canonical text of that option and no other"
-    },
-    {
-     "id": "c3",
-     "text": "every refused entry (just outside both edges, wrong shapes and digit counts, missing value, unknown name) is refused with a message that starts with the option name and leaves values and history unchanged; an empty entry gives nothing"
-    },
-    {
-     "id": "c4",
-     "text": "one undo or redo step walks one changed value back and forth, a new change clears the redo list, and an entry that does not change the value is not a step"
-    },
-    {
-     "id": "c5",
-     "text": "the saved text lists name=value lines in declared order, loads back to the same values, and loading counts the lines it refuses"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census88_gate/prompt.json"
-   ],
-   "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-RHINO-SPLITB-9509"
-   ]
-  },
-  {
-   "id": "D8-RHINO-CENSUS-0300",
-   "tests": [
-    "extra::FamCensusEightyEightOptionColor"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the set declares each option with its kind, default, range or words, a fresh prompt holds the defaults and has no history"
-    },
-    {
-     "id": "c2",
-     "text": "every accepted entry (name alone where the kind allows it, name=value, letter case and blanks as declared, both range edges) sets the canonical text of that option and no other"
-    },
-    {
-     "id": "c3",
-     "text": "every refused entry (just outside both edges, wrong shapes and digit counts, missing value, unknown name) is refused with a message that starts with the option name and leaves values and history unchanged; an empty entry gives nothing"
-    },
-    {
-     "id": "c4",
-     "text": "one undo or redo step walks one changed value back and forth, a new change clears the redo list, and an entry that does not change the value is not a step"
-    },
-    {
-     "id": "c5",
-     "text": "the saved text lists name=value lines in declared order, loads back to the same values, and loading counts the lines it refuses"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census88_gate/prompt.json"
-   ],
-   "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-RHINO-SPLITB-9510"
-   ]
-  },
-  {
-   "id": "D8-RHINO-CENSUS-0320",
-   "tests": [
-    "extra::FamCensusEightyEightFile3dmWriteOptions"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the set declares each option with its kind, default, range or words, a fresh prompt holds the defaults and has no history"
-    },
-    {
-     "id": "c2",
-     "text": "every accepted entry (name alone where the kind allows it, name=value, letter case and blanks as declared, both range edges) sets the canonical text of that option and no other"
-    },
-    {
-     "id": "c3",
-     "text": "every refused entry (just outside both edges, wrong shapes and digit counts, missing value, unknown name) is refused with a message that starts with the option name and leaves values and history unchanged; an empty entry gives nothing"
-    },
-    {
-     "id": "c4",
-     "text": "one undo or redo step walks one changed value back and forth, a new change clears the redo list, and an entry that does not change the value is not a step"
-    },
-    {
-     "id": "c5",
-     "text": "the saved text lists name=value lines in declared order, loads back to the same values, and loading counts the lines it refuses"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census88_gate/prompt.json"
-   ],
-   "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-RHINO-SPLITB-9511"
-   ]
-  },
-  {
-   "id": "D8-RHINO-CENSUS-0321",
-   "tests": [
-    "extra::FamCensusEightyEightFileReadOptions"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the set declares each option with its kind, default, range or words, a fresh prompt holds the defaults and has no history"
-    },
-    {
-     "id": "c2",
-     "text": "every accepted entry (name alone where the kind allows it, name=value, letter case and blanks as declared, both range edges) sets the canonical text of that option and no other"
-    },
-    {
-     "id": "c3",
-     "text": "every refused entry (just outside both edges, wrong shapes and digit counts, missing value, unknown name) is refused with a message that starts with the option name and leaves values and history unchanged; an empty entry gives nothing"
-    },
-    {
-     "id": "c4",
-     "text": "one undo or redo step walks one changed value back and forth, a new change clears the redo list, and an entry that does not change the value is not a step"
-    },
-    {
-     "id": "c5",
-     "text": "the saved text lists name=value lines in declared order, loads back to the same values, and loading counts the lines it refuses"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census88_gate/prompt.json"
-   ],
-   "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-RHINO-SPLITB-9512"
-   ]
-  },
-  {
-   "id": "D8-RHINO-CENSUS-0322",
-   "tests": [
-    "extra::FamCensusEightyEightFileWriteOptions"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the set declares each option with its kind, default, range or words, a fresh prompt holds the defaults and has no history"
-    },
-    {
-     "id": "c2",
-     "text": "every accepted entry (name alone where the kind allows it, name=value, letter case and blanks as declared, both range edges) sets the canonical text of that option and no other"
-    },
-    {
-     "id": "c3",
-     "text": "every refused entry (just outside both edges, wrong shapes and digit counts, missing value, unknown name) is refused with a message that starts with the option name and leaves values and history unchanged; an empty entry gives nothing"
-    },
-    {
-     "id": "c4",
-     "text": "one undo or redo step walks one changed value back and forth, a new change clears the redo list, and an entry that does not change the value is not a step"
-    },
-    {
-     "id": "c5",
-     "text": "the saved text lists name=value lines in declared order, loads back to the same values, and loading counts the lines it refuses"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census88_gate/prompt.json"
-   ],
-   "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-RHINO-SPLITB-9513"
    ]
   }
  ]
