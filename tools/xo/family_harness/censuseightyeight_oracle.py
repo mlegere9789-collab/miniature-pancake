@@ -86,30 +86,19 @@ def get_string(sp, raw):
     return (SUCCESS, v, "", -1)
 
 
-def cos_deg(a):
+def turn(a):
     m = math.fmod(a, 360.0)
-    if m < 0:
-        m += 360.0
-    if m == 0:
-        return 1.0
-    if m in (90.0, 270.0):
-        return 0.0
-    if m == 180.0:
-        return -1.0
-    return math.cos(math.radians(m))
+    return m + 360.0 if m < 0 else m
+
+
+def cos_deg(a):
+    m = turn(a)
+    return 0.0 if m in (90.0, 270.0) else math.cos(m * math.pi / 180.0)
 
 
 def sin_deg(a):
-    m = math.fmod(a, 360.0)
-    if m < 0:
-        m += 360.0
-    if m in (0.0, 180.0):
-        return 0.0
-    if m == 90.0:
-        return 1.0
-    if m == 270.0:
-        return -1.0
-    return math.sin(math.radians(m))
+    m = turn(a)
+    return 0.0 if m == 180.0 else math.sin(m * math.pi / 180.0)
 
 
 def coord(t):

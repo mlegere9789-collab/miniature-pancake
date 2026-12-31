@@ -93,13 +93,14 @@ inline void CheckDecl(const char* row, const SetDecl& want, const std::vector<k:
     if (h.kind == k::OptKind::Words) Ck(h.words == Words(w.words), row, w.name, "option words");
   }
   k::Prompt fresh(have);
+  for (std::size_t i = 0; i < have.size(); ++i) Ck(fresh.IndexOf(want.opts[i].name) == static_cast<int>(i), row, want.opts[i].name, "position of the option by name");
+  Ck(fresh.IndexOf("no_such_option") == -1 && fresh.IndexOf("") == -1, row, want.set, "unknown names have no position");
+  Ck(fresh.Count() == have.size(), row, want.set, "option count");
   std::string expect;
   for (std::size_t i = 0; i < want.opts.size(); ++i) expect += std::string(i != 0 ? "|" : "") + want.opts[i].def;
   Ck(Joined(fresh) == expect, row, want.set, "a fresh prompt holds the defaults");
   Ck(fresh.UndoDepth() == 0 && fresh.RedoDepth() == 0, row, want.set, "a fresh prompt has no history");
 }
-
-inline std::string Unescape(const std::string& s) { return s; }
 
 // Replays every script of the given label and set against a prompt built from specs.
 inline int CheckScripts(const char* row, const std::vector<Script>& scripts, const char* set, const char* label, const std::vector<k::OptSpec>& specs) {
