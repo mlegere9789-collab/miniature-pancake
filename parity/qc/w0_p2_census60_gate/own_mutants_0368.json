@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 76,
+"original": "ms::MkSwitch(\"teamwork.show_reserved_by_others\", false),",
+"mutated": "ms::MkSwitch(\"teamwork.show_reserved_by_others\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 76,
+"original": "ms::MkSwitch(\"teamwork.show_reserved_by_others\", false),",
+"mutated": "ms::MkSwitch(\"teamwork.show_reserved_by_othersx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

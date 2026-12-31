@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 61,
+"original": "ms::MkSwitch(\"layer.lock\", false),",
+"mutated": "ms::MkSwitch(\"layer.lock\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_tool_settings_table.h",
+"line": 61,
+"original": "ms::MkSwitch(\"layer.lock\", false),",
+"mutated": "ms::MkSwitch(\"layer.lockx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]
