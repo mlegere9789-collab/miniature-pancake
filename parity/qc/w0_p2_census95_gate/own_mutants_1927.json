@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 61,
+"original": "MkChoice(\"sculpt.pose.ik_mode\", {\"ik\", \"rotate\"}, \"ik\"),",
+"mutated": "MkChoice(\"sculpt.pose.ik_mode\", {\"ik\", \"rotate\"}, \"rotate\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 61,
+"original": "MkChoice(\"sculpt.pose.ik_mode\", {\"ik\", \"rotate\"}, \"ik\"),",
+"mutated": "MkChoice(\"sculpt.pose.ik_modex\", {\"ik\", \"rotate\"}, \"ik\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 61,
+"original": "MkChoice(\"sculpt.pose.ik_mode\", {\"ik\", \"rotate\"}, \"ik\"),",
+"mutated": "MkChoice(\"sculpt.pose.ik_mode\", {\"ikz\", \"rotate\"}, \"ik\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 61,
+"original": "MkChoice(\"sculpt.pose.ik_mode\", {\"ik\", \"rotate\"}, \"ik\"),",
+"mutated": "MkChoice(\"sculpt.pose.ik_mode\", {\"ik\"}, \"ik\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 61,
+"original": "MkChoice(\"sculpt.pose.ik_mode\", {\"ik\", \"rotate\"}, \"ik\"),",
+"mutated": "MkChoice(\"sculpt.pose.ik_mode\", {\"ik\", \"rotate\", \"zz\"}, \"ik\"),",
+"status": "killed",
+"round": "word added"
+}
+]

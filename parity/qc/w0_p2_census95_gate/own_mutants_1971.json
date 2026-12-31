@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 30,
+"original": "MkChoice(\"anim.driver.target_kind\", {\"property\", \"transform_channel\", \"rotation_difference\", \"distance\", \"context_property\", \"shape_key\"}, \"property\"),",
+"mutated": "MkChoice(\"anim.driver.target_kind\", {\"property\", \"transform_channel\", \"rotation_difference\", \"distance\", \"context_property\", \"shape_key\"}, \"transform_channel\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 30,
+"original": "MkChoice(\"anim.driver.target_kind\", {\"property\", \"transform_channel\", \"rotation_difference\", \"distance\", \"context_property\", \"shape_key\"}, \"property\"),",
+"mutated": "MkChoice(\"anim.driver.target_kindx\", {\"property\", \"transform_channel\", \"rotation_difference\", \"distance\", \"context_property\", \"shape_key\"}, \"property\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 30,
+"original": "MkChoice(\"anim.driver.target_kind\", {\"property\", \"transform_channel\", \"rotation_difference\", \"distance\", \"context_property\", \"shape_key\"}, \"property\"),",
+"mutated": "MkChoice(\"anim.driver.target_kind\", {\"propertyz\", \"transform_channel\", \"rotation_difference\", \"distance\", \"context_property\", \"shape_key\"}, \"property\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 30,
+"original": "MkChoice(\"anim.driver.target_kind\", {\"property\", \"transform_channel\", \"rotation_difference\", \"distance\", \"context_property\", \"shape_key\"}, \"property\"),",
+"mutated": "MkChoice(\"anim.driver.target_kind\", {\"property\", \"transform_channel\", \"rotation_difference\", \"distance\", \"context_property\"}, \"property\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 30,
+"original": "MkChoice(\"anim.driver.target_kind\", {\"property\", \"transform_channel\", \"rotation_difference\", \"distance\", \"context_property\", \"shape_key\"}, \"property\"),",
+"mutated": "MkChoice(\"anim.driver.target_kind\", {\"property\", \"transform_channel\", \"rotation_difference\", \"distance\", \"context_property\", \"shape_key\", \"zz\"}, \"property\"),",
+"status": "killed",
+"round": "word added"
+}
+]

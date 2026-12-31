@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 37,
+"original": "MkSwitch(\"anim.preview_range.enabled\", false),",
+"mutated": "MkSwitch(\"anim.preview_range.enabled\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 37,
+"original": "MkSwitch(\"anim.preview_range.enabled\", false),",
+"mutated": "MkSwitch(\"anim.preview_range.enabledx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

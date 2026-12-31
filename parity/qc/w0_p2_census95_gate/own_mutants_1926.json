@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 60,
+"original": "MkWhole(\"sculpt.pose.segments\", 2, 1, 64),",
+"mutated": "MkWhole(\"sculpt.pose.segments\", 3, 1, 64),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 60,
+"original": "MkWhole(\"sculpt.pose.segments\", 2, 1, 64),",
+"mutated": "MkWhole(\"sculpt.pose.segmentsx\", 2, 1, 64),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 60,
+"original": "MkWhole(\"sculpt.pose.segments\", 2, 1, 64),",
+"mutated": "MkWhole(\"sculpt.pose.segments\", 2, 2, 64),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 60,
+"original": "MkWhole(\"sculpt.pose.segments\", 2, 1, 64),",
+"mutated": "MkWhole(\"sculpt.pose.segments\", 2, 0, 64),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 60,
+"original": "MkWhole(\"sculpt.pose.segments\", 2, 1, 64),",
+"mutated": "MkWhole(\"sculpt.pose.segments\", 2, 1, 65),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 60,
+"original": "MkWhole(\"sculpt.pose.segments\", 2, 1, 64),",
+"mutated": "MkWhole(\"sculpt.pose.segments\", 2, 1, 63),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

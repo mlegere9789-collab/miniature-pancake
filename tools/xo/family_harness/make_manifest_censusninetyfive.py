@@ -60,7 +60,7 @@ def row_gates(rid):
 
 
 manifest = {"batch_id": a.batch_id, "branch": a.branch,
-            "scope_note": "These credits cover 60 Blender census rows (render quality, sampling, denoising, motion blur, film, output and engine options) whose feature the kernel has as a typed render settings table; each row is rewritten into a measurable clause set (declared kind and default, accepted and refused texts, save and reload, load counting, undo and redo, and for two rows a closed-form effect) and pinned by tables from an independent Python model; none claims that a rendered image equals the reference application image.",
+            "scope_note": "These credits cover 51 Blender census rows (animation, driver, keyframe, strip, bake, armature, posing, cloth and pose sculpting, overlay and particle options) whose feature the kernel has as a typed settings table; each row is rewritten into a measurable clause set (declared kind and default, accepted and refused texts, save and reload, load counting, undo and redo, and for three rows a closed-form effect) and pinned by tables from an independent Python model; none claims that a rendered image equals the reference application image.",
             "claim_map": claims, "rows": []}
 lines = []
 for r in rows:

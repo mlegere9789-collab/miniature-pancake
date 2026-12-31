@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 40,
+"original": "MkChoice(\"anim.nla.extrapolation\", {\"hold\", \"hold_forward\", \"nothing\"}, \"hold\"),",
+"mutated": "MkChoice(\"anim.nla.extrapolation\", {\"hold\", \"hold_forward\", \"nothing\"}, \"hold_forward\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 40,
+"original": "MkChoice(\"anim.nla.extrapolation\", {\"hold\", \"hold_forward\", \"nothing\"}, \"hold\"),",
+"mutated": "MkChoice(\"anim.nla.extrapolationx\", {\"hold\", \"hold_forward\", \"nothing\"}, \"hold\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 40,
+"original": "MkChoice(\"anim.nla.extrapolation\", {\"hold\", \"hold_forward\", \"nothing\"}, \"hold\"),",
+"mutated": "MkChoice(\"anim.nla.extrapolation\", {\"holdz\", \"hold_forward\", \"nothing\"}, \"hold\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 40,
+"original": "MkChoice(\"anim.nla.extrapolation\", {\"hold\", \"hold_forward\", \"nothing\"}, \"hold\"),",
+"mutated": "MkChoice(\"anim.nla.extrapolation\", {\"hold\", \"hold_forward\"}, \"hold\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 40,
+"original": "MkChoice(\"anim.nla.extrapolation\", {\"hold\", \"hold_forward\", \"nothing\"}, \"hold\"),",
+"mutated": "MkChoice(\"anim.nla.extrapolation\", {\"hold\", \"hold_forward\", \"nothing\", \"zz\"}, \"hold\"),",
+"status": "killed",
+"round": "word added"
+}
+]
