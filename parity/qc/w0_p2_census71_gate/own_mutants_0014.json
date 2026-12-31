@@ -326,5 +326,245 @@
 "mutated": "while (b > a && (s[b - 1] == ' ' || s[b - 1] == '\\t' || s[b - 1] == '\\v')) --b;",
 "status": "killed",
 "round": "TrimBlanks also trims a trailing vertical tab"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 105,
+"original": "if (canon == cur) return true;  // unchanged: accepted, nothing to undo",
+"mutated": "if (canon == cur) { journal_.resize(cursor_); return true; }",
+"status": "killed",
+"round": "Set clears the redo list when the value is unchanged"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 105,
+"original": "if (canon == cur) return true;  // unchanged: accepted, nothing to undo",
+"mutated": "if (canon == cur) { if (journal_.size() >= cursor_ + 2) journal_.resize(cursor_); return true; }",
+"status": "killed",
+"round": "Set clears the redo list when the value is unchanged and two or more are pending"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 105,
+"original": "if (canon == cur) return true;  // unchanged: accepted, nothing to undo",
+"mutated": "if (canon == cur) { if (cursor_ == 0 && !journal_.empty()) journal_.clear(); return true; }",
+"status": "killed",
+"round": "Set clears the journal when the value is unchanged at cursor 0 with redo pending"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 105,
+"original": "if (canon == cur) return true;  // unchanged: accepted, nothing to undo",
+"mutated": "if (canon == cur) { if (journal_.size() > cursor_) journal_.pop_back(); return true; }",
+"status": "killed",
+"round": "Set drops the last redo entry when the value is unchanged"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 105,
+"original": "if (canon == cur) return true;  // unchanged: accepted, nothing to undo",
+"mutated": "if (canon == cur) { if (journal_.size() == cursor_ + 1) journal_.resize(cursor_); return true; }",
+"status": "killed",
+"round": "Set clears the redo list when the value is unchanged and exactly one is pending"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 105,
+"original": "if (canon == cur) return true;  // unchanged: accepted, nothing to undo",
+"mutated": "if (canon == cur) { if (cursor_ > 0 && journal_.size() > cursor_) --cursor_; return true; }",
+"status": "killed",
+"round": "Set moves the cursor back when the value is unchanged"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 103,
+"original": "if (!ms::Canonical(*sp, text, canon, msg)) return false;",
+"mutated": "if (!ms::Canonical(*sp, text, canon, msg)) { journal_.resize(cursor_); return false; }",
+"status": "killed",
+"round": "a refused text clears the redo list"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 103,
+"original": "if (!ms::Canonical(*sp, text, canon, msg)) return false;",
+"mutated": "if (!ms::Canonical(*sp, text, canon, msg)) { if (journal_.size() >= cursor_ + 2) journal_.resize(cursor_); return false; }",
+"status": "killed",
+"round": "a refused text clears the redo list when two or more are pending"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 103,
+"original": "if (!ms::Canonical(*sp, text, canon, msg)) return false;",
+"mutated": "if (!ms::Canonical(*sp, text, canon, msg)) { if (cursor_ == 0 && !journal_.empty()) journal_.clear(); return false; }",
+"status": "killed",
+"round": "a refused text clears the journal at cursor 0 with redo pending"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 103,
+"original": "if (!ms::Canonical(*sp, text, canon, msg)) return false;",
+"mutated": "if (!ms::Canonical(*sp, text, canon, msg)) { if (journal_.size() > cursor_) journal_.pop_back(); return false; }",
+"status": "killed",
+"round": "a refused text drops the last redo entry"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 103,
+"original": "if (!ms::Canonical(*sp, text, canon, msg)) return false;",
+"mutated": "if (!ms::Canonical(*sp, text, canon, msg)) { if (cursor_ > 0 && journal_.size() > cursor_) --cursor_; return false; }",
+"status": "killed",
+"round": "a refused text moves the cursor back"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 101,
+"original": "if (!sp) { msg = key + \": no such setting\"; return false; }",
+"mutated": "if (!sp) { msg = key + \": no such setting\"; journal_.resize(cursor_); return false; }",
+"status": "killed",
+"round": "an unknown key clears the redo list"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 101,
+"original": "if (!sp) { msg = key + \": no such setting\"; return false; }",
+"mutated": "if (!sp) { msg = key + \": no such setting\"; journal_.clear(); cursor_ = 0; return false; }",
+"status": "killed",
+"round": "an unknown key clears the whole journal"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 101,
+"original": "if (!sp) { msg = key + \": no such setting\"; return false; }",
+"mutated": "if (!sp) { msg = key + \": no such setting\"; if (cursor_ > 0 && journal_.size() > cursor_) --cursor_; return false; }",
+"status": "killed",
+"round": "an unknown key moves the cursor back"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 155,
+"original": "return bad;",
+"mutated": "return bad > 5 ? 5 : bad;",
+"status": "killed",
+"round": "Load caps the count at 5"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 155,
+"original": "return bad;",
+"mutated": "return bad > 6 ? 6 : bad;",
+"status": "killed",
+"round": "Load caps the count at 6"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 155,
+"original": "return bad;",
+"mutated": "return bad > 8 ? 8 : bad;",
+"status": "killed",
+"round": "Load caps the count at 8"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 149,
+"original": "if (eq == std::string::npos) { ++bad; continue; }",
+"mutated": "if (eq == std::string::npos) { if (++bad >= 5) break; continue; }",
+"status": "killed",
+"round": "Load stops reading after the fifth unusable line"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 148,
+"original": "const size_t eq = t.find('=');",
+"mutated": "const size_t eq = t.rfind('=');",
+"status": "killed",
+"round": "Load splits a line at its last equals sign"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 38,
+"original": "while (a < b && (s[a] == ' ' || s[a] == '\\t')) ++a;",
+"mutated": "while (a < b && (s[a] == ' ' || s[a] == '\\t' || s[a] == '\\x7f')) ++a;",
+"status": "killed",
+"round": "TrimBlanks also trims a leading DEL"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 39,
+"original": "while (b > a && (s[b - 1] == ' ' || s[b - 1] == '\\t')) --b;",
+"mutated": "while (b > a && (s[b - 1] == ' ' || s[b - 1] == '\\t' || s[b - 1] == '\\x7f')) --b;",
+"status": "killed",
+"round": "TrimBlanks also trims a trailing DEL"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 38,
+"original": "while (a < b && (s[a] == ' ' || s[a] == '\\t')) ++a;",
+"mutated": "while (a < b && (s[a] == ' ' || s[a] == '\\t' || s[a] == '\\x1b')) ++a;",
+"status": "killed",
+"round": "TrimBlanks also trims a leading ESC"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 39,
+"original": "while (b > a && (s[b - 1] == ' ' || s[b - 1] == '\\t')) --b;",
+"mutated": "while (b > a && (s[b - 1] == ' ' || s[b - 1] == '\\t' || s[b - 1] == '\\x1b')) --b;",
+"status": "killed",
+"round": "TrimBlanks also trims a trailing ESC"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 38,
+"original": "while (a < b && (s[a] == ' ' || s[a] == '\\t')) ++a;",
+"mutated": "while (a < b && (s[a] == ' ' || s[a] == '\\t' || s[a] == '\\x1f')) ++a;",
+"status": "killed",
+"round": "TrimBlanks also trims a leading unit separator"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 39,
+"original": "while (b > a && (s[b - 1] == ' ' || s[b - 1] == '\\t')) --b;",
+"mutated": "while (b > a && (s[b - 1] == ' ' || s[b - 1] == '\\t' || s[b - 1] == '\\x1f')) --b;",
+"status": "killed",
+"round": "TrimBlanks also trims a trailing unit separator"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 259,
+"original": "if (static_cast<unsigned char>(c) < 0x20 || c == 0x7f) { msg = sp.key + \": control characters are not allowed\"; return false; }",
+"mutated": "if (static_cast<unsigned char>(c) < 0x1f || c == 0x7f) { msg = sp.key + \": control characters are not allowed\"; return false; }",
+"status": "killed",
+"round": "a unit separator (0x1f) is accepted in a text"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 259,
+"original": "if (static_cast<unsigned char>(c) < 0x20 || c == 0x7f) { msg = sp.key + \": control characters are not allowed\"; return false; }",
+"mutated": "if (static_cast<unsigned char>(c) < 0x20) { msg = sp.key + \": control characters are not allowed\"; return false; }",
+"status": "killed",
+"round": "a DEL (0x7f) is accepted in a text"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 261,
+"original": "if (t.size() > sp.max_len) { msg = sp.key + \": too long\"; return false; }",
+"mutated": "if (raw.size() > sp.max_len) { msg = sp.key + \": too long\"; return false; }",
+"status": "killed",
+"round": "a text's length is measured before its blanks are removed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 262,
+"original": "canon = t;",
+"mutated": "{ std::string u; for (char ch : t) if (!(ch == ' ' && !u.empty() && u.back() == ' ')) u += ch; canon = u; }",
+"status": "killed",
+"round": "a text's doubled blanks inside are collapsed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 262,
+"original": "canon = t;",
+"mutated": "{ std::string u; for (char ch : t) if (ch != ' ') u += ch; canon = u; }",
+"status": "killed",
+"round": "a text's interior blanks are all removed"
 }
 ]
