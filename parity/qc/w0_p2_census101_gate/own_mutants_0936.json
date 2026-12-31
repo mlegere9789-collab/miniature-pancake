@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 79,
+"original": "MkChoice(\"coordinate_entry.priority\", {\"running_snap\", \"keyboard\", \"keyboard_except_scripts\"}, \"keyboard_except_scripts\"),",
+"mutated": "MkChoice(\"coordinate_entry.priority\", {\"running_snap\", \"keyboard\", \"keyboard_except_scripts\"}, \"running_snap\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 79,
+"original": "MkChoice(\"coordinate_entry.priority\", {\"running_snap\", \"keyboard\", \"keyboard_except_scripts\"}, \"keyboard_except_scripts\"),",
+"mutated": "MkChoice(\"coordinate_entry.priorityx\", {\"running_snap\", \"keyboard\", \"keyboard_except_scripts\"}, \"keyboard_except_scripts\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 79,
+"original": "MkChoice(\"coordinate_entry.priority\", {\"running_snap\", \"keyboard\", \"keyboard_except_scripts\"}, \"keyboard_except_scripts\"),",
+"mutated": "MkChoice(\"coordinate_entry.priority\", {\"running_snapz\", \"keyboard\", \"keyboard_except_scripts\"}, \"keyboard_except_scripts\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 79,
+"original": "MkChoice(\"coordinate_entry.priority\", {\"running_snap\", \"keyboard\", \"keyboard_except_scripts\"}, \"keyboard_except_scripts\"),",
+"mutated": "MkChoice(\"coordinate_entry.priority\", {\"keyboard\", \"keyboard_except_scripts\"}, \"keyboard_except_scripts\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 79,
+"original": "MkChoice(\"coordinate_entry.priority\", {\"running_snap\", \"keyboard\", \"keyboard_except_scripts\"}, \"keyboard_except_scripts\"),",
+"mutated": "MkChoice(\"coordinate_entry.priority\", {\"running_snap\", \"keyboard\", \"keyboard_except_scripts\", \"auto\"}, \"keyboard_except_scripts\"),",
+"status": "killed",
+"round": "extra word appended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 79,
+"original": "MkChoice(\"coordinate_entry.priority\", {\"running_snap\", \"keyboard\", \"keyboard_except_scripts\"}, \"keyboard_except_scripts\"),",
+"mutated": "MkChoice(\"coordinate_entry.priority\", {\"none\", \"running_snap\", \"keyboard\", \"keyboard_except_scripts\"}, \"keyboard_except_scripts\"),",
+"status": "killed",
+"round": "extra word prepended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 79,
+"original": "MkChoice(\"coordinate_entry.priority\", {\"running_snap\", \"keyboard\", \"keyboard_except_scripts\"}, \"keyboard_except_scripts\"),",
+"mutated": "MkChoice(\"coordinate_entry.priority\", {\"keyboard_except_scripts\", \"keyboard\", \"running_snap\"}, \"keyboard_except_scripts\"),",
+"status": "killed",
+"round": "first and last word swapped"
+}
+]

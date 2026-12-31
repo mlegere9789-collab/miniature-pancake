@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 49,
+"original": "MkSwitch(\"sysvar.visual_style_intersection_edges\", false),",
+"mutated": "MkSwitch(\"sysvar.visual_style_intersection_edges\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 49,
+"original": "MkSwitch(\"sysvar.visual_style_intersection_edges\", false),",
+"mutated": "MkSwitch(\"sysvar.visual_style_intersection_edgesx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

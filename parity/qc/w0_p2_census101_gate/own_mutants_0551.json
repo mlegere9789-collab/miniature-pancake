@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 38,
+"original": "MkChoice(\"sysvar.start_page_mode\", {\"hidden\", \"shown\", \"on_demand\"}, \"shown\"),",
+"mutated": "MkChoice(\"sysvar.start_page_mode\", {\"hidden\", \"shown\", \"on_demand\"}, \"hidden\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 38,
+"original": "MkChoice(\"sysvar.start_page_mode\", {\"hidden\", \"shown\", \"on_demand\"}, \"shown\"),",
+"mutated": "MkChoice(\"sysvar.start_page_modex\", {\"hidden\", \"shown\", \"on_demand\"}, \"shown\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 38,
+"original": "MkChoice(\"sysvar.start_page_mode\", {\"hidden\", \"shown\", \"on_demand\"}, \"shown\"),",
+"mutated": "MkChoice(\"sysvar.start_page_mode\", {\"hiddenz\", \"shown\", \"on_demand\"}, \"shown\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 38,
+"original": "MkChoice(\"sysvar.start_page_mode\", {\"hidden\", \"shown\", \"on_demand\"}, \"shown\"),",
+"mutated": "MkChoice(\"sysvar.start_page_mode\", {\"hidden\", \"shown\"}, \"shown\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 38,
+"original": "MkChoice(\"sysvar.start_page_mode\", {\"hidden\", \"shown\", \"on_demand\"}, \"shown\"),",
+"mutated": "MkChoice(\"sysvar.start_page_mode\", {\"hidden\", \"shown\", \"on_demand\", \"auto\"}, \"shown\"),",
+"status": "killed",
+"round": "extra word appended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 38,
+"original": "MkChoice(\"sysvar.start_page_mode\", {\"hidden\", \"shown\", \"on_demand\"}, \"shown\"),",
+"mutated": "MkChoice(\"sysvar.start_page_mode\", {\"none\", \"hidden\", \"shown\", \"on_demand\"}, \"shown\"),",
+"status": "killed",
+"round": "extra word prepended"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 38,
+"original": "MkChoice(\"sysvar.start_page_mode\", {\"hidden\", \"shown\", \"on_demand\"}, \"shown\"),",
+"mutated": "MkChoice(\"sysvar.start_page_mode\", {\"on_demand\", \"shown\", \"hidden\"}, \"shown\"),",
+"status": "killed",
+"round": "first and last word swapped"
+}
+]

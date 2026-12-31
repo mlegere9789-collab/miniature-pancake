@@ -4,7 +4,7 @@
  "scope_note": "These credits cover 60 AutoCAD census rows (system variables and Options dialog settings) whose feature the kernel has as a typed drafting and system option settings table; each row is rewritten into a measurable clause set (declared kind and default, accepted and refused texts, save and reload, load counting, undo and redo) and pinned by tables from an independent Python model; none claims that a drawing or an edit equals the reference application result.",
  "claim_map": {
   "file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
-  "note": "Claimed code, two groups, every mutant the tool generates (--max-per-line 100, --max 3000, above the candidate counts, nothing sampled out) at the code tip (the commit that last changed a header or a test) (later commits only add register rows, gate records and tools). Group 'settings': the whole drafting option header (BuildRegistry, Registry, FindSpec, Store Has/Get/Number/Set/Undo/Redo/UndoDepth/RedoDepth/Save/Load/Reset), lines 1-188, seed 10171. Group 'table': the code of the shared typed settings table (model_settings_table.h) that this header relies on for the five kinds it uses (switch, word list, whole number, real, text): TrimBlanks, Lower, MkSwitch, MkChoice, MkWhole, RealText and MkReal (lines 36-90), MkText (lines 100-109), AllDigits and Canonical with the switch, word, whole, real cases (lines 184-245) and the text case (lines 257-264), seed 10172. Not claimed: the colour kind (MkColour, its Canonical case), the table's own BuildRegistry, Registry, FindSpec and Model. The Mk calls of the registry (defaults, bounds, words, keys, length limits, empty flags) are additionally covered by hand-made mutants (own_mutants_*.json: fifteen kinds of change applied to every setting line (including an extra, a prepended and a reordered word), plus three precisions of the real text format string, all killed).",
+  "note": "Claimed code, two groups, every mutant the tool generates (--max-per-line 100, --max 3000, above the candidate counts, nothing sampled out) at the code tip (the commit that last changed a header or a test; later commits only add register rows, gate records and tools). Group 'settings': the whole drafting option header (BuildRegistry, Registry, FindSpec, Store Has/Get/Number/Set/Undo/Redo/UndoDepth/RedoDepth/Save/Load/Reset), lines 1-188, seed 10191. Group 'table': the code of the shared typed settings table (model_settings_table.h) that this header relies on for the five kinds it uses (switch, word list, whole number, real, text): TrimBlanks, Lower, MkSwitch, MkChoice, MkWhole, RealText and MkReal (lines 36-90), MkText (lines 100-109), AllDigits and Canonical with the switch, word, whole, real cases (lines 184-245) and the text case (lines 257-264), seed 10192. Not claimed: the colour kind (MkColour, its Canonical case), the table's own BuildRegistry, Registry, FindSpec and Model. The Mk calls of the registry (defaults, bounds, words, keys, length limits, empty flags) and the control character test of the text kind are additionally covered by hand-made mutants (own_mutants_*.json: fifteen kinds of change applied to every setting line (including an extra, a prepended and a reordered word), three precisions of the real text format string, and four changes of the control character test, all killed).",
   "tests_run": "all 60 tests of the family",
   "groups": [
    {
@@ -16,9 +16,7 @@
     "rows": [
      "D8-AUTOCAD-CENSUS-0195",
      "D8-AUTOCAD-CENSUS-0229",
-     "D8-AUTOCAD-CENSUS-0323",
      "D8-AUTOCAD-CENSUS-0331",
-     "D8-AUTOCAD-CENSUS-0342",
      "D8-AUTOCAD-CENSUS-0363",
      "D8-AUTOCAD-CENSUS-0409",
      "D8-AUTOCAD-CENSUS-0410",
@@ -26,9 +24,7 @@
      "D8-AUTOCAD-CENSUS-0484",
      "D8-AUTOCAD-CENSUS-0499",
      "D8-AUTOCAD-CENSUS-0551",
-     "D8-AUTOCAD-CENSUS-0564",
      "D8-AUTOCAD-CENSUS-0565",
-     "D8-AUTOCAD-CENSUS-0570",
      "D8-AUTOCAD-CENSUS-0577",
      "D8-AUTOCAD-CENSUS-0583",
      "D8-AUTOCAD-CENSUS-0590",
@@ -42,6 +38,7 @@
      "D8-AUTOCAD-CENSUS-0613",
      "D8-AUTOCAD-CENSUS-0624",
      "D8-AUTOCAD-CENSUS-0630",
+     "D8-AUTOCAD-CENSUS-0560",
      "D8-AUTOCAD-CENSUS-0631",
      "D8-AUTOCAD-CENSUS-0632",
      "D8-AUTOCAD-CENSUS-0634",
@@ -63,7 +60,6 @@
      "D8-AUTOCAD-CENSUS-0972",
      "D8-AUTOCAD-CENSUS-0973",
      "D8-AUTOCAD-CENSUS-0974",
-     "D8-AUTOCAD-CENSUS-0982",
      "D8-AUTOCAD-CENSUS-0989",
      "D8-AUTOCAD-CENSUS-0992",
      "D8-AUTOCAD-CENSUS-0994",
@@ -73,6 +69,10 @@
      "D8-AUTOCAD-CENSUS-1188",
      "D8-AUTOCAD-CENSUS-1189",
      "D8-AUTOCAD-CENSUS-0955",
+     "D8-AUTOCAD-CENSUS-0951",
+     "D8-AUTOCAD-CENSUS-0964",
+     "D8-AUTOCAD-CENSUS-0861",
+     "D8-AUTOCAD-CENSUS-0866",
      "D8-AUTOCAD-CENSUS-0993"
     ]
    },
@@ -85,9 +85,7 @@
     "rows": [
      "D8-AUTOCAD-CENSUS-0195",
      "D8-AUTOCAD-CENSUS-0229",
-     "D8-AUTOCAD-CENSUS-0323",
      "D8-AUTOCAD-CENSUS-0331",
-     "D8-AUTOCAD-CENSUS-0342",
      "D8-AUTOCAD-CENSUS-0363",
      "D8-AUTOCAD-CENSUS-0409",
      "D8-AUTOCAD-CENSUS-0410",
@@ -95,9 +93,7 @@
      "D8-AUTOCAD-CENSUS-0484",
      "D8-AUTOCAD-CENSUS-0499",
      "D8-AUTOCAD-CENSUS-0551",
-     "D8-AUTOCAD-CENSUS-0564",
      "D8-AUTOCAD-CENSUS-0565",
-     "D8-AUTOCAD-CENSUS-0570",
      "D8-AUTOCAD-CENSUS-0577",
      "D8-AUTOCAD-CENSUS-0583",
      "D8-AUTOCAD-CENSUS-0590",
@@ -111,6 +107,7 @@
      "D8-AUTOCAD-CENSUS-0613",
      "D8-AUTOCAD-CENSUS-0624",
      "D8-AUTOCAD-CENSUS-0630",
+     "D8-AUTOCAD-CENSUS-0560",
      "D8-AUTOCAD-CENSUS-0631",
      "D8-AUTOCAD-CENSUS-0632",
      "D8-AUTOCAD-CENSUS-0634",
@@ -132,7 +129,6 @@
      "D8-AUTOCAD-CENSUS-0972",
      "D8-AUTOCAD-CENSUS-0973",
      "D8-AUTOCAD-CENSUS-0974",
-     "D8-AUTOCAD-CENSUS-0982",
      "D8-AUTOCAD-CENSUS-0989",
      "D8-AUTOCAD-CENSUS-0992",
      "D8-AUTOCAD-CENSUS-0994",
@@ -142,6 +138,10 @@
      "D8-AUTOCAD-CENSUS-1188",
      "D8-AUTOCAD-CENSUS-1189",
      "D8-AUTOCAD-CENSUS-0955",
+     "D8-AUTOCAD-CENSUS-0951",
+     "D8-AUTOCAD-CENSUS-0964",
+     "D8-AUTOCAD-CENSUS-0861",
+     "D8-AUTOCAD-CENSUS-0866",
      "D8-AUTOCAD-CENSUS-0993"
     ]
    }
@@ -231,47 +231,6 @@
    ]
   },
   {
-   "id": "D8-AUTOCAD-CENSUS-0323",
-   "tests": [
-    "extra::FamCensusOneHundredOneSysvarToleranceZeroSuppression"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-    },
-    {
-     "id": "c2",
-     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-    },
-    {
-     "id": "c3",
-     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
-    },
-    {
-     "id": "c4",
-     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-    },
-    {
-     "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-    },
-    {
-     "id": "c6",
-     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census101_gate/settings.json",
-    "parity/qc/w0_p2_census101_gate/table.json"
-   ],
-   "own_mutants": 6,
-   "own_killed": 6,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-3932"
-   ]
-  },
-  {
    "id": "D8-AUTOCAD-CENSUS-0331",
    "tests": [
     "extra::FamCensusOneHundredOneSysvarDragVisualStyle"
@@ -306,51 +265,10 @@
     "parity/qc/w0_p2_census101_gate/settings.json",
     "parity/qc/w0_p2_census101_gate/table.json"
    ],
-   "own_mutants": 5,
-   "own_killed": 5,
+   "own_mutants": 9,
+   "own_killed": 9,
    "split_rows": [
-    "D8-AUTOCAD-SPLITB-3933"
-   ]
-  },
-  {
-   "id": "D8-AUTOCAD-CENSUS-0342",
-   "tests": [
-    "extra::FamCensusOneHundredOneSysvarXrefHighlightOnSelect"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-    },
-    {
-     "id": "c2",
-     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-    },
-    {
-     "id": "c3",
-     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
-    },
-    {
-     "id": "c4",
-     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-    },
-    {
-     "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-    },
-    {
-     "id": "c6",
-     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census101_gate/settings.json",
-    "parity/qc/w0_p2_census101_gate/table.json"
-   ],
-   "own_mutants": 2,
-   "own_killed": 2,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-3934"
+    "D8-AUTOCAD-SPLITB-3932"
    ]
   },
   {
@@ -391,7 +309,7 @@
    "own_mutants": 2,
    "own_killed": 2,
    "split_rows": [
-    "D8-AUTOCAD-SPLITB-3935"
+    "D8-AUTOCAD-SPLITB-3933"
    ]
   },
   {
@@ -429,10 +347,10 @@
     "parity/qc/w0_p2_census101_gate/settings.json",
     "parity/qc/w0_p2_census101_gate/table.json"
    ],
-   "own_mutants": 5,
-   "own_killed": 5,
+   "own_mutants": 9,
+   "own_killed": 9,
    "split_rows": [
-    "D8-AUTOCAD-SPLITB-3936"
+    "D8-AUTOCAD-SPLITB-3934"
    ]
   },
   {
@@ -470,10 +388,10 @@
     "parity/qc/w0_p2_census101_gate/settings.json",
     "parity/qc/w0_p2_census101_gate/table.json"
    ],
-   "own_mutants": 5,
-   "own_killed": 5,
+   "own_mutants": 9,
+   "own_killed": 9,
    "split_rows": [
-    "D8-AUTOCAD-SPLITB-3937"
+    "D8-AUTOCAD-SPLITB-3935"
    ]
   },
   {
@@ -514,7 +432,7 @@
    "own_mutants": 2,
    "own_killed": 2,
    "split_rows": [
-    "D8-AUTOCAD-SPLITB-3938"
+    "D8-AUTOCAD-SPLITB-3936"
    ]
   },
   {
@@ -552,10 +470,10 @@
     "parity/qc/w0_p2_census101_gate/settings.json",
     "parity/qc/w0_p2_census101_gate/table.json"
    ],
-   "own_mutants": 5,
-   "own_killed": 5,
+   "own_mutants": 9,
+   "own_killed": 9,
    "split_rows": [
-    "D8-AUTOCAD-SPLITB-3939"
+    "D8-AUTOCAD-SPLITB-3937"
    ]
   },
   {
@@ -596,7 +514,7 @@
    "own_mutants": 6,
    "own_killed": 6,
    "split_rows": [
-    "D8-AUTOCAD-SPLITB-3940"
+    "D8-AUTOCAD-SPLITB-3938"
    ]
   },
   {
@@ -637,48 +555,7 @@
    "own_mutants": 7,
    "own_killed": 7,
    "split_rows": [
-    "D8-AUTOCAD-SPLITB-3941"
-   ]
-  },
-  {
-   "id": "D8-AUTOCAD-CENSUS-0564",
-   "tests": [
-    "extra::FamCensusOneHundredOneSysvarLogTextEncoding"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly ansi, utf8, utf16le, utf16be in that order"
-    },
-    {
-     "id": "c2",
-     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-    },
-    {
-     "id": "c3",
-     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
-    },
-    {
-     "id": "c4",
-     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-    },
-    {
-     "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-    },
-    {
-     "id": "c6",
-     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census101_gate/settings.json",
-    "parity/qc/w0_p2_census101_gate/table.json"
-   ],
-   "own_mutants": 7,
-   "own_killed": 7,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-3942"
+    "D8-AUTOCAD-SPLITB-3939"
    ]
   },
   {
@@ -719,48 +596,7 @@
    "own_mutants": 6,
    "own_killed": 6,
    "split_rows": [
-    "D8-AUTOCAD-SPLITB-3943"
-   ]
-  },
-  {
-   "id": "D8-AUTOCAD-CENSUS-0570",
-   "tests": [
-    "extra::FamCensusOneHundredOneSysvarTraceWidth"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-    },
-    {
-     "id": "c2",
-     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-    },
-    {
-     "id": "c3",
-     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
-    },
-    {
-     "id": "c4",
-     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-    },
-    {
-     "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-    },
-    {
-     "id": "c6",
-     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census101_gate/settings.json",
-    "parity/qc/w0_p2_census101_gate/table.json"
-   ],
-   "own_mutants": 10,
-   "own_killed": 10,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-3944"
+    "D8-AUTOCAD-SPLITB-3940"
    ]
   },
   {
@@ -798,10 +634,10 @@
     "parity/qc/w0_p2_census101_gate/settings.json",
     "parity/qc/w0_p2_census101_gate/table.json"
    ],
-   "own_mutants": 5,
-   "own_killed": 5,
+   "own_mutants": 9,
+   "own_killed": 9,
    "split_rows": [
-    "D8-AUTOCAD-SPLITB-3945"
+    "D8-AUTOCAD-SPLITB-3941"
    ]
   },
   {
@@ -839,10 +675,10 @@
     "parity/qc/w0_p2_census101_gate/settings.json",
     "parity/qc/w0_p2_census101_gate/table.json"
    ],
-   "own_mutants": 5,
-   "own_killed": 5,
+   "own_mutants": 9,
+   "own_killed": 9,
    "split_rows": [
-    "D8-AUTOCAD-SPLITB-3946"
+    "D8-AUTOCAD-SPLITB-3942"
    ]
   },
   {
@@ -883,7 +719,7 @@
    "own_mutants": 6,
    "own_killed": 6,
    "split_rows": [
-    "D8-AUTOCAD-SPLITB-3947"
+    "D8-AUTOCAD-SPLITB-3943"
    ]
   },
   {
@@ -924,7 +760,7 @@
    "own_mutants": 6,
    "own_killed": 6,
    "split_rows": [
-    "D8-AUTOCAD-SPLITB-3948"
+    "D8-AUTOCAD-SPLITB-3944"
    ]
   },
   {
@@ -965,7 +801,7 @@
    "own_mutants": 2,
    "own_killed": 2,
    "split_rows": [
-    "D8-AUTOCAD-SPLITB-3949"
+    "D8-AUTOCAD-SPLITB-3945"
    ]
   },
   {
@@ -1006,7 +842,7 @@
    "own_mutants": 2,
    "own_killed": 2,
    "split_rows": [
-    "D8-AUTOCAD-SPLITB-3950"
+    "D8-AUTOCAD-SPLITB-3946"
    ]
   },
   {
@@ -1047,7 +883,7 @@
    "own_mutants": 6,
    "own_killed": 6,
    "split_rows": [
-    "D8-AUTOCAD-SPLITB-3951"
+    "D8-AUTOCAD-SPLITB-3947"
    ]
   },
   {
@@ -1088,7 +924,7 @@
    "own_mutants": 7,
    "own_killed": 7,
    "split_rows": [
-    "D8-AUTOCAD-SPLITB-3952"
+    "D8-AUTOCAD-SPLITB-3948"
    ]
   },
   {
@@ -1129,7 +965,7 @@
    "own_mutants": 6,
    "own_killed": 6,
    "split_rows": [
-    "D8-AUTOCAD-SPLITB-3953"
+    "D8-AUTOCAD-SPLITB-3949"
    ]
   },
   {
@@ -1170,7 +1006,7 @@
    "own_mutants": 2,
    "own_killed": 2,
    "split_rows": [
-    "D8-AUTOCAD-SPLITB-3954"
+    "D8-AUTOCAD-SPLITB-3950"
    ]
   },
   {
@@ -1211,7 +1047,7 @@
    "own_mutants": 7,
    "own_killed": 7,
    "split_rows": [
-    "D8-AUTOCAD-SPLITB-3955"
+    "D8-AUTOCAD-SPLITB-3951"
    ]
   },
   {
@@ -1252,7 +1088,7 @@
    "own_mutants": 7,
    "own_killed": 7,
    "split_rows": [
-    "D8-AUTOCAD-SPLITB-3956"
+    "D8-AUTOCAD-SPLITB-3952"
    ]
   },
   {
@@ -1293,7 +1129,48 @@
    "own_mutants": 2,
    "own_killed": 2,
    "split_rows": [
-    "D8-AUTOCAD-SPLITB-3957"
+    "D8-AUTOCAD-SPLITB-3953"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0560",
+   "tests": [
+    "extra::FamCensusOneHundredOneSysvarUserElapsedTimerDays"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census101_gate/settings.json",
+    "parity/qc/w0_p2_census101_gate/table.json"
+   ],
+   "own_mutants": 10,
+   "own_killed": 10,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-3954"
    ]
   },
   {
@@ -1334,7 +1211,7 @@
    "own_mutants": 2,
    "own_killed": 2,
    "split_rows": [
-    "D8-AUTOCAD-SPLITB-3958"
+    "D8-AUTOCAD-SPLITB-3955"
    ]
   },
   {
@@ -1375,7 +1252,7 @@
    "own_mutants": 2,
    "own_killed": 2,
    "split_rows": [
-    "D8-AUTOCAD-SPLITB-3959"
+    "D8-AUTOCAD-SPLITB-3956"
    ]
   },
   {
@@ -1416,7 +1293,7 @@
    "own_mutants": 2,
    "own_killed": 2,
    "split_rows": [
-    "D8-AUTOCAD-SPLITB-3960"
+    "D8-AUTOCAD-SPLITB-3957"
    ]
   },
   {
@@ -1457,7 +1334,7 @@
    "own_mutants": 2,
    "own_killed": 2,
    "split_rows": [
-    "D8-AUTOCAD-SPLITB-3961"
+    "D8-AUTOCAD-SPLITB-3958"
    ]
   },
   {
@@ -1498,7 +1375,7 @@
    "own_mutants": 2,
    "own_killed": 2,
    "split_rows": [
-    "D8-AUTOCAD-SPLITB-3962"
+    "D8-AUTOCAD-SPLITB-3959"
    ]
   },
   {
@@ -1539,7 +1416,7 @@
    "own_mutants": 2,
    "own_killed": 2,
    "split_rows": [
-    "D8-AUTOCAD-SPLITB-3963"
+    "D8-AUTOCAD-SPLITB-3960"
    ]
   },
   {
@@ -1580,7 +1457,7 @@
    "own_mutants": 2,
    "own_killed": 2,
    "split_rows": [
-    "D8-AUTOCAD-SPLITB-3964"
+    "D8-AUTOCAD-SPLITB-3961"
    ]
   },
   {
@@ -1621,7 +1498,7 @@
    "own_mutants": 2,
    "own_killed": 2,
    "split_rows": [
-    "D8-AUTOCAD-SPLITB-3965"
+    "D8-AUTOCAD-SPLITB-3962"
    ]
   },
   {
@@ -1662,7 +1539,7 @@
    "own_mutants": 2,
    "own_killed": 2,
    "split_rows": [
-    "D8-AUTOCAD-SPLITB-3966"
+    "D8-AUTOCAD-SPLITB-3963"
    ]
   },
   {
@@ -1703,7 +1580,7 @@
    "own_mutants": 2,
    "own_killed": 2,
    "split_rows": [
-    "D8-AUTOCAD-SPLITB-3967"
+    "D8-AUTOCAD-SPLITB-3964"
    ]
   },
   {
@@ -1744,7 +1621,7 @@
    "own_mutants": 2,
    "own_killed": 2,
    "split_rows": [
-    "D8-AUTOCAD-SPLITB-3968"
+    "D8-AUTOCAD-SPLITB-3965"
    ]
   },
   {
@@ -1785,7 +1662,7 @@
    "own_mutants": 2,
    "own_killed": 2,
    "split_rows": [
-    "D8-AUTOCAD-SPLITB-3969"
+    "D8-AUTOCAD-SPLITB-3966"
    ]
   },
   {
@@ -1826,7 +1703,7 @@
    "own_mutants": 2,
    "own_killed": 2,
    "split_rows": [
-    "D8-AUTOCAD-SPLITB-3970"
+    "D8-AUTOCAD-SPLITB-3967"
    ]
   },
   {
@@ -1867,7 +1744,7 @@
    "own_mutants": 2,
    "own_killed": 2,
    "split_rows": [
-    "D8-AUTOCAD-SPLITB-3971"
+    "D8-AUTOCAD-SPLITB-3968"
    ]
   },
   {
@@ -1908,7 +1785,7 @@
    "own_mutants": 2,
    "own_killed": 2,
    "split_rows": [
-    "D8-AUTOCAD-SPLITB-3972"
+    "D8-AUTOCAD-SPLITB-3969"
    ]
   },
   {
@@ -1949,7 +1826,7 @@
    "own_mutants": 7,
    "own_killed": 7,
    "split_rows": [
-    "D8-AUTOCAD-SPLITB-3973"
+    "D8-AUTOCAD-SPLITB-3970"
    ]
   },
   {
@@ -1990,7 +1867,7 @@
    "own_mutants": 2,
    "own_killed": 2,
    "split_rows": [
-    "D8-AUTOCAD-SPLITB-3974"
+    "D8-AUTOCAD-SPLITB-3971"
    ]
   },
   {
@@ -2031,7 +1908,7 @@
    "own_mutants": 2,
    "own_killed": 2,
    "split_rows": [
-    "D8-AUTOCAD-SPLITB-3975"
+    "D8-AUTOCAD-SPLITB-3972"
    ]
   },
   {
@@ -2072,7 +1949,7 @@
    "own_mutants": 2,
    "own_killed": 2,
    "split_rows": [
-    "D8-AUTOCAD-SPLITB-3976"
+    "D8-AUTOCAD-SPLITB-3973"
    ]
   },
   {
@@ -2113,7 +1990,7 @@
    "own_mutants": 2,
    "own_killed": 2,
    "split_rows": [
-    "D8-AUTOCAD-SPLITB-3977"
+    "D8-AUTOCAD-SPLITB-3974"
    ]
   },
   {
@@ -2154,48 +2031,7 @@
    "own_mutants": 2,
    "own_killed": 2,
    "split_rows": [
-    "D8-AUTOCAD-SPLITB-3978"
-   ]
-  },
-  {
-   "id": "D8-AUTOCAD-CENSUS-0982",
-   "tests": [
-    "extra::FamCensusOneHundredOneSnapEqualXySpacing"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-    },
-    {
-     "id": "c2",
-     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-    },
-    {
-     "id": "c3",
-     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
-    },
-    {
-     "id": "c4",
-     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-    },
-    {
-     "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-    },
-    {
-     "id": "c6",
-     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census101_gate/settings.json",
-    "parity/qc/w0_p2_census101_gate/table.json"
-   ],
-   "own_mutants": 2,
-   "own_killed": 2,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-3979"
+    "D8-AUTOCAD-SPLITB-3975"
    ]
   },
   {
@@ -2236,7 +2072,7 @@
    "own_mutants": 2,
    "own_killed": 2,
    "split_rows": [
-    "D8-AUTOCAD-SPLITB-3980"
+    "D8-AUTOCAD-SPLITB-3976"
    ]
   },
   {
@@ -2277,7 +2113,7 @@
    "own_mutants": 2,
    "own_killed": 2,
    "split_rows": [
-    "D8-AUTOCAD-SPLITB-3981"
+    "D8-AUTOCAD-SPLITB-3977"
    ]
   },
   {
@@ -2318,7 +2154,7 @@
    "own_mutants": 2,
    "own_killed": 2,
    "split_rows": [
-    "D8-AUTOCAD-SPLITB-3982"
+    "D8-AUTOCAD-SPLITB-3978"
    ]
   },
   {
@@ -2359,7 +2195,7 @@
    "own_mutants": 7,
    "own_killed": 7,
    "split_rows": [
-    "D8-AUTOCAD-SPLITB-3983"
+    "D8-AUTOCAD-SPLITB-3979"
    ]
   },
   {
@@ -2400,7 +2236,7 @@
    "own_mutants": 7,
    "own_killed": 7,
    "split_rows": [
-    "D8-AUTOCAD-SPLITB-3984"
+    "D8-AUTOCAD-SPLITB-3980"
    ]
   },
   {
@@ -2438,10 +2274,10 @@
     "parity/qc/w0_p2_census101_gate/settings.json",
     "parity/qc/w0_p2_census101_gate/table.json"
    ],
-   "own_mutants": 5,
-   "own_killed": 5,
+   "own_mutants": 9,
+   "own_killed": 9,
    "split_rows": [
-    "D8-AUTOCAD-SPLITB-3985"
+    "D8-AUTOCAD-SPLITB-3981"
    ]
   },
   {
@@ -2482,7 +2318,7 @@
    "own_mutants": 2,
    "own_killed": 2,
    "split_rows": [
-    "D8-AUTOCAD-SPLITB-3986"
+    "D8-AUTOCAD-SPLITB-3982"
    ]
   },
   {
@@ -2523,7 +2359,7 @@
    "own_mutants": 2,
    "own_killed": 2,
    "split_rows": [
-    "D8-AUTOCAD-SPLITB-3987"
+    "D8-AUTOCAD-SPLITB-3983"
    ]
   },
   {
@@ -2563,6 +2399,170 @@
    ],
    "own_mutants": 7,
    "own_killed": 7,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-3984"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0951",
+   "tests": [
+    "extra::FamCensusOneHundredOneCrosshairThreeDAxisLabels"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census101_gate/settings.json",
+    "parity/qc/w0_p2_census101_gate/table.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-3985"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0964",
+   "tests": [
+    "extra::FamCensusOneHundredOneSelectAreaShading"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census101_gate/settings.json",
+    "parity/qc/w0_p2_census101_gate/table.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-3986"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0861",
+   "tests": [
+    "extra::FamCensusOneHundredOneFilesIdropFolder"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census101_gate/settings.json",
+    "parity/qc/w0_p2_census101_gate/table.json"
+   ],
+   "own_mutants": 9,
+   "own_killed": 9,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-3987"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0866",
+   "tests": [
+    "extra::FamCensusOneHundredOneUiCommandTextFont"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census101_gate/settings.json",
+    "parity/qc/w0_p2_census101_gate/table.json"
+   ],
+   "own_mutants": 9,
+   "own_killed": 9,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-3988"
    ]

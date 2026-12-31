@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 70,
+"original": "MkSwitch(\"crosshair.label_axes\", false),",
+"mutated": "MkSwitch(\"crosshair.label_axes\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 70,
+"original": "MkSwitch(\"crosshair.label_axes\", false),",
+"mutated": "MkSwitch(\"crosshair.label_axesx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

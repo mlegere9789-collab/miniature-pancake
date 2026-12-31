@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 61,
+"original": "MkSwitch(\"plot.use_ole_application\", false),",
+"mutated": "MkSwitch(\"plot.use_ole_application\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 61,
+"original": "MkSwitch(\"plot.use_ole_application\", false),",
+"mutated": "MkSwitch(\"plot.use_ole_applicationx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

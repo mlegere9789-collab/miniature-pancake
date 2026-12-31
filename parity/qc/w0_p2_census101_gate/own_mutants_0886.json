@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 60,
+"original": "MkSwitch(\"save.size_compatibility\", false),",
+"mutated": "MkSwitch(\"save.size_compatibility\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_option_settings_census101.h",
+"line": 60,
+"original": "MkSwitch(\"save.size_compatibility\", false),",
+"mutated": "MkSwitch(\"save.size_compatibilityx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]
