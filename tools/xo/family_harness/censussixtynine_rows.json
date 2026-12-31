@@ -476,7 +476,7 @@
   "factory": "collab-cloud",
   "model": "w",
   "op": "the kernel's own worksharing model (collab_session_model.h)",
-  "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "corpus": "fam_censussixtynine_tests.cpp: 18 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 4 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
@@ -496,10 +496,14 @@
    },
    {
     "id": "c4",
+    "text": "a second user owning an element with an unsynchronised change must also synchronise before granting"
+   },
+   {
+    "id": "c5",
     "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineGrantRequest in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0114"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineGrantRequest in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0114"
  },
  {
   "id": "D8-REVIT-CENSUS-0548",
@@ -1541,7 +1545,7 @@
   "factory": "direct-modeling",
   "model": "e",
   "op": "the kernel's own edit-session model (collab_session_model.h)",
-  "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "corpus": "fam_censussixtynine_tests.cpp: 18 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 4 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
@@ -1561,10 +1565,14 @@
    },
    {
     "id": "c4",
+    "text": "redoing a deletion drops the deleted element from the selection, and undoing a drawing does too"
+   },
+   {
+    "id": "c5",
     "text": "the whole edit-session model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineRedoCommand in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own edit-session model, remainder in open row D8-FORMA-SPLITB-0145"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineRedoCommand in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel's own edit-session model, remainder in open row D8-FORMA-SPLITB-0145"
  },
  {
   "id": "D8-FORMA-CENSUS-0019",
@@ -1899,7 +1907,7 @@
   "factory": "interop-migration",
   "model": "p",
   "op": "the kernel's own project-store model (collab_session_model.h)",
-  "corpus": "fam_censussixtynine_tests.cpp: 17 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 3 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "corpus": "fam_censussixtynine_tests.cpp: 18 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 4 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
@@ -1919,10 +1927,14 @@
    },
    {
     "id": "c4",
+    "text": "references and times of several digits work: twelve projects, a twelve digit time, and a thirteen digit time refused"
+   },
+   {
+    "id": "c5",
     "text": "the whole project-store model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineHomePage in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own project-store model, remainder in open row D8-FORMA-SPLITB-0155"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineHomePage in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel's own project-store model, remainder in open row D8-FORMA-SPLITB-0155"
  },
  {
   "id": "D8-FORMA-CENSUS-0036",

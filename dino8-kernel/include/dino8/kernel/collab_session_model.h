@@ -1134,7 +1134,7 @@ class ProjectStore {
     return Cat(recent_.empty() ? std::string("none") : Cat("p", recent_[0]), "|", cur_site_ ? Cat("s", cur_site_) : std::string("none"), "|", n);
   }
   std::string ProjectInfo(const std::string& ref) const {
-    int id;
+    int id = 0;
     if (!ParseRef(ref, 'p', id) || !HasProject(id)) return "unknown";
     for (const Project& p : projects_)
       if (p.id == id) return Cat(p.hub, "/", p.name, "/", p.tmpl.empty() ? "none" : p.tmpl);

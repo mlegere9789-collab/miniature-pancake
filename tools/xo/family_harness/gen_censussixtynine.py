@@ -181,7 +181,9 @@ row("D8-REVIT-CENSUS-0547", R, "w", "GrantRequest",
      ("a wrong owner, a missing request and an unknown element are refused",
       W0 + ["editable|ann|1", "request|bob|1", "grant|bob|1|bob", "grant|ann|1|cy", "grant|ann|9|bob", "grant|zed|1|bob", "owner|1"]),
      ("an owner with an unsynchronised change must synchronise before granting",
-      W0 + ["editable|ann|1", "request|bob|1", "edit|ann|1|4", "grant|ann|1|bob", "owner|1", "sync|ann", "grant|ann|1|bob", "owner|1"])], "collab-cloud")
+      W0 + ["editable|ann|1", "request|bob|1", "edit|ann|1|4", "grant|ann|1|bob", "owner|1", "sync|ann", "grant|ann|1|bob", "owner|1"]),
+     ("a second user owning an element with an unsynchronised change must also synchronise before granting",
+      W1 + ["request|ann|2", "edit|bob|2|4", "grant|bob|2|ann", "owner|2", "sync|bob", "grant|bob|2|ann", "owner|2"])], "collab-cloud")
 
 row("D8-REVIT-CENSUS-0548", R, "w", "DenyRequest",
     "Dino 8 lets the owner deny a request: the request is removed and ownership stays; it refuses a wrong owner, a missing request, an unknown element and a repeated denial.",
@@ -225,7 +227,7 @@ row("D8-REVIT-CENSUS-0563", R, "w", "SaveAsCentral",
      ("saving as central from a stand-alone model starts a network central file",
       W1 + ["edit|ann|1|6", "detach|ann|preserve", "central", "saveascentral|//srv/c.cen", "central", "describe", "history", "revision"]),
      ("requests, the open set, the last-viewed record and the active workset are cleared or kept as stated, and the first backup holds the saved values",
-      W1 + ["edit|ann|1|6", "sync|ann", "active|Facade", "request|bob|1", "open|specify|Facade", "closefile", "open|editable|", "saveascentral|//srv/e.cen", "requests|ann", "openlist", "open|last|", "addelem|9|-", "elemws|9", "local|ann", "editable|ann|1", "edit|ann|1|9", "sync|ann", "restore|1", "value|1", "history"])], "collab-cloud")
+      W1 + ["edit|ann|1|6", "sync|ann", "active|Facade", "request|bob|1", "open|specify|Facade", "closefile", "open|editable|", "saveascentral|//srv/e.cen", "requests|ann", "openlist", "open|last|", "addelem|9|-", "elemws|9", "local|ann", "editable|ann|1", "requests|ann", "edit|ann|1|9", "sync|ann", "restore|1", "value|1", "history"])], "collab-cloud")
 
 row("D8-REVIT-CENSUS-0564", R, "w", "CreateNewLocal",
     "Dino 8 makes a named local copy of the central model that remembers the central revision at the time; a user name is 1 to 64 bytes without control bytes or separators and has only one local copy; a not started model refuses.",
@@ -245,7 +247,7 @@ for rid, how, camel, stmt, c2 in [
               ("an unknown user or option is refused and the model stays started",
                W1 + ["detach|zed|preserve", "detach|ann|keep", "detach|ann|", "central", "locals"]),
               ("a stand-alone model refuses collaboration operations until it is started or saved as central",
-               W1 + ["detach|ann|discard", "local|ann", "workset|Z", "editable|ann|1", "enable|network|//srv/z.cen", "central", "describe", "relinquish|ann|1", "relall|ann", "request|ann|1", "edit|ann|1|1", "restore|1", "addelem|8|-", "grant|ann|1|bob", "deny|ann|1|bob", "relinquish|ann|1"])]
+               W1 + ["detach|ann|discard", "local|ann", "workset|Z", "editable|ann|1", "relinquish|ann|1", "relall|ann", "request|ann|1", "edit|ann|1|1", "restore|1", "addelem|8|-", "grant|ann|1|bob", "deny|ann|1|bob", "sync|ann", "active|Z", "enable|network|//srv/z.cen", "central", "describe"])]
     elif how == "preserve":
         cl = [("the worksets, each element's workset and the active workset are kept",
                W1 + ["active|Facade", "detach|bob|preserve", "describe", "worksets"]),
@@ -378,7 +380,7 @@ row("D8-REVIT-CENSUS-0587", R, "p", "CreateIssue",
     [("an issue on each kind of place is made, numbered in order and the log starts with created",
       ["publish|A-101|Plan", "issue|Crack|element|12||", "issue|Check view|view|Level 1||", "issue|Pin|pinsheet|A-101|1.5|2", "issue|Spot|pinmodel|1|2|-3", "reopen|i1", "reopen|i2", "reopen|i3", "reopen|i4", "ilog|i1"]),
      ("a bad title, unknown kind, unknown sheet, element number of zero and bad coordinates are refused and the numbering is not used up",
-      ["issue||element|1||", "issue|a:b|element|1||", "issue|T|zone|1||", "issue|T|pinsheet|A-9|1|1", "publish|A-9|Plan", "issue|T|pinsheet|A-9|x|1", "issue|T|element|0||", "issue|T|element|x||", "issue|T|view|||", "issue|T|pinmodel|1|2|", "issue|T|element|7||", "reopen|i1", "reopen|i2"]),
+      ["issue||element|1||", "issue|a:b|element|1||", "issue|T|zone|1||", "issue|T|pinsheet|A-9|1|1", "publish|A-9|Plan", "issue|T|pinsheet|A-9|x|1", "issue|T|element|0||", "issue|T|element|x||", "issue|T|view|||", "issue|T|pinmodel|1|2|", "issue|T|element|7||", "issue|T|element|1||", "reopen|i1", "reopen|i2", "reopen|i3"]),
      ("an unknown issue reference is refused",
       ["reopen|i1", "reopen|x1", "reopen|i0", "reopen|", "ilog|i1"])], "collab-cloud")
 
@@ -425,7 +427,7 @@ row("D8-FORMA-CENSUS-0012", F, "e", "PropertiesPanel",
     [("area and gross area follow the footprint and floors, and edits change name, function and floors",
       E0 + ["get|1|area", "get|1|gross", "get|1|name", "get|1|function", "get|2|gross", "select|1", "set|name|  Tower ", "set|function|office", "set|floors|4", "get|1|name", "get|1|function", "get|1|floors", "get|1|gross"]),
      ("a bad name, function, floors (0, 201, text, empty), unknown attribute and an empty selection are refused and change nothing",
-      E0 + ["set|floors|2", "select|1", "set|name|", "set|name|a;b", "set|function|park", "set|function|Housing", "set|floors|0", "set|floors|201", "set|floors|x", "set|floors|", "set|floors|3.5", "set|colour|red", "get|1|name", "get|1|function", "get|1|floors", "depth"]),
+      E0 + ["set|floors|2", "select|1", "set|name|", "set|name|a;b", "set|function|park", "set|function|Housing", "set|floors|0", "set|floors|201", "set|floors|x", "set|floors|", "set|floors|3.5", "set|colour|red", "get|1|name", "get|1|function", "get|1|floors", "depth", "addbox|Top|0|0|1|1|200", "addbox|Over|0|0|1|1|201", "addbox|Low|0|0|1|1|1", "addbox|Zero|0|0|1|1|0", "get|4|floors", "get|5|floors", "depth"]),
      ("the floors limits 1 and 200 are accepted and the whole edit is one undo step",
       E0 + ["toggle|1", "toggle|2", "set|floors|200", "set|floors|1", "get|1|floors", "depth", "undo", "get|2|floors", "undo", "get|2|floors"])], "direct-modeling")
 
@@ -481,7 +483,9 @@ row("D8-FORMA-CENSUS-0018", F, "e", "RedoCommand",
      ("a new edit clears what could be redone",
       E0 + ["select|1", "set|floors|9", "undo", "depth", "move|1|1", "depth", "redo", "get|1|floors"]),
      ("redo with nothing undone is refused; a selection change does not clear redo",
-      E0 + ["redo", "select|1", "set|floors|3", "undo", "select|2", "toggle|1", "depth", "redo", "get|1|floors"])], "direct-modeling")
+      E0 + ["redo", "select|1", "set|floors|3", "undo", "select|2", "toggle|1", "depth", "redo", "get|1|floors"]),
+     ("redoing a deletion drops the deleted element from the selection, and undoing a drawing does too",
+      E0 + ["select|1", "delete", "undo", "select|1", "redo", "selected", "visible", "addbox|N|0|0|1|1|1", "select|4", "selected", "undo", "selected", "visible", "redo", "selected", "visible"])], "direct-modeling")
 
 row("D8-FORMA-CENSUS-0019", F, "e", "DeleteCommand",
     "Dino 8 deletes the selected elements from the current proposal, empties the selection, returns how many were removed, and the totals (count and gross floor area) follow; it refuses an empty selection; one undo restores them.",
@@ -541,7 +545,7 @@ row("D8-FORMA-CENSUS-0039", F, "e", "MeasureTool",
      ("the polygon area follows the shoelace formula for either orientation and refuses fewer than three points or bad numbers",
       ["parea|0 0;10 0;10 5;0 5", "parea|0 5;10 5;10 0;0 0", "parea|0 0;4 0", "parea|0 0;4 0;x 1", "parea|", "parea|0 0;4;1 1", "parea|0 0;1 0;1 1;0 1;-3 0.5"]),
      ("the angle covers acute, right, obtuse, straight and reflex arms and refuses wrong counts and zero-length arms",
-      ["angle|1 0;0 0;0 1", "angle|1 0;0 0;1 1", "angle|1 0;0 0;-1 1", "angle|1 0;0 0;-1 0", "angle|1 0;0 0;1 0", "angle|0 1;0 0;1 0", "angle|1 0;0 0;0 -1", "angle|1 0;0 0", "angle|0 0;0 0;1 1", "angle|1 1;0 0;0 0", "angle|1 0;0 0;0 1;5 5"])], "direct-modeling")
+      ["angle|1 0;0 0;0 1", "angle|1 0;0 0;1 1", "angle|1 0;0 0;-1 1", "angle|1 0;0 0;-1 0", "angle|1 0;0 0;1 0", "angle|0 1;0 0;1 0", "angle|1 0;0 0;0 -1", "angle|1 0;0 0", "angle|0 0;0 0;1 1", "angle|1 1;0 0;0 0", "angle|1 0;0 0;0 1;5 5", "angle|5 5;3 5;3 9", "angle|2 1;0 0;-1 2", "angle|4 4;1 2;5 -3", "angle|1 0;0 0;0 1;x", "parea|0 0;1 0;1 1;x", "parea|2 3;5 3;5 7;2 7", "parea|-1 -1;2 -1;2 3"])], "direct-modeling")
 
 # ---------------- project-store rows ----------------
 row("D8-FORMA-CENSUS-0001", F, "p", "CreateProject",
@@ -558,9 +562,9 @@ row("D8-FORMA-CENSUS-0002", F, "p", "SitesList",
     "Dino 8 lists the sites of a project as number, name, location and last edit time, newest edit first and then by name, leaves deleted sites out, and opens a site by its number making it the current site; site names are unique inside a project ignoring case; unknown, bad or deleted sites are refused.",
     "thumbnails, the date display, one-click opening in the interface and sorting by other columns",
     [("sites are listed newest edit first, equal times by name, with their location",
-      P0 + ["addsite|p1|Quay|North shore|100", "addsite|p1|Dock|South shore|300", "addsite|p1|Alley|West end|300", "sites|p1", "sites|p2", "editsite|s1|400", "sites|p1", "editsite|s1|399", "editsite|s1|400"]),
+      P0 + ["addsite|p1|Quay|North shore|100", "addsite|p1|Dock|South shore|300", "addsite|p1|Alley|West end|300", "sites|p1", "sites|p2", "editsite|s1|400", "sites|p1", "editsite|s1|399", "editsite|s1|400", "editsite|s1|x", "editsite|s1|", "editsite|s9|5", "siteproposal|s1|a;b", "siteproposal|s1|", "siteproposal|s9|A", "siteproposal|s1|One", "siteproposal|s1|ONE", "siteproposals|s1"]),
      ("opening a site makes it current and refuses unknown or malformed references",
-      P0 + ["addsite|p1|Quay|North shore|100", "opensite|s1", "current", "opensite|s2", "opensite|x1", "opensite|s0", "opensite|1", "current"]),
+      P0 + ["addsite|p1|Quay|North shore|100", "opensite|s1", "current", "opensite|s2", "opensite|x1", "opensite|s0", "opensite|1", "current", "pinfo|x", "pinfo|p0", "pinfo|p1"]),
      ("repeated names (any case), bad names, bad locations, bad times and unknown projects are refused",
       P0 + ["addsite|p1|Quay|North|5", "addsite|p1|QUAY|North|5", "addsite|p2|Quay|North|5", "addsite|p1||North|5", "addsite|p1|X||5", "addsite|p1|X|North|-5", "addsite|p1|X|North|", "addsite|p9|X|North|5", "addsite|q1|X|North|5", "addsite|p1|a;b|North|5", "sites|p1"]),
      ("sites with equal names compare by bytes so upper case sorts before lower case",
@@ -570,11 +574,11 @@ row("D8-FORMA-CENSUS-0004", F, "p", "DeleteSite",
     "Dino 8 deletes a site only when confirmed (the word yes), takes it and its proposals out of the lists, keeps it in a bin and recovers it while at most 30 days (2592000 seconds) have passed since the deletion, refusing later recovery, an unconfirmed deletion, an unknown site and a name that has been taken again.",
     "the confirmation window, the purge after the limited time and notification of other people",
     [("an unconfirmed deletion is refused and a confirmed one removes the site from the list and the current site",
-      P0 + ["addsite|p1|Quay|North|100", "addsite|p1|Dock|South|200", "opensite|s1", "deletesite|s1|no|500", "deletesite|s1||500", "deletesite|s1|YES|500", "sites|p1", "deletesite|s1|yes|500", "current", "sites|p1", "opensite|s1", "deletesite|s1|yes|600"]),
+      P0 + ["addsite|p1|Quay|North|100", "addsite|p1|Dock|South|200", "opensite|s1", "deletesite|s1|no|500", "deletesite|s1||500", "deletesite|s1|YES|500", "sites|p1", "deletesite|s1|yes|500", "current", "sites|p1", "opensite|s1", "deletesite|s1|yes|600", "addsite|p1|Late|x|100", "deletesite|s2|yes|99", "deletesite|s2|yes|x", "deletesite|s2|yes|100", "bin|100"]),
      ("recovery works at exactly 30 days and not a second later, and not before the deletion",
       P0 + ["addsite|p1|Quay|North|100", "deletesite|s1|yes|1000", "bin|1000", "bin|2593000", "bin|2593001", "recover|s1|999", "recover|s1|2593001", "bin|2593000", "recover|s1|2593000", "sites|p1", "bin|2593000"]),
      ("a site's proposals go with it and return on recovery; a name taken again blocks recovery",
-      P0 + ["addsite|p1|Quay|North|100", "siteproposal|s1|Scheme 1", "siteproposal|s1|Scheme 2", "siteproposals|s1", "deletesite|s1|yes|200", "siteproposals|s1", "addsite|p1|quay|Elsewhere|201", "recover|s1|300", "deletesite|s2|yes|301", "recover|s1|302", "siteproposals|s1", "recover|s1|303", "recover|s9|303", "recover|x|303"]),
+      P0 + ["addsite|p1|Quay|North|100", "siteproposal|s1|Scheme 1", "siteproposal|s1|Scheme 2", "siteproposals|s1", "deletesite|s1|yes|200", "siteproposals|s1", "addsite|p1|quay|Elsewhere|201", "recover|s1|300", "deletesite|s2|yes|301", "recover|s1|302", "siteproposals|s1", "recover|s1|303", "recover|s9|303", "recover|x|303", "addsite|p1|Keep|x|400", "addsite|p1|Gone|x|401", "deletesite|s3|yes|402", "recover|s3|402", "bin|402"]),
      ("the bin lists deleted sites in order of deletion and a time that is not a number gives an empty list",
       P0 + ["addsite|p1|A|x|1", "addsite|p1|B|x|2", "addsite|p1|C|x|3", "deletesite|s3|yes|10", "deletesite|s1|yes|10", "deletesite|s2|yes|5", "bin|11", "bin|x", "recover|s1|abc", "bin|3000000"])], "interop-migration")
 
@@ -586,7 +590,9 @@ row("D8-FORMA-CENSUS-0053", F, "p", "HomePage",
      ("opening a site brings its project to the front",
       ["addhub|H", "createproject|H|P1|-", "createproject|H|P2|-", "addsite|p1|S|x|1", "recent", "opensite|s1", "recent", "current"]),
      ("a quick site goes into the most recent project and is refused when none was opened",
-      ["quicksite|Q|x|1", "addhub|H", "createproject|H|P1|-", "createproject|H|P2|-", "quicksite|Q|x|5", "sites|p2", "sites|p1", "quicksite|Q|x|6", "quicksite||x|6", "openproject|p1", "quicksite|Q|x|7", "sites|p1"])], "interop-migration")
+      ["quicksite|Q|x|1", "addhub|H", "createproject|H|P1|-", "createproject|H|P2|-", "quicksite|Q|x|5", "sites|p2", "sites|p1", "quicksite|Q|x|6", "quicksite||x|6", "openproject|p1", "quicksite|Q|x|7", "sites|p1"]),
+     ("references and times of several digits work: twelve projects, a twelve digit time, and a thirteen digit time refused",
+      ["addhub|H"] + ["createproject|H|P%d|-" % i for i in range(1, 13)] + ["openproject|p12", "openproject|p10", "recent", "pinfo|p12", "addsite|p12|S|x|999999999999", "addsite|p12|T|x|1000000000000", "addsite|p12|U|x|99999999999", "opensite|s1", "sites|p12", "current"])], "interop-migration")
 
 row("D8-FORMA-CENSUS-0036", F, "p", "SheetsTool",
     "Dino 8 holds sheets by number and title: publishing a number makes version 1, publishing it again makes the next version with the new title, the list is in byte order of the numbers with the latest title and version, and any earlier version's title can be read; bad names and unknown versions are refused.",
