@@ -348,6 +348,7 @@ inline void CheckLoadFaults(const char* row) {
   faults.push_back({"count tag broken (vals)", SetToken(good, last, iv, "vxls"), at_last});
   faults.push_back({"pts tag broken", SetToken(good, last, ip, "pxs"), at_last});
   faults.push_back({"refs tag broken", SetToken(good, last, ir, "rxs"), at_last});
+  if (lt[iv + 1] != "0") faults.push_back({"value too big", SetToken(good, last, iv + 2, "1.5e300"), at_last});
   faults.push_back({"vals count negative", SetToken(good, last, iv + 1, "-1"), at_last});
   faults.push_back({"pts count negative", SetToken(good, last, ip + 1, "-1"), at_last});
   faults.push_back({"refs count negative", SetToken(good, last, ir + 1, "-1"), at_last});

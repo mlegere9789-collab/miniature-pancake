@@ -254,6 +254,8 @@ D8_EXTRA_TEST(FamCensusSixtyOnePointByCartesianCoordinates) {
   fam_censussixtyone::RunClause("D8-REVIT-CENSUS-1544", "c4");
   // clause: D8-REVIT-CENSUS-1544 c5
   fam_censussixtyone::CheckLoadFaults("D8-REVIT-CENSUS-1544");
+  // clause: D8-REVIT-CENSUS-1544 c6
+  fam_censussixtyone::RunClause("D8-REVIT-CENSUS-1544", "c6");
 }
 
 D8_EXTRA_TEST(FamCensusSixtyOneLineByStartPointEndPoint) {
@@ -267,6 +269,8 @@ D8_EXTRA_TEST(FamCensusSixtyOneLineByStartPointEndPoint) {
   fam_censussixtyone::RunClause("D8-REVIT-CENSUS-1554", "c4");
   // clause: D8-REVIT-CENSUS-1554 c5
   fam_censussixtyone::CheckLoadFaults("D8-REVIT-CENSUS-1554");
+  // clause: D8-REVIT-CENSUS-1554 c6
+  fam_censussixtyone::RunClause("D8-REVIT-CENSUS-1554", "c6");
 }
 
 D8_EXTRA_TEST(FamCensusSixtyOneArcByCenterPointRadiusAngle) {
@@ -280,6 +284,8 @@ D8_EXTRA_TEST(FamCensusSixtyOneArcByCenterPointRadiusAngle) {
   fam_censussixtyone::RunClause("D8-REVIT-CENSUS-1561", "c4");
   // clause: D8-REVIT-CENSUS-1561 c5
   fam_censussixtyone::CheckLoadFaults("D8-REVIT-CENSUS-1561");
+  // clause: D8-REVIT-CENSUS-1561 c6
+  fam_censussixtyone::RunClause("D8-REVIT-CENSUS-1561", "c6");
 }
 
 D8_EXTRA_TEST(FamCensusSixtyOneCircleByCenterPointRadius) {
@@ -293,6 +299,8 @@ D8_EXTRA_TEST(FamCensusSixtyOneCircleByCenterPointRadius) {
   fam_censussixtyone::RunClause("D8-REVIT-CENSUS-1564", "c4");
   // clause: D8-REVIT-CENSUS-1564 c5
   fam_censussixtyone::CheckLoadFaults("D8-REVIT-CENSUS-1564");
+  // clause: D8-REVIT-CENSUS-1564 c6
+  fam_censussixtyone::RunClause("D8-REVIT-CENSUS-1564", "c6");
 }
 
 D8_EXTRA_TEST(FamCensusSixtyOneCircleByThreePoints) {
@@ -306,6 +314,8 @@ D8_EXTRA_TEST(FamCensusSixtyOneCircleByThreePoints) {
   fam_censussixtyone::RunClause("D8-REVIT-CENSUS-1566", "c4");
   // clause: D8-REVIT-CENSUS-1566 c5
   fam_censussixtyone::CheckLoadFaults("D8-REVIT-CENSUS-1566");
+  // clause: D8-REVIT-CENSUS-1566 c6
+  fam_censussixtyone::RunClause("D8-REVIT-CENSUS-1566", "c6");
 }
 
 D8_EXTRA_TEST(FamCensusSixtyOnePolyCurveByPoints) {
@@ -319,6 +329,8 @@ D8_EXTRA_TEST(FamCensusSixtyOnePolyCurveByPoints) {
   fam_censussixtyone::RunClause("D8-REVIT-CENSUS-1575", "c4");
   // clause: D8-REVIT-CENSUS-1575 c5
   fam_censussixtyone::CheckLoadFaults("D8-REVIT-CENSUS-1575");
+  // clause: D8-REVIT-CENSUS-1575 c6
+  fam_censussixtyone::RunClause("D8-REVIT-CENSUS-1575", "c6");
 }
 
 D8_EXTRA_TEST(FamCensusSixtyOnePolygonRegularPolygon) {
@@ -332,6 +344,8 @@ D8_EXTRA_TEST(FamCensusSixtyOnePolygonRegularPolygon) {
   fam_censussixtyone::RunClause("D8-REVIT-CENSUS-1580", "c4");
   // clause: D8-REVIT-CENSUS-1580 c5
   fam_censussixtyone::CheckLoadFaults("D8-REVIT-CENSUS-1580");
+  // clause: D8-REVIT-CENSUS-1580 c6
+  fam_censussixtyone::RunClause("D8-REVIT-CENSUS-1580", "c6");
 }
 
 D8_EXTRA_TEST(FamCensusSixtyOneRectangleByCornerPoints) {
@@ -345,6 +359,8 @@ D8_EXTRA_TEST(FamCensusSixtyOneRectangleByCornerPoints) {
   fam_censussixtyone::RunClause("D8-REVIT-CENSUS-1582", "c4");
   // clause: D8-REVIT-CENSUS-1582 c5
   fam_censussixtyone::CheckLoadFaults("D8-REVIT-CENSUS-1582");
+  // clause: D8-REVIT-CENSUS-1582 c6
+  fam_censussixtyone::RunClause("D8-REVIT-CENSUS-1582", "c6");
 }
 
 D8_EXTRA_TEST(FamCensusSixtyOneCuboidByLengths) {
@@ -358,6 +374,8 @@ D8_EXTRA_TEST(FamCensusSixtyOneCuboidByLengths) {
   fam_censussixtyone::RunClause("D8-REVIT-CENSUS-1642", "c4");
   // clause: D8-REVIT-CENSUS-1642 c5
   fam_censussixtyone::CheckLoadFaults("D8-REVIT-CENSUS-1642");
+  // clause: D8-REVIT-CENSUS-1642 c6
+  fam_censussixtyone::RunClause("D8-REVIT-CENSUS-1642", "c6");
 }
 
 D8_EXTRA_TEST(FamCensusSixtyOneCuboidByCorners) {
@@ -371,6 +389,8 @@ D8_EXTRA_TEST(FamCensusSixtyOneCuboidByCorners) {
   fam_censussixtyone::RunClause("D8-REVIT-CENSUS-1643", "c4");
   // clause: D8-REVIT-CENSUS-1643 c5
   fam_censussixtyone::CheckLoadFaults("D8-REVIT-CENSUS-1643");
+  // clause: D8-REVIT-CENSUS-1643 c6
+  fam_censussixtyone::RunClause("D8-REVIT-CENSUS-1643", "c6");
 }
 
 D8_EXTRA_TEST(FamCensusSixtyOneCylinderByRadiusHeight) {
@@ -384,6 +404,8 @@ D8_EXTRA_TEST(FamCensusSixtyOneCylinderByRadiusHeight) {
   fam_censussixtyone::RunClause("D8-REVIT-CENSUS-1644", "c4");
   // clause: D8-REVIT-CENSUS-1644 c5
   fam_censussixtyone::CheckLoadFaults("D8-REVIT-CENSUS-1644");
+  // clause: D8-REVIT-CENSUS-1644 c6
+  fam_censussixtyone::RunClause("D8-REVIT-CENSUS-1644", "c6");
 }
 
 D8_EXTRA_TEST(FamCensusSixtyOneSphereByCenterPointRadius) {
@@ -397,6 +419,8 @@ D8_EXTRA_TEST(FamCensusSixtyOneSphereByCenterPointRadius) {
   fam_censussixtyone::RunClause("D8-REVIT-CENSUS-1648", "c4");
   // clause: D8-REVIT-CENSUS-1648 c5
   fam_censussixtyone::CheckLoadFaults("D8-REVIT-CENSUS-1648");
+  // clause: D8-REVIT-CENSUS-1648 c6
+  fam_censussixtyone::RunClause("D8-REVIT-CENSUS-1648", "c6");
 }
 
 D8_EXTRA_TEST(FamCensusSixtyOneGeometryTranslate) {
@@ -472,6 +496,8 @@ D8_EXTRA_TEST(FamCensusSixtyOneVectorByTwoPoints) {
   fam_censussixtyone::RunClause("D8-REVIT-CENSUS-1667", "c4");
   // clause: D8-REVIT-CENSUS-1667 c5
   fam_censussixtyone::CheckLoadFaults("D8-REVIT-CENSUS-1667");
+  // clause: D8-REVIT-CENSUS-1667 c6
+  fam_censussixtyone::RunClause("D8-REVIT-CENSUS-1667", "c6");
 }
 
 D8_EXTRA_TEST(FamCensusSixtyOneBoundingBoxByCorners) {
@@ -485,6 +511,8 @@ D8_EXTRA_TEST(FamCensusSixtyOneBoundingBoxByCorners) {
   fam_censussixtyone::RunClause("D8-REVIT-CENSUS-1695", "c4");
   // clause: D8-REVIT-CENSUS-1695 c5
   fam_censussixtyone::CheckLoadFaults("D8-REVIT-CENSUS-1695");
+  // clause: D8-REVIT-CENSUS-1695 c6
+  fam_censussixtyone::RunClause("D8-REVIT-CENSUS-1695", "c6");
 }
 
 D8_EXTRA_TEST(FamCensusSixtyOneUVByCoordinates) {
@@ -524,6 +552,8 @@ D8_EXTRA_TEST(FamCensusSixtyOneWallByCurveAndHeight) {
   fam_censussixtyone::RunClause("D8-REVIT-CENSUS-1786", "c4");
   // clause: D8-REVIT-CENSUS-1786 c5
   fam_censussixtyone::CheckLoadFaults("D8-REVIT-CENSUS-1786");
+  // clause: D8-REVIT-CENSUS-1786 c6
+  fam_censussixtyone::RunClause("D8-REVIT-CENSUS-1786", "c6");
 }
 
 D8_EXTRA_TEST(FamCensusSixtyOneWallByCurveAndLevels) {
@@ -537,6 +567,8 @@ D8_EXTRA_TEST(FamCensusSixtyOneWallByCurveAndLevels) {
   fam_censussixtyone::RunClause("D8-REVIT-CENSUS-1787", "c4");
   // clause: D8-REVIT-CENSUS-1787 c5
   fam_censussixtyone::CheckLoadFaults("D8-REVIT-CENSUS-1787");
+  // clause: D8-REVIT-CENSUS-1787 c6
+  fam_censussixtyone::RunClause("D8-REVIT-CENSUS-1787", "c6");
 }
 
 D8_EXTRA_TEST(FamCensusSixtyOneFloorByOutlineTypeAndLevel) {
@@ -550,6 +582,8 @@ D8_EXTRA_TEST(FamCensusSixtyOneFloorByOutlineTypeAndLevel) {
   fam_censussixtyone::RunClause("D8-REVIT-CENSUS-1788", "c4");
   // clause: D8-REVIT-CENSUS-1788 c5
   fam_censussixtyone::CheckLoadFaults("D8-REVIT-CENSUS-1788");
+  // clause: D8-REVIT-CENSUS-1788 c6
+  fam_censussixtyone::RunClause("D8-REVIT-CENSUS-1788", "c6");
 }
 
 D8_EXTRA_TEST(FamCensusSixtyOneLevelByElevation) {
@@ -589,6 +623,8 @@ D8_EXTRA_TEST(FamCensusSixtyOneGridByLine) {
   fam_censussixtyone::RunClause("D8-REVIT-CENSUS-1791", "c4");
   // clause: D8-REVIT-CENSUS-1791 c5
   fam_censussixtyone::CheckLoadFaults("D8-REVIT-CENSUS-1791");
+  // clause: D8-REVIT-CENSUS-1791 c6
+  fam_censussixtyone::RunClause("D8-REVIT-CENSUS-1791", "c6");
 }
 
 D8_EXTRA_TEST(FamCensusSixtyOneGridByStartPointEndPoint) {
@@ -602,6 +638,8 @@ D8_EXTRA_TEST(FamCensusSixtyOneGridByStartPointEndPoint) {
   fam_censussixtyone::RunClause("D8-REVIT-CENSUS-1792", "c4");
   // clause: D8-REVIT-CENSUS-1792 c5
   fam_censussixtyone::CheckLoadFaults("D8-REVIT-CENSUS-1792");
+  // clause: D8-REVIT-CENSUS-1792 c6
+  fam_censussixtyone::RunClause("D8-REVIT-CENSUS-1792", "c6");
 }
 
 D8_EXTRA_TEST(FamCensusSixtyOneModelCurveByCurve) {
@@ -615,6 +653,8 @@ D8_EXTRA_TEST(FamCensusSixtyOneModelCurveByCurve) {
   fam_censussixtyone::RunClause("D8-REVIT-CENSUS-1793", "c4");
   // clause: D8-REVIT-CENSUS-1793 c5
   fam_censussixtyone::CheckLoadFaults("D8-REVIT-CENSUS-1793");
+  // clause: D8-REVIT-CENSUS-1793 c6
+  fam_censussixtyone::RunClause("D8-REVIT-CENSUS-1793", "c6");
 }
 
 D8_EXTRA_TEST(FamCensusSixtyOneStructuralFramingBeamByCurve) {
@@ -628,6 +668,8 @@ D8_EXTRA_TEST(FamCensusSixtyOneStructuralFramingBeamByCurve) {
   fam_censussixtyone::RunClause("D8-REVIT-CENSUS-1804", "c4");
   // clause: D8-REVIT-CENSUS-1804 c5
   fam_censussixtyone::CheckLoadFaults("D8-REVIT-CENSUS-1804");
+  // clause: D8-REVIT-CENSUS-1804 c6
+  fam_censussixtyone::RunClause("D8-REVIT-CENSUS-1804", "c6");
 }
 
 D8_EXTRA_TEST(FamCensusSixtyOneStructuralFramingBraceByCurve) {
@@ -641,6 +683,8 @@ D8_EXTRA_TEST(FamCensusSixtyOneStructuralFramingBraceByCurve) {
   fam_censussixtyone::RunClause("D8-REVIT-CENSUS-1805", "c4");
   // clause: D8-REVIT-CENSUS-1805 c5
   fam_censussixtyone::CheckLoadFaults("D8-REVIT-CENSUS-1805");
+  // clause: D8-REVIT-CENSUS-1805 c6
+  fam_censussixtyone::RunClause("D8-REVIT-CENSUS-1805", "c6");
 }
 
 D8_EXTRA_TEST(FamCensusSixtyOneStructuralFramingColumnByCurve) {
@@ -654,6 +698,8 @@ D8_EXTRA_TEST(FamCensusSixtyOneStructuralFramingColumnByCurve) {
   fam_censussixtyone::RunClause("D8-REVIT-CENSUS-1806", "c4");
   // clause: D8-REVIT-CENSUS-1806 c5
   fam_censussixtyone::CheckLoadFaults("D8-REVIT-CENSUS-1806");
+  // clause: D8-REVIT-CENSUS-1806 c6
+  fam_censussixtyone::RunClause("D8-REVIT-CENSUS-1806", "c6");
 }
 
 D8_EXTRA_TEST(FamCensusSixtyOneElementTransformUtils) {

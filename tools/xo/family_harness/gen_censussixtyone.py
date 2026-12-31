@@ -169,10 +169,10 @@ FIXLEVELS = ["+create level 1.5", "+create level_named 4.5 L2", "+create point 9
 CK = {
     # kind: (pre, [valid arg lists], [(invalid args, message text)])
     "level": ([], [["3.5"], ["-1000000000"], ["1000000000"], ["0"], ["+5."], [".5e1"], ["-0"]],
-              [(["abc"], "elevation"), (["1e"], "elevation"), (["1-2"], "elevation"), (["1.2.3"], "elevation"), (["e5"], "elevation"), (["+"], "elevation"), (["-"], "elevation"), ([".", ], "elevation"), (["--1"], "elevation"), (["@empty"], "elevation"), (["1e400"], "elevation"), (["0x10"], "elevation"), (["1000000000.5"], "elevation"), (["nan"], "elevation"),
-               (["-1000000001"], "elevation"), (["1", "2"], "expected 1")]),
+              [(["abc"], "'elevation'"), (["1e"], "'elevation'"), (["1-2"], "'elevation'"), (["1.2.3"], "'elevation'"), (["e5"], "'elevation'"), (["+"], "'elevation'"), (["-"], "'elevation'"), ([".", ], "'elevation'"), (["--1"], "'elevation'"), (["@empty"], "'elevation'"), (["1e400"], "'elevation'"), (["0x10"], "'elevation'"), (["1000000000.5"], "'elevation'"), (["nan"], "'elevation'"),
+               (["-1000000001"], "'elevation'"), (["1", "2"], "expected 1")]),
     "level_named": (["+create level_named 0 A"], [["3.5", "L1"], ["1", "Level~two"], ["2", "@long40"]],
-                    [(["1", "A"], "already used"), (["1", "@empty"], "name"), (["1", "@long41"], "name"), (["1", "@ctl"], "name"), (["x", "B"], "elevation"), (["1"], "expected 2")]),
+                    [(["1", "A"], "already used"), (["1", "@empty"], "'name'"), (["1", "@long41"], "'name'"), (["1", "@ctl"], "'name'"), (["x", "B"], "'elevation'"), (["1"], "expected 2")]),
     "grid_line": ([], [["0,0,0", "4,3,0"], ["1,1,1", "1,1,5"], ["0,0,0", "0,0,0.000000002"]],
                   [(["0,0,0", "0,0,0"], "must differ"), (["0,0,0", "0,0,1e-9"], "must differ"), (["1,2,3", "1,2,3.0000000005"], "must differ"), (["0,0", "1,1,1"], "'a'"), (["0,0,0", "1,1,1e10"], "'b'"), (["0,0,0,0", "1,1,1"], "'a'"), (["a,b,c", "1,1,1"], "'a'"), (["0,0,0", "1,,1"], "'b'"),
                    (["0,0,0", "0,0,0.0000000005"], "must differ")]),
@@ -213,7 +213,7 @@ CK = {
                   [(["0,0,0", "1e-9,3,0"], "differ in both"), (["0,0,0", "3,1e-9,0"], "differ in both"), (["0,0,0", "4,3,1"], "same height"), (["0,0,0", "4,0,0"], "differ in both"), (["0,0,0", "0,3,0"], "differ in both"), (["0,0,0", "x"], "'b'")]),
     "polycurve": ([], [["0,0,0;3,4,0"], ["0,0,0;1,0,0;1,1,0;2,1,5"], ["1,2,3;4,6,3;4,6,15"], ["2,2,2;2,2,3;5,2,3"]],
                   [(["0,0,0"], "at least 2"), (["0,0,0;0,0,0"], "neighbouring"), (["0,0,0;1,0,0;1,0,0"], "neighbouring"), (["0,0,0;1,x,0"], "'points'"), (["0,0,0;"], "'points'"), (["1,2,3;4,6,3;4,6,3"], "neighbouring"), (["1,2,3;1,2,3;4,6,3"], "neighbouring")]),
-    "line": ([], [["0,0,0", "1,1,1"], ["2,0,0", "-2,0,0"]], [(["0,0,0", "0,0,0"], "must differ"), (["0,0,0"], "expected 2")]),
+    "line": ([], [["0,0,0", "1,1,1"], ["2,0,0", "-2,0,0"]], [(["0,0,0", "0,0,0"], "must differ"), (["0,0,0"], "expected 2"), (["x", "1,1,1"], "'a'"), (["0,0,0", "1,2"], "'b'")]),
     "point": ([], [["1,2,3"], ["-1000000000,0,1000000000"], ["0.5,-0.25,1e3"]],
               [(["1,2"], "'at'"), (["1,2,3,4"], "'at'"), (["1,,3"], "'at'"), (["1;2;3"], "'at'"), (["1000000001,0,0"], "'at'"), (["1,2,nan"], "'at'")]),
     "vector_xyz": ([], [["3", "4", "0"], ["0", "0", "-2"], ["2e-9", "0", "0"], ["1", "-2", "2"]],
@@ -269,6 +269,9 @@ def create_cases(kind):
     v1, v2 = valid[0], valid[1]
     cases["c3"] = [list(pre) + ["+create %s %s" % (kind, " ".join(v1)), "+undo", "+redo", "+undo", "+create %s %s" % (kind, " ".join(v2)), "+undo", "+redo", "-|redo"]]
     cases["c4"] = [list(pre) + ["+create %s %s" % (kind, " ".join(v1)), "+create %s %s" % (kind, " ".join(v2)), "+undo", "+reload", "-|redo", "-|undo", "+create %s %s" % (kind, " ".join(v2))]]
+    if any(a[0] in "PQ" for a in M.KINDS[kind][0].split(" ")):
+        k = sum(1 for x in pre if x.startswith("+create")) + 1
+        cases["c6"] = [list(pre) + ["+create %s %s" % (kind, " ".join(v1)), "+scale %d 1,2,3 2" % k, "+scale %d 0,0,0 0.5" % k, "+undo", "+redo", "+scale %d -1,4,2 3.5" % k, "-factor|scale %d 0,0,0 0" % k]]
     return cases
 
 
@@ -282,6 +285,8 @@ def create_row(code, kind, what, dyn):
         "c3": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list",
         "c4": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list",
     }
+    if any(a[0] in "PQ" for a in spec.split(" ")):
+        cl["c6"] = "scaling the element about a point by a factor above 0 moves its points to origin + factor x (point - origin) and multiplies its length arguments by the factor and its measure by the factor to the power %d (%s), and undo and redo walk the scale steps" % (M.KINDS[kind][1], {0: "no scaling of the measure", 1: "a length", 2: "an area", 3: "a volume"}[M.KINDS[kind][1]])
     return {
         "id": "D8-REVIT-CENSUS-" + code, "suffix": code, "kind": kind, "dyn": dyn, "what": what, "clauses": cl, "cases": create_cases(kind),
         "op": "the element kind %s of the element document (arguments %s)" % (kind, args),
