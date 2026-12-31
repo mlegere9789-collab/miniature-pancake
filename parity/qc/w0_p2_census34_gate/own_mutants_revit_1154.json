@@ -1,0 +1,22 @@
+[
+ {
+  "mutation": "registry data, line 264: delete the spec (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 120 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 264: name inactive_opacity: first letter changed (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 120 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 264: count inactive_opacity: lo 0 -> 1 (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 39 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 264: count inactive_opacity: hi 100 -> 101 (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 17 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 264: count inactive_opacity: default 50 -> 51 (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 99 FAILED lines in the family test"
+ }
+]

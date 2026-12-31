@@ -1,0 +1,54 @@
+[
+ {
+  "mutation": "registry data, line 220: delete the spec (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 728 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 220: name lighting: first letter changed (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 728 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 220: choice lighting: rename none (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 218 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 220: choice lighting: drop none (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 218 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 220: choice lighting: rename sun (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 37 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 220: choice lighting: drop sun (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 37 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 220: choice lighting: rename artificial (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 212 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 220: choice lighting: drop artificial (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 212 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 220: choice lighting: rename both (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 8 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 220: choice lighting: drop both (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 8 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 220: choice lighting: default sun -> none (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 246 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 220: choice lighting: first two choices swapped (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 7 FAILED lines in the family test"
+ },
+ {
+  "mutation": "Table::Load starts from the current values instead of the defaults (line 155)",
+  "status": "killed: 147 FAILED lines in the family test"
+ }
+]

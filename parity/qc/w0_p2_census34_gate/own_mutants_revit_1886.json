@@ -1,0 +1,34 @@
+[
+ {
+  "mutation": "registry data, line 280: delete the spec (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 115 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 280: name connector_type: first letter changed (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 115 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 280: choice connector_type: rename curved (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 20 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 280: choice connector_type: drop curved (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 20 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 280: choice connector_type: rename polyline (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 30 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 280: choice connector_type: drop polyline (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 30 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 280: choice connector_type: default curved -> polyline (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 101 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 280: choice connector_type: first two choices swapped (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 10 FAILED lines in the family test"
+ }
+]

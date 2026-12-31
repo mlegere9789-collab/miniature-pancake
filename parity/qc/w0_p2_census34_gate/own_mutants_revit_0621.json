@@ -1,0 +1,54 @@
+[
+ {
+  "mutation": "registry data, line 233: delete the spec (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 728 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 233: name color_scheme: first letter changed (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 728 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 233: choice color_scheme: rename none (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 37 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 233: choice color_scheme: drop none (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 37 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 233: choice color_scheme: rename rooms (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 218 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 233: choice color_scheme: drop rooms (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 218 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 233: choice color_scheme: rename areas (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 212 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 233: choice color_scheme: drop areas (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 212 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 233: choice color_scheme: rename departments (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 8 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 233: choice color_scheme: drop departments (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 8 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 233: choice color_scheme: default none -> rooms (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 246 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 233: choice color_scheme: first two choices swapped (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 7 FAILED lines in the family test"
+ },
+ {
+  "mutation": "Table::Load starts from the current values instead of the defaults (line 155)",
+  "status": "killed: 147 FAILED lines in the family test"
+ }
+]

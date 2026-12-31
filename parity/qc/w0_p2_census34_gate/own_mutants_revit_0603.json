@@ -1,0 +1,26 @@
+[
+ {
+  "mutation": "registry data, line 215: delete the spec (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 735 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 215: name workset_overrides: first letter changed (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 735 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 215: count workset_overrides: lo 0 -> 1 (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 46 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 215: count workset_overrides: hi 200 -> 201 (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 14 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 215: count workset_overrides: default 0 -> 1 (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 249 FAILED lines in the family test"
+ },
+ {
+  "mutation": "Table::Load starts from the current values instead of the defaults (line 155)",
+  "status": "killed: 147 FAILED lines in the family test"
+ }
+]

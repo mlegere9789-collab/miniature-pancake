@@ -1,0 +1,22 @@
+[
+ {
+  "mutation": "registry data, line 276: delete the spec (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 122 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 276: name render_precision: first letter changed (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 122 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 276: count render_precision: lo 1 -> 2 (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 38 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 276: count render_precision: hi 1000 -> 1001 (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 17 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 276: count render_precision: default 128 -> 129 (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 101 FAILED lines in the family test"
+ }
+]

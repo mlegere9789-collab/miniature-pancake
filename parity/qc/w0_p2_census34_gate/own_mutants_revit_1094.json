@@ -1,0 +1,22 @@
+[
+ {
+  "mutation": "registry data, line 290: delete the spec (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 113 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 290: name zoom_percent: first letter changed (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 113 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 290: count zoom_percent: lo 25 -> 26 (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 37 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 290: count zoom_percent: hi 400 -> 401 (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 17 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 290: count zoom_percent: default 100 -> 101 (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 93 FAILED lines in the family test"
+ }
+]

@@ -1,0 +1,54 @@
+[
+ {
+  "mutation": "registry data, line 235: delete the spec (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 728 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 235: name analysis_display_style: first letter changed (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 728 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 235: choice analysis_display_style: rename none (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 37 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 235: choice analysis_display_style: drop none (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 37 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 235: choice analysis_display_style: rename surface (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 218 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 235: choice analysis_display_style: drop surface (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 218 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 235: choice analysis_display_style: rename markers (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 212 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 235: choice analysis_display_style: drop markers (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 212 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 235: choice analysis_display_style: rename vectors (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 8 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 235: choice analysis_display_style: drop vectors (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 8 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 235: choice analysis_display_style: default none -> surface (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 246 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 235: choice analysis_display_style: first two choices swapped (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 7 FAILED lines in the family test"
+ },
+ {
+  "mutation": "Table::Load starts from the current values instead of the defaults (line 155)",
+  "status": "killed: 147 FAILED lines in the family test"
+ }
+]

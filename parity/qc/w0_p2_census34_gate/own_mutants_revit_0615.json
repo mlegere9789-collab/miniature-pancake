@@ -1,0 +1,70 @@
+[
+ {
+  "mutation": "registry data, line 227: delete the spec (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 728 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 227: name discipline: first letter changed (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 728 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 227: choice discipline: rename architecture (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 218 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 227: choice discipline: drop architecture (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 218 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 227: choice discipline: rename structure (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 212 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 227: choice discipline: drop structure (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 212 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 227: choice discipline: rename mechanical (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 8 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 227: choice discipline: drop mechanical (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 8 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 227: choice discipline: rename electrical (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 8 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 227: choice discipline: drop electrical (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 8 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 227: choice discipline: rename plumbing (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 8 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 227: choice discipline: drop plumbing (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 8 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 227: choice discipline: rename coordination (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 37 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 227: choice discipline: drop coordination (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 37 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 227: choice discipline: default coordination -> architecture (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 244 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 227: choice discipline: first two choices swapped (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 7 FAILED lines in the family test"
+ },
+ {
+  "mutation": "Table::Load starts from the current values instead of the defaults (line 155)",
+  "status": "killed: 147 FAILED lines in the family test"
+ }
+]

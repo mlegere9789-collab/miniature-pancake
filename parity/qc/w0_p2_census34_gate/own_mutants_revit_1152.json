@@ -1,0 +1,50 @@
+[
+ {
+  "mutation": "registry data, line 262: delete the spec (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 113 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 262: name screen_position: first letter changed (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 113 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 262: choice screen_position: rename top_right (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 19 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 262: choice screen_position: drop top_right (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 19 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 262: choice screen_position: rename top_left (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 30 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 262: choice screen_position: drop top_left (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 30 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 262: choice screen_position: rename bottom_right (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 11 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 262: choice screen_position: drop bottom_right (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 11 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 262: choice screen_position: rename bottom_left (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 12 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 262: choice screen_position: drop bottom_left (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 12 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 262: choice screen_position: default top_right -> top_left (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 97 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 262: choice screen_position: first two choices swapped (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 10 FAILED lines in the family test"
+ }
+]

@@ -1,0 +1,34 @@
+[
+ {
+  "mutation": "registry data, line 288: delete the spec (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 106 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 288: name paper_placement: first letter changed (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 106 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 288: choice paper_placement: rename center (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 19 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 288: choice paper_placement: drop center (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 19 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 288: choice paper_placement: rename offset (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 29 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 288: choice paper_placement: drop offset (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 29 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 288: choice paper_placement: default center -> offset (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 93 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 288: choice paper_placement: first two choices swapped (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 10 FAILED lines in the family test"
+ }
+]

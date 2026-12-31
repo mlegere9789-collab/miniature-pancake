@@ -1,0 +1,46 @@
+[
+ {
+  "mutation": "registry data, line 230: delete the spec (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 728 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 230: name parts_visibility: first letter changed (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 728 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 230: choice parts_visibility: rename parts (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 218 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 230: choice parts_visibility: drop parts (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 218 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 230: choice parts_visibility: rename original (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 37 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 230: choice parts_visibility: drop original (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 37 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 230: choice parts_visibility: rename both (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 212 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 230: choice parts_visibility: drop both (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 212 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 230: choice parts_visibility: default original -> parts (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 247 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 230: choice parts_visibility: first two choices swapped (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 7 FAILED lines in the family test"
+ },
+ {
+  "mutation": "Table::Load starts from the current values instead of the defaults (line 155)",
+  "status": "killed: 147 FAILED lines in the family test"
+ }
+]

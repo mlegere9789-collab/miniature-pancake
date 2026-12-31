@@ -1,0 +1,22 @@
+[
+ {
+  "mutation": "registry data, line 277: delete the spec (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 122 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 277: name backup_interval: first letter changed (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 122 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 277: count backup_interval: lo 1 -> 2 (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 38 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 277: count backup_interval: hi 1440 -> 1441 (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 17 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 277: count backup_interval: default 60 -> 61 (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 101 FAILED lines in the family test"
+ }
+]

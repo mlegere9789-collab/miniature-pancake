@@ -1,0 +1,50 @@
+[
+ {
+  "mutation": "registry data, line 263: delete the spec (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 113 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 263: name size: first letter changed (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 113 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 263: choice size: rename tiny (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 30 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 263: choice size: drop tiny (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 30 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 263: choice size: rename small (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 11 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 263: choice size: drop small (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 11 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 263: choice size: rename normal (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 19 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 263: choice size: drop normal (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 19 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 263: choice size: rename large (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 12 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 263: choice size: drop large (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 12 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 263: choice size: default normal -> tiny (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 97 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 263: choice size: first two choices swapped (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 10 FAILED lines in the family test"
+ }
+]

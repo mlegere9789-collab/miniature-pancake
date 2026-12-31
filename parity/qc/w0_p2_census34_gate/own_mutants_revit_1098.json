@@ -1,0 +1,42 @@
+[
+ {
+  "mutation": "registry data, line 292: delete the spec (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 106 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 292: name colors: first letter changed (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 106 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 292: choice colors: rename color (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 18 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 292: choice colors: drop color (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 18 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 292: choice colors: rename gray_scale (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 29 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 292: choice colors: drop gray_scale (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 29 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 292: choice colors: rename black_lines (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 12 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 292: choice colors: drop black_lines (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 12 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 292: choice colors: default color -> gray_scale (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 92 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 292: choice colors: first two choices swapped (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 10 FAILED lines in the family test"
+ }
+]

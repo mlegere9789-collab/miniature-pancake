@@ -102,14 +102,14 @@
     },
     {
      "id": "c5",
-     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 6,
+   "own_killed": 6,
    "split_rows": [
     "D8-REVIT-SPLITB-8801"
    ]
@@ -138,14 +138,14 @@
     },
     {
      "id": "c5",
-     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 6,
+   "own_killed": 6,
    "split_rows": [
     "D8-REVIT-SPLITB-8802"
    ]
@@ -174,14 +174,14 @@
     },
     {
      "id": "c5",
-     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 6,
+   "own_killed": 6,
    "split_rows": [
     "D8-REVIT-SPLITB-8803"
    ]
@@ -210,14 +210,14 @@
     },
     {
      "id": "c5",
-     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 6,
+   "own_killed": 6,
    "split_rows": [
     "D8-REVIT-SPLITB-8804"
    ]
@@ -246,14 +246,14 @@
     },
     {
      "id": "c5",
-     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 6,
+   "own_killed": 6,
    "split_rows": [
     "D8-REVIT-SPLITB-8805"
    ]
@@ -282,14 +282,14 @@
     },
     {
      "id": "c5",
-     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 6,
+   "own_killed": 6,
    "split_rows": [
     "D8-REVIT-SPLITB-8806"
    ]
@@ -318,14 +318,14 @@
     },
     {
      "id": "c5",
-     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 6,
+   "own_killed": 6,
    "split_rows": [
     "D8-REVIT-SPLITB-8807"
    ]
@@ -354,14 +354,14 @@
     },
     {
      "id": "c5",
-     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 15,
+   "own_killed": 15,
    "split_rows": [
     "D8-REVIT-SPLITB-8808"
    ]
@@ -390,14 +390,14 @@
     },
     {
      "id": "c5",
-     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 4,
+   "own_killed": 4,
    "split_rows": [
     "D8-REVIT-SPLITB-8809"
    ]
@@ -426,14 +426,14 @@
     },
     {
      "id": "c5",
-     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 4,
+   "own_killed": 4,
    "split_rows": [
     "D8-REVIT-SPLITB-8810"
    ]
@@ -462,14 +462,14 @@
     },
     {
      "id": "c5",
-     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 13,
+   "own_killed": 13,
    "split_rows": [
     "D8-REVIT-SPLITB-8811"
    ]
@@ -482,7 +482,7 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "the view parameter exposure is declared in the template model as a number from -5 to 5 with default 0: every declared value is accepted and stored in its canonical text (13 accepted texts), 14 other texts are refused with a message that names exposure and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+     "text": "the view parameter exposure is declared in the template model as a number from -5 to 5 with default 0: every declared value is accepted and stored in its canonical text (15 accepted texts), 16 other texts are refused with a message that names exposure and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
     },
     {
      "id": "c2",
@@ -498,14 +498,14 @@
     },
     {
      "id": "c5",
-     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 3,
-   "own_killed": 3,
+   "own_mutants": 12,
+   "own_killed": 12,
    "split_rows": [
     "D8-REVIT-SPLITB-8812"
    ]
@@ -534,14 +534,14 @@
     },
     {
      "id": "c5",
-     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 4,
+   "own_killed": 4,
    "split_rows": [
     "D8-REVIT-SPLITB-8813"
    ]
@@ -570,14 +570,14 @@
     },
     {
      "id": "c5",
-     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 11,
+   "own_killed": 11,
    "split_rows": [
     "D8-REVIT-SPLITB-8814"
    ]
@@ -606,14 +606,14 @@
     },
     {
      "id": "c5",
-     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 6,
+   "own_killed": 6,
    "split_rows": [
     "D8-REVIT-SPLITB-8815"
    ]
@@ -626,7 +626,7 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "the view parameter view_range_cut_height is declared in the template model as a number from 0 to 10 with default 1.2: every declared value is accepted and stored in its canonical text (14 accepted texts), 14 other texts are refused with a message that names view_range_cut_height and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+     "text": "the view parameter view_range_cut_height is declared in the template model as a number from 0 to 10 with default 1.2: every declared value is accepted and stored in its canonical text (16 accepted texts), 16 other texts are refused with a message that names view_range_cut_height and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
     },
     {
      "id": "c2",
@@ -642,14 +642,14 @@
     },
     {
      "id": "c5",
-     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 3,
-   "own_killed": 3,
+   "own_mutants": 12,
+   "own_killed": 12,
    "split_rows": [
     "D8-REVIT-SPLITB-8816"
    ]
@@ -678,14 +678,14 @@
     },
     {
      "id": "c5",
-     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 13,
+   "own_killed": 13,
    "split_rows": [
     "D8-REVIT-SPLITB-8817"
    ]
@@ -714,14 +714,14 @@
     },
     {
      "id": "c5",
-     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 17,
+   "own_killed": 17,
    "split_rows": [
     "D8-REVIT-SPLITB-8818"
    ]
@@ -750,14 +750,14 @@
     },
     {
      "id": "c5",
-     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 9,
+   "own_killed": 9,
    "split_rows": [
     "D8-REVIT-SPLITB-8819"
    ]
@@ -786,14 +786,14 @@
     },
     {
      "id": "c5",
-     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 11,
+   "own_killed": 11,
    "split_rows": [
     "D8-REVIT-SPLITB-8820"
    ]
@@ -822,14 +822,14 @@
     },
     {
      "id": "c5",
-     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 11,
+   "own_killed": 11,
    "split_rows": [
     "D8-REVIT-SPLITB-8821"
    ]
@@ -858,14 +858,14 @@
     },
     {
      "id": "c5",
-     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 11,
+   "own_killed": 11,
    "split_rows": [
     "D8-REVIT-SPLITB-8822"
    ]
@@ -894,14 +894,14 @@
     },
     {
      "id": "c5",
-     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 9,
+   "own_killed": 9,
    "split_rows": [
     "D8-REVIT-SPLITB-8823"
    ]
@@ -930,14 +930,14 @@
     },
     {
      "id": "c5",
-     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 13,
+   "own_killed": 13,
    "split_rows": [
     "D8-REVIT-SPLITB-8824"
    ]
@@ -966,14 +966,14 @@
     },
     {
      "id": "c5",
-     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 4,
+   "own_killed": 4,
    "split_rows": [
     "D8-REVIT-SPLITB-8825"
    ]
@@ -1002,14 +1002,14 @@
     },
     {
      "id": "c5",
-     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 13,
+   "own_killed": 13,
    "split_rows": [
     "D8-REVIT-SPLITB-8826"
    ]
@@ -1038,14 +1038,14 @@
     },
     {
      "id": "c5",
-     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 4,
+   "own_killed": 4,
    "split_rows": [
     "D8-REVIT-SPLITB-8827"
    ]
@@ -1074,14 +1074,14 @@
     },
     {
      "id": "c5",
-     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 9,
+   "own_killed": 9,
    "split_rows": [
     "D8-REVIT-SPLITB-8828"
    ]
@@ -1110,14 +1110,14 @@
     },
     {
      "id": "c5",
-     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag or value the text does not name takes its default, and a flag change and a successful load are undone and redone"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 9,
+   "own_killed": 9,
    "split_rows": [
     "D8-REVIT-SPLITB-8829"
    ]
@@ -1144,8 +1144,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 3,
+   "own_killed": 3,
    "split_rows": [
     "D8-REVIT-SPLITB-8830"
    ]
@@ -1172,8 +1172,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 3,
+   "own_killed": 3,
    "split_rows": [
     "D8-REVIT-SPLITB-8831"
    ]
@@ -1200,8 +1200,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 12,
+   "own_killed": 12,
    "split_rows": [
     "D8-REVIT-SPLITB-8832"
    ]
@@ -1228,8 +1228,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 12,
+   "own_killed": 12,
    "split_rows": [
     "D8-REVIT-SPLITB-8833"
    ]
@@ -1256,8 +1256,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-REVIT-SPLITB-8834"
    ]
@@ -1284,8 +1284,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 3,
+   "own_killed": 3,
    "split_rows": [
     "D8-REVIT-SPLITB-8835"
    ]
@@ -1312,8 +1312,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 3,
+   "own_killed": 3,
    "split_rows": [
     "D8-REVIT-SPLITB-8836"
    ]
@@ -1340,8 +1340,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 3,
+   "own_killed": 3,
    "split_rows": [
     "D8-REVIT-SPLITB-8837"
    ]
@@ -1368,8 +1368,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 3,
+   "own_killed": 3,
    "split_rows": [
     "D8-REVIT-SPLITB-8838"
    ]
@@ -1396,8 +1396,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 3,
+   "own_killed": 3,
    "split_rows": [
     "D8-REVIT-SPLITB-8839"
    ]
@@ -1424,8 +1424,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 3,
+   "own_killed": 3,
    "split_rows": [
     "D8-REVIT-SPLITB-8840"
    ]
@@ -1452,8 +1452,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-REVIT-SPLITB-8841"
    ]
@@ -1480,8 +1480,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-REVIT-SPLITB-8842"
    ]
@@ -1508,8 +1508,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 8,
+   "own_killed": 8,
    "split_rows": [
     "D8-REVIT-SPLITB-8843"
    ]
@@ -1536,8 +1536,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 3,
+   "own_killed": 3,
    "split_rows": [
     "D8-REVIT-SPLITB-8844"
    ]
@@ -1564,8 +1564,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 8,
+   "own_killed": 8,
    "split_rows": [
     "D8-REVIT-SPLITB-8845"
    ]
@@ -1592,8 +1592,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 18,
+   "own_killed": 18,
    "split_rows": [
     "D8-REVIT-SPLITB-8846"
    ]
@@ -1620,8 +1620,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 8,
+   "own_killed": 8,
    "split_rows": [
     "D8-REVIT-SPLITB-8847"
    ]
@@ -1648,8 +1648,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 8,
+   "own_killed": 8,
    "split_rows": [
     "D8-REVIT-SPLITB-8848"
    ]
@@ -1676,8 +1676,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 8,
+   "own_killed": 8,
    "split_rows": [
     "D8-REVIT-SPLITB-8849"
    ]
@@ -1704,8 +1704,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-REVIT-SPLITB-8850"
    ]
@@ -1732,8 +1732,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 12,
+   "own_killed": 12,
    "split_rows": [
     "D8-REVIT-SPLITB-8851"
    ]
@@ -1760,8 +1760,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 10,
+   "own_killed": 10,
    "split_rows": [
     "D8-REVIT-SPLITB-8852"
    ]
@@ -1786,14 +1786,14 @@
     },
     {
      "id": "c4",
-     "text": "the setting itemize_every_instance changes the plain-text layout of a two-column schedule (lines for title, header, blank row, data rows, grand total and outline) exactly as the closed-form layout says, with the other options at their defaults, all on and all off, for an empty schedule and for one type"
+     "text": "the setting itemize_every_instance changes the plain-text layout of a two-column schedule (lines for title, header, blank row, data rows, grand total and outline; layout rules as given in the row statement) exactly as the layout rules in the statement say, with the other options at their defaults, all on and all off, for an empty schedule and for one type"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 3,
+   "own_killed": 3,
    "split_rows": [
     "D8-REVIT-SPLITB-8853"
    ]
@@ -1818,14 +1818,14 @@
     },
     {
      "id": "c4",
-     "text": "the setting grand_totals changes the plain-text layout of a two-column schedule (lines for title, header, blank row, data rows, grand total and outline) exactly as the closed-form layout says, with the other options at their defaults, all on and all off, for an empty schedule and for one type"
+     "text": "the setting grand_totals changes the plain-text layout of a two-column schedule (lines for title, header, blank row, data rows, grand total and outline; layout rules as given in the row statement) exactly as the layout rules in the statement say, with the other options at their defaults, all on and all off, for an empty schedule and for one type"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 3,
+   "own_killed": 3,
    "split_rows": [
     "D8-REVIT-SPLITB-8854"
    ]
@@ -1850,14 +1850,14 @@
     },
     {
      "id": "c4",
-     "text": "the setting grid_lines changes the plain-text layout of a two-column schedule (lines for title, header, blank row, data rows, grand total and outline) exactly as the closed-form layout says, with the other options at their defaults, all on and all off, for an empty schedule and for one type"
+     "text": "the setting grid_lines changes the plain-text layout of a two-column schedule (lines for title, header, blank row, data rows, grand total and outline; layout rules as given in the row statement) exactly as the layout rules in the statement say, with the other options at their defaults, all on and all off, for an empty schedule and for one type"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 3,
+   "own_killed": 3,
    "split_rows": [
     "D8-REVIT-SPLITB-8855"
    ]
@@ -1882,14 +1882,14 @@
     },
     {
      "id": "c4",
-     "text": "the setting outline changes the plain-text layout of a two-column schedule (lines for title, header, blank row, data rows, grand total and outline) exactly as the closed-form layout says, with the other options at their defaults, all on and all off, for an empty schedule and for one type"
+     "text": "the setting outline changes the plain-text layout of a two-column schedule (lines for title, header, blank row, data rows, grand total and outline; layout rules as given in the row statement) exactly as the layout rules in the statement say, with the other options at their defaults, all on and all off, for an empty schedule and for one type"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 3,
+   "own_killed": 3,
    "split_rows": [
     "D8-REVIT-SPLITB-8856"
    ]
@@ -1914,14 +1914,14 @@
     },
     {
      "id": "c4",
-     "text": "the setting show_title changes the plain-text layout of a two-column schedule (lines for title, header, blank row, data rows, grand total and outline) exactly as the closed-form layout says, with the other options at their defaults, all on and all off, for an empty schedule and for one type"
+     "text": "the setting show_title changes the plain-text layout of a two-column schedule (lines for title, header, blank row, data rows, grand total and outline; layout rules as given in the row statement) exactly as the layout rules in the statement say, with the other options at their defaults, all on and all off, for an empty schedule and for one type"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 3,
+   "own_killed": 3,
    "split_rows": [
     "D8-REVIT-SPLITB-8857"
    ]
@@ -1946,14 +1946,14 @@
     },
     {
      "id": "c4",
-     "text": "the setting show_headers changes the plain-text layout of a two-column schedule (lines for title, header, blank row, data rows, grand total and outline) exactly as the closed-form layout says, with the other options at their defaults, all on and all off, for an empty schedule and for one type"
+     "text": "the setting show_headers changes the plain-text layout of a two-column schedule (lines for title, header, blank row, data rows, grand total and outline; layout rules as given in the row statement) exactly as the layout rules in the statement say, with the other options at their defaults, all on and all off, for an empty schedule and for one type"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 3,
+   "own_killed": 3,
    "split_rows": [
     "D8-REVIT-SPLITB-8858"
    ]
@@ -1978,14 +1978,14 @@
     },
     {
      "id": "c4",
-     "text": "the setting blank_row_before_data changes the plain-text layout of a two-column schedule (lines for title, header, blank row, data rows, grand total and outline) exactly as the closed-form layout says, with the other options at their defaults, all on and all off, for an empty schedule and for one type"
+     "text": "the setting blank_row_before_data changes the plain-text layout of a two-column schedule (lines for title, header, blank row, data rows, grand total and outline; layout rules as given in the row statement) exactly as the layout rules in the statement say, with the other options at their defaults, all on and all off, for an empty schedule and for one type"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 3,
+   "own_killed": 3,
    "split_rows": [
     "D8-REVIT-SPLITB-8859"
    ]
@@ -2010,14 +2010,14 @@
     },
     {
      "id": "c4",
-     "text": "the setting totals_only changes the plain-text layout of a two-column schedule (lines for title, header, blank row, data rows, grand total and outline) exactly as the closed-form layout says, with the other options at their defaults, all on and all off, for an empty schedule and for one type"
+     "text": "the setting totals_only changes the plain-text layout of a two-column schedule (lines for title, header, blank row, data rows, grand total and outline; layout rules as given in the row statement) exactly as the layout rules in the statement say, with the other options at their defaults, all on and all off, for an empty schedule and for one type"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p2_census34_gate/settings.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 3,
+   "own_killed": 3,
    "split_rows": [
     "D8-REVIT-SPLITB-8860"
    ]

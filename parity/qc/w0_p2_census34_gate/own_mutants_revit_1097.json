@@ -1,0 +1,50 @@
+[
+ {
+  "mutation": "registry data, line 291: delete the spec (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 106 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 291: name raster_quality: first letter changed (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 106 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 291: choice raster_quality: rename low (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 29 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 291: choice raster_quality: drop low (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 29 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 291: choice raster_quality: rename general (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 18 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 291: choice raster_quality: drop general (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 18 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 291: choice raster_quality: rename high (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 11 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 291: choice raster_quality: drop high (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 11 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 291: choice raster_quality: rename presentation (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 12 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 291: choice raster_quality: drop presentation (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 12 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 291: choice raster_quality: default general -> low (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 91 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 291: choice raster_quality: first two choices swapped (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 10 FAILED lines in the family test"
+ }
+]

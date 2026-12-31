@@ -1,0 +1,14 @@
+[
+ {
+  "mutation": "registry data, line 266: delete the spec (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 114 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 266: name keep_upright: first letter changed (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 114 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 266: flag keep_upright default flipped (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 100 FAILED lines in the family test"
+ }
+]

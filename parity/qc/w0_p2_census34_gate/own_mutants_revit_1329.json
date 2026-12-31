@@ -1,0 +1,14 @@
+[
+ {
+  "mutation": "registry data, line 300: delete the spec (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 168 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 300: name grid_lines: first letter changed (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 168 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 300: flag grid_lines default flipped (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 111 FAILED lines in the family test"
+ }
+]

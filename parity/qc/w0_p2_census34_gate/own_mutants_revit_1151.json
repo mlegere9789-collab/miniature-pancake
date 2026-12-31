@@ -1,0 +1,14 @@
+[
+ {
+  "mutation": "registry data, line 261: delete the spec (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 114 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 261: name show_compass: first letter changed (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 114 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 261: flag show_compass default flipped (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 100 FAILED lines in the family test"
+ }
+]

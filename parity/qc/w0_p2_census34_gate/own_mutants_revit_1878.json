@@ -1,0 +1,14 @@
+[
+ {
+  "mutation": "registry data, line 274: delete the spec (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 116 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 274: name show_edges: first letter changed (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 116 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 274: flag show_edges default flipped (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 102 FAILED lines in the family test"
+ }
+]

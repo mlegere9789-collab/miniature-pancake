@@ -1,0 +1,34 @@
+[
+ {
+  "mutation": "registry data, line 278: delete the spec (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 115 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 278: name python_engine: first letter changed (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 115 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 278: choice python_engine: rename classic (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 30 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 278: choice python_engine: drop classic (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 30 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 278: choice python_engine: rename modern (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 20 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 278: choice python_engine: drop modern (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 20 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 278: choice python_engine: default modern -> classic (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 101 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 278: choice python_engine: first two choices swapped (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 10 FAILED lines in the family test"
+ }
+]

@@ -1,0 +1,18 @@
+[
+ {
+  "mutation": "registry data, line 219: delete the spec (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 729 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 219: name sketchy_lines: first letter changed (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 729 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 219: flag sketchy_lines default flipped (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 249 FAILED lines in the family test"
+ },
+ {
+  "mutation": "Table::Load starts from the current values instead of the defaults (line 155)",
+  "status": "killed: 147 FAILED lines in the family test"
+ }
+]

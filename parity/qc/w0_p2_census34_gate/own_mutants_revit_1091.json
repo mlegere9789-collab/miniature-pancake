@@ -1,0 +1,34 @@
+[
+ {
+  "mutation": "registry data, line 287: delete the spec (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 106 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 287: name orientation: first letter changed (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 106 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 287: choice orientation: rename portrait (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 29 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 287: choice orientation: drop portrait (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 29 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 287: choice orientation: rename landscape (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 19 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 287: choice orientation: drop landscape (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 19 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 287: choice orientation: default landscape -> portrait (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 93 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 287: choice orientation: first two choices swapped (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 10 FAILED lines in the family test"
+ }
+]

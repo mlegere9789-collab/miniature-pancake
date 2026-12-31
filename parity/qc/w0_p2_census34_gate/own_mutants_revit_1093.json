@@ -1,0 +1,34 @@
+[
+ {
+  "mutation": "registry data, line 289: delete the spec (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 106 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 289: name hidden_line_views: first letter changed (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 106 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 289: choice hidden_line_views: rename vector (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 19 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 289: choice hidden_line_views: drop vector (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 19 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 289: choice hidden_line_views: rename raster (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 29 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 289: choice hidden_line_views: drop raster (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 29 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 289: choice hidden_line_views: default vector -> raster (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 93 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 289: choice hidden_line_views: first two choices swapped (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 10 FAILED lines in the family test"
+ }
+]

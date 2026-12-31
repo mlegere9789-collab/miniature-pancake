@@ -1,0 +1,74 @@
+[
+ {
+  "mutation": "registry data, line 286: delete the spec (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 106 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 286: name paper_size: first letter changed (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 106 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 286: choice paper_size: rename a4 (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 18 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 286: choice paper_size: drop a4 (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 18 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 286: choice paper_size: rename a3 (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 29 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 286: choice paper_size: drop a3 (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 29 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 286: choice paper_size: rename a2 (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 11 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 286: choice paper_size: drop a2 (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 11 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 286: choice paper_size: rename a1 (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 11 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 286: choice paper_size: drop a1 (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 11 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 286: choice paper_size: rename a0 (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 11 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 286: choice paper_size: drop a0 (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 11 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 286: choice paper_size: rename letter (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 11 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 286: choice paper_size: drop letter (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 11 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 286: choice paper_size: rename tabloid (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 12 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 286: choice paper_size: drop tabloid (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 12 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 286: choice paper_size: default a4 -> a3 (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 88 FAILED lines in the family test"
+ },
+ {
+  "mutation": "registry data, line 286: choice paper_size: first two choices swapped (own mutant; mutgate2 generates none inside the registry initialisers; run through an env-selected instrumented copy of the header, family tests only)",
+  "status": "killed: 10 FAILED lines in the family test"
+ }
+]
