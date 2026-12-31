@@ -1,0 +1,1802 @@
+[
+ {
+  "id": "D8-AUTOCAD-CENSUS-0449",
+  "test": "extra::FamCensusFortySixNavbardisplay",
+  "op": "ViewSettings and Table",
+  "statement": "Dino 8 provides the NAVBARDISPLAY system variable, which holds or controls: navigation bar display. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as a switch holding 0 or 1 with default 1; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the display and navigation system variable NAVBARDISPLAY is declared as a switch holding 0 or 1 with default 1: every declared value is accepted and stored in its canonical text (5 accepted texts), 14 other texts are refused with a message that names NAVBARDISPLAY and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of NAVBARDISPLAY are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 35,
+  "corpus": "tables of 35 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10001",
+  "group": "view",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code ViewSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10001; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0455",
+  "test": "extra::FamCensusFortySixNavvcubedisplay",
+  "op": "ViewSettings and Table",
+  "statement": "Dino 8 provides the NAVVCUBEDISPLAY system variable, which holds or controls: ViewCube display in viewports. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as a whole number from 0 to 3 with default 3; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the display and navigation system variable NAVVCUBEDISPLAY is declared as a whole number from 0 to 3 with default 3: every declared value is accepted and stored in its canonical text (7 accepted texts), 14 other texts are refused with a message that names NAVVCUBEDISPLAY and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of NAVVCUBEDISPLAY are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 37,
+  "corpus": "tables of 37 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10002",
+  "group": "view",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code ViewSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10002; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0457",
+  "test": "extra::FamCensusFortySixNavvcubeopacity",
+  "op": "ViewSettings and Table",
+  "statement": "Dino 8 provides the NAVVCUBEOPACITY system variable, which holds or controls: opacity of the ViewCube when inactive. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as a whole number from 0 to 100 with default 50; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the display and navigation system variable NAVVCUBEOPACITY is declared as a whole number from 0 to 100 with default 50: every declared value is accepted and stored in its canonical text (8 accepted texts), 14 other texts are refused with a message that names NAVVCUBEOPACITY and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of NAVVCUBEOPACITY are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 38,
+  "corpus": "tables of 38 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10003",
+  "group": "view",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code ViewSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10003; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0451",
+  "test": "extra::FamCensusFortySixNavswheelopacitybig",
+  "op": "ViewSettings and Table",
+  "statement": "Dino 8 provides the NAVSWHEELOPACITYBIG system variable, which holds or controls: opacity of big steering wheels. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as a whole number from 0 to 100 with default 50; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the display and navigation system variable NAVSWHEELOPACITYBIG is declared as a whole number from 0 to 100 with default 50: every declared value is accepted and stored in its canonical text (8 accepted texts), 14 other texts are refused with a message that names NAVSWHEELOPACITYBIG and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of NAVSWHEELOPACITYBIG are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 38,
+  "corpus": "tables of 38 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10004",
+  "group": "view",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code ViewSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10004; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0452",
+  "test": "extra::FamCensusFortySixNavswheelopacitymini",
+  "op": "ViewSettings and Table",
+  "statement": "Dino 8 provides the NAVSWHEELOPACITYMINI system variable, which holds or controls: opacity of mini steering wheels. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as a whole number from 0 to 100 with default 50; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the display and navigation system variable NAVSWHEELOPACITYMINI is declared as a whole number from 0 to 100 with default 50: every declared value is accepted and stored in its canonical text (8 accepted texts), 14 other texts are refused with a message that names NAVSWHEELOPACITYMINI and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of NAVSWHEELOPACITYMINI are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 38,
+  "corpus": "tables of 38 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10005",
+  "group": "view",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code ViewSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10005; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0625",
+  "test": "extra::FamCensusFortySixVtduration",
+  "op": "ViewSettings and Table",
+  "statement": "Dino 8 provides the VTDURATION system variable, which holds or controls: duration of smooth view transition. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as a whole number from 0 to 5000 with default 750; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the display and navigation system variable VTDURATION is declared as a whole number from 0 to 5000 with default 750: every declared value is accepted and stored in its canonical text (10 accepted texts), 14 other texts are refused with a message that names VTDURATION and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of VTDURATION are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 40,
+  "corpus": "tables of 40 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10006",
+  "group": "view",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code ViewSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10006; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0627",
+  "test": "extra::FamCensusFortySixVtfps",
+  "op": "ViewSettings and Table",
+  "statement": "Dino 8 provides the VTFPS system variable, which holds or controls: minimum frame rate of smooth view transitions. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as a whole number from 1 to 30 with default 7; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the display and navigation system variable VTFPS is declared as a whole number from 1 to 30 with default 7: every declared value is accepted and stored in its canonical text (8 accepted texts), 14 other texts are refused with a message that names VTFPS and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of VTFPS are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 38,
+  "corpus": "tables of 38 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10007",
+  "group": "view",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code ViewSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10007; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0626",
+  "test": "extra::FamCensusFortySixVtenable",
+  "op": "ViewSettings and Table",
+  "statement": "Dino 8 provides the VTENABLE system variable, which holds or controls: smooth view transitions on or off. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as a whole number from 0 to 7 with default 3; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the display and navigation system variable VTENABLE is declared as a whole number from 0 to 7 with default 3: every declared value is accepted and stored in its canonical text (8 accepted texts), 14 other texts are refused with a message that names VTENABLE and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of VTENABLE are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 38,
+  "corpus": "tables of 38 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10008",
+  "group": "view",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code ViewSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10008; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0641",
+  "test": "extra::FamCensusFortySixZoomfactor",
+  "op": "ViewSettings and Table",
+  "statement": "Dino 8 provides the ZOOMFACTOR system variable, which holds or controls: zoom increment per mouse wheel step. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as a whole number from 3 to 100 with default 60; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the display and navigation system variable ZOOMFACTOR is declared as a whole number from 3 to 100 with default 60: every declared value is accepted and stored in its canonical text (7 accepted texts), 14 other texts are refused with a message that names ZOOMFACTOR and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of ZOOMFACTOR are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 37,
+  "corpus": "tables of 37 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10009",
+  "group": "view",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code ViewSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10009; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0373",
+  "test": "extra::FamCensusFortySixGlobalopacity",
+  "op": "ViewSettings and Table",
+  "statement": "Dino 8 provides the GLOBALOPACITY system variable, which holds or controls: transparency of all objects in the drawing. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as a number from 0 to 100 with default 100; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the display and navigation system variable GLOBALOPACITY is declared as a number from 0 to 100 with default 100: every declared value is accepted and stored in its canonical text (15 accepted texts), 16 other texts are refused with a message that names GLOBALOPACITY and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of GLOBALOPACITY are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 47,
+  "corpus": "tables of 47 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10010",
+  "group": "view",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code ViewSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10010; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0633",
+  "test": "extra::FamCensusFortySixWorldview",
+  "op": "ViewSettings and Table",
+  "statement": "Dino 8 provides the WORLDVIEW system variable, which holds or controls: UCS changes to WCS for VPOINT and DVIEW. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as a switch holding 0 or 1 with default 1; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the display and navigation system variable WORLDVIEW is declared as a switch holding 0 or 1 with default 1: every declared value is accepted and stored in its canonical text (5 accepted texts), 14 other texts are refused with a message that names WORLDVIEW and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of WORLDVIEW are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 35,
+  "corpus": "tables of 35 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10011",
+  "group": "view",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code ViewSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10011; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0595",
+  "test": "extra::FamCensusFortySixVprotateassoc",
+  "op": "ViewSettings and Table",
+  "statement": "Dino 8 provides the VPROTATEASSOC system variable, which holds or controls: rotation of view with viewport rotation. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as a switch holding 0 or 1 with default 1; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the display and navigation system variable VPROTATEASSOC is declared as a switch holding 0 or 1 with default 1: every declared value is accepted and stored in its canonical text (5 accepted texts), 14 other texts are refused with a message that names VPROTATEASSOC and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of VPROTATEASSOC are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 35,
+  "corpus": "tables of 35 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10012",
+  "group": "view",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code ViewSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10012; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0598",
+  "test": "extra::FamCensusFortySixVsedgejitter",
+  "op": "VisualStyleSettings and Table",
+  "statement": "Dino 8 provides the VSEDGEJITTER system variable, which holds or controls: wobble of edges for sketchy effect. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as a whole number from 1 to 3 with default 2; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the visual style system variable VSEDGEJITTER is declared as a whole number from 1 to 3 with default 2: every declared value is accepted and stored in its canonical text (4 accepted texts), 14 other texts are refused with a message that names VSEDGEJITTER and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of VSEDGEJITTER are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 34,
+  "corpus": "tables of 34 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10013",
+  "group": "visualstyle",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code VisualStyleSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10013; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0599",
+  "test": "extra::FamCensusFortySixVsedgelex",
+  "op": "VisualStyleSettings and Table",
+  "statement": "Dino 8 provides the VSEDGELEX system variable, which holds or controls: length of line extension. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as a whole number from 1 to 100 with default 6; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the visual style system variable VSEDGELEX is declared as a whole number from 1 to 100 with default 6: every declared value is accepted and stored in its canonical text (7 accepted texts), 14 other texts are refused with a message that names VSEDGELEX and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of VSEDGELEX are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 37,
+  "corpus": "tables of 37 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10014",
+  "group": "visualstyle",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code VisualStyleSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10014; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0602",
+  "test": "extra::FamCensusFortySixVsedgesmooth",
+  "op": "VisualStyleSettings and Table",
+  "statement": "Dino 8 provides the VSEDGESMOOTH system variable, which holds or controls: smoothing angle of edges. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as a whole number from 0 to 180 with default 60; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the visual style system variable VSEDGESMOOTH is declared as a whole number from 0 to 180 with default 60: every declared value is accepted and stored in its canonical text (10 accepted texts), 14 other texts are refused with a message that names VSEDGESMOOTH and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of VSEDGESMOOTH are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 40,
+  "corpus": "tables of 40 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10015",
+  "group": "visualstyle",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code VisualStyleSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10015; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0606",
+  "test": "extra::FamCensusFortySixVshalogap",
+  "op": "VisualStyleSettings and Table",
+  "statement": "Dino 8 provides the VSHALOGAP system variable, which holds or controls: halo gap percentage. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as a whole number from 0 to 100 with default 0; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the visual style system variable VSHALOGAP is declared as a whole number from 0 to 100 with default 0: every declared value is accepted and stored in its canonical text (8 accepted texts), 14 other texts are refused with a message that names VSHALOGAP and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of VSHALOGAP are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 38,
+  "corpus": "tables of 38 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10016",
+  "group": "visualstyle",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code VisualStyleSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10016; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0622",
+  "test": "extra::FamCensusFortySixVssilhwidth",
+  "op": "VisualStyleSettings and Table",
+  "statement": "Dino 8 provides the VSSILHWIDTH system variable, which holds or controls: silhouette edge width. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as a whole number from 0 to 25 with default 5; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the visual style system variable VSSILHWIDTH is declared as a whole number from 0 to 25 with default 5: every declared value is accepted and stored in its canonical text (10 accepted texts), 14 other texts are refused with a message that names VSSILHWIDTH and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of VSSILHWIDTH are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 40,
+  "corpus": "tables of 40 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10017",
+  "group": "visualstyle",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code VisualStyleSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10017; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0605",
+  "test": "extra::FamCensusFortySixVsfaceopacity",
+  "op": "VisualStyleSettings and Table",
+  "statement": "Dino 8 provides the VSFACEOPACITY system variable, which holds or controls: transparency of faces. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as a number from -100 to 100 with default 0; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the visual style system variable VSFACEOPACITY is declared as a number from -100 to 100 with default 0: every declared value is accepted and stored in its canonical text (15 accepted texts), 16 other texts are refused with a message that names VSFACEOPACITY and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of VSFACEOPACITY are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 47,
+  "corpus": "tables of 47 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10018",
+  "group": "visualstyle",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code VisualStyleSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10018; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0611",
+  "test": "extra::FamCensusFortySixVsisoontop",
+  "op": "VisualStyleSettings and Table",
+  "statement": "Dino 8 provides the VSISOONTOP system variable, which holds or controls: isolines displayed on top of shaded faces. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as a switch holding 0 or 1 with default 0; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the visual style system variable VSISOONTOP is declared as a switch holding 0 or 1 with default 0: every declared value is accepted and stored in its canonical text (5 accepted texts), 14 other texts are refused with a message that names VSISOONTOP and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of VSISOONTOP are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 35,
+  "corpus": "tables of 35 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10019",
+  "group": "visualstyle",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code VisualStyleSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10019; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0620",
+  "test": "extra::FamCensusFortySixVsshadows",
+  "op": "VisualStyleSettings and Table",
+  "statement": "Dino 8 provides the VSSHADOWS system variable, which holds or controls: shadows in the visual style. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as one of off, ground, full with default off; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the visual style system variable VSSHADOWS is declared as one of off, ground, full with default off: every declared value is accepted and stored in its canonical text (3 accepted texts), 7 other texts are refused with a message that names VSSHADOWS and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of VSSHADOWS are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 26,
+  "corpus": "tables of 26 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10020",
+  "group": "visualstyle",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code VisualStyleSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10020; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0621",
+  "test": "extra::FamCensusFortySixVssilhedges",
+  "op": "VisualStyleSettings and Table",
+  "statement": "Dino 8 provides the VSSILHEDGES system variable, which holds or controls: silhouette edge display. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as a switch holding 0 or 1 with default 1; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the visual style system variable VSSILHEDGES is declared as a switch holding 0 or 1 with default 1: every declared value is accepted and stored in its canonical text (5 accepted texts), 14 other texts are refused with a message that names VSSILHEDGES and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of VSSILHEDGES are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 35,
+  "corpus": "tables of 35 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10021",
+  "group": "visualstyle",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code VisualStyleSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10021; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0526",
+  "test": "extra::FamCensusFortySixShadedge",
+  "op": "VisualStyleSettings and Table",
+  "statement": "Dino 8 provides the SHADEDGE system variable, which holds or controls: shading of edges in rendering. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as a whole number from 0 to 3 with default 3; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the visual style system variable SHADEDGE is declared as a whole number from 0 to 3 with default 3: every declared value is accepted and stored in its canonical text (7 accepted texts), 14 other texts are refused with a message that names SHADEDGE and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of SHADEDGE are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 37,
+  "corpus": "tables of 37 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10022",
+  "group": "visualstyle",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code VisualStyleSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10022; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0527",
+  "test": "extra::FamCensusFortySixShadedif",
+  "op": "VisualStyleSettings and Table",
+  "statement": "Dino 8 provides the SHADEDIF system variable, which holds or controls: ratio of diffuse to ambient light. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as a whole number from 0 to 100 with default 70; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the visual style system variable SHADEDIF is declared as a whole number from 0 to 100 with default 70: every declared value is accepted and stored in its canonical text (9 accepted texts), 14 other texts are refused with a message that names SHADEDIF and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of SHADEDIF are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 39,
+  "corpus": "tables of 39 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10023",
+  "group": "visualstyle",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code VisualStyleSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10023; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0348",
+  "test": "extra::FamCensusFortySixFaceterdevnormal",
+  "op": "MeshSettings and Table",
+  "statement": "Dino 8 provides the FACETERDEVNORMAL system variable, which holds or controls: maximum angle deviation of facets from smooth surfaces. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as a number from 0 to 180 with default 40; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the mesh conversion and loft system variable FACETERDEVNORMAL is declared as a number from 0 to 180 with default 40: every declared value is accepted and stored in its canonical text (16 accepted texts), 16 other texts are refused with a message that names FACETERDEVNORMAL and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of FACETERDEVNORMAL are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 48,
+  "corpus": "tables of 48 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10024",
+  "group": "mesh",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code MeshSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10024; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0349",
+  "test": "extra::FamCensusFortySixFaceterdevsurface",
+  "op": "MeshSettings and Table",
+  "statement": "Dino 8 provides the FACETERDEVSURFACE system variable, which holds or controls: maximum deviation of faceted mesh from the surface. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as a number from 0 to 1000 with default 0.001; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the mesh conversion and loft system variable FACETERDEVSURFACE is declared as a number from 0 to 1000 with default 0.001: every declared value is accepted and stored in its canonical text (16 accepted texts), 16 other texts are refused with a message that names FACETERDEVSURFACE and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of FACETERDEVSURFACE are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 48,
+  "corpus": "tables of 48 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10025",
+  "group": "mesh",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code MeshSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10025; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0350",
+  "test": "extra::FamCensusFortySixFacetergridratio",
+  "op": "MeshSettings and Table",
+  "statement": "Dino 8 provides the FACETERGRIDRATIO system variable, which holds or controls: maximum aspect ratio of mesh grids. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as a number from 0 to 100 with default 0; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the mesh conversion and loft system variable FACETERGRIDRATIO is declared as a number from 0 to 100 with default 0: every declared value is accepted and stored in its canonical text (15 accepted texts), 16 other texts are refused with a message that names FACETERGRIDRATIO and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of FACETERGRIDRATIO are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 47,
+  "corpus": "tables of 47 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10026",
+  "group": "mesh",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code MeshSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10026; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0351",
+  "test": "extra::FamCensusFortySixFacetermaxedgelength",
+  "op": "MeshSettings and Table",
+  "statement": "Dino 8 provides the FACETERMAXEDGELENGTH system variable, which holds or controls: maximum edge length of mesh facets. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as a number from 0 to 1000000 with default 0; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the mesh conversion and loft system variable FACETERMAXEDGELENGTH is declared as a number from 0 to 1000000 with default 0: every declared value is accepted and stored in its canonical text (15 accepted texts), 16 other texts are refused with a message that names FACETERMAXEDGELENGTH and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of FACETERMAXEDGELENGTH are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 47,
+  "corpus": "tables of 47 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10027",
+  "group": "mesh",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code MeshSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10027; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0352",
+  "test": "extra::FamCensusFortySixFacetermaxgrid",
+  "op": "MeshSettings and Table",
+  "statement": "Dino 8 provides the FACETERMAXGRID system variable, which holds or controls: maximum grid lines per mesh face. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as a whole number from 0 to 4096 with default 4096; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the mesh conversion and loft system variable FACETERMAXGRID is declared as a whole number from 0 to 4096 with default 4096: every declared value is accepted and stored in its canonical text (9 accepted texts), 14 other texts are refused with a message that names FACETERMAXGRID and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of FACETERMAXGRID are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 39,
+  "corpus": "tables of 39 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10028",
+  "group": "mesh",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code MeshSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10028; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0354",
+  "test": "extra::FamCensusFortySixFaceterminugrid",
+  "op": "MeshSettings and Table",
+  "statement": "Dino 8 provides the FACETERMINUGRID system variable, which holds or controls: minimum grid lines in U for mesh facets. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as a whole number from 0 to 1024 with default 0; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the mesh conversion and loft system variable FACETERMINUGRID is declared as a whole number from 0 to 1024 with default 0: every declared value is accepted and stored in its canonical text (9 accepted texts), 14 other texts are refused with a message that names FACETERMINUGRID and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of FACETERMINUGRID are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 39,
+  "corpus": "tables of 39 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10029",
+  "group": "mesh",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code MeshSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10029; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0355",
+  "test": "extra::FamCensusFortySixFaceterminvgrid",
+  "op": "MeshSettings and Table",
+  "statement": "Dino 8 provides the FACETERMINVGRID system variable, which holds or controls: minimum grid lines in V for mesh facets. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as a whole number from 0 to 1024 with default 0; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the mesh conversion and loft system variable FACETERMINVGRID is declared as a whole number from 0 to 1024 with default 0: every declared value is accepted and stored in its canonical text (9 accepted texts), 14 other texts are refused with a message that names FACETERMINVGRID and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of FACETERMINVGRID are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 39,
+  "corpus": "tables of 39 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10030",
+  "group": "mesh",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code MeshSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10030; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0353",
+  "test": "extra::FamCensusFortySixFacetermeshtype",
+  "op": "MeshSettings and Table",
+  "statement": "Dino 8 provides the FACETERMESHTYPE system variable, which holds or controls: mesh type produced when converting objects. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as one of mesh, legacy with default mesh; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the mesh conversion and loft system variable FACETERMESHTYPE is declared as one of mesh, legacy with default mesh: every declared value is accepted and stored in its canonical text (2 accepted texts), 7 other texts are refused with a message that names FACETERMESHTYPE and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of FACETERMESHTYPE are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 25,
+  "corpus": "tables of 25 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10031",
+  "group": "mesh",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code MeshSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10031; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0534",
+  "test": "extra::FamCensusFortySixSmoothmeshgrid",
+  "op": "MeshSettings and Table",
+  "statement": "Dino 8 provides the SMOOTHMESHGRID system variable, which holds or controls: maximum grid size for mesh smoothing. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as a whole number from 0 to 4 with default 3; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the mesh conversion and loft system variable SMOOTHMESHGRID is declared as a whole number from 0 to 4 with default 3: every declared value is accepted and stored in its canonical text (8 accepted texts), 14 other texts are refused with a message that names SMOOTHMESHGRID and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of SMOOTHMESHGRID are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 38,
+  "corpus": "tables of 38 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10032",
+  "group": "mesh",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code MeshSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10032; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0535",
+  "test": "extra::FamCensusFortySixSmoothmeshmaxface",
+  "op": "MeshSettings and Table",
+  "statement": "Dino 8 provides the SMOOTHMESHMAXFACE system variable, which holds or controls: maximum faces in a smooth mesh. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as a whole number from 1 to 10000000 with default 1000000; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the mesh conversion and loft system variable SMOOTHMESHMAXFACE is declared as a whole number from 1 to 10000000 with default 1000000: every declared value is accepted and stored in its canonical text (7 accepted texts), 14 other texts are refused with a message that names SMOOTHMESHMAXFACE and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of SMOOTHMESHMAXFACE are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 37,
+  "corpus": "tables of 37 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10033",
+  "group": "mesh",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code MeshSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10033; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0424",
+  "test": "extra::FamCensusFortySixLoftang1",
+  "op": "MeshSettings and Table",
+  "statement": "Dino 8 provides the LOFTANG1 system variable, which holds or controls: loft draft angle of first cross section. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as a number from 0 to 360 with default 90; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the mesh conversion and loft system variable LOFTANG1 is declared as a number from 0 to 360 with default 90: every declared value is accepted and stored in its canonical text (16 accepted texts), 16 other texts are refused with a message that names LOFTANG1 and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of LOFTANG1 are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 48,
+  "corpus": "tables of 48 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10034",
+  "group": "mesh",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code MeshSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10034; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0425",
+  "test": "extra::FamCensusFortySixLoftang2",
+  "op": "MeshSettings and Table",
+  "statement": "Dino 8 provides the LOFTANG2 system variable, which holds or controls: loft draft angle of last cross section. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as a number from 0 to 360 with default 90; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the mesh conversion and loft system variable LOFTANG2 is declared as a number from 0 to 360 with default 90: every declared value is accepted and stored in its canonical text (16 accepted texts), 16 other texts are refused with a message that names LOFTANG2 and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of LOFTANG2 are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 48,
+  "corpus": "tables of 48 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10035",
+  "group": "mesh",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code MeshSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10035; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0276",
+  "test": "extra::FamCensusFortySixDimalttz",
+  "op": "DimensionSettings and Table",
+  "statement": "Dino 8 provides the DIMALTTZ system variable, which holds or controls: zero suppression of alternate tolerance values. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as a whole number from 0 to 15 with default 0; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the dimension style system variable DIMALTTZ is declared as a whole number from 0 to 15 with default 0: every declared value is accepted and stored in its canonical text (9 accepted texts), 14 other texts are refused with a message that names DIMALTTZ and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of DIMALTTZ are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 39,
+  "corpus": "tables of 39 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10036",
+  "group": "dimension",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code DimensionSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10036; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0281",
+  "test": "extra::FamCensusFortySixDimarcsym",
+  "op": "DimensionSettings and Table",
+  "statement": "Dino 8 provides the DIMARCSYM system variable, which holds or controls: placement of arc symbol in arc length dimensions. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as a whole number from 0 to 2 with default 0; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the dimension style system variable DIMARCSYM is declared as a whole number from 0 to 2 with default 0: every declared value is accepted and stored in its canonical text (6 accepted texts), 14 other texts are refused with a message that names DIMARCSYM and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of DIMARCSYM are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 36,
+  "corpus": "tables of 36 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10037",
+  "group": "dimension",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code DimensionSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10037; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0287",
+  "test": "extra::FamCensusFortySixDimblk1",
+  "op": "DimensionSettings and Table",
+  "statement": "Dino 8 provides the DIMBLK1 system variable, which holds or controls: first arrowhead block name. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as printable ASCII text of 0 to 31 characters with default empty; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the dimension style system variable DIMBLK1 is declared as printable ASCII text of 0 to 31 characters with default empty: every declared value is accepted and stored in its canonical text (11 accepted texts), 10 other texts are refused with a message that names DIMBLK1 and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of DIMBLK1 are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 42,
+  "corpus": "tables of 42 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10038",
+  "group": "dimension",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code DimensionSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10038; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0288",
+  "test": "extra::FamCensusFortySixDimblk2",
+  "op": "DimensionSettings and Table",
+  "statement": "Dino 8 provides the DIMBLK2 system variable, which holds or controls: second arrowhead block name. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as printable ASCII text of 0 to 31 characters with default empty; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the dimension style system variable DIMBLK2 is declared as printable ASCII text of 0 to 31 characters with default empty: every declared value is accepted and stored in its canonical text (11 accepted texts), 10 other texts are refused with a message that names DIMBLK2 and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of DIMBLK2 are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 42,
+  "corpus": "tables of 42 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10039",
+  "group": "dimension",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code DimensionSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10039; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0293",
+  "test": "extra::FamCensusFortySixDimdle",
+  "op": "DimensionSettings and Table",
+  "statement": "Dino 8 provides the DIMDLE system variable, which holds or controls: dimension line extension beyond ticks. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as a number from 0 to 1000 with default 0; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the dimension style system variable DIMDLE is declared as a number from 0 to 1000 with default 0: every declared value is accepted and stored in its canonical text (15 accepted texts), 16 other texts are refused with a message that names DIMDLE and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of DIMDLE are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 47,
+  "corpus": "tables of 47 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10040",
+  "group": "dimension",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code DimensionSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10040; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0299",
+  "test": "extra::FamCensusFortySixDimldrblk",
+  "op": "DimensionSettings and Table",
+  "statement": "Dino 8 provides the DIMLDRBLK system variable, which holds or controls: arrowhead type for leaders. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as printable ASCII text of 0 to 31 characters with default empty; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the dimension style system variable DIMLDRBLK is declared as printable ASCII text of 0 to 31 characters with default empty: every declared value is accepted and stored in its canonical text (11 accepted texts), 10 other texts are refused with a message that names DIMLDRBLK and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of DIMLDRBLK are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 42,
+  "corpus": "tables of 42 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10041",
+  "group": "dimension",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code DimensionSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10041; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0304",
+  "test": "extra::FamCensusFortySixDimlwd",
+  "op": "DimensionSettings and Table",
+  "statement": "Dino 8 provides the DIMLWD system variable, which holds or controls: lineweight of dimension lines. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as a whole number from -3 to 211 with default -2; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the dimension style system variable DIMLWD is declared as a whole number from -3 to 211 with default -2: every declared value is accepted and stored in its canonical text (9 accepted texts), 14 other texts are refused with a message that names DIMLWD and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of DIMLWD are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 39,
+  "corpus": "tables of 39 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10042",
+  "group": "dimension",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code DimensionSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10042; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0305",
+  "test": "extra::FamCensusFortySixDimlwe",
+  "op": "DimensionSettings and Table",
+  "statement": "Dino 8 provides the DIMLWE system variable, which holds or controls: lineweight of extension lines. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as a whole number from -3 to 211 with default -2; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the dimension style system variable DIMLWE is declared as a whole number from -3 to 211 with default -2: every declared value is accepted and stored in its canonical text (9 accepted texts), 14 other texts are refused with a message that names DIMLWE and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of DIMLWE are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 39,
+  "corpus": "tables of 39 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10043",
+  "group": "dimension",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code DimensionSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10043; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0307",
+  "test": "extra::FamCensusFortySixDimsah",
+  "op": "DimensionSettings and Table",
+  "statement": "Dino 8 provides the DIMSAH system variable, which holds or controls: separate arrowhead blocks. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as a switch holding 0 or 1 with default 0; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the dimension style system variable DIMSAH is declared as a switch holding 0 or 1 with default 0: every declared value is accepted and stored in its canonical text (5 accepted texts), 14 other texts are refused with a message that names DIMSAH and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of DIMSAH are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 35,
+  "corpus": "tables of 35 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10044",
+  "group": "dimension",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code DimensionSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10044; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0325",
+  "test": "extra::FamCensusFortySixDimupt",
+  "op": "DimensionSettings and Table",
+  "statement": "Dino 8 provides the DIMUPT system variable, which holds or controls: cursor controls text placement and user positioned text. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as a switch holding 0 or 1 with default 0; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the dimension style system variable DIMUPT is declared as a switch holding 0 or 1 with default 0: every declared value is accepted and stored in its canonical text (5 accepted texts), 14 other texts are refused with a message that names DIMUPT and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of DIMUPT are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 35,
+  "corpus": "tables of 35 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10045",
+  "group": "dimension",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code DimensionSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10045; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0529",
+  "test": "extra::FamCensusFortySixShortcutmenuduration",
+  "op": "InterfaceSettings and Table",
+  "statement": "Dino 8 provides the SHORTCUTMENUDURATION system variable, which holds or controls: time before right-click shows menu. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as a whole number from 0 to 10000 with default 250; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the interface system variable SHORTCUTMENUDURATION is declared as a whole number from 0 to 10000 with default 250: every declared value is accepted and stored in its canonical text (9 accepted texts), 14 other texts are refused with a message that names SHORTCUTMENUDURATION and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of SHORTCUTMENUDURATION are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 39,
+  "corpus": "tables of 39 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10046",
+  "group": "interface",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code InterfaceSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10046; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0572",
+  "test": "extra::FamCensusFortySixTrayicons",
+  "op": "InterfaceSettings and Table",
+  "statement": "Dino 8 provides the TRAYICONS system variable, which holds or controls: whether the tray is displayed. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as a switch holding 0 or 1 with default 1; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the interface system variable TRAYICONS is declared as a switch holding 0 or 1 with default 1: every declared value is accepted and stored in its canonical text (5 accepted texts), 14 other texts are refused with a message that names TRAYICONS and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of TRAYICONS are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 35,
+  "corpus": "tables of 35 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10047",
+  "group": "interface",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code InterfaceSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10047; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0573",
+  "test": "extra::FamCensusFortySixTraynotify",
+  "op": "InterfaceSettings and Table",
+  "statement": "Dino 8 provides the TRAYNOTIFY system variable, which holds or controls: whether service notifications display. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as a switch holding 0 or 1 with default 1; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the interface system variable TRAYNOTIFY is declared as a switch holding 0 or 1 with default 1: every declared value is accepted and stored in its canonical text (5 accepted texts), 14 other texts are refused with a message that names TRAYNOTIFY and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of TRAYNOTIFY are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 35,
+  "corpus": "tables of 35 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10048",
+  "group": "interface",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code InterfaceSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10048; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0574",
+  "test": "extra::FamCensusFortySixTraytimeout",
+  "op": "InterfaceSettings and Table",
+  "statement": "Dino 8 provides the TRAYTIMEOUT system variable, which holds or controls: time notifications are displayed. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as a whole number from 0 to 10 with default 0; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the interface system variable TRAYTIMEOUT is declared as a whole number from 0 to 10 with default 0: every declared value is accepted and stored in its canonical text (8 accepted texts), 14 other texts are refused with a message that names TRAYTIMEOUT and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of TRAYTIMEOUT are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 38,
+  "corpus": "tables of 38 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10049",
+  "group": "interface",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code InterfaceSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10049; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0566",
+  "test": "extra::FamCensusFortySixTooltipmerge",
+  "op": "InterfaceSettings and Table",
+  "statement": "Dino 8 provides the TOOLTIPMERGE system variable, which holds or controls: merges drafting tooltips into one. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as a switch holding 0 or 1 with default 0; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the interface system variable TOOLTIPMERGE is declared as a switch holding 0 or 1 with default 0: every declared value is accepted and stored in its canonical text (5 accepted texts), 14 other texts are refused with a message that names TOOLTIPMERGE and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of TOOLTIPMERGE are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 35,
+  "corpus": "tables of 35 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10050",
+  "group": "interface",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code InterfaceSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10050; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0561",
+  "test": "extra::FamCensusFortySixTempoverrides",
+  "op": "InterfaceSettings and Table",
+  "statement": "Dino 8 provides the TEMPOVERRIDES system variable, which holds or controls: enables temporary override keys. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as a switch holding 0 or 1 with default 1; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the interface system variable TEMPOVERRIDES is declared as a switch holding 0 or 1 with default 1: every declared value is accepted and stored in its canonical text (5 accepted texts), 14 other texts are refused with a message that names TEMPOVERRIDES and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of TEMPOVERRIDES are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 35,
+  "corpus": "tables of 35 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10051",
+  "group": "interface",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code InterfaceSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10051; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0359",
+  "test": "extra::FamCensusFortySixFiletabpreview",
+  "op": "InterfaceSettings and Table",
+  "statement": "Dino 8 provides the FILETABPREVIEW system variable, which holds or controls: file tab preview display. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as a whole number from 0 to 2 with default 1; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the interface system variable FILETABPREVIEW is declared as a whole number from 0 to 2 with default 1: every declared value is accepted and stored in its canonical text (6 accepted texts), 14 other texts are refused with a message that names FILETABPREVIEW and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of FILETABPREVIEW are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 36,
+  "corpus": "tables of 36 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10052",
+  "group": "interface",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code InterfaceSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10052; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0360",
+  "test": "extra::FamCensusFortySixFiletabthumbhover",
+  "op": "InterfaceSettings and Table",
+  "statement": "Dino 8 provides the FILETABTHUMBHOVER system variable, which holds or controls: thumbnail preview when pointing at file tabs. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as a switch holding 0 or 1 with default 1; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the interface system variable FILETABTHUMBHOVER is declared as a switch holding 0 or 1 with default 1: every declared value is accepted and stored in its canonical text (5 accepted texts), 14 other texts are refused with a message that names FILETABTHUMBHOVER and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of FILETABTHUMBHOVER are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 35,
+  "corpus": "tables of 35 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10053",
+  "group": "interface",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code InterfaceSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10053; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0334",
+  "test": "extra::FamCensusFortySixDtexted",
+  "op": "InterfaceSettings and Table",
+  "statement": "Dino 8 provides the DTEXTED system variable, which holds or controls: single-line text editing interface. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as a whole number from 0 to 2 with default 2; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the interface system variable DTEXTED is declared as a whole number from 0 to 2 with default 2: every declared value is accepted and stored in its canonical text (6 accepted texts), 14 other texts are refused with a message that names DTEXTED and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of DTEXTED are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 36,
+  "corpus": "tables of 36 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10054",
+  "group": "interface",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code InterfaceSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10054; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0337",
+  "test": "extra::FamCensusFortySixDynpiformat",
+  "op": "InterfaceSettings and Table",
+  "statement": "Dino 8 provides the DYNPIFORMAT system variable, which holds or controls: pointer input polar or Cartesian format. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as one of polar, cartesian with default polar; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the interface system variable DYNPIFORMAT is declared as one of polar, cartesian with default polar: every declared value is accepted and stored in its canonical text (2 accepted texts), 7 other texts are refused with a message that names DYNPIFORMAT and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of DYNPIFORMAT are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 25,
+  "corpus": "tables of 25 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10055",
+  "group": "interface",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code InterfaceSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10055; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0338",
+  "test": "extra::FamCensusFortySixDynpivis",
+  "op": "InterfaceSettings and Table",
+  "statement": "Dino 8 provides the DYNPIVIS system variable, which holds or controls: when pointer input is displayed. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as one of never, during, always with default during; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the interface system variable DYNPIVIS is declared as one of never, during, always with default during: every declared value is accepted and stored in its canonical text (3 accepted texts), 7 other texts are refused with a message that names DYNPIVIS and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of DYNPIVIS are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 26,
+  "corpus": "tables of 26 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10056",
+  "group": "interface",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code InterfaceSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10056; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0405",
+  "test": "extra::FamCensusFortySixInsname",
+  "op": "NameSettings and Table",
+  "statement": "Dino 8 provides the INSNAME system variable, which holds or controls: default block name for INSERT. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as printable ASCII text of 0 to 255 characters with default empty; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the name system variable INSNAME is declared as printable ASCII text of 0 to 255 characters with default empty: every declared value is accepted and stored in its canonical text (11 accepted texts), 10 other texts are refused with a message that names INSNAME and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of INSNAME are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 42,
+  "corpus": "tables of 42 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10057",
+  "group": "names",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code NameSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10057; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0240",
+  "test": "extra::FamCensusFortySixCmaterial",
+  "op": "NameSettings and Table",
+  "statement": "Dino 8 provides the CMATERIAL system variable, which holds or controls: current material for new objects. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as printable ASCII text of 1 to 255 characters with default 'ByLayer'; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the name system variable CMATERIAL is declared as printable ASCII text of 1 to 255 characters with default 'ByLayer': every declared value is accepted and stored in its canonical text (12 accepted texts), 11 other texts are refused with a message that names CMATERIAL and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of CMATERIAL are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 44,
+  "corpus": "tables of 44 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10058",
+  "group": "names",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code NameSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10058; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0254",
+  "test": "extra::FamCensusFortySixCplotstyle",
+  "op": "NameSettings and Table",
+  "statement": "Dino 8 provides the CPLOTSTYLE system variable, which holds or controls: current plot style for new objects. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as printable ASCII text of 1 to 255 characters with default 'ByColor'; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the name system variable CPLOTSTYLE is declared as printable ASCII text of 1 to 255 characters with default 'ByColor': every declared value is accepted and stored in its canonical text (12 accepted texts), 11 other texts are refused with a message that names CPLOTSTYLE and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of CPLOTSTYLE are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 44,
+  "corpus": "tables of 44 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10059",
+  "group": "names",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code NameSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10059; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0500",
+  "test": "extra::FamCensusFortySixQnewtemplate",
+  "op": "NameSettings and Table",
+  "statement": "Dino 8 provides the QNEWTEMPLATE system variable, which holds or controls: default template file used by QNEW. Narrowed to the settings table of the 2D drafting kernel (cad2d_census46 Table): the variable is declared as printable ASCII text of 0 to 255 characters with default empty; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the variable and what is expected and leaves the value as it was; the variables save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "what the variable does to the drawing, the commands and the display, the interface that edits it, the values and defaults of the reference application, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the name system variable QNEWTEMPLATE is declared as printable ASCII text of 0 to 255 characters with default empty: every declared value is accepted and stored in its canonical text (11 accepted texts), 10 other texts are refused with a message that names QNEWTEMPLATE and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other variable"
+   },
+   {
+    "id": "c2",
+    "text": "the variables save to text (one line per variable in declaration order, a backslash doubled) and load back to the same state, an unnamed variable takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of QNEWTEMPLATE are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 42,
+  "corpus": "tables of 42 cases in tools/xo/family_harness/gen_censusfortysix.py (independent Python model of the declared settings table), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-AUTOCAD-SPLITB-10060",
+  "group": "names",
+  "notes": "P2 census46 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortysix_tests.cpp, data from tools/xo/family_harness/gen_censusfortysix.py) of the kernel code NameSettings and Table in cad2d_census46_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-AUTOCAD-SPLITB-10060; equality with the reference application's own results is not claimed."
+ }
+]
