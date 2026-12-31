@@ -73,11 +73,11 @@ SPEC = [
     # --- Revit view and render settings
     ("D8-REVIT-CENSUS-0693", "render.quality_preset", "c", "medium", ["draft", "low", "medium", "high", "best"], "revit", "Rendering Dialog", "quality of the render", None),
     ("D8-REVIT-CENSUS-0696", "render.sun_mode", "c", "still", ["still", "single_day", "multi_day", "lighting_only"], "revit", "Render: Sun Setting", "sun options for the render", None),
-    ("D8-REVIT-CENSUS-0698", "render.image_exposure", "r", 0.0, (-10.0, 10.0, False), "revit", "Render: Image Exposure", "exposure of the render in stops", None),
+    ("D8-REVIT-CENSUS-0698", "render.image_exposure_stops", "i", 0, (-10, 10), "revit", "Render: Image Exposure", "exposure of the render in whole stops", None),
     ("D8-REVIT-CENSUS-0675", "view.photographic_exposure", "b", False, None, "revit", "Photographic Exposure", "exposure control in a view", None),
     ("D8-REVIT-CENSUS-0670", "view.sun_azimuth", "r", 180.0, (0.0, 360.0, False), "revit", "Sun Azimuth", "compass direction of the sun in degrees", None),
     ("D8-REVIT-CENSUS-0671", "view.sun_altitude", "r", 45.0, (-90.0, 90.0, False), "revit", "Sun Altitude", "angle of the sun above the horizon in degrees", None),
-    ("D8-REVIT-CENSUS-0672", "view.sun_intensity", "r", 50.0, (0.0, 100.0, False), "revit", "Sun Intensity", "brightness of the sun light as a percentage", None),
+    ("D8-REVIT-CENSUS-0672", "view.sun_intensity", "r", 50.0, (0.0, 100.0, True), "revit", "Sun Intensity", "brightness of the sun light as a percentage", None),
     ("D8-REVIT-CENSUS-0678", "view.background", "c", "none", BG, "revit", "Background: Sky", "view background showing sky", "sky"),
     ("D8-REVIT-CENSUS-0668", "view.lighting_scheme", "c", "sun_and_artificial", ["sun_only", "artificial_only", "sun_and_artificial"], "revit", "Lighting", "which lights a view uses", None),
     ("D8-REVIT-CENSUS-0963", "view.sun_path_visible", "b", False, None, "revit", "Sun Path", "show the path of the sun in the view", None),

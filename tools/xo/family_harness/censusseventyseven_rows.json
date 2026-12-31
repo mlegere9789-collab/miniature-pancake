@@ -1895,11 +1895,11 @@
  {
   "id": "D8-REVIT-CENSUS-0698",
   "split_id": "D8-REVIT-SPLITB-2346",
-  "test": "extra::FamCensusSeventySevenRenderImageExposure",
+  "test": "extra::FamCensusSeventySevenRenderImageExposureStops",
   "program": "revit",
-  "op": "the render setting render.image_exposure as a decimal number from -10 up to 10, default 0",
-  "statement": "Dino 8 keeps the Render: Image Exposure setting (exposure of the render in stops) as the render setting render.image_exposure, a decimal number from -10 up to 10, default 0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusseventyseven_tests.cpp: render.image_exposure offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts (seventeen fixed and two conditional), and walked through an undo and redo script",
+  "op": "the render setting render.image_exposure_stops as a whole number from -10 to 10, default 0",
+  "statement": "Dino 8 keeps the Render: Image Exposure setting (exposure of the render in whole stops) as the render setting render.image_exposure_stops, a whole number from -10 to 10, default 0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusseventyseven_tests.cpp: render.image_exposure_stops offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts (seventeen fixed and two conditional), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1930,8 +1930,8 @@
     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
    }
   ],
-  "rest": "what the setting does to the rendered image (exposure of the render in stops), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census77 2026-12-31: test extra::FamCensusSeventySevenRenderImageExposure in dino8-kernel/tests/extra/fam_censusseventyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the render setting render.image_exposure as a decimal number from -10 up to 10, default 0, remainder in open row D8-REVIT-SPLITB-2346"
+  "rest": "what the setting does to the rendered image (exposure of the render in whole stops), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census77 2026-12-31: test extra::FamCensusSeventySevenRenderImageExposureStops in dino8-kernel/tests/extra/fam_censusseventyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the render setting render.image_exposure_stops as a whole number from -10 to 10, default 0, remainder in open row D8-REVIT-SPLITB-2346"
  },
  {
   "id": "D8-REVIT-CENSUS-0675",
@@ -2061,8 +2061,8 @@
   "split_id": "D8-REVIT-SPLITB-2350",
   "test": "extra::FamCensusSeventySevenViewSunIntensity",
   "program": "revit",
-  "op": "the render setting view.sun_intensity as a decimal number from 0 up to 100, default 50",
-  "statement": "Dino 8 keeps the Sun Intensity setting (brightness of the sun light as a percentage) as the render setting view.sun_intensity, a decimal number from 0 up to 100, default 50: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "op": "the render setting view.sun_intensity as a decimal number above 0 up to 100, default 50",
+  "statement": "Dino 8 keeps the Sun Intensity setting (brightness of the sun light as a percentage) as the render setting view.sun_intensity, a decimal number above 0 up to 100, default 50: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
   "corpus": "fam_censusseventyseven_tests.cpp: view.sun_intensity offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts (seventeen fixed and two conditional), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -2095,7 +2095,7 @@
    }
   ],
   "rest": "what the setting does to the rendered image (brightness of the sun light as a percentage), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census77 2026-12-31: test extra::FamCensusSeventySevenViewSunIntensity in dino8-kernel/tests/extra/fam_censusseventyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the render setting view.sun_intensity as a decimal number from 0 up to 100, default 50, remainder in open row D8-REVIT-SPLITB-2350"
+  "notes": "P2 census77 2026-12-31: test extra::FamCensusSeventySevenViewSunIntensity in dino8-kernel/tests/extra/fam_censusseventyseven_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyseven.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the render setting view.sun_intensity as a decimal number above 0 up to 100, default 50, remainder in open row D8-REVIT-SPLITB-2350"
  },
  {
   "id": "D8-REVIT-CENSUS-0678",

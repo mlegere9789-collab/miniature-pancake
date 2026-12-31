@@ -703,7 +703,7 @@ D8_EXTRA_TEST(FamCensusSeventySevenRenderSunMode) {
   fam_censusseventyseven::CheckUndoRedo("D8-REVIT-CENSUS-0696");
 }
 
-D8_EXTRA_TEST(FamCensusSeventySevenRenderImageExposure) {
+D8_EXTRA_TEST(FamCensusSeventySevenRenderImageExposureStops) {
   // clause: D8-REVIT-CENSUS-0698 c1
   fam_censusseventyseven::CheckDeclared("D8-REVIT-CENSUS-0698");
   // clause: D8-REVIT-CENSUS-0698 c2
