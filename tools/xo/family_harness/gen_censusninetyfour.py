@@ -18,6 +18,8 @@ import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 SPLIT0 = 1610
+# the remainder ids keep their numbers when a row leaves the batch: the row at this position of SPEC was taken out (its census row stays as the base branch has it)
+SPLIT_SKIP_AT = 30
 BASE_REF = "origin/claude/pdf-audit-i2bvwm"
 
 # (row suffix, key, kind, default, params)
@@ -54,7 +56,6 @@ SPEC = [
     ("D8-AUTOCAD-CENSUS-1177", "plotstyle.line_end_style", "c", "round", ["butt", "square", "round", "diamond"]),
     ("D8-AUTOCAD-CENSUS-1180", "publish.password_protect", "b", False, None),
     ("D8-AUTOCAD-CENSUS-1187", "layer.plot", "b", True, None),
-    ("D8-AUTOCAD-CENSUS-1211", "block.match_layout_orientation", "b", False, None),
     ("D8-AUTOCAD-CENSUS-1231", "sheetset.view_category", "t", "", (64, True)),
     ("D8-ARCHICAD-CENSUS-0540", "publisher.set_name", "t", "Publisher Set", (64, False)),
     ("D8-ARCHICAD-CENSUS-0642", "print.selected_area_only", "b", False, None),
@@ -396,7 +397,7 @@ def build_rows(reg):
         op = "the model setting %s as %s" % (key, type_text(spec))
         rows.append({
             "id": suffix, "suffix": suffix, "key": key, "token": tok, "test": test, "spec": spec,
-            "op": op, "name": name, "does": does, "clauses": cl, "split": "D8-%s-SPLITB-%d" % (suffix.split("-")[1], SPLIT0 + idx),
+            "op": op, "name": name, "does": does, "clauses": cl, "split": "D8-%s-SPLITB-%d" % (suffix.split("-")[1], SPLIT0 + idx + (1 if idx >= SPLIT_SKIP_AT else 0)),
             "statement": "Dino 8 keeps the %s setting (%s) as the model setting %s, %s: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change." % (name, does, key, type_text(spec)),
             "rest": "what the setting does in the application (%s), the reference application's own panel, values, ranges and defaults, and its own file format" % does,
             "corpus": "fam_censusninetyfour_tests.cpp: %s offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script" % key,

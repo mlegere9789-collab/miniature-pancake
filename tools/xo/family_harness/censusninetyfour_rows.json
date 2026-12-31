@@ -1254,47 +1254,6 @@
   "notes": "P2 census94 2026-12-31: test extra::FamCensusNinetyFourLayerPlot in dino8-kernel/tests/extra/fam_censusninetyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting layer.plot as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-AUTOCAD-SPLITB-1639"
  },
  {
-  "id": "D8-AUTOCAD-CENSUS-1211",
-  "split_id": "D8-AUTOCAD-SPLITB-1640",
-  "test": "extra::FamCensusNinetyFourBlockMatchLayoutOrientation",
-  "program": "autocad",
-  "op": "the model setting block.match_layout_orientation as a switch (true, false, 1, 0, on or off in any letter case), default false",
-  "statement": "Dino 8 keeps the Block Match block orientation to layout setting (block orientation follows layout) as the model setting block.match_layout_orientation, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusninetyfour_tests.cpp: block.match_layout_orientation offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-   },
-   {
-    "id": "c2",
-    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-   },
-   {
-    "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
-   },
-   {
-    "id": "c4",
-    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-   },
-   {
-    "id": "c5",
-    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-   },
-   {
-    "id": "c6",
-    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-   }
-  ],
-  "rest": "what the setting does in the application (block orientation follows layout), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census94 2026-12-31: test extra::FamCensusNinetyFourBlockMatchLayoutOrientation in dino8-kernel/tests/extra/fam_censusninetyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting block.match_layout_orientation as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-AUTOCAD-SPLITB-1640"
- },
- {
   "id": "D8-AUTOCAD-CENSUS-1231",
   "split_id": "D8-AUTOCAD-SPLITB-1641",
   "test": "extra::FamCensusNinetyFourSheetsetViewCategory",

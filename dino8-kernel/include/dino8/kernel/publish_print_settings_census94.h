@@ -52,7 +52,6 @@ inline std::vector<Spec> BuildRegistry() {
       ms::MkChoice("plotstyle.line_end_style", {"butt", "square", "round", "diamond"}, "round"),
       ms::MkSwitch("publish.password_protect", false),
       ms::MkSwitch("layer.plot", true),
-      ms::MkSwitch("block.match_layout_orientation", false),
       ms::MkText("sheetset.view_category", "", 64, true),
       ms::MkText("publisher.set_name", "Publisher Set", 64, false),
       ms::MkSwitch("print.selected_area_only", false),

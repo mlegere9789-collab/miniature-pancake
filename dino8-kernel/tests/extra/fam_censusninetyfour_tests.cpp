@@ -466,21 +466,6 @@ D8_EXTRA_TEST(FamCensusNinetyFourLayerPlot) {
   fam_censusninetyfour::CheckUndoRedo("D8-AUTOCAD-CENSUS-1187");
 }
 
-D8_EXTRA_TEST(FamCensusNinetyFourBlockMatchLayoutOrientation) {
-  // clause: D8-AUTOCAD-CENSUS-1211 c1
-  fam_censusninetyfour::CheckDeclared("D8-AUTOCAD-CENSUS-1211");
-  // clause: D8-AUTOCAD-CENSUS-1211 c2
-  fam_censusninetyfour::CheckAccepts("D8-AUTOCAD-CENSUS-1211");
-  // clause: D8-AUTOCAD-CENSUS-1211 c3
-  fam_censusninetyfour::CheckRefuses("D8-AUTOCAD-CENSUS-1211");
-  // clause: D8-AUTOCAD-CENSUS-1211 c4
-  fam_censusninetyfour::CheckSaveReload("D8-AUTOCAD-CENSUS-1211");
-  // clause: D8-AUTOCAD-CENSUS-1211 c5
-  fam_censusninetyfour::CheckLoad("D8-AUTOCAD-CENSUS-1211");
-  // clause: D8-AUTOCAD-CENSUS-1211 c6
-  fam_censusninetyfour::CheckUndoRedo("D8-AUTOCAD-CENSUS-1211");
-}
-
 D8_EXTRA_TEST(FamCensusNinetyFourSheetsetViewCategory) {
   // clause: D8-AUTOCAD-CENSUS-1231 c1
   fam_censusninetyfour::CheckDeclared("D8-AUTOCAD-CENSUS-1231");
