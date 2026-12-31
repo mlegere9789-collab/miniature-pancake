@@ -61,6 +61,7 @@ def row_gates(rid):
 
 manifest = {"batch_id": a.batch_id, "branch": a.branch,
             "scope_note": "These credits cover 47 interop census rows about CAD, IFC, OBJ and STL import and export options (Archicad, AutoCAD, Blender, Revit, Rhino and SketchUp rows); each is rewritten into a measurable option clause set (declared option, canonical accepted values, refusal messages, saved text round trip, undo and redo) and pinned by tables from a separately written Python model; none claims equality with the reference applications files or option names",
+            "merge_order": "This batch depends on origin/w0-p2-census38: dino8-kernel/include/dino8/kernel/model_settings_table.h is added here as a 354-line copy that is byte-identical to the one on w0-p2-census38 (checked with cmp). Merge census38 first, or let the integrator take that file once; the two copies must not diverge.",
             "claim_map": claims, "rows": []}
 lines = []
 for r in rows:

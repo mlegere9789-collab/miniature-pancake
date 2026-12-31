@@ -2,9 +2,10 @@
  "batch_id": "p2-census71",
  "branch": "w0-p2-census71",
  "scope_note": "These credits cover 47 interop census rows about CAD, IFC, OBJ and STL import and export options (Archicad, AutoCAD, Blender, Revit, Rhino and SketchUp rows); each is rewritten into a measurable option clause set (declared option, canonical accepted values, refusal messages, saved text round trip, undo and redo) and pinned by tables from a separately written Python model; none claims equality with the reference applications files or option names",
+ "merge_order": "This batch depends on origin/w0-p2-census38: dino8-kernel/include/dino8/kernel/model_settings_table.h is added here as a 354-line copy that is byte-identical to the one on w0-p2-census38 (checked with cmp). Merge census38 first, or let the integrator take that file once; the two copies must not diverge.",
  "claim_map": {
   "file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
-  "note": "Claimed code: (1) the whole exchange option header exchange_options.h from BuildRegistry to the end of Model (the declared option list, Registry, FindSpec, Model Has/Get/Number/Set/Undo/Redo/UndoDepth/RedoDepth/Save/Load/Reset), lines 24-172, gate seed 7181; (2) the parts of the typed settings table header model_settings_table.h that the family relies on and exercises through all six setting kinds: TrimBlanks, Lower, the Mk builders, RealText (lines 36-108) and AllDigits and Canonical (lines 184-267), gate seed 7182. The rest of that header (its own registry and Model) is not used by this family and is not claimed. Both gates are exhaustive (--max-per-line 100, --max 3000, above the candidate counts, nothing sampled out) at code commit 02ed64040. The Mk builder call lines of BuildRegistry (defaults, keys, bounds, words, length limits, flags) are initialisers that the generated gate does not mutate; they are covered by 205 hand-made mutants (own_mutants_*.json, fifteen kinds of change: twelve applied to every option line plus three precisions of the real text format string, all killed). Ten survivors in total, all equivalent (proofs in survivors.json) or an out-of-range read killed under AddressSanitizer with library assertions. The option names, words, ranges and defaults are Dino 8's own; no row claims equality with any reference program.",
+  "note": "Claimed code: (1) the whole exchange option header exchange_options.h from BuildRegistry to the end of Model (the declared option list, Registry, FindSpec, Model Has/Get/Number/Set/Undo/Redo/UndoDepth/RedoDepth/Save/Load/Reset), lines 24-172, gate seed 9311; (2) the parts of the typed settings table header model_settings_table.h that the family relies on and exercises through all six setting kinds: TrimBlanks, Lower, the Mk builders, RealText (lines 36-108) and AllDigits and Canonical (lines 184-267), gate seed 9312. The rest of that header (its own registry and Model) is not used by this family and is not claimed. Both gates are exhaustive (--max-per-line 100, --max 3000, above the candidate counts, nothing sampled out) at code commit f8988f3c3. The Mk builder call lines of BuildRegistry (defaults, keys, bounds, words, length limits, flags) are initialisers that the generated gate does not mutate; they are covered by 299 hand-made mutants (own_mutants_*.json, seventeen kinds of change: twelve applied to every option line, three precisions of the real text format string and two first-wins variants of the Load assignment that pin 'the later of two lines for one key', all killed). Ten survivors in total, all equivalent (proofs in survivors.json) or an out-of-range read (TrimBlanks line 39) killed only as an assertion kill, by library assertions together with AddressSanitizer; plain sanitizers do not abort on it and an ordinary build passes. The option names, words, ranges and defaults are Dino 8's own; no row claims equality with any reference program.",
   "tests_run": "all 47 tests of the family",
   "groups": [
    {
@@ -157,8 +158,8 @@
     "parity/qc/w0_p2_census71_gate/exchange_options.json",
     "parity/qc/w0_p2_census71_gate/settings_table.json"
    ],
-   "own_mutants": 5,
-   "own_killed": 5,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-ARCHICAD-SPLITB-0101"
    ]
@@ -198,8 +199,8 @@
     "parity/qc/w0_p2_census71_gate/exchange_options.json",
     "parity/qc/w0_p2_census71_gate/settings_table.json"
    ],
-   "own_mutants": 5,
-   "own_killed": 5,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-ARCHICAD-SPLITB-0102"
    ]
@@ -239,8 +240,8 @@
     "parity/qc/w0_p2_census71_gate/exchange_options.json",
     "parity/qc/w0_p2_census71_gate/settings_table.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 6,
+   "own_killed": 6,
    "split_rows": [
     "D8-ARCHICAD-SPLITB-0103"
    ]
@@ -280,8 +281,8 @@
     "parity/qc/w0_p2_census71_gate/exchange_options.json",
     "parity/qc/w0_p2_census71_gate/settings_table.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 6,
+   "own_killed": 6,
    "split_rows": [
     "D8-ARCHICAD-SPLITB-0104"
    ]
@@ -321,8 +322,8 @@
     "parity/qc/w0_p2_census71_gate/exchange_options.json",
     "parity/qc/w0_p2_census71_gate/settings_table.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 6,
+   "own_killed": 6,
    "split_rows": [
     "D8-ARCHICAD-SPLITB-0105"
    ]
@@ -362,8 +363,8 @@
     "parity/qc/w0_p2_census71_gate/exchange_options.json",
     "parity/qc/w0_p2_census71_gate/settings_table.json"
    ],
-   "own_mutants": 5,
-   "own_killed": 5,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-ARCHICAD-SPLITB-0106"
    ]
@@ -403,8 +404,8 @@
     "parity/qc/w0_p2_census71_gate/exchange_options.json",
     "parity/qc/w0_p2_census71_gate/settings_table.json"
    ],
-   "own_mutants": 5,
-   "own_killed": 5,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-ARCHICAD-SPLITB-0107"
    ]
@@ -444,8 +445,8 @@
     "parity/qc/w0_p2_census71_gate/exchange_options.json",
     "parity/qc/w0_p2_census71_gate/settings_table.json"
    ],
-   "own_mutants": 10,
-   "own_killed": 10,
+   "own_mutants": 12,
+   "own_killed": 12,
    "split_rows": [
     "D8-ARCHICAD-SPLITB-0108"
    ]
@@ -485,8 +486,8 @@
     "parity/qc/w0_p2_census71_gate/exchange_options.json",
     "parity/qc/w0_p2_census71_gate/settings_table.json"
    ],
-   "own_mutants": 5,
-   "own_killed": 5,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-ARCHICAD-SPLITB-0109"
    ]
@@ -526,8 +527,8 @@
     "parity/qc/w0_p2_census71_gate/exchange_options.json",
     "parity/qc/w0_p2_census71_gate/settings_table.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 6,
+   "own_killed": 6,
    "split_rows": [
     "D8-ARCHICAD-SPLITB-0110"
    ]
@@ -567,8 +568,8 @@
     "parity/qc/w0_p2_census71_gate/exchange_options.json",
     "parity/qc/w0_p2_census71_gate/settings_table.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 6,
+   "own_killed": 6,
    "split_rows": [
     "D8-ARCHICAD-SPLITB-0111"
    ]
@@ -608,8 +609,8 @@
     "parity/qc/w0_p2_census71_gate/exchange_options.json",
     "parity/qc/w0_p2_census71_gate/settings_table.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 6,
+   "own_killed": 6,
    "split_rows": [
     "D8-ARCHICAD-SPLITB-0112"
    ]
@@ -649,8 +650,8 @@
     "parity/qc/w0_p2_census71_gate/exchange_options.json",
     "parity/qc/w0_p2_census71_gate/settings_table.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 6,
+   "own_killed": 6,
    "split_rows": [
     "D8-ARCHICAD-SPLITB-0113"
    ]
@@ -690,8 +691,8 @@
     "parity/qc/w0_p2_census71_gate/exchange_options.json",
     "parity/qc/w0_p2_census71_gate/settings_table.json"
    ],
-   "own_mutants": 6,
-   "own_killed": 6,
+   "own_mutants": 8,
+   "own_killed": 8,
    "split_rows": [
     "D8-ARCHICAD-SPLITB-0114"
    ]
@@ -731,8 +732,8 @@
     "parity/qc/w0_p2_census71_gate/exchange_options.json",
     "parity/qc/w0_p2_census71_gate/settings_table.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 6,
+   "own_killed": 6,
    "split_rows": [
     "D8-ARCHICAD-SPLITB-0115"
    ]
@@ -772,8 +773,8 @@
     "parity/qc/w0_p2_census71_gate/exchange_options.json",
     "parity/qc/w0_p2_census71_gate/settings_table.json"
    ],
-   "own_mutants": 2,
-   "own_killed": 2,
+   "own_mutants": 4,
+   "own_killed": 4,
    "split_rows": [
     "D8-ARCHICAD-SPLITB-0116"
    ]
@@ -813,8 +814,8 @@
     "parity/qc/w0_p2_census71_gate/exchange_options.json",
     "parity/qc/w0_p2_census71_gate/settings_table.json"
    ],
-   "own_mutants": 2,
-   "own_killed": 2,
+   "own_mutants": 4,
+   "own_killed": 4,
    "split_rows": [
     "D8-ARCHICAD-SPLITB-0117"
    ]
@@ -854,8 +855,8 @@
     "parity/qc/w0_p2_census71_gate/exchange_options.json",
     "parity/qc/w0_p2_census71_gate/settings_table.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 6,
+   "own_killed": 6,
    "split_rows": [
     "D8-ARCHICAD-SPLITB-0118"
    ]
@@ -895,8 +896,8 @@
     "parity/qc/w0_p2_census71_gate/exchange_options.json",
     "parity/qc/w0_p2_census71_gate/settings_table.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 6,
+   "own_killed": 6,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-0119"
    ]
@@ -936,8 +937,8 @@
     "parity/qc/w0_p2_census71_gate/exchange_options.json",
     "parity/qc/w0_p2_census71_gate/settings_table.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 6,
+   "own_killed": 6,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-0120"
    ]
@@ -977,8 +978,8 @@
     "parity/qc/w0_p2_census71_gate/exchange_options.json",
     "parity/qc/w0_p2_census71_gate/settings_table.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 6,
+   "own_killed": 6,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-0121"
    ]
@@ -1018,8 +1019,8 @@
     "parity/qc/w0_p2_census71_gate/exchange_options.json",
     "parity/qc/w0_p2_census71_gate/settings_table.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 6,
+   "own_killed": 6,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-0122"
    ]
@@ -1059,8 +1060,8 @@
     "parity/qc/w0_p2_census71_gate/exchange_options.json",
     "parity/qc/w0_p2_census71_gate/settings_table.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 6,
+   "own_killed": 6,
    "split_rows": [
     "D8-BLENDER-SPLITB-0123"
    ]
@@ -1100,8 +1101,8 @@
     "parity/qc/w0_p2_census71_gate/exchange_options.json",
     "parity/qc/w0_p2_census71_gate/settings_table.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 6,
+   "own_killed": 6,
    "split_rows": [
     "D8-REVIT-SPLITB-0124"
    ]
@@ -1141,8 +1142,8 @@
     "parity/qc/w0_p2_census71_gate/exchange_options.json",
     "parity/qc/w0_p2_census71_gate/settings_table.json"
    ],
-   "own_mutants": 5,
-   "own_killed": 5,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-REVIT-SPLITB-0125"
    ]
@@ -1182,8 +1183,8 @@
     "parity/qc/w0_p2_census71_gate/exchange_options.json",
     "parity/qc/w0_p2_census71_gate/settings_table.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 6,
+   "own_killed": 6,
    "split_rows": [
     "D8-REVIT-SPLITB-0126"
    ]
@@ -1223,8 +1224,8 @@
     "parity/qc/w0_p2_census71_gate/exchange_options.json",
     "parity/qc/w0_p2_census71_gate/settings_table.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 6,
+   "own_killed": 6,
    "split_rows": [
     "D8-REVIT-SPLITB-0127"
    ]
@@ -1264,8 +1265,8 @@
     "parity/qc/w0_p2_census71_gate/exchange_options.json",
     "parity/qc/w0_p2_census71_gate/settings_table.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 6,
+   "own_killed": 6,
    "split_rows": [
     "D8-REVIT-SPLITB-0128"
    ]
@@ -1305,8 +1306,8 @@
     "parity/qc/w0_p2_census71_gate/exchange_options.json",
     "parity/qc/w0_p2_census71_gate/settings_table.json"
    ],
-   "own_mutants": 2,
-   "own_killed": 2,
+   "own_mutants": 4,
+   "own_killed": 4,
    "split_rows": [
     "D8-REVIT-SPLITB-0129"
    ]
@@ -1346,8 +1347,8 @@
     "parity/qc/w0_p2_census71_gate/exchange_options.json",
     "parity/qc/w0_p2_census71_gate/settings_table.json"
    ],
-   "own_mutants": 5,
-   "own_killed": 5,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-REVIT-SPLITB-0130"
    ]
@@ -1387,8 +1388,8 @@
     "parity/qc/w0_p2_census71_gate/exchange_options.json",
     "parity/qc/w0_p2_census71_gate/settings_table.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 6,
+   "own_killed": 6,
    "split_rows": [
     "D8-REVIT-SPLITB-0131"
    ]
@@ -1428,8 +1429,8 @@
     "parity/qc/w0_p2_census71_gate/exchange_options.json",
     "parity/qc/w0_p2_census71_gate/settings_table.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 6,
+   "own_killed": 6,
    "split_rows": [
     "D8-REVIT-SPLITB-0132"
    ]
@@ -1469,8 +1470,8 @@
     "parity/qc/w0_p2_census71_gate/exchange_options.json",
     "parity/qc/w0_p2_census71_gate/settings_table.json"
    ],
-   "own_mutants": 10,
-   "own_killed": 10,
+   "own_mutants": 12,
+   "own_killed": 12,
    "split_rows": [
     "D8-REVIT-SPLITB-0133"
    ]
@@ -1510,8 +1511,8 @@
     "parity/qc/w0_p2_census71_gate/exchange_options.json",
     "parity/qc/w0_p2_census71_gate/settings_table.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 6,
+   "own_killed": 6,
    "split_rows": [
     "D8-REVIT-SPLITB-0134"
    ]
@@ -1551,8 +1552,8 @@
     "parity/qc/w0_p2_census71_gate/exchange_options.json",
     "parity/qc/w0_p2_census71_gate/settings_table.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 6,
+   "own_killed": 6,
    "split_rows": [
     "D8-REVIT-SPLITB-0135"
    ]
@@ -1592,8 +1593,8 @@
     "parity/qc/w0_p2_census71_gate/exchange_options.json",
     "parity/qc/w0_p2_census71_gate/settings_table.json"
    ],
-   "own_mutants": 2,
-   "own_killed": 2,
+   "own_mutants": 4,
+   "own_killed": 4,
    "split_rows": [
     "D8-REVIT-SPLITB-0136"
    ]
@@ -1633,8 +1634,8 @@
     "parity/qc/w0_p2_census71_gate/exchange_options.json",
     "parity/qc/w0_p2_census71_gate/settings_table.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 6,
+   "own_killed": 6,
    "split_rows": [
     "D8-REVIT-SPLITB-0137"
    ]
@@ -1674,8 +1675,8 @@
     "parity/qc/w0_p2_census71_gate/exchange_options.json",
     "parity/qc/w0_p2_census71_gate/settings_table.json"
    ],
-   "own_mutants": 6,
-   "own_killed": 6,
+   "own_mutants": 8,
+   "own_killed": 8,
    "split_rows": [
     "D8-REVIT-SPLITB-0138"
    ]
@@ -1715,8 +1716,8 @@
     "parity/qc/w0_p2_census71_gate/exchange_options.json",
     "parity/qc/w0_p2_census71_gate/settings_table.json"
    ],
-   "own_mutants": 5,
-   "own_killed": 5,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-REVIT-SPLITB-0139"
    ]
@@ -1756,8 +1757,8 @@
     "parity/qc/w0_p2_census71_gate/exchange_options.json",
     "parity/qc/w0_p2_census71_gate/settings_table.json"
    ],
-   "own_mutants": 2,
-   "own_killed": 2,
+   "own_mutants": 4,
+   "own_killed": 4,
    "split_rows": [
     "D8-RHINO-SPLITB-0140"
    ]
@@ -1797,8 +1798,8 @@
     "parity/qc/w0_p2_census71_gate/exchange_options.json",
     "parity/qc/w0_p2_census71_gate/settings_table.json"
    ],
-   "own_mutants": 5,
-   "own_killed": 5,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-RHINO-SPLITB-0141"
    ]
@@ -1838,8 +1839,8 @@
     "parity/qc/w0_p2_census71_gate/exchange_options.json",
     "parity/qc/w0_p2_census71_gate/settings_table.json"
    ],
-   "own_mutants": 2,
-   "own_killed": 2,
+   "own_mutants": 4,
+   "own_killed": 4,
    "split_rows": [
     "D8-SKETCHUP-SPLITB-0142"
    ]
@@ -1879,8 +1880,8 @@
     "parity/qc/w0_p2_census71_gate/exchange_options.json",
     "parity/qc/w0_p2_census71_gate/settings_table.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 6,
+   "own_killed": 6,
    "split_rows": [
     "D8-SKETCHUP-SPLITB-0143"
    ]
@@ -1920,8 +1921,8 @@
     "parity/qc/w0_p2_census71_gate/exchange_options.json",
     "parity/qc/w0_p2_census71_gate/settings_table.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 6,
+   "own_killed": 6,
    "split_rows": [
     "D8-SKETCHUP-SPLITB-0144"
    ]
@@ -1961,8 +1962,8 @@
     "parity/qc/w0_p2_census71_gate/exchange_options.json",
     "parity/qc/w0_p2_census71_gate/settings_table.json"
    ],
-   "own_mutants": 10,
-   "own_killed": 10,
+   "own_mutants": 12,
+   "own_killed": 12,
    "split_rows": [
     "D8-SKETCHUP-SPLITB-0145"
    ]
@@ -2002,8 +2003,8 @@
     "parity/qc/w0_p2_census71_gate/exchange_options.json",
     "parity/qc/w0_p2_census71_gate/settings_table.json"
    ],
-   "own_mutants": 2,
-   "own_killed": 2,
+   "own_mutants": 4,
+   "own_killed": 4,
    "split_rows": [
     "D8-SKETCHUP-SPLITB-0146"
    ]
@@ -2043,8 +2044,8 @@
     "parity/qc/w0_p2_census71_gate/exchange_options.json",
     "parity/qc/w0_p2_census71_gate/settings_table.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 6,
+   "own_killed": 6,
    "split_rows": [
     "D8-SKETCHUP-SPLITB-0147"
    ]
