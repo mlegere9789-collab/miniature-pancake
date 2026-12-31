@@ -19,6 +19,8 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 E8 = ["create_column 0 0 0 10 0 0 -5 5 5", "create_slab 100 200 300", "create_zone -3 4 9", "create_mesh 7 7 7", "create_polyline 1 1 1", "create_object 2 3 4"]
 TAGGED = E8 + ["tag_create Walls", "tag_create Floors", "element_select 1 2", "tag_assign Walls", "element_select 4", "tag_assign Floors"]
 SC3 = ["scene_add A", "scene_add B", "scene_add C"]
+SC4 = SC3 + ["scene_add D"]
+SC5 = SC4 + ["scene_add E"]
 ST3 = ["story_add above Roof 2800", "story_add below Cellar 2400", "story_insert 1 Mezz 1500"]   # Cellar, Mezz, Ground, Roof
 UNDO_CLAUSE = "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
 C1 = "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
@@ -105,7 +107,7 @@ row("D8-ARCHICAD-CENSUS-0577", "ArchicadElementTool", "lock", "ACAPI_Element_Too
     [S(E8, "element_select 1 2", "lock"), S(E8, "lock"), S(E8, "element_select 1", "lock", "lock"), S(E8, "element_select 1", "lock", "element_select 1 2", "lock"), S(E8, "element_select 1", "lock", "undo", "redo"), S(E8, "element_select 1", "lock x"),
      S(E8, "element_select 1 2", "group"), S(E8, "element_select 1 2", "group", "element_select 3 4", "group"), S(E8, "group"), S(E8, "element_select 1", "group"), S(E8, "element_select 1 2", "lock", "group"),
      S(E8, "element_select 1 2", "group", "element_select 2 3", "group"), S(E8, "element_select 1 2", "group", "ungroup", "group"), S(E8, "element_select 1 2", "group", "undo", "redo"), S(E8, "element_select 1 2", "group x")])
-row("D8-ARCHICAD-CENSUS-0584", "ArchicadUndoableCommand", "group", "ACAPI_CallUndoableCommand (Add-On API) that wraps changes as one undo step",
+row("D8-ARCHICAD-CENSUS-0584", "ArchicadUndoableCommand", "semicolon-group line", "ACAPI_CallUndoableCommand (Add-On API) that wraps changes as one undo step",
     "runs several commands written on one line, separated by semicolons, as one all-or-nothing group: all succeed and make one undo step (none when none of them is an undo step), or the first refusal undoes the earlier ones, restores the clipboard and answers a message naming the step; undo and redo are not allowed inside a group",
     "the interface's callback form and the names the reference program shows in its history", [
      S("create_column 1 1 1 ; create_slab 2 2 2"), S("create_column 1 1 1 ; create_slab 2 2 2", "undo"), S("create_column 1 1 1 ; create_slab 2 2 2", "undo", "redo"), S(E8, "element_select 1", "create_column 1 1 1 ; delete_ids 99"),
@@ -121,7 +123,7 @@ for n, nm, cmd, eff, rest, cs in [
     (23, "InsertStory", "story_insert", "with an index from 0 to the number of stories, a name and a height from 1 to 100000 inserts a story at that index (stories from there on move up, the new story becomes the active one) and is refused for an index outside that range, a used name or a bad height, in one undo step",
      "inserted stories' effect on elements and views in the reference program",
      [S("story_insert 0 B 2500"), S("story_insert 1 Top 2500"), S(ST3, "story_insert 1 X 700"), S(ST3, "story_insert 4 Y 800"), S(ST3, "story_insert 5 Z 800"), S("story_insert -1 Q 800"), S("story_insert x Q 800"),
-      S("story_insert 0 Ground 800"), S("story_insert 0 Q 0"), S("story_insert 0 a!b 100"), S("story_insert 0 a,b 100"), S("story_insert 0 ground 100"), S(ST3, "story_insert 3 Roof 100"), S("story_insert 0 " + "n" * 33 + " 100"), S("story_insert 0 Q"), S("story_insert 0 Q 100000", "undo", "redo"), S(ST3, "story_insert 0 First 600", "story_insert 5 Last 600")]),
+      S("story_insert 0 Ground 800"), S("story_insert 0 Q 0"), S("story_insert 0 a!b 100"), S("story_insert 0 a,b 100"), S("story_insert 0 ground 100"), S(ST3, "story_insert 3 Roof 100"), S("story_insert 0 " + "n" * 33 + " 100"), S("story_insert 0 Q"), S("story_insert 0 Q 100000", "undo", "redo"), S("story_insert 0 Q 1"), S("story_insert 1 Q 1"), S("story_insert 0 Q 100001"), S("story_insert 1 Q 100001"), S(ST3, "story_insert 0 First 600", "story_insert 5 Last 600")]),
     (22, "DeleteStory", "story_delete", "with a story index removes that story (the heights above it come down; the active story follows its story, or the nearest one when it was the removed one) and is refused for the last remaining story or an index outside the list, in one undo step",
      "elements living on a deleted story in the reference program",
      [S("story_delete 0"), S(ST3, "story_delete 0"), S(ST3, "story_delete 3"), S(ST3, "story_delete 1"), S(ST3, "story_switch 3", "story_delete 1"), S(ST3, "story_switch 1", "story_delete 1"), S(ST3, "story_switch 3", "story_delete 3"),
@@ -223,7 +225,11 @@ row("D8-SKETCHUP-CENSUS-0394", "SketchupRemoveScene", "scene_remove", "Remove Sc
     "removes the scene with the given name (letter case ignored), keeping the current scene on the same scene, or on the scene that takes the removed place when it was the current one (none when the list becomes empty), refuses an unknown name or a wrong number of words, in one undo step",
     "the panel itself, the scene thumbnails and animation order of the reference program",
     [S(SC3, "scene_remove A"), S(SC3, "scene_remove B"), S(SC3, "scene_remove C"), S(SC3, "scene_remove b"), S(SC3, "scene_prev", "scene_remove A"), S(SC3, "scene_prev", "scene_remove C"), S(SC3, "scene_prev", "scene_remove B"),
-     S(SC3, "scene_remove D"), S(SC3, "scene_remove"), S(SC3, "scene_remove A B"), S("scene_add A", "scene_remove A"), S(SC3, "scene_remove A", "undo", "redo"), S(SC3, "scene_prev", "scene_prev", "scene_remove B")])
+     S(SC3, "scene_remove D"), S(SC3, "scene_remove"), S(SC3, "scene_remove A B"), S("scene_add A", "scene_remove A"), S(SC3, "scene_remove A", "undo", "redo"), S(SC3, "scene_prev", "scene_prev", "scene_remove B"),
+     S(SC4, "scene_prev", "scene_remove C"), S(SC4, "scene_prev", "scene_remove B"), S(SC4, "scene_prev", "scene_prev", "scene_remove B"), S(SC4, "scene_prev", "scene_prev", "scene_remove C"), S(SC4, "scene_prev", "scene_prev", "scene_prev", "scene_remove A"),
+     S(SC4, "scene_remove A"), S(SC4, "scene_remove D"), S(SC4, "scene_remove B"), S(SC5, "scene_prev", "scene_prev", "scene_remove C"), S(SC5, "scene_prev", "scene_prev", "scene_prev", "scene_remove C"), S(SC5, "scene_prev", "scene_remove D"),
+     S("scene_add A", "scene_add B", "scene_remove A"), S("scene_add A", "scene_add B", "scene_remove B"), S("scene_add A", "scene_add B", "scene_prev", "scene_remove A"), S("scene_add A", "scene_add B", "scene_prev", "scene_remove B"),
+     S(SC3, "scene_remove A", "scene_remove C"), S(SC4, "scene_prev", "scene_prev", "scene_remove A", "scene_remove D"), S(SC4, "scene_prev", "scene_remove C", "undo", "redo")])
 row("D8-SKETCHUP-CENSUS-0395", "SketchupMoveSceneUp", "scene_move_up", "Move Scene Up (command, SketchUp > Scenes panel) that does this: reorder scene earlier",
     "swaps the named scene (letter case ignored) with the one before it, the current scene staying on the same scene, refuses the first scene, an unknown name or a wrong number of words, in one undo step",
     "the panel's drag handling and the animation effect of the order in the reference program",
@@ -320,7 +326,7 @@ GDL = [
       ["addx 1", "del 2"], ["addx 1", "del 1.5"], ["addx 1", "del"], ["addx 1", "del 1 1"], ["addx 1", "del x"], ["addx 1", "del 1", "del 1"], ["addx 1", "addy 2", "del 1", "addz 3", "ntr"]] + [["addx 1"] * 64 + ["ntr"], ["addx 1"] * 65 + ["ntr"], ["addx 1"] * 64 + ["del 1", "addy 1", "ntr"]]),
 ]
 for rid, test, cmd, desc, eff, cs in GDL:
-    row(rid, test, cmd, desc, eff + "; each push multiplies the active transformation on the right by the new step (the newest step acts on a point first); the script is refused with a message starting with the command name for a wrong number of words, a word that is not a finite plain decimal number, or (for scaling) a zero factor",
+    row(rid, test, cmd, desc, eff + "; each push multiplies the active transformation on the right by the new step (the newest step acts on a point first); the script is refused with a message starting with the command name for a wrong number of words, a word that is not a finite decimal number (an exponent such as 1e2 is allowed)" + (", or a zero factor" if cmd in ("mulx", "muly", "mulz", "mul2") else ""),
         "the reference language's own script semantics, matrix storage order, angle conventions and what a transformation does to library part shapes", cs, kind="gdl")
 
 
