@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 42,
+"original": "MkChoice(\"geonode.volume_to_mesh.resolution_mode\", {\"grid\", \"amount\", \"size\"}, \"grid\"),",
+"mutated": "MkChoice(\"geonode.volume_to_mesh.resolution_mode\", {\"grid\", \"amount\", \"size\"}, \"amount\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 42,
+"original": "MkChoice(\"geonode.volume_to_mesh.resolution_mode\", {\"grid\", \"amount\", \"size\"}, \"grid\"),",
+"mutated": "MkChoice(\"geonode.volume_to_mesh.resolution_modex\", {\"grid\", \"amount\", \"size\"}, \"grid\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 42,
+"original": "MkChoice(\"geonode.volume_to_mesh.resolution_mode\", {\"grid\", \"amount\", \"size\"}, \"grid\"),",
+"mutated": "MkChoice(\"geonode.volume_to_mesh.resolution_mode\", {\"gridz\", \"amount\", \"size\"}, \"grid\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 42,
+"original": "MkChoice(\"geonode.volume_to_mesh.resolution_mode\", {\"grid\", \"amount\", \"size\"}, \"grid\"),",
+"mutated": "MkChoice(\"geonode.volume_to_mesh.resolution_mode\", {\"grid\", \"amount\"}, \"grid\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

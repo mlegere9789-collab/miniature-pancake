@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 57,
+"original": "MkChoice(\"shader.hair_bsdf.component\", {\"reflection\", \"transmission\"}, \"reflection\"),",
+"mutated": "MkChoice(\"shader.hair_bsdf.component\", {\"reflection\", \"transmission\"}, \"transmission\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 57,
+"original": "MkChoice(\"shader.hair_bsdf.component\", {\"reflection\", \"transmission\"}, \"reflection\"),",
+"mutated": "MkChoice(\"shader.hair_bsdf.componentx\", {\"reflection\", \"transmission\"}, \"reflection\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 57,
+"original": "MkChoice(\"shader.hair_bsdf.component\", {\"reflection\", \"transmission\"}, \"reflection\"),",
+"mutated": "MkChoice(\"shader.hair_bsdf.component\", {\"reflectionz\", \"transmission\"}, \"reflection\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 57,
+"original": "MkChoice(\"shader.hair_bsdf.component\", {\"reflection\", \"transmission\"}, \"reflection\"),",
+"mutated": "MkChoice(\"shader.hair_bsdf.component\", {\"reflection\"}, \"reflection\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

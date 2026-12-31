@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 40,
+"original": "MkChoice(\"geonode.transfer_attributes.mode\", {\"nearest\", \"index\", \"corner\"}, \"nearest\"),",
+"mutated": "MkChoice(\"geonode.transfer_attributes.mode\", {\"nearest\", \"index\", \"corner\"}, \"index\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 40,
+"original": "MkChoice(\"geonode.transfer_attributes.mode\", {\"nearest\", \"index\", \"corner\"}, \"nearest\"),",
+"mutated": "MkChoice(\"geonode.transfer_attributes.modex\", {\"nearest\", \"index\", \"corner\"}, \"nearest\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 40,
+"original": "MkChoice(\"geonode.transfer_attributes.mode\", {\"nearest\", \"index\", \"corner\"}, \"nearest\"),",
+"mutated": "MkChoice(\"geonode.transfer_attributes.mode\", {\"nearestz\", \"index\", \"corner\"}, \"nearest\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 40,
+"original": "MkChoice(\"geonode.transfer_attributes.mode\", {\"nearest\", \"index\", \"corner\"}, \"nearest\"),",
+"mutated": "MkChoice(\"geonode.transfer_attributes.mode\", {\"nearest\", \"index\"}, \"nearest\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

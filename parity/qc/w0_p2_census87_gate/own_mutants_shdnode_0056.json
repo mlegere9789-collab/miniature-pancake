@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 44,
+"original": "MkText(\"shader.aov_output.name\", \"AOV\", 64, false),",
+"mutated": "MkText(\"shader.aov_output.name\", \"AOVX\", 64, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 44,
+"original": "MkText(\"shader.aov_output.name\", \"AOV\", 64, false),",
+"mutated": "MkText(\"shader.aov_output.namex\", \"AOV\", 64, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 44,
+"original": "MkText(\"shader.aov_output.name\", \"AOV\", 64, false),",
+"mutated": "MkText(\"shader.aov_output.name\", \"AOV\", 65, false),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 44,
+"original": "MkText(\"shader.aov_output.name\", \"AOV\", 64, false),",
+"mutated": "MkText(\"shader.aov_output.name\", \"AOV\", 63, false),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 44,
+"original": "MkText(\"shader.aov_output.name\", \"AOV\", 64, false),",
+"mutated": "MkText(\"shader.aov_output.name\", \"AOV\", 64, true),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

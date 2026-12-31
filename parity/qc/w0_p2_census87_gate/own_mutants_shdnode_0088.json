@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 77,
+"original": "MkChoice(\"shader.wave_texture.profile\", {\"sine\", \"saw\", \"triangle\"}, \"sine\"),",
+"mutated": "MkChoice(\"shader.wave_texture.profile\", {\"sine\", \"saw\", \"triangle\"}, \"saw\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 77,
+"original": "MkChoice(\"shader.wave_texture.profile\", {\"sine\", \"saw\", \"triangle\"}, \"sine\"),",
+"mutated": "MkChoice(\"shader.wave_texture.profilex\", {\"sine\", \"saw\", \"triangle\"}, \"sine\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 77,
+"original": "MkChoice(\"shader.wave_texture.profile\", {\"sine\", \"saw\", \"triangle\"}, \"sine\"),",
+"mutated": "MkChoice(\"shader.wave_texture.profile\", {\"sinez\", \"saw\", \"triangle\"}, \"sine\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 77,
+"original": "MkChoice(\"shader.wave_texture.profile\", {\"sine\", \"saw\", \"triangle\"}, \"sine\"),",
+"mutated": "MkChoice(\"shader.wave_texture.profile\", {\"sine\", \"saw\"}, \"sine\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

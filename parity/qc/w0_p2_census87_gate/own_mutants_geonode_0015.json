@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 27,
+"original": "MkChoice(\"geonode.collection_info.transform_space\", {\"original\", \"relative\"}, \"original\"),",
+"mutated": "MkChoice(\"geonode.collection_info.transform_space\", {\"original\", \"relative\"}, \"relative\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 27,
+"original": "MkChoice(\"geonode.collection_info.transform_space\", {\"original\", \"relative\"}, \"original\"),",
+"mutated": "MkChoice(\"geonode.collection_info.transform_spacex\", {\"original\", \"relative\"}, \"original\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 27,
+"original": "MkChoice(\"geonode.collection_info.transform_space\", {\"original\", \"relative\"}, \"original\"),",
+"mutated": "MkChoice(\"geonode.collection_info.transform_space\", {\"originalz\", \"relative\"}, \"original\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 27,
+"original": "MkChoice(\"geonode.collection_info.transform_space\", {\"original\", \"relative\"}, \"original\"),",
+"mutated": "MkChoice(\"geonode.collection_info.transform_space\", {\"original\"}, \"original\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

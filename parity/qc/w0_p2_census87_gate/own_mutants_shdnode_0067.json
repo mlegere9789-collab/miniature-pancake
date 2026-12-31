@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 66,
+"original": "MkSwitch(\"shader.raycast.only_local\", false),",
+"mutated": "MkSwitch(\"shader.raycast.only_local\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 66,
+"original": "MkSwitch(\"shader.raycast.only_local\", false),",
+"mutated": "MkSwitch(\"shader.raycast.only_localx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

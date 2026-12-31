@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 38,
+"original": "MkChoice(\"geonode.set_spline_type.spline_type\", {\"cubic_bezier\", \"catmull_rom\", \"poly\", \"nurbs\"}, \"poly\"),",
+"mutated": "MkChoice(\"geonode.set_spline_type.spline_type\", {\"cubic_bezier\", \"catmull_rom\", \"poly\", \"nurbs\"}, \"cubic_bezier\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 38,
+"original": "MkChoice(\"geonode.set_spline_type.spline_type\", {\"cubic_bezier\", \"catmull_rom\", \"poly\", \"nurbs\"}, \"poly\"),",
+"mutated": "MkChoice(\"geonode.set_spline_type.spline_typex\", {\"cubic_bezier\", \"catmull_rom\", \"poly\", \"nurbs\"}, \"poly\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 38,
+"original": "MkChoice(\"geonode.set_spline_type.spline_type\", {\"cubic_bezier\", \"catmull_rom\", \"poly\", \"nurbs\"}, \"poly\"),",
+"mutated": "MkChoice(\"geonode.set_spline_type.spline_type\", {\"cubic_bezierz\", \"catmull_rom\", \"poly\", \"nurbs\"}, \"poly\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 38,
+"original": "MkChoice(\"geonode.set_spline_type.spline_type\", {\"cubic_bezier\", \"catmull_rom\", \"poly\", \"nurbs\"}, \"poly\"),",
+"mutated": "MkChoice(\"geonode.set_spline_type.spline_type\", {\"cubic_bezier\", \"catmull_rom\", \"poly\"}, \"poly\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

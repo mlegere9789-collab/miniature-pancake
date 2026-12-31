@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 69,
+"original": "MkSwitch(\"shader.sky_texture.sun_disc\", true),",
+"mutated": "MkSwitch(\"shader.sky_texture.sun_disc\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/node_socket_defaults.h",
+"line": 69,
+"original": "MkSwitch(\"shader.sky_texture.sun_disc\", true),",
+"mutated": "MkSwitch(\"shader.sky_texture.sun_discx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

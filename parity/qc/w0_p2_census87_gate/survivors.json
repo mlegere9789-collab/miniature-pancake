@@ -1,0 +1,85 @@
+{
+ "note": "Survivors of the mutgate2 runs at the branch tip (seed 8712). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a checked run: the mutated file linked with the family tests under -fsanitize=address,undefined together with -D_GLIBCXX_ASSERTIONS. The plain sanitizers alone do NOT kill the model_settings_table.h line 39 mutant (the out-of-range read happens inside an uninstrumented library call and survived in a run without the flag); it is the standard library assertion on string indexing that aborts. Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
+ "gate_groups": {
+  "settings": {
+   "tried": 257,
+   "killed": 233,
+   "survived": 8,
+   "compile_failed": 16,
+   "kill_rate": 0.9668,
+   "seed": "8712"
+  },
+  "options": {
+   "tried": 81,
+   "killed": 74,
+   "survived": 2,
+   "compile_failed": 5,
+   "kill_rate": 0.9737,
+   "seed": "8712"
+  }
+ },
+ "sanitizer_runs": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+   "line": 39,
+   "original": "  while (b > a && (s[b - 1] == ' ' || s[b - 1] == '\\t')) --b;",
+   "mutated": "  while (b >= a && (s[b - 1] == ' ' || s[b - 1] == '\\t')) --b;",
+   "operator": "relational",
+   "status": "killed (sanitizer or library assertion abort)",
+   "abort": "ok: D8-BLENDER-GEONODE-0001 [refused text #curve curve] the lists are unc/usr/include/c++/13/bits/basic_string.h:1238: std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::const_reference std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::operator[](size_type) const [with _CharT = char; _Traits = ",
+   "group": "settings",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
+  }
+ ],
+ "equivalent": [
+  {
+   "file": "model_settings_table.h",
+   "line": 38,
+   "mutants": 2,
+   "reason": "TrimBlanks leading-blank loop: with 'a <= b' the extra step is at a == b, where s[a] is the terminating NUL of the string (always valid for a std::string, not a blank), so the loop stops as before; with 'a + 1 < b' the loop stops one blank early only when the single remaining position is a blank that is also the last character, and the trailing-blank loop that follows removes it, so the returned text is the same"
+  },
+  {
+   "file": "model_settings_table.h",
+   "line": 51,
+   "mutants": 1,
+   "reason": "MkSwitch sets kind = Switch, which is also the default member initialiser of Spec::kind, so deleting the assignment changes nothing"
+  },
+  {
+   "file": "model_settings_table.h",
+   "line": 226,
+   "mutants": 1,
+   "reason": "Real grammar: with 'i <= size' the extra position reads t[size()], the terminating NUL of a std::string (a valid read, neither a sign nor a digit nor a dot nor an exponent mark), so every condition is false there as before"
+  },
+  {
+   "file": "model_settings_table.h",
+   "line": 228,
+   "mutants": 1,
+   "reason": "Real grammar digit loop: at i == size the read t[size()] is the terminating NUL, not a digit or dot, so the loop stops as before"
+  },
+  {
+   "file": "model_settings_table.h",
+   "line": 233,
+   "mutants": 1,
+   "reason": "Real grammar exponent mark: at i == size the read t[size()] is the terminating NUL, not an e or E, so the branch is not taken as before"
+  },
+  {
+   "file": "model_settings_table.h",
+   "line": 235,
+   "mutants": 1,
+   "reason": "Real grammar exponent sign: at i == size the read t[size()] is the terminating NUL, not a sign, so nothing is skipped as before"
+  },
+  {
+   "file": "node_socket_defaults.h",
+   "line": 90,
+   "mutants": 1,
+   "reason": "FindSpec returns a pointer; 'return {}' of a pointer type is the null pointer, the same value as 'return nullptr'"
+  },
+  {
+   "file": "node_socket_defaults.h",
+   "line": 146,
+   "mutants": 1,
+   "reason": "Load reader loop: the alternative bound only adds one pass at pos == size, which reads the empty line substr(size, 0); an empty line is skipped before anything is counted or stored, so the result and the bad-line count are the same"
+  }
+ ],
+ "outside_claim": []
+}
