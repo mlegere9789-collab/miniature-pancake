@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 50,
+"original": "MkSwitch(\"input.orbit_around_selection\", false),",
+"mutated": "MkSwitch(\"input.orbit_around_selection\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 50,
+"original": "MkSwitch(\"input.orbit_around_selection\", false),",
+"mutated": "MkSwitch(\"input.orbit_around_selectionx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

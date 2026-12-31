@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 72,
+"original": "MkChoice(\"keymap.select_with\", {\"left\", \"right\"}, \"left\"),",
+"mutated": "MkChoice(\"keymap.select_with\", {\"left\", \"right\"}, \"right\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 72,
+"original": "MkChoice(\"keymap.select_with\", {\"left\", \"right\"}, \"left\"),",
+"mutated": "MkChoice(\"keymap.select_withx\", {\"left\", \"right\"}, \"left\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 72,
+"original": "MkChoice(\"keymap.select_with\", {\"left\", \"right\"}, \"left\"),",
+"mutated": "MkChoice(\"keymap.select_with\", {\"leftz\", \"right\"}, \"left\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 72,
+"original": "MkChoice(\"keymap.select_with\", {\"left\", \"right\"}, \"left\"),",
+"mutated": "MkChoice(\"keymap.select_with\", {\"left\"}, \"left\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

@@ -1,0 +1,26 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 259,
+"original": "{\"Ctrl+Shift+I\", \"infer_constraints_toggle\"},",
+"mutated": "{\"Ctrl+Alt+Shift+F12\", \"infer_constraints_toggle\"},",
+"status": "killed",
+"round": "default chord changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 259,
+"original": "{\"Ctrl+Shift+I\", \"infer_constraints_toggle\"},",
+"mutated": "{\"Ctrl+Shift+I\", \"select_all\"},",
+"status": "killed",
+"round": "default command swapped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 259,
+"original": "{\"Ctrl+Shift+I\", \"infer_constraints_toggle\"},",
+"mutated": "",
+"status": "killed",
+"round": "default binding removed"
+}
+]

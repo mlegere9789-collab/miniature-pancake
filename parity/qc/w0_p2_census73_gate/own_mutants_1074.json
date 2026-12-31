@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 38,
+"original": "MkSwitch(\"ui.status_memory\", false),",
+"mutated": "MkSwitch(\"ui.status_memory\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 38,
+"original": "MkSwitch(\"ui.status_memory\", false),",
+"mutated": "MkSwitch(\"ui.status_memoryx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 59,
+"original": "MkChoice(\"input.ndof_navigate_method\", {\"free\", \"orbit\"}, \"free\"),",
+"mutated": "MkChoice(\"input.ndof_navigate_method\", {\"free\", \"orbit\"}, \"orbit\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 59,
+"original": "MkChoice(\"input.ndof_navigate_method\", {\"free\", \"orbit\"}, \"free\"),",
+"mutated": "MkChoice(\"input.ndof_navigate_methodx\", {\"free\", \"orbit\"}, \"free\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 59,
+"original": "MkChoice(\"input.ndof_navigate_method\", {\"free\", \"orbit\"}, \"free\"),",
+"mutated": "MkChoice(\"input.ndof_navigate_method\", {\"freez\", \"orbit\"}, \"free\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 59,
+"original": "MkChoice(\"input.ndof_navigate_method\", {\"free\", \"orbit\"}, \"free\"),",
+"mutated": "MkChoice(\"input.ndof_navigate_method\", {\"free\"}, \"free\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

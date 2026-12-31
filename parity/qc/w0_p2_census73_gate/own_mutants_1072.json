@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 36,
+"original": "MkSwitch(\"ui.splash_screen\", true),",
+"mutated": "MkSwitch(\"ui.splash_screen\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 36,
+"original": "MkSwitch(\"ui.splash_screen\", true),",
+"mutated": "MkSwitch(\"ui.splash_screenx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]
