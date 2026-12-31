@@ -268,7 +268,7 @@ class Doc {
         if (!ParseReal(tx, v) || v <= 0) return Fail(msg, bad + "must be a number above zero within the model limit");
         e.vals.push_back(v);
       } else if (role == 'N') {
-        long long w;
+        long long w = 0;
         long long lo = std::atoll(f[2].c_str()), hi = std::atoll(f[3].c_str());
         if (!ParseWhole(tx, w) || w < lo || w > hi)
           return Fail(msg, bad + "must be a whole number from " + f[2] + " to " + f[3]);
@@ -595,7 +595,7 @@ class Doc {
         have_proj = true;
       } else if (t[0] == "group") {
         if (t.size() < 3 || !ParseWhole(t[1], w) || w < 1) return Fail(msg, where + "bad group line") != 0;
-        std::string nm = ln.substr(ln.find(' ', 6) + 1);
+        std::string nm = ln.substr(6 + t[1].size() + 1);
         if (s.groups.count(static_cast<int>(w))) return Fail(msg, where + "group id repeated") != 0;
         s.groups[static_cast<int>(w)] = nm;
       } else if (t[0] == "element") {
@@ -881,56 +881,55 @@ class Doc {
     }
     return true;
   }
+  // element id kind pinned group dx dy dz m vals n.. pts n.. refs n.. name <rest of the line>; a missing token reads as empty text and fails its parse
   static bool ReadElement(const std::vector<std::string>& t, Element& e, const std::string& where, std::string& msg) {
-    // element id kind pinned group dx dy dz m vals n.. pts n.. refs n.. name <rest>
-    size_t pos = 9;
-    long long w;
-    if (t.size() < 12 || !ParseWhole(t[1], w) || w < 1) return Fail(msg, where + "bad element line") != 0;
-    e.id = static_cast<int>(w);
-    const KindSpec* ks = FindKind(t[2]);
-    if (!ks) return Fail(msg, where + "unknown kind") != 0;
-    e.kind = t[2];
-    if ((t[3] != "0" && t[3] != "1") || !ParseWhole(t[4], w) || w < 0) return Fail(msg, where + "bad flag or group") != 0;
-    e.pinned = t[3] == "1";
-    e.group = static_cast<int>(w);
-    if (!ParseReal(t[5], e.disp.x) || !ParseReal(t[6], e.disp.y) || !ParseReal(t[7], e.disp.z) || !ParseReal(t[8], e.m, 1e300))
-      return Fail(msg, where + "bad number") != 0;
-    auto count = [&](const char* tag, long long& n) {
-      if (pos + 1 >= t.size() || t[pos] != tag || !ParseWhole(t[pos + 1], n) || n < 0 || n > 100000) return false;
-      pos += 2;
-      return true;
+    size_t pos = 1;
+    auto next = [&]() -> const std::string& {
+      static const std::string none;
+      return pos < t.size() ? t[pos++] : none;
     };
-    long long n;
-    if (!count("vals", n) || pos + static_cast<size_t>(n) > t.size()) return Fail(msg, where + "bad vals") != 0;
+    auto fail = [&](const char* why) { return Fail(msg, where + why) != 0; };
+    long long w = 0;
+    if (!ParseWhole(next(), w) || w < 1) return fail("bad element id");
+    e.id = static_cast<int>(w);
+    const KindSpec* ks = FindKind(next());
+    if (!ks) return fail("unknown kind");
+    e.kind = ks->name;
+    const std::string& pin = next();
+    if (pin != "0" && pin != "1") return fail("bad pinned flag");
+    e.pinned = pin == "1";
+    if (!ParseWhole(next(), w) || w < 0) return fail("bad group id");
+    e.group = static_cast<int>(w);
+    if (!ParseReal(next(), e.disp.x) || !ParseReal(next(), e.disp.y) || !ParseReal(next(), e.disp.z) || !ParseReal(next(), e.m, 1e300)) return fail("bad number");
+    long long n = 0;
+    if (next() != "vals" || !ParseWhole(next(), n) || n < 0) return fail("bad vals");
     for (long long i = 0; i < n; ++i) {
       double v;
-      if (!ParseReal(t[pos++], v, 1e300)) return Fail(msg, where + "bad number") != 0;
+      if (!ParseReal(next(), v, 1e300)) return fail("bad number");
       e.vals.push_back(v);
     }
-    if (!count("pts", n) || pos + 3 * static_cast<size_t>(n) > t.size()) return Fail(msg, where + "bad pts") != 0;
+    if (next() != "pts" || !ParseWhole(next(), n) || n < 0) return fail("bad pts");
     for (long long i = 0; i < n; ++i) {
       V3 p;
-      if (!ParseReal(t[pos], p.x) || !ParseReal(t[pos + 1], p.y) || !ParseReal(t[pos + 2], p.z)) return Fail(msg, where + "bad number") != 0;
-      pos += 3;
+      if (!ParseReal(next(), p.x) || !ParseReal(next(), p.y) || !ParseReal(next(), p.z)) return fail("bad number");
       e.pts.push_back(p);
     }
-    if (!count("refs", n) || pos + static_cast<size_t>(n) > t.size()) return Fail(msg, where + "bad refs") != 0;
+    if (next() != "refs" || !ParseWhole(next(), n) || n < 0) return fail("bad refs");
     for (long long i = 0; i < n; ++i) {
-      if (!ParseWhole(t[pos++], w) || w < 1) return Fail(msg, where + "bad ref") != 0;
+      if (!ParseWhole(next(), w) || w < 1) return fail("bad ref");
       e.refs.push_back(static_cast<int>(w));
     }
-    if (pos >= t.size() || t[pos] != "name") return Fail(msg, where + "missing name") != 0;
-    for (size_t i = pos + 1; i < t.size(); ++i) e.name += (i > pos + 1 ? " " : "") + t[i];
-    std::vector<std::string> sp = Split(ks->args, ' ');
-    size_t nv = 0, np = 0, nr = 0;
-    bool listed = false;
-    for (const std::string& a : sp) {
+    if (next() != "name") return fail("missing name");
+    for (size_t i = pos; i < t.size(); ++i) e.name += (i > pos ? " " : "") + t[i];
+    size_t nv = 0, np = 0, nr = 0, qmin = 0;
+    for (const std::string& a : Split(ks->args, ' ')) {
       if (a[0] == 'R' || a[0] == 'L' || a[0] == 'N') ++nv;
       else if (a[0] == 'P') ++np;
-      else if (a[0] == 'Q') listed = true;
+      else if (a[0] == 'Q') qmin = static_cast<size_t>(std::atoi(Split(a, ':')[2].c_str()));
       else if (a[0] == 'E') ++nr;
     }
-    if (e.vals.size() != nv || e.refs.size() != nr || (listed ? e.pts.size() < 2 : e.pts.size() != np)) return Fail(msg, where + "counts do not fit the kind") != 0;
+    bool pts_fit = qmin > 0 ? e.pts.size() >= qmin : e.pts.size() == np;
+    if (e.vals.size() != nv || e.refs.size() != nr || !pts_fit) return fail("counts do not fit the kind");
     return true;
   }
 };

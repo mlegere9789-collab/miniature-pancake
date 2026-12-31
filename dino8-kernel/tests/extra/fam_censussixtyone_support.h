@@ -275,6 +275,26 @@ inline void Build(ee::Doc& d, const Case& c) {
   }
 }
 
+inline std::string LineNo(const std::string& text, size_t pos) {
+  size_t n = 1;
+  for (size_t i = 0; i < pos && i < text.size(); ++i)
+    if (text[i] == '\n') ++n;
+  return "line " + std::to_string(n) + ":";
+}
+
+// The tokens of the line that starts at pos, and the line put back together after the caller changed them.
+inline std::vector<std::string> LineTokens(const std::string& text, size_t pos) {
+  size_t end = text.find('\n', pos);
+  return SplitOn(text.substr(pos, end - pos), ' ');
+}
+
+inline std::string PutLine(const std::string& text, size_t pos, const std::vector<std::string>& t) {
+  size_t end = text.find('\n', pos);
+  std::string line;
+  for (size_t i = 0; i < t.size(); ++i) line += (i ? " " : "") + t[i];
+  return text.substr(0, pos) + line + text.substr(end);
+}
+
 inline void CheckLoadFaults(const char* row) {
   const Case* first = nullptr;
   for (const Case& c : k_cases) {
@@ -289,10 +309,15 @@ inline void CheckLoadFaults(const char* row) {
   Build(d, *first);
   const std::string good = d.Save();
   const size_t last = good.rfind("\nelement ") + 1;
+  const std::string at_last = LineNo(good, last);
+  const size_t proj = good.find("project ");
+  const std::string at_proj = LineNo(good, proj);
+  const std::vector<std::string> lt = LineTokens(good, last);
+  const size_t iv = TokenIndex(good, last, "vals"), ip = TokenIndex(good, last, "pts"), ir = TokenIndex(good, last, "refs");
   struct Fault {
     const char* what;
     std::string text;
-    const char* sub;
+    std::string sub;
   };
   std::vector<Fault> faults;
   faults.push_back({"wrong header", ReplaceFirst(good, "dino8-elementdoc 1", "dino8-elementdoc 2"), "line 1"});
@@ -301,31 +326,94 @@ inline void CheckLoadFaults(const char* row) {
   faults.push_back({"no next_id line", EraseLine(good, "next_id "), "missing"});
   faults.push_back({"no next_group line", EraseLine(good, "next_group "), "missing"});
   faults.push_back({"no project line", EraseLine(good, "project "), "missing"});
-  faults.push_back({"bad disp y", SetToken(good, last, 6, "x"), "line"});
-  faults.push_back({"bad disp z", SetToken(good, last, 7, "x"), "line"});
-  faults.push_back({"vals count too big", SetToken(good, last, TokenIndex(good, last, "vals") + 1, "100001"), "line"});
-  faults.push_back({"vals count negative", SetToken(good, last, TokenIndex(good, last, "vals") + 1, "-1"), "line"});
-  faults.push_back({"pts tag broken", SetToken(good, last, TokenIndex(good, last, "pts"), "pxs"), "line"});
-  faults.push_back({"refs tag broken", SetToken(good, last, TokenIndex(good, last, "refs"), "rxs"), "line"});
-  faults.push_back({"group id equal to counter", ReplaceFirst(good, "\nelement ", "\ngroup " + std::to_string(d.Cur().next_group) + " g\nelement "), "next_group"});
+  faults.push_back({"next_id with two numbers", ReplaceFirst(good, "next_id ", "next_id 7 "), "bad counter"});
+  faults.push_back({"next_id without number", ReplaceFirst(good, "next_id ", "next_id\n#"), "bad counter"});
+  faults.push_back({"next_id zero", SetToken(good, good.find("next_id"), 1, "0"), "bad counter"});
+  faults.push_back({"next_group zero", SetToken(good, good.find("next_group"), 1, "0"), "bad counter"});
+  faults.push_back({"next_group text", SetToken(good, good.find("next_group"), 1, "x"), "bad counter"});
   faults.push_back({"id not below next_id", SetToken(good, good.find("next_id"), 1, "1"), "next_id"});
+  faults.push_back({"id equal to next_id", SetToken(good, good.find("next_id"), 1, lt[1]), "next_id"});
   faults.push_back({"repeated id", good + good.substr(last), "repeated"});
   faults.push_back({"unknown kind", SetToken(good, last, 2, "zzz"), "unknown kind"});
-  faults.push_back({"bad pinned flag", SetToken(good, last, 3, "2"), "line"});
+  faults.push_back({"bad pinned flag", SetToken(good, last, 3, "2"), at_last});
+  faults.push_back({"group text", SetToken(good, last, 4, "x"), at_last});
+  faults.push_back({"group negative", SetToken(good, last, 4, "-1"), at_last});
   faults.push_back({"missing group", SetToken(good, last, 4, "7"), "missing group"});
-  faults.push_back({"id zero", SetToken(good, last, 1, "0"), "line"});
-  faults.push_back({"bad disp", SetToken(good, last, 5, "x"), "line"});
-  faults.push_back({"bad measure", SetToken(good, last, 8, "x"), "line"});
-  faults.push_back({"more vals", SetToken(good, last, TokenIndex(good, last, "vals") + 1, "9"), "line"});
-  faults.push_back({"more pts", SetToken(good, last, TokenIndex(good, last, "pts") + 1, "9"), "line"});
-  faults.push_back({"missing ref", SetToken(good, last, TokenIndex(good, last, "refs") + 1, "1"), "line"});
-  faults.push_back({"no name word", ReplaceFirst(good, " name ", " nome "), "line"});
+  faults.push_back({"id zero", SetToken(good, last, 1, "0"), at_last});
+  faults.push_back({"bad disp x", SetToken(good, last, 5, "x"), at_last});
+  faults.push_back({"bad disp y", SetToken(good, last, 6, "x"), at_last});
+  faults.push_back({"bad disp z", SetToken(good, last, 7, "x"), at_last});
+  faults.push_back({"bad measure", SetToken(good, last, 8, "x"), at_last});
+  faults.push_back({"measure too big", SetToken(good, last, 8, "1.5e300"), at_last});
+  faults.push_back({"count tag broken (vals)", SetToken(good, last, iv, "vxls"), at_last});
+  faults.push_back({"pts tag broken", SetToken(good, last, ip, "pxs"), at_last});
+  faults.push_back({"refs tag broken", SetToken(good, last, ir, "rxs"), at_last});
+  faults.push_back({"vals count negative", SetToken(good, last, iv + 1, "-1"), at_last});
+  faults.push_back({"pts count negative", SetToken(good, last, ip + 1, "-1"), at_last});
+  faults.push_back({"refs count negative", SetToken(good, last, ir + 1, "-1"), at_last});
+  faults.push_back({"vals count text", SetToken(good, last, iv + 1, "x"), at_last});
+  faults.push_back({"no name word", SetToken(good, last, TokenIndex(good, last, "name"), "nome"), at_last});
+  for (size_t keep : {size_t(3), size_t(8), size_t(9), iv + 1, iv + 2, ip + 1, ip + 2, ir + 1, ir + 2}) {
+    std::vector<std::string> cut(lt.begin(), lt.begin() + static_cast<long>(keep));
+    faults.push_back({"line cut short", PutLine(good, last, cut), at_last});
+  }
+  {  // one more number, point or reference than the kind has
+    std::vector<std::string> t = lt;
+    t[iv + 1] = std::to_string(std::atoi(t[iv + 1].c_str()) + 1);
+    t.insert(t.begin() + static_cast<long>(iv + 2), "5");
+    faults.push_back({"one value too many", PutLine(good, last, t), "counts"});
+    if (lt[2] != "polycurve" && lt[2] != "floor_outline") {
+      t = lt;
+      t[ip + 1] = std::to_string(std::atoi(t[ip + 1].c_str()) + 1);
+      t.insert(t.begin() + static_cast<long>(ir), {"5", "5", "5"});
+      faults.push_back({"one point too many", PutLine(good, last, t), "counts"});
+    }
+    t = lt;
+    t[ir + 1] = std::to_string(std::atoi(t[ir + 1].c_str()) + 1);
+    t.insert(t.begin() + static_cast<long>(ir + 2), "1");
+    faults.push_back({"one reference too many", PutLine(good, last, t), "counts"});
+    if (lt[iv + 1] != "0") {  // one value fewer
+      t = lt;
+      t[iv + 1] = std::to_string(std::atoi(t[iv + 1].c_str()) - 1);
+      t.erase(t.begin() + static_cast<long>(iv + 2));
+      faults.push_back({"one value too few", PutLine(good, last, t), "counts"});
+    }
+    if (lt[2] == "polycurve" || lt[2] == "floor_outline") {  // fewer points than the list kind needs
+      size_t keep_pts = lt[2] == "polycurve" ? 1 : 2;
+      t.assign(lt.begin(), lt.begin() + static_cast<long>(ip + 1));
+      t.push_back(std::to_string(keep_pts));
+      for (size_t k = 0; k < 3 * keep_pts; ++k) t.push_back(lt[ip + 2 + k]);
+      t.insert(t.end(), lt.begin() + static_cast<long>(ir), lt.end());
+      faults.push_back({"too few points for the list kind", PutLine(good, last, t), "counts"});
+    }
+    if (lt[ir + 1] != "0") {
+      faults.push_back({"reference to a missing element", SetToken(good, last, ir + 2, "99"), "missing element"});
+      faults.push_back({"reference text", SetToken(good, last, ir + 2, "x"), at_last});
+      faults.push_back({"reference zero", SetToken(good, last, ir + 2, "0"), at_last});
+    }
+    t.assign(lt.begin(), lt.begin() + 8);
+    faults.push_back({"line of eight tokens", PutLine(good, last, t), "bad"});
+  }
   faults.push_back({"unknown line", good + "bogus 1\n", "unknown line"});
-  faults.push_back({"bad counter", SetToken(good, good.find("next_group"), 1, "0"), "line"});
-  faults.push_back({"bad project number", SetToken(good, good.find("project"), 1, "x"), "line"});
-  faults.push_back({"bad project flag", SetToken(good, good.find("project"), 6, "2"), "line"});
-  faults.push_back({"group line without name", good + "group 1\n", "line"});
+  faults.push_back({"project number 1", SetToken(good, proj, 1, "x"), at_proj});
+  faults.push_back({"project number 2", SetToken(good, proj, 2, "x"), at_proj});
+  faults.push_back({"project number 3", SetToken(good, proj, 3, "x"), at_proj});
+  faults.push_back({"project number 4", SetToken(good, proj, 4, "x"), at_proj});
+  faults.push_back({"project number 5", SetToken(good, proj, 5, "x"), at_proj});
+  faults.push_back({"bad project flag", SetToken(good, proj, 6, "2"), at_proj});
+  {
+    std::vector<std::string> t = LineTokens(good, proj);
+    std::vector<std::string> less(t.begin(), t.end() - 1);
+    faults.push_back({"project line short", PutLine(good, proj, less), "bad project line"});
+    t.push_back("0");
+    faults.push_back({"project line long", PutLine(good, proj, t), "bad project line"});
+  }
+  faults.push_back({"group line without name", good + "group 1\n", "bad group line"});
+  faults.push_back({"group id zero", good + "group 0 g\n", "bad group line"});
+  faults.push_back({"group id text", good + "group x g\n", "bad group line"});
+  faults.push_back({"repeated group id", ReplaceFirst(good, "\nelement ", "\ngroup 1 a\ngroup 1 b\nelement "), "repeated"});
   faults.push_back({"group id not below counter", ReplaceFirst(good, "\nelement ", "\ngroup 50 g\nelement "), "next_group"});
+  faults.push_back({"group id equal to counter", ReplaceFirst(good, "\nelement ", "\ngroup " + std::to_string(d.Cur().next_group) + " g\nelement "), "next_group"});
   for (const Fault& f : faults) {
     ee::Doc probe;
     Build(probe, *first);
@@ -334,8 +422,8 @@ inline void CheckLoadFaults(const char* row) {
     std::string msg;
     bool ok = probe.Load(f.text, msg);
     bool same = probe.Save() == before && probe.UndoDepth() == undo;
-    bool named = std::string(f.sub).empty() || msg.find(f.sub) != std::string::npos;
-    std::string what = std::string(f.what) + (ok ? " accepted" : "") + (same ? "" : " changed the document") + (named ? "" : " message_lacks_" + std::string(f.sub) + " [" + msg + "]");
+    bool named = f.sub.empty() || msg.find(f.sub) != std::string::npos;
+    std::string what = std::string(f.what) + (ok ? " accepted" : "") + (same ? "" : " changed the document") + (named ? "" : " message_lacks_" + f.sub + " [" + msg + "]");
     d8test::Check(!ok && same && named, famh::Where(row, "c5", what.c_str()).c_str());
   }
   // blank lines between the lines of good text are ignored, and a load clears the undo and redo lists
