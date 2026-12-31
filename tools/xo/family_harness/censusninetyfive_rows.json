@@ -1,0 +1,2165 @@
+[
+ {
+  "id": "D8-BLENDER-CENSUS-1965",
+  "split_id": "D8-BLENDER-SPLITB-1609",
+  "test": "extra::FamCensusNinetyFiveAnimDriverType",
+  "program": "blender",
+  "op": "the animation and physics setting anim.driver.type as one of the words average, sum, scripted, minimum, maximum (any letter case), default average",
+  "statement": "Dino 8 keeps the \"Driver Types\" option (choose averaged, sum, scripted, min or max) as the animation and physics setting anim.driver.type, one of the words average, sum, scripted, minimum, maximum (any letter case), default average: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusninetyfive_tests.cpp: anim.driver.type offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script; the declared word list compared word for word",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly average, sum, scripted, minimum, maximum in that order"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to an animated, rigged or simulated result (choose averaged, sum, scripted, min or max), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimDriverType in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting anim.driver.type as one of the words average, sum, scripted, minimum, maximum (any letter case), default average, remainder in open row D8-BLENDER-SPLITB-1609"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1966",
+  "split_id": "D8-BLENDER-SPLITB-1610",
+  "test": "extra::FamCensusNinetyFiveAnimDriverTargetKindProperty",
+  "program": "blender",
+  "op": "the animation and physics setting anim.driver.target_kind as one of the words property, transform_channel, rotation_difference, distance, context_property, shape_key (any letter case), default property",
+  "statement": "Dino 8 keeps the \"Driver Targets Single Property\" option (variable from a property) as the animation and physics setting anim.driver.target_kind, one of the words property, transform_channel, rotation_difference, distance, context_property, shape_key (any letter case), default property: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusninetyfive_tests.cpp: anim.driver.target_kind offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script; the declared word list compared word for word",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly property, transform_channel, rotation_difference, distance, context_property, shape_key in that order"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   },
+   {
+    "id": "c7",
+    "text": "the word property is one of the declared words: it is accepted, stored and written to the saved text under this key"
+   }
+  ],
+  "rest": "what the setting does to an animated, rigged or simulated result (variable from a property), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimDriverTargetKindProperty in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the animation and physics setting anim.driver.target_kind as one of the words property, transform_channel, rotation_difference, distance, context_property, shape_key (any letter case), default property, remainder in open row D8-BLENDER-SPLITB-1610"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1967",
+  "split_id": "D8-BLENDER-SPLITB-1611",
+  "test": "extra::FamCensusNinetyFiveAnimDriverTargetKindTransformChannel",
+  "program": "blender",
+  "op": "the animation and physics setting anim.driver.target_kind as one of the words property, transform_channel, rotation_difference, distance, context_property, shape_key (any letter case), default property",
+  "statement": "Dino 8 keeps the \"Driver Targets Transform Channel\" option (variable from a transform) as the animation and physics setting anim.driver.target_kind, one of the words property, transform_channel, rotation_difference, distance, context_property, shape_key (any letter case), default property: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusninetyfive_tests.cpp: anim.driver.target_kind offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script; the declared word list compared word for word",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly property, transform_channel, rotation_difference, distance, context_property, shape_key in that order"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   },
+   {
+    "id": "c7",
+    "text": "the word transform_channel is one of the declared words: it is accepted, stored and written to the saved text under this key"
+   }
+  ],
+  "rest": "what the setting does to an animated, rigged or simulated result (variable from a transform), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimDriverTargetKindTransformChannel in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the animation and physics setting anim.driver.target_kind as one of the words property, transform_channel, rotation_difference, distance, context_property, shape_key (any letter case), default property, remainder in open row D8-BLENDER-SPLITB-1611"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1968",
+  "split_id": "D8-BLENDER-SPLITB-1612",
+  "test": "extra::FamCensusNinetyFiveAnimDriverTargetKindRotationDifference",
+  "program": "blender",
+  "op": "the animation and physics setting anim.driver.target_kind as one of the words property, transform_channel, rotation_difference, distance, context_property, shape_key (any letter case), default property",
+  "statement": "Dino 8 keeps the \"Driver Targets Rotational Difference\" option (variable from rotation difference) as the animation and physics setting anim.driver.target_kind, one of the words property, transform_channel, rotation_difference, distance, context_property, shape_key (any letter case), default property: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusninetyfive_tests.cpp: anim.driver.target_kind offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script; the declared word list compared word for word",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly property, transform_channel, rotation_difference, distance, context_property, shape_key in that order"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   },
+   {
+    "id": "c7",
+    "text": "the word rotation_difference is one of the declared words: it is accepted, stored and written to the saved text under this key"
+   }
+  ],
+  "rest": "what the setting does to an animated, rigged or simulated result (variable from rotation difference), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimDriverTargetKindRotationDifference in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the animation and physics setting anim.driver.target_kind as one of the words property, transform_channel, rotation_difference, distance, context_property, shape_key (any letter case), default property, remainder in open row D8-BLENDER-SPLITB-1612"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1969",
+  "split_id": "D8-BLENDER-SPLITB-1613",
+  "test": "extra::FamCensusNinetyFiveAnimDriverTargetKindDistance",
+  "program": "blender",
+  "op": "the animation and physics setting anim.driver.target_kind as one of the words property, transform_channel, rotation_difference, distance, context_property, shape_key (any letter case), default property",
+  "statement": "Dino 8 keeps the \"Driver Targets Distance\" option (variable from the distance between objects) as the animation and physics setting anim.driver.target_kind, one of the words property, transform_channel, rotation_difference, distance, context_property, shape_key (any letter case), default property: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusninetyfive_tests.cpp: anim.driver.target_kind offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script; the declared word list compared word for word",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly property, transform_channel, rotation_difference, distance, context_property, shape_key in that order"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   },
+   {
+    "id": "c7",
+    "text": "the word distance is one of the declared words: it is accepted, stored and written to the saved text under this key"
+   }
+  ],
+  "rest": "what the setting does to an animated, rigged or simulated result (variable from the distance between objects), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimDriverTargetKindDistance in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the animation and physics setting anim.driver.target_kind as one of the words property, transform_channel, rotation_difference, distance, context_property, shape_key (any letter case), default property, remainder in open row D8-BLENDER-SPLITB-1613"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1970",
+  "split_id": "D8-BLENDER-SPLITB-1614",
+  "test": "extra::FamCensusNinetyFiveAnimDriverTargetKindContextProperty",
+  "program": "blender",
+  "op": "the animation and physics setting anim.driver.target_kind as one of the words property, transform_channel, rotation_difference, distance, context_property, shape_key (any letter case), default property",
+  "statement": "Dino 8 keeps the \"Driver Targets Context Property\" option (variable from a context property) as the animation and physics setting anim.driver.target_kind, one of the words property, transform_channel, rotation_difference, distance, context_property, shape_key (any letter case), default property: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusninetyfive_tests.cpp: anim.driver.target_kind offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script; the declared word list compared word for word",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly property, transform_channel, rotation_difference, distance, context_property, shape_key in that order"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   },
+   {
+    "id": "c7",
+    "text": "the word context_property is one of the declared words: it is accepted, stored and written to the saved text under this key"
+   }
+  ],
+  "rest": "what the setting does to an animated, rigged or simulated result (variable from a context property), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimDriverTargetKindContextProperty in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the animation and physics setting anim.driver.target_kind as one of the words property, transform_channel, rotation_difference, distance, context_property, shape_key (any letter case), default property, remainder in open row D8-BLENDER-SPLITB-1614"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1971",
+  "split_id": "D8-BLENDER-SPLITB-1615",
+  "test": "extra::FamCensusNinetyFiveAnimDriverTargetKindShapeKey",
+  "program": "blender",
+  "op": "the animation and physics setting anim.driver.target_kind as one of the words property, transform_channel, rotation_difference, distance, context_property, shape_key (any letter case), default property",
+  "statement": "Dino 8 keeps the \"Driver Targets Shape Key\" option (variable from a shape key) as the animation and physics setting anim.driver.target_kind, one of the words property, transform_channel, rotation_difference, distance, context_property, shape_key (any letter case), default property: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusninetyfive_tests.cpp: anim.driver.target_kind offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script; the declared word list compared word for word",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly property, transform_channel, rotation_difference, distance, context_property, shape_key in that order"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   },
+   {
+    "id": "c7",
+    "text": "the word shape_key is one of the declared words: it is accepted, stored and written to the saved text under this key"
+   }
+  ],
+  "rest": "what the setting does to an animated, rigged or simulated result (variable from a shape key), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimDriverTargetKindShapeKey in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the animation and physics setting anim.driver.target_kind as one of the words property, transform_channel, rotation_difference, distance, context_property, shape_key (any letter case), default property, remainder in open row D8-BLENDER-SPLITB-1615"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1973",
+  "split_id": "D8-BLENDER-SPLITB-1616",
+  "test": "extra::FamCensusNinetyFiveAnimKeyHandleType",
+  "program": "blender",
+  "op": "the animation and physics setting anim.key.handle_type as one of the words free, aligned, vector, automatic, clamped (any letter case), default automatic",
+  "statement": "Dino 8 keeps the \"Keyframe Handle Types\" option (choose how Bezier handles behave) as the animation and physics setting anim.key.handle_type, one of the words free, aligned, vector, automatic, clamped (any letter case), default automatic: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusninetyfive_tests.cpp: anim.key.handle_type offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script; the declared word list compared word for word",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly free, aligned, vector, automatic, clamped in that order"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to an animated, rigged or simulated result (choose how Bezier handles behave), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimKeyHandleType in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting anim.key.handle_type as one of the words free, aligned, vector, automatic, clamped (any letter case), default automatic, remainder in open row D8-BLENDER-SPLITB-1616"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1974",
+  "split_id": "D8-BLENDER-SPLITB-1617",
+  "test": "extra::FamCensusNinetyFiveAnimKeyType",
+  "program": "blender",
+  "op": "the animation and physics setting anim.key.type as one of the words keyframe, breakdown, moving_hold, extreme, jitter, generated (any letter case), default keyframe",
+  "statement": "Dino 8 keeps the \"Keyframe Types\" option (keyframe, breakdown, moving hold, extreme, jitter, generated) as the animation and physics setting anim.key.type, one of the words keyframe, breakdown, moving_hold, extreme, jitter, generated (any letter case), default keyframe: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusninetyfive_tests.cpp: anim.key.type offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script; the declared word list compared word for word",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly keyframe, breakdown, moving_hold, extreme, jitter, generated in that order"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to an animated, rigged or simulated result (keyframe, breakdown, moving hold, extreme, jitter, generated), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimKeyType in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting anim.key.type as one of the words keyframe, breakdown, moving_hold, extreme, jitter, generated (any letter case), default keyframe, remainder in open row D8-BLENDER-SPLITB-1617"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1976",
+  "split_id": "D8-BLENDER-SPLITB-1618",
+  "test": "extra::FamCensusNinetyFiveAnimAutokeyOnlyAvailable",
+  "program": "blender",
+  "op": "the animation and physics setting anim.autokey.only_available as a switch (true, false, 1, 0, on or off in any letter case), default false",
+  "statement": "Dino 8 keeps the \"Auto Keying Only Insert Available\" option (only key animated properties) as the animation and physics setting anim.autokey.only_available, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusninetyfive_tests.cpp: anim.autokey.only_available offered the oracle's accepted and refused texts, saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to an animated, rigged or simulated result (only key animated properties), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimAutokeyOnlyAvailable in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting anim.autokey.only_available as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-BLENDER-SPLITB-1618"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1978",
+  "split_id": "D8-BLENDER-SPLITB-1619",
+  "test": "extra::FamCensusNinetyFiveAnimOnionSkinEnabled",
+  "program": "blender",
+  "op": "the animation and physics setting anim.onion_skin.enabled as a switch (true, false, 1, 0, on or off in any letter case), default false",
+  "statement": "Dino 8 keeps the \"Onion Skinning\" option (show ghost frames of animation) as the animation and physics setting anim.onion_skin.enabled, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusninetyfive_tests.cpp: anim.onion_skin.enabled offered the oracle's accepted and refused texts, saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to an animated, rigged or simulated result (show ghost frames of animation), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimOnionSkinEnabled in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting anim.onion_skin.enabled as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-BLENDER-SPLITB-1619"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1979",
+  "split_id": "D8-BLENDER-SPLITB-1620",
+  "test": "extra::FamCensusNinetyFiveAnimMotionPathsVisible",
+  "program": "blender",
+  "op": "the animation and physics setting anim.motion_paths.visible as a switch (true, false, 1, 0, on or off in any letter case), default false",
+  "statement": "Dino 8 keeps the \"Motion Paths\" option (show object or bone trajectories) as the animation and physics setting anim.motion_paths.visible, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusninetyfive_tests.cpp: anim.motion_paths.visible offered the oracle's accepted and refused texts, saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to an animated, rigged or simulated result (show object or bone trajectories), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimMotionPathsVisible in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting anim.motion_paths.visible as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-BLENDER-SPLITB-1620"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1980",
+  "split_id": "D8-BLENDER-SPLITB-1621",
+  "test": "extra::FamCensusNinetyFiveAnimPlaybackSync",
+  "program": "blender",
+  "op": "the animation and physics setting anim.playback.sync as one of the words play_every_frame, frame_dropping, sync_to_audio (any letter case), default frame_dropping",
+  "statement": "Dino 8 keeps the \"Animation Playback Sync\" option (choose play every frame, frame dropping or sync to audio) as the animation and physics setting anim.playback.sync, one of the words play_every_frame, frame_dropping, sync_to_audio (any letter case), default frame_dropping: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusninetyfive_tests.cpp: anim.playback.sync offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script; the declared word list compared word for word",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly play_every_frame, frame_dropping, sync_to_audio in that order"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to an animated, rigged or simulated result (choose play every frame, frame dropping or sync to audio), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimPlaybackSync in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting anim.playback.sync as one of the words play_every_frame, frame_dropping, sync_to_audio (any letter case), default frame_dropping, remainder in open row D8-BLENDER-SPLITB-1621"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1981",
+  "split_id": "D8-BLENDER-SPLITB-1622",
+  "test": "extra::FamCensusNinetyFiveAnimPreviewRangeEnabled",
+  "program": "blender",
+  "op": "the animation and physics setting anim.preview_range.enabled as a switch (true, false, 1, 0, on or off in any letter case), default false",
+  "statement": "Dino 8 keeps the \"Animation Preview Range\" option (loop a custom frame range) as the animation and physics setting anim.preview_range.enabled, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusninetyfive_tests.cpp: anim.preview_range.enabled offered the oracle's accepted and refused texts, saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to an animated, rigged or simulated result (loop a custom frame range), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimPreviewRangeEnabled in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting anim.preview_range.enabled as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-BLENDER-SPLITB-1622"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1983",
+  "split_id": "D8-BLENDER-SPLITB-1623",
+  "test": "extra::FamCensusNinetyFiveAnimPoseMarkersVisible",
+  "program": "blender",
+  "op": "the animation and physics setting anim.pose_markers.visible as a switch (true, false, 1, 0, on or off in any letter case), default true",
+  "statement": "Dino 8 keeps the \"Pose Markers\" option (markers stored on actions) as the animation and physics setting anim.pose_markers.visible, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusninetyfive_tests.cpp: anim.pose_markers.visible offered the oracle's accepted and refused texts, saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to an animated, rigged or simulated result (markers stored on actions), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimPoseMarkersVisible in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting anim.pose_markers.visible as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-BLENDER-SPLITB-1623"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1985",
+  "split_id": "D8-BLENDER-SPLITB-1624",
+  "test": "extra::FamCensusNinetyFiveAnimNlaBlendMode",
+  "program": "blender",
+  "op": "the animation and physics setting anim.nla.blend_mode as one of the words replace, combine, add, subtract (any letter case), default replace",
+  "statement": "Dino 8 keeps the \"NLA Blending Modes\" option (choose replace, combine, add or subtract) as the animation and physics setting anim.nla.blend_mode, one of the words replace, combine, add, subtract (any letter case), default replace: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusninetyfive_tests.cpp: anim.nla.blend_mode offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script; the declared word list compared word for word",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly replace, combine, add, subtract in that order"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to an animated, rigged or simulated result (choose replace, combine, add or subtract), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimNlaBlendMode in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting anim.nla.blend_mode as one of the words replace, combine, add, subtract (any letter case), default replace, remainder in open row D8-BLENDER-SPLITB-1624"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1986",
+  "split_id": "D8-BLENDER-SPLITB-1625",
+  "test": "extra::FamCensusNinetyFiveAnimNlaExtrapolation",
+  "program": "blender",
+  "op": "the animation and physics setting anim.nla.extrapolation as one of the words hold, hold_forward, nothing (any letter case), default hold",
+  "statement": "Dino 8 keeps the \"NLA Strip Extrapolation\" option (choose hold, hold forward or nothing) as the animation and physics setting anim.nla.extrapolation, one of the words hold, hold_forward, nothing (any letter case), default hold: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusninetyfive_tests.cpp: anim.nla.extrapolation offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script; the declared word list compared word for word",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly hold, hold_forward, nothing in that order"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to an animated, rigged or simulated result (choose hold, hold forward or nothing), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimNlaExtrapolation in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting anim.nla.extrapolation as one of the words hold, hold_forward, nothing (any letter case), default hold, remainder in open row D8-BLENDER-SPLITB-1625"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1987",
+  "split_id": "D8-BLENDER-SPLITB-1626",
+  "test": "extra::FamCensusNinetyFiveAnimNlaInfluence",
+  "program": "blender",
+  "op": "the animation and physics setting anim.nla.influence as a decimal number from 0 up to 1, default 1",
+  "statement": "Dino 8 keeps the \"NLA Strip Influence\" option (blend factor of a strip) as the animation and physics setting anim.nla.influence, a decimal number from 0 up to 1, default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusninetyfive_tests.cpp: anim.nla.influence offered the oracle's accepted and refused texts, saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script; effect cases of the stored setting",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   },
+   {
+    "id": "c8",
+    "text": "the strip blend effect: a strip value laid over a base value with the stored influence gives base + (strip - base) * influence, so influence 0 keeps the base, influence 1 takes the strip value, and the value in between is the exact weighted mix"
+   }
+  ],
+  "rest": "what the setting does to an animated, rigged or simulated result (blend factor of a strip), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimNlaInfluence in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c8 all asserted; narrowed to the animation and physics setting anim.nla.influence as a decimal number from 0 up to 1, default 1, remainder in open row D8-BLENDER-SPLITB-1626"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1988",
+  "split_id": "D8-BLENDER-SPLITB-1627",
+  "test": "extra::FamCensusNinetyFiveAnimNlaRepeat",
+  "program": "blender",
+  "op": "the animation and physics setting anim.nla.repeat as a decimal number from 0.1 up to 1000, default 1",
+  "statement": "Dino 8 keeps the \"NLA Strip Repeat and Scale\" option (repeat count and speed of a strip) as the animation and physics setting anim.nla.repeat, a decimal number from 0.1 up to 1000, default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusninetyfive_tests.cpp: anim.nla.repeat offered the oracle's accepted and refused texts, saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script; effect cases of the stored setting",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   },
+   {
+    "id": "c8",
+    "text": "the repeated strip length: a strip of an action that is some number of frames long, played the stored repeat number of times, is repeat times that length (a repeat of 1 keeps the length, 0.5 halves it)"
+   }
+  ],
+  "rest": "what the setting does to an animated, rigged or simulated result (repeat count and speed of a strip), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimNlaRepeat in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c8 all asserted; narrowed to the animation and physics setting anim.nla.repeat as a decimal number from 0.1 up to 1000, default 1, remainder in open row D8-BLENDER-SPLITB-1627"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1989",
+  "split_id": "D8-BLENDER-SPLITB-1628",
+  "test": "extra::FamCensusNinetyFiveAnimNlaSyncLength",
+  "program": "blender",
+  "op": "the animation and physics setting anim.nla.sync_length as a switch (true, false, 1, 0, on or off in any letter case), default false",
+  "statement": "Dino 8 keeps the \"NLA Strip Sync Length\" option (match strip to action length) as the animation and physics setting anim.nla.sync_length, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusninetyfive_tests.cpp: anim.nla.sync_length offered the oracle's accepted and refused texts, saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to an animated, rigged or simulated result (match strip to action length), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimNlaSyncLength in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting anim.nla.sync_length as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-BLENDER-SPLITB-1628"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1990",
+  "split_id": "D8-BLENDER-SPLITB-1629",
+  "test": "extra::FamCensusNinetyFiveAnimNlaSolo",
+  "program": "blender",
+  "op": "the animation and physics setting anim.nla.solo as a switch (true, false, 1, 0, on or off in any letter case), default false",
+  "statement": "Dino 8 keeps the \"NLA Solo Track\" option (play only one track) as the animation and physics setting anim.nla.solo, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusninetyfive_tests.cpp: anim.nla.solo offered the oracle's accepted and refused texts, saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to an animated, rigged or simulated result (play only one track), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimNlaSolo in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting anim.nla.solo as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-BLENDER-SPLITB-1629"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1991",
+  "split_id": "D8-BLENDER-SPLITB-1630",
+  "test": "extra::FamCensusNinetyFiveAnimNlaTweakMode",
+  "program": "blender",
+  "op": "the animation and physics setting anim.nla.tweak_mode as a switch (true, false, 1, 0, on or off in any letter case), default false",
+  "statement": "Dino 8 keeps the \"NLA Tweak Mode\" option (edit the action under a strip) as the animation and physics setting anim.nla.tweak_mode, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusninetyfive_tests.cpp: anim.nla.tweak_mode offered the oracle's accepted and refused texts, saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to an animated, rigged or simulated result (edit the action under a strip), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimNlaTweakMode in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting anim.nla.tweak_mode as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-BLENDER-SPLITB-1630"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1997",
+  "split_id": "D8-BLENDER-SPLITB-1631",
+  "test": "extra::FamCensusNinetyFiveAnimBakeStep",
+  "program": "blender",
+  "op": "the animation and physics setting anim.bake.step as a whole number from 1 to 100, default 1",
+  "statement": "Dino 8 keeps the \"Bake Action\" option (bake animation of selected objects or bones) as the animation and physics setting anim.bake.step, a whole number from 1 to 100, default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusninetyfive_tests.cpp: anim.bake.step offered the oracle's accepted and refused texts, saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script; effect cases of the stored setting",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; whole numbers are compared as exact text and both sides of each bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   },
+   {
+    "id": "c8",
+    "text": "the stepped bake: baking frames first to last inclusive every stored step frames puts keys on first, first + step, ... not past last, so there are (last - first) divided by step rounded down, plus one, keys, and none for an empty range"
+   }
+  ],
+  "rest": "what the setting does to an animated, rigged or simulated result (bake animation of selected objects or bones), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimBakeStep in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c8 all asserted; narrowed to the animation and physics setting anim.bake.step as a whole number from 1 to 100, default 1, remainder in open row D8-BLENDER-SPLITB-1631"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1999",
+  "split_id": "D8-BLENDER-SPLITB-1632",
+  "test": "extra::FamCensusNinetyFiveArmatureDisplayTypeOctahedral",
+  "program": "blender",
+  "op": "the animation and physics setting armature.display_type as one of the words octahedral, stick, bbone, envelope, wire (any letter case), default octahedral",
+  "statement": "Dino 8 keeps the \"Armature Display Octahedral\" option (bones as octahedrons) as the animation and physics setting armature.display_type, one of the words octahedral, stick, bbone, envelope, wire (any letter case), default octahedral: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusninetyfive_tests.cpp: armature.display_type offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script; the declared word list compared word for word",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly octahedral, stick, bbone, envelope, wire in that order"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   },
+   {
+    "id": "c7",
+    "text": "the word octahedral is one of the declared words: it is accepted, stored and written to the saved text under this key"
+   }
+  ],
+  "rest": "what the setting does to an animated, rigged or simulated result (bones as octahedrons), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveArmatureDisplayTypeOctahedral in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the animation and physics setting armature.display_type as one of the words octahedral, stick, bbone, envelope, wire (any letter case), default octahedral, remainder in open row D8-BLENDER-SPLITB-1632"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2000",
+  "split_id": "D8-BLENDER-SPLITB-1633",
+  "test": "extra::FamCensusNinetyFiveArmatureDisplayTypeStick",
+  "program": "blender",
+  "op": "the animation and physics setting armature.display_type as one of the words octahedral, stick, bbone, envelope, wire (any letter case), default octahedral",
+  "statement": "Dino 8 keeps the \"Armature Display Stick\" option (bones as sticks) as the animation and physics setting armature.display_type, one of the words octahedral, stick, bbone, envelope, wire (any letter case), default octahedral: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusninetyfive_tests.cpp: armature.display_type offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script; the declared word list compared word for word",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly octahedral, stick, bbone, envelope, wire in that order"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   },
+   {
+    "id": "c7",
+    "text": "the word stick is one of the declared words: it is accepted, stored and written to the saved text under this key"
+   }
+  ],
+  "rest": "what the setting does to an animated, rigged or simulated result (bones as sticks), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveArmatureDisplayTypeStick in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the animation and physics setting armature.display_type as one of the words octahedral, stick, bbone, envelope, wire (any letter case), default octahedral, remainder in open row D8-BLENDER-SPLITB-1633"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2001",
+  "split_id": "D8-BLENDER-SPLITB-1634",
+  "test": "extra::FamCensusNinetyFiveArmatureDisplayTypeBbone",
+  "program": "blender",
+  "op": "the animation and physics setting armature.display_type as one of the words octahedral, stick, bbone, envelope, wire (any letter case), default octahedral",
+  "statement": "Dino 8 keeps the \"Armature Display B-Bone\" option (bones as bendy bones) as the animation and physics setting armature.display_type, one of the words octahedral, stick, bbone, envelope, wire (any letter case), default octahedral: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusninetyfive_tests.cpp: armature.display_type offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script; the declared word list compared word for word",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly octahedral, stick, bbone, envelope, wire in that order"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   },
+   {
+    "id": "c7",
+    "text": "the word bbone is one of the declared words: it is accepted, stored and written to the saved text under this key"
+   }
+  ],
+  "rest": "what the setting does to an animated, rigged or simulated result (bones as bendy bones), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveArmatureDisplayTypeBbone in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the animation and physics setting armature.display_type as one of the words octahedral, stick, bbone, envelope, wire (any letter case), default octahedral, remainder in open row D8-BLENDER-SPLITB-1634"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2002",
+  "split_id": "D8-BLENDER-SPLITB-1635",
+  "test": "extra::FamCensusNinetyFiveArmatureDisplayTypeEnvelope",
+  "program": "blender",
+  "op": "the animation and physics setting armature.display_type as one of the words octahedral, stick, bbone, envelope, wire (any letter case), default octahedral",
+  "statement": "Dino 8 keeps the \"Armature Display Envelope\" option (bones as envelopes) as the animation and physics setting armature.display_type, one of the words octahedral, stick, bbone, envelope, wire (any letter case), default octahedral: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusninetyfive_tests.cpp: armature.display_type offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script; the declared word list compared word for word",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly octahedral, stick, bbone, envelope, wire in that order"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   },
+   {
+    "id": "c7",
+    "text": "the word envelope is one of the declared words: it is accepted, stored and written to the saved text under this key"
+   }
+  ],
+  "rest": "what the setting does to an animated, rigged or simulated result (bones as envelopes), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveArmatureDisplayTypeEnvelope in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the animation and physics setting armature.display_type as one of the words octahedral, stick, bbone, envelope, wire (any letter case), default octahedral, remainder in open row D8-BLENDER-SPLITB-1635"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2003",
+  "split_id": "D8-BLENDER-SPLITB-1636",
+  "test": "extra::FamCensusNinetyFiveArmatureDisplayTypeWire",
+  "program": "blender",
+  "op": "the animation and physics setting armature.display_type as one of the words octahedral, stick, bbone, envelope, wire (any letter case), default octahedral",
+  "statement": "Dino 8 keeps the \"Armature Display Wire\" option (bones as wires) as the animation and physics setting armature.display_type, one of the words octahedral, stick, bbone, envelope, wire (any letter case), default octahedral: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusninetyfive_tests.cpp: armature.display_type offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script; the declared word list compared word for word",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly octahedral, stick, bbone, envelope, wire in that order"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   },
+   {
+    "id": "c7",
+    "text": "the word wire is one of the declared words: it is accepted, stored and written to the saved text under this key"
+   }
+  ],
+  "rest": "what the setting does to an animated, rigged or simulated result (bones as wires), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveArmatureDisplayTypeWire in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the animation and physics setting armature.display_type as one of the words octahedral, stick, bbone, envelope, wire (any letter case), default octahedral, remainder in open row D8-BLENDER-SPLITB-1636"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2015",
+  "split_id": "D8-BLENDER-SPLITB-1637",
+  "test": "extra::FamCensusNinetyFiveArmatureBoneLocalLocation",
+  "program": "blender",
+  "op": "the animation and physics setting armature.bone.local_location as a switch (true, false, 1, 0, on or off in any letter case), default false",
+  "statement": "Dino 8 keeps the \"Armature Bone Local Location\" option (transform in parent space) as the animation and physics setting armature.bone.local_location, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusninetyfive_tests.cpp: armature.bone.local_location offered the oracle's accepted and refused texts, saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to an animated, rigged or simulated result (transform in parent space), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveArmatureBoneLocalLocation in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting armature.bone.local_location as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-BLENDER-SPLITB-1637"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2017",
+  "split_id": "D8-BLENDER-SPLITB-1638",
+  "test": "extra::FamCensusNinetyFiveArmaturePoseMirror",
+  "program": "blender",
+  "op": "the animation and physics setting armature.pose.mirror as a switch (true, false, 1, 0, on or off in any letter case), default false",
+  "statement": "Dino 8 keeps the \"Armature Mirror Pose\" option (pose symmetrically) as the animation and physics setting armature.pose.mirror, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusninetyfive_tests.cpp: armature.pose.mirror offered the oracle's accepted and refused texts, saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to an animated, rigged or simulated result (pose symmetrically), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveArmaturePoseMirror in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting armature.pose.mirror as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-BLENDER-SPLITB-1638"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2019",
+  "split_id": "D8-BLENDER-SPLITB-1639",
+  "test": "extra::FamCensusNinetyFiveArmaturePoseAutoIk",
+  "program": "blender",
+  "op": "the animation and physics setting armature.pose.auto_ik as a switch (true, false, 1, 0, on or off in any letter case), default false",
+  "statement": "Dino 8 keeps the \"Armature Auto IK\" option (IK by dragging bones) as the animation and physics setting armature.pose.auto_ik, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusninetyfive_tests.cpp: armature.pose.auto_ik offered the oracle's accepted and refused texts, saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to an animated, rigged or simulated result (IK by dragging bones), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveArmaturePoseAutoIk in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting armature.pose.auto_ik as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-BLENDER-SPLITB-1639"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2023",
+  "split_id": "D8-BLENDER-SPLITB-1640",
+  "test": "extra::FamCensusNinetyFiveArmatureBoneRollDegrees",
+  "program": "blender",
+  "op": "the animation and physics setting armature.bone.roll_degrees as a decimal number from -360 up to 360, default 0",
+  "statement": "Dino 8 keeps the \"Armature Bone Roll\" option (rotation of a bone around its axis) as the animation and physics setting armature.bone.roll_degrees, a decimal number from -360 up to 360, default 0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusninetyfive_tests.cpp: armature.bone.roll_degrees offered the oracle's accepted and refused texts, saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to an animated, rigged or simulated result (rotation of a bone around its axis), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveArmatureBoneRollDegrees in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting armature.bone.roll_degrees as a decimal number from -360 up to 360, default 0, remainder in open row D8-BLENDER-SPLITB-1640"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2024",
+  "split_id": "D8-BLENDER-SPLITB-1641",
+  "test": "extra::FamCensusNinetyFiveArmatureParentWeightsAutomatic",
+  "program": "blender",
+  "op": "the animation and physics setting armature.parent.weights as one of the words automatic, envelope, empty (any letter case), default automatic",
+  "statement": "Dino 8 keeps the \"Armature Parenting With Automatic Weights\" option (create weights while parenting) as the animation and physics setting armature.parent.weights, one of the words automatic, envelope, empty (any letter case), default automatic: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusninetyfive_tests.cpp: armature.parent.weights offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script; the declared word list compared word for word",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly automatic, envelope, empty in that order"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   },
+   {
+    "id": "c7",
+    "text": "the word automatic is one of the declared words: it is accepted, stored and written to the saved text under this key"
+   }
+  ],
+  "rest": "what the setting does to an animated, rigged or simulated result (create weights while parenting), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveArmatureParentWeightsAutomatic in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the animation and physics setting armature.parent.weights as one of the words automatic, envelope, empty (any letter case), default automatic, remainder in open row D8-BLENDER-SPLITB-1641"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2025",
+  "split_id": "D8-BLENDER-SPLITB-1642",
+  "test": "extra::FamCensusNinetyFiveArmatureParentWeightsEnvelope",
+  "program": "blender",
+  "op": "the animation and physics setting armature.parent.weights as one of the words automatic, envelope, empty (any letter case), default automatic",
+  "statement": "Dino 8 keeps the \"Armature Parenting With Envelope Weights\" option (create weights from bone envelopes) as the animation and physics setting armature.parent.weights, one of the words automatic, envelope, empty (any letter case), default automatic: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusninetyfive_tests.cpp: armature.parent.weights offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script; the declared word list compared word for word",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly automatic, envelope, empty in that order"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   },
+   {
+    "id": "c7",
+    "text": "the word envelope is one of the declared words: it is accepted, stored and written to the saved text under this key"
+   }
+  ],
+  "rest": "what the setting does to an animated, rigged or simulated result (create weights from bone envelopes), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveArmatureParentWeightsEnvelope in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the animation and physics setting armature.parent.weights as one of the words automatic, envelope, empty (any letter case), default automatic, remainder in open row D8-BLENDER-SPLITB-1642"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2026",
+  "split_id": "D8-BLENDER-SPLITB-1643",
+  "test": "extra::FamCensusNinetyFiveArmatureParentWeightsEmpty",
+  "program": "blender",
+  "op": "the animation and physics setting armature.parent.weights as one of the words automatic, envelope, empty (any letter case), default automatic",
+  "statement": "Dino 8 keeps the \"Armature Parenting With Empty Groups\" option (create empty vertex groups while parenting) as the animation and physics setting armature.parent.weights, one of the words automatic, envelope, empty (any letter case), default automatic: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusninetyfive_tests.cpp: armature.parent.weights offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script; the declared word list compared word for word",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly automatic, envelope, empty in that order"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   },
+   {
+    "id": "c7",
+    "text": "the word empty is one of the declared words: it is accepted, stored and written to the saved text under this key"
+   }
+  ],
+  "rest": "what the setting does to an animated, rigged or simulated result (create empty vertex groups while parenting), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveArmatureParentWeightsEmpty in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the animation and physics setting armature.parent.weights as one of the words automatic, envelope, empty (any letter case), default automatic, remainder in open row D8-BLENDER-SPLITB-1643"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2027",
+  "split_id": "D8-BLENDER-SPLITB-1644",
+  "test": "extra::FamCensusNinetyFiveObjectParentBoneFollowRelative",
+  "program": "blender",
+  "op": "the animation and physics setting object.parent.bone_follow as one of the words absolute, relative (any letter case), default absolute",
+  "statement": "Dino 8 keeps the \"Parent Type Bone Relative\" option (follow a bone with relative offset) as the animation and physics setting object.parent.bone_follow, one of the words absolute, relative (any letter case), default absolute: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusninetyfive_tests.cpp: object.parent.bone_follow offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script; the declared word list compared word for word",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly absolute, relative in that order"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   },
+   {
+    "id": "c7",
+    "text": "the word relative is one of the declared words: it is accepted, stored and written to the saved text under this key"
+   }
+  ],
+  "rest": "what the setting does to an animated, rigged or simulated result (follow a bone with relative offset), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveObjectParentBoneFollowRelative in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the animation and physics setting object.parent.bone_follow as one of the words absolute, relative (any letter case), default absolute, remainder in open row D8-BLENDER-SPLITB-1644"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1920",
+  "split_id": "D8-BLENDER-SPLITB-1645",
+  "test": "extra::FamCensusNinetyFiveSculptClothArea",
+  "program": "blender",
+  "op": "the animation and physics setting sculpt.cloth.area as one of the words local, global, dynamic (any letter case), default local",
+  "statement": "Dino 8 keeps the \"Sculpt Brush Cloth Simulation Area\" option (choose local, global or dynamic) as the animation and physics setting sculpt.cloth.area, one of the words local, global, dynamic (any letter case), default local: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusninetyfive_tests.cpp: sculpt.cloth.area offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script; the declared word list compared word for word",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly local, global, dynamic in that order"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to an animated, rigged or simulated result (choose local, global or dynamic), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveSculptClothArea in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting sculpt.cloth.area as one of the words local, global, dynamic (any letter case), default local, remainder in open row D8-BLENDER-SPLITB-1645"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1921",
+  "split_id": "D8-BLENDER-SPLITB-1646",
+  "test": "extra::FamCensusNinetyFiveSculptClothMass",
+  "program": "blender",
+  "op": "the animation and physics setting sculpt.cloth.mass as a decimal number above 0 up to 1000, default 1",
+  "statement": "Dino 8 keeps the \"Sculpt Brush Cloth Mass\" option (mass of simulated cloth) as the animation and physics setting sculpt.cloth.mass, a decimal number above 0 up to 1000, default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusninetyfive_tests.cpp: sculpt.cloth.mass offered the oracle's accepted and refused texts, saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to an animated, rigged or simulated result (mass of simulated cloth), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveSculptClothMass in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting sculpt.cloth.mass as a decimal number above 0 up to 1000, default 1, remainder in open row D8-BLENDER-SPLITB-1646"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1922",
+  "split_id": "D8-BLENDER-SPLITB-1647",
+  "test": "extra::FamCensusNinetyFiveSculptClothDamping",
+  "program": "blender",
+  "op": "the animation and physics setting sculpt.cloth.damping as a decimal number from 0 up to 1, default 0.01",
+  "statement": "Dino 8 keeps the \"Sculpt Brush Cloth Damping\" option (damping of simulated cloth) as the animation and physics setting sculpt.cloth.damping, a decimal number from 0 up to 1, default 0.01: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusninetyfive_tests.cpp: sculpt.cloth.damping offered the oracle's accepted and refused texts, saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to an animated, rigged or simulated result (damping of simulated cloth), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveSculptClothDamping in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting sculpt.cloth.damping as a decimal number from 0 up to 1, default 0.01, remainder in open row D8-BLENDER-SPLITB-1647"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1923",
+  "split_id": "D8-BLENDER-SPLITB-1648",
+  "test": "extra::FamCensusNinetyFiveSculptClothSoftbodyInfluence",
+  "program": "blender",
+  "op": "the animation and physics setting sculpt.cloth.softbody_influence as a decimal number from 0 up to 1, default 0",
+  "statement": "Dino 8 keeps the \"Sculpt Brush Cloth Constraint Softbody\" option (softbody influence of simulated cloth) as the animation and physics setting sculpt.cloth.softbody_influence, a decimal number from 0 up to 1, default 0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusninetyfive_tests.cpp: sculpt.cloth.softbody_influence offered the oracle's accepted and refused texts, saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to an animated, rigged or simulated result (softbody influence of simulated cloth), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveSculptClothSoftbodyInfluence in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting sculpt.cloth.softbody_influence as a decimal number from 0 up to 1, default 0, remainder in open row D8-BLENDER-SPLITB-1648"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1924",
+  "split_id": "D8-BLENDER-SPLITB-1649",
+  "test": "extra::FamCensusNinetyFiveSculptPoseOrigin",
+  "program": "blender",
+  "op": "the animation and physics setting sculpt.pose.origin as one of the words topology, face_sets, active_vertex (any letter case), default topology",
+  "statement": "Dino 8 keeps the \"Sculpt Brush Pose Origin Type\" option (choose where the pose origin is) as the animation and physics setting sculpt.pose.origin, one of the words topology, face_sets, active_vertex (any letter case), default topology: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusninetyfive_tests.cpp: sculpt.pose.origin offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script; the declared word list compared word for word",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly topology, face_sets, active_vertex in that order"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to an animated, rigged or simulated result (choose where the pose origin is), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveSculptPoseOrigin in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting sculpt.pose.origin as one of the words topology, face_sets, active_vertex (any letter case), default topology, remainder in open row D8-BLENDER-SPLITB-1649"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1925",
+  "split_id": "D8-BLENDER-SPLITB-1650",
+  "test": "extra::FamCensusNinetyFiveSculptPoseSmoothIterations",
+  "program": "blender",
+  "op": "the animation and physics setting sculpt.pose.smooth_iterations as a whole number from 0 to 100, default 4",
+  "statement": "Dino 8 keeps the \"Sculpt Brush Pose Smooth Iterations\" option (smoothing of pose weights) as the animation and physics setting sculpt.pose.smooth_iterations, a whole number from 0 to 100, default 4: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusninetyfive_tests.cpp: sculpt.pose.smooth_iterations offered the oracle's accepted and refused texts, saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; whole numbers are compared as exact text and both sides of each bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to an animated, rigged or simulated result (smoothing of pose weights), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveSculptPoseSmoothIterations in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting sculpt.pose.smooth_iterations as a whole number from 0 to 100, default 4, remainder in open row D8-BLENDER-SPLITB-1650"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1926",
+  "split_id": "D8-BLENDER-SPLITB-1651",
+  "test": "extra::FamCensusNinetyFiveSculptPoseSegments",
+  "program": "blender",
+  "op": "the animation and physics setting sculpt.pose.segments as a whole number from 1 to 64, default 2",
+  "statement": "Dino 8 keeps the \"Sculpt Brush Pose Segments\" option (number of chain segments) as the animation and physics setting sculpt.pose.segments, a whole number from 1 to 64, default 2: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusninetyfive_tests.cpp: sculpt.pose.segments offered the oracle's accepted and refused texts, saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; whole numbers are compared as exact text and both sides of each bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to an animated, rigged or simulated result (number of chain segments), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveSculptPoseSegments in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting sculpt.pose.segments as a whole number from 1 to 64, default 2, remainder in open row D8-BLENDER-SPLITB-1651"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1927",
+  "split_id": "D8-BLENDER-SPLITB-1652",
+  "test": "extra::FamCensusNinetyFiveSculptPoseIkMode",
+  "program": "blender",
+  "op": "the animation and physics setting sculpt.pose.ik_mode as one of the words ik, rotate (any letter case), default ik",
+  "statement": "Dino 8 keeps the \"Sculpt Brush Pose IK Mode\" option (choose IK or rotate behaviour) as the animation and physics setting sculpt.pose.ik_mode, one of the words ik, rotate (any letter case), default ik: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusninetyfive_tests.cpp: sculpt.pose.ik_mode offered the oracle's accepted and refused texts (for a word list: foreign words from the other word rows, auto, none and default, are refused), saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script; the declared word list compared word for word",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the declared word list is compared word for word and in order, and words outside it are refused"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds, and the declared word list is exactly ik, rotate in that order"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to an animated, rigged or simulated result (choose IK or rotate behaviour), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveSculptPoseIkMode in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting sculpt.pose.ik_mode as one of the words ik, rotate (any letter case), default ik, remainder in open row D8-BLENDER-SPLITB-1652"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1777",
+  "split_id": "D8-BLENDER-SPLITB-1653",
+  "test": "extra::FamCensusNinetyFiveOverlayGizmoForceField",
+  "program": "blender",
+  "op": "the animation and physics setting overlay.gizmo.force_field as a switch (true, false, 1, 0, on or off in any letter case), default true",
+  "statement": "Dino 8 keeps the \"Gizmo Empty Force Field\" option (force field gizmo) as the animation and physics setting overlay.gizmo.force_field, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusninetyfive_tests.cpp: overlay.gizmo.force_field offered the oracle's accepted and refused texts, saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to an animated, rigged or simulated result (force field gizmo), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveOverlayGizmoForceField in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting overlay.gizmo.force_field as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-BLENDER-SPLITB-1653"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1719",
+  "split_id": "D8-BLENDER-SPLITB-1654",
+  "test": "extra::FamCensusNinetyFiveOverlayRelationshipLines",
+  "program": "blender",
+  "op": "the animation and physics setting overlay.relationship_lines as a switch (true, false, 1, 0, on or off in any letter case), default true",
+  "statement": "Dino 8 keeps the \"Overlay Relationship Lines\" option (show parent and constraint lines) as the animation and physics setting overlay.relationship_lines, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusninetyfive_tests.cpp: overlay.relationship_lines offered the oracle's accepted and refused texts, saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to an animated, rigged or simulated result (show parent and constraint lines), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveOverlayRelationshipLines in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting overlay.relationship_lines as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-BLENDER-SPLITB-1654"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1721",
+  "split_id": "D8-BLENDER-SPLITB-1655",
+  "test": "extra::FamCensusNinetyFiveOverlayBones",
+  "program": "blender",
+  "op": "the animation and physics setting overlay.bones as a switch (true, false, 1, 0, on or off in any letter case), default true",
+  "statement": "Dino 8 keeps the \"Overlay Bones\" option (show armature bones) as the animation and physics setting overlay.bones, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusninetyfive_tests.cpp: overlay.bones offered the oracle's accepted and refused texts, saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to an animated, rigged or simulated result (show armature bones), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveOverlayBones in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting overlay.bones as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-BLENDER-SPLITB-1655"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1753",
+  "split_id": "D8-BLENDER-SPLITB-1656",
+  "test": "extra::FamCensusNinetyFiveOverlaySculptCurveCages",
+  "program": "blender",
+  "op": "the animation and physics setting overlay.sculpt_curve_cages as a switch (true, false, 1, 0, on or off in any letter case), default false",
+  "statement": "Dino 8 keeps the \"Overlay Sculpt Curve Cages\" option (show hair curve cages) as the animation and physics setting overlay.sculpt_curve_cages, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusninetyfive_tests.cpp: overlay.sculpt_curve_cages offered the oracle's accepted and refused texts, saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to an animated, rigged or simulated result (show hair curve cages), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveOverlaySculptCurveCages in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting overlay.sculpt_curve_cages as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-BLENDER-SPLITB-1656"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1848",
+  "split_id": "D8-BLENDER-SPLITB-1657",
+  "test": "extra::FamCensusNinetyFiveTransformAutoConstraint",
+  "program": "blender",
+  "op": "the animation and physics setting transform.auto_constraint as a switch (true, false, 1, 0, on or off in any letter case), default false",
+  "statement": "Dino 8 keeps the \"Auto Constraint\" option (constraint by middle-mouse drag) as the animation and physics setting transform.auto_constraint, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusninetyfive_tests.cpp: transform.auto_constraint offered the oracle's accepted and refused texts, saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to an animated, rigged or simulated result (constraint by middle-mouse drag), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveTransformAutoConstraint in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting transform.auto_constraint as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-BLENDER-SPLITB-1657"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1118",
+  "split_id": "D8-BLENDER-SPLITB-1658",
+  "test": "extra::FamCensusNinetyFivePrefsEditDuplicateParticle",
+  "program": "blender",
+  "op": "the animation and physics setting prefs.edit.duplicate_particle as a switch (true, false, 1, 0, on or off in any letter case), default false",
+  "statement": "Dino 8 keeps the \"Pref Edit Duplicate Data Particle\" option (duplicate particle settings on copy) as the animation and physics setting prefs.edit.duplicate_particle, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusninetyfive_tests.cpp: prefs.edit.duplicate_particle offered the oracle's accepted and refused texts, saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to an animated, rigged or simulated result (duplicate particle settings on copy), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFivePrefsEditDuplicateParticle in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting prefs.edit.duplicate_particle as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-BLENDER-SPLITB-1658"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2223",
+  "split_id": "D8-BLENDER-SPLITB-1659",
+  "test": "extra::FamCensusNinetyFiveGreaseTimeOffset",
+  "program": "blender",
+  "op": "the animation and physics setting grease.time_offset as a whole number from -1000 to 1000, default 0",
+  "statement": "Dino 8 keeps the \"Grease Pencil Time Offset\" option (offset animation of strokes) as the animation and physics setting grease.time_offset, a whole number from -1000 to 1000, default 0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusninetyfive_tests.cpp: grease.time_offset offered the oracle's accepted and refused texts, saved and reloaded, loaded from 23 settings texts (including two lines for the key with distinct values, the later one wanted, and a refused later line), and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; whole numbers are compared as exact text and both sides of each bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does to an animated, rigged or simulated result (offset animation of strokes), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveGreaseTimeOffset in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting grease.time_offset as a whole number from -1000 to 1000, default 0, remainder in open row D8-BLENDER-SPLITB-1659"
+ }
+]
