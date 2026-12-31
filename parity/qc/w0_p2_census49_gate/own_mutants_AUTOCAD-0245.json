@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 65,
+"line": 64,
 "original": "MkChoice(\"autocad.cmljust\", {\"top\", \"middle\", \"bottom\"}, \"top\"),",
 "mutated": "MkChoice(\"autocad.cmljust\", {\"top\", \"middle\", \"bottom\"}, \"middle\"),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 65,
+"line": 64,
 "original": "MkChoice(\"autocad.cmljust\", {\"top\", \"middle\", \"bottom\"}, \"top\"),",
 "mutated": "MkChoice(\"autocad.cmljustx\", {\"top\", \"middle\", \"bottom\"}, \"top\"),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 65,
+"line": 64,
 "original": "MkChoice(\"autocad.cmljust\", {\"top\", \"middle\", \"bottom\"}, \"top\"),",
 "mutated": "MkChoice(\"autocad.cmljust\", {\"topz\", \"middle\", \"bottom\"}, \"top\"),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 65,
+"line": 64,
 "original": "MkChoice(\"autocad.cmljust\", {\"top\", \"middle\", \"bottom\"}, \"top\"),",
 "mutated": "MkChoice(\"autocad.cmljust\", {\"top\", \"middle\"}, \"top\"),",
 "status": "killed",

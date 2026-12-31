@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 42,
+"line": 41,
 "original": "MkColour(\"autocad.bactioncolor\", \"#FF0000\"),",
 "mutated": "MkColour(\"autocad.bactioncolor\", \"#0F0000\"),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 42,
+"line": 41,
 "original": "MkColour(\"autocad.bactioncolor\", \"#FF0000\"),",
 "mutated": "MkColour(\"autocad.bactioncolorx\", \"#FF0000\"),",
 "status": "killed",

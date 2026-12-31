@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 39,
+"line": 38,
 "original": "MkSwitch(\"autocad.fullplotpath\", true),",
 "mutated": "MkSwitch(\"autocad.fullplotpath\", false),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 39,
+"line": 38,
 "original": "MkSwitch(\"autocad.fullplotpath\", true),",
 "mutated": "MkSwitch(\"autocad.fullplotpathx\", true),",
 "status": "killed",

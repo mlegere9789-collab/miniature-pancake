@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 56,
+"line": 55,
 "original": "MkReal(\"autocad.bptextheight\", 0.1, 0, 10000, true),",
 "mutated": "MkReal(\"autocad.bptextheight\", 0.6, 0, 10000, true),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 56,
+"line": 55,
 "original": "MkReal(\"autocad.bptextheight\", 0.1, 0, 10000, true),",
 "mutated": "MkReal(\"autocad.bptextheightx\", 0.1, 0, 10000, true),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 56,
+"line": 55,
 "original": "MkReal(\"autocad.bptextheight\", 0.1, 0, 10000, true),",
 "mutated": "MkReal(\"autocad.bptextheight\", 0.1, 0.001, 10000, true),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 56,
+"line": 55,
 "original": "MkReal(\"autocad.bptextheight\", 0.1, 0, 10000, true),",
 "mutated": "MkReal(\"autocad.bptextheight\", 0.1, -0.001, 10000, true),",
 "status": "killed",
@@ -33,7 +33,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 56,
+"line": 55,
 "original": "MkReal(\"autocad.bptextheight\", 0.1, 0, 10000, true),",
 "mutated": "MkReal(\"autocad.bptextheight\", 0.1, 0, 10010.0, true),",
 "status": "killed",
@@ -41,7 +41,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 56,
+"line": 55,
 "original": "MkReal(\"autocad.bptextheight\", 0.1, 0, 10000, true),",
 "mutated": "MkReal(\"autocad.bptextheight\", 0.1, 0, 9990.0, true),",
 "status": "killed",
@@ -49,7 +49,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 56,
+"line": 55,
 "original": "MkReal(\"autocad.bptextheight\", 0.1, 0, 10000, true),",
 "mutated": "MkReal(\"autocad.bptextheight\", 0.1, 0, 10000, false),",
 "status": "killed",

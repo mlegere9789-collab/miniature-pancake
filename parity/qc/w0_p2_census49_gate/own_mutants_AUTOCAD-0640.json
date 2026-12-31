@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 68,
+"line": 67,
 "original": "MkChoice(\"autocad.xreftype\", {\"attach\", \"overlay\"}, \"attach\"),",
 "mutated": "MkChoice(\"autocad.xreftype\", {\"attach\", \"overlay\"}, \"overlay\"),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 68,
+"line": 67,
 "original": "MkChoice(\"autocad.xreftype\", {\"attach\", \"overlay\"}, \"attach\"),",
 "mutated": "MkChoice(\"autocad.xreftypex\", {\"attach\", \"overlay\"}, \"attach\"),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 68,
+"line": 67,
 "original": "MkChoice(\"autocad.xreftype\", {\"attach\", \"overlay\"}, \"attach\"),",
 "mutated": "MkChoice(\"autocad.xreftype\", {\"attachz\", \"overlay\"}, \"attach\"),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 68,
+"line": 67,
 "original": "MkChoice(\"autocad.xreftype\", {\"attach\", \"overlay\"}, \"attach\"),",
 "mutated": "MkChoice(\"autocad.xreftype\", {\"attach\"}, \"attach\"),",
 "status": "killed",

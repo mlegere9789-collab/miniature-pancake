@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 50,
+"line": 49,
 "original": "MkColour(\"autocad.obscuredcolor\", \"#808080\"),",
 "mutated": "MkColour(\"autocad.obscuredcolor\", \"#008080\"),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 50,
+"line": 49,
 "original": "MkColour(\"autocad.obscuredcolor\", \"#808080\"),",
 "mutated": "MkColour(\"autocad.obscuredcolorx\", \"#808080\"),",
 "status": "killed",

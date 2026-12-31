@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 78,
+"line": 77,
 "original": "MkChoice(\"revit.import_colors\", {\"preserve\", \"invert\", \"black_and_white\"}, \"preserve\"),",
 "mutated": "MkChoice(\"revit.import_colors\", {\"preserve\", \"invert\", \"black_and_white\"}, \"invert\"),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 78,
+"line": 77,
 "original": "MkChoice(\"revit.import_colors\", {\"preserve\", \"invert\", \"black_and_white\"}, \"preserve\"),",
 "mutated": "MkChoice(\"revit.import_colorsx\", {\"preserve\", \"invert\", \"black_and_white\"}, \"preserve\"),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 78,
+"line": 77,
 "original": "MkChoice(\"revit.import_colors\", {\"preserve\", \"invert\", \"black_and_white\"}, \"preserve\"),",
 "mutated": "MkChoice(\"revit.import_colors\", {\"preservez\", \"invert\", \"black_and_white\"}, \"preserve\"),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 78,
+"line": 77,
 "original": "MkChoice(\"revit.import_colors\", {\"preserve\", \"invert\", \"black_and_white\"}, \"preserve\"),",
 "mutated": "MkChoice(\"revit.import_colors\", {\"preserve\", \"invert\"}, \"preserve\"),",
 "status": "killed",

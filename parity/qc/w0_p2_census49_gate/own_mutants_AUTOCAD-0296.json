@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 57,
+"line": 56,
 "original": "MkReal(\"autocad.dimfxl\", 1, 0, 1000000, false),",
 "mutated": "MkReal(\"autocad.dimfxl\", 1.5, 0, 1000000, false),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 57,
+"line": 56,
 "original": "MkReal(\"autocad.dimfxl\", 1, 0, 1000000, false),",
 "mutated": "MkReal(\"autocad.dimfxlx\", 1, 0, 1000000, false),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 57,
+"line": 56,
 "original": "MkReal(\"autocad.dimfxl\", 1, 0, 1000000, false),",
 "mutated": "MkReal(\"autocad.dimfxl\", 1, 0.001, 1000000, false),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 57,
+"line": 56,
 "original": "MkReal(\"autocad.dimfxl\", 1, 0, 1000000, false),",
 "mutated": "MkReal(\"autocad.dimfxl\", 1, -0.001, 1000000, false),",
 "status": "killed",
@@ -33,7 +33,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 57,
+"line": 56,
 "original": "MkReal(\"autocad.dimfxl\", 1, 0, 1000000, false),",
 "mutated": "MkReal(\"autocad.dimfxl\", 1, 0, 1001000.0, false),",
 "status": "killed",
@@ -41,7 +41,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 57,
+"line": 56,
 "original": "MkReal(\"autocad.dimfxl\", 1, 0, 1000000, false),",
 "mutated": "MkReal(\"autocad.dimfxl\", 1, 0, 999000.0, false),",
 "status": "killed",
@@ -49,7 +49,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 57,
+"line": 56,
 "original": "MkReal(\"autocad.dimfxl\", 1, 0, 1000000, false),",
 "mutated": "MkReal(\"autocad.dimfxl\", 1, 0, 1000000, true),",
 "status": "killed",

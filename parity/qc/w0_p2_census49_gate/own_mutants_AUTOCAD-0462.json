@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 41,
+"line": 40,
 "original": "MkSwitch(\"autocad.objectisolationmode\", false),",
 "mutated": "MkSwitch(\"autocad.objectisolationmode\", true),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 41,
+"line": 40,
 "original": "MkSwitch(\"autocad.objectisolationmode\", false),",
 "mutated": "MkSwitch(\"autocad.objectisolationmodex\", false),",
 "status": "killed",

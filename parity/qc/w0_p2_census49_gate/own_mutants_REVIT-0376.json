@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 80,
+"line": 79,
 "original": "MkChoice(\"revit.dimension_wall_reference\", {\"wall_centerlines\", \"wall_faces\", \"core_center\"}, \"wall_centerlines\"),",
 "mutated": "MkChoice(\"revit.dimension_wall_reference\", {\"wall_centerlines\", \"wall_faces\", \"core_center\"}, \"wall_faces\"),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 80,
+"line": 79,
 "original": "MkChoice(\"revit.dimension_wall_reference\", {\"wall_centerlines\", \"wall_faces\", \"core_center\"}, \"wall_centerlines\"),",
 "mutated": "MkChoice(\"revit.dimension_wall_referencex\", {\"wall_centerlines\", \"wall_faces\", \"core_center\"}, \"wall_centerlines\"),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 80,
+"line": 79,
 "original": "MkChoice(\"revit.dimension_wall_reference\", {\"wall_centerlines\", \"wall_faces\", \"core_center\"}, \"wall_centerlines\"),",
 "mutated": "MkChoice(\"revit.dimension_wall_reference\", {\"wall_centerlinesz\", \"wall_faces\", \"core_center\"}, \"wall_centerlines\"),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 80,
+"line": 79,
 "original": "MkChoice(\"revit.dimension_wall_reference\", {\"wall_centerlines\", \"wall_faces\", \"core_center\"}, \"wall_centerlines\"),",
 "mutated": "MkChoice(\"revit.dimension_wall_reference\", {\"wall_centerlines\", \"wall_faces\"}, \"wall_centerlines\"),",
 "status": "killed",

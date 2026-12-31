@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 70,
+"line": 69,
 "original": "MkText(\"autocad.centerlayer\", \"Centre\", 64, false),",
 "mutated": "MkText(\"autocad.centerlayer\", \"CentreX\", 64, false),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 70,
+"line": 69,
 "original": "MkText(\"autocad.centerlayer\", \"Centre\", 64, false),",
 "mutated": "MkText(\"autocad.centerlayerx\", \"Centre\", 64, false),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 70,
+"line": 69,
 "original": "MkText(\"autocad.centerlayer\", \"Centre\", 64, false),",
 "mutated": "MkText(\"autocad.centerlayer\", \"Centre\", 65, false),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 70,
+"line": 69,
 "original": "MkText(\"autocad.centerlayer\", \"Centre\", 64, false),",
 "mutated": "MkText(\"autocad.centerlayer\", \"Centre\", 63, false),",
 "status": "killed",
@@ -33,7 +33,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 70,
+"line": 69,
 "original": "MkText(\"autocad.centerlayer\", \"Centre\", 64, false),",
 "mutated": "MkText(\"autocad.centerlayer\", \"Centre\", 64, true),",
 "status": "killed",

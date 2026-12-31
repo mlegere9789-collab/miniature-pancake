@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 77,
+"line": 76,
 "original": "MkChoice(\"revit.link_display\", {\"linked_view\", \"by_host_view\", \"custom\"}, \"by_host_view\"),",
 "mutated": "MkChoice(\"revit.link_display\", {\"linked_view\", \"by_host_view\", \"custom\"}, \"linked_view\"),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 77,
+"line": 76,
 "original": "MkChoice(\"revit.link_display\", {\"linked_view\", \"by_host_view\", \"custom\"}, \"by_host_view\"),",
 "mutated": "MkChoice(\"revit.link_displayx\", {\"linked_view\", \"by_host_view\", \"custom\"}, \"by_host_view\"),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 77,
+"line": 76,
 "original": "MkChoice(\"revit.link_display\", {\"linked_view\", \"by_host_view\", \"custom\"}, \"by_host_view\"),",
 "mutated": "MkChoice(\"revit.link_display\", {\"linked_viewz\", \"by_host_view\", \"custom\"}, \"by_host_view\"),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 77,
+"line": 76,
 "original": "MkChoice(\"revit.link_display\", {\"linked_view\", \"by_host_view\", \"custom\"}, \"by_host_view\"),",
 "mutated": "MkChoice(\"revit.link_display\", {\"linked_view\", \"by_host_view\"}, \"by_host_view\"),",
 "status": "killed",

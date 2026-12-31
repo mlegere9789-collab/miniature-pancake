@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 46,
+"line": 45,
 "original": "MkColour(\"autocad.dimclrd\", \"#FFFFFF\"),",
 "mutated": "MkColour(\"autocad.dimclrd\", \"#0FFFFF\"),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 46,
+"line": 45,
 "original": "MkColour(\"autocad.dimclrd\", \"#FFFFFF\"),",
 "mutated": "MkColour(\"autocad.dimclrdx\", \"#FFFFFF\"),",
 "status": "killed",

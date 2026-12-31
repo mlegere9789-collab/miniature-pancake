@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 63,
+"line": 62,
 "original": "MkWhole(\"autocad.undomarks\", 20, 0, 100),",
 "mutated": "MkWhole(\"autocad.undomarks\", 21, 0, 100),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 63,
+"line": 62,
 "original": "MkWhole(\"autocad.undomarks\", 20, 0, 100),",
 "mutated": "MkWhole(\"autocad.undomarksx\", 20, 0, 100),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 63,
+"line": 62,
 "original": "MkWhole(\"autocad.undomarks\", 20, 0, 100),",
 "mutated": "MkWhole(\"autocad.undomarks\", 20, 1, 100),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 63,
+"line": 62,
 "original": "MkWhole(\"autocad.undomarks\", 20, 0, 100),",
 "mutated": "MkWhole(\"autocad.undomarks\", 20, -1, 100),",
 "status": "killed",
@@ -33,7 +33,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 63,
+"line": 62,
 "original": "MkWhole(\"autocad.undomarks\", 20, 0, 100),",
 "mutated": "MkWhole(\"autocad.undomarks\", 20, 0, 101),",
 "status": "killed",
@@ -41,7 +41,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 63,
+"line": 62,
 "original": "MkWhole(\"autocad.undomarks\", 20, 0, 100),",
 "mutated": "MkWhole(\"autocad.undomarks\", 20, 0, 99),",
 "status": "killed",

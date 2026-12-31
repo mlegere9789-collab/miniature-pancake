@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 76,
+"line": 75,
 "original": "MkChoice(\"revit.link_reference_type\", {\"overlay\", \"attachment\"}, \"overlay\"),",
 "mutated": "MkChoice(\"revit.link_reference_type\", {\"overlay\", \"attachment\"}, \"attachment\"),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 76,
+"line": 75,
 "original": "MkChoice(\"revit.link_reference_type\", {\"overlay\", \"attachment\"}, \"overlay\"),",
 "mutated": "MkChoice(\"revit.link_reference_typex\", {\"overlay\", \"attachment\"}, \"overlay\"),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 76,
+"line": 75,
 "original": "MkChoice(\"revit.link_reference_type\", {\"overlay\", \"attachment\"}, \"overlay\"),",
 "mutated": "MkChoice(\"revit.link_reference_type\", {\"overlayz\", \"attachment\"}, \"overlay\"),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 76,
+"line": 75,
 "original": "MkChoice(\"revit.link_reference_type\", {\"overlay\", \"attachment\"}, \"overlay\"),",
 "mutated": "MkChoice(\"revit.link_reference_type\", {\"overlay\"}, \"overlay\"),",
 "status": "killed",

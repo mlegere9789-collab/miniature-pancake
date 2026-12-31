@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 43,
+"line": 42,
 "original": "MkColour(\"autocad.bgripobjcolor\", \"#00FFFF\"),",
 "mutated": "MkColour(\"autocad.bgripobjcolor\", \"#10FFFF\"),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 43,
+"line": 42,
 "original": "MkColour(\"autocad.bgripobjcolor\", \"#00FFFF\"),",
 "mutated": "MkColour(\"autocad.bgripobjcolorx\", \"#00FFFF\"),",
 "status": "killed",

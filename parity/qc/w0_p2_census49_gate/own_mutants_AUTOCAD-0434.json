@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 59,
+"line": 58,
 "original": "MkReal(\"autocad.longitude\", 0, -180, 180, false),",
 "mutated": "MkReal(\"autocad.longitude\", 0.5, -180, 180, false),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 59,
+"line": 58,
 "original": "MkReal(\"autocad.longitude\", 0, -180, 180, false),",
 "mutated": "MkReal(\"autocad.longitudex\", 0, -180, 180, false),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 59,
+"line": 58,
 "original": "MkReal(\"autocad.longitude\", 0, -180, 180, false),",
 "mutated": "MkReal(\"autocad.longitude\", 0, -179.5, 180, false),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 59,
+"line": 58,
 "original": "MkReal(\"autocad.longitude\", 0, -180, 180, false),",
 "mutated": "MkReal(\"autocad.longitude\", 0, -180.5, 180, false),",
 "status": "killed",
@@ -33,7 +33,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 59,
+"line": 58,
 "original": "MkReal(\"autocad.longitude\", 0, -180, 180, false),",
 "mutated": "MkReal(\"autocad.longitude\", 0, -180, 180.18, false),",
 "status": "killed",
@@ -41,7 +41,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 59,
+"line": 58,
 "original": "MkReal(\"autocad.longitude\", 0, -180, 180, false),",
 "mutated": "MkReal(\"autocad.longitude\", 0, -180, 179.82, false),",
 "status": "killed",
@@ -49,7 +49,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 59,
+"line": 58,
 "original": "MkReal(\"autocad.longitude\", 0, -180, 180, false),",
 "mutated": "MkReal(\"autocad.longitude\", 0, -180, 180, true),",
 "status": "killed",

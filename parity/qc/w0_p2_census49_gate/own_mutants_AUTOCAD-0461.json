@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 58,
+"line": 57,
 "original": "MkReal(\"autocad.northdirection\", 0, 0, 360, false),",
 "mutated": "MkReal(\"autocad.northdirection\", 0.5, 0, 360, false),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 58,
+"line": 57,
 "original": "MkReal(\"autocad.northdirection\", 0, 0, 360, false),",
 "mutated": "MkReal(\"autocad.northdirectionx\", 0, 0, 360, false),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 58,
+"line": 57,
 "original": "MkReal(\"autocad.northdirection\", 0, 0, 360, false),",
 "mutated": "MkReal(\"autocad.northdirection\", 0, 0.001, 360, false),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 58,
+"line": 57,
 "original": "MkReal(\"autocad.northdirection\", 0, 0, 360, false),",
 "mutated": "MkReal(\"autocad.northdirection\", 0, -0.001, 360, false),",
 "status": "killed",
@@ -33,7 +33,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 58,
+"line": 57,
 "original": "MkReal(\"autocad.northdirection\", 0, 0, 360, false),",
 "mutated": "MkReal(\"autocad.northdirection\", 0, 0, 360.36, false),",
 "status": "killed",
@@ -41,7 +41,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 58,
+"line": 57,
 "original": "MkReal(\"autocad.northdirection\", 0, 0, 360, false),",
 "mutated": "MkReal(\"autocad.northdirection\", 0, 0, 359.64, false),",
 "status": "killed",
@@ -49,7 +49,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 58,
+"line": 57,
 "original": "MkReal(\"autocad.northdirection\", 0, 0, 360, false),",
 "mutated": "MkReal(\"autocad.northdirection\", 0, 0, 360, true),",
 "status": "killed",

@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 69,
+"line": 68,
 "original": "MkChoice(\"autocad.snapstyl\", {\"standard\", \"isometric\"}, \"standard\"),",
 "mutated": "MkChoice(\"autocad.snapstyl\", {\"standard\", \"isometric\"}, \"isometric\"),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 69,
+"line": 68,
 "original": "MkChoice(\"autocad.snapstyl\", {\"standard\", \"isometric\"}, \"standard\"),",
 "mutated": "MkChoice(\"autocad.snapstylx\", {\"standard\", \"isometric\"}, \"standard\"),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 69,
+"line": 68,
 "original": "MkChoice(\"autocad.snapstyl\", {\"standard\", \"isometric\"}, \"standard\"),",
 "mutated": "MkChoice(\"autocad.snapstyl\", {\"standardz\", \"isometric\"}, \"standard\"),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 69,
+"line": 68,
 "original": "MkChoice(\"autocad.snapstyl\", {\"standard\", \"isometric\"}, \"standard\"),",
 "mutated": "MkChoice(\"autocad.snapstyl\", {\"standard\"}, \"standard\"),",
 "status": "killed",

@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 61,
+"line": 60,
 "original": "MkWhole(\"autocad.facetersmoothlev\", 0, 0, 4),",
 "mutated": "MkWhole(\"autocad.facetersmoothlev\", 1, 0, 4),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 61,
+"line": 60,
 "original": "MkWhole(\"autocad.facetersmoothlev\", 0, 0, 4),",
 "mutated": "MkWhole(\"autocad.facetersmoothlevx\", 0, 0, 4),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 61,
+"line": 60,
 "original": "MkWhole(\"autocad.facetersmoothlev\", 0, 0, 4),",
 "mutated": "MkWhole(\"autocad.facetersmoothlev\", 0, 1, 4),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 61,
+"line": 60,
 "original": "MkWhole(\"autocad.facetersmoothlev\", 0, 0, 4),",
 "mutated": "MkWhole(\"autocad.facetersmoothlev\", 0, -1, 4),",
 "status": "killed",
@@ -33,7 +33,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 61,
+"line": 60,
 "original": "MkWhole(\"autocad.facetersmoothlev\", 0, 0, 4),",
 "mutated": "MkWhole(\"autocad.facetersmoothlev\", 0, 0, 5),",
 "status": "killed",
@@ -41,7 +41,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 61,
+"line": 60,
 "original": "MkWhole(\"autocad.facetersmoothlev\", 0, 0, 4),",
 "mutated": "MkWhole(\"autocad.facetersmoothlev\", 0, 0, 3),",
 "status": "killed",

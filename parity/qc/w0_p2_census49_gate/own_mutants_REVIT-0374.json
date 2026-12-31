@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 79,
+"line": 78,
 "original": "MkChoice(\"revit.dimension_pick\", {\"individual_references\", \"entire_walls\"}, \"individual_references\"),",
 "mutated": "MkChoice(\"revit.dimension_pick\", {\"individual_references\", \"entire_walls\"}, \"entire_walls\"),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 79,
+"line": 78,
 "original": "MkChoice(\"revit.dimension_pick\", {\"individual_references\", \"entire_walls\"}, \"individual_references\"),",
 "mutated": "MkChoice(\"revit.dimension_pickx\", {\"individual_references\", \"entire_walls\"}, \"individual_references\"),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 79,
+"line": 78,
 "original": "MkChoice(\"revit.dimension_pick\", {\"individual_references\", \"entire_walls\"}, \"individual_references\"),",
 "mutated": "MkChoice(\"revit.dimension_pick\", {\"individual_referencesz\", \"entire_walls\"}, \"individual_references\"),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 79,
+"line": 78,
 "original": "MkChoice(\"revit.dimension_pick\", {\"individual_references\", \"entire_walls\"}, \"individual_references\"),",
 "mutated": "MkChoice(\"revit.dimension_pick\", {\"individual_references\"}, \"individual_references\"),",
 "status": "killed",

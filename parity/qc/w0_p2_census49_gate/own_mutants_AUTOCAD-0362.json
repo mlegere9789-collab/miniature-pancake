@@ -1,7 +1,7 @@
 [
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 54,
+"line": 53,
 "original": "MkReal(\"autocad.frontz\", 0, -1000000, 1000000, false),",
 "mutated": "MkReal(\"autocad.frontz\", 0.5, -1000000, 1000000, false),",
 "status": "killed",
@@ -9,7 +9,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 54,
+"line": 53,
 "original": "MkReal(\"autocad.frontz\", 0, -1000000, 1000000, false),",
 "mutated": "MkReal(\"autocad.frontzx\", 0, -1000000, 1000000, false),",
 "status": "killed",
@@ -17,7 +17,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 54,
+"line": 53,
 "original": "MkReal(\"autocad.frontz\", 0, -1000000, 1000000, false),",
 "mutated": "MkReal(\"autocad.frontz\", 0, -999999.5, 1000000, false),",
 "status": "killed",
@@ -25,7 +25,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 54,
+"line": 53,
 "original": "MkReal(\"autocad.frontz\", 0, -1000000, 1000000, false),",
 "mutated": "MkReal(\"autocad.frontz\", 0, -1000000.5, 1000000, false),",
 "status": "killed",
@@ -33,7 +33,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 54,
+"line": 53,
 "original": "MkReal(\"autocad.frontz\", 0, -1000000, 1000000, false),",
 "mutated": "MkReal(\"autocad.frontz\", 0, -1000000, 1001000.0, false),",
 "status": "killed",
@@ -41,7 +41,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 54,
+"line": 53,
 "original": "MkReal(\"autocad.frontz\", 0, -1000000, 1000000, false),",
 "mutated": "MkReal(\"autocad.frontz\", 0, -1000000, 999000.0, false),",
 "status": "killed",
@@ -49,7 +49,7 @@
 },
 {
 "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-"line": 54,
+"line": 53,
 "original": "MkReal(\"autocad.frontz\", 0, -1000000, 1000000, false),",
 "mutated": "MkReal(\"autocad.frontz\", 0, -1000000, 1000000, true),",
 "status": "killed",
