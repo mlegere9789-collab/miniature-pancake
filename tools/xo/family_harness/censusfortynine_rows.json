@@ -6,7 +6,7 @@
   "program": "autocad",
   "op": "the model setting autocad.bdependencyhighlight as a switch (true, false, 1, 0, on or off in any letter case), default true",
   "statement": "Dino 8 keeps the BDEPENDENCYHIGHLIGHT system variable (highlights dependent objects when parameters are selected) as the model setting autocad.bdependencyhighlight, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: autocad.bdependencyhighlight offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: autocad.bdependencyhighlight offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -47,7 +47,7 @@
   "program": "autocad",
   "op": "the model setting autocad.btmarkdisplay as a switch (true, false, 1, 0, on or off in any letter case), default true",
   "statement": "Dino 8 keeps the BTMARKDISPLAY system variable (shows value-set markers in the Block Editor) as the model setting autocad.btmarkdisplay, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: autocad.btmarkdisplay offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: autocad.btmarkdisplay offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -88,7 +88,7 @@
   "program": "autocad",
   "op": "the model setting autocad.cleanscreenstate as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the CLEANSCREENSTATE system variable (whether clean screen is on) as the model setting autocad.cleanscreenstate, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: autocad.cleanscreenstate offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: autocad.cleanscreenstate offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -129,7 +129,7 @@
   "program": "autocad",
   "op": "the model setting autocad.clistate as a switch (true, false, 1, 0, on or off in any letter case), default true",
   "statement": "Dino 8 keeps the CLISTATE system variable (whether the command line is open) as the model setting autocad.clistate, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: autocad.clistate offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: autocad.clistate offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -170,7 +170,7 @@
   "program": "autocad",
   "op": "the model setting autocad.cursorbadge as a switch (true, false, 1, 0, on or off in any letter case), default true",
   "statement": "Dino 8 keeps the CURSORBADGE system variable (shows cursor badges for command state) as the model setting autocad.cursorbadge, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: autocad.cursorbadge offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: autocad.cursorbadge offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -211,7 +211,7 @@
   "program": "autocad",
   "op": "the model setting autocad.dimconstrainticon as a switch (true, false, 1, 0, on or off in any letter case), default true",
   "statement": "Dino 8 keeps the DIMCONSTRAINTICON system variable (display of lock icons for dimensional constraints) as the model setting autocad.dimconstrainticon, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: autocad.dimconstrainticon offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: autocad.dimconstrainticon offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -252,7 +252,7 @@
   "program": "autocad",
   "op": "the model setting autocad.dynconstraintmode as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the DYNCONSTRAINTMODE system variable (shows constraint names for dynamic dimensional constraints) as the model setting autocad.dynconstraintmode, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: autocad.dynconstraintmode offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: autocad.dynconstraintmode offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -293,7 +293,7 @@
   "program": "autocad",
   "op": "the model setting autocad.dyninfotips as a switch (true, false, 1, 0, on or off in any letter case), default true",
   "statement": "Dino 8 keeps the DYNINFOTIPS system variable (shows Shift hints in grip tooltips) as the model setting autocad.dyninfotips, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: autocad.dyninfotips offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: autocad.dyninfotips offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -328,54 +328,13 @@
   "notes": "P2 census49 2026-12-30: test extra::FamCensusFortyNineAutocadDyninfotips in dino8-kernel/tests/extra/fam_censusfortynine_tests.cpp, tables from tools/xo/family_harness/gen_censusfortynine.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting autocad.dyninfotips as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-AUTOCAD-SPLITB-9308"
  },
  {
-  "id": "D8-AUTOCAD-CENSUS-0342",
-  "split_id": "D8-AUTOCAD-SPLITB-9309",
-  "test": "extra::FamCensusFortyNineAutocadErhighlight",
-  "program": "autocad",
-  "op": "the model setting autocad.erhighlight as a switch (true, false, 1, 0, on or off in any letter case), default true",
-  "statement": "Dino 8 keeps the ERHIGHLIGHT system variable (highlights reference in the External References palette on selection) as the model setting autocad.erhighlight, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: autocad.erhighlight offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
-  "tolerance": {
-   "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
-   },
-   {
-    "id": "c2",
-    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
-   },
-   {
-    "id": "c3",
-    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
-   },
-   {
-    "id": "c4",
-    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
-   },
-   {
-    "id": "c5",
-    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
-   },
-   {
-    "id": "c6",
-    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
-   }
-  ],
-  "rest": "what the setting does in the application (highlights reference in the External References palette on selection), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census49 2026-12-30: test extra::FamCensusFortyNineAutocadErhighlight in dino8-kernel/tests/extra/fam_censusfortynine_tests.cpp, tables from tools/xo/family_harness/gen_censusfortynine.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting autocad.erhighlight as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-AUTOCAD-SPLITB-9309"
- },
- {
   "id": "D8-AUTOCAD-CENSUS-0344",
   "split_id": "D8-AUTOCAD-SPLITB-9310",
   "test": "extra::FamCensusFortyNineAutocadExplmode",
   "program": "autocad",
   "op": "the model setting autocad.explmode as a switch (true, false, 1, 0, on or off in any letter case), default true",
   "statement": "Dino 8 keeps the EXPLMODE system variable (whether EXPLODE scales non-uniform blocks) as the model setting autocad.explmode, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: autocad.explmode offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: autocad.explmode offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -416,7 +375,7 @@
   "program": "autocad",
   "op": "the model setting autocad.fullplotpath as a switch (true, false, 1, 0, on or off in any letter case), default true",
   "statement": "Dino 8 keeps the FULLPLOTPATH system variable (whether full path is sent to plot spooler) as the model setting autocad.fullplotpath, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: autocad.fullplotpath offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: autocad.fullplotpath offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -457,7 +416,7 @@
   "program": "autocad",
   "op": "the model setting autocad.hpquickpreview as a switch (true, false, 1, 0, on or off in any letter case), default true",
   "statement": "Dino 8 keeps the HPQUICKPREVIEW system variable (preview while picking internal points) as the model setting autocad.hpquickpreview, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: autocad.hpquickpreview offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: autocad.hpquickpreview offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -498,7 +457,7 @@
   "program": "autocad",
   "op": "the model setting autocad.objectisolationmode as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the OBJECTISOLATIONMODE system variable (whether isolated objects persist between sessions) as the model setting autocad.objectisolationmode, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: autocad.objectisolationmode offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: autocad.objectisolationmode offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -539,7 +498,7 @@
   "program": "autocad",
   "op": "the model setting autocad.bactioncolor as a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #FF0000",
   "statement": "Dino 8 keeps the BACTIONCOLOR system variable (colour of actions in the Block Editor) as the model setting autocad.bactioncolor, a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #FF0000: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: autocad.bactioncolor offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: autocad.bactioncolor offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -580,7 +539,7 @@
   "program": "autocad",
   "op": "the model setting autocad.bgripobjcolor as a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #00FFFF",
   "statement": "Dino 8 keeps the BGRIPOBJCOLOR system variable (colour of dynamic block grips in the Block Editor) as the model setting autocad.bgripobjcolor, a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #00FFFF: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: autocad.bgripobjcolor offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: autocad.bgripobjcolor offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -621,7 +580,7 @@
   "program": "autocad",
   "op": "the model setting autocad.bparametercolor as a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #0000FF",
   "statement": "Dino 8 keeps the BPARAMETERCOLOR system variable (colour of parameters in the Block Editor) as the model setting autocad.bparametercolor, a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #0000FF: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: autocad.bparametercolor offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: autocad.bparametercolor offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -662,7 +621,7 @@
   "program": "autocad",
   "op": "the model setting autocad.crossingareacolor as a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #00FF00",
   "statement": "Dino 8 keeps the CROSSINGAREACOLOR system variable (colour of the crossing selection area) as the model setting autocad.crossingareacolor, a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #00FF00: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: autocad.crossingareacolor offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: autocad.crossingareacolor offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -703,7 +662,7 @@
   "program": "autocad",
   "op": "the model setting autocad.dimclrd as a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #FFFFFF",
   "statement": "Dino 8 keeps the DIMCLRD system variable (colour of dimension lines) as the model setting autocad.dimclrd, a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #FFFFFF: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: autocad.dimclrd offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: autocad.dimclrd offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -744,7 +703,7 @@
   "program": "autocad",
   "op": "the model setting autocad.dimclre as a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #C0C0C0",
   "statement": "Dino 8 keeps the DIMCLRE system variable (colour of extension lines) as the model setting autocad.dimclre, a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #C0C0C0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: autocad.dimclre offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: autocad.dimclre offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -785,7 +744,7 @@
   "program": "autocad",
   "op": "the model setting autocad.interferecolor as a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #FF00FF",
   "statement": "Dino 8 keeps the INTERFERECOLOR system variable (colour of interfering objects) as the model setting autocad.interferecolor, a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #FF00FF: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: autocad.interferecolor offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: autocad.interferecolor offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -826,7 +785,7 @@
   "program": "autocad",
   "op": "the model setting autocad.intersectioncolor as a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #FFFF00",
   "statement": "Dino 8 keeps the INTERSECTIONCOLOR system variable (colour of polylines at intersection of surfaces) as the model setting autocad.intersectioncolor, a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #FFFF00: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: autocad.intersectioncolor offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: autocad.intersectioncolor offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -867,7 +826,7 @@
   "program": "autocad",
   "op": "the model setting autocad.obscuredcolor as a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #808080",
   "statement": "Dino 8 keeps the OBSCUREDCOLOR system variable (colour of obscured lines) as the model setting autocad.obscuredcolor, a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #808080: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: autocad.obscuredcolor offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: autocad.obscuredcolor offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -908,7 +867,7 @@
   "program": "autocad",
   "op": "the model setting autocad.vsedgecolor as a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #000000",
   "statement": "Dino 8 keeps the VSEDGECOLOR system variable (colour of edges in visual styles) as the model setting autocad.vsedgecolor, a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #000000: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: autocad.vsedgecolor offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: autocad.vsedgecolor offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -949,7 +908,7 @@
   "program": "autocad",
   "op": "the model setting autocad.windowareacolor as a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #3366CC",
   "statement": "Dino 8 keeps the WINDOWAREACOLOR system variable (colour of the window selection area) as the model setting autocad.windowareacolor, a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #3366CC: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: autocad.windowareacolor offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: autocad.windowareacolor offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -990,7 +949,7 @@
   "program": "autocad",
   "op": "the model setting autocad.backz as a decimal number from -1000000 up to 1000000, default 0",
   "statement": "Dino 8 keeps the BACKZ system variable (back clipping plane offset) as the model setting autocad.backz, a decimal number from -1000000 up to 1000000, default 0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: autocad.backz offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: autocad.backz offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1031,7 +990,7 @@
   "program": "autocad",
   "op": "the model setting autocad.frontz as a decimal number from -1000000 up to 1000000, default 0",
   "statement": "Dino 8 keeps the FRONTZ system variable (front clipping plane offset) as the model setting autocad.frontz, a decimal number from -1000000 up to 1000000, default 0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: autocad.frontz offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: autocad.frontz offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1072,7 +1031,7 @@
   "program": "autocad",
   "op": "the model setting autocad.cmlscale as a decimal number above 0 up to 1000000, default 1",
   "statement": "Dino 8 keeps the CMLSCALE system variable (multiline scale factor) as the model setting autocad.cmlscale, a decimal number above 0 up to 1000000, default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: autocad.cmlscale offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: autocad.cmlscale offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1113,7 +1072,7 @@
   "program": "autocad",
   "op": "the model setting autocad.bptextheight as a decimal number above 0 up to 10000, default 0.1",
   "statement": "Dino 8 keeps the BPTEXTHEIGHT system variable (height of parameter text in the Block Editor) as the model setting autocad.bptextheight, a decimal number above 0 up to 10000, default 0.1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: autocad.bptextheight offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: autocad.bptextheight offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1154,7 +1113,7 @@
   "program": "autocad",
   "op": "the model setting autocad.dimfxl as a decimal number from 0 up to 1000000, default 1",
   "statement": "Dino 8 keeps the DIMFXL system variable (length of fixed extension lines) as the model setting autocad.dimfxl, a decimal number from 0 up to 1000000, default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: autocad.dimfxl offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: autocad.dimfxl offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1195,7 +1154,7 @@
   "program": "autocad",
   "op": "the model setting autocad.northdirection as a decimal number from 0 up to 360, default 0",
   "statement": "Dino 8 keeps the NORTHDIRECTION system variable (angle of north relative to the WCS) as the model setting autocad.northdirection, a decimal number from 0 up to 360, default 0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: autocad.northdirection offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: autocad.northdirection offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1236,7 +1195,7 @@
   "program": "autocad",
   "op": "the model setting autocad.longitude as a decimal number from -180 up to 180, default 0",
   "statement": "Dino 8 keeps the LONGITUDE system variable (longitude of drawing location) as the model setting autocad.longitude, a decimal number from -180 up to 180, default 0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: autocad.longitude offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: autocad.longitude offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1277,7 +1236,7 @@
   "program": "autocad",
   "op": "the model setting autocad.bgripobjsize as a whole number from 1 to 255, default 8",
   "statement": "Dino 8 keeps the BGRIPOBJSIZE system variable (size of dynamic block grips in the Block Editor) as the model setting autocad.bgripobjsize, a whole number from 1 to 255, default 8: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: autocad.bgripobjsize offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: autocad.bgripobjsize offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1318,7 +1277,7 @@
   "program": "autocad",
   "op": "the model setting autocad.facetersmoothlev as a whole number from 0 to 4, default 0",
   "statement": "Dino 8 keeps the FACETERSMOOTHLEV system variable (default smoothness level when converting) as the model setting autocad.facetersmoothlev, a whole number from 0 to 4, default 0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: autocad.facetersmoothlev offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: autocad.facetersmoothlev offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1359,7 +1318,7 @@
   "program": "autocad",
   "op": "the model setting autocad.navvcubesize as a whole number from 16 to 512, default 100",
   "statement": "Dino 8 keeps the NAVVCUBESIZE system variable (size of the ViewCube) as the model setting autocad.navvcubesize, a whole number from 16 to 512, default 100: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: autocad.navvcubesize offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: autocad.navvcubesize offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1400,7 +1359,7 @@
   "program": "autocad",
   "op": "the model setting autocad.undomarks as a whole number from 0 to 100, default 20",
   "statement": "Dino 8 keeps the UNDOMARKS system variable (number of marks in undo history) as the model setting autocad.undomarks, a whole number from 0 to 100, default 20: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: autocad.undomarks offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: autocad.undomarks offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1441,7 +1400,7 @@
   "program": "autocad",
   "op": "the model setting autocad.splinesegs as a whole number from 1 to 200, default 8",
   "statement": "Dino 8 keeps the SPLINESEGS system variable (line segments per spline patch) as the model setting autocad.splinesegs, a whole number from 1 to 200, default 8: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: autocad.splinesegs offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: autocad.splinesegs offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1482,7 +1441,7 @@
   "program": "autocad",
   "op": "the model setting autocad.cmljust as one of the words top, middle, bottom (any letter case), default top",
   "statement": "Dino 8 keeps the CMLJUST system variable (multiline justification) as the model setting autocad.cmljust, one of the words top, middle, bottom (any letter case), default top: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: autocad.cmljust offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: autocad.cmljust offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1523,7 +1482,7 @@
   "program": "autocad",
   "op": "the model setting autocad.navvcubelocation as one of the words topleft, topright, bottomleft, bottomright (any letter case), default topright",
   "statement": "Dino 8 keeps the NAVVCUBELOCATION system variable (corner where the ViewCube appears) as the model setting autocad.navvcubelocation, one of the words topleft, topright, bottomleft, bottomright (any letter case), default topright: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: autocad.navvcubelocation offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: autocad.navvcubelocation offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1564,7 +1523,7 @@
   "program": "autocad",
   "op": "the model setting autocad.snaptype as one of the words grid, polar (any letter case), default grid",
   "statement": "Dino 8 keeps the SNAPTYPE system variable (snap type grid or polar) as the model setting autocad.snaptype, one of the words grid, polar (any letter case), default grid: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: autocad.snaptype offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: autocad.snaptype offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1605,7 +1564,7 @@
   "program": "autocad",
   "op": "the model setting autocad.xreftype as one of the words attach, overlay (any letter case), default attach",
   "statement": "Dino 8 keeps the XREFTYPE system variable (default attach or overlay type) as the model setting autocad.xreftype, one of the words attach, overlay (any letter case), default attach: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: autocad.xreftype offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: autocad.xreftype offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1646,7 +1605,7 @@
   "program": "autocad",
   "op": "the model setting autocad.snapstyl as one of the words standard, isometric (any letter case), default standard",
   "statement": "Dino 8 keeps the SNAPSTYL system variable (snap style standard or isometric) as the model setting autocad.snapstyl, one of the words standard, isometric (any letter case), default standard: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: autocad.snapstyl offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: autocad.snapstyl offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1687,7 +1646,7 @@
   "program": "autocad",
   "op": "the model setting autocad.centerlayer as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Centre\"",
   "statement": "Dino 8 keeps the CENTERLAYER system variable (layer for new centre marks and centrelines) as the model setting autocad.centerlayer, text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Centre\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: autocad.centerlayer offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: autocad.centerlayer offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1728,7 +1687,7 @@
   "program": "autocad",
   "op": "the model setting autocad.cmleaderstyle as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Standard\"",
   "statement": "Dino 8 keeps the CMLEADERSTYLE system variable (current multileader style) as the model setting autocad.cmleaderstyle, text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Standard\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: autocad.cmleaderstyle offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: autocad.cmleaderstyle offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1769,7 +1728,7 @@
   "program": "autocad",
   "op": "the model setting autocad.ctablestyle as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Standard\"",
   "statement": "Dino 8 keeps the CTABLESTYLE system variable (current table style) as the model setting autocad.ctablestyle, text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Standard\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: autocad.ctablestyle offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: autocad.ctablestyle offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1810,7 +1769,7 @@
   "program": "autocad",
   "op": "the model setting autocad.logfilename as text of at most 260 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\"",
   "statement": "Dino 8 keeps the LOGFILENAME system variable (name of the log file) as the model setting autocad.logfilename, text of at most 260 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: autocad.logfilename offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: autocad.logfilename offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1851,7 +1810,7 @@
   "program": "revit",
   "op": "the model setting revit.ramp_shape as one of the words thick, solid (any letter case), default thick",
   "statement": "Dino 8 keeps the Ramp Shape: Thick (ramp type shape setting that gives thickness) as the model setting revit.ramp_shape, one of the words thick, solid (any letter case), default thick: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: revit.ramp_shape offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: revit.ramp_shape offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1896,7 +1855,7 @@
   "program": "revit",
   "op": "the model setting revit.ramp_shape as one of the words thick, solid (any letter case), default thick",
   "statement": "Dino 8 keeps the Ramp Shape: Solid (ramp type shape setting that makes a solid ramp) as the model setting revit.ramp_shape, one of the words thick, solid (any letter case), default thick: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: revit.ramp_shape offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: revit.ramp_shape offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1941,7 +1900,7 @@
   "program": "revit",
   "op": "the model setting revit.link_reference_type as one of the words overlay, attachment (any letter case), default overlay",
   "statement": "Dino 8 keeps the Overlay (Revit: Link and import settings) (link reference type that does not carry into nested hosts) as the model setting revit.link_reference_type, one of the words overlay, attachment (any letter case), default overlay: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: revit.link_reference_type offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: revit.link_reference_type offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1986,7 +1945,7 @@
   "program": "revit",
   "op": "the model setting revit.link_reference_type as one of the words overlay, attachment (any letter case), default overlay",
   "statement": "Dino 8 keeps the Attachment (Revit: Link and import settings) (link reference type that carries into hosts that link the project) as the model setting revit.link_reference_type, one of the words overlay, attachment (any letter case), default overlay: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: revit.link_reference_type offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: revit.link_reference_type offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -2031,7 +1990,7 @@
   "program": "revit",
   "op": "the model setting revit.link_display as one of the words linked_view, by_host_view, custom (any letter case), default by_host_view",
   "statement": "Dino 8 keeps the Linked View (link display setting that uses the linked model view) as the model setting revit.link_display, one of the words linked_view, by_host_view, custom (any letter case), default by_host_view: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: revit.link_display offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: revit.link_display offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -2076,7 +2035,7 @@
   "program": "revit",
   "op": "the model setting revit.link_display as one of the words linked_view, by_host_view, custom (any letter case), default by_host_view",
   "statement": "Dino 8 keeps the By Host View (link display setting that follows the host view) as the model setting revit.link_display, one of the words linked_view, by_host_view, custom (any letter case), default by_host_view: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: revit.link_display offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: revit.link_display offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -2121,7 +2080,7 @@
   "program": "revit",
   "op": "the model setting revit.link_display as one of the words linked_view, by_host_view, custom (any letter case), default by_host_view",
   "statement": "Dino 8 keeps the Custom (Link Display) (link display setting with per-category overrides) as the model setting revit.link_display, one of the words linked_view, by_host_view, custom (any letter case), default by_host_view: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: revit.link_display offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: revit.link_display offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -2166,7 +2125,7 @@
   "program": "revit",
   "op": "the model setting revit.import_colors as one of the words preserve, invert, black_and_white (any letter case), default preserve",
   "statement": "Dino 8 keeps the Colors: Preserve (import option that keeps original colours) as the model setting revit.import_colors, one of the words preserve, invert, black_and_white (any letter case), default preserve: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: revit.import_colors offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: revit.import_colors offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -2211,7 +2170,7 @@
   "program": "revit",
   "op": "the model setting revit.import_colors as one of the words preserve, invert, black_and_white (any letter case), default preserve",
   "statement": "Dino 8 keeps the Colors: Invert (import option that inverts colours) as the model setting revit.import_colors, one of the words preserve, invert, black_and_white (any letter case), default preserve: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: revit.import_colors offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: revit.import_colors offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -2256,7 +2215,7 @@
   "program": "revit",
   "op": "the model setting revit.import_colors as one of the words preserve, invert, black_and_white (any letter case), default preserve",
   "statement": "Dino 8 keeps the Colors: Black and White (import option that makes the import monochrome) as the model setting revit.import_colors, one of the words preserve, invert, black_and_white (any letter case), default preserve: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: revit.import_colors offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: revit.import_colors offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -2301,7 +2260,7 @@
   "program": "revit",
   "op": "the model setting revit.dimension_pick as one of the words individual_references, entire_walls (any letter case), default individual_references",
   "statement": "Dino 8 keeps the Dimension Pick: Individual References (option picking each reference one by one) as the model setting revit.dimension_pick, one of the words individual_references, entire_walls (any letter case), default individual_references: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: revit.dimension_pick offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: revit.dimension_pick offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -2346,7 +2305,7 @@
   "program": "revit",
   "op": "the model setting revit.dimension_pick as one of the words individual_references, entire_walls (any letter case), default individual_references",
   "statement": "Dino 8 keeps the Dimension Pick: Entire Walls (option dimensioning every opening of a picked wall) as the model setting revit.dimension_pick, one of the words individual_references, entire_walls (any letter case), default individual_references: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: revit.dimension_pick offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: revit.dimension_pick offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -2391,7 +2350,7 @@
   "program": "revit",
   "op": "the model setting revit.dimension_wall_reference as one of the words wall_centerlines, wall_faces, core_center (any letter case), default wall_centerlines",
   "statement": "Dino 8 keeps the Wall Centerlines (dimension reference option using wall centre) as the model setting revit.dimension_wall_reference, one of the words wall_centerlines, wall_faces, core_center (any letter case), default wall_centerlines: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: revit.dimension_wall_reference offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: revit.dimension_wall_reference offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -2436,7 +2395,7 @@
   "program": "revit",
   "op": "the model setting revit.dimension_wall_reference as one of the words wall_centerlines, wall_faces, core_center (any letter case), default wall_centerlines",
   "statement": "Dino 8 keeps the Wall Faces (dimension reference option using wall faces) as the model setting revit.dimension_wall_reference, one of the words wall_centerlines, wall_faces, core_center (any letter case), default wall_centerlines: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: revit.dimension_wall_reference offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: revit.dimension_wall_reference offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -2481,7 +2440,7 @@
   "program": "revit",
   "op": "the model setting revit.dimension_wall_reference as one of the words wall_centerlines, wall_faces, core_center (any letter case), default wall_centerlines",
   "statement": "Dino 8 keeps the Center of Core (dimension reference option using core centre) as the model setting revit.dimension_wall_reference, one of the words wall_centerlines, wall_faces, core_center (any letter case), default wall_centerlines: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortynine_tests.cpp: revit.dimension_wall_reference offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortynine_tests.cpp: revit.dimension_wall_reference offered the oracle's accepted and refused texts, saved and reloaded, loaded from nineteen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"

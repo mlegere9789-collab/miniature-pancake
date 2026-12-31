@@ -1,12 +1,12 @@
 {
  "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
- "note": "Claimed code: (1) the whole option settings header option_settings_table.h, lines 1-180 (BuildRegistry with the 60 declared settings of this family, Registry, FindSpec and the model Has/Get/Number/Set/Undo/Redo/UndoDepth/RedoDepth/Save/Load/Reset), every mutant the tool generates (--max-per-line 100, --max 3000, above the candidate count, nothing sampled out), seed 5101; (2) the code of the shared typed table that this header relies on, model_settings_table.h lines 36-108 (TrimBlanks, Lower, the Mk builders, RealText) and 184-267 (AllDigits, Canonical for all six kinds), every mutant, seed 5102; the unused census38 registry and model in that file (lines 111-182 and 269-354) are not relied on by these rows and are gated by their own batch. The Mk builder calls in BuildRegistry (defaults, bounds, words, limits, keys) are additionally covered by 248 hand-made mutants (own_mutants_*.json; twelve kinds of change applied to every setting line plus three precisions of the real text format string, all killed).",
- "tests_run": "all 60 tests of the family",
+ "note": "Claimed code: (1) the whole option settings header option_settings_table.h, lines 1-179 (BuildRegistry with the 50 declared settings of this family, Registry, FindSpec and the model Has/Get/Number/Set/Undo/Redo/UndoDepth/RedoDepth/Save/Load/Reset), every mutant the tool generates (--max-per-line 100, --max 3000, above the candidate count, nothing sampled out), seed 5101; (2) the code of the shared typed table that this header relies on, model_settings_table.h lines 36-108 (TrimBlanks, Lower, the Mk builders, RealText) and 184-267 (AllDigits, Canonical for all six kinds), every mutant, seed 5102; the unused census38 registry and model in that file (lines 111-182 and 269-354) are not relied on by these rows and are gated by their own batch. The Mk builder calls in BuildRegistry (defaults, bounds, words, limits, keys) are additionally covered by 248 hand-made mutants (own_mutants_*.json; twelve kinds of change applied to every setting line plus three precisions of the real text format string, all killed).",
+ "tests_run": "all 59 tests of the family",
  "groups": [
   {
    "gate": "parity/qc/w0_p2_census49_gate/options.json",
    "file": "dino8-kernel/include/dino8/kernel/option_settings_table.h",
-   "lines": "1-180",
+   "lines": "1-179",
    "what": "the whole option settings header",
    "excluded": "nothing",
    "rows": [
@@ -18,7 +18,6 @@
     "D8-AUTOCAD-CENSUS-0292",
     "D8-AUTOCAD-CENSUS-0335",
     "D8-AUTOCAD-CENSUS-0336",
-    "D8-AUTOCAD-CENSUS-0342",
     "D8-AUTOCAD-CENSUS-0344",
     "D8-AUTOCAD-CENSUS-0364",
     "D8-AUTOCAD-CENSUS-0398",
@@ -87,7 +86,6 @@
     "D8-AUTOCAD-CENSUS-0292",
     "D8-AUTOCAD-CENSUS-0335",
     "D8-AUTOCAD-CENSUS-0336",
-    "D8-AUTOCAD-CENSUS-0342",
     "D8-AUTOCAD-CENSUS-0344",
     "D8-AUTOCAD-CENSUS-0364",
     "D8-AUTOCAD-CENSUS-0398",

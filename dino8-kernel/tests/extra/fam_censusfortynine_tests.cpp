@@ -124,21 +124,6 @@ D8_EXTRA_TEST(FamCensusFortyNineAutocadDyninfotips) {
   fam_censusfortynine::CheckUndoRedo("D8-AUTOCAD-CENSUS-0336");
 }
 
-D8_EXTRA_TEST(FamCensusFortyNineAutocadErhighlight) {
-  // clause: D8-AUTOCAD-CENSUS-0342 c1
-  fam_censusfortynine::CheckDeclared("D8-AUTOCAD-CENSUS-0342");
-  // clause: D8-AUTOCAD-CENSUS-0342 c2
-  fam_censusfortynine::CheckAccepts("D8-AUTOCAD-CENSUS-0342");
-  // clause: D8-AUTOCAD-CENSUS-0342 c3
-  fam_censusfortynine::CheckRefuses("D8-AUTOCAD-CENSUS-0342");
-  // clause: D8-AUTOCAD-CENSUS-0342 c4
-  fam_censusfortynine::CheckSaveReload("D8-AUTOCAD-CENSUS-0342");
-  // clause: D8-AUTOCAD-CENSUS-0342 c5
-  fam_censusfortynine::CheckLoad("D8-AUTOCAD-CENSUS-0342");
-  // clause: D8-AUTOCAD-CENSUS-0342 c6
-  fam_censusfortynine::CheckUndoRedo("D8-AUTOCAD-CENSUS-0342");
-}
-
 D8_EXTRA_TEST(FamCensusFortyNineAutocadExplmode) {
   // clause: D8-AUTOCAD-CENSUS-0344 c1
   fam_censusfortynine::CheckDeclared("D8-AUTOCAD-CENSUS-0344");

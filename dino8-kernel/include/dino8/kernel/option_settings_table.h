@@ -34,7 +34,6 @@ inline std::vector<Spec> BuildRegistry() {
       MkSwitch("autocad.dimconstrainticon", true),
       MkSwitch("autocad.dynconstraintmode", false),
       MkSwitch("autocad.dyninfotips", true),
-      MkSwitch("autocad.erhighlight", true),
       MkSwitch("autocad.explmode", true),
       MkSwitch("autocad.fullplotpath", true),
       MkSwitch("autocad.hpquickpreview", true),
