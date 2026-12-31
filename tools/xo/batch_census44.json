@@ -1,0 +1,1413 @@
+{
+ "batch_id": "p2-census44",
+ "branch": "w0-p2-census44",
+ "scope_note": "These 33 credits cover closed rules of the kernel's own user-interface settings model (typed property commands with declared ranges, keymap items, workspace tabs, properties-editor context) with undo and redo, pinned by Python-oracle transcripts; none claims equality with the reference application's behaviour (that stays in the open remainder rows D8-BLENDER-SPLITB-9801 to D8-BLENDER-SPLITB-9833).",
+ "claim_map": {
+  "source": "dino8-kernel/src/uisettings_sq44.cpp",
+  "functions": {
+   "Fail": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "13-17"
+   },
+   "Done": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "19-24"
+   },
+   "NameChar": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "26-26"
+   },
+   "ValidName": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "28-33"
+   },
+   "KindWord": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "35-43"
+   },
+   "FloatText": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "45-49"
+   },
+   "ValueText": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "51-59"
+   },
+   "ValidKey": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "61-76"
+   },
+   "CanonMods": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "79-93"
+   },
+   "CheckKeySpec": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "95-100"
+   },
+   "FindMap": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "102-106"
+   },
+   "FindMap_": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "108-112"
+   },
+   "FindItem": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "114-118"
+   },
+   "FindWorkspace": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "120-124"
+   },
+   "Step": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "126-126"
+   },
+   "SplitSpaces": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "136-148"
+   },
+   "Model::ClearHistory": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "155-158"
+   },
+   "Model::Commit": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "160-165"
+   },
+   "Model::Undo": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "167-173"
+   },
+   "Model::Redo": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "175-181"
+   },
+   "Model::Lookup": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "184-196"
+   },
+   "Model::AddDecl": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "201-211"
+   },
+   "Model::DeclareBool": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "213-218"
+   },
+   "Model::DeclareInt": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "220-229"
+   },
+   "Model::DeclareFloat": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "231-240"
+   },
+   "Model::DeclareString": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "242-250"
+   },
+   "Model::DeclareEnum": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "252-266"
+   },
+   "Model::WriteValue": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "271-279"
+   },
+   "Model::SetBool": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "281-285"
+   },
+   "Model::SetInt": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "287-296"
+   },
+   "Model::SetFloat": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "298-308"
+   },
+   "Model::SetString": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "310-319"
+   },
+   "Model::SetEnum": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "321-331"
+   },
+   "Model::Toggle": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "333-340"
+   },
+   "Model::CycleInt": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "342-356"
+   },
+   "Model::CycleEnum": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "358-370"
+   },
+   "Model::ScaleInt": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "372-388"
+   },
+   "Model::ScaleFloat": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "390-399"
+   },
+   "Model::ResetToDefault": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "401-408"
+   },
+   "Model::Unset": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "410-418"
+   },
+   "Model::OperatorDefaults": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "420-432"
+   },
+   "Model::Describe": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "434-439"
+   },
+   "Model::IsSet": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "441-445"
+   },
+   "Model::DefineKeymap": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "450-458"
+   },
+   "Model::DefineFactoryItem": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "460-475"
+   },
+   "Model::KeyitemAdd": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "477-490"
+   },
+   "Model::KeyitemRemove": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "492-503"
+   },
+   "Model::KeyitemEdit": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "505-516"
+   },
+   "Model::KeyitemRestore": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "518-528"
+   },
+   "Model::KeymapRestore": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "530-541"
+   },
+   "Model::Conflicts": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "543-557"
+   },
+   "Model::ListKeymap": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "559-569"
+   },
+   "Model::ExportKeymaps": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "571-579"
+   },
+   "Model::ImportKeymaps": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "581-632"
+   },
+   "Model::DefineWorkspace": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "637-646"
+   },
+   "Model::WorkspaceDuplicate": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "648-671"
+   },
+   "Model::WorkspaceDelete": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "673-682"
+   },
+   "Model::WorkspaceToFront": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "684-692"
+   },
+   "Model::WorkspaceToBack": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "694-702"
+   },
+   "Model::WorkspaceCycle": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "704-709"
+   },
+   "Model::ScreenSet": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "711-717"
+   },
+   "Model::ScenePinToggle": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "719-725"
+   },
+   "Model::StatusTextSet": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "727-732"
+   },
+   "Model::ListWorkspaces": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "734-743"
+   },
+   "Model::DefineContexts": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "748-761"
+   },
+   "Model::TogglePin": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "763-768"
+   },
+   "Model::SpaceContextCycle": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "770-776"
+   },
+   "Model::ContextChange": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "778-785"
+   },
+   "Model::StartFilter": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "787-793"
+   },
+   "Model::ClearFilter": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "795-800"
+   },
+   "Model::DescribeEditor": {
+    "file": "dino8-kernel/src/uisettings_sq44.cpp",
+    "lines": "802-805"
+   }
+  },
+  "test_file": "dino8-kernel/tests/extra/fam_uisettingsmodel_tests.cpp",
+  "gate": "parity/qc/w0_p2_census44_gate/uisettings_part1.json",
+  "gate_range": "13-805"
+ },
+ "rows": [
+  {
+   "id": "D8-BLENDER-CENSUS-0136",
+   "tests": [
+    "extra::FamUisettingsmodelSetBool"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every main case of the table gives exactly the transcript of the independent oracle: setting a declared boolean property stores the value and marks the property as set; an undeclared name, a property of another type and a bad or repeated declaration are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c2",
+     "text": "the boundary and edge cases of the table (bounds on both sides, ties, repeats, empty and single-element inputs) give the oracle transcript: setting a declared boolean property stores the value and marks the property as set; an undeclared name, a property of another type and a bad or repeated declaration are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c3",
+     "text": "every refused case gives the oracle's message and leaves the state unchanged (checked by later reads and the history depth): setting a declared boolean property stores the value and marks the property as set; an undeclared name, a property of another type and a bad or repeated declaration are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c4",
+     "text": "undo and redo restore and reapply the state exactly, with the oracle's history depths: setting a declared boolean property stores the value and marks the property as set; an undeclared name, a property of another type and a bad or repeated declaration are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census44_gate/uisettings_part1.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part2.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part3.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9801"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0140",
+   "tests": [
+    "extra::FamUisettingsmodelSetInt"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every main case of the table gives exactly the transcript of the independent oracle: setting a declared integer property accepts exactly the values of its declared inclusive range (both bounds in, one beyond either bound out); an undeclared name, a property of another type, an out-of-range value and an inconsistent declaration are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c2",
+     "text": "the boundary and edge cases of the table (bounds on both sides, ties, repeats, empty and single-element inputs) give the oracle transcript: setting a declared integer property accepts exactly the values of its declared inclusive range (both bounds in, one beyond either bound out); an undeclared name, a property of another type, an out-of-range value and an inconsistent declaration are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c3",
+     "text": "every refused case gives the oracle's message and leaves the state unchanged (checked by later reads and the history depth): setting a declared integer property accepts exactly the values of its declared inclusive range (both bounds in, one beyond either bound out); an undeclared name, a property of another type, an out-of-range value and an inconsistent declaration are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c4",
+     "text": "undo and redo restore and reapply the state exactly, with the oracle's history depths: setting a declared integer property accepts exactly the values of its declared inclusive range (both bounds in, one beyond either bound out); an undeclared name, a property of another type, an out-of-range value and an inconsistent declaration are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census44_gate/uisettings_part1.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part2.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part3.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9802"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0138",
+   "tests": [
+    "extra::FamUisettingsmodelSetFloat"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every main case of the table gives exactly the transcript of the independent oracle: setting a declared float property accepts exactly the finite values of its declared inclusive range; not-a-number, infinities, values just outside either bound, an undeclared name, a property of another type and an inconsistent declaration are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c2",
+     "text": "the boundary and edge cases of the table (bounds on both sides, ties, repeats, empty and single-element inputs) give the oracle transcript: setting a declared float property accepts exactly the finite values of its declared inclusive range; not-a-number, infinities, values just outside either bound, an undeclared name, a property of another type and an inconsistent declaration are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c3",
+     "text": "every refused case gives the oracle's message and leaves the state unchanged (checked by later reads and the history depth): setting a declared float property accepts exactly the finite values of its declared inclusive range; not-a-number, infinities, values just outside either bound, an undeclared name, a property of another type and an inconsistent declaration are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c4",
+     "text": "undo and redo restore and reapply the state exactly, with the oracle's history depths: setting a declared float property accepts exactly the finite values of its declared inclusive range; not-a-number, infinities, values just outside either bound, an undeclared name, a property of another type and an inconsistent declaration are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census44_gate/uisettings_part1.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part2.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part3.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9803"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0141",
+   "tests": [
+    "extra::FamUisettingsmodelSetString"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every main case of the table gives exactly the transcript of the independent oracle: setting a declared string property accepts any text up to its declared length (empty included); longer text, an undeclared name, a property of another type and a declaration whose default is too long are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c2",
+     "text": "the boundary and edge cases of the table (bounds on both sides, ties, repeats, empty and single-element inputs) give the oracle transcript: setting a declared string property accepts any text up to its declared length (empty included); longer text, an undeclared name, a property of another type and a declaration whose default is too long are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c3",
+     "text": "every refused case gives the oracle's message and leaves the state unchanged (checked by later reads and the history depth): setting a declared string property accepts any text up to its declared length (empty included); longer text, an undeclared name, a property of another type and a declaration whose default is too long are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c4",
+     "text": "undo and redo restore and reapply the state exactly, with the oracle's history depths: setting a declared string property accepts any text up to its declared length (empty included); longer text, an undeclared name, a property of another type and a declaration whose default is too long are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census44_gate/uisettings_part1.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part2.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part3.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9804"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0137",
+   "tests": [
+    "extra::FamUisettingsmodelSetEnum"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every main case of the table gives exactly the transcript of the independent oracle: setting a declared enum property accepts exactly its declared item names (case sensitive); an undeclared item, an item of another enum, an undeclared property, a property of another type and a bad declaration are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c2",
+     "text": "the boundary and edge cases of the table (bounds on both sides, ties, repeats, empty and single-element inputs) give the oracle transcript: setting a declared enum property accepts exactly its declared item names (case sensitive); an undeclared item, an item of another enum, an undeclared property, a property of another type and a bad declaration are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c3",
+     "text": "every refused case gives the oracle's message and leaves the state unchanged (checked by later reads and the history depth): setting a declared enum property accepts exactly its declared item names (case sensitive); an undeclared item, an item of another enum, an undeclared property, a property of another type and a bad declaration are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c4",
+     "text": "undo and redo restore and reapply the state exactly, with the oracle's history depths: setting a declared enum property accepts exactly its declared item names (case sensitive); an undeclared item, an item of another enum, an undeclared property, a property of another type and a bad declaration are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census44_gate/uisettings_part1.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part2.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part3.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9805"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0143",
+   "tests": [
+    "extra::FamUisettingsmodelToggleBoolean"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every main case of the table gives exactly the transcript of the independent oracle: toggling a declared boolean property flips it and marks it as set; an undeclared name or a property of another type are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c2",
+     "text": "the boundary and edge cases of the table (bounds on both sides, ties, repeats, empty and single-element inputs) give the oracle transcript: toggling a declared boolean property flips it and marks it as set; an undeclared name or a property of another type are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c3",
+     "text": "every refused case gives the oracle's message and leaves the state unchanged (checked by later reads and the history depth): toggling a declared boolean property flips it and marks it as set; an undeclared name or a property of another type are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c4",
+     "text": "undo and redo restore and reapply the state exactly, with the oracle's history depths: toggling a declared boolean property flips it and marks it as set; an undeclared name or a property of another type are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census44_gate/uisettings_part1.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part2.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part3.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9806"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0130",
+   "tests": [
+    "extra::FamUisettingsmodelCycleInt"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every main case of the table gives exactly the transcript of the independent oracle: cycling a declared integer property moves it one step up or down within its range, wrapping to the other end when wrapping is requested and otherwise refusing at the end with a message; an undeclared name and a property of another type are refused too; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c2",
+     "text": "the boundary and edge cases of the table (bounds on both sides, ties, repeats, empty and single-element inputs) give the oracle transcript: cycling a declared integer property moves it one step up or down within its range, wrapping to the other end when wrapping is requested and otherwise refusing at the end with a message; an undeclared name and a property of another type are refused too; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c3",
+     "text": "every refused case gives the oracle's message and leaves the state unchanged (checked by later reads and the history depth): cycling a declared integer property moves it one step up or down within its range, wrapping to the other end when wrapping is requested and otherwise refusing at the end with a message; an undeclared name and a property of another type are refused too; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c4",
+     "text": "undo and redo restore and reapply the state exactly, with the oracle's history depths: cycling a declared integer property moves it one step up or down within its range, wrapping to the other end when wrapping is requested and otherwise refusing at the end with a message; an undeclared name and a property of another type are refused too; one undo step restores the previous state and redo reapplies it"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census44_gate/uisettings_part1.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part2.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part3.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9807"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0129",
+   "tests": [
+    "extra::FamUisettingsmodelCycleEnum"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every main case of the table gives exactly the transcript of the independent oracle: cycling a declared enum property moves it one item forward or backward through its declared items, wrapping when requested and otherwise refusing at either end with a message; an undeclared name and a property of another type are refused too; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c2",
+     "text": "the boundary and edge cases of the table (bounds on both sides, ties, repeats, empty and single-element inputs) give the oracle transcript: cycling a declared enum property moves it one item forward or backward through its declared items, wrapping when requested and otherwise refusing at either end with a message; an undeclared name and a property of another type are refused too; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c3",
+     "text": "every refused case gives the oracle's message and leaves the state unchanged (checked by later reads and the history depth): cycling a declared enum property moves it one item forward or backward through its declared items, wrapping when requested and otherwise refusing at either end with a message; an undeclared name and a property of another type are refused too; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c4",
+     "text": "undo and redo restore and reapply the state exactly, with the oracle's history depths: cycling a declared enum property moves it one item forward or backward through its declared items, wrapping when requested and otherwise refusing at either end with a message; an undeclared name and a property of another type are refused too; one undo step restores the previous state and redo reapplies it"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census44_gate/uisettings_part1.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part2.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part3.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9808"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0135",
+   "tests": [
+    "extra::FamUisettingsmodelScaleInt"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every main case of the table gives exactly the transcript of the independent oracle: scaling a declared integer property multiplies it by a finite factor, rounds half away from zero and clamps the result to the declared range (any declared range up to the full long long range, the product being formed in double precision, so values and products that double precision holds exactly are pinned); a non-finite factor, an undeclared name and a property of another type are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c2",
+     "text": "the boundary and edge cases of the table (bounds on both sides, ties, repeats, empty and single-element inputs) give the oracle transcript: scaling a declared integer property multiplies it by a finite factor, rounds half away from zero and clamps the result to the declared range (any declared range up to the full long long range, the product being formed in double precision, so values and products that double precision holds exactly are pinned); a non-finite factor, an undeclared name and a property of another type are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c3",
+     "text": "every refused case gives the oracle's message and leaves the state unchanged (checked by later reads and the history depth): scaling a declared integer property multiplies it by a finite factor, rounds half away from zero and clamps the result to the declared range (any declared range up to the full long long range, the product being formed in double precision, so values and products that double precision holds exactly are pinned); a non-finite factor, an undeclared name and a property of another type are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c4",
+     "text": "undo and redo restore and reapply the state exactly, with the oracle's history depths: scaling a declared integer property multiplies it by a finite factor, rounds half away from zero and clamps the result to the declared range (any declared range up to the full long long range, the product being formed in double precision, so values and products that double precision holds exactly are pinned); a non-finite factor, an undeclared name and a property of another type are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census44_gate/uisettings_part1.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part2.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part3.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9809"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0134",
+   "tests": [
+    "extra::FamUisettingsmodelScaleFloat"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every main case of the table gives exactly the transcript of the independent oracle: scaling a declared float property multiplies it by a finite factor and clamps the result to the declared range; a non-finite factor, an undeclared name and a property of another type are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c2",
+     "text": "the boundary and edge cases of the table (bounds on both sides, ties, repeats, empty and single-element inputs) give the oracle transcript: scaling a declared float property multiplies it by a finite factor and clamps the result to the declared range; a non-finite factor, an undeclared name and a property of another type are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c3",
+     "text": "every refused case gives the oracle's message and leaves the state unchanged (checked by later reads and the history depth): scaling a declared float property multiplies it by a finite factor and clamps the result to the declared range; a non-finite factor, an undeclared name and a property of another type are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c4",
+     "text": "undo and redo restore and reapply the state exactly, with the oracle's history depths: scaling a declared float property multiplies it by a finite factor and clamps the result to the declared range; a non-finite factor, an undeclared name and a property of another type are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census44_gate/uisettings_part1.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part2.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part3.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9810"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0064",
+   "tests": [
+    "extra::FamUisettingsmodelResetToDefault"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every main case of the table gives exactly the transcript of the independent oracle: resetting a declared property of any type writes its declared default and leaves the set flag as it was; an undeclared name is refused with a message and nothing changes; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c2",
+     "text": "the boundary and edge cases of the table (bounds on both sides, ties, repeats, empty and single-element inputs) give the oracle transcript: resetting a declared property of any type writes its declared default and leaves the set flag as it was; an undeclared name is refused with a message and nothing changes; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c3",
+     "text": "every refused case gives the oracle's message and leaves the state unchanged (checked by later reads and the history depth): resetting a declared property of any type writes its declared default and leaves the set flag as it was; an undeclared name is refused with a message and nothing changes; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c4",
+     "text": "undo and redo restore and reapply the state exactly, with the oracle's history depths: resetting a declared property of any type writes its declared default and leaves the set flag as it was; an undeclared name is refused with a message and nothing changes; one undo step restores the previous state and redo reapplies it"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census44_gate/uisettings_part1.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part2.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part3.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9811"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0087",
+   "tests": [
+    "extra::FamUisettingsmodelUnset"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every main case of the table gives exactly the transcript of the independent oracle: unsetting a declared property writes its declared default and clears the set flag; an undeclared name is refused with a message and nothing changes; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c2",
+     "text": "the boundary and edge cases of the table (bounds on both sides, ties, repeats, empty and single-element inputs) give the oracle transcript: unsetting a declared property writes its declared default and clears the set flag; an undeclared name is refused with a message and nothing changes; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c3",
+     "text": "every refused case gives the oracle's message and leaves the state unchanged (checked by later reads and the history depth): unsetting a declared property writes its declared default and clears the set flag; an undeclared name is refused with a message and nothing changes; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c4",
+     "text": "undo and redo restore and reapply the state exactly, with the oracle's history depths: unsetting a declared property writes its declared default and clears the set flag; an undeclared name is refused with a message and nothing changes; one undo step restores the previous state and redo reapplies it"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census44_gate/uisettings_part1.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part2.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part3.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9812"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0162",
+   "tests": [
+    "extra::FamUisettingsmodelOperatorDefaults"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every main case of the table gives exactly the transcript of the independent oracle: resetting by prefix writes the default of every declared property whose name starts with the prefix and a dot, clears their set flags and reports how many were reset; an empty prefix and a prefix that matches nothing are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c2",
+     "text": "the boundary and edge cases of the table (bounds on both sides, ties, repeats, empty and single-element inputs) give the oracle transcript: resetting by prefix writes the default of every declared property whose name starts with the prefix and a dot, clears their set flags and reports how many were reset; an empty prefix and a prefix that matches nothing are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c3",
+     "text": "every refused case gives the oracle's message and leaves the state unchanged (checked by later reads and the history depth): resetting by prefix writes the default of every declared property whose name starts with the prefix and a dot, clears their set flags and reports how many were reset; an empty prefix and a prefix that matches nothing are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c4",
+     "text": "undo and redo restore and reapply the state exactly, with the oracle's history depths: resetting by prefix writes the default of every declared property whose name starts with the prefix and a dot, clears their set flags and reports how many were reset; an empty prefix and a prefix that matches nothing are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census44_gate/uisettings_part1.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part2.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part3.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9813"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0157",
+   "tests": [
+    "extra::FamUisettingsmodelKeyitemAdd"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every main case of the table gives exactly the transcript of the independent oracle: adding a keymap item stores an operator name, a key from the declared key list and a modifier set (any arrangement of ctrl, shift and alt, kept in canonical order), gives it the next id and lists it; an unknown keymap, a key outside the list, a repeated or unknown modifier and a bad operator name are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c2",
+     "text": "the boundary and edge cases of the table (bounds on both sides, ties, repeats, empty and single-element inputs) give the oracle transcript: adding a keymap item stores an operator name, a key from the declared key list and a modifier set (any arrangement of ctrl, shift and alt, kept in canonical order), gives it the next id and lists it; an unknown keymap, a key outside the list, a repeated or unknown modifier and a bad operator name are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c3",
+     "text": "every refused case gives the oracle's message and leaves the state unchanged (checked by later reads and the history depth): adding a keymap item stores an operator name, a key from the declared key list and a modifier set (any arrangement of ctrl, shift and alt, kept in canonical order), gives it the next id and lists it; an unknown keymap, a key outside the list, a repeated or unknown modifier and a bad operator name are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c4",
+     "text": "undo and redo restore and reapply the state exactly, with the oracle's history depths: adding a keymap item stores an operator name, a key from the declared key list and a modifier set (any arrangement of ctrl, shift and alt, kept in canonical order), gives it the next id and lists it; an unknown keymap, a key outside the list, a repeated or unknown modifier and a bad operator name are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census44_gate/uisettings_part1.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part2.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part3.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9814"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0158",
+   "tests": [
+    "extra::FamUisettingsmodelKeyitemRemove"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every main case of the table gives exactly the transcript of the independent oracle: removing a keymap item deletes a user item and hides a factory item (it can be restored), leaving every other id unchanged; an unknown keymap, an unknown or already removed id and the id of another keymap are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c2",
+     "text": "the boundary and edge cases of the table (bounds on both sides, ties, repeats, empty and single-element inputs) give the oracle transcript: removing a keymap item deletes a user item and hides a factory item (it can be restored), leaving every other id unchanged; an unknown keymap, an unknown or already removed id and the id of another keymap are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c3",
+     "text": "every refused case gives the oracle's message and leaves the state unchanged (checked by later reads and the history depth): removing a keymap item deletes a user item and hides a factory item (it can be restored), leaving every other id unchanged; an unknown keymap, an unknown or already removed id and the id of another keymap are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c4",
+     "text": "undo and redo restore and reapply the state exactly, with the oracle's history depths: removing a keymap item deletes a user item and hides a factory item (it can be restored), leaving every other id unchanged; an unknown keymap, an unknown or already removed id and the id of another keymap are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census44_gate/uisettings_part1.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part2.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part3.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9815"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0159",
+   "tests": [
+    "extra::FamUisettingsmodelKeyitemRestore"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every main case of the table gives exactly the transcript of the independent oracle: restoring a factory keymap item brings back its factory operator, key and modifiers and unhides it if it was removed; a user item, an unknown id or keymap are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c2",
+     "text": "the boundary and edge cases of the table (bounds on both sides, ties, repeats, empty and single-element inputs) give the oracle transcript: restoring a factory keymap item brings back its factory operator, key and modifiers and unhides it if it was removed; a user item, an unknown id or keymap are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c3",
+     "text": "every refused case gives the oracle's message and leaves the state unchanged (checked by later reads and the history depth): restoring a factory keymap item brings back its factory operator, key and modifiers and unhides it if it was removed; a user item, an unknown id or keymap are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c4",
+     "text": "undo and redo restore and reapply the state exactly, with the oracle's history depths: restoring a factory keymap item brings back its factory operator, key and modifiers and unhides it if it was removed; a user item, an unknown id or keymap are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census44_gate/uisettings_part1.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part2.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part3.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9816"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0160",
+   "tests": [
+    "extra::FamUisettingsmodelKeymapRestore"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every main case of the table gives exactly the transcript of the independent oracle: restoring a keymap deletes its user items and returns every factory item to its factory definition and visibility, leaving other keymaps alone; an unknown keymap is refused with a message and nothing changes; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c2",
+     "text": "the boundary and edge cases of the table (bounds on both sides, ties, repeats, empty and single-element inputs) give the oracle transcript: restoring a keymap deletes its user items and returns every factory item to its factory definition and visibility, leaving other keymaps alone; an unknown keymap is refused with a message and nothing changes; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c3",
+     "text": "every refused case gives the oracle's message and leaves the state unchanged (checked by later reads and the history depth): restoring a keymap deletes its user items and returns every factory item to its factory definition and visibility, leaving other keymaps alone; an unknown keymap is refused with a message and nothing changes; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c4",
+     "text": "undo and redo restore and reapply the state exactly, with the oracle's history depths: restoring a keymap deletes its user items and returns every factory item to its factory definition and visibility, leaving other keymaps alone; an unknown keymap is refused with a message and nothing changes; one undo step restores the previous state and redo reapplies it"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census44_gate/uisettings_part1.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part2.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part3.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9817"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0156",
+   "tests": [
+    "extra::FamUisettingsmodelConflicts"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every main case of the table gives exactly the transcript of the independent oracle: checking a keymap lists, in ascending id order, every visible item that shares its key and modifier set with another visible item of the same keymap, or reports none; an unknown keymap is refused with a message"
+    },
+    {
+     "id": "c2",
+     "text": "the boundary and edge cases of the table (bounds on both sides, ties, repeats, empty and single-element inputs) give the oracle transcript: checking a keymap lists, in ascending id order, every visible item that shares its key and modifier set with another visible item of the same keymap, or reports none; an unknown keymap is refused with a message"
+    },
+    {
+     "id": "c3",
+     "text": "every refused case gives the oracle's message and leaves the state unchanged (checked by later reads and the history depth): checking a keymap lists, in ascending id order, every visible item that shares its key and modifier set with another visible item of the same keymap, or reports none; an unknown keymap is refused with a message"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census44_gate/uisettings_part1.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part2.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part3.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9818"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0152",
+   "tests": [
+    "extra::FamUisettingsmodelExportKeymaps"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every main case of the table gives exactly the transcript of the independent oracle: exporting writes one header line per keymap and one line per visible item (operator, key, modifiers) in list order as a plain text document; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c2",
+     "text": "the boundary and edge cases of the table (bounds on both sides, ties, repeats, empty and single-element inputs) give the oracle transcript: exporting writes one header line per keymap and one line per visible item (operator, key, modifiers) in list order as a plain text document; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c4",
+     "text": "undo and redo restore and reapply the state exactly, with the oracle's history depths: exporting writes one header line per keymap and one line per visible item (operator, key, modifiers) in list order as a plain text document; one undo step restores the previous state and redo reapplies it"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census44_gate/uisettings_part1.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part2.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part3.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9819"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0153",
+   "tests": [
+    "extra::FamUisettingsmodelImportKeymaps"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every main case of the table gives exactly the transcript of the independent oracle: importing a text in the export format replaces the visible items of every keymap it names (each keymap is cleared once) by the listed items as new user items, so that export, import and export again gives the same text; an unknown keymap, an item before any keymap, a missing line end, an empty line, a line of the wrong shape and a bad key, modifier or operator name are refused with the line number and nothing changes; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c2",
+     "text": "the boundary and edge cases of the table (bounds on both sides, ties, repeats, empty and single-element inputs) give the oracle transcript: importing a text in the export format replaces the visible items of every keymap it names (each keymap is cleared once) by the listed items as new user items, so that export, import and export again gives the same text; an unknown keymap, an item before any keymap, a missing line end, an empty line, a line of the wrong shape and a bad key, modifier or operator name are refused with the line number and nothing changes; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c3",
+     "text": "every refused case gives the oracle's message and leaves the state unchanged (checked by later reads and the history depth): importing a text in the export format replaces the visible items of every keymap it names (each keymap is cleared once) by the listed items as new user items, so that export, import and export again gives the same text; an unknown keymap, an item before any keymap, a missing line end, an empty line, a line of the wrong shape and a bad key, modifier or operator name are refused with the line number and nothing changes; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c4",
+     "text": "undo and redo restore and reapply the state exactly, with the oracle's history depths: importing a text in the export format replaces the visible items of every keymap it names (each keymap is cleared once) by the listed items as new user items, so that export, import and export again gives the same text; an unknown keymap, an item before any keymap, a missing line end, an empty line, a line of the wrong shape and a bad key, modifier or operator name are refused with the line number and nothing changes; one undo step restores the previous state and redo reapplies it"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census44_gate/uisettings_part1.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part2.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part3.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9820"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0232",
+   "tests": [
+    "extra::FamUisettingsmodelWorkspaceDuplicate"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every main case of the table gives exactly the transcript of the independent oracle: duplicating a workspace tab inserts a copy right after it (keeping its pin flag) named with the base name and the lowest unused three-digit suffix, keeps the active tab the same tab and returns the new name; an unknown tab and a name that would be too long are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c2",
+     "text": "the boundary and edge cases of the table (bounds on both sides, ties, repeats, empty and single-element inputs) give the oracle transcript: duplicating a workspace tab inserts a copy right after it (keeping its pin flag) named with the base name and the lowest unused three-digit suffix, keeps the active tab the same tab and returns the new name; an unknown tab and a name that would be too long are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c3",
+     "text": "every refused case gives the oracle's message and leaves the state unchanged (checked by later reads and the history depth): duplicating a workspace tab inserts a copy right after it (keeping its pin flag) named with the base name and the lowest unused three-digit suffix, keeps the active tab the same tab and returns the new name; an unknown tab and a name that would be too long are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c4",
+     "text": "undo and redo restore and reapply the state exactly, with the oracle's history depths: duplicating a workspace tab inserts a copy right after it (keeping its pin flag) named with the base name and the lowest unused three-digit suffix, keeps the active tab the same tab and returns the new name; an unknown tab and a name that would be too long are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census44_gate/uisettings_part1.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part2.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part3.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9821"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0231",
+   "tests": [
+    "extra::FamUisettingsmodelWorkspaceDelete"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every main case of the table gives exactly the transcript of the independent oracle: deleting a workspace tab removes it; when the active tab goes the tab now at the same position becomes active (the last tab if it was last), otherwise the active tab stays the same tab; deleting the last remaining tab and an unknown tab are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c2",
+     "text": "the boundary and edge cases of the table (bounds on both sides, ties, repeats, empty and single-element inputs) give the oracle transcript: deleting a workspace tab removes it; when the active tab goes the tab now at the same position becomes active (the last tab if it was last), otherwise the active tab stays the same tab; deleting the last remaining tab and an unknown tab are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c3",
+     "text": "every refused case gives the oracle's message and leaves the state unchanged (checked by later reads and the history depth): deleting a workspace tab removes it; when the active tab goes the tab now at the same position becomes active (the last tab if it was last), otherwise the active tab stays the same tab; deleting the last remaining tab and an unknown tab are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c4",
+     "text": "undo and redo restore and reapply the state exactly, with the oracle's history depths: deleting a workspace tab removes it; when the active tab goes the tab now at the same position becomes active (the last tab if it was last), otherwise the active tab stays the same tab; deleting the last remaining tab and an unknown tab are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census44_gate/uisettings_part1.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part2.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part3.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9822"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0234",
+   "tests": [
+    "extra::FamUisettingsmodelWorkspaceToFront"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every main case of the table gives exactly the transcript of the independent oracle: moving a workspace tab to the front puts it first and keeps the order of the others and the active tab; an unknown tab is refused with a message and nothing changes; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c2",
+     "text": "the boundary and edge cases of the table (bounds on both sides, ties, repeats, empty and single-element inputs) give the oracle transcript: moving a workspace tab to the front puts it first and keeps the order of the others and the active tab; an unknown tab is refused with a message and nothing changes; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c3",
+     "text": "every refused case gives the oracle's message and leaves the state unchanged (checked by later reads and the history depth): moving a workspace tab to the front puts it first and keeps the order of the others and the active tab; an unknown tab is refused with a message and nothing changes; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c4",
+     "text": "undo and redo restore and reapply the state exactly, with the oracle's history depths: moving a workspace tab to the front puts it first and keeps the order of the others and the active tab; an unknown tab is refused with a message and nothing changes; one undo step restores the previous state and redo reapplies it"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census44_gate/uisettings_part1.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part2.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part3.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9823"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0233",
+   "tests": [
+    "extra::FamUisettingsmodelWorkspaceToBack"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every main case of the table gives exactly the transcript of the independent oracle: moving a workspace tab to the back puts it last and keeps the order of the others and the active tab; an unknown tab is refused with a message and nothing changes; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c2",
+     "text": "the boundary and edge cases of the table (bounds on both sides, ties, repeats, empty and single-element inputs) give the oracle transcript: moving a workspace tab to the back puts it last and keeps the order of the others and the active tab; an unknown tab is refused with a message and nothing changes; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c3",
+     "text": "every refused case gives the oracle's message and leaves the state unchanged (checked by later reads and the history depth): moving a workspace tab to the back puts it last and keeps the order of the others and the active tab; an unknown tab is refused with a message and nothing changes; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c4",
+     "text": "undo and redo restore and reapply the state exactly, with the oracle's history depths: moving a workspace tab to the back puts it last and keeps the order of the others and the active tab; an unknown tab is refused with a message and nothing changes; one undo step restores the previous state and redo reapplies it"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census44_gate/uisettings_part1.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part2.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part3.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9824"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0057",
+   "tests": [
+    "extra::FamUisettingsmodelWorkspaceCycle"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every main case of the table gives exactly the transcript of the independent oracle: cycling the active workspace tab moves one tab forward or backward and wraps around at both ends; with no tabs it is refused with a message; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c2",
+     "text": "the boundary and edge cases of the table (bounds on both sides, ties, repeats, empty and single-element inputs) give the oracle transcript: cycling the active workspace tab moves one tab forward or backward and wraps around at both ends; with no tabs it is refused with a message; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c3",
+     "text": "every refused case gives the oracle's message and leaves the state unchanged (checked by later reads and the history depth): cycling the active workspace tab moves one tab forward or backward and wraps around at both ends; with no tabs it is refused with a message; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c4",
+     "text": "undo and redo restore and reapply the state exactly, with the oracle's history depths: cycling the active workspace tab moves one tab forward or backward and wraps around at both ends; with no tabs it is refused with a message; one undo step restores the previous state and redo reapplies it"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census44_gate/uisettings_part1.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part2.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part3.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9825"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0050",
+   "tests": [
+    "extra::FamUisettingsmodelScreenSet"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every main case of the table gives exactly the transcript of the independent oracle: setting the screen activates the named workspace tab (case sensitive) without changing the order or pin flags; an unknown name is refused with a message and nothing changes; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c2",
+     "text": "the boundary and edge cases of the table (bounds on both sides, ties, repeats, empty and single-element inputs) give the oracle transcript: setting the screen activates the named workspace tab (case sensitive) without changing the order or pin flags; an unknown name is refused with a message and nothing changes; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c3",
+     "text": "every refused case gives the oracle's message and leaves the state unchanged (checked by later reads and the history depth): setting the screen activates the named workspace tab (case sensitive) without changing the order or pin flags; an unknown name is refused with a message and nothing changes; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c4",
+     "text": "undo and redo restore and reapply the state exactly, with the oracle's history depths: setting the screen activates the named workspace tab (case sensitive) without changing the order or pin flags; an unknown name is refused with a message and nothing changes; one undo step restores the previous state and redo reapplies it"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census44_gate/uisettings_part1.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part2.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part3.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9826"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0235",
+   "tests": [
+    "extra::FamUisettingsmodelScenePinToggle"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every main case of the table gives exactly the transcript of the independent oracle: toggling the scene pin of a workspace tab flips only that tab's pin flag; an unknown tab is refused with a message and nothing changes; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c2",
+     "text": "the boundary and edge cases of the table (bounds on both sides, ties, repeats, empty and single-element inputs) give the oracle transcript: toggling the scene pin of a workspace tab flips only that tab's pin flag; an unknown tab is refused with a message and nothing changes; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c3",
+     "text": "every refused case gives the oracle's message and leaves the state unchanged (checked by later reads and the history depth): toggling the scene pin of a workspace tab flips only that tab's pin flag; an unknown tab is refused with a message and nothing changes; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c4",
+     "text": "undo and redo restore and reapply the state exactly, with the oracle's history depths: toggling the scene pin of a workspace tab flips only that tab's pin flag; an unknown tab is refused with a message and nothing changes; one undo step restores the previous state and redo reapplies it"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census44_gate/uisettings_part1.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part2.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part3.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9827"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0236",
+   "tests": [
+    "extra::FamUisettingsmodelStatusTextSet"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every main case of the table gives exactly the transcript of the independent oracle: setting the status text stores any text up to 120 characters (empty clears it); longer text is refused with a message and nothing changes; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c2",
+     "text": "the boundary and edge cases of the table (bounds on both sides, ties, repeats, empty and single-element inputs) give the oracle transcript: setting the status text stores any text up to 120 characters (empty clears it); longer text is refused with a message and nothing changes; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c3",
+     "text": "every refused case gives the oracle's message and leaves the state unchanged (checked by later reads and the history depth): setting the status text stores any text up to 120 characters (empty clears it); longer text is refused with a message and nothing changes; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c4",
+     "text": "undo and redo restore and reapply the state exactly, with the oracle's history depths: setting the status text stores any text up to 120 characters (empty clears it); longer text is refused with a message and nothing changes; one undo step restores the previous state and redo reapplies it"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census44_gate/uisettings_part1.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part2.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part3.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9828"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0063",
+   "tests": [
+    "extra::FamUisettingsmodelTogglePin"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every main case of the table gives exactly the transcript of the independent oracle: toggling the pin of the properties editor flips the pinned flag and keeps the current context and filter; with no contexts defined it is refused with a message; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c2",
+     "text": "the boundary and edge cases of the table (bounds on both sides, ties, repeats, empty and single-element inputs) give the oracle transcript: toggling the pin of the properties editor flips the pinned flag and keeps the current context and filter; with no contexts defined it is refused with a message; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c3",
+     "text": "every refused case gives the oracle's message and leaves the state unchanged (checked by later reads and the history depth): toggling the pin of the properties editor flips the pinned flag and keeps the current context and filter; with no contexts defined it is refused with a message; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c4",
+     "text": "undo and redo restore and reapply the state exactly, with the oracle's history depths: toggling the pin of the properties editor flips the pinned flag and keeps the current context and filter; with no contexts defined it is refused with a message; one undo step restores the previous state and redo reapplies it"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census44_gate/uisettings_part1.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part2.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part3.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9829"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0053",
+   "tests": [
+    "extra::FamUisettingsmodelSpaceContextCycle"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every main case of the table gives exactly the transcript of the independent oracle: cycling the properties context moves to the next or previous declared context and wraps at both ends; when the editor is pinned or has no contexts it is refused with a message and nothing changes; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c2",
+     "text": "the boundary and edge cases of the table (bounds on both sides, ties, repeats, empty and single-element inputs) give the oracle transcript: cycling the properties context moves to the next or previous declared context and wraps at both ends; when the editor is pinned or has no contexts it is refused with a message and nothing changes; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c3",
+     "text": "every refused case gives the oracle's message and leaves the state unchanged (checked by later reads and the history depth): cycling the properties context moves to the next or previous declared context and wraps at both ends; when the editor is pinned or has no contexts it is refused with a message and nothing changes; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c4",
+     "text": "undo and redo restore and reapply the state exactly, with the oracle's history depths: cycling the properties context moves to the next or previous declared context and wraps at both ends; when the editor is pinned or has no contexts it is refused with a message and nothing changes; one undo step restores the previous state and redo reapplies it"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census44_gate/uisettings_part1.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part2.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part3.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9830"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0165",
+   "tests": [
+    "extra::FamUisettingsmodelContextChange"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every main case of the table gives exactly the transcript of the independent oracle: changing the properties context to a named declared context selects it; an unknown context, a pinned editor and a bad context list are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c2",
+     "text": "the boundary and edge cases of the table (bounds on both sides, ties, repeats, empty and single-element inputs) give the oracle transcript: changing the properties context to a named declared context selects it; an unknown context, a pinned editor and a bad context list are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c3",
+     "text": "every refused case gives the oracle's message and leaves the state unchanged (checked by later reads and the history depth): changing the properties context to a named declared context selects it; an unknown context, a pinned editor and a bad context list are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c4",
+     "text": "undo and redo restore and reapply the state exactly, with the oracle's history depths: changing the properties context to a named declared context selects it; an unknown context, a pinned editor and a bad context list are refused with a message and change nothing; one undo step restores the previous state and redo reapplies it"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census44_gate/uisettings_part1.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part2.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part3.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9831"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0062",
+   "tests": [
+    "extra::FamUisettingsmodelStartFilter"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every main case of the table gives exactly the transcript of the independent oracle: starting a property filter stores a non-empty text up to 64 characters as the filter; empty or longer text is refused with a message and nothing changes; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c2",
+     "text": "the boundary and edge cases of the table (bounds on both sides, ties, repeats, empty and single-element inputs) give the oracle transcript: starting a property filter stores a non-empty text up to 64 characters as the filter; empty or longer text is refused with a message and nothing changes; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c3",
+     "text": "every refused case gives the oracle's message and leaves the state unchanged (checked by later reads and the history depth): starting a property filter stores a non-empty text up to 64 characters as the filter; empty or longer text is refused with a message and nothing changes; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c4",
+     "text": "undo and redo restore and reapply the state exactly, with the oracle's history depths: starting a property filter stores a non-empty text up to 64 characters as the filter; empty or longer text is refused with a message and nothing changes; one undo step restores the previous state and redo reapplies it"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census44_gate/uisettings_part1.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part2.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part3.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9832"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0058",
+   "tests": [
+    "extra::FamUisettingsmodelClearFilter"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every main case of the table gives exactly the transcript of the independent oracle: clearing the property filter empties the filter and keeps the context; when there is no filter it is refused with a message and nothing changes; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c2",
+     "text": "the boundary and edge cases of the table (bounds on both sides, ties, repeats, empty and single-element inputs) give the oracle transcript: clearing the property filter empties the filter and keeps the context; when there is no filter it is refused with a message and nothing changes; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c3",
+     "text": "every refused case gives the oracle's message and leaves the state unchanged (checked by later reads and the history depth): clearing the property filter empties the filter and keeps the context; when there is no filter it is refused with a message and nothing changes; one undo step restores the previous state and redo reapplies it"
+    },
+    {
+     "id": "c4",
+     "text": "undo and redo restore and reapply the state exactly, with the oracle's history depths: clearing the property filter empties the filter and keeps the context; when there is no filter it is refused with a message and nothing changes; one undo step restores the previous state and redo reapplies it"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census44_gate/uisettings_part1.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part2.json",
+    "parity/qc/w0_p2_census44_gate/uisettings_part3.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9833"
+   ]
+  }
+ ]
+}
