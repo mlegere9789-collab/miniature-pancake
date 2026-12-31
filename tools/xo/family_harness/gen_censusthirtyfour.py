@@ -307,6 +307,10 @@ def valid_probes(spec):
     if k == "count":
         mid = str((spec["lo"] + spec["hi"]) // 2)
         out += [("0" * (9 - len(mid)) + mid, mid), ("0" * (8 - len(mid)) + mid if len(mid) < 8 else mid, mid), ("-%d" % abs(spec["lo"]) if spec["lo"] <= 0 else "%d" % spec["lo"], "0" if spec["lo"] <= 0 else str(spec["lo"]))]
+        nines = max(int("9" * k) for k in range(1, 6) if int("9" * k) <= spec["hi"])
+        out.append((str(nines), str(nines)))
+        if spec["lo"] <= 0:
+            out.append(("-" + "0" * 9, "0"))
     else:
         assert spec["lo"] <= 1 <= spec["hi"]
         out += [("%.1f" % spec["hi"], "%.9g" % spec["hi"]), ("1e0", "1")]
@@ -325,7 +329,7 @@ def invalid_probes(spec):
     lo, hi = spec["lo"], spec["hi"]
     if k == "count":
         mid = str((spec["lo"] + spec["hi"]) // 2)
-        return [str(lo - 1), str(hi + 1), "1.5", "", "abc", "+" + mid, "1e2", " " + mid, mid + " ", "0x10", "0" * (10 - len(mid)) + mid, "-", "--1"]
+        return [str(lo - 1), str(hi + 1), "1.5", "", "abc", "+" + mid, "1e2", " " + mid, mid + " ", "0x10", "0" * (10 - len(mid)) + mid, "-", "--1", "-" + "0" * 10]
     return ["%.9g" % (lo - 0.001), "%.9g" % (hi + 0.001), "", "abc", "nan", "inf", "-inf", "0x1", "1,5", " 1", "1 ", ".", "1e", "--1"]
 
 

@@ -8,7 +8,7 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "the view parameter model_category_overrides is declared in the template model as a whole number from 0 to 500 with default 0: every declared value is accepted and stored in its canonical text (6 accepted texts), 13 other texts are refused with a message that names model_category_overrides and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+    "text": "the view parameter model_category_overrides is declared in the template model as a whole number from 0 to 500 with default 0: every declared value is accepted and stored in its canonical text (8 accepted texts), 14 other texts are refused with a message that names model_category_overrides and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
    },
    {
     "id": "c2",
@@ -27,8 +27,8 @@
     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
    }
   ],
-  "cases": 52,
-  "corpus": "tables of 52 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "cases": 55,
+  "corpus": "tables of 55 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "exact text, flag and count equality; no numeric tolerance"
@@ -46,7 +46,7 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "the view parameter annotation_category_overrides is declared in the template model as a whole number from 0 to 500 with default 0: every declared value is accepted and stored in its canonical text (6 accepted texts), 13 other texts are refused with a message that names annotation_category_overrides and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+    "text": "the view parameter annotation_category_overrides is declared in the template model as a whole number from 0 to 500 with default 0: every declared value is accepted and stored in its canonical text (8 accepted texts), 14 other texts are refused with a message that names annotation_category_overrides and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
    },
    {
     "id": "c2",
@@ -65,8 +65,8 @@
     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
    }
   ],
-  "cases": 52,
-  "corpus": "tables of 52 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "cases": 55,
+  "corpus": "tables of 55 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "exact text, flag and count equality; no numeric tolerance"
@@ -84,7 +84,7 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "the view parameter analytical_category_overrides is declared in the template model as a whole number from 0 to 500 with default 0: every declared value is accepted and stored in its canonical text (6 accepted texts), 13 other texts are refused with a message that names analytical_category_overrides and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+    "text": "the view parameter analytical_category_overrides is declared in the template model as a whole number from 0 to 500 with default 0: every declared value is accepted and stored in its canonical text (8 accepted texts), 14 other texts are refused with a message that names analytical_category_overrides and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
    },
    {
     "id": "c2",
@@ -103,8 +103,8 @@
     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
    }
   ],
-  "cases": 52,
-  "corpus": "tables of 52 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "cases": 55,
+  "corpus": "tables of 55 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "exact text, flag and count equality; no numeric tolerance"
@@ -122,7 +122,7 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "the view parameter import_category_overrides is declared in the template model as a whole number from 0 to 500 with default 0: every declared value is accepted and stored in its canonical text (6 accepted texts), 13 other texts are refused with a message that names import_category_overrides and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+    "text": "the view parameter import_category_overrides is declared in the template model as a whole number from 0 to 500 with default 0: every declared value is accepted and stored in its canonical text (8 accepted texts), 14 other texts are refused with a message that names import_category_overrides and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
    },
    {
     "id": "c2",
@@ -141,8 +141,8 @@
     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
    }
   ],
-  "cases": 52,
-  "corpus": "tables of 52 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "cases": 55,
+  "corpus": "tables of 55 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "exact text, flag and count equality; no numeric tolerance"
@@ -160,7 +160,7 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "the view parameter filter_overrides is declared in the template model as a whole number from 0 to 200 with default 0: every declared value is accepted and stored in its canonical text (6 accepted texts), 13 other texts are refused with a message that names filter_overrides and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+    "text": "the view parameter filter_overrides is declared in the template model as a whole number from 0 to 200 with default 0: every declared value is accepted and stored in its canonical text (8 accepted texts), 14 other texts are refused with a message that names filter_overrides and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
    },
    {
     "id": "c2",
@@ -179,8 +179,8 @@
     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
    }
   ],
-  "cases": 52,
-  "corpus": "tables of 52 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "cases": 55,
+  "corpus": "tables of 55 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "exact text, flag and count equality; no numeric tolerance"
@@ -198,7 +198,7 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "the view parameter workset_overrides is declared in the template model as a whole number from 0 to 200 with default 0: every declared value is accepted and stored in its canonical text (6 accepted texts), 13 other texts are refused with a message that names workset_overrides and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+    "text": "the view parameter workset_overrides is declared in the template model as a whole number from 0 to 200 with default 0: every declared value is accepted and stored in its canonical text (8 accepted texts), 14 other texts are refused with a message that names workset_overrides and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
    },
    {
     "id": "c2",
@@ -217,8 +217,8 @@
     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
    }
   ],
-  "cases": 52,
-  "corpus": "tables of 52 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "cases": 55,
+  "corpus": "tables of 55 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "exact text, flag and count equality; no numeric tolerance"
@@ -236,7 +236,7 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "the view parameter link_overrides is declared in the template model as a whole number from 0 to 200 with default 0: every declared value is accepted and stored in its canonical text (6 accepted texts), 13 other texts are refused with a message that names link_overrides and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+    "text": "the view parameter link_overrides is declared in the template model as a whole number from 0 to 200 with default 0: every declared value is accepted and stored in its canonical text (8 accepted texts), 14 other texts are refused with a message that names link_overrides and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
    },
    {
     "id": "c2",
@@ -255,8 +255,8 @@
     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
    }
   ],
-  "cases": 52,
-  "corpus": "tables of 52 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "cases": 55,
+  "corpus": "tables of 55 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "exact text, flag and count equality; no numeric tolerance"
@@ -540,7 +540,7 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "the view parameter scale is declared in the template model as a whole number from 1 to 10000 with default 100: every declared value is accepted and stored in its canonical text (7 accepted texts), 13 other texts are refused with a message that names scale and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+    "text": "the view parameter scale is declared in the template model as a whole number from 1 to 10000 with default 100: every declared value is accepted and stored in its canonical text (8 accepted texts), 14 other texts are refused with a message that names scale and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
    },
    {
     "id": "c2",
@@ -559,8 +559,8 @@
     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
    }
   ],
-  "cases": 53,
-  "corpus": "tables of 53 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "cases": 55,
+  "corpus": "tables of 55 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "exact text, flag and count equality; no numeric tolerance"
@@ -1230,7 +1230,7 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "the setting inactive_opacity of the view cube settings is declared as a whole number from 0 to 100 with default 50: every declared value is accepted and stored in its canonical text (6 accepted texts), 13 other texts are refused with a message that names inactive_opacity and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+    "text": "the setting inactive_opacity of the view cube settings is declared as a whole number from 0 to 100 with default 50: every declared value is accepted and stored in its canonical text (8 accepted texts), 14 other texts are refused with a message that names inactive_opacity and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
    },
    {
     "id": "c2",
@@ -1241,8 +1241,8 @@
     "text": "changes of inactive_opacity are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
    }
   ],
-  "cases": 34,
-  "corpus": "tables of 34 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 3 clauses",
+  "cases": 37,
+  "corpus": "tables of 37 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 3 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "exact text, flag and count equality; no numeric tolerance"
@@ -1440,7 +1440,7 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "the setting render_precision of the script editor settings is declared as a whole number from 1 to 1000 with default 128: every declared value is accepted and stored in its canonical text (7 accepted texts), 13 other texts are refused with a message that names render_precision and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+    "text": "the setting render_precision of the script editor settings is declared as a whole number from 1 to 1000 with default 128: every declared value is accepted and stored in its canonical text (8 accepted texts), 14 other texts are refused with a message that names render_precision and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
    },
    {
     "id": "c2",
@@ -1451,8 +1451,8 @@
     "text": "changes of render_precision are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
    }
   ],
-  "cases": 35,
-  "corpus": "tables of 35 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 3 clauses",
+  "cases": 37,
+  "corpus": "tables of 37 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 3 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "exact text, flag and count equality; no numeric tolerance"
@@ -1470,7 +1470,7 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "the setting backup_interval of the script editor settings is declared as a whole number from 1 to 1440 with default 60: every declared value is accepted and stored in its canonical text (7 accepted texts), 13 other texts are refused with a message that names backup_interval and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+    "text": "the setting backup_interval of the script editor settings is declared as a whole number from 1 to 1440 with default 60: every declared value is accepted and stored in its canonical text (8 accepted texts), 14 other texts are refused with a message that names backup_interval and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
    },
    {
     "id": "c2",
@@ -1481,8 +1481,8 @@
     "text": "changes of backup_interval are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
    }
   ],
-  "cases": 35,
-  "corpus": "tables of 35 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 3 clauses",
+  "cases": 37,
+  "corpus": "tables of 37 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 3 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "exact text, flag and count equality; no numeric tolerance"
@@ -1710,7 +1710,7 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "the setting zoom_percent of the print setup settings is declared as a whole number from 25 to 400 with default 100: every declared value is accepted and stored in its canonical text (7 accepted texts), 13 other texts are refused with a message that names zoom_percent and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+    "text": "the setting zoom_percent of the print setup settings is declared as a whole number from 25 to 400 with default 100: every declared value is accepted and stored in its canonical text (8 accepted texts), 14 other texts are refused with a message that names zoom_percent and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
    },
    {
     "id": "c2",
@@ -1721,8 +1721,8 @@
     "text": "changes of zoom_percent are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
    }
   ],
-  "cases": 35,
-  "corpus": "tables of 35 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 3 clauses",
+  "cases": 37,
+  "corpus": "tables of 37 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 3 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "exact text, flag and count equality; no numeric tolerance"
