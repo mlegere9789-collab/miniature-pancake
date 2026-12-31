@@ -1631,7 +1631,7 @@
   "statement": "Dino 8 keeps the NTR (GDL Transformations) feature as the command ntr of its transformation script: it answers the number of active steps as decimal text (0 when none), counting every accepted push and not the refused ones, and drops the newest n steps with del n (refused for a count of zero, a fraction or more than are active); at most 64 steps can be active; each push multiplies the active transformation on the right by the new step (the newest step acts on a point first); the script is refused with a message starting with the command name for a wrong number of words, a word that is not a finite plain decimal number, or (for scaling) a zero factor; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the step stack as it was.",
   "split_id": "D8-ARCHICAD-SPLITB-7959",
   "rest": "the reference language's own script semantics, matrix storage order, angle conventions and what a transformation does to library part shapes",
-  "corpus": "fam_censusfiftyfour_tests.cpp: 241 scripted lines of the transformation script command ntr with three probe points each, replayed against the independent model",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 245 scripted lines of the transformation script command ntr with three probe points each, replayed against the independent model",
   "tolerance": {
    "class": "EXACT",
    "threshold": "messages and step counts exactly; probe points within 1e-9 relative (and absolute 1e-9 near zero)"

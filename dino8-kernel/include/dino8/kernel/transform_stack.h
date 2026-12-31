@@ -7,6 +7,7 @@
 
 #include <cmath>
 #include <cstdlib>
+#include <initializer_list>
 #include <string>
 #include <vector>
 
@@ -25,21 +26,21 @@ struct Affine {
 
 inline Affine Compose(const Affine& a, const Affine& b) {   // a applied after b
   Affine o;
-  for (int i = 0; i < 3; ++i) {
-    for (int j = 0; j < 3; ++j) {
+  for (int i : {0, 1, 2}) {
+    for (int j : {0, 1, 2}) {
       double s = 0;
-      for (int k = 0; k < 3; ++k) s += a.r[i][k] * b.r[k][j];
+      for (int k : {0, 1, 2}) s += a.r[i][k] * b.r[k][j];
       o.r[i][j] = s;
     }
     double s = a.t[i];
-    for (int k = 0; k < 3; ++k) s += a.r[i][k] * b.t[k];
+    for (int k : {0, 1, 2}) s += a.r[i][k] * b.t[k];
     o.t[i] = s;
   }
   return o;
 }
 
+// Words are never empty (Run splits on blanks).
 inline bool ParseNumber(const std::string& t, double& out) {
-  if (t.empty()) return false;
   for (char c : t)
     if (!((c >= '0' && c <= '9') || c == '.' || c == '-' || c == '+' || c == 'e' || c == 'E')) return false;
   char* end = nullptr;
@@ -69,7 +70,7 @@ class TransformStack {
     const std::string& c = w[0];
     std::vector<double> a;
     for (size_t i = 1; i < w.size(); ++i) {
-      double v = 0;
+      double v{};
       if (!ParseNumber(w[i], v)) return {false, c + ": bad number " + w[i]};
       a.push_back(v);
     }
@@ -110,8 +111,8 @@ class TransformStack {
       }
     } else if (c == "xform") {
       if (a.size() != 12) return {false, c + ": needs 12 numbers"};
-      for (int i = 0; i < 3; ++i) {
-        for (int j = 0; j < 3; ++j) m.r[i][j] = a[static_cast<size_t>(i) * 4 + static_cast<size_t>(j)];
+      for (int i : {0, 1, 2}) {
+        for (int j : {0, 1, 2}) m.r[i][j] = a[static_cast<size_t>(i) * 4 + static_cast<size_t>(j)];
         m.t[i] = a[static_cast<size_t>(i) * 4 + 3];
       }
     } else {
@@ -126,11 +127,11 @@ class TransformStack {
   // The point after all active steps (the point itself when none is active).
   void Apply(const double in[3], double out[3]) const {
     if (stack_.empty()) {
-      for (int i = 0; i < 3; ++i) out[i] = in[i];
+      for (int i : {0, 1, 2}) out[i] = in[i];
       return;
     }
     const Affine& a = stack_.back();
-    for (int i = 0; i < 3; ++i) out[i] = a.r[i][0] * in[0] + a.r[i][1] * in[1] + a.r[i][2] * in[2] + a.t[i];
+    for (int i : {0, 1, 2}) out[i] = a.r[i][0] * in[0] + a.r[i][1] * in[1] + a.r[i][2] * in[2] + a.t[i];
   }
 
  private:

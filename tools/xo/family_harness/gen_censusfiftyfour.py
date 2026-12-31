@@ -316,7 +316,7 @@ GDL = [
      [["xform 1 0 0 0 0 1 0 0 0 0 1 0"], ["xform 2 0 0 1 0 3 0 2 0 0 4 3"], ["xform 1 2 3 4 5 6 7 8 9 10 11 12"], ["xform 0 -1 0 0 1 0 0 0 0 0 1 0"], ["xform 1 0 0 0 0 1 0 0 0 0 0 0"],
       ["xform 1 2 3"], ["xform 1 0 0 0 0 1 0 0 0 0 1 0 0"], ["xform"], ["xform 1 0 0 0 0 1 0 0 0 0 1 x"], ["xform 1 1 0 0 0 1 0 0 0 0 1 0", "addx 1"], ["addx 1", "xform 1 1 0 0 0 1 0 0 0 0 1 0"]]),
     ("D8-ARCHICAD-CENSUS-0413", "GdlNtr", "ntr", "NTR (GDL Transformations) that returns the number of active transformations", "answers the number of active steps as decimal text (0 when none), counting every accepted push and not the refused ones, and drops the newest n steps with del n (refused for a count of zero, a fraction or more than are active); at most 64 steps can be active",
-     [["ntr"], ["addx 1", "ntr"], ["addx 1", "rotz 5", "mul2 2 2", "ntr"], ["addx 1", "mulx 0", "ntr"], ["addx 1", "addx abc", "ntr"], ["ntr 1"], ["addx 1", "addy 1", "addz 1", "del 2", "ntr"], ["addx 1", "del 1", "ntr"], ["del 1"], ["addx 1", "del 0"],
+     [["ntr"], [""], ["   "], ["addx 1", ""], ["addx 1", "ntr"], ["addx 1", "rotz 5", "mul2 2 2", "ntr"], ["addx 1", "mulx 0", "ntr"], ["addx 1", "addx abc", "ntr"], ["ntr 1"], ["addx 1", "addy 1", "addz 1", "del 2", "ntr"], ["addx 1", "del 1", "ntr"], ["del 1"], ["addx 1", "del 0"],
       ["addx 1", "del 2"], ["addx 1", "del 1.5"], ["addx 1", "del"], ["addx 1", "del 1 1"], ["addx 1", "del x"], ["addx 1", "del 1", "del 1"], ["addx 1", "addy 2", "del 1", "addz 3", "ntr"]] + [["addx 1"] * 64 + ["ntr"], ["addx 1"] * 65 + ["ntr"], ["addx 1"] * 64 + ["del 1", "addy 1", "ntr"]]),
 ]
 for rid, test, cmd, desc, eff, cs in GDL:
