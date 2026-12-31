@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 88,
+"original": "ms::MkChoice(\"duct.tag_content\", {\"size\", \"system\", \"both\"}, \"size\"),",
+"mutated": "ms::MkChoice(\"duct.tag_content\", {\"size\", \"system\", \"both\"}, \"system\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 88,
+"original": "ms::MkChoice(\"duct.tag_content\", {\"size\", \"system\", \"both\"}, \"size\"),",
+"mutated": "ms::MkChoice(\"duct.tag_contentx\", {\"size\", \"system\", \"both\"}, \"size\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 88,
+"original": "ms::MkChoice(\"duct.tag_content\", {\"size\", \"system\", \"both\"}, \"size\"),",
+"mutated": "ms::MkChoice(\"duct.tag_content\", {\"sizez\", \"system\", \"both\"}, \"size\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 88,
+"original": "ms::MkChoice(\"duct.tag_content\", {\"size\", \"system\", \"both\"}, \"size\"),",
+"mutated": "ms::MkChoice(\"duct.tag_content\", {\"size\", \"system\"}, \"size\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 88,
+"original": "ms::MkChoice(\"duct.tag_content\", {\"size\", \"system\", \"both\"}, \"size\"),",
+"mutated": "ms::MkChoice(\"duct.tag_content\", {\"size\", \"system\", \"both\", \"zz\"}, \"size\"),",
+"status": "killed",
+"round": "word added"
+}
+]

@@ -1,0 +1,82 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 38,
+"original": "ms::MkReal(\"analytical.node_merge_distance_mm\", 10, 0.1, 5000, false),",
+"mutated": "ms::MkReal(\"analytical.node_merge_distance_mm\", 10.5, 0.1, 5000, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 38,
+"original": "ms::MkReal(\"analytical.node_merge_distance_mm\", 10, 0.1, 5000, false),",
+"mutated": "ms::MkReal(\"analytical.node_merge_distance_mmx\", 10, 0.1, 5000, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 38,
+"original": "ms::MkReal(\"analytical.node_merge_distance_mm\", 10, 0.1, 5000, false),",
+"mutated": "ms::MkReal(\"analytical.node_merge_distance_mm\", 10, 0.101, 5000, false),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 38,
+"original": "ms::MkReal(\"analytical.node_merge_distance_mm\", 10, 0.1, 5000, false),",
+"mutated": "ms::MkReal(\"analytical.node_merge_distance_mm\", 10, 0.099, 5000, false),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 38,
+"original": "ms::MkReal(\"analytical.node_merge_distance_mm\", 10, 0.1, 5000, false),",
+"mutated": "ms::MkReal(\"analytical.node_merge_distance_mm\", 10, 0.1, 5005.0, false),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 38,
+"original": "ms::MkReal(\"analytical.node_merge_distance_mm\", 10, 0.1, 5000, false),",
+"mutated": "ms::MkReal(\"analytical.node_merge_distance_mm\", 10, 0.1, 4995.0, false),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 38,
+"original": "ms::MkReal(\"analytical.node_merge_distance_mm\", 10, 0.1, 5000, false),",
+"mutated": "ms::MkReal(\"analytical.node_merge_distance_mm\", 10, 0.1, 5000, true),",
+"status": "killed",
+"round": "exclusive bound flag flipped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 77,
+"original": "std::snprintf(b, sizeof b, \"%.10g\", v);",
+"mutated": "std::snprintf(b, sizeof b, \"%.11g\", v);",
+"status": "killed",
+"round": "real text precision raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 77,
+"original": "std::snprintf(b, sizeof b, \"%.10g\", v);",
+"mutated": "std::snprintf(b, sizeof b, \"%.9g\", v);",
+"status": "killed",
+"round": "real text precision lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 77,
+"original": "std::snprintf(b, sizeof b, \"%.10g\", v);",
+"mutated": "std::snprintf(b, sizeof b, \"%.17g\", v);",
+"status": "killed",
+"round": "real text precision raised far"
+}
+]

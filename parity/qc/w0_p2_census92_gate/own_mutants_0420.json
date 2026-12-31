@@ -1,0 +1,29 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/censusninetytwo_outline.h",
+  "original": "const std::string key = LowerAscii(w[1]);",
+  "mutated": "context_.clear(); const std::string key = LowerAscii(w[1]);",
+  "why": "filter clears the edit context",
+  "test": "extra::FamCensusNinetyTwoOutlinerFilter",
+  "status": "killed",
+  "first_failing_check": "FAILED: D8-SKETCHUP-CENSUS-0420 [while_one_component_is_open#8 filter gamma] model text"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/censusninetytwo_outline.h",
+  "original": "const std::string key = LowerAscii(w[1]);",
+  "mutated": "for (Node& q : nodes_) q.expanded = true; const std::string key = LowerAscii(w[1]);",
+  "why": "filter opens every fold",
+  "test": "extra::FamCensusNinetyTwoOutlinerFilter",
+  "status": "killed",
+  "first_failing_check": "FAILED: D8-SKETCHUP-CENSUS-0420 [ignores_fold#8 filter pane] model text"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/censusninetytwo_outline.h",
+  "original": "const std::string key = LowerAscii(w[1]);",
+  "mutated": "redo_.clear(); const std::string key = LowerAscii(w[1]);",
+  "why": "filter empties the redo list",
+  "test": "extra::FamCensusNinetyTwoOutlinerFilter",
+  "status": "killed",
+  "first_failing_check": "FAILED: D8-SKETCHUP-CENSUS-0420 [after_an_undo_the_redo_list_is_kept#9 filter eps] undo and redo depths"
+ }
+]
