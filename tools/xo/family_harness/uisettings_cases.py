@@ -36,7 +36,7 @@ def prop_rows():
         C(1, "second property independent", "set_bool ui.on 0", "get ui.on", "get wm.flag", "isset ui.on", "isset wm.flag"),
         C(2, "same value twice counts two steps", "set_bool wm.flag 1", "set_bool wm.flag 1", "depth", "get wm.flag"),
         C(2, "setting the default value marks it set", "set_bool wm.flag 0", "isset wm.flag", "get wm.flag", "depth"),
-        C(3, "unknown name", "set_bool unknown.name 1", "depth"),
+        C(3, "unknown name", "set_bool unknown.name 1", "get unknown.name", "isset unknown.name", "depth"),
         C(3, "integer property refused", "set_bool wm.count 1", "get wm.count", "depth"),
         C(3, "enum property refused", "set_bool wm.mode 1", "get wm.mode", "depth"),
         C(3, "duplicate declaration", "decl_bool wm.flag 1", "get wm.flag"),
@@ -111,7 +111,7 @@ def prop_rows():
         C(3, "repeated item declaration", "decl_enum bad.e 0 a,a", "get bad.e"),
         C(3, "default index past the items", "decl_enum bad.i 3 a,b,c", "get bad.i"),
         C(3, "no items", "decl_enum bad.n 0 ~", "get bad.n"),
-        C(3, "item with a bad name", "decl_enum bad.m 0 a,b-c", "decl_enum bad.k 0 a,,b"),
+        C(3, "item with a bad name", "decl_enum bad.m 0 a,b-c", "decl_enum bad.k 0 a,,b", "decl_enum bad.f 0 a-b,c", "decl_enum bad.e 0 ,a"),
         C(4, "undo and redo", *U(["set_enum wm.mode blue"], "get wm.mode", "isset wm.mode")),
     ])
     # ---- toggle
@@ -244,8 +244,8 @@ def key_rows():
         C(1, "ids continue after the factory items", "key_add global a.b A -", "key_add view c.d B s", "key_add global e.f C a"),
         C(1, "modifiers are put in canonical order", "key_add global a.b A sc", "key_add global a.c A asc", "key_add global a.d A as", "key_add global a.e A ca", "list global"),
         C(2, "every kind of key", "key_add global k.a F1 -", "key_add global k.b F12 -", "key_add global k.c 0 -", "key_add global k.d 9 -", "key_add global k.e Z -", "key_add global k.f SPACE -", "key_add global k.j F9 -", "key_add global k.k F10 -", "key_add global k.l F11 -", "key_add global k.g TAB -", "key_add global k.h RET -", "key_add global k.i ESC -", "list view", "list global"),
-        C(2, "operator name characters", "key_add global A_b.9 A -", "list global"),
-        C(3, "function key past the last", "key_add global a.b F13 -", "key_add global a.b F0 -", "key_add global a.b F01 -", "key_add global a.b F99 -", "depth"),
+        C(2, "operator name characters", "key_add global A_b.9 A -", "key_add global op0.x5 A -", "key_add global op9.zZ A -", "list global"),
+        C(3, "function key past the last", "key_add global a.b F13 -", "key_add global a.b F0 -", "key_add global a.b F01 -", "key_add global a.b F99 -", "key_add global a.b F1A -", "key_add global a.b FA -", "key_add global a.b F123 -", "key_add global a.b F10x -", "depth"),
         C(3, "bad key text", "key_add global a.b a -", "key_add global a.b AB -", "key_add global a.b ~ -", "key_add global a.b F -", "key_add global a.b @ -", "depth"),
         C(3, "bad modifiers", "key_add global a.b A cc", "key_add global a.b A x", "key_add global a.b A c-", "key_add global a.b A ~", "key_add global a.b A ccs", "depth"),
         C(3, "bad operator name", "key_add global a-b A -", "key_add global ~ A -", "key_add global a\\_b A -", "depth"),
@@ -300,6 +300,7 @@ def key_rows():
         C(2, "modifier order does not matter", "key_add global x.y A cs", "key_add global x.z A sc", "conflicts global"),
         C(2, "same key different modifiers", "key_add view x.y A s", "conflicts view"),
         C(2, "removed items are ignored", "key_add global x.y S c", "key_remove global 1", "conflicts global", "key_restore global 1", "conflicts global"),
+        C(2, "a removed first item does not hide later clashes", "key_add global x.y O c", "key_remove global 1", "conflicts global", "key_remove global 2", "conflicts global"),
         C(2, "an edit creates and resolves a clash", "key_edit global 2 S c", "conflicts global", "key_edit global 2 P c", "conflicts global"),
         C(2, "keymaps are checked separately", "key_add view x.y S c", "conflicts view", "conflicts global"),
         C(3, "unknown keymap", "conflicts nomap"),
@@ -322,7 +323,7 @@ def key_rows():
         C(2, "round trip: export, import of that text, export", "key_add global a.b A sc", "key_edit global 1 Q a", "key_remove view 6", "export", "@roundtrip", "export", "list global"),
         C(3, "unknown keymap", "import map\\_nomap\\n", "list global", "depth"),
         C(3, "item before any map", "import item\\_a.b\\_A\\_c\\n", "depth"),
-        C(3, "missing final line end", "import map\\_global\\nitem\\_a.b\\_A\\_c", "depth"),
+        C(3, "missing final line end", "import map\\_global\\nitem\\_a.b\\_A\\_c", "import x", "import map\\_global", "depth"),
         C(3, "empty line inside", "import map\\_global\\n\\nitem\\_a.b\\_A\\_c\\n", "depth"),
         C(3, "line of the wrong shape", "import map\\_global\\nitem\\_a.b\\_A\\n", "import map\\_global\\_x\\n", "import foo\\_bar\\n", "import map\\n", "depth"),
         C(3, "bad key, modifiers and operator", "import map\\_global\\nitem\\_a.b\\_a\\_c\\n", "import map\\_global\\nitem\\_a.b\\_A\\_zz\\n", "import map\\_global\\nitem\\_a-b\\_A\\_c\\n", "depth"),
@@ -346,6 +347,8 @@ def ws_rows():
         C(2, "a four digit suffix is not a copy suffix", "workspace A.1234", "ws_dup A.1234", "ws_list"),
         C(2, "a suffix of three digits needs the dot", "workspace A001", "ws_dup A001", "ws_list"),
         C(2, "a name that is only a suffix", "workspace .001", "ws_dup .001", "ws_list"),
+        C(2, "a name of 63 characters is accepted", "workspace " + "w" * 63, "ws_list"),
+        C(2, "digits of the copy suffix", "workspace B.000", "workspace C.999", "workspace D.00/", "workspace E.00:", "ws_dup B.000", "ws_dup C.999", "ws_dup D.00/", "ws_dup E.00:", "ws_list"),
         C(2, "names of the longest length", "workspace " + "n" * 59, "ws_dup " + "n" * 59, "ws_list"),
         C(3, "copy name would be too long", "workspace " + "m" * 60, "ws_dup " + "m" * 60, "ws_list"),
         C(3, "unknown tab", "ws_dup Nothing", "depth"),
@@ -430,7 +433,7 @@ def edit_rows():
         C(1, "pin and unpin", "toggle_pin", "editor", "toggle_pin", "editor"),
         C(1, "the context is kept", "ctx_change world", "toggle_pin", "editor"),
         C(2, "pinning keeps the filter", "filter_start abc", "toggle_pin", "editor"),
-        C(3, "no contexts defined", "contexts ~", "toggle_pin", "editor", "depth"),
+        C(3, "no contexts defined", "@bare", "toggle_pin", "editor", "depth"),
         C(4, "undo and redo", *U(["toggle_pin"], "editor")),
     ])
     R["ctx_cycle"] = ("edit", [
@@ -441,7 +444,7 @@ def edit_rows():
         C(2, "one context only", "contexts only", "ctx_cycle 1", "ctx_cycle 0", "editor", "depth"),
         C(2, "unpinning allows it again", "toggle_pin", "toggle_pin", "ctx_cycle 1", "editor"),
         C(3, "pinned", "toggle_pin", "ctx_cycle 1", "ctx_cycle 0", "editor", "depth"),
-        C(3, "no contexts defined", "contexts ~", "ctx_cycle 1", "depth"),
+        C(3, "no contexts defined", "@bare", "ctx_cycle 1", "ctx_cycle 0", "editor", "depth"),
         C(4, "undo and redo", *U(["ctx_cycle 1"], "editor")),
     ])
     R["ctx_change"] = ("edit", [
@@ -452,7 +455,8 @@ def edit_rows():
         C(3, "unknown context", "ctx_change nothing", "editor", "depth"),
         C(3, "pinned", "toggle_pin", "ctx_change world", "editor", "depth"),
         C(3, "unknown context is reported before the pin", "toggle_pin", "ctx_change nothing", "depth"),
-        C(3, "definition refusals", "contexts a,a", "contexts a,b-c", "contexts a,,b", "editor"),
+        C(3, "definition refusals", "contexts a,a", "contexts a,b-c", "contexts a,,b", "contexts b-c,a", "contexts ~", "editor"),
+        C(2, "a new definition resets the pin and the filter", "toggle_pin", "filter_start abc", "ctx_change world", "editor", "contexts a,b", "editor"),
         C(4, "undo and redo", *U(["ctx_change world"], "editor")),
         C(4, "a context definition empties both lists", "ctx_change world", "depth", "contexts a,b", "depth", "toggle_pin", "undo", "depth", "contexts c,d", "depth", "editor"),
     ])
@@ -463,7 +467,7 @@ def edit_rows():
         C(2, "exactly 64 characters", "filter_start " + "f" * 64, "editor"),
         C(3, "65 characters", "filter_start " + "f" * 65, "editor", "depth"),
         C(3, "empty filter", "filter_start ~", "editor", "depth"),
-        C(3, "no contexts defined still takes a filter", "contexts ~", "filter_start abc", "editor"),
+        C(3, "no contexts defined still takes a filter", "@bare", "filter_start abc", "editor", "filter_clear", "editor"),
         C(4, "undo and redo", *U(["filter_start abc"], "editor")),
     ])
     R["filter_clear"] = ("edit", [

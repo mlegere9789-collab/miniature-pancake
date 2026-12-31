@@ -63,10 +63,14 @@ bool ValidKey(const std::string& key) {
   if (key.size() == 1) return (key[0] >= 'A' && key[0] <= 'Z') || (key[0] >= '0' && key[0] <= '9');
   for (const char* f : kFixed)
     if (key == f) return true;
-  if (key.size() >= 2 && key.size() <= 3 && key[0] == 'F') {
-    for (std::size_t i = 1; i < key.size(); ++i)
+  if (key.size() >= 2 && key[0] == 'F' && key[1] != '0') {
+    int n = 0;
+    for (std::size_t i = 1; i < key.size(); ++i) {
       if (key[i] < '0' || key[i] > '9') return false;
-    return key[1] != '0' && std::stoi(key.substr(1)) <= 12;
+      n = n * 10 + (key[i] - '0');
+      if (n > 12) return false;
+    }
+    return true;
   }
   return false;
 }
@@ -84,9 +88,10 @@ bool CanonMods(const std::string& in, std::string& out) {
     if (k == std::string::npos || has[k]) return false;
     has[k] = true;
   }
-  out.clear();
+  std::string ordered;
   for (std::size_t k = 0; k < 3; ++k)
-    if (has[k]) out += "csa"[k];
+    if (has[k]) ordered += "csa"[k];
+  out = ordered;
   return true;
 }
 
@@ -211,7 +216,7 @@ Outcome Model::AddDecl(const std::string& name, const Decl& d, const Value& def)
 Outcome Model::DeclareBool(const std::string& name, bool def) {
   Decl d;  // a default Decl is a boolean
   Value v;
-  v.i = def ? 1 : 0;
+  v.i = def;
   return AddDecl(name, d, v);
 }
 
@@ -278,7 +283,7 @@ Outcome Model::WriteValue(const std::string& name, Kind kind, const Value& v, bo
 
 Outcome Model::SetBool(const std::string& name, bool v) {
   Value x;
-  x.i = v ? 1 : 0;
+  x.i = v;
   return WriteValue(name, Kind::Boolean, x, true);
 }
 
@@ -333,7 +338,7 @@ Outcome Model::Toggle(const std::string& name) {
   const std::size_t at = Lookup(name, Kind::Boolean, fail);
   if (at == decl_names_.size()) return fail;
   Value x;
-  x.i = state_.values[at].i != 0 ? 0 : 1;
+  x.i = state_.values[at].i == 0;
   return WriteValue(name, Kind::Boolean, x, true);
 }
 
@@ -413,7 +418,7 @@ Outcome Model::OperatorDefaults(const std::string& prefix) {
   State next = state_;
   std::size_t hits = 0;
   for (std::size_t i = 0; i < decl_names_.size(); ++i) {
-    if (decl_names_[i].compare(0, prefix.size() + 1, prefix + ".") != 0) continue;
+    if (decl_names_.at(i).compare(0, prefix.size() + 1, prefix + ".") != 0) continue;
     next.values[i] = defaults_[i];
     next.is_set[i] = false;
     ++hits;

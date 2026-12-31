@@ -690,11 +690,11 @@
   "rest": "conflicts across different keymaps or editors and the reference application's own conflict rules",
   "counts": {
    "1": 4,
-   "2": 6,
+   "2": 7,
    "3": 1,
    "4": 0
   },
-  "corpus": "11 scripted cases (4 main, 6 edge, 1 refusal, 0 undo and redo) run against the kernel model, expected transcripts from tools/xo/family_harness/oracle_uisettings.py",
+  "corpus": "12 scripted cases (4 main, 7 edge, 1 refusal, 0 undo and redo) run against the kernel model, expected transcripts from tools/xo/family_harness/oracle_uisettings.py",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every transcript line is compared as exact text; floats are printed with 12 significant digits"
@@ -802,11 +802,11 @@
   "rest": "the contents of a workspace (layouts, screens, mode and tool settings) and the reference application's naming rule",
   "counts": {
    "1": 4,
-   "2": 8,
+   "2": 10,
    "3": 3,
    "4": 2
   },
-  "corpus": "17 scripted cases (4 main, 8 edge, 3 refusal, 2 undo and redo) run against the kernel model, expected transcripts from tools/xo/family_harness/oracle_uisettings.py",
+  "corpus": "19 scripted cases (4 main, 10 edge, 3 refusal, 2 undo and redo) run against the kernel model, expected transcripts from tools/xo/family_harness/oracle_uisettings.py",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every transcript line is compared as exact text; floats are printed with 12 significant digits"
@@ -1202,11 +1202,11 @@
   "rest": "the reference application's context availability rules and the editor interface",
   "counts": {
    "1": 2,
-   "2": 2,
+   "2": 3,
    "3": 4,
    "4": 2
   },
-  "corpus": "10 scripted cases (2 main, 2 edge, 4 refusal, 2 undo and redo) run against the kernel model, expected transcripts from tools/xo/family_harness/oracle_uisettings.py",
+  "corpus": "11 scripted cases (2 main, 3 edge, 4 refusal, 2 undo and redo) run against the kernel model, expected transcripts from tools/xo/family_harness/oracle_uisettings.py",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every transcript line is compared as exact text; floats are printed with 12 significant digits"
