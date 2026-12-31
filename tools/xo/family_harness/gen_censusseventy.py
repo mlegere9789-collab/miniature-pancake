@@ -64,7 +64,7 @@ SPEC = [
     (A + "0908", "plot.offset_relative_to", "c", "printable_area", ["printable_area", "paper_edge"]),
     (A + "0909", "plot.style_behaviour", "c", "colour_dependent", ["colour_dependent", "named"]),
     (A + "0957", "create3d.deletion_control", "c", "ask", ["keep_nothing", "keep_profiles", "ask"]),
-    (A + "0875", "display.rendered_smoothness", "r", 0.5, (0.01, 10.0, False)),
+    (A + "0875", "display.rendered_smoothness", "r", 0.5, (0.0, 10.0, True)),
     (A + "0968", "grips.selected_colour", "k", "#FF0000", None),
     (A + "0969", "grips.hover_colour", "k", "#FF7F00", None),
     (A + "0966", "select.crossing_colour", "k", "#00AA00", None),
@@ -477,7 +477,7 @@ def emit(reg):
 def rows_json(rows):
     out = []
     for r in rows:
-        notes = "P2 census70 2026-12-30: test extra::%s in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses %s all asserted; narrowed to %s, remainder in open row %s" % (
+        notes = "P2 census70 2026-12-31: test extra::%s in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses %s all asserted; narrowed to %s, remainder in open row %s" % (
             r["test"], ", ".join(sorted(r["clauses"])), r["op"], r["split"])
         out.append({"id": r["id"], "split_id": r["split"], "test": "extra::" + r["test"], "program": r["id"].split("-")[1].lower(), "op": r["op"], "statement": r["statement"],
                     "corpus": r["corpus"], "tolerance": tolerance(), "clauses": [{"id": c, "text": r["clauses"][c]} for c in sorted(r["clauses"])],

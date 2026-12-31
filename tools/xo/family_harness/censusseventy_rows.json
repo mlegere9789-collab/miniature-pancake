@@ -38,7 +38,7 @@
    }
   ],
   "rest": "what the setting does in the application (shows scroll bars in the canvas), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyUiScrollBars in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting ui.scroll_bars as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-AUTOCAD-SPLITB-3101"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyUiScrollBars in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting ui.scroll_bars as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-AUTOCAD-SPLITB-3101"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0863",
@@ -79,7 +79,7 @@
    }
   ],
   "rest": "what the setting does in the application (switches toolbar icons to 32 pixels), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyUiLargeToolbarButtons in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting ui.large_toolbar_buttons as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-AUTOCAD-SPLITB-3102"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyUiLargeToolbarButtons in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting ui.large_toolbar_buttons as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-AUTOCAD-SPLITB-3102"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0867",
@@ -120,7 +120,7 @@
    }
   ],
   "rest": "what the setting does in the application (shows the layout tab strip), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyLayoutShowTabs in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting layout.show_tabs as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-AUTOCAD-SPLITB-3103"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyLayoutShowTabs in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting layout.show_tabs as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-AUTOCAD-SPLITB-3103"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0868",
@@ -161,7 +161,7 @@
    }
   ],
   "rest": "what the setting does in the application (shows the margin dotted line in layouts), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyLayoutShowPrintableArea in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting layout.show_printable_area as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-AUTOCAD-SPLITB-3104"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyLayoutShowPrintableArea in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting layout.show_printable_area as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-AUTOCAD-SPLITB-3104"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0869",
@@ -202,7 +202,7 @@
    }
   ],
   "rest": "what the setting does in the application (shows paper as a sheet in layouts), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyLayoutShowPaperBackground in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting layout.show_paper_background as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-AUTOCAD-SPLITB-3105"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyLayoutShowPaperBackground in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting layout.show_paper_background as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-AUTOCAD-SPLITB-3105"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0870",
@@ -243,7 +243,7 @@
    }
   ],
   "rest": "what the setting does in the application (shows a shadow behind the paper in layouts), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyLayoutShowPaperShadow in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting layout.show_paper_shadow as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-AUTOCAD-SPLITB-3106"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyLayoutShowPaperShadow in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting layout.show_paper_shadow as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-AUTOCAD-SPLITB-3106"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0871",
@@ -284,7 +284,7 @@
    }
   ],
   "rest": "what the setting does in the application (opens page setup on new layout), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyLayoutPageSetupForNew in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting layout.page_setup_for_new as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-AUTOCAD-SPLITB-3107"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyLayoutPageSetupForNew in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting layout.page_setup_for_new as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-AUTOCAD-SPLITB-3107"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0872",
@@ -325,7 +325,7 @@
    }
   ],
   "rest": "what the setting does in the application (adds a viewport automatically in new layouts), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyLayoutViewportForNew in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting layout.viewport_for_new as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-AUTOCAD-SPLITB-3108"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyLayoutViewportForNew in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting layout.viewport_for_new as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-AUTOCAD-SPLITB-3108"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0878",
@@ -366,7 +366,7 @@
    }
   ],
   "rest": "what the setting does in the application (highlights only the frame of selected images), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyDisplayRasterFrameOnly in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting display.raster_frame_only as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-AUTOCAD-SPLITB-3109"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyDisplayRasterFrameOnly in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting display.raster_frame_only as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-AUTOCAD-SPLITB-3109"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0879",
@@ -407,7 +407,7 @@
    }
   ],
   "rest": "what the setting does in the application (displays text as boundary boxes), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyDisplayTextFrameOnly in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting display.text_frame_only as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-AUTOCAD-SPLITB-3110"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyDisplayTextFrameOnly in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting display.text_frame_only as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-AUTOCAD-SPLITB-3110"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0880",
@@ -448,7 +448,7 @@
    }
   ],
   "rest": "what the setting does in the application (shows silhouette edges in wireframe), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyDisplayTrueSilhouettes in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting display.true_silhouettes as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-AUTOCAD-SPLITB-3111"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyDisplayTrueSilhouettes in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting display.true_silhouettes as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-AUTOCAD-SPLITB-3111"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0890",
@@ -489,7 +489,7 @@
    }
   ],
   "rest": "what the setting does in the application (writes a .bak file), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventySaveBackupCopy in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting save.backup_copy as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-AUTOCAD-SPLITB-3112"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventySaveBackupCopy in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting save.backup_copy as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-AUTOCAD-SPLITB-3112"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0891",
@@ -530,7 +530,7 @@
    }
   ],
   "rest": "what the setting does in the application (checks each object when read), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventySaveFullCrc in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting save.full_crc as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-AUTOCAD-SPLITB-3113"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventySaveFullCrc in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting save.full_crc as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-AUTOCAD-SPLITB-3113"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0892",
@@ -571,7 +571,7 @@
    }
   ],
   "rest": "what the setting does in the application (writes session text to a log file), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventySaveSessionLog in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting save.session_log as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-AUTOCAD-SPLITB-3114"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventySaveSessionLog in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting save.session_log as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-AUTOCAD-SPLITB-3114"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0894",
@@ -612,7 +612,7 @@
    }
   ],
   "rest": "what the setting does in the application (shows full path in the title bar), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyUiFullPathInTitle in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting ui.full_path_in_title as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-AUTOCAD-SPLITB-3115"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyUiFullPathInTitle in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting ui.full_path_in_title as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-AUTOCAD-SPLITB-3115"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0896",
@@ -653,7 +653,7 @@
    }
   ],
   "rest": "what the setting does in the application (permits in-place editing by others), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyXrefAllowRefeditByOthers in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting xref.allow_refedit_by_others as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-AUTOCAD-SPLITB-3116"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyXrefAllowRefeditByOthers in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting xref.allow_refedit_by_others as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-AUTOCAD-SPLITB-3116"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0924",
@@ -694,7 +694,7 @@
    }
   ],
   "rest": "what the setting does in the application (sounds a beep on invalid input), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyGeneralBeepOnError in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting general.beep_on_error as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-AUTOCAD-SPLITB-3117"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyGeneralBeepOnError in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting general.beep_on_error as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-AUTOCAD-SPLITB-3117"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0928",
@@ -735,7 +735,7 @@
    }
   ],
   "rest": "what the setting does in the application (opens database tables read only), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyGeneralTablesReadOnly in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting general.tables_read_only as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-AUTOCAD-SPLITB-3118"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyGeneralTablesReadOnly in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting general.tables_read_only as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-AUTOCAD-SPLITB-3118"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0933",
@@ -776,7 +776,7 @@
    }
   ],
   "rest": "what the setting does in the application (shows hyperlink text in a tooltip), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyHyperlinkTooltip in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hyperlink.tooltip as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-AUTOCAD-SPLITB-3119"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyHyperlinkTooltip in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting hyperlink.tooltip as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-AUTOCAD-SPLITB-3119"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0939",
@@ -817,7 +817,7 @@
    }
   ],
   "rest": "what the setting does in the application (makes new dimensions associative), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyDimAssociative in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting dim.associative as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-AUTOCAD-SPLITB-3120"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyDimAssociative in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting dim.associative as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-AUTOCAD-SPLITB-3120"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0942",
@@ -858,7 +858,7 @@
    }
   ],
   "rest": "what the setting does in the application (skips negative Z snaps), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventySnapIgnoreNegativeZ in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting snap.ignore_negative_z as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-AUTOCAD-SPLITB-3121"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventySnapIgnoreNegativeZ in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting snap.ignore_negative_z as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-AUTOCAD-SPLITB-3121"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0945",
@@ -899,7 +899,7 @@
    }
   ],
   "rest": "what the setting does in the application (shows polar path line), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyTrackShowPolarVector in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting track.show_polar_vector as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-AUTOCAD-SPLITB-3122"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyTrackShowPolarVector in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting track.show_polar_vector as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-AUTOCAD-SPLITB-3122"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0952",
@@ -940,7 +940,7 @@
    }
   ],
   "rest": "what the setting does in the application (draws Z axis in the cursor), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyCrosshairShowZAxis in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting crosshair.show_z_axis as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-AUTOCAD-SPLITB-3123"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyCrosshairShowZAxis in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting crosshair.show_z_axis as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-AUTOCAD-SPLITB-3123"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0961",
@@ -981,7 +981,7 @@
    }
   ],
   "rest": "what the setting does in the application (clicking blank area starts a window), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventySelectImpliedWindow in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting select.implied_window as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-AUTOCAD-SPLITB-3124"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventySelectImpliedWindow in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting select.implied_window as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-AUTOCAD-SPLITB-3124"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0970",
@@ -1022,7 +1022,7 @@
    }
   ],
   "rest": "what the setting does in the application (shows grips when objects are selected), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyGripsEnabled in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting grips.enabled as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-AUTOCAD-SPLITB-3125"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyGripsEnabled in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting grips.enabled as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-AUTOCAD-SPLITB-3125"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0971",
@@ -1063,7 +1063,7 @@
    }
   ],
   "rest": "what the setting does in the application (tooltips on grips), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyGripsShowTips in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting grips.show_tips as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-AUTOCAD-SPLITB-3126"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyGripsShowTips in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting grips.show_tips as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-AUTOCAD-SPLITB-3126"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0873",
@@ -1104,7 +1104,7 @@
    }
   ],
   "rest": "what the setting does in the application (sets display segment count of curves), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyDisplayArcSmoothness in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting display.arc_smoothness as a whole number from 1 to 20000, default 1000, remainder in open row D8-AUTOCAD-SPLITB-3127"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyDisplayArcSmoothness in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting display.arc_smoothness as a whole number from 1 to 20000, default 1000, remainder in open row D8-AUTOCAD-SPLITB-3127"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0874",
@@ -1145,7 +1145,7 @@
    }
   ],
   "rest": "what the setting does in the application (number of segments per spline-fit polyline curve), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyDisplayPolylineCurveSegments in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting display.polyline_curve_segments as a whole number from 0 to 200, default 8, remainder in open row D8-AUTOCAD-SPLITB-3128"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyDisplayPolylineCurveSegments in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting display.polyline_curve_segments as a whole number from 0 to 200, default 8, remainder in open row D8-AUTOCAD-SPLITB-3128"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0876",
@@ -1186,7 +1186,7 @@
    }
   ],
   "rest": "what the setting does in the application (number of isolines displayed on surfaces), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyDisplayContourLines in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting display.contour_lines as a whole number from 0 to 2000, default 4, remainder in open row D8-AUTOCAD-SPLITB-3129"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyDisplayContourLines in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting display.contour_lines as a whole number from 0 to 2000, default 4, remainder in open row D8-AUTOCAD-SPLITB-3129"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0882",
@@ -1227,7 +1227,7 @@
    }
   ],
   "rest": "what the setting does in the application (intensity of externally referenced objects), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyDisplayXrefFade in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting display.xref_fade as a whole number from 0 to 90, default 70, remainder in open row D8-AUTOCAD-SPLITB-3130"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyDisplayXrefFade in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting display.xref_fade as a whole number from 0 to 90, default 70, remainder in open row D8-AUTOCAD-SPLITB-3130"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0889",
@@ -1268,7 +1268,7 @@
    }
   ],
   "rest": "what the setting does in the application (auto-save interval), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventySaveAutosaveMinutes in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting save.autosave_minutes as a whole number from 0 to 600, default 10, remainder in open row D8-AUTOCAD-SPLITB-3131"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventySaveAutosaveMinutes in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting save.autosave_minutes as a whole number from 0 to 600, default 10, remainder in open row D8-AUTOCAD-SPLITB-3131"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0893",
@@ -1309,7 +1309,7 @@
    }
   ],
   "rest": "what the setting does in the application (length of recent file list), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyGeneralRecentFiles in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting general.recent_files as a whole number from 0 to 9, default 9, remainder in open row D8-AUTOCAD-SPLITB-3132"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyGeneralRecentFiles in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting general.recent_files as a whole number from 0 to 9, default 9, remainder in open row D8-AUTOCAD-SPLITB-3132"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0975",
@@ -1350,7 +1350,7 @@
    }
   ],
   "rest": "what the setting does in the application (number of selected objects over which grips hide), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyGripsObjectLimit in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting grips.object_limit as a whole number from 1 to 32000, default 100, remainder in open row D8-AUTOCAD-SPLITB-3133"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyGripsObjectLimit in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting grips.object_limit as a whole number from 1 to 32000, default 100, remainder in open row D8-AUTOCAD-SPLITB-3133"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0905",
@@ -1391,7 +1391,7 @@
    }
   ],
   "rest": "what the setting does in the application (warning level for spooler conflicts), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyPlotSpoolAlert in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting plot.spool_alert as one of the words always, first_only, never (any letter case), default first_only, remainder in open row D8-AUTOCAD-SPLITB-3134"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyPlotSpoolAlert in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting plot.spool_alert as one of the words always, first_only, never (any letter case), default first_only, remainder in open row D8-AUTOCAD-SPLITB-3134"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0906",
@@ -1432,7 +1432,7 @@
    }
   ],
   "rest": "what the setting does in the application (quality used for OLE objects), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyPlotOleQuality in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting plot.ole_quality as one of the words monochrome, low, normal, high, automatic (any letter case), default automatic, remainder in open row D8-AUTOCAD-SPLITB-3135"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyPlotOleQuality in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting plot.ole_quality as one of the words monochrome, low, normal, high, automatic (any letter case), default automatic, remainder in open row D8-AUTOCAD-SPLITB-3135"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0908",
@@ -1473,7 +1473,7 @@
    }
   ],
   "rest": "what the setting does in the application (offset from edge or printable area), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyPlotOffsetRelativeTo in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting plot.offset_relative_to as one of the words printable_area, paper_edge (any letter case), default printable_area, remainder in open row D8-AUTOCAD-SPLITB-3136"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyPlotOffsetRelativeTo in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting plot.offset_relative_to as one of the words printable_area, paper_edge (any letter case), default printable_area, remainder in open row D8-AUTOCAD-SPLITB-3136"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0909",
@@ -1514,7 +1514,7 @@
    }
   ],
   "rest": "what the setting does in the application (colour-dependent or named plot styles), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyPlotStyleBehaviour in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting plot.style_behaviour as one of the words colour_dependent, named (any letter case), default colour_dependent, remainder in open row D8-AUTOCAD-SPLITB-3137"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyPlotStyleBehaviour in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting plot.style_behaviour as one of the words colour_dependent, named (any letter case), default colour_dependent, remainder in open row D8-AUTOCAD-SPLITB-3137"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0957",
@@ -1555,15 +1555,15 @@
    }
   ],
   "rest": "what the setting does in the application (whether profiles are retained), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyCreate3dDeletionControl in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting create3d.deletion_control as one of the words keep_nothing, keep_profiles, ask (any letter case), default ask, remainder in open row D8-AUTOCAD-SPLITB-3138"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyCreate3dDeletionControl in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting create3d.deletion_control as one of the words keep_nothing, keep_profiles, ask (any letter case), default ask, remainder in open row D8-AUTOCAD-SPLITB-3138"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0875",
   "split_id": "D8-AUTOCAD-SPLITB-3139",
   "test": "extra::FamCensusSeventyDisplayRenderedSmoothness",
   "program": "autocad",
-  "op": "the model setting display.rendered_smoothness as a decimal number from 0.01 up to 10, default 0.5",
-  "statement": "Dino 8 keeps the Rendered object smoothness Options dialog setting (scales smoothness of shaded and rendered solids) as the model setting display.rendered_smoothness, a decimal number from 0.01 up to 10, default 0.5: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "op": "the model setting display.rendered_smoothness as a decimal number above 0 up to 10, default 0.5",
+  "statement": "Dino 8 keeps the Rendered object smoothness Options dialog setting (scales smoothness of shaded and rendered solids) as the model setting display.rendered_smoothness, a decimal number above 0 up to 10, default 0.5: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
   "corpus": "fam_censusseventy_tests.cpp: display.rendered_smoothness offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -1596,7 +1596,7 @@
    }
   ],
   "rest": "what the setting does in the application (scales smoothness of shaded and rendered solids), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyDisplayRenderedSmoothness in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting display.rendered_smoothness as a decimal number from 0.01 up to 10, default 0.5, remainder in open row D8-AUTOCAD-SPLITB-3139"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyDisplayRenderedSmoothness in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting display.rendered_smoothness as a decimal number above 0 up to 10, default 0.5, remainder in open row D8-AUTOCAD-SPLITB-3139"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0968",
@@ -1637,7 +1637,7 @@
    }
   ],
   "rest": "what the setting does in the application (colour of warm grips), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyGripsSelectedColour in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting grips.selected_colour as a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #FF0000, remainder in open row D8-AUTOCAD-SPLITB-3140"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyGripsSelectedColour in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting grips.selected_colour as a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #FF0000, remainder in open row D8-AUTOCAD-SPLITB-3140"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0969",
@@ -1678,7 +1678,7 @@
    }
   ],
   "rest": "what the setting does in the application (colour of grips under the cursor), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyGripsHoverColour in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting grips.hover_colour as a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #FF7F00, remainder in open row D8-AUTOCAD-SPLITB-3141"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyGripsHoverColour in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting grips.hover_colour as a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #FF7F00, remainder in open row D8-AUTOCAD-SPLITB-3141"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0966",
@@ -1719,7 +1719,7 @@
    }
   ],
   "rest": "what the setting does in the application (colour of crossing selection areas), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventySelectCrossingColour in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting select.crossing_colour as a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #00AA00, remainder in open row D8-AUTOCAD-SPLITB-3142"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventySelectCrossingColour in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting select.crossing_colour as a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #00AA00, remainder in open row D8-AUTOCAD-SPLITB-3142"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0858",
@@ -1760,7 +1760,7 @@
    }
   ],
   "rest": "what the setting does in the application (folder of colour book files), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyFilesColourBookFolder in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting files.colour_book_folder as text of at most 260 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\", remainder in open row D8-AUTOCAD-SPLITB-3143"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyFilesColourBookFolder in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting files.colour_book_folder as text of at most 260 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\", remainder in open row D8-AUTOCAD-SPLITB-3143"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0859",
@@ -1801,7 +1801,7 @@
    }
   ],
   "rest": "what the setting does in the application (folder for publish job logs), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyFilesPublishLogFolder in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting files.publish_log_folder as text of at most 260 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\", remainder in open row D8-AUTOCAD-SPLITB-3144"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyFilesPublishLogFolder in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting files.publish_log_folder as text of at most 260 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\", remainder in open row D8-AUTOCAD-SPLITB-3144"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0900",
@@ -1842,7 +1842,7 @@
    }
   ],
   "rest": "what the setting does in the application (default plotter for new drawings), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyPlotDefaultDevice in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting plot.default_device as text of at most 128 bytes with blanks around it removed, no control characters, an empty text is refused, default \"None\", remainder in open row D8-AUTOCAD-SPLITB-3145"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyPlotDefaultDevice in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting plot.default_device as text of at most 128 bytes with blanks around it removed, no control characters, an empty text is refused, default \"None\", remainder in open row D8-AUTOCAD-SPLITB-3145"
  },
  {
   "id": "D8-REVIT-CENSUS-0921",
@@ -1883,7 +1883,7 @@
    }
   ],
   "rest": "what the setting does in the application (option placing several copies), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyModifyMultiple in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting modify.multiple as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-REVIT-SPLITB-3146"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyModifyMultiple in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting modify.multiple as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-REVIT-SPLITB-3146"
  },
  {
   "id": "D8-REVIT-CENSUS-0919",
@@ -1924,7 +1924,7 @@
    }
   ],
   "rest": "what the setting does in the application (option restricting move or copy directions), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyModifyConstrain in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting modify.constrain as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-REVIT-SPLITB-3147"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyModifyConstrain in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting modify.constrain as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-REVIT-SPLITB-3147"
  },
  {
   "id": "D8-REVIT-CENSUS-0920",
@@ -1965,7 +1965,7 @@
    }
   ],
   "rest": "what the setting does in the application (option separating elements from joins before moving), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyModifyDisjoin in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting modify.disjoin as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-REVIT-SPLITB-3148"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyModifyDisjoin in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting modify.disjoin as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-REVIT-SPLITB-3148"
  },
  {
   "id": "D8-REVIT-CENSUS-0922",
@@ -2006,7 +2006,7 @@
    }
   ],
   "rest": "what the setting does in the application (option drawing connected elements in one go), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyModifyChain in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting modify.chain as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-REVIT-SPLITB-3149"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyModifyChain in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting modify.chain as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-REVIT-SPLITB-3149"
  },
  {
   "id": "D8-REVIT-CENSUS-0923",
@@ -2047,7 +2047,7 @@
    }
   ],
   "rest": "what the setting does in the application (option setting fillet radius when sketching), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyModifyFilletRadius in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting modify.fillet_radius as a decimal number from 0 up to 1000000, default 0.5, remainder in open row D8-REVIT-SPLITB-3150"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyModifyFilletRadius in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting modify.fillet_radius as a decimal number from 0 up to 1000000, default 0.5, remainder in open row D8-REVIT-SPLITB-3150"
  },
  {
   "id": "D8-REVIT-CENSUS-0899",
@@ -2088,7 +2088,7 @@
    }
   ],
   "rest": "what the setting does in the application (measure option that adds distances), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyMeasureChain in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting measure.chain as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-REVIT-SPLITB-3151"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyMeasureChain in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting measure.chain as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-REVIT-SPLITB-3151"
  },
  {
   "id": "D8-REVIT-CENSUS-0842",
@@ -2129,7 +2129,7 @@
    }
   ],
   "rest": "what the setting does in the application (status bar option selecting by face), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyStatusSelectByFace in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting status.select_by_face as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-REVIT-SPLITB-3152"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyStatusSelectByFace in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting status.select_by_face as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-REVIT-SPLITB-3152"
  },
  {
   "id": "D8-REVIT-CENSUS-0845",
@@ -2170,7 +2170,7 @@
    }
   ],
   "rest": "what the setting does in the application (status bar option for selecting pinned elements), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyStatusSelectPinned in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting status.select_pinned as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-REVIT-SPLITB-3153"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyStatusSelectPinned in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting status.select_pinned as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-REVIT-SPLITB-3153"
  },
  {
   "id": "D8-REVIT-CENSUS-0568",
@@ -2211,7 +2211,7 @@
    }
   ],
   "rest": "what the setting does in the application (open option that scans the file for corruption), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyOpenAudit in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting open.audit as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-REVIT-SPLITB-3154"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyOpenAudit in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting open.audit as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-REVIT-SPLITB-3154"
  },
  {
   "id": "D8-REVIT-CENSUS-0569",
@@ -2256,7 +2256,7 @@
    }
   ],
   "rest": "what the setting does in the application (open option that lets choose worksets), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyOpenWorksetsSpecify in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the model setting open.worksets as one of the words specify, last_viewed, all_editable, all_closed (any letter case), default last_viewed, remainder in open row D8-REVIT-SPLITB-3155"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyOpenWorksetsSpecify in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the model setting open.worksets as one of the words specify, last_viewed, all_editable, all_closed (any letter case), default last_viewed, remainder in open row D8-REVIT-SPLITB-3155"
  },
  {
   "id": "D8-REVIT-CENSUS-0571",
@@ -2301,7 +2301,7 @@
    }
   ],
   "rest": "what the setting does in the application (open option for last used worksets), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyOpenWorksetsLastViewed in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the model setting open.worksets as one of the words specify, last_viewed, all_editable, all_closed (any letter case), default last_viewed, remainder in open row D8-REVIT-SPLITB-3156"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyOpenWorksetsLastViewed in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the model setting open.worksets as one of the words specify, last_viewed, all_editable, all_closed (any letter case), default last_viewed, remainder in open row D8-REVIT-SPLITB-3156"
  },
  {
   "id": "D8-REVIT-CENSUS-0572",
@@ -2346,7 +2346,7 @@
    }
   ],
   "rest": "what the setting does in the application (open option for worksets editable), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyOpenWorksetsAllEditable in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the model setting open.worksets as one of the words specify, last_viewed, all_editable, all_closed (any letter case), default last_viewed, remainder in open row D8-REVIT-SPLITB-3157"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyOpenWorksetsAllEditable in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the model setting open.worksets as one of the words specify, last_viewed, all_editable, all_closed (any letter case), default last_viewed, remainder in open row D8-REVIT-SPLITB-3157"
  },
  {
   "id": "D8-REVIT-CENSUS-0573",
@@ -2391,7 +2391,7 @@
    }
   ],
   "rest": "what the setting does in the application (open option leaves worksets closed), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyOpenWorksetsAllClosed in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the model setting open.worksets as one of the words specify, last_viewed, all_editable, all_closed (any letter case), default last_viewed, remainder in open row D8-REVIT-SPLITB-3158"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyOpenWorksetsAllClosed in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the model setting open.worksets as one of the words specify, last_viewed, all_editable, all_closed (any letter case), default last_viewed, remainder in open row D8-REVIT-SPLITB-3158"
  },
  {
   "id": "D8-REVIT-CENSUS-2455",
@@ -2432,7 +2432,7 @@
    }
   ],
   "rest": "what the setting does in the application (quality setting of raster export), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyExportImageRasterQuality in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting export_image.raster_quality as one of the words draft, standard, high, maximum (any letter case), default standard, remainder in open row D8-REVIT-SPLITB-3159"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyExportImageRasterQuality in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting export_image.raster_quality as one of the words draft, standard, high, maximum (any letter case), default standard, remainder in open row D8-REVIT-SPLITB-3159"
  },
  {
   "id": "D8-REVIT-CENSUS-1121",
@@ -2473,6 +2473,6 @@
    }
   ],
   "rest": "what the setting does in the application (user name stored in options for worksharing), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census70 2026-12-30: test extra::FamCensusSeventyUserName in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting user.name as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"user\", remainder in open row D8-REVIT-SPLITB-3160"
+  "notes": "P2 census70 2026-12-31: test extra::FamCensusSeventyUserName in dino8-kernel/tests/extra/fam_censusseventy_tests.cpp, tables from tools/xo/family_harness/gen_censusseventy.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting user.name as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"user\", remainder in open row D8-REVIT-SPLITB-3160"
  }
 ]
