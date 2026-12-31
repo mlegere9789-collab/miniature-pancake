@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/gh_settings_census58.h",
+"line": 38,
+"original": "MkText(\"userobject.name\", \"Object\", 64, false),",
+"mutated": "MkText(\"userobject.name\", \"ObjectX\", 64, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/gh_settings_census58.h",
+"line": 38,
+"original": "MkText(\"userobject.name\", \"Object\", 64, false),",
+"mutated": "MkText(\"userobject.namex\", \"Object\", 64, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/gh_settings_census58.h",
+"line": 38,
+"original": "MkText(\"userobject.name\", \"Object\", 64, false),",
+"mutated": "MkText(\"userobject.name\", \"Object\", 65, false),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/gh_settings_census58.h",
+"line": 38,
+"original": "MkText(\"userobject.name\", \"Object\", 64, false),",
+"mutated": "MkText(\"userobject.name\", \"Object\", 63, false),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/gh_settings_census58.h",
+"line": 38,
+"original": "MkText(\"userobject.name\", \"Object\", 64, false),",
+"mutated": "MkText(\"userobject.name\", \"Object\", 64, true),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/gh_settings_census58.h",
+"line": 40,
+"original": "MkText(\"userobject.subcategory\", \"Util\", 32, false),",
+"mutated": "MkText(\"userobject.subcategory\", \"UtilX\", 32, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/gh_settings_census58.h",
+"line": 40,
+"original": "MkText(\"userobject.subcategory\", \"Util\", 32, false),",
+"mutated": "MkText(\"userobject.subcategoryx\", \"Util\", 32, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/gh_settings_census58.h",
+"line": 40,
+"original": "MkText(\"userobject.subcategory\", \"Util\", 32, false),",
+"mutated": "MkText(\"userobject.subcategory\", \"Util\", 33, false),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/gh_settings_census58.h",
+"line": 40,
+"original": "MkText(\"userobject.subcategory\", \"Util\", 32, false),",
+"mutated": "MkText(\"userobject.subcategory\", \"Util\", 31, false),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/gh_settings_census58.h",
+"line": 40,
+"original": "MkText(\"userobject.subcategory\", \"Util\", 32, false),",
+"mutated": "MkText(\"userobject.subcategory\", \"Util\", 32, true),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

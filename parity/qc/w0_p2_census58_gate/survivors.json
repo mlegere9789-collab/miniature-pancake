@@ -1,0 +1,61 @@
+{
+ "note": "Survivors of the mutgate2 runs at the branch tip (seed 5801 and 5802). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed by a library assertion abort (the standard library's string index check, enabled with -D_GLIBCXX_ASSERTIONS, in a build that also uses -fsanitize=address,undefined; the sanitizers alone do not abort on it). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
+ "gate_groups": {
+  "gh58": {
+   "tried": 81,
+   "killed": 74,
+   "survived": 2,
+   "compile_failed": 5,
+   "kill_rate": 0.9737,
+   "seed": "5801"
+  },
+  "settings38": {
+   "tried": 80,
+   "killed": 71,
+   "survived": 4,
+   "compile_failed": 5,
+   "kill_rate": 0.9467,
+   "seed": "5802"
+  }
+ },
+ "sanitizer_runs": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+   "line": 39,
+   "original": "  while (b > a && (s[b - 1] == ' ' || s[b - 1] == '\\t')) --b;",
+   "mutated": "  while (b >= a && (s[b - 1] == ' ' || s[b - 1] == '\\t')) --b;",
+   "operator": "relational",
+   "status": "killed (sanitizer or library assertion abort)",
+   "abort": "ok: D8-GH-CENSUS-0116 [refused text #aaaaaaaaaaaaaaaaaaaaaaaa...] the message names the setting, go/usr/include/c++/13/bits/basic_string.h:1238: std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::const_reference std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::operator[](size_type) const [with",
+   "group": "settings38",
+   "method": "the mutated file compiled with -fsanitize=address,undefined and -D_GLIBCXX_ASSERTIONS and linked with the family tests; the out-of-range read of the string is inside a library call that the sanitizers do not check, and it is the library's own index assertion that aborts (the sanitizers alone do not abort on it)"
+  }
+ ],
+ "equivalent": [
+  {
+   "file": "gh_settings_census58.h",
+   "line": 57,
+   "mutants": 1,
+   "reason": "FindSpec returns a pointer; 'return {}' of a pointer type is the null pointer, the same value as 'return nullptr'"
+  },
+  {
+   "file": "gh_settings_census58.h",
+   "line": 113,
+   "mutants": 1,
+   "reason": "Load line loop: with 'pos <= size' the extra pass is at pos == size, where nl becomes size and the line is empty, which is skipped, then pos exceeds size and the loop ends, as before"
+  },
+  {
+   "file": "model_settings_table.h",
+   "line": 38,
+   "mutants": 2,
+   "reason": "TrimBlanks leading-blank loop: with 'a <= b' the extra step is at a == b, where s[a] is the terminating NUL (valid for a std::string, not a blank), so the loop stops as before; with 'a + 1 < b' the loop stops one blank early only when the one remaining position is a blank that is also the last character, and the trailing-blank loop that follows removes it, so the returned text is the same"
+  },
+  {
+   "file": "model_settings_table.h",
+   "line": 51,
+   "mutants": 1,
+   "reason": "MkSwitch sets kind = Switch, which is also the default member initialiser of Spec::kind, so deleting the assignment changes nothing"
+  }
+ ],
+ "outside_claim": []
+}

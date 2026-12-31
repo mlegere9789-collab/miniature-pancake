@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/gh_settings_census58.h",
+"line": 41,
+"original": "MkText(\"userobject.icon\", \"\", 260, true),",
+"mutated": "MkText(\"userobject.icon\", \"X\", 260, true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/gh_settings_census58.h",
+"line": 41,
+"original": "MkText(\"userobject.icon\", \"\", 260, true),",
+"mutated": "MkText(\"userobject.iconx\", \"\", 260, true),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/gh_settings_census58.h",
+"line": 41,
+"original": "MkText(\"userobject.icon\", \"\", 260, true),",
+"mutated": "MkText(\"userobject.icon\", \"\", 261, true),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/gh_settings_census58.h",
+"line": 41,
+"original": "MkText(\"userobject.icon\", \"\", 260, true),",
+"mutated": "MkText(\"userobject.icon\", \"\", 259, true),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/gh_settings_census58.h",
+"line": 41,
+"original": "MkText(\"userobject.icon\", \"\", 260, true),",
+"mutated": "MkText(\"userobject.icon\", \"\", 260, false),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

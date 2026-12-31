@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/gh_settings_census58.h",
+"line": 34,
+"original": "MkChoice(\"valuelist.mode\", {\"dropdown\", \"checklist\", \"sequence\", \"cycle\"}, \"dropdown\"),",
+"mutated": "MkChoice(\"valuelist.mode\", {\"dropdown\", \"checklist\", \"sequence\", \"cycle\"}, \"checklist\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/gh_settings_census58.h",
+"line": 34,
+"original": "MkChoice(\"valuelist.mode\", {\"dropdown\", \"checklist\", \"sequence\", \"cycle\"}, \"dropdown\"),",
+"mutated": "MkChoice(\"valuelist.modex\", {\"dropdown\", \"checklist\", \"sequence\", \"cycle\"}, \"dropdown\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/gh_settings_census58.h",
+"line": 34,
+"original": "MkChoice(\"valuelist.mode\", {\"dropdown\", \"checklist\", \"sequence\", \"cycle\"}, \"dropdown\"),",
+"mutated": "MkChoice(\"valuelist.mode\", {\"dropdownz\", \"checklist\", \"sequence\", \"cycle\"}, \"dropdown\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/gh_settings_census58.h",
+"line": 34,
+"original": "MkChoice(\"valuelist.mode\", {\"dropdown\", \"checklist\", \"sequence\", \"cycle\"}, \"dropdown\"),",
+"mutated": "MkChoice(\"valuelist.mode\", {\"dropdown\", \"checklist\", \"sequence\"}, \"dropdown\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

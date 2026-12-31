@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/gh_settings_census58.h",
+"line": 29,
+"original": "MkSwitch(\"panel.multiline\", false),",
+"mutated": "MkSwitch(\"panel.multiline\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/gh_settings_census58.h",
+"line": 29,
+"original": "MkSwitch(\"panel.multiline\", false),",
+"mutated": "MkSwitch(\"panel.multilinex\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

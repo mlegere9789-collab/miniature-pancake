@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/gh_settings_census58.h",
+"line": 32,
+"original": "MkSwitch(\"panel.draw_paths\", false),",
+"mutated": "MkSwitch(\"panel.draw_paths\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/gh_settings_census58.h",
+"line": 32,
+"original": "MkSwitch(\"panel.draw_paths\", false),",
+"mutated": "MkSwitch(\"panel.draw_pathsx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

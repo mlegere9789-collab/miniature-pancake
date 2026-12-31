@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/gh_settings_census58.h",
+"line": 35,
+"original": "MkText(\"cluster.input_description\", \"\", 256, true),",
+"mutated": "MkText(\"cluster.input_description\", \"X\", 256, true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/gh_settings_census58.h",
+"line": 35,
+"original": "MkText(\"cluster.input_description\", \"\", 256, true),",
+"mutated": "MkText(\"cluster.input_descriptionx\", \"\", 256, true),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/gh_settings_census58.h",
+"line": 35,
+"original": "MkText(\"cluster.input_description\", \"\", 256, true),",
+"mutated": "MkText(\"cluster.input_description\", \"\", 257, true),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/gh_settings_census58.h",
+"line": 35,
+"original": "MkText(\"cluster.input_description\", \"\", 256, true),",
+"mutated": "MkText(\"cluster.input_description\", \"\", 255, true),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/gh_settings_census58.h",
+"line": 35,
+"original": "MkText(\"cluster.input_description\", \"\", 256, true),",
+"mutated": "MkText(\"cluster.input_description\", \"\", 256, false),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

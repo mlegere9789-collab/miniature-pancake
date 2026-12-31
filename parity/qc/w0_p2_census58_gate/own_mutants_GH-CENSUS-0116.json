@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/gh_settings_census58.h",
+"line": 37,
+"original": "MkText(\"cluster.document_name\", \"Cluster\", 64, false),",
+"mutated": "MkText(\"cluster.document_name\", \"ClusterX\", 64, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/gh_settings_census58.h",
+"line": 37,
+"original": "MkText(\"cluster.document_name\", \"Cluster\", 64, false),",
+"mutated": "MkText(\"cluster.document_namex\", \"Cluster\", 64, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/gh_settings_census58.h",
+"line": 37,
+"original": "MkText(\"cluster.document_name\", \"Cluster\", 64, false),",
+"mutated": "MkText(\"cluster.document_name\", \"Cluster\", 65, false),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/gh_settings_census58.h",
+"line": 37,
+"original": "MkText(\"cluster.document_name\", \"Cluster\", 64, false),",
+"mutated": "MkText(\"cluster.document_name\", \"Cluster\", 63, false),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/gh_settings_census58.h",
+"line": 37,
+"original": "MkText(\"cluster.document_name\", \"Cluster\", 64, false),",
+"mutated": "MkText(\"cluster.document_name\", \"Cluster\", 64, true),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

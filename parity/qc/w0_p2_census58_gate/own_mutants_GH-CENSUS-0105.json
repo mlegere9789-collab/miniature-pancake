@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/gh_settings_census58.h",
+"line": 31,
+"original": "MkSwitch(\"panel.draw_indices\", false),",
+"mutated": "MkSwitch(\"panel.draw_indices\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/gh_settings_census58.h",
+"line": 31,
+"original": "MkSwitch(\"panel.draw_indices\", false),",
+"mutated": "MkSwitch(\"panel.draw_indicesx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

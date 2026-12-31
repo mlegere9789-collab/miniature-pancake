@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/gh_settings_census58.h",
+"line": 24,
+"original": "MkSwitch(\"view.canvas_toolbar\", true),",
+"mutated": "MkSwitch(\"view.canvas_toolbar\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/gh_settings_census58.h",
+"line": 24,
+"original": "MkSwitch(\"view.canvas_toolbar\", true),",
+"mutated": "MkSwitch(\"view.canvas_toolbarx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

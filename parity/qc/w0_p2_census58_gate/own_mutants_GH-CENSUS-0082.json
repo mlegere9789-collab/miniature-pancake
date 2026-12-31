@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/gh_settings_census58.h",
+"line": 25,
+"original": "MkSwitch(\"interaction.radial_menu\", true),",
+"mutated": "MkSwitch(\"interaction.radial_menu\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/gh_settings_census58.h",
+"line": 25,
+"original": "MkSwitch(\"interaction.radial_menu\", true),",
+"mutated": "MkSwitch(\"interaction.radial_menux\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/gh_settings_census58.h",
+"line": 45,
+"original": "MkSwitch(\"hops.async\", false),",
+"mutated": "MkSwitch(\"hops.async\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/gh_settings_census58.h",
+"line": 45,
+"original": "MkSwitch(\"hops.async\", false),",
+"mutated": "MkSwitch(\"hops.asyncx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

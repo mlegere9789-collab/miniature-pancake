@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/gh_settings_census58.h",
+"line": 42,
+"original": "MkChoice(\"userobject.exposure\", {\"hidden\", \"visible\"}, \"visible\"),",
+"mutated": "MkChoice(\"userobject.exposure\", {\"hidden\", \"visible\"}, \"hidden\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/gh_settings_census58.h",
+"line": 42,
+"original": "MkChoice(\"userobject.exposure\", {\"hidden\", \"visible\"}, \"visible\"),",
+"mutated": "MkChoice(\"userobject.exposurex\", {\"hidden\", \"visible\"}, \"visible\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/gh_settings_census58.h",
+"line": 42,
+"original": "MkChoice(\"userobject.exposure\", {\"hidden\", \"visible\"}, \"visible\"),",
+"mutated": "MkChoice(\"userobject.exposure\", {\"hiddenz\", \"visible\"}, \"visible\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/gh_settings_census58.h",
+"line": 42,
+"original": "MkChoice(\"userobject.exposure\", {\"hidden\", \"visible\"}, \"visible\"),",
+"mutated": "MkChoice(\"userobject.exposure\", {\"visible\"}, \"visible\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]
