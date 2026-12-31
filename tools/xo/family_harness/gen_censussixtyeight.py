@@ -423,8 +423,17 @@ def build_rows(reg):
     return rows
 
 
-def tolerance():
-    return {"class": "EXACT", "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"}
+def tolerance(spec):
+    kind = spec[2]
+    base = "canonical text and refusal of every offer compared exactly; "
+    tail = {
+        "b": "the canonical spelling of a switch is true or false; both truth values and the refused spellings are offered",
+        "c": "the canonical spelling of a word is the declared one; every declared word in several letter cases and words just outside the set are offered",
+        "i": "whole numbers are compared as exact text; both sides of each bound are offered",
+        "r": "canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered",
+        "k": "the canonical colour is #RRGGBB in capitals; texts with and without the leading # and texts of the wrong length or digits are offered",
+    }.get(kind, "text is compared exactly after the blanks around it are removed; texts at and just over the byte limit, control characters and an empty text are offered")
+    return {"class": "EXACT", "threshold": base + tail}
 
 
 def emit(reg):
@@ -492,7 +501,7 @@ def rows_json(rows):
         notes = "P2 census68 2026-12-31: test extra::%s in dino8-kernel/tests/extra/fam_censussixtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses %s all asserted; narrowed to %s, remainder in open row %s" % (
             r["test"], ", ".join(sorted(r["clauses"])), r["op"], r["split"])
         out.append({"id": r["id"], "split_id": r["split"], "test": "extra::" + r["test"], "program": PROGRAM, "op": r["op"], "statement": r["statement"],
-                    "corpus": r["corpus"], "tolerance": tolerance(), "clauses": [{"id": c, "text": r["clauses"][c]} for c in sorted(r["clauses"])],
+                    "corpus": r["corpus"], "tolerance": tolerance(r["spec"]), "clauses": [{"id": c, "text": r["clauses"][c]} for c in sorted(r["clauses"])],
                     "rest": r["rest"], "notes": notes})
     return out
 

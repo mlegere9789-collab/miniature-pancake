@@ -9,7 +9,7 @@
   "corpus": "fam_censussixtyeight_tests.cpp: light.type offered the oracle's accepted and refused texts, saved and reloaded, loaded from seventeen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the canonical spelling of a word is the declared one; every declared word in several letter cases and words just outside the set are offered"
   },
   "clauses": [
    {
@@ -54,7 +54,7 @@
   "corpus": "fam_censussixtyeight_tests.cpp: light.type offered the oracle's accepted and refused texts, saved and reloaded, loaded from seventeen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the canonical spelling of a word is the declared one; every declared word in several letter cases and words just outside the set are offered"
   },
   "clauses": [
    {
@@ -99,7 +99,7 @@
   "corpus": "fam_censussixtyeight_tests.cpp: light.type offered the oracle's accepted and refused texts, saved and reloaded, loaded from seventeen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the canonical spelling of a word is the declared one; every declared word in several letter cases and words just outside the set are offered"
   },
   "clauses": [
    {
@@ -144,7 +144,7 @@
   "corpus": "fam_censussixtyeight_tests.cpp: light.type offered the oracle's accepted and refused texts, saved and reloaded, loaded from seventeen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the canonical spelling of a word is the declared one; every declared word in several letter cases and words just outside the set are offered"
   },
   "clauses": [
    {
@@ -271,7 +271,7 @@
   "corpus": "fam_censussixtyeight_tests.cpp: light.soft_falloff offered the oracle's accepted and refused texts, saved and reloaded, loaded from seventeen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the canonical spelling of a switch is true or false; both truth values and the refused spellings are offered"
   },
   "clauses": [
    {
@@ -394,7 +394,7 @@
   "corpus": "fam_censussixtyeight_tests.cpp: light.area_shape offered the oracle's accepted and refused texts, saved and reloaded, loaded from seventeen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the canonical spelling of a word is the declared one; every declared word in several letter cases and words just outside the set are offered"
   },
   "clauses": [
    {
@@ -558,7 +558,7 @@
   "corpus": "fam_censussixtyeight_tests.cpp: light.shadow offered the oracle's accepted and refused texts, saved and reloaded, loaded from seventeen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the canonical spelling of a switch is true or false; both truth values and the refused spellings are offered"
   },
   "clauses": [
    {
@@ -599,7 +599,7 @@
   "corpus": "fam_censussixtyeight_tests.cpp: light.multiple_importance offered the oracle's accepted and refused texts, saved and reloaded, loaded from seventeen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the canonical spelling of a switch is true or false; both truth values and the refused spellings are offered"
   },
   "clauses": [
    {
@@ -640,7 +640,7 @@
   "corpus": "fam_censussixtyeight_tests.cpp: light.is_portal offered the oracle's accepted and refused texts, saved and reloaded, loaded from seventeen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the canonical spelling of a switch is true or false; both truth values and the refused spellings are offered"
   },
   "clauses": [
    {
@@ -681,7 +681,7 @@
   "corpus": "fam_censussixtyeight_tests.cpp: camera.lens_type offered the oracle's accepted and refused texts, saved and reloaded, loaded from seventeen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the canonical spelling of a word is the declared one; every declared word in several letter cases and words just outside the set are offered"
   },
   "clauses": [
    {
@@ -849,7 +849,7 @@
   "corpus": "fam_censussixtyeight_tests.cpp: camera.depth_of_field offered the oracle's accepted and refused texts, saved and reloaded, loaded from seventeen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the canonical spelling of a switch is true or false; both truth values and the refused spellings are offered"
   },
   "clauses": [
    {
@@ -890,7 +890,7 @@
   "corpus": "fam_censussixtyeight_tests.cpp: camera.focus_object offered the oracle's accepted and refused texts, saved and reloaded, loaded from seventeen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; text is compared exactly after the blanks around it are removed; texts at and just over the byte limit, control characters and an empty text are offered"
   },
   "clauses": [
    {
@@ -1013,7 +1013,7 @@
   "corpus": "fam_censussixtyeight_tests.cpp: camera.panorama_type offered the oracle's accepted and refused texts, saved and reloaded, loaded from seventeen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the canonical spelling of a word is the declared one; every declared word in several letter cases and words just outside the set are offered"
   },
   "clauses": [
    {
@@ -1095,7 +1095,7 @@
   "corpus": "fam_censussixtyeight_tests.cpp: camera.stereoscopy offered the oracle's accepted and refused texts, saved and reloaded, loaded from seventeen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the canonical spelling of a switch is true or false; both truth values and the refused spellings are offered"
   },
   "clauses": [
    {
@@ -1177,7 +1177,7 @@
   "corpus": "fam_censussixtyeight_tests.cpp: camera.show_limits offered the oracle's accepted and refused texts, saved and reloaded, loaded from seventeen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the canonical spelling of a switch is true or false; both truth values and the refused spellings are offered"
   },
   "clauses": [
    {
@@ -1218,7 +1218,7 @@
   "corpus": "fam_censussixtyeight_tests.cpp: camera.show_mist offered the oracle's accepted and refused texts, saved and reloaded, loaded from seventeen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the canonical spelling of a switch is true or false; both truth values and the refused spellings are offered"
   },
   "clauses": [
    {
@@ -1259,7 +1259,7 @@
   "corpus": "fam_censussixtyeight_tests.cpp: camera.show_sensor offered the oracle's accepted and refused texts, saved and reloaded, loaded from seventeen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the canonical spelling of a switch is true or false; both truth values and the refused spellings are offered"
   },
   "clauses": [
    {
@@ -1300,7 +1300,7 @@
   "corpus": "fam_censussixtyeight_tests.cpp: world.use_surface_shader offered the oracle's accepted and refused texts, saved and reloaded, loaded from seventeen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the canonical spelling of a switch is true or false; both truth values and the refused spellings are offered"
   },
   "clauses": [
    {
@@ -1341,7 +1341,7 @@
   "corpus": "fam_censussixtyeight_tests.cpp: world.use_volume_shader offered the oracle's accepted and refused texts, saved and reloaded, loaded from seventeen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the canonical spelling of a switch is true or false; both truth values and the refused spellings are offered"
   },
   "clauses": [
    {
@@ -1382,7 +1382,7 @@
   "corpus": "fam_censussixtyeight_tests.cpp: world.viewport_colour offered the oracle's accepted and refused texts, saved and reloaded, loaded from seventeen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the canonical colour is #RRGGBB in capitals; texts with and without the leading # and texts of the wrong length or digits are offered"
   },
   "clauses": [
    {
@@ -1423,7 +1423,7 @@
   "corpus": "fam_censussixtyeight_tests.cpp: world.ambient_occlusion offered the oracle's accepted and refused texts, saved and reloaded, loaded from seventeen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the canonical spelling of a switch is true or false; both truth values and the refused spellings are offered"
   },
   "clauses": [
    {
@@ -1464,7 +1464,7 @@
   "corpus": "fam_censussixtyeight_tests.cpp: world.sun_light offered the oracle's accepted and refused texts, saved and reloaded, loaded from seventeen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the canonical spelling of a switch is true or false; both truth values and the refused spellings are offered"
   },
   "clauses": [
    {
@@ -1546,7 +1546,7 @@
   "corpus": "fam_censussixtyeight_tests.cpp: world.sun_shadow offered the oracle's accepted and refused texts, saved and reloaded, loaded from seventeen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the canonical spelling of a switch is true or false; both truth values and the refused spellings are offered"
   },
   "clauses": [
    {
@@ -1587,7 +1587,7 @@
   "corpus": "fam_censussixtyeight_tests.cpp: world.probe_resolution offered the oracle's accepted and refused texts, saved and reloaded, loaded from seventeen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the canonical spelling of a word is the declared one; every declared word in several letter cases and words just outside the set are offered"
   },
   "clauses": [
    {
@@ -1628,7 +1628,7 @@
   "corpus": "fam_censussixtyeight_tests.cpp: world.importance_sampling offered the oracle's accepted and refused texts, saved and reloaded, loaded from seventeen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the canonical spelling of a word is the declared one; every declared word in several letter cases and words just outside the set are offered"
   },
   "clauses": [
    {
@@ -1669,7 +1669,7 @@
   "corpus": "fam_censussixtyeight_tests.cpp: world.map_resolution offered the oracle's accepted and refused texts, saved and reloaded, loaded from seventeen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; whole numbers are compared as exact text; both sides of each bound are offered"
   },
   "clauses": [
    {
@@ -1710,7 +1710,7 @@
   "corpus": "fam_censussixtyeight_tests.cpp: world.caustics_light offered the oracle's accepted and refused texts, saved and reloaded, loaded from seventeen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the canonical spelling of a switch is true or false; both truth values and the refused spellings are offered"
   },
   "clauses": [
    {
@@ -1751,7 +1751,7 @@
   "corpus": "fam_censussixtyeight_tests.cpp: world.ray_visibility offered the oracle's accepted and refused texts, saved and reloaded, loaded from seventeen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; whole numbers are compared as exact text; both sides of each bound are offered"
   },
   "clauses": [
    {
@@ -1792,7 +1792,7 @@
   "corpus": "fam_censussixtyeight_tests.cpp: scene.camera offered the oracle's accepted and refused texts, saved and reloaded, loaded from seventeen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; text is compared exactly after the blanks around it are removed; texts at and just over the byte limit, control characters and an empty text are offered"
   },
   "clauses": [
    {
@@ -1833,7 +1833,7 @@
   "corpus": "fam_censussixtyeight_tests.cpp: scene.background_scene offered the oracle's accepted and refused texts, saved and reloaded, loaded from seventeen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; text is compared exactly after the blanks around it are removed; texts at and just over the byte limit, control characters and an empty text are offered"
   },
   "clauses": [
    {
@@ -1874,7 +1874,7 @@
   "corpus": "fam_censussixtyeight_tests.cpp: scene.active_clip offered the oracle's accepted and refused texts, saved and reloaded, loaded from seventeen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; text is compared exactly after the blanks around it are removed; texts at and just over the byte limit, control characters and an empty text are offered"
   },
   "clauses": [
    {
@@ -1915,7 +1915,7 @@
   "corpus": "fam_censussixtyeight_tests.cpp: scene.separate_units offered the oracle's accepted and refused texts, saved and reloaded, loaded from seventeen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the canonical spelling of a switch is true or false; both truth values and the refused spellings are offered"
   },
   "clauses": [
    {
@@ -1956,7 +1956,7 @@
   "corpus": "fam_censussixtyeight_tests.cpp: scene.active_keying_set offered the oracle's accepted and refused texts, saved and reloaded, loaded from seventeen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; text is compared exactly after the blanks around it are removed; texts at and just over the byte limit, control characters and an empty text are offered"
   },
   "clauses": [
    {
@@ -2079,7 +2079,7 @@
   "corpus": "fam_censussixtyeight_tests.cpp: scene.rigid_body_world offered the oracle's accepted and refused texts, saved and reloaded, loaded from seventeen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the canonical spelling of a switch is true or false; both truth values and the refused spellings are offered"
   },
   "clauses": [
    {
@@ -2120,7 +2120,7 @@
   "corpus": "fam_censussixtyeight_tests.cpp: output.time_stretch_new offered the oracle's accepted and refused texts, saved and reloaded, loaded from seventeen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; whole numbers are compared as exact text; both sides of each bound are offered"
   },
   "clauses": [
    {
@@ -2161,7 +2161,7 @@
   "corpus": "fam_censussixtyeight_tests.cpp: output.container offered the oracle's accepted and refused texts, saved and reloaded, loaded from seventeen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the canonical spelling of a word is the declared one; every declared word in several letter cases and words just outside the set are offered"
   },
   "clauses": [
    {
@@ -2202,7 +2202,7 @@
   "corpus": "fam_censussixtyeight_tests.cpp: output.video_codec offered the oracle's accepted and refused texts, saved and reloaded, loaded from seventeen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the canonical spelling of a word is the declared one; every declared word in several letter cases and words just outside the set are offered"
   },
   "clauses": [
    {
@@ -2243,7 +2243,7 @@
   "corpus": "fam_censussixtyeight_tests.cpp: output.audio_codec offered the oracle's accepted and refused texts, saved and reloaded, loaded from seventeen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the canonical spelling of a word is the declared one; every declared word in several letter cases and words just outside the set are offered"
   },
   "clauses": [
    {
@@ -2284,7 +2284,7 @@
   "corpus": "fam_censussixtyeight_tests.cpp: output.audio_channels offered the oracle's accepted and refused texts, saved and reloaded, loaded from seventeen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the canonical spelling of a word is the declared one; every declared word in several letter cases and words just outside the set are offered"
   },
   "clauses": [
    {
@@ -2325,7 +2325,7 @@
   "corpus": "fam_censussixtyeight_tests.cpp: output.metadata_lens offered the oracle's accepted and refused texts, saved and reloaded, loaded from seventeen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the canonical spelling of a switch is true or false; both truth values and the refused spellings are offered"
   },
   "clauses": [
    {
@@ -2366,7 +2366,7 @@
   "corpus": "fam_censussixtyeight_tests.cpp: output.metadata_marker offered the oracle's accepted and refused texts, saved and reloaded, loaded from seventeen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the canonical spelling of a switch is true or false; both truth values and the refused spellings are offered"
   },
   "clauses": [
    {
@@ -2407,7 +2407,7 @@
   "corpus": "fam_censussixtyeight_tests.cpp: output.metadata_filename offered the oracle's accepted and refused texts, saved and reloaded, loaded from seventeen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the canonical spelling of a switch is true or false; both truth values and the refused spellings are offered"
   },
   "clauses": [
    {
@@ -2448,7 +2448,7 @@
   "corpus": "fam_censussixtyeight_tests.cpp: output.post_sequencer offered the oracle's accepted and refused texts, saved and reloaded, loaded from seventeen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; the canonical spelling of a switch is true or false; both truth values and the refused spellings are offered"
   },
   "clauses": [
    {

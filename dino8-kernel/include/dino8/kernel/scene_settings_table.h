@@ -1,5 +1,4 @@
 #pragma once
-
 // Typed scene settings table (header only, namespace dino8::kernel::scenesettings): the light, camera, world, scene and output
 // (animation) settings that Dino 8 declares for a scene document. It reuses the setting kinds and the text checker of
 // model_settings_table.h (Spec, Canonical, the Mk builders): a setting has a key, a kind, a default and the values it accepts.
@@ -10,6 +9,7 @@
 
 #include <cmath>
 #include <cstddef>
+#include <cstdlib>
 #include <map>
 #include <string>
 #include <vector>
