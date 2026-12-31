@@ -64,6 +64,230 @@
 "round": "Set clears the journal"
 },
 {
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 106,
+"original": "journal_.resize(cursor_);",
+"mutated": "if (cursor_ > 0 && cursor_ < journal_.size()) journal_.clear(); else journal_.resize(cursor_);",
+"status": "killed",
+"round": "Set clears the journal when the cursor is inside it (not at its start)"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 106,
+"original": "journal_.resize(cursor_);",
+"mutated": "if (cursor_ < journal_.size()) journal_.clear();",
+"status": "killed",
+"round": "Set clears the journal when entries are pending"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 106,
+"original": "journal_.resize(cursor_);",
+"mutated": "if (cursor_ == 1) journal_.clear(); else journal_.resize(cursor_);",
+"status": "killed",
+"round": "Set clears the journal at cursor 1"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 106,
+"original": "journal_.resize(cursor_);",
+"mutated": "if (cursor_ == 2) journal_.clear(); else journal_.resize(cursor_);",
+"status": "killed",
+"round": "Set clears the journal at cursor 2"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 106,
+"original": "journal_.resize(cursor_);",
+"mutated": "if (cursor_ > 0 && cursor_ < journal_.size()) journal_.erase(journal_.begin()); journal_.resize(cursor_);",
+"status": "killed",
+"round": "Set erases the first entry when the cursor is inside the journal"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 106,
+"original": "journal_.resize(cursor_);",
+"mutated": "if (cursor_ > 0 && cursor_ < journal_.size()) { journal_.erase(journal_.begin()); journal_.resize(cursor_ - 1); } else journal_.resize(cursor_);",
+"status": "killed",
+"round": "Set erases the first entry and cuts one short when the cursor is inside the journal"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 106,
+"original": "journal_.resize(cursor_);",
+"mutated": "journal_.resize(cursor_ > 1 ? cursor_ - 1 : cursor_);",
+"status": "killed",
+"round": "Set cuts one entry short above cursor 1"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 106,
+"original": "journal_.resize(cursor_);",
+"mutated": "if (journal_.size() >= cursor_ + 2) journal_.resize(cursor_ + 1); else journal_.resize(cursor_);",
+"status": "killed",
+"round": "Set keeps one stale entry when two or more are pending"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 106,
+"original": "journal_.resize(cursor_);",
+"mutated": "if (journal_.size() > cursor_) journal_.pop_back();",
+"status": "killed",
+"round": "Set drops only the last pending entry"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 106,
+"original": "journal_.resize(cursor_);",
+"mutated": "if (cursor_ > 0) journal_.resize(cursor_);",
+"status": "killed",
+"round": "Set cuts at the cursor only when it is not the start"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 149,
+"original": "if (eq == std::string::npos) { ++bad; continue; }",
+"mutated": "if (eq == std::string::npos) { bad = 1; continue; }",
+"status": "killed",
+"round": "Load flags a line without an equals sign instead of counting it"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 152,
+"original": "if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
+"mutated": "if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { bad = 1; continue; }",
+"status": "killed",
+"round": "Load flags a refused or unknown line instead of counting it"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 155,
+"original": "return bad;",
+"mutated": "return bad ? 1 : 0;",
+"status": "killed",
+"round": "Load returns only whether a line was bad"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 155,
+"original": "return bad;",
+"mutated": "return bad > 2 ? 2 : bad;",
+"status": "killed",
+"round": "Load caps the count at 2"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 155,
+"original": "return bad;",
+"mutated": "return bad > 3 ? 3 : bad;",
+"status": "killed",
+"round": "Load caps the count at 3"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 155,
+"original": "return bad;",
+"mutated": "return bad > 4 ? 4 : bad;",
+"status": "killed",
+"round": "Load caps the count at 4"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 38,
+"original": "while (a < b && (s[a] == ' ' || s[a] == '\\t')) ++a;",
+"mutated": "while (a < b && (s[a] == ' ' || s[a] == '\\t' || s[a] == '\\r')) ++a;",
+"status": "killed",
+"round": "TrimBlanks also trims a leading carriage return"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 39,
+"original": "while (b > a && (s[b - 1] == ' ' || s[b - 1] == '\\t')) --b;",
+"mutated": "while (b > a && (s[b - 1] == ' ' || s[b - 1] == '\\t' || s[b - 1] == '\\r')) --b;",
+"status": "killed",
+"round": "TrimBlanks also trims a trailing carriage return"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 38,
+"original": "while (a < b && (s[a] == ' ' || s[a] == '\\t')) ++a;",
+"mutated": "while (a < b && (s[a] == ' ' || s[a] == '\\t' || s[a] == '\\n')) ++a;",
+"status": "killed",
+"round": "TrimBlanks also trims a leading newline"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 39,
+"original": "while (b > a && (s[b - 1] == ' ' || s[b - 1] == '\\t')) --b;",
+"mutated": "while (b > a && (s[b - 1] == ' ' || s[b - 1] == '\\t' || s[b - 1] == '\\n')) --b;",
+"status": "killed",
+"round": "TrimBlanks also trims a trailing newline"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 38,
+"original": "while (a < b && (s[a] == ' ' || s[a] == '\\t')) ++a;",
+"mutated": "while (a < b && (s[a] == ' ' || s[a] == '\\t' || s[a] == '\\f')) ++a;",
+"status": "killed",
+"round": "TrimBlanks also trims a leading form feed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 39,
+"original": "while (b > a && (s[b - 1] == ' ' || s[b - 1] == '\\t')) --b;",
+"mutated": "while (b > a && (s[b - 1] == ' ' || s[b - 1] == '\\t' || s[b - 1] == '\\f')) --b;",
+"status": "killed",
+"round": "TrimBlanks also trims a trailing form feed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 38,
+"original": "while (a < b && (s[a] == ' ' || s[a] == '\\t')) ++a;",
+"mutated": "while (a < b && (s[a] == ' ' || s[a] == '\\t' || s[a] == '\\0')) ++a;",
+"status": "killed",
+"round": "TrimBlanks also trims a leading NUL"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 39,
+"original": "while (b > a && (s[b - 1] == ' ' || s[b - 1] == '\\t')) --b;",
+"mutated": "while (b > a && (s[b - 1] == ' ' || s[b - 1] == '\\t' || s[b - 1] == '\\0')) --b;",
+"status": "killed",
+"round": "TrimBlanks also trims a trailing NUL"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 38,
+"original": "while (a < b && (s[a] == ' ' || s[a] == '\\t')) ++a;",
+"mutated": "while (a < b && (s[a] == ' ' || s[a] == '\\t' || s[a] == static_cast<char>(0xA0))) ++a;",
+"status": "killed",
+"round": "TrimBlanks also trims a leading 0xA0 byte"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 39,
+"original": "while (b > a && (s[b - 1] == ' ' || s[b - 1] == '\\t')) --b;",
+"mutated": "while (b > a && (s[b - 1] == ' ' || s[b - 1] == '\\t' || s[b - 1] == static_cast<char>(0xA0))) --b;",
+"status": "killed",
+"round": "TrimBlanks also trims a trailing 0xA0 byte"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 38,
+"original": "while (a < b && (s[a] == ' ' || s[a] == '\\t')) ++a;",
+"mutated": "while (a < b && (s[a] == ' ' || std::isspace(static_cast<unsigned char>(s[a])))) ++a;",
+"status": "killed",
+"round": "TrimBlanks trims every isspace character at the start"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 39,
+"original": "while (b > a && (s[b - 1] == ' ' || s[b - 1] == '\\t')) --b;",
+"mutated": "while (b > a && (s[b - 1] == ' ' || std::isspace(static_cast<unsigned char>(s[b - 1])))) --b;",
+"status": "killed",
+"round": "TrimBlanks trims every isspace character at the end"
+},
+{
 "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
 "line": 38,
 "original": "while (a < b && (s[a] == ' ' || s[a] == '\\t')) ++a;",
