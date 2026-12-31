@@ -138,6 +138,12 @@ def main():
             return l.replace("{" + m.group(3) + "}", "{" + ", ".join('"%s"' % w for w in keep) + "}")
         return None
 
+    def word_added(l, k):
+        m = re.match(r'(\s+)MkChoice\("([^"]+)", \{(.*)\}, "([^"]+)"\)', l)
+        if m:
+            return l.replace("{" + m.group(3) + "}", "{" + m.group(3) + ', "extra2"}', 1)
+        return None
+
     def maxlen_changed(l, k):
         m = re.match(r'(\s+)MkText\("([^"]+)", "([^"]*)", (\d+), (true|false)\)', l)
         if m:
@@ -164,6 +170,7 @@ def main():
     rnd("exclusive bound flag flipped", excl_flipped)
     rnd("first word changed", word_changed)
     rnd("last word dropped", word_dropped)
+    rnd("extra word added", word_added)
     rnd("text length limit raised", maxlen_changed)
     rnd("text length limit lowered", maxlen_lowered)
     rnd("empty text flag flipped", empty_flipped)

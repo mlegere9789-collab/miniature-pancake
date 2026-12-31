@@ -89,6 +89,11 @@ inline void CheckDeclared(const char* row) {
     Ck(lines[i] == std::string(all[i].key) + "=" + all[i].def, row, all[i].key, "saved line " + std::to_string(i) + " is key=default in key order, got " + lines[i]);
     const ms::Spec* other = to::FindSpec(all[i].key);
     Ck(other && KindLetter(other->kind) == all[i].kind && other->def == all[i].def, row, all[i].key, "kind and default of every declared setting");
+    if (other) {
+      bool same = other->words.size() == all[i].words.size();
+      for (size_t w = 0; same && w < all[i].words.size(); ++w) same = other->words[w] == all[i].words[w];
+      Ck(same, row, all[i].key, "the accepted words are exactly the declared list (" + std::to_string(all[i].words.size()) + " words), table order");
+    }
   }
 }
 
@@ -126,6 +131,19 @@ inline void CheckRefuses(const char* row) {
       Ck(m.Save() == save_before, row, label.c_str(), "the saved text is unchanged");
       Ck(m.UndoDepth() == depth && m.RedoDepth() == 0, row, label.c_str(), "the lists are unchanged");
     }
+  }
+  {
+    // an empty offer held in heap storage (capacity reserved, then emptied): the blank trimming must not read before its first byte; a
+    // checked build (address sanitizer) aborts on such a read, a plain build cannot see it, so the result is also compared with an inline empty offer
+    std::string heap_empty;
+    heap_empty.reserve(256);
+    heap_empty += "x";
+    heap_empty.clear();
+    Ck(ms::TrimBlanks(heap_empty).empty() && ms::TrimBlanks(std::string()).empty(), row, "empty", "trimming an empty text gives an empty text");
+    to::Model a, b;
+    std::string ma, mb;
+    const bool ra = a.Set(c.key, heap_empty, ma), rb = b.Set(c.key, std::string(), mb);
+    Ck(ra == rb && ma == mb && a.Get(c.key) == b.Get(c.key), row, "empty", "an empty offer in heap storage is judged like an inline empty offer");
   }
   to::Model m;
   std::string msg;

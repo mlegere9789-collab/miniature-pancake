@@ -429,7 +429,8 @@ def emit(reg):
         if s[1] in done:
             continue
         done.add(s[1])
-        D.append("    {%s, '%s', %s}," % (q(s[1]), s[2], q(default_text(s))))
+        ws = ", ".join(q(w) for w in s[4]) if s[2] == "c" else ""
+        D.append("    {%s, '%s', %s, {%s}}," % (q(s[1]), s[2], q(default_text(s)), ws))
     D.append("};")
     D.append("")
     D.append("inline const std::vector<RowCase> k_rows = {")

@@ -13,6 +13,7 @@ struct Declared {
   const char* key;
   char kind;
   const char* def;
+  std::vector<const char*> words;  // the accepted words of a word-list setting, in table order (empty for the other kinds)
 };
 
 // One step of an undo script: S set the text, U undo, R redo; whether it reports true, the value afterwards and the two list depths afterwards.
