@@ -120,7 +120,7 @@ def mixed_case(s):
 
 REFUSE_WORDS = ["", " ", "A B", " LINE", "LINE ", "\tLINE", "LINE\t", "\fLINE", "LINE\f", "\rLINE", "LINE\r", "\nLINE", "LINE\n", "\u00a0LINE", "LINE\u00a0",
                 "\x0bLINE", "A,B", "A;B", "*A", "A*", "A.B", "A/B", "A:B", "LINE\x1f", "\x1fLINE", "LINE\x7f", "\x7f", "caf\u00e9", "\u00e9", "A" * 32, "B" * 33, "X" * 64,
-                "A=B", "A'B", "A\"B", "(A)", "A\\B", "A+B", "#A", "0x1f\x1f"]
+                "A=B", "A'B", "A\"B", "(A)", "A\\B", "A+B", "#A", "0x1f\x1f", "@", "[", "`", "{", "]", "^", "A@", "[A", "A`", "{A"]
 ACCEPT_COMMANDS = [("ZOOMIN", "ZOOMIN"), ("zoom_in", "ZOOM_IN"), ("Mixed-Case9", "MIXED-CASE9"), ("a", "A"), ("9", "9"), ("_", "_"), ("-", "-"), ("a" * 31, "A" * 31),
                    ("Z" * 30, "Z" * 30), ("Q9_x-Y", "Q9_X-Y"), ("0123456789", "0123456789"), ("abcdefghijklmnopqrstuvwxyz", "ABCDEFGHIJKLMNOPQRSTUVWXYZ")]
 NEW_ALIASES = [("ZZ", "ZZ"), ("x_1", "X_1"), ("Q-9", "Q-9"), ("n" * 31, "N" * 31), ("7", "7"), ("-", "-")]
@@ -198,7 +198,8 @@ def load_cases(a, c):
     A, C = a.upper(), c.upper()
     texts = ["", "%s, *%s\n" % (a, c), "%s , * %s ; comment\n\n" % (a.lower(), c.lower()), "%s, *ONE\n%s, *TWO\n" % (a, a), "%s, *ONE\n%s, *bad word\n" % (a, a),
              "%s, *%s\nnocomma\n%s *%s\n" % (a, c, a, c), "%s, *%s\nnocomma\nB, CD\n, *D\n" % (a, c), "%s, *%s\nnocomma\nB, CD\n, *D\nE, *\n" % (a, c),
-             "nocomma\n%s, *%s\nB, CD\n, *D\nE, *\n" % (a, c), "\f %s \t,\r*\v %s \r\n" % (a, c), "%s, *%s\r\nB, *D\r\n" % (a, c), "%s, *%s" % (a, c), "%s,*%s\n" % (a, c),
+             "nocomma\n%s, *%s\nB, CD\n, *D\nE, *\n" % (a, c),
+             "%s, *%s\nnocomma\nB, CD\n, *D\nE, *\nF G, *H\n" % (a, c), "\f %s \t,\r*\v %s \r\n" % (a, c), "%s, *%s\r\nB, *D\r\n" % (a, c), "%s, *%s" % (a, c), "%s,*%s\n" % (a, c),
              "; %s, *%s\n" % (a, c), "%s.X, *%s\n" % (a, c), "%s, *%s.X\n" % (a, c), "%s, *%s\n" % ("A" * 32, c), "%s, *%s\n" % (a, "C" * 32),
              "%s, *%s ; later\n%s, *%s\n" % (a, "FIRST", a, "SECOND"), "B, *D\nE, *F\nG, *H\n", "%s, *%s\n%s, *%s\n" % (a, "UP", a.lower(), "low"),
              "%s, *%s\n  \t \n\f\r\n\v\nx" % (a, c), "x"]
@@ -297,10 +298,10 @@ def rows_json(rows):
         notes = ("P2 census104 2026-12-31: test extra::%s in dino8-kernel/tests/extra/fam_censushundredfour_tests.cpp, tables from tools/xo/family_harness/gen_censushundredfour.py "
                  "(oracle: a Python model of the alias text layout, word grammar, capitals, sorted saved text, line counting and an undo journal); clauses %s all asserted; "
                  "narrowed to %s, remainder in open row %s" % (r["test"], ", ".join(sorted(CL)), op, r["split"]))
+        badl = [t[1] for t in r["case"]["loads"] if t[1] >= 2]
         corpus = ("fam_censushundredfour_tests.cpp: alias %s read through three letter-case spellings, 6 further words that are not aliases, %d accepted command texts and %d refused texts "
-                  "(with NUL padding built in the test), %d new-alias texts, removed and restored, saved and reloaded, loaded from %d PGP texts (including five texts with two to five bad lines "
-                  "of mixed kinds), walked through an undo and redo script of %d steps, plus %d table set cases and %d table load texts" % (
-                      a, len(r["case"]["accept"]), len(REFUSE_WORDS), len(NEW_ALIASES), len(r["case"]["loads"]), len(r["case"]["script"]), len(TABLE_SET_CASES), len(TABLE_LOAD_CASES)))
+                  "(with NUL padding built in the test), %d new-alias texts, removed and restored, saved and reloaded, loaded from %d PGP texts (%d of them with two or more bad lines, bad counts %s, of mixed kinds), walked through an undo and redo script of %d steps, plus %d table set cases and %d table load texts" % (
+                      a, len(r["case"]["accept"]), len(REFUSE_WORDS) + 4, len(NEW_ALIASES), len(r["case"]["loads"]), len(badl), "/".join(str(x) for x in sorted(badl)), len(r["case"]["script"]), len(TABLE_SET_CASES), len(TABLE_LOAD_CASES)))
         out.append({"id": r["id"], "split_id": r["split"], "test": "extra::" + r["test"], "program": "autocad", "op": op, "statement": statement, "corpus": corpus,
                     "tolerance": {"class": "EXACT", "threshold": "resolved commands, saved text and counts compared exactly as text and integers; every refusal compared by result, message and unchanged state"},
                     "clauses": [{"id": k, "text": CL[k]} for k in sorted(CL)], "rest": rest, "notes": notes})
