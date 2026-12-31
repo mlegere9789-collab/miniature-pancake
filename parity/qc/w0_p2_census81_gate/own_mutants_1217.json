@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 42,
+"original": "MkWhole(\"experimental.debug_value\", 0, 0, 255),",
+"mutated": "MkWhole(\"experimental.debug_value\", 1, 0, 255),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 42,
+"original": "MkWhole(\"experimental.debug_value\", 0, 0, 255),",
+"mutated": "MkWhole(\"experimental.debug_valuex\", 0, 0, 255),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 42,
+"original": "MkWhole(\"experimental.debug_value\", 0, 0, 255),",
+"mutated": "MkWhole(\"experimental.debug_value\", 0, 1, 255),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 42,
+"original": "MkWhole(\"experimental.debug_value\", 0, 0, 255),",
+"mutated": "MkWhole(\"experimental.debug_value\", 0, -1, 255),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 42,
+"original": "MkWhole(\"experimental.debug_value\", 0, 0, 255),",
+"mutated": "MkWhole(\"experimental.debug_value\", 0, 0, 256),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 42,
+"original": "MkWhole(\"experimental.debug_value\", 0, 0, 255),",
+"mutated": "MkWhole(\"experimental.debug_value\", 0, 0, 254),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

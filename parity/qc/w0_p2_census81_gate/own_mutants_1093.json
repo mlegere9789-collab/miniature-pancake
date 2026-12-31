@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 84,
+"original": "MkWhole(\"viewport.gizmo_size_navigate\", 80, 20, 200),",
+"mutated": "MkWhole(\"viewport.gizmo_size_navigate\", 81, 20, 200),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 84,
+"original": "MkWhole(\"viewport.gizmo_size_navigate\", 80, 20, 200),",
+"mutated": "MkWhole(\"viewport.gizmo_size_navigatex\", 80, 20, 200),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 84,
+"original": "MkWhole(\"viewport.gizmo_size_navigate\", 80, 20, 200),",
+"mutated": "MkWhole(\"viewport.gizmo_size_navigate\", 80, 21, 200),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 84,
+"original": "MkWhole(\"viewport.gizmo_size_navigate\", 80, 20, 200),",
+"mutated": "MkWhole(\"viewport.gizmo_size_navigate\", 80, 19, 200),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 84,
+"original": "MkWhole(\"viewport.gizmo_size_navigate\", 80, 20, 200),",
+"mutated": "MkWhole(\"viewport.gizmo_size_navigate\", 80, 20, 201),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 84,
+"original": "MkWhole(\"viewport.gizmo_size_navigate\", 80, 20, 200),",
+"mutated": "MkWhole(\"viewport.gizmo_size_navigate\", 80, 20, 199),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

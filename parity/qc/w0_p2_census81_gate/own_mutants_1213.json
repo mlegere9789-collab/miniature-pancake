@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 44,
+"original": "MkSwitch(\"extensions.allow_online_access\", false),",
+"mutated": "MkSwitch(\"extensions.allow_online_access\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 44,
+"original": "MkSwitch(\"extensions.allow_online_access\", false),",
+"mutated": "MkSwitch(\"extensions.allow_online_accessx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

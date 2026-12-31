@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 28,
+"original": "MkSwitch(\"duplicate.armature\", false),",
+"mutated": "MkSwitch(\"duplicate.armature\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 28,
+"original": "MkSwitch(\"duplicate.armature\", false),",
+"mutated": "MkSwitch(\"duplicate.armaturex\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

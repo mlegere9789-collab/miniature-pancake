@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 78,
+"original": "MkChoice(\"save.file_preview\", {\"none\", \"screenshot\", \"auto\"}, \"auto\"),",
+"mutated": "MkChoice(\"save.file_preview\", {\"none\", \"screenshot\", \"auto\"}, \"none\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 78,
+"original": "MkChoice(\"save.file_preview\", {\"none\", \"screenshot\", \"auto\"}, \"auto\"),",
+"mutated": "MkChoice(\"save.file_previewx\", {\"none\", \"screenshot\", \"auto\"}, \"auto\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 78,
+"original": "MkChoice(\"save.file_preview\", {\"none\", \"screenshot\", \"auto\"}, \"auto\"),",
+"mutated": "MkChoice(\"save.file_preview\", {\"nonez\", \"screenshot\", \"auto\"}, \"auto\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 78,
+"original": "MkChoice(\"save.file_preview\", {\"none\", \"screenshot\", \"auto\"}, \"auto\"),",
+"mutated": "MkChoice(\"save.file_preview\", {\"screenshot\", \"auto\"}, \"auto\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

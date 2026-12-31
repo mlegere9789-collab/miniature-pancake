@@ -37,13 +37,13 @@
  },
  {
   "file": "blender_pref_setup_options.h",
-  "line": 96,
+  "line": 97,
   "kind": "equivalent",
   "reason": "FindSpec returns a pointer; return {} of a pointer type is the null pointer, the same value as return nullptr"
  },
  {
   "file": "blender_pref_setup_options.h",
-  "line": 152,
+  "line": 153,
   "kind": "equivalent",
   "reason": "Load reader loop: with pos <= size the extra pass starts at pos == size, where find finds nothing so the line is the empty rest of the text; an empty line is skipped like any blank line, then pos moves past the end and the loop stops; nothing is counted or applied"
  }

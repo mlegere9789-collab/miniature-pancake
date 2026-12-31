@@ -1,13 +1,13 @@
 {
  "file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
- "note": "Claimed code: the whole annotation, sheet, schedule, parameter, keynote, export and print settings table header (BuildRegistry with every declared setting, Registry, FindSpec and the Model class: Has/Get/Number/Set/Undo/Redo/UndoDepth/RedoDepth/Save/Load/Reset), lines 20-184, and the code of model_settings_table.h the rows rely on: TrimBlanks, Lower and the Mk builders with RealText (lines 34-109), AllDigits and Canonical for all six kinds (lines 184-267); every mutant the tool generates (--max-per-line 100 --max 3000, above the candidate counts, nothing sampled out), at the branch code tip, seeds 8021 and 8022. The Mk builder calls in BuildRegistry (defaults, bounds, words, limits, keys) and the %.10g format string are additionally covered by hand-made mutants (own_mutants_*.json; twelve kinds of change applied to every setting line plus three precisions of the real text format string, all killed). The sketchup BuildRegistry, Registry, FindSpec and Model of model_settings_table.h are not used by these rows and are not claimed.",
+ "note": "Claimed code: the whole preferences, material and render settings table header (BuildRegistry with every declared setting, Registry, FindSpec and the Model class: Has/Get/Number/Set/Undo/Redo/UndoDepth/RedoDepth/Save/Load/Reset), lines 23-183, and the code of model_settings_table.h the rows rely on: TrimBlanks, Lower and the Mk builders with RealText (lines 34-109), AllDigits and Canonical for all six kinds (lines 184-267); every mutant the tool generates (--max-per-line 100 --max 3000, above the candidate counts, nothing sampled out), at the branch code tip, seeds 8121 and 8122. The Mk builder calls in BuildRegistry (defaults, bounds, words, limits, keys) and the %.10g format string are additionally covered by hand-made mutants (own_mutants_*.json; twelve kinds of change applied to every setting line plus three precisions of the real text format string, all killed). The sketchup BuildRegistry, Registry, FindSpec and Model of model_settings_table.h are not used by these rows and are not claimed.",
  "tests_run": "all 60 tests of the family",
  "groups": [
   {
-   "gate": "parity/qc/w0_p2_census81_gate/revit.json",
+   "gate": "parity/qc/w0_p2_census81_gate/blender.json",
    "file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
-   "lines": "20-184",
-   "what": "the whole annotation, sheet, schedule, parameter, export and print settings table header",
+   "lines": "23-183",
+   "what": "the whole preferences, material and render settings table header",
    "excluded": "nothing",
    "rows": [
     "D8-BLENDER-CENSUS-0436",

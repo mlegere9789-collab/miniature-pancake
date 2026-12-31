@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 80,
+"original": "MkSwitch(\"save.trusted_source\", false),",
+"mutated": "MkSwitch(\"save.trusted_source\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 80,
+"original": "MkSwitch(\"save.trusted_source\", false),",
+"mutated": "MkSwitch(\"save.trusted_sourcex\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

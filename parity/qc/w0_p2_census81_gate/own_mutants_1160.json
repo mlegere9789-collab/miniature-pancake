@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 50,
+"original": "MkChoice(\"keymap.cursor_placement\", {\"click\", \"drag\"}, \"click\"),",
+"mutated": "MkChoice(\"keymap.cursor_placement\", {\"click\", \"drag\"}, \"drag\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 50,
+"original": "MkChoice(\"keymap.cursor_placement\", {\"click\", \"drag\"}, \"click\"),",
+"mutated": "MkChoice(\"keymap.cursor_placementx\", {\"click\", \"drag\"}, \"click\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 50,
+"original": "MkChoice(\"keymap.cursor_placement\", {\"click\", \"drag\"}, \"click\"),",
+"mutated": "MkChoice(\"keymap.cursor_placement\", {\"clickz\", \"drag\"}, \"click\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 50,
+"original": "MkChoice(\"keymap.cursor_placement\", {\"click\", \"drag\"}, \"click\"),",
+"mutated": "MkChoice(\"keymap.cursor_placement\", {\"click\"}, \"click\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

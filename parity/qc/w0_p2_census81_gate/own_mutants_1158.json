@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 55,
+"original": "MkChoice(\"keymap.spacebar_action\", {\"play\", \"tools\", \"search\"}, \"play\"),",
+"mutated": "MkChoice(\"keymap.spacebar_action\", {\"play\", \"tools\", \"search\"}, \"tools\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 55,
+"original": "MkChoice(\"keymap.spacebar_action\", {\"play\", \"tools\", \"search\"}, \"play\"),",
+"mutated": "MkChoice(\"keymap.spacebar_actionx\", {\"play\", \"tools\", \"search\"}, \"play\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 55,
+"original": "MkChoice(\"keymap.spacebar_action\", {\"play\", \"tools\", \"search\"}, \"play\"),",
+"mutated": "MkChoice(\"keymap.spacebar_action\", {\"playz\", \"tools\", \"search\"}, \"play\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 55,
+"original": "MkChoice(\"keymap.spacebar_action\", {\"play\", \"tools\", \"search\"}, \"play\"),",
+"mutated": "MkChoice(\"keymap.spacebar_action\", {\"play\", \"tools\"}, \"play\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]
