@@ -1,0 +1,42 @@
+[
+ {
+  "gate": "settings",
+  "file": "dino8-kernel/include/dino8/kernel/option_settings_census63.h",
+  "line": 160,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "mutated": "long v = 1;",
+  "label": "equivalent",
+  "reason": "the initial value of v is never read: ParseInt writes v whenever it returns true, and IntInRange reads v only after ParseInt returned true"
+ },
+ {
+  "gate": "settings",
+  "file": "dino8-kernel/include/dino8/kernel/option_settings_census63.h",
+  "line": 181,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "mutated": "double v = 1;",
+  "label": "equivalent",
+  "reason": "the initial value of v is never read: ParseReal writes v whenever it returns true and the && chain does not read v when it returns false"
+ },
+ {
+  "gate": "settings",
+  "file": "dino8-kernel/include/dino8/kernel/option_settings_census63.h",
+  "line": 205,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "mutated": "for (std::size_t i = 0; i <= kSpecCount; ++i) values_.push_back(kSpecs[i].def);",
+  "label": "UB (aborts under AddressSanitizer)",
+  "reason": "UB survivor: the loop reads kSpecs[kSpecCount], one past the table; aborts under AddressSanitizer (SEGV in the string copy of the garbage pointer), see asan_survivors.txt"
+ },
+ {
+  "gate": "settings",
+  "file": "dino8-kernel/include/dino8/kernel/option_settings_census63.h",
+  "line": 289,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "mutated": "for (std::size_t i = 0; i <= kSpecCount; ++i) {",
+  "label": "UB (aborts under AddressSanitizer)",
+  "reason": "UB survivor: the loop reads kSpecs[kSpecCount], one past the table; aborts under AddressSanitizer (SEGV in the string copy of the garbage pointer), see asan_survivors.txt"
+ }
+]
