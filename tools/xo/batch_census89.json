@@ -1,0 +1,2435 @@
+{
+ "batch_id": "p2-census89",
+ "branch": "w0-p2-census89",
+ "scope_note": "These credits cover 60 census rows about ribbon tabs and panels, toolbars, palettes and the ribbon minimize state of Revit, SketchUp and Archicad that the kernel now holds in one small workspace layout model (workspace_layout_censuseightynine.h); each row is rewritten into a measurable clause set (exists in the declared layout, typed shown switch, button editing limits, undo and redo, save and load, reset) and pinned by scripts from an independent Python oracle; none claims equality with a reference program, which stays in the open remainder rows D8-<PROGRAM>-SPLITB-1506 to 1565.",
+ "claim_map": {
+  "file": "dino8-kernel/include/dino8/kernel/workspace_layout_censuseightynine.h",
+  "note": "Claimed code: the whole header workspace_layout_censuseightynine.h from the Kind enum (line 18) to the end of class Layout (line 397): the kind and minimize words, Trim, Lower, the switch, minimize and button-name readers, the declared layout table (every name, parent and button list), Key, Find, Children, SetVisible, AddButton, RemoveButton, MoveButton, SetMinimize, CycleMinimize, Reset, Undo, Redo, Save, Load and its line reader; no line is excluded. One gate group over all 60 tests of the family, every mutant the tool generates (nothing sampled out).",
+  "tests_run": "all 60 tests of the family",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census89_gate/layout.json",
+    "file": "dino8-kernel/include/dino8/kernel/workspace_layout_censuseightynine.h",
+    "lines": "18-397",
+    "what": "the workspace layout model header",
+    "excluded": "nothing",
+    "rows": [
+     "D8-REVIT-CENSUS-2249",
+     "D8-REVIT-CENSUS-2250",
+     "D8-REVIT-CENSUS-2251",
+     "D8-REVIT-CENSUS-2252",
+     "D8-REVIT-CENSUS-2253",
+     "D8-REVIT-CENSUS-2254",
+     "D8-REVIT-CENSUS-2255",
+     "D8-REVIT-CENSUS-2256",
+     "D8-REVIT-CENSUS-2257",
+     "D8-REVIT-CENSUS-2258",
+     "D8-REVIT-CENSUS-2259",
+     "D8-REVIT-CENSUS-2260",
+     "D8-REVIT-CENSUS-2261",
+     "D8-REVIT-CENSUS-2262",
+     "D8-REVIT-CENSUS-2263",
+     "D8-REVIT-CENSUS-2264",
+     "D8-REVIT-CENSUS-2265",
+     "D8-REVIT-CENSUS-2266",
+     "D8-REVIT-CENSUS-2267",
+     "D8-REVIT-CENSUS-2268",
+     "D8-REVIT-CENSUS-2269",
+     "D8-REVIT-CENSUS-2270",
+     "D8-REVIT-CENSUS-2271",
+     "D8-REVIT-CENSUS-2272",
+     "D8-REVIT-CENSUS-2273",
+     "D8-REVIT-CENSUS-2274",
+     "D8-REVIT-CENSUS-2276",
+     "D8-REVIT-CENSUS-2278",
+     "D8-REVIT-CENSUS-2285",
+     "D8-REVIT-CENSUS-2286",
+     "D8-REVIT-CENSUS-2287",
+     "D8-REVIT-CENSUS-2288",
+     "D8-SKETCHUP-CENSUS-0069",
+     "D8-SKETCHUP-CENSUS-0070",
+     "D8-SKETCHUP-CENSUS-0071",
+     "D8-SKETCHUP-CENSUS-0072",
+     "D8-SKETCHUP-CENSUS-0073",
+     "D8-SKETCHUP-CENSUS-0074",
+     "D8-SKETCHUP-CENSUS-0076",
+     "D8-SKETCHUP-CENSUS-0077",
+     "D8-SKETCHUP-CENSUS-0078",
+     "D8-SKETCHUP-CENSUS-0079",
+     "D8-SKETCHUP-CENSUS-0080",
+     "D8-SKETCHUP-CENSUS-0081",
+     "D8-SKETCHUP-CENSUS-0082",
+     "D8-SKETCHUP-CENSUS-0083",
+     "D8-SKETCHUP-CENSUS-0084",
+     "D8-SKETCHUP-CENSUS-0085",
+     "D8-SKETCHUP-CENSUS-0086",
+     "D8-SKETCHUP-CENSUS-0087",
+     "D8-ARCHICAD-CENSUS-0042",
+     "D8-ARCHICAD-CENSUS-0230",
+     "D8-ARCHICAD-CENSUS-0666",
+     "D8-ARCHICAD-CENSUS-0667",
+     "D8-ARCHICAD-CENSUS-0668",
+     "D8-ARCHICAD-CENSUS-0669",
+     "D8-REVIT-CENSUS-0969",
+     "D8-REVIT-CENSUS-0970",
+     "D8-REVIT-CENSUS-0971",
+     "D8-REVIT-CENSUS-0972"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-REVIT-CENSUS-2249",
+   "tests": [
+    "extra::FamCensusEightyNineTabArchitecture"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the tab \"Architecture\" is in the declared layout of 57 items at its declared place, holding the panels Build, Circulation, Model, Room & Area, Datum, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "a tab holds panels, not buttons: adding, removing or moving a button of a tab is refused with a message naming the tab, and a load line that gives a tab buttons is not applied"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-REVIT-SPLITB-1506"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2250",
+   "tests": [
+    "extra::FamCensusEightyNineTabStructure"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the tab \"Structure\" is in the declared layout of 57 items at its declared place, holding the panels Foundation, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "a tab holds panels, not buttons: adding, removing or moving a button of a tab is refused with a message naming the tab, and a load line that gives a tab buttons is not applied"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-REVIT-SPLITB-1507"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2251",
+   "tests": [
+    "extra::FamCensusEightyNineTabSteel"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the tab \"Steel\" is in the declared layout of 57 items at its declared place, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "a tab holds panels, not buttons: adding, removing or moving a button of a tab is refused with a message naming the tab, and a load line that gives a tab buttons is not applied"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-REVIT-SPLITB-1508"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2252",
+   "tests": [
+    "extra::FamCensusEightyNineTabPrecast"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the tab \"Precast\" is in the declared layout of 57 items at its declared place, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "a tab holds panels, not buttons: adding, removing or moving a button of a tab is refused with a message naming the tab, and a load line that gives a tab buttons is not applied"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-REVIT-SPLITB-1509"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2253",
+   "tests": [
+    "extra::FamCensusEightyNineTabSystems"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the tab \"Systems\" is in the declared layout of 57 items at its declared place, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "a tab holds panels, not buttons: adding, removing or moving a button of a tab is refused with a message naming the tab, and a load line that gives a tab buttons is not applied"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-REVIT-SPLITB-1510"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2254",
+   "tests": [
+    "extra::FamCensusEightyNineTabInsert"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the tab \"Insert\" is in the declared layout of 57 items at its declared place, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "a tab holds panels, not buttons: adding, removing or moving a button of a tab is refused with a message naming the tab, and a load line that gives a tab buttons is not applied"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-REVIT-SPLITB-1511"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2255",
+   "tests": [
+    "extra::FamCensusEightyNineTabAnnotate"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the tab \"Annotate\" is in the declared layout of 57 items at its declared place, holding the panels Dimension, Detail, Tag, Text, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "a tab holds panels, not buttons: adding, removing or moving a button of a tab is refused with a message naming the tab, and a load line that gives a tab buttons is not applied"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-REVIT-SPLITB-1512"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2256",
+   "tests": [
+    "extra::FamCensusEightyNineTabAnalyze"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the tab \"Analyze\" is in the declared layout of 57 items at its declared place, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "a tab holds panels, not buttons: adding, removing or moving a button of a tab is refused with a message naming the tab, and a load line that gives a tab buttons is not applied"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-REVIT-SPLITB-1513"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2257",
+   "tests": [
+    "extra::FamCensusEightyNineTabMassingSite"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the tab \"Massing & Site\" is in the declared layout of 57 items at its declared place, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "a tab holds panels, not buttons: adding, removing or moving a button of a tab is refused with a message naming the tab, and a load line that gives a tab buttons is not applied"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-REVIT-SPLITB-1514"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2258",
+   "tests": [
+    "extra::FamCensusEightyNineTabCollaborate"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the tab \"Collaborate\" is in the declared layout of 57 items at its declared place, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "a tab holds panels, not buttons: adding, removing or moving a button of a tab is refused with a message naming the tab, and a load line that gives a tab buttons is not applied"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-REVIT-SPLITB-1515"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2259",
+   "tests": [
+    "extra::FamCensusEightyNineTabManage"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the tab \"Manage\" is in the declared layout of 57 items at its declared place, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "a tab holds panels, not buttons: adding, removing or moving a button of a tab is refused with a message naming the tab, and a load line that gives a tab buttons is not applied"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-REVIT-SPLITB-1516"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2260",
+   "tests": [
+    "extra::FamCensusEightyNineTabModify"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the tab \"Modify\" is in the declared layout of 57 items at its declared place, holding the panels Properties, Clipboard, Geometry, Modify, View, Measure, Mode, Draw, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "a tab holds panels, not buttons: adding, removing or moving a button of a tab is refused with a message naming the tab, and a load line that gives a tab buttons is not applied"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-REVIT-SPLITB-1517"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2261",
+   "tests": [
+    "extra::FamCensusEightyNineTabDocs"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the tab \"Docs\" is in the declared layout of 57 items at its declared place, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "a tab holds panels, not buttons: adding, removing or moving a button of a tab is refused with a message naming the tab, and a load line that gives a tab buttons is not applied"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-REVIT-SPLITB-1518"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2262",
+   "tests": [
+    "extra::FamCensusEightyNineTabConcreteDetailing"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the tab \"Concrete Detailing\" is in the declared layout of 57 items at its declared place, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "a tab holds panels, not buttons: adding, removing or moving a button of a tab is refused with a message naming the tab, and a load line that gives a tab buttons is not applied"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-REVIT-SPLITB-1519"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2263",
+   "tests": [
+    "extra::FamCensusEightyNinePanelProperties"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the panel \"Properties\" is in the declared layout of 57 items at its declared place, under the parent tab \"Modify\", with the buttons properties, type_properties, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "buttons are added at a position from -1 (the end) to the current count, removed by name and moved between positions 0 to count-1; a name of 1 to 32 characters without commas, equal signs, line breaks or outer blanks is accepted, a repeated name, a bad name, an unknown button, a position outside the range and a 41st button are refused with a message, both sides of each limit pinned"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-REVIT-SPLITB-1520"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2264",
+   "tests": [
+    "extra::FamCensusEightyNinePanelClipboard"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the panel \"Clipboard\" is in the declared layout of 57 items at its declared place, under the parent tab \"Modify\", with the buttons paste, copy, cut, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "buttons are added at a position from -1 (the end) to the current count, removed by name and moved between positions 0 to count-1; a name of 1 to 32 characters without commas, equal signs, line breaks or outer blanks is accepted, a repeated name, a bad name, an unknown button, a position outside the range and a 41st button are refused with a message, both sides of each limit pinned"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-REVIT-SPLITB-1521"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2265",
+   "tests": [
+    "extra::FamCensusEightyNinePanelGeometry"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the panel \"Geometry\" is in the declared layout of 57 items at its declared place, under the parent tab \"Modify\", with the buttons join, cut_geometry, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "buttons are added at a position from -1 (the end) to the current count, removed by name and moved between positions 0 to count-1; a name of 1 to 32 characters without commas, equal signs, line breaks or outer blanks is accepted, a repeated name, a bad name, an unknown button, a position outside the range and a 41st button are refused with a message, both sides of each limit pinned"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-REVIT-SPLITB-1522"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2266",
+   "tests": [
+    "extra::FamCensusEightyNinePanelModify"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the panel \"Modify\" is in the declared layout of 57 items at its declared place, under the parent tab \"Modify\", with the buttons move, copy, rotate, mirror, trim, offset, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "buttons are added at a position from -1 (the end) to the current count, removed by name and moved between positions 0 to count-1; a name of 1 to 32 characters without commas, equal signs, line breaks or outer blanks is accepted, a repeated name, a bad name, an unknown button, a position outside the range and a 41st button are refused with a message, both sides of each limit pinned"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-REVIT-SPLITB-1523"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2267",
+   "tests": [
+    "extra::FamCensusEightyNinePanelView"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the panel \"View\" is in the declared layout of 57 items at its declared place, under the parent tab \"Modify\", with the buttons hide, override, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "buttons are added at a position from -1 (the end) to the current count, removed by name and moved between positions 0 to count-1; a name of 1 to 32 characters without commas, equal signs, line breaks or outer blanks is accepted, a repeated name, a bad name, an unknown button, a position outside the range and a 41st button are refused with a message, both sides of each limit pinned"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-REVIT-SPLITB-1524"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2268",
+   "tests": [
+    "extra::FamCensusEightyNinePanelMeasure"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the panel \"Measure\" is in the declared layout of 57 items at its declared place, under the parent tab \"Modify\", with the buttons measure_between, measure_chain, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "buttons are added at a position from -1 (the end) to the current count, removed by name and moved between positions 0 to count-1; a name of 1 to 32 characters without commas, equal signs, line breaks or outer blanks is accepted, a repeated name, a bad name, an unknown button, a position outside the range and a 41st button are refused with a message, both sides of each limit pinned"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-REVIT-SPLITB-1525"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2269",
+   "tests": [
+    "extra::FamCensusEightyNinePanelMode"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the panel \"Mode\" is in the declared layout of 57 items at its declared place, under the parent tab \"Modify\", with the buttons finish, cancel, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "buttons are added at a position from -1 (the end) to the current count, removed by name and moved between positions 0 to count-1; a name of 1 to 32 characters without commas, equal signs, line breaks or outer blanks is accepted, a repeated name, a bad name, an unknown button, a position outside the range and a 41st button are refused with a message, both sides of each limit pinned"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-REVIT-SPLITB-1526"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2270",
+   "tests": [
+    "extra::FamCensusEightyNinePanelDraw"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the panel \"Draw\" is in the declared layout of 57 items at its declared place, under the parent tab \"Modify\", with the buttons line, rectangle, circle, arc, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "buttons are added at a position from -1 (the end) to the current count, removed by name and moved between positions 0 to count-1; a name of 1 to 32 characters without commas, equal signs, line breaks or outer blanks is accepted, a repeated name, a bad name, an unknown button, a position outside the range and a 41st button are refused with a message, both sides of each limit pinned"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-REVIT-SPLITB-1527"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2271",
+   "tests": [
+    "extra::FamCensusEightyNinePanelBuild"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the panel \"Build\" is in the declared layout of 57 items at its declared place, under the parent tab \"Architecture\", with the buttons wall, door, window, column, floor, roof, ceiling, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "buttons are added at a position from -1 (the end) to the current count, removed by name and moved between positions 0 to count-1; a name of 1 to 32 characters without commas, equal signs, line breaks or outer blanks is accepted, a repeated name, a bad name, an unknown button, a position outside the range and a 41st button are refused with a message, both sides of each limit pinned"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-REVIT-SPLITB-1528"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2272",
+   "tests": [
+    "extra::FamCensusEightyNinePanelCirculation"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the panel \"Circulation\" is in the declared layout of 57 items at its declared place, under the parent tab \"Architecture\", with the buttons stair, ramp, railing, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "buttons are added at a position from -1 (the end) to the current count, removed by name and moved between positions 0 to count-1; a name of 1 to 32 characters without commas, equal signs, line breaks or outer blanks is accepted, a repeated name, a bad name, an unknown button, a position outside the range and a 41st button are refused with a message, both sides of each limit pinned"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-REVIT-SPLITB-1529"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2273",
+   "tests": [
+    "extra::FamCensusEightyNinePanelModel"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the panel \"Model\" is in the declared layout of 57 items at its declared place, under the parent tab \"Architecture\", with the buttons model_text, model_line, group, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "buttons are added at a position from -1 (the end) to the current count, removed by name and moved between positions 0 to count-1; a name of 1 to 32 characters without commas, equal signs, line breaks or outer blanks is accepted, a repeated name, a bad name, an unknown button, a position outside the range and a 41st button are refused with a message, both sides of each limit pinned"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-REVIT-SPLITB-1530"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2274",
+   "tests": [
+    "extra::FamCensusEightyNinePanelRoomArea"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the panel \"Room & Area\" is in the declared layout of 57 items at its declared place, under the parent tab \"Architecture\", with the buttons room, area, tag_room, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "buttons are added at a position from -1 (the end) to the current count, removed by name and moved between positions 0 to count-1; a name of 1 to 32 characters without commas, equal signs, line breaks or outer blanks is accepted, a repeated name, a bad name, an unknown button, a position outside the range and a 41st button are refused with a message, both sides of each limit pinned"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-REVIT-SPLITB-1531"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2276",
+   "tests": [
+    "extra::FamCensusEightyNinePanelDatum"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the panel \"Datum\" is in the declared layout of 57 items at its declared place, under the parent tab \"Architecture\", with the buttons level, grid, reference_plane, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "buttons are added at a position from -1 (the end) to the current count, removed by name and moved between positions 0 to count-1; a name of 1 to 32 characters without commas, equal signs, line breaks or outer blanks is accepted, a repeated name, a bad name, an unknown button, a position outside the range and a 41st button are refused with a message, both sides of each limit pinned"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-REVIT-SPLITB-1532"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2278",
+   "tests": [
+    "extra::FamCensusEightyNinePanelFoundation"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the panel \"Foundation\" is in the declared layout of 57 items at its declared place, under the parent tab \"Structure\", with the buttons wall_foundation, isolated, slab, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "buttons are added at a position from -1 (the end) to the current count, removed by name and moved between positions 0 to count-1; a name of 1 to 32 characters without commas, equal signs, line breaks or outer blanks is accepted, a repeated name, a bad name, an unknown button, a position outside the range and a 41st button are refused with a message, both sides of each limit pinned"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-REVIT-SPLITB-1533"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2285",
+   "tests": [
+    "extra::FamCensusEightyNinePanelDimension"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the panel \"Dimension\" is in the declared layout of 57 items at its declared place, under the parent tab \"Annotate\", with the buttons aligned, linear, angular, radial, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "buttons are added at a position from -1 (the end) to the current count, removed by name and moved between positions 0 to count-1; a name of 1 to 32 characters without commas, equal signs, line breaks or outer blanks is accepted, a repeated name, a bad name, an unknown button, a position outside the range and a 41st button are refused with a message, both sides of each limit pinned"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-REVIT-SPLITB-1534"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2286",
+   "tests": [
+    "extra::FamCensusEightyNinePanelDetail"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the panel \"Detail\" is in the declared layout of 57 items at its declared place, under the parent tab \"Annotate\", with the buttons detail_line, region, component, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "buttons are added at a position from -1 (the end) to the current count, removed by name and moved between positions 0 to count-1; a name of 1 to 32 characters without commas, equal signs, line breaks or outer blanks is accepted, a repeated name, a bad name, an unknown button, a position outside the range and a 41st button are refused with a message, both sides of each limit pinned"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-REVIT-SPLITB-1535"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2287",
+   "tests": [
+    "extra::FamCensusEightyNinePanelTag"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the panel \"Tag\" is in the declared layout of 57 items at its declared place, under the parent tab \"Annotate\", with the buttons tag_by_category, tag_all, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "buttons are added at a position from -1 (the end) to the current count, removed by name and moved between positions 0 to count-1; a name of 1 to 32 characters without commas, equal signs, line breaks or outer blanks is accepted, a repeated name, a bad name, an unknown button, a position outside the range and a 41st button are refused with a message, both sides of each limit pinned"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-REVIT-SPLITB-1536"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2288",
+   "tests": [
+    "extra::FamCensusEightyNinePanelText"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the panel \"Text\" is in the declared layout of 57 items at its declared place, under the parent tab \"Annotate\", with the buttons text, spell_check, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "buttons are added at a position from -1 (the end) to the current count, removed by name and moved between positions 0 to count-1; a name of 1 to 32 characters without commas, equal signs, line breaks or outer blanks is accepted, a repeated name, a bad name, an unknown button, a position outside the range and a 41st button are refused with a message, both sides of each limit pinned"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-REVIT-SPLITB-1537"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0069",
+   "tests": [
+    "extra::FamCensusEightyNineToolbarGettingStarted"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the toolbar \"Getting Started\" is in the declared layout of 57 items at its declared place, with the buttons select, line, rectangle, push_pull, orbit, zoom, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "buttons are added at a position from -1 (the end) to the current count, removed by name and moved between positions 0 to count-1; a name of 1 to 32 characters without commas, equal signs, line breaks or outer blanks is accepted, a repeated name, a bad name, an unknown button, a position outside the range and a 41st button are refused with a message, both sides of each limit pinned"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-1538"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0070",
+   "tests": [
+    "extra::FamCensusEightyNineToolbarLargeToolSet"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the toolbar \"Large Tool Set\" is in the declared layout of 57 items at its declared place, with the buttons select, make_component, paint, erase, line, rectangle, arc, move, rotate, push_pull, tape, orbit, pan, zoom, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "buttons are added at a position from -1 (the end) to the current count, removed by name and moved between positions 0 to count-1; a name of 1 to 32 characters without commas, equal signs, line breaks or outer blanks is accepted, a repeated name, a bad name, an unknown button, a position outside the range and a 41st button are refused with a message, both sides of each limit pinned"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-1539"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0071",
+   "tests": [
+    "extra::FamCensusEightyNineToolbarStandard"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the toolbar \"Standard\" is in the declared layout of 57 items at its declared place, with the buttons new, open, save, cut, copy, paste, erase, undo, redo, print, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "buttons are added at a position from -1 (the end) to the current count, removed by name and moved between positions 0 to count-1; a name of 1 to 32 characters without commas, equal signs, line breaks or outer blanks is accepted, a repeated name, a bad name, an unknown button, a position outside the range and a 41st button are refused with a message, both sides of each limit pinned"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-1540"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0072",
+   "tests": [
+    "extra::FamCensusEightyNineToolbarPrincipal"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the toolbar \"Principal\" is in the declared layout of 57 items at its declared place, with the buttons select, make_component, paint, erase, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "buttons are added at a position from -1 (the end) to the current count, removed by name and moved between positions 0 to count-1; a name of 1 to 32 characters without commas, equal signs, line breaks or outer blanks is accepted, a repeated name, a bad name, an unknown button, a position outside the range and a 41st button are refused with a message, both sides of each limit pinned"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-1541"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0073",
+   "tests": [
+    "extra::FamCensusEightyNineToolbarDrawing"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the toolbar \"Drawing\" is in the declared layout of 57 items at its declared place, with the buttons line, rectangle, circle, arc, freehand, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "buttons are added at a position from -1 (the end) to the current count, removed by name and moved between positions 0 to count-1; a name of 1 to 32 characters without commas, equal signs, line breaks or outer blanks is accepted, a repeated name, a bad name, an unknown button, a position outside the range and a 41st button are refused with a message, both sides of each limit pinned"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-1542"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0074",
+   "tests": [
+    "extra::FamCensusEightyNineToolbarEdit"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the toolbar \"Edit\" is in the declared layout of 57 items at its declared place, with the buttons move, push_pull, rotate, follow_me, scale, offset, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "buttons are added at a position from -1 (the end) to the current count, removed by name and moved between positions 0 to count-1; a name of 1 to 32 characters without commas, equal signs, line breaks or outer blanks is accepted, a repeated name, a bad name, an unknown button, a position outside the range and a 41st button are refused with a message, both sides of each limit pinned"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-1543"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0076",
+   "tests": [
+    "extra::FamCensusEightyNineToolbarConstruction"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the toolbar \"Construction\" is in the declared layout of 57 items at its declared place, with the buttons tape, protractor, axes, dimensions, text, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "buttons are added at a position from -1 (the end) to the current count, removed by name and moved between positions 0 to count-1; a name of 1 to 32 characters without commas, equal signs, line breaks or outer blanks is accepted, a repeated name, a bad name, an unknown button, a position outside the range and a 41st button are refused with a message, both sides of each limit pinned"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-1544"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0077",
+   "tests": [
+    "extra::FamCensusEightyNineToolbarCamera"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the toolbar \"Camera\" is in the declared layout of 57 items at its declared place, with the buttons orbit, pan, zoom, zoom_window, previous_view, next_view, zoom_extents, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "buttons are added at a position from -1 (the end) to the current count, removed by name and moved between positions 0 to count-1; a name of 1 to 32 characters without commas, equal signs, line breaks or outer blanks is accepted, a repeated name, a bad name, an unknown button, a position outside the range and a 41st button are refused with a message, both sides of each limit pinned"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-1545"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0078",
+   "tests": [
+    "extra::FamCensusEightyNineToolbarWalkthrough"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the toolbar \"Walkthrough\" is in the declared layout of 57 items at its declared place, with the buttons position_camera, walk, look_around, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "buttons are added at a position from -1 (the end) to the current count, removed by name and moved between positions 0 to count-1; a name of 1 to 32 characters without commas, equal signs, line breaks or outer blanks is accepted, a repeated name, a bad name, an unknown button, a position outside the range and a 41st button are refused with a message, both sides of each limit pinned"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-1546"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0079",
+   "tests": [
+    "extra::FamCensusEightyNineToolbarSections"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the toolbar \"Sections\" is in the declared layout of 57 items at its declared place, with the buttons section_plane, display_planes, display_cuts, display_fill, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "buttons are added at a position from -1 (the end) to the current count, removed by name and moved between positions 0 to count-1; a name of 1 to 32 characters without commas, equal signs, line breaks or outer blanks is accepted, a repeated name, a bad name, an unknown button, a position outside the range and a 41st button are refused with a message, both sides of each limit pinned"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-1547"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0080",
+   "tests": [
+    "extra::FamCensusEightyNineToolbarStyles"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the toolbar \"Styles\" is in the declared layout of 57 items at its declared place, with the buttons wireframe, hidden_line, shaded, textured, monochrome, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "buttons are added at a position from -1 (the end) to the current count, removed by name and moved between positions 0 to count-1; a name of 1 to 32 characters without commas, equal signs, line breaks or outer blanks is accepted, a repeated name, a bad name, an unknown button, a position outside the range and a 41st button are refused with a message, both sides of each limit pinned"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-1548"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0081",
+   "tests": [
+    "extra::FamCensusEightyNineToolbarViews"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the toolbar \"Views\" is in the declared layout of 57 items at its declared place, with the buttons iso, top, front, right, back, left, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "buttons are added at a position from -1 (the end) to the current count, removed by name and moved between positions 0 to count-1; a name of 1 to 32 characters without commas, equal signs, line breaks or outer blanks is accepted, a repeated name, a bad name, an unknown button, a position outside the range and a 41st button are refused with a message, both sides of each limit pinned"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-1549"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0082",
+   "tests": [
+    "extra::FamCensusEightyNineToolbarLayers"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the toolbar \"Layers\" is in the declared layout of 57 items at its declared place, with the buttons tag_selector, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "buttons are added at a position from -1 (the end) to the current count, removed by name and moved between positions 0 to count-1; a name of 1 to 32 characters without commas, equal signs, line breaks or outer blanks is accepted, a repeated name, a bad name, an unknown button, a position outside the range and a 41st button are refused with a message, both sides of each limit pinned"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-1550"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0083",
+   "tests": [
+    "extra::FamCensusEightyNineToolbarTags"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the toolbar \"Tags\" is in the declared layout of 57 items at its declared place, with the buttons active_tag, tags_dialog, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "buttons are added at a position from -1 (the end) to the current count, removed by name and moved between positions 0 to count-1; a name of 1 to 32 characters without commas, equal signs, line breaks or outer blanks is accepted, a repeated name, a bad name, an unknown button, a position outside the range and a 41st button are refused with a message, both sides of each limit pinned"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-1551"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0084",
+   "tests": [
+    "extra::FamCensusEightyNineToolbarSandbox"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the toolbar \"Sandbox\" is in the declared layout of 57 items at its declared place, with the buttons from_contours, from_scratch, smoove, stamp, drape, add_detail, flip_edge, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "buttons are added at a position from -1 (the end) to the current count, removed by name and moved between positions 0 to count-1; a name of 1 to 32 characters without commas, equal signs, line breaks or outer blanks is accepted, a repeated name, a bad name, an unknown button, a position outside the range and a 41st button are refused with a message, both sides of each limit pinned"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-1552"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0085",
+   "tests": [
+    "extra::FamCensusEightyNineToolbarDynamicComponents"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the toolbar \"Dynamic Components\" is in the declared layout of 57 items at its declared place, with the buttons interact, options, attributes, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "buttons are added at a position from -1 (the end) to the current count, removed by name and moved between positions 0 to count-1; a name of 1 to 32 characters without commas, equal signs, line breaks or outer blanks is accepted, a repeated name, a bad name, an unknown button, a position outside the range and a 41st button are refused with a message, both sides of each limit pinned"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-1553"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0086",
+   "tests": [
+    "extra::FamCensusEightyNineToolbarWarehouse"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the toolbar \"Warehouse\" is in the declared layout of 57 items at its declared place, with the buttons get_models, share_model, share_component, extension_store, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "buttons are added at a position from -1 (the end) to the current count, removed by name and moved between positions 0 to count-1; a name of 1 to 32 characters without commas, equal signs, line breaks or outer blanks is accepted, a repeated name, a bad name, an unknown button, a position outside the range and a 41st button are refused with a message, both sides of each limit pinned"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-1554"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0087",
+   "tests": [
+    "extra::FamCensusEightyNineToolbarLocation"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the toolbar \"Location\" is in the declared layout of 57 items at its declared place, with the buttons add_location, toggle_terrain, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "buttons are added at a position from -1 (the end) to the current count, removed by name and moved between positions 0 to count-1; a name of 1 to 32 characters without commas, equal signs, line breaks or outer blanks is accepted, a repeated name, a bad name, an unknown button, a position outside the range and a 41st button are refused with a message, both sides of each limit pinned"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-1555"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0042",
+   "tests": [
+    "extra::FamCensusEightyNinePaletteToolBox"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the palette \"Tool Box\" is in the declared layout of 57 items at its declared place, with the buttons select, wall, slab, column, beam, door, window, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "buttons are added at a position from -1 (the end) to the current count, removed by name and moved between positions 0 to count-1; a name of 1 to 32 characters without commas, equal signs, line breaks or outer blanks is accepted, a repeated name, a bad name, an unknown button, a position outside the range and a 41st button are refused with a message, both sides of each limit pinned"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-1556"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0230",
+   "tests": [
+    "extra::FamCensusEightyNineToolbarStandardRow"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the toolbar \"Standard Row\" is in the declared layout of 57 items at its declared place, with the buttons new, open, save, undo, redo, print, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "buttons are added at a position from -1 (the end) to the current count, removed by name and moved between positions 0 to count-1; a name of 1 to 32 characters without commas, equal signs, line breaks or outer blanks is accepted, a repeated name, a bad name, an unknown button, a position outside the range and a 41st button are refused with a message, both sides of each limit pinned"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-1557"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0666",
+   "tests": [
+    "extra::FamCensusEightyNinePanelGeometryAndPositioning"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the panel \"Geometry and Positioning\" is in the declared layout of 57 items at its declared place, under the parent palette \"Tool Settings\", with the buttons size, position, story_link, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "buttons are added at a position from -1 (the end) to the current count, removed by name and moved between positions 0 to count-1; a name of 1 to 32 characters without commas, equal signs, line breaks or outer blanks is accepted, a repeated name, a bad name, an unknown button, a position outside the range and a 41st button are refused with a message, both sides of each limit pinned"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-1558"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0667",
+   "tests": [
+    "extra::FamCensusEightyNinePanelFloorPlanAndSection"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the panel \"Floor Plan and Section\" is in the declared layout of 57 items at its declared place, under the parent palette \"Tool Settings\", with the buttons display_2d, pens, fills, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "buttons are added at a position from -1 (the end) to the current count, removed by name and moved between positions 0 to count-1; a name of 1 to 32 characters without commas, equal signs, line breaks or outer blanks is accepted, a repeated name, a bad name, an unknown button, a position outside the range and a 41st button are refused with a message, both sides of each limit pinned"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-1559"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0668",
+   "tests": [
+    "extra::FamCensusEightyNinePanelListingAndLabeling"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the panel \"Listing and Labeling\" is in the declared layout of 57 items at its declared place, under the parent palette \"Tool Settings\", with the buttons id, layer, structural_role, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "buttons are added at a position from -1 (the end) to the current count, removed by name and moved between positions 0 to count-1; a name of 1 to 32 characters without commas, equal signs, line breaks or outer blanks is accepted, a repeated name, a bad name, an unknown button, a position outside the range and a 41st button are refused with a message, both sides of each limit pinned"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-1560"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0669",
+   "tests": [
+    "extra::FamCensusEightyNinePanelParameters"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the panel \"Parameters\" is in the declared layout of 57 items at its declared place, under the parent palette \"Tool Settings\", with the buttons parameter_list, found by kind and name; an unknown name is not found"
+    },
+    {
+     "id": "c2",
+     "text": "it is hidden or shown with a typed switch that accepts true, false, 1, 0, on and off in any letter case with blanks around it and refuses every other text with a message that names the item, leaving it as it was; a switch to the value it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "buttons are added at a position from -1 (the end) to the current count, removed by name and moved between positions 0 to count-1; a name of 1 to 32 characters without commas, equal signs, line breaks or outer blanks is accepted, a repeated name, a bad name, an unknown button, a position outside the range and a 41st button are refused with a message, both sides of each limit pinned"
+    },
+    {
+     "id": "c4",
+     "text": "every change that alters the layout is one undo step and one redo step, a change that alters nothing is not journaled, and a new change clears the redo steps"
+    },
+    {
+     "id": "c5",
+     "text": "the layout saves as one key=value line per field and loads back to the same state, counting the lines it cannot apply (unknown keys, bad values, repeated or over-long button lists) while the valid lines are applied"
+    },
+    {
+     "id": "c6",
+     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-1561"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0969",
+   "tests": [
+    "extra::FamCensusEightyNineMinimizeCycle"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the ribbon minimize state has four values, full, tabs, panel_titles and panel_buttons, and starts at full"
+    },
+    {
+     "id": "c2",
+     "text": "one cycle step moves to the next value in that order and from panel_buttons back to full, and is one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "undo and redo walk the cycle steps back and forth; the state saves as the line ribbon.minimize and loads back, a bad word on a load line is counted and the state stays full"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-REVIT-SPLITB-1562"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0970",
+   "tests": [
+    "extra::FamCensusEightyNineMinimizeTabs"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the minimize state \"tabs\" is one of the four states full, tabs, panel_titles and panel_buttons"
+    },
+    {
+     "id": "c2",
+     "text": "it is set from its word in any letter case with blanks around and every other text (other words, empty text, digits, a word with a letter added) is refused with a message that names ribbon.minimize and the accepted words, leaving the state as it was; setting the state it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "each change of state is one undo step and one redo step, and the state saves as the line ribbon.minimize and loads back, counting the lines it cannot apply"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-REVIT-SPLITB-1563"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0971",
+   "tests": [
+    "extra::FamCensusEightyNineMinimizePanelTitles"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the minimize state \"panel_titles\" is one of the four states full, tabs, panel_titles and panel_buttons"
+    },
+    {
+     "id": "c2",
+     "text": "it is set from its word in any letter case with blanks around and every other text (other words, empty text, digits, a word with a letter added) is refused with a message that names ribbon.minimize and the accepted words, leaving the state as it was; setting the state it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "each change of state is one undo step and one redo step, and the state saves as the line ribbon.minimize and loads back, counting the lines it cannot apply"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-REVIT-SPLITB-1564"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0972",
+   "tests": [
+    "extra::FamCensusEightyNineMinimizePanelButtons"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the minimize state \"panel_buttons\" is one of the four states full, tabs, panel_titles and panel_buttons"
+    },
+    {
+     "id": "c2",
+     "text": "it is set from its word in any letter case with blanks around and every other text (other words, empty text, digits, a word with a letter added) is refused with a message that names ribbon.minimize and the accepted words, leaving the state as it was; setting the state it already has changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "each change of state is one undo step and one redo step, and the state saves as the line ribbon.minimize and loads back, counting the lines it cannot apply"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census89_gate/layout.json"
+   ],
+   "own_mutants": 30,
+   "own_killed": 30,
+   "split_rows": [
+    "D8-REVIT-SPLITB-1565"
+   ]
+  }
+ ]
+}
