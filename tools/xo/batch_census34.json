@@ -1,0 +1,2026 @@
+{
+ "batch_id": "p2-census34",
+ "branch": "w0-p2-census34",
+ "scope_note": "These credits cover 60 Revit census rows that name a setting (view template include flags, view cube, script editor, print setup and schedule display options), rewritten into measurable clauses (declared values accepted, everything else refused with a message, save and reload, undo and redo, the view template application and the plain-text schedule layout) and pinned by tables from an independent Python model of a declared settings table; none claims equality with the reference application",
+ "claim_map": {
+  "file": "dino8-kernel/include/dino8/kernel/sq34_setting_tables.h",
+  "note": "Claimed code: the whole header (Normalise and its parsers, the Table class, the view template parameters, include flags and ApplyViewTemplate, the four settings registries and ScheduleLines), gated with every mutant the tool generates for it (max per line 12, 251 candidates, none left out); survivors are labelled in tools/xo/family_harness/censusthirtyfour_survivor_labels.json.",
+  "tests_run": "all 60 tests of the family against the gate",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census34_gate/settings.json",
+    "file": "dino8-kernel/include/dino8/kernel/sq34_setting_tables.h",
+    "lines": "1-353",
+    "what": "FormatReal, the Spec builders, ParseWhole, ParseReal, Normalise, Table (Set, SetMany, Reset, Undo, Redo, Save, Load), the registries ViewTemplateParameters, ViewTemplateIncludes, ViewCubeSettings, ScriptEditorSettings, PrintSetupSettings and ScheduleDisplaySettings, ApplyViewTemplate and ScheduleLines",
+    "rows": [
+     "D8-REVIT-CENSUS-0598",
+     "D8-REVIT-CENSUS-0599",
+     "D8-REVIT-CENSUS-0600",
+     "D8-REVIT-CENSUS-0601",
+     "D8-REVIT-CENSUS-0602",
+     "D8-REVIT-CENSUS-0603",
+     "D8-REVIT-CENSUS-0604",
+     "D8-REVIT-CENSUS-0605",
+     "D8-REVIT-CENSUS-0606",
+     "D8-REVIT-CENSUS-0607",
+     "D8-REVIT-CENSUS-0608",
+     "D8-REVIT-CENSUS-0609",
+     "D8-REVIT-CENSUS-0610",
+     "D8-REVIT-CENSUS-0611",
+     "D8-REVIT-CENSUS-0612",
+     "D8-REVIT-CENSUS-0613",
+     "D8-REVIT-CENSUS-0614",
+     "D8-REVIT-CENSUS-0615",
+     "D8-REVIT-CENSUS-0616",
+     "D8-REVIT-CENSUS-0617",
+     "D8-REVIT-CENSUS-0618",
+     "D8-REVIT-CENSUS-0619",
+     "D8-REVIT-CENSUS-0620",
+     "D8-REVIT-CENSUS-0621",
+     "D8-REVIT-CENSUS-0622",
+     "D8-REVIT-CENSUS-0623",
+     "D8-REVIT-CENSUS-0624",
+     "D8-REVIT-CENSUS-0625",
+     "D8-REVIT-CENSUS-0626",
+     "D8-REVIT-CENSUS-1150",
+     "D8-REVIT-CENSUS-1151",
+     "D8-REVIT-CENSUS-1152",
+     "D8-REVIT-CENSUS-1153",
+     "D8-REVIT-CENSUS-1154",
+     "D8-REVIT-CENSUS-1155",
+     "D8-REVIT-CENSUS-1156",
+     "D8-REVIT-CENSUS-1157",
+     "D8-REVIT-CENSUS-1877",
+     "D8-REVIT-CENSUS-1878",
+     "D8-REVIT-CENSUS-1879",
+     "D8-REVIT-CENSUS-1880",
+     "D8-REVIT-CENSUS-1883",
+     "D8-REVIT-CENSUS-1884",
+     "D8-REVIT-CENSUS-1885",
+     "D8-REVIT-CENSUS-1886",
+     "D8-REVIT-CENSUS-1090",
+     "D8-REVIT-CENSUS-1091",
+     "D8-REVIT-CENSUS-1092",
+     "D8-REVIT-CENSUS-1093",
+     "D8-REVIT-CENSUS-1094",
+     "D8-REVIT-CENSUS-1097",
+     "D8-REVIT-CENSUS-1098",
+     "D8-REVIT-CENSUS-1326",
+     "D8-REVIT-CENSUS-1327",
+     "D8-REVIT-CENSUS-1329",
+     "D8-REVIT-CENSUS-1330",
+     "D8-REVIT-CENSUS-1332",
+     "D8-REVIT-CENSUS-1333",
+     "D8-REVIT-CENSUS-1334",
+     "D8-REVIT-CENSUS-1349"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-REVIT-CENSUS-0598",
+   "tests": [
+    "extra::FamCensusThirtyFourViewTemplateModelCategoryOverrides"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the view parameter model_category_overrides is declared in the template model as a whole number from 0 to 500 with default 0: every declared value is accepted and stored in its canonical text (8 accepted texts), 14 other texts are refused with a message that names model_category_overrides and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+    },
+    {
+     "id": "c2",
+     "text": "the include flag model_category_overrides exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+    },
+    {
+     "id": "c3",
+     "text": "applying a template whose flag model_category_overrides is on copies the template's value of model_category_overrides into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+    },
+    {
+     "id": "c4",
+     "text": "applying a template whose flag model_category_overrides is off leaves the view's model_category_overrides as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only model_category_overrides is left out"
+    },
+    {
+     "id": "c5",
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8801"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0599",
+   "tests": [
+    "extra::FamCensusThirtyFourViewTemplateAnnotationCategoryOverrides"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the view parameter annotation_category_overrides is declared in the template model as a whole number from 0 to 500 with default 0: every declared value is accepted and stored in its canonical text (8 accepted texts), 14 other texts are refused with a message that names annotation_category_overrides and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+    },
+    {
+     "id": "c2",
+     "text": "the include flag annotation_category_overrides exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+    },
+    {
+     "id": "c3",
+     "text": "applying a template whose flag annotation_category_overrides is on copies the template's value of annotation_category_overrides into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+    },
+    {
+     "id": "c4",
+     "text": "applying a template whose flag annotation_category_overrides is off leaves the view's annotation_category_overrides as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only annotation_category_overrides is left out"
+    },
+    {
+     "id": "c5",
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8802"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0600",
+   "tests": [
+    "extra::FamCensusThirtyFourViewTemplateAnalyticalCategoryOverrides"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the view parameter analytical_category_overrides is declared in the template model as a whole number from 0 to 500 with default 0: every declared value is accepted and stored in its canonical text (8 accepted texts), 14 other texts are refused with a message that names analytical_category_overrides and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+    },
+    {
+     "id": "c2",
+     "text": "the include flag analytical_category_overrides exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+    },
+    {
+     "id": "c3",
+     "text": "applying a template whose flag analytical_category_overrides is on copies the template's value of analytical_category_overrides into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+    },
+    {
+     "id": "c4",
+     "text": "applying a template whose flag analytical_category_overrides is off leaves the view's analytical_category_overrides as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only analytical_category_overrides is left out"
+    },
+    {
+     "id": "c5",
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8803"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0601",
+   "tests": [
+    "extra::FamCensusThirtyFourViewTemplateImportCategoryOverrides"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the view parameter import_category_overrides is declared in the template model as a whole number from 0 to 500 with default 0: every declared value is accepted and stored in its canonical text (8 accepted texts), 14 other texts are refused with a message that names import_category_overrides and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+    },
+    {
+     "id": "c2",
+     "text": "the include flag import_category_overrides exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+    },
+    {
+     "id": "c3",
+     "text": "applying a template whose flag import_category_overrides is on copies the template's value of import_category_overrides into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+    },
+    {
+     "id": "c4",
+     "text": "applying a template whose flag import_category_overrides is off leaves the view's import_category_overrides as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only import_category_overrides is left out"
+    },
+    {
+     "id": "c5",
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8804"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0602",
+   "tests": [
+    "extra::FamCensusThirtyFourViewTemplateFilterOverrides"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the view parameter filter_overrides is declared in the template model as a whole number from 0 to 200 with default 0: every declared value is accepted and stored in its canonical text (8 accepted texts), 14 other texts are refused with a message that names filter_overrides and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+    },
+    {
+     "id": "c2",
+     "text": "the include flag filter_overrides exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+    },
+    {
+     "id": "c3",
+     "text": "applying a template whose flag filter_overrides is on copies the template's value of filter_overrides into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+    },
+    {
+     "id": "c4",
+     "text": "applying a template whose flag filter_overrides is off leaves the view's filter_overrides as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only filter_overrides is left out"
+    },
+    {
+     "id": "c5",
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8805"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0603",
+   "tests": [
+    "extra::FamCensusThirtyFourViewTemplateWorksetOverrides"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the view parameter workset_overrides is declared in the template model as a whole number from 0 to 200 with default 0: every declared value is accepted and stored in its canonical text (8 accepted texts), 14 other texts are refused with a message that names workset_overrides and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+    },
+    {
+     "id": "c2",
+     "text": "the include flag workset_overrides exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+    },
+    {
+     "id": "c3",
+     "text": "applying a template whose flag workset_overrides is on copies the template's value of workset_overrides into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+    },
+    {
+     "id": "c4",
+     "text": "applying a template whose flag workset_overrides is off leaves the view's workset_overrides as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only workset_overrides is left out"
+    },
+    {
+     "id": "c5",
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8806"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0604",
+   "tests": [
+    "extra::FamCensusThirtyFourViewTemplateLinkOverrides"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the view parameter link_overrides is declared in the template model as a whole number from 0 to 200 with default 0: every declared value is accepted and stored in its canonical text (8 accepted texts), 14 other texts are refused with a message that names link_overrides and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+    },
+    {
+     "id": "c2",
+     "text": "the include flag link_overrides exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+    },
+    {
+     "id": "c3",
+     "text": "applying a template whose flag link_overrides is on copies the template's value of link_overrides into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+    },
+    {
+     "id": "c4",
+     "text": "applying a template whose flag link_overrides is off leaves the view's link_overrides as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only link_overrides is left out"
+    },
+    {
+     "id": "c5",
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8807"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0605",
+   "tests": [
+    "extra::FamCensusThirtyFourViewTemplateModelDisplay"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the view parameter model_display is declared in the template model as one of wireframe, hidden, shaded, flat, realistic with default shaded: every declared value is accepted and stored in its canonical text (5 accepted texts), 7 other texts are refused with a message that names model_display and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+    },
+    {
+     "id": "c2",
+     "text": "the include flag model_display exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+    },
+    {
+     "id": "c3",
+     "text": "applying a template whose flag model_display is on copies the template's value of model_display into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+    },
+    {
+     "id": "c4",
+     "text": "applying a template whose flag model_display is off leaves the view's model_display as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only model_display is left out"
+    },
+    {
+     "id": "c5",
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8808"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0606",
+   "tests": [
+    "extra::FamCensusThirtyFourViewTemplateShadows"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the view parameter shadows is declared in the template model as an on/off flag with default off: every declared value is accepted and stored in its canonical text (2 accepted texts), 8 other texts are refused with a message that names shadows and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+    },
+    {
+     "id": "c2",
+     "text": "the include flag shadows exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+    },
+    {
+     "id": "c3",
+     "text": "applying a template whose flag shadows is on copies the template's value of shadows into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+    },
+    {
+     "id": "c4",
+     "text": "applying a template whose flag shadows is off leaves the view's shadows as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only shadows is left out"
+    },
+    {
+     "id": "c5",
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8809"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0607",
+   "tests": [
+    "extra::FamCensusThirtyFourViewTemplateSketchyLines"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the view parameter sketchy_lines is declared in the template model as an on/off flag with default off: every declared value is accepted and stored in its canonical text (2 accepted texts), 8 other texts are refused with a message that names sketchy_lines and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+    },
+    {
+     "id": "c2",
+     "text": "the include flag sketchy_lines exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+    },
+    {
+     "id": "c3",
+     "text": "applying a template whose flag sketchy_lines is on copies the template's value of sketchy_lines into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+    },
+    {
+     "id": "c4",
+     "text": "applying a template whose flag sketchy_lines is off leaves the view's sketchy_lines as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only sketchy_lines is left out"
+    },
+    {
+     "id": "c5",
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8810"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0608",
+   "tests": [
+    "extra::FamCensusThirtyFourViewTemplateLighting"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the view parameter lighting is declared in the template model as one of none, sun, artificial, both with default sun: every declared value is accepted and stored in its canonical text (4 accepted texts), 7 other texts are refused with a message that names lighting and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+    },
+    {
+     "id": "c2",
+     "text": "the include flag lighting exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+    },
+    {
+     "id": "c3",
+     "text": "applying a template whose flag lighting is on copies the template's value of lighting into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+    },
+    {
+     "id": "c4",
+     "text": "applying a template whose flag lighting is off leaves the view's lighting as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only lighting is left out"
+    },
+    {
+     "id": "c5",
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8811"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0609",
+   "tests": [
+    "extra::FamCensusThirtyFourViewTemplateExposure"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the view parameter exposure is declared in the template model as a number from -5 to 5 with default 0: every declared value is accepted and stored in its canonical text (7 accepted texts), 14 other texts are refused with a message that names exposure and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+    },
+    {
+     "id": "c2",
+     "text": "the include flag exposure exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+    },
+    {
+     "id": "c3",
+     "text": "applying a template whose flag exposure is on copies the template's value of exposure into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+    },
+    {
+     "id": "c4",
+     "text": "applying a template whose flag exposure is off leaves the view's exposure as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only exposure is left out"
+    },
+    {
+     "id": "c5",
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8812"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0610",
+   "tests": [
+    "extra::FamCensusThirtyFourViewTemplateDepthCueing"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the view parameter depth_cueing is declared in the template model as an on/off flag with default off: every declared value is accepted and stored in its canonical text (2 accepted texts), 8 other texts are refused with a message that names depth_cueing and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+    },
+    {
+     "id": "c2",
+     "text": "the include flag depth_cueing exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+    },
+    {
+     "id": "c3",
+     "text": "applying a template whose flag depth_cueing is on copies the template's value of depth_cueing into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+    },
+    {
+     "id": "c4",
+     "text": "applying a template whose flag depth_cueing is off leaves the view's depth_cueing as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only depth_cueing is left out"
+    },
+    {
+     "id": "c5",
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8813"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0611",
+   "tests": [
+    "extra::FamCensusThirtyFourViewTemplateDetailLevel"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the view parameter detail_level is declared in the template model as one of coarse, medium, fine with default medium: every declared value is accepted and stored in its canonical text (3 accepted texts), 7 other texts are refused with a message that names detail_level and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+    },
+    {
+     "id": "c2",
+     "text": "the include flag detail_level exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+    },
+    {
+     "id": "c3",
+     "text": "applying a template whose flag detail_level is on copies the template's value of detail_level into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+    },
+    {
+     "id": "c4",
+     "text": "applying a template whose flag detail_level is off leaves the view's detail_level as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only detail_level is left out"
+    },
+    {
+     "id": "c5",
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8814"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0612",
+   "tests": [
+    "extra::FamCensusThirtyFourViewTemplateScale"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the view parameter scale is declared in the template model as a whole number from 1 to 10000 with default 100: every declared value is accepted and stored in its canonical text (8 accepted texts), 14 other texts are refused with a message that names scale and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+    },
+    {
+     "id": "c2",
+     "text": "the include flag scale exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+    },
+    {
+     "id": "c3",
+     "text": "applying a template whose flag scale is on copies the template's value of scale into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+    },
+    {
+     "id": "c4",
+     "text": "applying a template whose flag scale is off leaves the view's scale as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only scale is left out"
+    },
+    {
+     "id": "c5",
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8815"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0613",
+   "tests": [
+    "extra::FamCensusThirtyFourViewTemplateViewRange"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the view parameter view_range_cut_height is declared in the template model as a number from 0 to 10 with default 1.2: every declared value is accepted and stored in its canonical text (8 accepted texts), 14 other texts are refused with a message that names view_range_cut_height and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+    },
+    {
+     "id": "c2",
+     "text": "the include flag view_range_cut_height exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+    },
+    {
+     "id": "c3",
+     "text": "applying a template whose flag view_range_cut_height is on copies the template's value of view_range_cut_height into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+    },
+    {
+     "id": "c4",
+     "text": "applying a template whose flag view_range_cut_height is off leaves the view's view_range_cut_height as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only view_range_cut_height is left out"
+    },
+    {
+     "id": "c5",
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8816"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0614",
+   "tests": [
+    "extra::FamCensusThirtyFourViewTemplatePhaseFilter"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the view parameter phase_filter is declared in the template model as one of show_all, show_new, show_existing, show_demolished with default show_all: every declared value is accepted and stored in its canonical text (4 accepted texts), 7 other texts are refused with a message that names phase_filter and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+    },
+    {
+     "id": "c2",
+     "text": "the include flag phase_filter exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+    },
+    {
+     "id": "c3",
+     "text": "applying a template whose flag phase_filter is on copies the template's value of phase_filter into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+    },
+    {
+     "id": "c4",
+     "text": "applying a template whose flag phase_filter is off leaves the view's phase_filter as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only phase_filter is left out"
+    },
+    {
+     "id": "c5",
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8817"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0615",
+   "tests": [
+    "extra::FamCensusThirtyFourViewTemplateDiscipline"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the view parameter discipline is declared in the template model as one of architecture, structure, mechanical, electrical, plumbing, coordination with default coordination: every declared value is accepted and stored in its canonical text (6 accepted texts), 7 other texts are refused with a message that names discipline and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+    },
+    {
+     "id": "c2",
+     "text": "the include flag discipline exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+    },
+    {
+     "id": "c3",
+     "text": "applying a template whose flag discipline is on copies the template's value of discipline into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+    },
+    {
+     "id": "c4",
+     "text": "applying a template whose flag discipline is off leaves the view's discipline as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only discipline is left out"
+    },
+    {
+     "id": "c5",
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8818"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0616",
+   "tests": [
+    "extra::FamCensusThirtyFourViewTemplateUnderlayOrientation"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the view parameter underlay_orientation is declared in the template model as one of look_down, look_up with default look_down: every declared value is accepted and stored in its canonical text (2 accepted texts), 7 other texts are refused with a message that names underlay_orientation and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+    },
+    {
+     "id": "c2",
+     "text": "the include flag underlay_orientation exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+    },
+    {
+     "id": "c3",
+     "text": "applying a template whose flag underlay_orientation is on copies the template's value of underlay_orientation into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+    },
+    {
+     "id": "c4",
+     "text": "applying a template whose flag underlay_orientation is off leaves the view's underlay_orientation as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only underlay_orientation is left out"
+    },
+    {
+     "id": "c5",
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8819"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0617",
+   "tests": [
+    "extra::FamCensusThirtyFourViewTemplateFarClipping"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the view parameter far_clipping is declared in the template model as one of none, clip_without_line, clip_with_line with default none: every declared value is accepted and stored in its canonical text (3 accepted texts), 7 other texts are refused with a message that names far_clipping and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+    },
+    {
+     "id": "c2",
+     "text": "the include flag far_clipping exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+    },
+    {
+     "id": "c3",
+     "text": "applying a template whose flag far_clipping is on copies the template's value of far_clipping into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+    },
+    {
+     "id": "c4",
+     "text": "applying a template whose flag far_clipping is off leaves the view's far_clipping as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only far_clipping is left out"
+    },
+    {
+     "id": "c5",
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8820"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0618",
+   "tests": [
+    "extra::FamCensusThirtyFourViewTemplatePartsVisibility"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the view parameter parts_visibility is declared in the template model as one of parts, original, both with default original: every declared value is accepted and stored in its canonical text (3 accepted texts), 7 other texts are refused with a message that names parts_visibility and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+    },
+    {
+     "id": "c2",
+     "text": "the include flag parts_visibility exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+    },
+    {
+     "id": "c3",
+     "text": "applying a template whose flag parts_visibility is on copies the template's value of parts_visibility into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+    },
+    {
+     "id": "c4",
+     "text": "applying a template whose flag parts_visibility is off leaves the view's parts_visibility as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only parts_visibility is left out"
+    },
+    {
+     "id": "c5",
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8821"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0619",
+   "tests": [
+    "extra::FamCensusThirtyFourViewTemplateShowHiddenLines"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the view parameter show_hidden_lines is declared in the template model as one of by_discipline, all, none with default by_discipline: every declared value is accepted and stored in its canonical text (3 accepted texts), 7 other texts are refused with a message that names show_hidden_lines and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+    },
+    {
+     "id": "c2",
+     "text": "the include flag show_hidden_lines exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+    },
+    {
+     "id": "c3",
+     "text": "applying a template whose flag show_hidden_lines is on copies the template's value of show_hidden_lines into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+    },
+    {
+     "id": "c4",
+     "text": "applying a template whose flag show_hidden_lines is off leaves the view's show_hidden_lines as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only show_hidden_lines is left out"
+    },
+    {
+     "id": "c5",
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8822"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0620",
+   "tests": [
+    "extra::FamCensusThirtyFourViewTemplateColorSchemeLocation"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the view parameter color_scheme_location is declared in the template model as one of background, foreground with default background: every declared value is accepted and stored in its canonical text (2 accepted texts), 7 other texts are refused with a message that names color_scheme_location and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+    },
+    {
+     "id": "c2",
+     "text": "the include flag color_scheme_location exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+    },
+    {
+     "id": "c3",
+     "text": "applying a template whose flag color_scheme_location is on copies the template's value of color_scheme_location into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+    },
+    {
+     "id": "c4",
+     "text": "applying a template whose flag color_scheme_location is off leaves the view's color_scheme_location as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only color_scheme_location is left out"
+    },
+    {
+     "id": "c5",
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8823"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0621",
+   "tests": [
+    "extra::FamCensusThirtyFourViewTemplateColorSchemeName"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the view parameter color_scheme is declared in the template model as one of none, rooms, areas, departments with default none: every declared value is accepted and stored in its canonical text (4 accepted texts), 7 other texts are refused with a message that names color_scheme and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+    },
+    {
+     "id": "c2",
+     "text": "the include flag color_scheme exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+    },
+    {
+     "id": "c3",
+     "text": "applying a template whose flag color_scheme is on copies the template's value of color_scheme into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+    },
+    {
+     "id": "c4",
+     "text": "applying a template whose flag color_scheme is off leaves the view's color_scheme as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only color_scheme is left out"
+    },
+    {
+     "id": "c5",
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8824"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0622",
+   "tests": [
+    "extra::FamCensusThirtyFourViewTemplateSystemColorSchemes"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the view parameter system_color_schemes is declared in the template model as an on/off flag with default off: every declared value is accepted and stored in its canonical text (2 accepted texts), 8 other texts are refused with a message that names system_color_schemes and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+    },
+    {
+     "id": "c2",
+     "text": "the include flag system_color_schemes exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+    },
+    {
+     "id": "c3",
+     "text": "applying a template whose flag system_color_schemes is on copies the template's value of system_color_schemes into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+    },
+    {
+     "id": "c4",
+     "text": "applying a template whose flag system_color_schemes is off leaves the view's system_color_schemes as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only system_color_schemes is left out"
+    },
+    {
+     "id": "c5",
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8825"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0623",
+   "tests": [
+    "extra::FamCensusThirtyFourViewTemplateAnalysisDisplayStyle"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the view parameter analysis_display_style is declared in the template model as one of none, surface, markers, vectors with default none: every declared value is accepted and stored in its canonical text (4 accepted texts), 7 other texts are refused with a message that names analysis_display_style and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+    },
+    {
+     "id": "c2",
+     "text": "the include flag analysis_display_style exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+    },
+    {
+     "id": "c3",
+     "text": "applying a template whose flag analysis_display_style is on copies the template's value of analysis_display_style into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+    },
+    {
+     "id": "c4",
+     "text": "applying a template whose flag analysis_display_style is off leaves the view's analysis_display_style as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only analysis_display_style is left out"
+    },
+    {
+     "id": "c5",
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8826"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0624",
+   "tests": [
+    "extra::FamCensusThirtyFourViewTemplateSunPath"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the view parameter sun_path is declared in the template model as an on/off flag with default off: every declared value is accepted and stored in its canonical text (2 accepted texts), 8 other texts are refused with a message that names sun_path and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+    },
+    {
+     "id": "c2",
+     "text": "the include flag sun_path exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+    },
+    {
+     "id": "c3",
+     "text": "applying a template whose flag sun_path is on copies the template's value of sun_path into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+    },
+    {
+     "id": "c4",
+     "text": "applying a template whose flag sun_path is off leaves the view's sun_path as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only sun_path is left out"
+    },
+    {
+     "id": "c5",
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8827"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0625",
+   "tests": [
+    "extra::FamCensusThirtyFourViewTemplateOrientation"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the view parameter orientation is declared in the template model as one of project_north, true_north with default project_north: every declared value is accepted and stored in its canonical text (2 accepted texts), 7 other texts are refused with a message that names orientation and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+    },
+    {
+     "id": "c2",
+     "text": "the include flag orientation exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+    },
+    {
+     "id": "c3",
+     "text": "applying a template whose flag orientation is on copies the template's value of orientation into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+    },
+    {
+     "id": "c4",
+     "text": "applying a template whose flag orientation is off leaves the view's orientation as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only orientation is left out"
+    },
+    {
+     "id": "c5",
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8828"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0626",
+   "tests": [
+    "extra::FamCensusThirtyFourViewTemplateVisibleInOption"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the view parameter visible_in_option is declared in the template model as one of primary_only, all_options with default primary_only: every declared value is accepted and stored in its canonical text (2 accepted texts), 7 other texts are refused with a message that names visible_in_option and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+    },
+    {
+     "id": "c2",
+     "text": "the include flag visible_in_option exists with default off, accepts only on and off, refuses other texts with a message naming it, and changes no other flag"
+    },
+    {
+     "id": "c3",
+     "text": "applying a template whose flag visible_in_option is on copies the template's value of visible_in_option into the view (a value that differs from the view's) and leaves every other parameter of the view unchanged, also when the next flag is on too, as one undo step that redo repeats"
+    },
+    {
+     "id": "c4",
+     "text": "applying a template whose flag visible_in_option is off leaves the view's visible_in_option as it was while another included flag is applied, also after the flag was switched on and off again; with nothing included no undo step is recorded; with every other flag on only visible_in_option is left out"
+    },
+    {
+     "id": "c5",
+     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8829"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1150",
+   "tests": [
+    "extra::FamCensusThirtyFourViewCubeShowCube"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting show_cube of the view cube settings is declared as an on/off flag with default on: every declared value is accepted and stored in its canonical text (2 accepted texts), 8 other texts are refused with a message that names show_cube and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+    },
+    {
+     "id": "c2",
+     "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+    },
+    {
+     "id": "c3",
+     "text": "changes of show_cube are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8830"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1151",
+   "tests": [
+    "extra::FamCensusThirtyFourViewCubeShowCompass"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting show_compass of the view cube settings is declared as an on/off flag with default on: every declared value is accepted and stored in its canonical text (2 accepted texts), 8 other texts are refused with a message that names show_compass and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+    },
+    {
+     "id": "c2",
+     "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+    },
+    {
+     "id": "c3",
+     "text": "changes of show_compass are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8831"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1152",
+   "tests": [
+    "extra::FamCensusThirtyFourViewCubeScreenPosition"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting screen_position of the view cube settings is declared as one of top_right, top_left, bottom_right, bottom_left with default top_right: every declared value is accepted and stored in its canonical text (4 accepted texts), 7 other texts are refused with a message that names screen_position and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+    },
+    {
+     "id": "c2",
+     "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+    },
+    {
+     "id": "c3",
+     "text": "changes of screen_position are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8832"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1153",
+   "tests": [
+    "extra::FamCensusThirtyFourViewCubeSize"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting size of the view cube settings is declared as one of tiny, small, normal, large with default normal: every declared value is accepted and stored in its canonical text (4 accepted texts), 7 other texts are refused with a message that names size and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+    },
+    {
+     "id": "c2",
+     "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+    },
+    {
+     "id": "c3",
+     "text": "changes of size are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8833"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1154",
+   "tests": [
+    "extra::FamCensusThirtyFourViewCubeInactiveOpacity"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting inactive_opacity of the view cube settings is declared as a whole number from 0 to 100 with default 50: every declared value is accepted and stored in its canonical text (8 accepted texts), 14 other texts are refused with a message that names inactive_opacity and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+    },
+    {
+     "id": "c2",
+     "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+    },
+    {
+     "id": "c3",
+     "text": "changes of inactive_opacity are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8834"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1155",
+   "tests": [
+    "extra::FamCensusThirtyFourViewCubeSnapToClosest"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting snap_to_closest of the view cube settings is declared as an on/off flag with default on: every declared value is accepted and stored in its canonical text (2 accepted texts), 8 other texts are refused with a message that names snap_to_closest and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+    },
+    {
+     "id": "c2",
+     "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+    },
+    {
+     "id": "c3",
+     "text": "changes of snap_to_closest are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8835"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1156",
+   "tests": [
+    "extra::FamCensusThirtyFourViewCubeKeepUpright"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting keep_upright of the view cube settings is declared as an on/off flag with default on: every declared value is accepted and stored in its canonical text (2 accepted texts), 8 other texts are refused with a message that names keep_upright and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+    },
+    {
+     "id": "c2",
+     "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+    },
+    {
+     "id": "c3",
+     "text": "changes of keep_upright are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8836"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1157",
+   "tests": [
+    "extra::FamCensusThirtyFourViewCubeOrientToView"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting orient_to_view of the view cube settings is declared as an on/off flag with default on: every declared value is accepted and stored in its canonical text (2 accepted texts), 8 other texts are refused with a message that names orient_to_view and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+    },
+    {
+     "id": "c2",
+     "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+    },
+    {
+     "id": "c3",
+     "text": "changes of orient_to_view are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8837"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1877",
+   "tests": [
+    "extra::FamCensusThirtyFourScriptEditorShowRunPreview"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting show_run_preview of the script editor settings is declared as an on/off flag with default off: every declared value is accepted and stored in its canonical text (2 accepted texts), 8 other texts are refused with a message that names show_run_preview and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+    },
+    {
+     "id": "c2",
+     "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+    },
+    {
+     "id": "c3",
+     "text": "changes of show_run_preview are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8838"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1878",
+   "tests": [
+    "extra::FamCensusThirtyFourScriptEditorShowEdges"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting show_edges of the script editor settings is declared as an on/off flag with default off: every declared value is accepted and stored in its canonical text (2 accepted texts), 8 other texts are refused with a message that names show_edges and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+    },
+    {
+     "id": "c2",
+     "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+    },
+    {
+     "id": "c3",
+     "text": "changes of show_edges are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8839"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1879",
+   "tests": [
+    "extra::FamCensusThirtyFourScriptEditorIsolateSelected"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting isolate_selected of the script editor settings is declared as an on/off flag with default off: every declared value is accepted and stored in its canonical text (2 accepted texts), 8 other texts are refused with a message that names isolate_selected and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+    },
+    {
+     "id": "c2",
+     "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+    },
+    {
+     "id": "c3",
+     "text": "changes of isolate_selected are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8840"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1880",
+   "tests": [
+    "extra::FamCensusThirtyFourScriptEditorRenderPrecision"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting render_precision of the script editor settings is declared as a whole number from 1 to 1000 with default 128: every declared value is accepted and stored in its canonical text (8 accepted texts), 14 other texts are refused with a message that names render_precision and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+    },
+    {
+     "id": "c2",
+     "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+    },
+    {
+     "id": "c3",
+     "text": "changes of render_precision are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8841"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1883",
+   "tests": [
+    "extra::FamCensusThirtyFourScriptEditorBackupInterval"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting backup_interval of the script editor settings is declared as a whole number from 1 to 1440 with default 60: every declared value is accepted and stored in its canonical text (8 accepted texts), 14 other texts are refused with a message that names backup_interval and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+    },
+    {
+     "id": "c2",
+     "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+    },
+    {
+     "id": "c3",
+     "text": "changes of backup_interval are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8842"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1884",
+   "tests": [
+    "extra::FamCensusThirtyFourScriptEditorPythonEngine"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting python_engine of the script editor settings is declared as one of classic, modern with default modern: every declared value is accepted and stored in its canonical text (2 accepted texts), 7 other texts are refused with a message that names python_engine and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+    },
+    {
+     "id": "c2",
+     "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+    },
+    {
+     "id": "c3",
+     "text": "changes of python_engine are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8843"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1885",
+   "tests": [
+    "extra::FamCensusThirtyFourScriptEditorShowPreviewBubbles"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting show_preview_bubbles of the script editor settings is declared as an on/off flag with default on: every declared value is accepted and stored in its canonical text (2 accepted texts), 8 other texts are refused with a message that names show_preview_bubbles and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+    },
+    {
+     "id": "c2",
+     "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+    },
+    {
+     "id": "c3",
+     "text": "changes of show_preview_bubbles are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8844"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1886",
+   "tests": [
+    "extra::FamCensusThirtyFourScriptEditorConnectorType"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting connector_type of the script editor settings is declared as one of curved, polyline with default curved: every declared value is accepted and stored in its canonical text (2 accepted texts), 7 other texts are refused with a message that names connector_type and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+    },
+    {
+     "id": "c2",
+     "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+    },
+    {
+     "id": "c3",
+     "text": "changes of connector_type are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8845"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1090",
+   "tests": [
+    "extra::FamCensusThirtyFourPrintSetupPaperSize"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting paper_size of the print setup settings is declared as one of a4, a3, a2, a1, a0, letter, tabloid with default a4: every declared value is accepted and stored in its canonical text (7 accepted texts), 7 other texts are refused with a message that names paper_size and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+    },
+    {
+     "id": "c2",
+     "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+    },
+    {
+     "id": "c3",
+     "text": "changes of paper_size are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8846"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1091",
+   "tests": [
+    "extra::FamCensusThirtyFourPrintSetupOrientation"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting orientation of the print setup settings is declared as one of portrait, landscape with default landscape: every declared value is accepted and stored in its canonical text (2 accepted texts), 7 other texts are refused with a message that names orientation and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+    },
+    {
+     "id": "c2",
+     "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+    },
+    {
+     "id": "c3",
+     "text": "changes of orientation are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8847"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1092",
+   "tests": [
+    "extra::FamCensusThirtyFourPrintSetupPaperPlacement"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting paper_placement of the print setup settings is declared as one of center, offset with default center: every declared value is accepted and stored in its canonical text (2 accepted texts), 7 other texts are refused with a message that names paper_placement and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+    },
+    {
+     "id": "c2",
+     "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+    },
+    {
+     "id": "c3",
+     "text": "changes of paper_placement are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8848"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1093",
+   "tests": [
+    "extra::FamCensusThirtyFourPrintSetupHiddenLineViews"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting hidden_line_views of the print setup settings is declared as one of vector, raster with default vector: every declared value is accepted and stored in its canonical text (2 accepted texts), 7 other texts are refused with a message that names hidden_line_views and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+    },
+    {
+     "id": "c2",
+     "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+    },
+    {
+     "id": "c3",
+     "text": "changes of hidden_line_views are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8849"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1094",
+   "tests": [
+    "extra::FamCensusThirtyFourPrintSetupZoomPercent"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting zoom_percent of the print setup settings is declared as a whole number from 25 to 400 with default 100: every declared value is accepted and stored in its canonical text (8 accepted texts), 14 other texts are refused with a message that names zoom_percent and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+    },
+    {
+     "id": "c2",
+     "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+    },
+    {
+     "id": "c3",
+     "text": "changes of zoom_percent are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8850"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1097",
+   "tests": [
+    "extra::FamCensusThirtyFourPrintSetupRasterQuality"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting raster_quality of the print setup settings is declared as one of low, general, high, presentation with default general: every declared value is accepted and stored in its canonical text (4 accepted texts), 7 other texts are refused with a message that names raster_quality and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+    },
+    {
+     "id": "c2",
+     "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+    },
+    {
+     "id": "c3",
+     "text": "changes of raster_quality are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8851"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1098",
+   "tests": [
+    "extra::FamCensusThirtyFourPrintSetupColors"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting colors of the print setup settings is declared as one of color, gray_scale, black_lines with default color: every declared value is accepted and stored in its canonical text (3 accepted texts), 7 other texts are refused with a message that names colors and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+    },
+    {
+     "id": "c2",
+     "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+    },
+    {
+     "id": "c3",
+     "text": "changes of colors are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8852"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1326",
+   "tests": [
+    "extra::FamCensusThirtyFourScheduleDisplayItemizeEveryInstance"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting itemize_every_instance of the schedule display settings is declared as an on/off flag with default on: every declared value is accepted and stored in its canonical text (2 accepted texts), 8 other texts are refused with a message that names itemize_every_instance and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+    },
+    {
+     "id": "c2",
+     "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+    },
+    {
+     "id": "c3",
+     "text": "changes of itemize_every_instance are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    },
+    {
+     "id": "c4",
+     "text": "the setting itemize_every_instance changes the plain-text layout of a two-column schedule (lines for title, header, blank row, data rows, grand total and outline) exactly as the closed-form layout says, with the other options at their defaults, all on and all off, for an empty schedule and for one type"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8853"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1327",
+   "tests": [
+    "extra::FamCensusThirtyFourScheduleDisplayGrandTotals"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting grand_totals of the schedule display settings is declared as an on/off flag with default off: every declared value is accepted and stored in its canonical text (2 accepted texts), 8 other texts are refused with a message that names grand_totals and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+    },
+    {
+     "id": "c2",
+     "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+    },
+    {
+     "id": "c3",
+     "text": "changes of grand_totals are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    },
+    {
+     "id": "c4",
+     "text": "the setting grand_totals changes the plain-text layout of a two-column schedule (lines for title, header, blank row, data rows, grand total and outline) exactly as the closed-form layout says, with the other options at their defaults, all on and all off, for an empty schedule and for one type"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8854"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1329",
+   "tests": [
+    "extra::FamCensusThirtyFourScheduleDisplayGridLines"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting grid_lines of the schedule display settings is declared as an on/off flag with default on: every declared value is accepted and stored in its canonical text (2 accepted texts), 8 other texts are refused with a message that names grid_lines and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+    },
+    {
+     "id": "c2",
+     "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+    },
+    {
+     "id": "c3",
+     "text": "changes of grid_lines are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    },
+    {
+     "id": "c4",
+     "text": "the setting grid_lines changes the plain-text layout of a two-column schedule (lines for title, header, blank row, data rows, grand total and outline) exactly as the closed-form layout says, with the other options at their defaults, all on and all off, for an empty schedule and for one type"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8855"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1330",
+   "tests": [
+    "extra::FamCensusThirtyFourScheduleDisplayOutline"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting outline of the schedule display settings is declared as an on/off flag with default off: every declared value is accepted and stored in its canonical text (2 accepted texts), 8 other texts are refused with a message that names outline and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+    },
+    {
+     "id": "c2",
+     "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+    },
+    {
+     "id": "c3",
+     "text": "changes of outline are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    },
+    {
+     "id": "c4",
+     "text": "the setting outline changes the plain-text layout of a two-column schedule (lines for title, header, blank row, data rows, grand total and outline) exactly as the closed-form layout says, with the other options at their defaults, all on and all off, for an empty schedule and for one type"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8856"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1332",
+   "tests": [
+    "extra::FamCensusThirtyFourScheduleDisplayShowTitle"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting show_title of the schedule display settings is declared as an on/off flag with default on: every declared value is accepted and stored in its canonical text (2 accepted texts), 8 other texts are refused with a message that names show_title and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+    },
+    {
+     "id": "c2",
+     "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+    },
+    {
+     "id": "c3",
+     "text": "changes of show_title are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    },
+    {
+     "id": "c4",
+     "text": "the setting show_title changes the plain-text layout of a two-column schedule (lines for title, header, blank row, data rows, grand total and outline) exactly as the closed-form layout says, with the other options at their defaults, all on and all off, for an empty schedule and for one type"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8857"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1333",
+   "tests": [
+    "extra::FamCensusThirtyFourScheduleDisplayShowHeaders"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting show_headers of the schedule display settings is declared as an on/off flag with default on: every declared value is accepted and stored in its canonical text (2 accepted texts), 8 other texts are refused with a message that names show_headers and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+    },
+    {
+     "id": "c2",
+     "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+    },
+    {
+     "id": "c3",
+     "text": "changes of show_headers are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    },
+    {
+     "id": "c4",
+     "text": "the setting show_headers changes the plain-text layout of a two-column schedule (lines for title, header, blank row, data rows, grand total and outline) exactly as the closed-form layout says, with the other options at their defaults, all on and all off, for an empty schedule and for one type"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8858"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1334",
+   "tests": [
+    "extra::FamCensusThirtyFourScheduleDisplayBlankRowBeforeData"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting blank_row_before_data of the schedule display settings is declared as an on/off flag with default off: every declared value is accepted and stored in its canonical text (2 accepted texts), 8 other texts are refused with a message that names blank_row_before_data and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+    },
+    {
+     "id": "c2",
+     "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+    },
+    {
+     "id": "c3",
+     "text": "changes of blank_row_before_data are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    },
+    {
+     "id": "c4",
+     "text": "the setting blank_row_before_data changes the plain-text layout of a two-column schedule (lines for title, header, blank row, data rows, grand total and outline) exactly as the closed-form layout says, with the other options at their defaults, all on and all off, for an empty schedule and for one type"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8859"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1349",
+   "tests": [
+    "extra::FamCensusThirtyFourScheduleDisplayTotalsOnly"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting totals_only of the schedule display settings is declared as an on/off flag with default off: every declared value is accepted and stored in its canonical text (2 accepted texts), 8 other texts are refused with a message that names totals_only and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other setting"
+    },
+    {
+     "id": "c2",
+     "text": "the settings save to text (one line per setting in declaration order) and load back to the same state, an unnamed setting takes its default, and a line without an equals sign, a blank line, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was"
+    },
+    {
+     "id": "c3",
+     "text": "changes of totals_only are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+    },
+    {
+     "id": "c4",
+     "text": "the setting totals_only changes the plain-text layout of a two-column schedule (lines for title, header, blank row, data rows, grand total and outline) exactly as the closed-form layout says, with the other options at their defaults, all on and all off, for an empty schedule and for one type"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census34_gate/settings.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8860"
+   ]
+  }
+ ]
+}

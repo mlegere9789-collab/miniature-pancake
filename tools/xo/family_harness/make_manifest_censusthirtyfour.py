@@ -60,7 +60,7 @@ def row_gates(rid):
 
 
 manifest = {"batch_id": a.batch_id, "branch": a.branch,
-            "scope_note": "These credits cover 60 Revit census rows that name a setting (view template include flags, view cube, script editor, print setup and schedule display options), rewritten into measurable clauses (declared values accepted, everything else refused with a message, save and reload, undo and redo, the view template application and the plain-text schedule layout) and pinned by tables from an independent Python model of a declared settings table; none claims equality with the reference application"",
+            "scope_note": "These credits cover 60 Revit census rows that name a setting (view template include flags, view cube, script editor, print setup and schedule display options), rewritten into measurable clauses (declared values accepted, everything else refused with a message, save and reload, undo and redo, the view template application and the plain-text schedule layout) and pinned by tables from an independent Python model of a declared settings table; none claims equality with the reference application",
             "claim_map": claims, "rows": []}
 lines = []
 for r in rows:
