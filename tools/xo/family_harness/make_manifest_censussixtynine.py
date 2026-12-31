@@ -60,7 +60,7 @@ def row_gates(rid):
 
 
 manifest = {"batch_id": a.batch_id, "branch": a.branch,
-            "scope_note": "These credits cover %d Enscape and Forma typed settings rows (render quality, camera, sky, export, sharing and collaboration settings, named presets, group resets) whose feature the kernel has as a typed settings store; each row is rewritten into a measurable clause set (declared kind and default, accepted and refused texts, save and reload, load counting, undo and redo, presets, group reset) and pinned by tables from an independent Python model; none claims equality with the reference application." % len(rows),
+            "scope_note": "These credits cover %d Forma and collaboration census rows (worksharing with ownership, requests, history and backups; edit-session tools with selection, move, rotate, copy, undo; project, site, sheet, issue and browser lists) whose feature the kernel has as a small model in collab_session_model.h; each row is rewritten into a measurable clause set and pinned by command scripts whose expected texts come from an independently written Python model; none claims equality with the reference application." % len(rows),
             "claim_map": claims, "rows": []}
 lines = []
 for r in rows:

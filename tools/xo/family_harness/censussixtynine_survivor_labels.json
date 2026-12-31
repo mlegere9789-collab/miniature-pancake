@@ -163,12 +163,6 @@
  },
  {
   "file": "collab_session_model.h",
-  "line": 1010,
-  "kind": "equivalent",
-  "reason": "Area: the absolute value of the shoelace sum is taken, so walking the polygon backwards (i - 1) or subtracting instead of adding only changes its sign"
- },
- {
-  "file": "collab_session_model.h",
   "line": 1011,
   "kind": "equivalent",
   "reason": "Area: the absolute value of the shoelace sum is taken, so walking the polygon backwards (i - 1) or subtracting instead of adding only changes its sign"
