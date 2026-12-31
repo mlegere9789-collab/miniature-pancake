@@ -300,9 +300,12 @@ def undo_script(spec, acc):
 def load_cases(spec, acc, rej):
     """texts for Load: (text, bad lines, value of the key afterwards)"""
     key, d = spec[1], default_text(spec)
-    vals = [c for _, c in acc if c != d]
+    vals = []
+    for _, c in acc:
+        if c != d and c not in vals:
+            vals.append(c)  # distinct canonical values only, so a2 differs from a1 whenever the setting has two non-default values
     a1 = vals[0]
-    a2 = vals[1] if len(vals) > 1 else a1
+    a2 = vals[1] if len(vals) > 1 else d  # one non-default value: the second line restores the default, so first-wins and last-wins differ
     bad_value = rej[0] if rej else None
     cs = []
 
@@ -400,7 +403,7 @@ def build_rows(reg):
             "op": op, "name": name, "does": does, "clauses": cl, "split": "D8-%s-SPLITB-%04d" % (prog.upper(), SPLIT0 + idx),
             "statement": "Dino 8 models the exchange feature described as \"%s\" by one typed option, the model setting %s, %s: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change." % (name, key, type_text(spec)),
             "rest": "what the setting does in the application (%s), the reference application's own panel, values, ranges and defaults, and its own file format" % does,
-            "corpus": "fam_censusseventyone_tests.cpp: %s offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script" % key,
+            "corpus": "fam_censusseventyone_tests.cpp: %s offered the oracle's accepted and refused texts, saved and reloaded, loaded from a set of settings texts (17 to 19 per setting, including repeated lines for one key), and walked through an undo and redo script" % key,
         })
     return rows
 

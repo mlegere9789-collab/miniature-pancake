@@ -169,6 +169,18 @@ def main():
     rnd("text length limit raised", maxlen_changed)
     rnd("text length limit lowered", maxlen_lowered)
     rnd("empty text flag flipped", empty_flipped)
+    # Load applies the later of two lines for one key (clause c5): first-wins variants of the assignment in Load
+    all_rows = [rid for ids in key_rows.values() for rid in ids]
+    ld = [n for n, l in enumerate(lines) if l.strip() == "values_[sp->key] = canon;"]
+    bd = [n for n, l in enumerate(lines) if l.strip() == "int bad = 0;"]
+    assert len(ld) == 1 and bd, (ld, bd)
+    for name, edits in (("Load first line of a key wins (seen list)", {bd[0]: lines[bd[0]] + " std::string seen;",
+                                                                        ld[0]: '      if (seen.find("\\x01" + sp->key + "\\x01") == std::string::npos) { seen += "\\x01" + sp->key + "\\x01"; values_[sp->key] = canon; }'}),
+                        ("Load first non-default line of a key wins", {ld[0]: "      if (values_[sp->key] == sp->def) values_[sp->key] = canon;"})):
+        new = list(lines)
+        for n, t in edits.items():
+            new[n] = t
+        rounds.append((name, new, {rid: (ld[0] + 1, lines[ld[0]].strip(), new[ld[0]].strip()) for rid in all_rows}, H))
     # the %.10g precision of RealText is a string literal that the generated gate does not mutate: claim of every row with a real setting
     real_rows = [rid for k, ids in key_rows.items() if re.search(r'^\s+MkReal\("%s",' % re.escape(k), lines[idx[k]]) for rid in ids]
     pn = [n for n, l in enumerate(lines2) if '"%.10g"' in l]
