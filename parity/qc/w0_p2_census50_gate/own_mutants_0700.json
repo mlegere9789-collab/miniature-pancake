@@ -1,0 +1,26 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 40,
+  "original": "ms::MkSwitch(\"cycles.refractive_caustics\", false),",
+  "mutated": "ms::MkSwitch(\"cycles.refractive_causticsx\", false),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 40,
+  "original": "ms::MkSwitch(\"cycles.refractive_caustics\", false),",
+  "mutated": "ms::MkSwitch(\"ycles.refractive_caustics\", false),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 40,
+  "original": "ms::MkSwitch(\"cycles.refractive_caustics\", false),",
+  "mutated": "ms::MkSwitch(\"cycles.refractive_caustics\", true),",
+  "status": "killed",
+  "round": "default flipped"
+ }
+]

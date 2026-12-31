@@ -1,0 +1,26 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 78,
+  "original": "ms::MkSwitch(\"workbench.cavity\", false),",
+  "mutated": "ms::MkSwitch(\"workbench.cavityx\", false),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 78,
+  "original": "ms::MkSwitch(\"workbench.cavity\", false),",
+  "mutated": "ms::MkSwitch(\"orkbench.cavity\", false),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 78,
+  "original": "ms::MkSwitch(\"workbench.cavity\", false),",
+  "mutated": "ms::MkSwitch(\"workbench.cavity\", true),",
+  "status": "killed",
+  "round": "default flipped"
+ }
+]

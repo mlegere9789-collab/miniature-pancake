@@ -1,0 +1,26 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 48,
+  "original": "ms::MkSwitch(\"eevee.motion_blur\", false),",
+  "mutated": "ms::MkSwitch(\"eevee.motion_blurx\", false),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 48,
+  "original": "ms::MkSwitch(\"eevee.motion_blur\", false),",
+  "mutated": "ms::MkSwitch(\"evee.motion_blur\", false),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 48,
+  "original": "ms::MkSwitch(\"eevee.motion_blur\", false),",
+  "mutated": "ms::MkSwitch(\"eevee.motion_blur\", true),",
+  "status": "killed",
+  "round": "default flipped"
+ }
+]

@@ -1,0 +1,26 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 30,
+  "original": "ms::MkSwitch(\"cycles.denoise_render\", true),",
+  "mutated": "ms::MkSwitch(\"cycles.denoise_renderx\", true),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 30,
+  "original": "ms::MkSwitch(\"cycles.denoise_render\", true),",
+  "mutated": "ms::MkSwitch(\"ycles.denoise_render\", true),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 30,
+  "original": "ms::MkSwitch(\"cycles.denoise_render\", true),",
+  "mutated": "ms::MkSwitch(\"cycles.denoise_render\", false),",
+  "status": "killed",
+  "round": "default flipped"
+ }
+]

@@ -1,0 +1,26 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 80,
+  "original": "ms::MkSwitch(\"workbench.specular_lighting\", true),",
+  "mutated": "ms::MkSwitch(\"workbench.specular_lightingx\", true),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 80,
+  "original": "ms::MkSwitch(\"workbench.specular_lighting\", true),",
+  "mutated": "ms::MkSwitch(\"orkbench.specular_lighting\", true),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 80,
+  "original": "ms::MkSwitch(\"workbench.specular_lighting\", true),",
+  "mutated": "ms::MkSwitch(\"workbench.specular_lighting\", false),",
+  "status": "killed",
+  "round": "default flipped"
+ }
+]

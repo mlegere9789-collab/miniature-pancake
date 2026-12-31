@@ -1,0 +1,26 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 67,
+  "original": "ms::MkSwitch(\"output.render_region\", false),",
+  "mutated": "ms::MkSwitch(\"output.render_regionx\", false),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 67,
+  "original": "ms::MkSwitch(\"output.render_region\", false),",
+  "mutated": "ms::MkSwitch(\"utput.render_region\", false),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 67,
+  "original": "ms::MkSwitch(\"output.render_region\", false),",
+  "mutated": "ms::MkSwitch(\"output.render_region\", true),",
+  "status": "killed",
+  "round": "default flipped"
+ }
+]

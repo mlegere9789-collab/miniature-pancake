@@ -1,0 +1,26 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 50,
+  "original": "ms::MkSwitch(\"eevee.raytracing\", false),",
+  "mutated": "ms::MkSwitch(\"eevee.raytracingx\", false),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 50,
+  "original": "ms::MkSwitch(\"eevee.raytracing\", false),",
+  "mutated": "ms::MkSwitch(\"evee.raytracing\", false),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 50,
+  "original": "ms::MkSwitch(\"eevee.raytracing\", false),",
+  "mutated": "ms::MkSwitch(\"eevee.raytracing\", true),",
+  "status": "killed",
+  "round": "default flipped"
+ }
+]

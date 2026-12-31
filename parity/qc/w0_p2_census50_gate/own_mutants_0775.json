@@ -1,0 +1,26 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 56,
+  "original": "ms::MkSwitch(\"eevee.shadows\", true),",
+  "mutated": "ms::MkSwitch(\"eevee.shadowsx\", true),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 56,
+  "original": "ms::MkSwitch(\"eevee.shadows\", true),",
+  "mutated": "ms::MkSwitch(\"evee.shadows\", true),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 56,
+  "original": "ms::MkSwitch(\"eevee.shadows\", true),",
+  "mutated": "ms::MkSwitch(\"eevee.shadows\", false),",
+  "status": "killed",
+  "round": "default flipped"
+ }
+]

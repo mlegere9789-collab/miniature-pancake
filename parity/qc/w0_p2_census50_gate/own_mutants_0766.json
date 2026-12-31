@@ -1,0 +1,74 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 52,
+  "original": "ms::MkChoice(\"eevee.raytracing_resolution\", {\"1\", \"2\", \"4\", \"8\", \"16\"}, \"1\"),",
+  "mutated": "ms::MkChoice(\"eevee.raytracing_resolutionx\", {\"1\", \"2\", \"4\", \"8\", \"16\"}, \"1\"),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 52,
+  "original": "ms::MkChoice(\"eevee.raytracing_resolution\", {\"1\", \"2\", \"4\", \"8\", \"16\"}, \"1\"),",
+  "mutated": "ms::MkChoice(\"evee.raytracing_resolution\", {\"1\", \"2\", \"4\", \"8\", \"16\"}, \"1\"),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 52,
+  "original": "ms::MkChoice(\"eevee.raytracing_resolution\", {\"1\", \"2\", \"4\", \"8\", \"16\"}, \"1\"),",
+  "mutated": "ms::MkChoice(\"eevee.raytracing_resolution\", {\"1\", \"2\", \"4\", \"8\"}, \"1\"),",
+  "status": "killed",
+  "round": "word dropped"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 52,
+  "original": "ms::MkChoice(\"eevee.raytracing_resolution\", {\"1\", \"2\", \"4\", \"8\", \"16\"}, \"1\"),",
+  "mutated": "ms::MkChoice(\"eevee.raytracing_resolution\", {\"1\", \"2\", \"4\", \"8\", \"16\", \"zz\"}, \"1\"),",
+  "status": "killed",
+  "round": "word added"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 52,
+  "original": "ms::MkChoice(\"eevee.raytracing_resolution\", {\"1\", \"2\", \"4\", \"8\", \"16\"}, \"1\"),",
+  "mutated": "ms::MkChoice(\"eevee.raytracing_resolution\", {\"1\", \"2\", \"4\", \"8\", \"16\", \"0\"}, \"1\"),",
+  "status": "killed",
+  "round": "neighbour word added: 0"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 52,
+  "original": "ms::MkChoice(\"eevee.raytracing_resolution\", {\"1\", \"2\", \"4\", \"8\", \"16\"}, \"1\"),",
+  "mutated": "ms::MkChoice(\"eevee.raytracing_resolution\", {\"1\", \"2\", \"4\", \"8\", \"16\", \"3\"}, \"1\"),",
+  "status": "killed",
+  "round": "neighbour word added: 3"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 52,
+  "original": "ms::MkChoice(\"eevee.raytracing_resolution\", {\"1\", \"2\", \"4\", \"8\", \"16\"}, \"1\"),",
+  "mutated": "ms::MkChoice(\"eevee.raytracing_resolution\", {\"1\", \"2\", \"4\", \"8\", \"16\", \"32\"}, \"1\"),",
+  "status": "killed",
+  "round": "neighbour word added: 32"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 52,
+  "original": "ms::MkChoice(\"eevee.raytracing_resolution\", {\"1\", \"2\", \"4\", \"8\", \"16\"}, \"1\"),",
+  "mutated": "ms::MkChoice(\"eevee.raytracing_resolution\", {\"1x\", \"2\", \"4\", \"8\", \"16\"}, \"1\"),",
+  "status": "killed",
+  "round": "first word renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "line": 52,
+  "original": "ms::MkChoice(\"eevee.raytracing_resolution\", {\"1\", \"2\", \"4\", \"8\", \"16\"}, \"1\"),",
+  "mutated": "ms::MkChoice(\"eevee.raytracing_resolution\", {\"1\", \"2\", \"4\", \"8\", \"16\"}, \"2\"),",
+  "status": "killed",
+  "round": "default changed"
+ }
+]
