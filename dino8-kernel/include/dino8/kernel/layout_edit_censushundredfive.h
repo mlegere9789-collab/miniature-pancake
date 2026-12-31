@@ -9,38 +9,37 @@
 
 #include <algorithm>
 #include <cmath>
-#include <cstdio>
 #include <string>
 #include <vector>
 
 namespace dino8::kernel::editops_censushundredfive {
 
 struct Reply {
-  bool ok = false;
+  bool ok{};
   std::string message;
 };
 
 struct Item {
-  int id = 0;
+  int id{};
   std::string kind;    // rect, group, component, face, solid, edge, section
   std::string layer;   // rect only
-  double box[6] = {0, 0, 0, 0, 0, 0};                // x0 y0 z0 x1 y1 z1 (rect and face use x0 y0 x1 y1 and for a face z0)
-  double m[12] = {1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0};   // group and component: 3 x 4 matrix, row major, last column is the translation
-  bool fh = false, fv = false, hidden = false, soft = false;
-  double plane[4] = {0, 0, 0, 0};   // section: normal and offset
-  int side = 1;                     // section: +1 or -1
-  int tex = 0;                      // face: texture angle in degrees
-  double tx = 0, ty = 0;            // face: texture offset
+  double box[6]{};     // x0 y0 z0 x1 y1 z1 (rect and face use x0 y0 x1 y1, a face keeps its elevation in z0)
+  double m[12]{};      // group and component: 3 x 4 matrix, row major, last column is the translation (identity when created)
+  bool fh{}, fv{}, hidden{}, soft{};
+  double plane[4]{};   // section: normal and offset
+  int side{};          // section: +1 or -1
+  int tex{};           // face: texture angle in degrees
+  double tx{}, ty{};   // face: texture offset
 };
 
 struct Data {
   std::vector<Item> items;
   std::vector<std::string> layers;
   std::vector<int> selection;   // ascending ids
-  int next_id = 1;
-  double axes[3] = {0, 0, 0};
-  bool has_pp = false, has_off = false;
-  long long last_pp = 0, last_off = 0;
+  int next_id{};
+  double axes[3]{};
+  bool has_pp{}, has_off{};
+  long long last_pp{}, last_off{};
 };
 
 inline bool GoodName(const std::string& n) {
@@ -71,9 +70,7 @@ inline std::string NumText(double v) {
   std::string s = n < 0 ? "-" : "";
   s += std::to_string(a / 64);
   if (a % 64) {
-    char buf[16];
-    std::snprintf(buf, sizeof buf, "%06lld", (a % 64) * 15625);
-    std::string f = buf;
+    std::string f = std::to_string(1000000 + (a % 64) * 15625).substr(1);   // six digits of the fraction
     while (f.back() == '0') f.pop_back();
     s += "." + f;
   }
@@ -84,7 +81,10 @@ inline bool Fine(double v) { return std::fabs(v) <= 1e10 && v * 64.0 == std::flo
 
 class Board {
  public:
-  Board() { d_.layers.push_back("Default"); }
+  Board() {
+    d_.layers.push_back("Default");
+    d_.next_id = 1;
+  }
 
   Reply Run(const std::string& line) {
     std::vector<std::string> w;
@@ -187,9 +187,10 @@ class Board {
   static Reply Refuse(const std::string& cmd, const std::string& why) { return {false, cmd + ": " + why}; }
   static Reply Done(const std::string& cmd) { return {true, cmd + ": done"}; }
 
-  static bool OneOf(const std::string& c, const char* const* names, size_t count) {
-    for (size_t i = 0; i < count; ++i)
-      if (c == names[i]) return true;
+  template <size_t N>
+  static bool OneOf(const std::string& c, const char* const (&names)[N]) {
+    for (const char* n : names)
+      if (c == n) return true;
     return false;
   }
   // Argument counts and whether the command is an undo step: amin..amax arguments (amax -1 = any number), rec true for an undo step.
@@ -203,16 +204,16 @@ class Board {
     static const char* const rec6[] = {"add_group", "add_component", "add_edge"};
     static const char* const free0[] = {"copy_toggle", "uniform_toggle", "edit_close"};
     rec = true;
-    if (OneOf(c, rec0, sizeof rec0 / sizeof rec0[0])) amin = amax = 0;
-    else if (OneOf(c, rec1, sizeof rec1 / sizeof rec1[0])) amin = amax = 1;
-    else if (OneOf(c, rec2, sizeof rec2 / sizeof rec2[0])) amin = amax = 2;
-    else if (OneOf(c, rec3, sizeof rec3 / sizeof rec3[0])) amin = amax = 3;
+    if (OneOf(c, rec0)) amin = amax = 0;
+    else if (OneOf(c, rec1)) amin = amax = 1;
+    else if (OneOf(c, rec2)) amin = amax = 2;
+    else if (OneOf(c, rec3)) amin = amax = 3;
     else if (c == "add_section") amin = amax = 4;
-    else if (OneOf(c, rec5, sizeof rec5 / sizeof rec5[0])) amin = amax = 5;
-    else if (OneOf(c, rec6, sizeof rec6 / sizeof rec6[0])) amin = amax = 6;
+    else if (OneOf(c, rec5)) amin = amax = 5;
+    else if (OneOf(c, rec6)) amin = amax = 6;
     else {
       rec = false;
-      if (OneOf(c, free0, sizeof free0 / sizeof free0[0])) amin = amax = 0;
+      if (OneOf(c, free0)) amin = amax = 0;
       else if (c == "edit_open") amin = amax = 1;
       else if (c == "section_side") amin = amax = 4;
       else if (c == "select" || c == "select_toggle") amin = 1, amax = -1;
@@ -303,6 +304,7 @@ class Board {
     Item it;
     it.id = d_.next_id++;
     it.kind = kind;
+    for (int i = 0; i < 12; ++i) it.m[i] = i % 5 == 0 ? 1 : 0;
     d_.items.push_back(it);
     return d_.items.back();
   }
@@ -356,6 +358,7 @@ class Board {
       if (!Ints(cmd, w, 1, 4, v, bad)) return bad;
       if (v[0] == 0 && v[1] == 0 && v[2] == 0) return Refuse(cmd, "the plane normal is the zero vector");
       Item& it = Add("section");
+      it.side = 1;
       for (int i = 0; i < 4; ++i) it.plane[i] = static_cast<double>(v[i]);
       return Done(cmd);
     }
