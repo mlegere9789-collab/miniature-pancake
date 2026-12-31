@@ -82,15 +82,12 @@ bool CanonMods(const std::string& in, std::string& out) {
     return true;
   }
   if (in.empty()) return false;
-  bool has[3] = {false, false, false};
-  for (char c : in) {
-    const std::size_t k = std::string("csa").find(c);
-    if (k == std::string::npos || has[k]) return false;
-    has[k] = true;
-  }
+  const std::string order = "csa";
+  for (char c : in)
+    if (order.find(c) == std::string::npos || in.find(c) != in.rfind(c)) return false;
   std::string ordered;
-  for (std::size_t k = 0; k < 3; ++k)
-    if (has[k]) ordered += "csa"[k];
+  for (char c : order)
+    if (in.find(c) != std::string::npos) ordered += c;
   out = ordered;
   return true;
 }
