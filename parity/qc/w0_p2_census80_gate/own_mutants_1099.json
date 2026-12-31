@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 51,
+"original": "MkChoice(\"print.range\", {\"current_window\", \"visible_portion\", \"selected_views\"}, \"current_window\"),",
+"mutated": "MkChoice(\"print.range\", {\"current_window\", \"visible_portion\", \"selected_views\"}, \"visible_portion\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 51,
+"original": "MkChoice(\"print.range\", {\"current_window\", \"visible_portion\", \"selected_views\"}, \"current_window\"),",
+"mutated": "MkChoice(\"print.rangex\", {\"current_window\", \"visible_portion\", \"selected_views\"}, \"current_window\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 51,
+"original": "MkChoice(\"print.range\", {\"current_window\", \"visible_portion\", \"selected_views\"}, \"current_window\"),",
+"mutated": "MkChoice(\"print.range\", {\"current_windowz\", \"visible_portion\", \"selected_views\"}, \"current_window\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 51,
+"original": "MkChoice(\"print.range\", {\"current_window\", \"visible_portion\", \"selected_views\"}, \"current_window\"),",
+"mutated": "MkChoice(\"print.range\", {\"current_window\", \"visible_portion\"}, \"current_window\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

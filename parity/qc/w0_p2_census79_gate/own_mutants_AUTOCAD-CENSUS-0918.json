@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 64,
+"original": "MkSwitch(\"options.regen_on_layout_switch\", false),",
+"mutated": "MkSwitch(\"options.regen_on_layout_switch\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 64,
+"original": "MkSwitch(\"options.regen_on_layout_switch\", false),",
+"mutated": "MkSwitch(\"options.regen_on_layout_switchx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

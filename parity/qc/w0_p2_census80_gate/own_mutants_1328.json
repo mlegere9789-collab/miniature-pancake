@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 59,
+"original": "MkWhole(\"schedule.blank_lines\", 1, 0, 5),",
+"mutated": "MkWhole(\"schedule.blank_lines\", 2, 0, 5),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 59,
+"original": "MkWhole(\"schedule.blank_lines\", 1, 0, 5),",
+"mutated": "MkWhole(\"schedule.blank_linesx\", 1, 0, 5),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 59,
+"original": "MkWhole(\"schedule.blank_lines\", 1, 0, 5),",
+"mutated": "MkWhole(\"schedule.blank_lines\", 1, 1, 5),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 59,
+"original": "MkWhole(\"schedule.blank_lines\", 1, 0, 5),",
+"mutated": "MkWhole(\"schedule.blank_lines\", 1, -1, 5),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 59,
+"original": "MkWhole(\"schedule.blank_lines\", 1, 0, 5),",
+"mutated": "MkWhole(\"schedule.blank_lines\", 1, 0, 6),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 59,
+"original": "MkWhole(\"schedule.blank_lines\", 1, 0, 5),",
+"mutated": "MkWhole(\"schedule.blank_lines\", 1, 0, 4),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

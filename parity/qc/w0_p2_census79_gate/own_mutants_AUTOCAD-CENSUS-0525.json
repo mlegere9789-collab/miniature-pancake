@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 47,
+"original": "MkWhole(\"sysvar.setbylayermode\", 127, 0, 255),",
+"mutated": "MkWhole(\"sysvar.setbylayermode\", 128, 0, 255),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 47,
+"original": "MkWhole(\"sysvar.setbylayermode\", 127, 0, 255),",
+"mutated": "MkWhole(\"sysvar.setbylayermodex\", 127, 0, 255),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 47,
+"original": "MkWhole(\"sysvar.setbylayermode\", 127, 0, 255),",
+"mutated": "MkWhole(\"sysvar.setbylayermode\", 127, 1, 255),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 47,
+"original": "MkWhole(\"sysvar.setbylayermode\", 127, 0, 255),",
+"mutated": "MkWhole(\"sysvar.setbylayermode\", 127, -1, 255),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 47,
+"original": "MkWhole(\"sysvar.setbylayermode\", 127, 0, 255),",
+"mutated": "MkWhole(\"sysvar.setbylayermode\", 127, 0, 256),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 47,
+"original": "MkWhole(\"sysvar.setbylayermode\", 127, 0, 255),",
+"mutated": "MkWhole(\"sysvar.setbylayermode\", 127, 0, 254),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

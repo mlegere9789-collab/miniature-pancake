@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 40,
+"original": "MkSwitch(\"export.nwc_divide_levels\", false),",
+"mutated": "MkSwitch(\"export.nwc_divide_levels\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 40,
+"original": "MkSwitch(\"export.nwc_divide_levels\", false),",
+"mutated": "MkSwitch(\"export.nwc_divide_levelsx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 54,
+"original": "MkChoice(\"keymap.preset\", {\"default\", \"industry\", \"legacy\"}, \"default\"),",
+"mutated": "MkChoice(\"keymap.preset\", {\"default\", \"industry\", \"legacy\"}, \"industry\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 54,
+"original": "MkChoice(\"keymap.preset\", {\"default\", \"industry\", \"legacy\"}, \"default\"),",
+"mutated": "MkChoice(\"keymap.presetx\", {\"default\", \"industry\", \"legacy\"}, \"default\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 54,
+"original": "MkChoice(\"keymap.preset\", {\"default\", \"industry\", \"legacy\"}, \"default\"),",
+"mutated": "MkChoice(\"keymap.preset\", {\"defaultz\", \"industry\", \"legacy\"}, \"default\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 54,
+"original": "MkChoice(\"keymap.preset\", {\"default\", \"industry\", \"legacy\"}, \"default\"),",
+"mutated": "MkChoice(\"keymap.preset\", {\"default\", \"industry\"}, \"default\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

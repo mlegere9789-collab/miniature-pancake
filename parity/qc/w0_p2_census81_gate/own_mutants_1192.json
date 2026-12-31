@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 79,
+"original": "MkSwitch(\"save.load_ui\", true),",
+"mutated": "MkSwitch(\"save.load_ui\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 79,
+"original": "MkSwitch(\"save.load_ui\", true),",
+"mutated": "MkSwitch(\"save.load_uix\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

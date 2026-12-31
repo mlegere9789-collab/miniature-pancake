@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 66,
+"original": "MkSwitch(\"schedule.material_takeoff\", false),",
+"mutated": "MkSwitch(\"schedule.material_takeoff\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 66,
+"original": "MkSwitch(\"schedule.material_takeoff\", false),",
+"mutated": "MkSwitch(\"schedule.material_takeoffx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 54,
+"original": "MkChoice(\"sysvar.texted\", {\"internal\", \"external\"}, \"internal\"),",
+"mutated": "MkChoice(\"sysvar.texted\", {\"internal\", \"external\", \"zzextra\"}, \"internal\"),",
+"status": "killed",
+"round": "one word added"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 54,
+"original": "MkChoice(\"sysvar.texted\", {\"internal\", \"external\"}, \"internal\"),",
+"mutated": "MkChoice(\"sysvar.texted\", {\"internal\", \"external\"}, \"external\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 54,
+"original": "MkChoice(\"sysvar.texted\", {\"internal\", \"external\"}, \"internal\"),",
+"mutated": "MkChoice(\"sysvar.textedx\", {\"internal\", \"external\"}, \"internal\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 54,
+"original": "MkChoice(\"sysvar.texted\", {\"internal\", \"external\"}, \"internal\"),",
+"mutated": "MkChoice(\"sysvar.texted\", {\"internalz\", \"external\"}, \"internal\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 54,
+"original": "MkChoice(\"sysvar.texted\", {\"internal\", \"external\"}, \"internal\"),",
+"mutated": "MkChoice(\"sysvar.texted\", {\"internal\"}, \"internal\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]
