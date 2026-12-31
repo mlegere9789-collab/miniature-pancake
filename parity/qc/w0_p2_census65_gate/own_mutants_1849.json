@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 84,
+"original": "MkChoice(\"scaling.geometry\", {\"small\", \"medium\", \"large\"}, \"medium\"),",
+"mutated": "MkChoice(\"scaling.geometry\", {\"small\", \"medium\", \"large\"}, \"small\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 84,
+"original": "MkChoice(\"scaling.geometry\", {\"small\", \"medium\", \"large\"}, \"medium\"),",
+"mutated": "MkChoice(\"scaling.geometryx\", {\"small\", \"medium\", \"large\"}, \"medium\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 84,
+"original": "MkChoice(\"scaling.geometry\", {\"small\", \"medium\", \"large\"}, \"medium\"),",
+"mutated": "MkChoice(\"scaling.geometry\", {\"smallz\", \"medium\", \"large\"}, \"medium\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 84,
+"original": "MkChoice(\"scaling.geometry\", {\"small\", \"medium\", \"large\"}, \"medium\"),",
+"mutated": "MkChoice(\"scaling.geometry\", {\"small\", \"medium\"}, \"medium\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

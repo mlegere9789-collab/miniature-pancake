@@ -1,0 +1,82 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 67,
+"original": "MkReal(\"snap.increment\", 10, 0, 100000, true),",
+"mutated": "MkReal(\"snap.increment\", 10.5, 0, 100000, true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 67,
+"original": "MkReal(\"snap.increment\", 10, 0, 100000, true),",
+"mutated": "MkReal(\"snap.incrementx\", 10, 0, 100000, true),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 67,
+"original": "MkReal(\"snap.increment\", 10, 0, 100000, true),",
+"mutated": "MkReal(\"snap.increment\", 10, 0.001, 100000, true),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 67,
+"original": "MkReal(\"snap.increment\", 10, 0, 100000, true),",
+"mutated": "MkReal(\"snap.increment\", 10, -0.001, 100000, true),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 67,
+"original": "MkReal(\"snap.increment\", 10, 0, 100000, true),",
+"mutated": "MkReal(\"snap.increment\", 10, 0, 100100.0, true),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 67,
+"original": "MkReal(\"snap.increment\", 10, 0, 100000, true),",
+"mutated": "MkReal(\"snap.increment\", 10, 0, 99900.0, true),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 67,
+"original": "MkReal(\"snap.increment\", 10, 0, 100000, true),",
+"mutated": "MkReal(\"snap.increment\", 10, 0, 100000, false),",
+"status": "killed",
+"round": "exclusive bound flag flipped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 77,
+"original": "std::snprintf(b, sizeof b, \"%.10g\", v);",
+"mutated": "std::snprintf(b, sizeof b, \"%.11g\", v);",
+"status": "killed",
+"round": "real text precision raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 77,
+"original": "std::snprintf(b, sizeof b, \"%.10g\", v);",
+"mutated": "std::snprintf(b, sizeof b, \"%.9g\", v);",
+"status": "killed",
+"round": "real text precision lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 77,
+"original": "std::snprintf(b, sizeof b, \"%.10g\", v);",
+"mutated": "std::snprintf(b, sizeof b, \"%.17g\", v);",
+"status": "killed",
+"round": "real text precision raised far"
+}
+]

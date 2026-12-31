@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 82,
+"original": "MkSwitch(\"viewtemplate.script_access\", true),",
+"mutated": "MkSwitch(\"viewtemplate.script_access\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 82,
+"original": "MkSwitch(\"viewtemplate.script_access\", true),",
+"mutated": "MkSwitch(\"viewtemplate.script_accessx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

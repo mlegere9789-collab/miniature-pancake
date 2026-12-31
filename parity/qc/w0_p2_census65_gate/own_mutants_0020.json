@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 52,
+"original": "MkText(\"workset.workgroup\", \"\", 40, true),",
+"mutated": "MkText(\"workset.workgroup\", \"X\", 40, true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 52,
+"original": "MkText(\"workset.workgroup\", \"\", 40, true),",
+"mutated": "MkText(\"workset.workgroupx\", \"\", 40, true),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 52,
+"original": "MkText(\"workset.workgroup\", \"\", 40, true),",
+"mutated": "MkText(\"workset.workgroup\", \"\", 41, true),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 52,
+"original": "MkText(\"workset.workgroup\", \"\", 40, true),",
+"mutated": "MkText(\"workset.workgroup\", \"\", 39, true),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 52,
+"original": "MkText(\"workset.workgroup\", \"\", 40, true),",
+"mutated": "MkText(\"workset.workgroup\", \"\", 40, false),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

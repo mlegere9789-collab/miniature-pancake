@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 51,
+"original": "MkSwitch(\"workset.filter_inverted\", false),",
+"mutated": "MkSwitch(\"workset.filter_inverted\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 51,
+"original": "MkSwitch(\"workset.filter_inverted\", false),",
+"mutated": "MkSwitch(\"workset.filter_invertedx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

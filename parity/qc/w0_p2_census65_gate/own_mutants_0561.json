@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 47,
+"original": "MkChoice(\"workset.delete_elements\", {\"move_to_other\", \"delete_with_workset\"}, \"move_to_other\"),",
+"mutated": "MkChoice(\"workset.delete_elements\", {\"move_to_other\", \"delete_with_workset\"}, \"delete_with_workset\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 47,
+"original": "MkChoice(\"workset.delete_elements\", {\"move_to_other\", \"delete_with_workset\"}, \"move_to_other\"),",
+"mutated": "MkChoice(\"workset.delete_elementsx\", {\"move_to_other\", \"delete_with_workset\"}, \"move_to_other\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 47,
+"original": "MkChoice(\"workset.delete_elements\", {\"move_to_other\", \"delete_with_workset\"}, \"move_to_other\"),",
+"mutated": "MkChoice(\"workset.delete_elements\", {\"move_to_otherz\", \"delete_with_workset\"}, \"move_to_other\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 47,
+"original": "MkChoice(\"workset.delete_elements\", {\"move_to_other\", \"delete_with_workset\"}, \"move_to_other\"),",
+"mutated": "MkChoice(\"workset.delete_elements\", {\"move_to_other\"}, \"move_to_other\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

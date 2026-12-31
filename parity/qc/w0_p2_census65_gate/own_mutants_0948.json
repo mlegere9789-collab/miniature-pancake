@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 77,
+"original": "MkSwitch(\"snap.points\", true),",
+"mutated": "MkSwitch(\"snap.points\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 77,
+"original": "MkSwitch(\"snap.points\", true),",
+"mutated": "MkSwitch(\"snap.pointsx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]
