@@ -1,0 +1,26 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 266,
+"original": "{\"Alt+F8\", \"macro_dialog\"},",
+"mutated": "{\"Ctrl+Alt+Shift+F12\", \"macro_dialog\"},",
+"status": "killed",
+"round": "default chord changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 266,
+"original": "{\"Alt+F8\", \"macro_dialog\"},",
+"mutated": "{\"Alt+F8\", \"select_all\"},",
+"status": "killed",
+"round": "default command swapped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 266,
+"original": "{\"Alt+F8\", \"macro_dialog\"},",
+"mutated": "",
+"status": "killed",
+"round": "default binding removed"
+}
+]

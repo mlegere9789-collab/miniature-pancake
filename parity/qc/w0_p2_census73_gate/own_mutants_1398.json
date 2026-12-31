@@ -1,0 +1,26 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 265,
+"original": "{\"Escape\", \"cancel_command\"},",
+"mutated": "{\"Ctrl+Alt+Shift+F12\", \"cancel_command\"},",
+"status": "killed",
+"round": "default chord changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 265,
+"original": "{\"Escape\", \"cancel_command\"},",
+"mutated": "{\"Escape\", \"select_all\"},",
+"status": "killed",
+"round": "default command swapped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 265,
+"original": "{\"Escape\", \"cancel_command\"},",
+"mutated": "",
+"status": "killed",
+"round": "default binding removed"
+}
+]

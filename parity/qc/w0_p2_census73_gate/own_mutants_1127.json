@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 44,
+"original": "MkSwitch(\"input.emulate_middle_button\", false),",
+"mutated": "MkSwitch(\"input.emulate_middle_button\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 44,
+"original": "MkSwitch(\"input.emulate_middle_button\", false),",
+"mutated": "MkSwitch(\"input.emulate_middle_buttonx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

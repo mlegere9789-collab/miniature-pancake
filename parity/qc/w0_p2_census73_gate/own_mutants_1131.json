@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 47,
+"original": "MkWhole(\"input.double_click_ms\", 350, 1, 2000),",
+"mutated": "MkWhole(\"input.double_click_ms\", 351, 1, 2000),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 47,
+"original": "MkWhole(\"input.double_click_ms\", 350, 1, 2000),",
+"mutated": "MkWhole(\"input.double_click_msx\", 350, 1, 2000),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 47,
+"original": "MkWhole(\"input.double_click_ms\", 350, 1, 2000),",
+"mutated": "MkWhole(\"input.double_click_ms\", 350, 2, 2000),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 47,
+"original": "MkWhole(\"input.double_click_ms\", 350, 1, 2000),",
+"mutated": "MkWhole(\"input.double_click_ms\", 350, 0, 2000),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 47,
+"original": "MkWhole(\"input.double_click_ms\", 350, 1, 2000),",
+"mutated": "MkWhole(\"input.double_click_ms\", 350, 1, 2001),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 47,
+"original": "MkWhole(\"input.double_click_ms\", 350, 1, 2000),",
+"mutated": "MkWhole(\"input.double_click_ms\", 350, 1, 1999),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

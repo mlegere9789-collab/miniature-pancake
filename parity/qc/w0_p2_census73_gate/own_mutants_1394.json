@@ -1,0 +1,26 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 263,
+"original": "{\"Ctrl+PageDown\", \"next_layout_tab\"},",
+"mutated": "{\"Ctrl+Alt+Shift+F12\", \"next_layout_tab\"},",
+"status": "killed",
+"round": "default chord changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 263,
+"original": "{\"Ctrl+PageDown\", \"next_layout_tab\"},",
+"mutated": "{\"Ctrl+PageDown\", \"select_all\"},",
+"status": "killed",
+"round": "default command swapped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 263,
+"original": "{\"Ctrl+PageDown\", \"next_layout_tab\"},",
+"mutated": "",
+"status": "killed",
+"round": "default binding removed"
+}
+]

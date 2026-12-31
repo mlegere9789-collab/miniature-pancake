@@ -1,0 +1,26 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 260,
+"original": "{\"Ctrl+Shift+V\", \"paste_as_block\"},",
+"mutated": "{\"Ctrl+Alt+Shift+F12\", \"paste_as_block\"},",
+"status": "killed",
+"round": "default chord changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 260,
+"original": "{\"Ctrl+Shift+V\", \"paste_as_block\"},",
+"mutated": "{\"Ctrl+Shift+V\", \"select_all\"},",
+"status": "killed",
+"round": "default command swapped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 260,
+"original": "{\"Ctrl+Shift+V\", \"paste_as_block\"},",
+"mutated": "",
+"status": "killed",
+"round": "default binding removed"
+}
+]

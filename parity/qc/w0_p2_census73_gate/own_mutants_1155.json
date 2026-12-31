@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 71,
+"original": "MkSwitch(\"input.walk_mouse_reverse\", false),",
+"mutated": "MkSwitch(\"input.walk_mouse_reverse\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 71,
+"original": "MkSwitch(\"input.walk_mouse_reverse\", false),",
+"mutated": "MkSwitch(\"input.walk_mouse_reversex\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

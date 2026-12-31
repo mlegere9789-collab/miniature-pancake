@@ -1,0 +1,26 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 261,
+"original": "{\"Ctrl+Tab\", \"next_drawing\"},",
+"mutated": "{\"Ctrl+Alt+Shift+F12\", \"next_drawing\"},",
+"status": "killed",
+"round": "default chord changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 261,
+"original": "{\"Ctrl+Tab\", \"next_drawing\"},",
+"mutated": "{\"Ctrl+Tab\", \"select_all\"},",
+"status": "killed",
+"round": "default command swapped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 261,
+"original": "{\"Ctrl+Tab\", \"next_drawing\"},",
+"mutated": "",
+"status": "killed",
+"round": "default binding removed"
+}
+]

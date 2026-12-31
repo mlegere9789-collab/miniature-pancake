@@ -1,0 +1,26 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 262,
+"original": "{\"Ctrl+PageUp\", \"prev_layout_tab\"},",
+"mutated": "{\"Ctrl+Alt+Shift+F12\", \"prev_layout_tab\"},",
+"status": "killed",
+"round": "default chord changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 262,
+"original": "{\"Ctrl+PageUp\", \"prev_layout_tab\"},",
+"mutated": "{\"Ctrl+PageUp\", \"select_all\"},",
+"status": "killed",
+"round": "default command swapped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/ui_preferences_table.h",
+"line": 262,
+"original": "{\"Ctrl+PageUp\", \"prev_layout_tab\"},",
+"mutated": "",
+"status": "killed",
+"round": "default binding removed"
+}
+]
