@@ -1,13 +1,13 @@
 {
- "note": "Survivors of the mutgate2 runs at the branch tip (seed 6105). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
+ "note": "Survivors of the mutgate2 runs at the branch tip (seed 7219). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
  "gate_groups": {
   "elementdoc": {
    "tried": 1872,
-   "killed": 1721,
-   "survived": 19,
+   "killed": 1713,
+   "survived": 27,
    "compile_failed": 132,
-   "kill_rate": 0.9891,
-   "seed": "6105"
+   "kill_rate": 0.9845,
+   "seed": "7219"
   }
  },
  "sanitizer_runs": [],
@@ -100,7 +100,7 @@
    "file": "element_edit_census61.h",
    "line": 843,
    "mutants": 1,
-   "reason": "circle_three: the mutant takes the cross product of (b - a) and (c - b) instead of (b - a) and (c - a); since c - a = (c - b) + (b - a) and u x u = 0 the two cross products are equal in exact arithmetic, and the tests at the 1e-9 threshold (cross length 1e-9 refused, 2e-9 accepted, coordinates of size 1 to 5) sit well away from floating point rounding differences of the order 1e-16, so the verdicts are the same"
+   "reason": "circle_three: the mutant takes the cross product of (b - a) and (c - b) instead of (b - a) and (c - a); since c - a = (c - b) + (b - a) and u x u = 0 the two cross products are equal in exact arithmetic but are NOT bit-identical in floating point (they differ by rounding of the order 1e-16 relative); this label rests on the tests being away from the boundary, not on identity: the tests at the 1e-9 threshold (cross length 1e-9 refused, 2e-9 accepted, coordinates of size 1 to 5) sit well away from floating point rounding differences of the order 1e-16, so the verdicts are the same"
   },
   {
    "file": "element_edit_census61.h",
@@ -121,5 +121,12 @@
    "reason": "ReadElement: 'qmin > 0' becomes 'qmin > 1'; the only list kinds (Q) have minimum counts 2 and 3, so qmin is 0, 2 or 3 and the two conditions give the same answer for every kind"
   }
  ],
- "outside_claim": []
+ "outside_claim": [
+  {
+   "file": "element_edit_census61.h",
+   "line": 320,
+   "mutants": 8,
+   "reason": "the copy count range check 1 to 100 of Copy (the Multiple option): no row of this batch claims it (the Multiple row was withdrawn because another branch, census70, owns it); the Copy row claims single-count copies only and its test passes counts 1 and 2; the unclaimed count rule stays visible in the open remainder row of the Copy row"
+  }
+ ]
 }

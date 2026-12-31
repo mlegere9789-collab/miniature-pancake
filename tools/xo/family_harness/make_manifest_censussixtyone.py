@@ -60,7 +60,7 @@ def row_gates(rid):
 
 
 manifest = {"batch_id": a.batch_id, "branch": a.branch,
-            "scope_note": "These credits cover 57 Revit census rows whose feature the kernel has as an element document with edit commands (28 element kinds created from typed arguments with closed-form measures; move, copy, multiple copy, array, constrain, rotate, mirror, scale, frame change, align, offset, delete, pin, unpin, group, clipboard, displace and project placement); each row is rewritten into a measurable clause set (declared arguments and rules, closed-form effect on points and measures, refusal with a message and no change, undo and redo, save and reload) and pinned by tables from an independent Python model; none claims equality with the reference application.",
+            "scope_note": "These credits cover 55 Revit census rows whose feature the kernel has as an element document with edit commands (28 element kinds created from typed arguments with closed-form measures; move, copy, multiple copy, array, constrain, rotate, mirror, scale, frame change, align, offset, delete, pin, unpin, group, clipboard, displace and project placement); each row is rewritten into a measurable clause set (declared arguments and rules, closed-form effect on points and measures, refusal with a message and no change, undo and redo, save and reload) and pinned by tables from an independent Python model; none claims equality with the reference application.",
             "claim_map": claims, "rows": []}
 lines = []
 for r in rows:

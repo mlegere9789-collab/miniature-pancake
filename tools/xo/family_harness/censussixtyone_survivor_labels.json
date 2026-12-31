@@ -37,6 +37,12 @@
  },
  {
   "file": "element_edit_census61.h",
+  "line": 320,
+  "kind": "outside_claim",
+  "reason": "the copy count range check 1 to 100 of Copy (the Multiple option): no row of this batch claims it (the Multiple row was withdrawn because another branch, census70, owns it); the Copy row claims single-count copies only and its test passes counts 1 and 2; the unclaimed count rule stays visible in the open remainder row of the Copy row"
+ },
+ {
+  "file": "element_edit_census61.h",
   "line": 339,
   "kind": "equivalent",
   "reason": "Rotate: the unary minus lands on the divisor of the cosine argument; cosine is an even function, cos(-x) == cos(x) exactly in floating point, so c is unchanged (the sine, whose sign matters, is a separate mutant and is killed)"

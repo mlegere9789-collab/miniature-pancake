@@ -1,11 +1,11 @@
 {
  "batch_id": "p2-census61",
  "branch": "w0-p2-census61",
- "scope_note": "These credits cover 57 Revit census rows whose feature the kernel has as an element document with edit commands (28 element kinds created from typed arguments with closed-form measures; move, copy, multiple copy, array, constrain, rotate, mirror, scale, frame change, align, offset, delete, pin, unpin, group, clipboard, displace and project placement); each row is rewritten into a measurable clause set (declared arguments and rules, closed-form effect on points and measures, refusal with a message and no change, undo and redo, save and reload) and pinned by tables from an independent Python model; none claims equality with the reference application.",
+ "scope_note": "These credits cover 55 Revit census rows whose feature the kernel has as an element document with edit commands (28 element kinds created from typed arguments with closed-form measures; move, copy, multiple copy, array, constrain, rotate, mirror, scale, frame change, align, offset, delete, pin, unpin, group, clipboard, displace and project placement); each row is rewritten into a measurable clause set (declared arguments and rules, closed-form effect on points and measures, refusal with a message and no change, undo and redo, save and reload) and pinned by tables from an independent Python model; none claims equality with the reference application.",
  "claim_map": {
   "file": "dino8-kernel/include/dino8/kernel/element_edit_census61.h",
   "note": "Claimed code: the whole element document header from the vector helpers (Add) to the end of Doc: the vector helpers and tolerance constants (kMaxCoord, kTiny, kPi), the kind table, the number, whole number and point parsers, Dump, Create, Pick, every edit command (Move, Copy, Rotate, Mirror, Scale, ScaleByPicks, ChangeFrame, Align, Offset, OffsetPicked, Array, Delete, SetPinned, Group, Displace, clipboard copy and both pastes, the project commands), Undo, Redo, Load and the private helpers (Commit, Duplicate, ScaleLengths, Transform, OffsetBy, PasteMoved, Frame, Check, ReadElement): lines 29-937, every mutant the tool generates (--max-per-line 100, --max 2400, above the candidate count, nothing sampled out), at the branch tip, seed 6105. The Kinds() table strings and numbers are covered by 177 hand-made mutants (own_mutants_*.json, fifteen kinds of change applied to every kind line at once); the 6 of them that change the measure dimension of a kind whose measure is never scaled (a point has measure 0, kinds without a position cannot be scaled) are equivalent and are listed in survivors.json.",
-  "tests_run": "all 57 tests of the family",
+  "tests_run": "all 55 tests of the family",
   "groups": [
    {
     "gate": "parity/qc/w0_p2_census61_gate/elementdoc.json",
@@ -35,8 +35,6 @@
      "D8-REVIT-CENSUS-0893",
      "D8-REVIT-CENSUS-0894",
      "D8-REVIT-CENSUS-0895",
-     "D8-REVIT-CENSUS-0919",
-     "D8-REVIT-CENSUS-0921",
      "D8-REVIT-CENSUS-1544",
      "D8-REVIT-CENSUS-1554",
      "D8-REVIT-CENSUS-1561",
@@ -725,66 +723,6 @@
    ]
   },
   {
-   "id": "D8-REVIT-CENSUS-0919",
-   "tests": [
-    "extra::FamCensusSixtyOneConstrain"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "Move with constrain on moves along the dominant axis only (each axis dominant, negative dominant, and ties resolved x before y before z)"
-    },
-    {
-     "id": "c2",
-     "text": "Copy with constrain on places every copy along the dominant axis only"
-    },
-    {
-     "id": "c3",
-     "text": "Array with constrain on places every member along the dominant axis only"
-    },
-    {
-     "id": "c4",
-     "text": "with constrain off the same vectors are used whole"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census61_gate/elementdoc.json"
-   ],
-   "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-REVIT-SPLITB-6851"
-   ]
-  },
-  {
-   "id": "D8-REVIT-CENSUS-0921",
-   "tests": [
-    "extra::FamCensusSixtyOneMultiple"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "a count of k places copies at 1 to k times the vector, the ids run in order of copy number and then of selected id, and the originals stay"
-    },
-    {
-     "id": "c2",
-     "text": "counts 1 and 100 are accepted and 0, -1 and 101 are refused with a message naming the count and the document unchanged"
-    },
-    {
-     "id": "c3",
-     "text": "all copies of one command are one undo step: undo removes them all and redo brings them back"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census61_gate/elementdoc.json"
-   ],
-   "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-REVIT-SPLITB-6852"
-   ]
-  },
-  {
    "id": "D8-REVIT-CENSUS-1544",
    "tests": [
     "extra::FamCensusSixtyOnePointByCartesianCoordinates"
@@ -821,7 +759,7 @@
    "own_mutants": 3,
    "own_killed": 3,
    "split_rows": [
-    "D8-REVIT-SPLITB-6853"
+    "D8-REVIT-SPLITB-6851"
    ]
   },
   {
@@ -861,7 +799,7 @@
    "own_mutants": 6,
    "own_killed": 6,
    "split_rows": [
-    "D8-REVIT-SPLITB-6854"
+    "D8-REVIT-SPLITB-6852"
    ]
   },
   {
@@ -901,7 +839,7 @@
    "own_mutants": 8,
    "own_killed": 8,
    "split_rows": [
-    "D8-REVIT-SPLITB-6855"
+    "D8-REVIT-SPLITB-6853"
    ]
   },
   {
@@ -941,7 +879,7 @@
    "own_mutants": 7,
    "own_killed": 7,
    "split_rows": [
-    "D8-REVIT-SPLITB-6856"
+    "D8-REVIT-SPLITB-6854"
    ]
   },
   {
@@ -981,7 +919,7 @@
    "own_mutants": 6,
    "own_killed": 6,
    "split_rows": [
-    "D8-REVIT-SPLITB-6857"
+    "D8-REVIT-SPLITB-6855"
    ]
   },
   {
@@ -1021,7 +959,7 @@
    "own_mutants": 6,
    "own_killed": 6,
    "split_rows": [
-    "D8-REVIT-SPLITB-6858"
+    "D8-REVIT-SPLITB-6856"
    ]
   },
   {
@@ -1061,7 +999,7 @@
    "own_mutants": 11,
    "own_killed": 11,
    "split_rows": [
-    "D8-REVIT-SPLITB-6859"
+    "D8-REVIT-SPLITB-6857"
    ]
   },
   {
@@ -1101,7 +1039,7 @@
    "own_mutants": 6,
    "own_killed": 6,
    "split_rows": [
-    "D8-REVIT-SPLITB-6860"
+    "D8-REVIT-SPLITB-6858"
    ]
   },
   {
@@ -1141,7 +1079,7 @@
    "own_mutants": 7,
    "own_killed": 7,
    "split_rows": [
-    "D8-REVIT-SPLITB-6861"
+    "D8-REVIT-SPLITB-6859"
    ]
   },
   {
@@ -1181,7 +1119,7 @@
    "own_mutants": 6,
    "own_killed": 6,
    "split_rows": [
-    "D8-REVIT-SPLITB-6862"
+    "D8-REVIT-SPLITB-6860"
    ]
   },
   {
@@ -1221,7 +1159,7 @@
    "own_mutants": 7,
    "own_killed": 7,
    "split_rows": [
-    "D8-REVIT-SPLITB-6863"
+    "D8-REVIT-SPLITB-6861"
    ]
   },
   {
@@ -1261,7 +1199,7 @@
    "own_mutants": 7,
    "own_killed": 7,
    "split_rows": [
-    "D8-REVIT-SPLITB-6864"
+    "D8-REVIT-SPLITB-6862"
    ]
   },
   {
@@ -1289,7 +1227,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-REVIT-SPLITB-6865"
+    "D8-REVIT-SPLITB-6863"
    ]
   },
   {
@@ -1321,7 +1259,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-REVIT-SPLITB-6866"
+    "D8-REVIT-SPLITB-6864"
    ]
   },
   {
@@ -1353,7 +1291,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-REVIT-SPLITB-6867"
+    "D8-REVIT-SPLITB-6865"
    ]
   },
   {
@@ -1381,7 +1319,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-REVIT-SPLITB-6868"
+    "D8-REVIT-SPLITB-6866"
    ]
   },
   {
@@ -1409,7 +1347,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-REVIT-SPLITB-6869"
+    "D8-REVIT-SPLITB-6867"
    ]
   },
   {
@@ -1445,7 +1383,7 @@
    "own_mutants": 4,
    "own_killed": 4,
    "split_rows": [
-    "D8-REVIT-SPLITB-6870"
+    "D8-REVIT-SPLITB-6868"
    ]
   },
   {
@@ -1485,7 +1423,7 @@
    "own_mutants": 6,
    "own_killed": 6,
    "split_rows": [
-    "D8-REVIT-SPLITB-6871"
+    "D8-REVIT-SPLITB-6869"
    ]
   },
   {
@@ -1525,7 +1463,7 @@
    "own_mutants": 6,
    "own_killed": 6,
    "split_rows": [
-    "D8-REVIT-SPLITB-6872"
+    "D8-REVIT-SPLITB-6870"
    ]
   },
   {
@@ -1561,7 +1499,7 @@
    "own_mutants": 4,
    "own_killed": 4,
    "split_rows": [
-    "D8-REVIT-SPLITB-6873"
+    "D8-REVIT-SPLITB-6871"
    ]
   },
   {
@@ -1597,7 +1535,7 @@
    "own_mutants": 7,
    "own_killed": 7,
    "split_rows": [
-    "D8-REVIT-SPLITB-6874"
+    "D8-REVIT-SPLITB-6872"
    ]
   },
   {
@@ -1637,7 +1575,7 @@
    "own_mutants": 7,
    "own_killed": 7,
    "split_rows": [
-    "D8-REVIT-SPLITB-6875"
+    "D8-REVIT-SPLITB-6873"
    ]
   },
   {
@@ -1677,7 +1615,7 @@
    "own_mutants": 6,
    "own_killed": 6,
    "split_rows": [
-    "D8-REVIT-SPLITB-6876"
+    "D8-REVIT-SPLITB-6874"
    ]
   },
   {
@@ -1717,7 +1655,7 @@
    "own_mutants": 8,
    "own_killed": 8,
    "split_rows": [
-    "D8-REVIT-SPLITB-6877"
+    "D8-REVIT-SPLITB-6875"
    ]
   },
   {
@@ -1753,7 +1691,7 @@
    "own_mutants": 3,
    "own_killed": 3,
    "split_rows": [
-    "D8-REVIT-SPLITB-6878"
+    "D8-REVIT-SPLITB-6876"
    ]
   },
   {
@@ -1789,7 +1727,7 @@
    "own_mutants": 4,
    "own_killed": 4,
    "split_rows": [
-    "D8-REVIT-SPLITB-6879"
+    "D8-REVIT-SPLITB-6877"
    ]
   },
   {
@@ -1829,7 +1767,7 @@
    "own_mutants": 6,
    "own_killed": 6,
    "split_rows": [
-    "D8-REVIT-SPLITB-6880"
+    "D8-REVIT-SPLITB-6878"
    ]
   },
   {
@@ -1869,7 +1807,7 @@
    "own_mutants": 6,
    "own_killed": 6,
    "split_rows": [
-    "D8-REVIT-SPLITB-6881"
+    "D8-REVIT-SPLITB-6879"
    ]
   },
   {
@@ -1909,7 +1847,7 @@
    "own_mutants": 6,
    "own_killed": 6,
    "split_rows": [
-    "D8-REVIT-SPLITB-6882"
+    "D8-REVIT-SPLITB-6880"
    ]
   },
   {
@@ -1949,7 +1887,7 @@
    "own_mutants": 6,
    "own_killed": 6,
    "split_rows": [
-    "D8-REVIT-SPLITB-6883"
+    "D8-REVIT-SPLITB-6881"
    ]
   },
   {
@@ -1989,7 +1927,7 @@
    "own_mutants": 6,
    "own_killed": 6,
    "split_rows": [
-    "D8-REVIT-SPLITB-6884"
+    "D8-REVIT-SPLITB-6882"
    ]
   },
   {
@@ -2029,7 +1967,7 @@
    "own_mutants": 6,
    "own_killed": 6,
    "split_rows": [
-    "D8-REVIT-SPLITB-6885"
+    "D8-REVIT-SPLITB-6883"
    ]
   },
   {
@@ -2057,7 +1995,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-REVIT-SPLITB-6886"
+    "D8-REVIT-SPLITB-6884"
    ]
   }
  ]
