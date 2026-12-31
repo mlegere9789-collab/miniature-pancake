@@ -68,7 +68,7 @@ SPEC = [
     ("0957", "world.map_resolution", "i", 1024, (64, 4096)),
     ("0959", "world.caustics_light", "b", False, None),
     ("0960", "world.ray_visibility", "i", 31, (0, 31)),
-    ("0923", "scene.camera", "t", "", (64, True)),
+    ("0923", "scene.camera", "t", "Camera", (64, False)),
     ("0924", "scene.background_scene", "t", "", (64, True)),
     ("0925", "scene.active_clip", "t", "", (64, True)),
     ("0928", "scene.separate_units", "b", False, None),

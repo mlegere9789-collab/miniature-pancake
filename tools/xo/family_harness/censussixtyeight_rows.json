@@ -1787,8 +1787,8 @@
   "split_id": "D8-BLENDER-SPLITB-0344",
   "test": "extra::FamCensusSixtyEightSceneCamera",
   "program": "blender",
-  "op": "the scene setting scene.camera as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\"",
-  "statement": "Dino 8 keeps the Scene Camera setting (active camera) as the scene setting scene.camera, text of at most 64 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "op": "the scene setting scene.camera as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Camera\"",
+  "statement": "Dino 8 keeps the Scene Camera setting (active camera) as the scene setting scene.camera, text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Camera\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
   "corpus": "fam_censussixtyeight_tests.cpp: scene.camera offered the oracle's accepted and refused texts, saved and reloaded, loaded from seventeen settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -1821,7 +1821,7 @@
    }
   ],
   "rest": "what the setting does in the application (active camera), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census68 2026-12-31: test extra::FamCensusSixtyEightSceneCamera in dino8-kernel/tests/extra/fam_censussixtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the scene setting scene.camera as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\", remainder in open row D8-BLENDER-SPLITB-0344"
+  "notes": "P2 census68 2026-12-31: test extra::FamCensusSixtyEightSceneCamera in dino8-kernel/tests/extra/fam_censussixtyeight_tests.cpp, tables from tools/xo/family_harness/gen_censussixtyeight.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the scene setting scene.camera as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Camera\", remainder in open row D8-BLENDER-SPLITB-0344"
  },
  {
   "id": "D8-BLENDER-CENSUS-0924",

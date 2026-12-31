@@ -67,7 +67,7 @@ inline std::vector<mst::Spec> BuildSceneRegistry() {
       mst::MkSwitch("world.caustics_light", false),
       mst::MkWhole("world.ray_visibility", 31, 0, 31),
       // scene
-      mst::MkText("scene.camera", "", 64, true),
+      mst::MkText("scene.camera", "Camera", 64, false),
       mst::MkText("scene.background_scene", "", 64, true),
       mst::MkText("scene.active_clip", "", 64, true),
       mst::MkSwitch("scene.separate_units", false),
