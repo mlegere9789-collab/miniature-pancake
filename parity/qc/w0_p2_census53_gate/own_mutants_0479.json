@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+"line": 78,
+"original": "MkChoice(\"acad.plineconvertmode\", {\"linear\", \"arc\"}, \"linear\"),",
+"mutated": "MkChoice(\"acad.plineconvertmode\", {\"linear\", \"arc\"}, \"arc\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+"line": 78,
+"original": "MkChoice(\"acad.plineconvertmode\", {\"linear\", \"arc\"}, \"linear\"),",
+"mutated": "MkChoice(\"acad.plineconvertmodex\", {\"linear\", \"arc\"}, \"linear\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+"line": 78,
+"original": "MkChoice(\"acad.plineconvertmode\", {\"linear\", \"arc\"}, \"linear\"),",
+"mutated": "MkChoice(\"acad.plineconvertmode\", {\"linearz\", \"arc\"}, \"linear\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+"line": 78,
+"original": "MkChoice(\"acad.plineconvertmode\", {\"linear\", \"arc\"}, \"linear\"),",
+"mutated": "MkChoice(\"acad.plineconvertmode\", {\"linear\"}, \"linear\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

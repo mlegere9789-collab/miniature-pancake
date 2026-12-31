@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+"line": 34,
+"original": "MkSwitch(\"acad.apstate\", false),",
+"mutated": "MkSwitch(\"acad.apstate\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/acad_settings_table.h",
+"line": 34,
+"original": "MkSwitch(\"acad.apstate\", false),",
+"mutated": "MkSwitch(\"acad.apstatex\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]
