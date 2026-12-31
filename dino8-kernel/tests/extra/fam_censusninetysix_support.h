@@ -112,7 +112,7 @@ inline void CheckRefuses(const char* row) {
   const RowCase& c = RowFor(row);
   const auto alt = Alt(c);
   for (int from_alt = 0; from_alt < 2; ++from_alt) {
-    for (const char* r : c.refuse) {
+    for (const std::string& r : c.refuse) {
       ms::Model m;
       std::string msg, msg2;
       if (from_alt) Ck(m.Set(c.key, alt.first, msg2), row, "alt", "the alternative value is accepted first");

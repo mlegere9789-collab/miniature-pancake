@@ -105,6 +105,12 @@ def q(s):
     return "".join(out)
 
 
+def sq(s):
+    """a C++ std::string expression for s (explicit length when it holds a NUL byte)"""
+    b = s.encode("utf-8")
+    return "std::string(%s, %d)" % (q(s), len(b)) if b"\x00" in b else q(s)
+
+
 def load_register():
     text = subprocess.run(["git", "-C", ROOT, "show", BASE_REF + ":parity/register/autocad/CENSUS.jsonl"], stdout=subprocess.PIPE, universal_newlines=True, check=True).stdout
     return {json.loads(ln)["id"]: json.loads(ln) for ln in text.split("\n") if ln.strip()}
@@ -217,6 +223,11 @@ def offers(spec):
     elif kind == "t":
         mx, empty = par
         cands = ["x", "  padded  ", "a b", "a" * mx, "a" * (mx + 1), "", "   ", "tab\tinside", "line\nbreak", "ctl\001", "del\177", "\tlead", "trail \t", " ", "\t", "\t\t", "caf\u00e9", "\u00e9" * (mx // 2), "\u00e9" * (mx // 2 + 1), "a" * (mx - 1) + " "]
+    base = next((c for c in cands if canon(spec, c) not in (None, "")), None) or "x"
+    for pad in ("\r", "\x0c", "\x0b", "\n", "\x00", "\xa0", "\x1f"):
+        cands += [pad + base, base + pad, pad + base + pad]
+    if kind == "t":
+        cands += ["a\x1fb", "a\x20b", "a\x7fb", "a\x00b", "a\x80b", "\x1f", "a\x1f"]
     acc, rej, seen = [], [], set()
     for c in cands:
         if c in seen:
@@ -271,12 +282,20 @@ def undo_script(spec, acc):
         undo.append((b, a))
         cur = a
         rec("R", "", True)
+    alt = v2 if v2 else d
     do_undo()  # nothing to undo yet
     do_redo()  # nothing to redo
     setv(v1)
     setv(v1)  # same value again: accepted, no journal entry
-    if v2:
-        setv(v2)
+    setv(alt)
+    setv(v1)
+    setv(alt)  # four journal entries for every setting, two-valued ones included
+    do_undo()
+    do_undo()
+    do_undo()  # cursor 1 of 4: three redo entries pending
+    assert len(undo) == 1 and len(redo) == 3
+    setv(alt)  # a new change in the middle of the list discards the three pending redo entries
+    assert len(undo) == 2 and len(redo) == 0
     do_undo()
     do_undo()
     do_undo()  # past the start
@@ -284,10 +303,6 @@ def undo_script(spec, acc):
     do_redo()
     do_redo()  # past the end
     do_undo()
-    setv(v2 if v2 else v1)  # a new change after an undo clears the redo list (for two-valued settings it equals the undone value)
-    if not v2:
-        do_undo()
-        setv(v1)
     do_redo()
     return out
 
@@ -333,9 +348,14 @@ def load_cases(spec, acc, rej):
     if bad_value is not None:
         texts.append("%s=%s\n" % (key, bad_value.replace("\n", "").replace("\r", "")) if "\n" not in bad_value and "\r" not in bad_value else "%s=zz\n" % key)
         texts.append("%s=%s\n%s=%s\n" % (key, a1, key, "zz" if spec[2] != "t" else "a\001"))
+    bv = next((x for x in rej if "\n" not in x and "\r" not in x), "zz" if spec[2] != "t" else "a\001")
+    mixed3 = "junk\nnosuch.key=1\n%s=%s\n%s=%s\n" % (key, bv, key, a1)  # no equals sign, unknown key, refused value, then a good line
+    mixed5 = "=x\nnoequals\nnosuch.key=1\n%s=%s\n%s=%s\n%s=%s\n" % (key, bv, key, a1, key, bv)  # five lines it cannot apply, one good line between
+    texts += [mixed3, mixed5]
     for t in texts:
         v, b = model(t)
         cs.append((t, b, v))
+    assert cs[-2][1] == 3 and cs[-2][2] == a1 and cs[-1][1] == 5 and cs[-1][2] == a1
     return cs
 
 
@@ -395,7 +415,7 @@ def build_rows(reg):
             "op": op, "name": name, "does": does, "clauses": cl, "split": "D8-AUTOCAD-SPLITB-%d" % (SPLIT0 + idx),
             "statement": "Dino 8 keeps the %s setting (%s) as the model setting %s, %s: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change." % (name, does, key, type_text(spec)),
             "rest": "what the setting does in the application (%s), the reference application's own panel, values, ranges and defaults, and its own file format" % does,
-            "corpus": "fam_censusninetysix_tests.cpp: %s offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script" % key,
+            "corpus": "fam_censusninetysix_tests.cpp: %s offered the oracle's accepted and refused texts, saved and reloaded, loaded from 21 settings texts, and walked through an undo and redo script" % key,
         })
     return rows
 
@@ -430,11 +450,11 @@ def emit(reg):
         assert vals
         script = undo_script(spec, acc)
         lc = load_cases(spec, acc, rej)
-        assert len(lc) == 19, (r["id"], len(lc))  # the corpus text says 19 settings texts
+        assert len(lc) == 21, (r["id"], len(lc))  # the corpus text says 21 settings texts
         D.append("    {%s, %s, '%s', %s, %s," % (q(r["id"]), q(r["key"]), spec[2], q(default_text(spec)), q(r["token"] or "")))
         D.append("     {" + ", ".join(q(w) for w in (spec[4] if spec[2] == "c" else [])) + "},")
         D.append("     {" + ", ".join("{%s, %s}" % (q(a), q(c)) for a, c in acc) + "},")
-        D.append("     {" + ", ".join(q(x) for x in rej) + "},")
+        D.append("     {" + ", ".join(sq(x) for x in rej) + "},")
         D.append("     {" + ", ".join("{'%s', %s, %s, %s, %d, %d}" % (o, q(t), "true" if ok else "false", q(v), u, rd) for o, t, ok, v, u, rd in script) + "},")
         D.append("     {" + ", ".join("{%s, %d, %s}" % (q(t), b, q(v)) for t, b, v in lc) + "}},")
     D.append("};")

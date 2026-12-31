@@ -40,7 +40,7 @@ struct RowCase {
   const char* token;  // the word a choice row stands for ("" when none)
   std::vector<const char*> words;  // the declared words of a choice row in order (empty for other kinds)
   std::vector<std::pair<const char*, const char*>> accept;  // text offered, canonical spelling wanted
-  std::vector<const char*> refuse;
+  std::vector<std::string> refuse;
   std::vector<Step> script;
   std::vector<LoadCase> loads;
 };
