@@ -17,7 +17,16 @@ namespace fam_censusseventyone {
 
 namespace ms = dino8::kernel::exchangeoptions;
 
-inline void Ck(bool ok, const char* row, const char* label, const std::string& what) { d8test::Check(ok, famh::Where(row, label, what.c_str()).c_str()); }
+// The report line carries printable ASCII only: a control character, a NUL or a byte above 0x7E in an offered text is shown as '?'.
+inline std::string Printable(const std::string& s) {
+  std::string out;
+  for (char ch : s) out += (static_cast<unsigned char>(ch) < 0x20 || static_cast<unsigned char>(ch) >= 0x7f) ? '?' : ch;
+  return out;
+}
+
+inline void Ck(bool ok, const char* row, const char* label, const std::string& what) {
+  d8test::Check(ok, famh::Where(row, Printable(label).c_str(), Printable(what).c_str()).c_str());
+}
 
 // A short printable label for an offered text (the long ones are cut).
 inline std::string Short(const std::string& s) {
@@ -110,7 +119,7 @@ inline void CheckRefuses(const char* row) {
   const RowCase& c = RowFor(row);
   const auto alt = Alt(c);
   for (int from_alt = 0; from_alt < 2; ++from_alt) {
-    for (const char* r : c.refuse) {
+    for (const std::string& r : c.refuse) {
       ms::Model m;
       std::string msg, msg2;
       if (from_alt) Ck(m.Set(c.key, alt.first, msg2), row, "alt", "the alternative value is accepted first");

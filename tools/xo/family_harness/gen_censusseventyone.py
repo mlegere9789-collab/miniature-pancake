@@ -17,7 +17,7 @@ import subprocess
 import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
-BASE_REF = "4b27cddc29c34d29a111729a1433cd1d0dc79618"  # the Register at the branch point, before census71 narrowed any row (origin/claude/pdf-audit-i2bvwm has since moved on and carries narrowed statements)
+BASE_REF = "4b27cddc29c34d29a111729a1433cd1d0dc79618"  # the Register at the branch point, before census71 narrowed any row
 
 # (row id, key, kind, default, params)
 #   kind: b switch, c choice (params = words), i whole (lo, hi), r real (lo, hi, lo_excl), k colour, t text (max_len, allow_empty)
@@ -84,7 +84,7 @@ SPLIT0 = 101
 
 def q(s):
     out = ['"']
-    for b in s.encode("utf-8"):
+    for b in s.encode("utf-8", "surrogateescape"):  # a lone surrogate U+DC80..U+DCFF stands for the raw byte 0x80..0xFF
         ch = chr(b)
         if ch == "\\":
             out.append("\\\\")
@@ -102,6 +102,12 @@ def q(s):
             out.append(ch)
     out.append('"')
     return "".join(out)
+
+
+def qs(s):
+    """C++ std::string expression of s: a text holding a NUL byte is given its length, because a bare literal would stop at the NUL"""
+    n = len(s.encode("utf-8", "surrogateescape"))
+    return "std::string(%s, %d)" % (q(s), n) if "\0" in s else q(s)
 
 
 def load_register():
@@ -158,7 +164,7 @@ def canon(spec, raw):
             return None
         if not t and not empty:
             return None
-        if len(t.encode("utf-8")) > mx:
+        if len(t.encode("utf-8", "surrogateescape")) > mx:
             return None
         return t
     raise ValueError(kind)
@@ -231,6 +237,11 @@ def offers(spec):
         cands += ["\t#a1B2c3\t", "\t123456\t"]
     sample = default_text(spec) if (default_text(spec) and kind != "t") else "x"
     cands += ["\v" + sample, sample + "\v", "\v" + sample + "\v"]
+    # other characters that are not blanks: carriage return, form feed, newline, NUL, a raw 0xA0 byte (not for text, which takes any byte above 0x1F) and a no-break space (two bytes) around a good text
+    for pad in ("\r", "\f", "\n", "\0", "\udca0", "\u00a0"):
+        if pad == "\udca0" and kind == "t":
+            continue
+        cands += [pad + sample, sample + pad, pad + sample + pad]
     acc, rej, seen = [], [], set()
     for c in cands:
         if c in seen:
@@ -313,6 +324,74 @@ def undo_script(spec, acc):
         do_undo()
         do_redo()
         do_redo()
+    # a Set while the cursor stands inside the journal (some entries undone, some not): for every setting, with 1, 2 and 3 entries pending,
+    # in front of the change and further in; the values alternate over the default and the non-default values (a two-valued setting alternates
+    # between its two), every depth is pinned and the whole journal is walked back and forth afterwards
+    pool = [d] + vals[:2]
+
+    def pick(skip):
+        i = pool.index(cur)
+        return pool[(i + (2 if (skip and len(pool) > 2) else 1)) % len(pool)]
+
+    def to_start():
+        while undo:
+            do_undo()
+        do_undo()  # at the start
+
+    def chain(n):
+        for _ in range(n):
+            setv(pick(False))
+
+    def walk(n):
+        for _ in range(n + 1):
+            do_undo()
+        for _ in range(n + 1):
+            do_redo()
+    # A: set Y, set X, undo (cursor 1 of 2, one redo pending), set again, then walk
+    to_start()
+    chain(2)
+    do_undo()
+    setv(pick(False))
+    do_undo()
+    do_undo()
+    do_redo()
+    do_redo()
+    walk(2)
+    # B: cursor 2 of 3 (one pending), the new value differs from the undone one where the setting has three values
+    to_start()
+    chain(3)
+    do_undo()
+    setv(pick(True))
+    walk(3)
+    # C: cursor 2 of 4 (two pending)
+    to_start()
+    chain(4)
+    do_undo()
+    do_undo()
+    setv(pick(True))
+    walk(3)
+    # E: cursor 1 of 3 (two pending)
+    to_start()
+    chain(3)
+    do_undo()
+    do_undo()
+    setv(pick(False))
+    walk(2)
+    # D: cursor 0 of 3 (three pending)
+    to_start()
+    chain(3)
+    do_undo()
+    do_undo()
+    do_undo()
+    setv(pick(True))
+    walk(1)
+    # F: two changes after a mid-journal set, then undo and redo across the join
+    to_start()
+    chain(3)
+    do_undo()
+    setv(pick(False))
+    chain(2)
+    walk(4)
     return out
 
 
@@ -331,7 +410,9 @@ def load_cases(spec, acc, rej):
     def model(text):
         val, bad = d, 0
         for ln in text.split("\n"):
-            ln = ln.rstrip("\r").strip(" \t")
+            if ln.endswith("\r"):
+                ln = ln[:-1]  # one carriage return at the end of a line is dropped, no more
+            ln = ln.strip(" \t")
             if not ln or ln.startswith("#"):
                 continue
             if "=" not in ln:
@@ -361,6 +442,24 @@ def load_cases(spec, acc, rej):
         texts.append("%s=%s\n" % (key, bad_value.replace("\n", "").replace("\r", "")) if "\n" not in bad_value and "\r" not in bad_value else "%s=zz\n" % key)
         texts.append("%s=%s\n%s=%s\n" % (key, a1, key, "zz" if spec[2] != "t" else "a\001"))
     texts.append("%s=%s\n%s=%s\n" % (key, a1, key, d))  # non-default first, default second: the later default line must win
+    # two to five lines that cannot be applied, of every kind (no equals sign, unknown key, refused value), with good lines between them
+    bv = None
+    for r in rej:
+        if "\n" not in r and "\r" not in r and r.strip(" \t") and "\0" not in r:
+            bv = r
+            break
+    assert bv is not None
+    k = key
+    texts += ["junk\nnosuch.key=1\n", "junk\n%s=%s\nnosuch.key=1\n" % (k, a1), "nosuch.key=1\n%s=%s\n%s=%s\n" % (k, a1, k, bv),
+              "junk\n%s=%s\n%s=%s\nnosuch.key=1\n" % (k, a1, k, bv), "%s=%s\njunk\n%s=%s\n%s\n" % (k, bv, k, a1, k),
+              "x\n%s=%s\ny\n%s=%s\nz.w=2\n%s=%s\nv" % (k, a1, k, bv, k, a2), "%s=%s\n%s=%s\n" % (k, bv, k, bv), "junk\nmore junk\n", "a.b=1\nc.d=2\n",
+              "%s=%s\n\n# note\n%s=%s\n  \n%s=%s\n" % (k, bv, k, a1, k, bv), "%s=%s\n%s=%s\n%s=%s\n%s=%s\n" % (k, bv, k, bv, k, bv, k, a1),
+              "q\n%s=%s\nr\ns\nt\n" % (k, a1), "q\n%s=%s\nr\ns\n" % (k, a1), "%s=%s\r\nj\r\n%s=%s\r\n" % (k, a1, k, bv)]
+    # a carriage return, form feed, NUL, raw 0xA0 byte or no-break space is not a blank: around a line, a key or a value it makes the line a bad one
+    texts += ["\f\n", "\r\r\n", "\0\n", "\udca0\n", "\f# c\n", "\t# c=1\n"]
+    for pad in ("\r", "\f", "\0", "\udca0", "\u00a0"):
+        texts += ["%s=%s%s\n" % (k, a1, pad), "%s=%s%s\n" % (k, pad, a1), "%s%s=%s\n" % (pad, k, a1), "%s%s=%s\n" % (k, pad, a1), "%s=%s\n%s=%s%s\n" % (k, a1, k, a2, pad)]
+    texts.append("%s=%s\r\r\n" % (k, a1))
     seen = set()
     for t in texts:
         if t in seen:
@@ -368,6 +467,7 @@ def load_cases(spec, acc, rej):
         seen.add(t)
         v, b = model(t)
         cs.append((t, b, v))
+    assert {b for _, b, _ in cs} >= {0, 1, 2, 3, 4, 5}, (key, sorted({b for _, b, _ in cs}))
     return cs
 
 
@@ -436,7 +536,7 @@ def build_rows(reg):
             "op": op, "name": name, "does": does, "clauses": cl, "split": "D8-%s-SPLITB-%04d" % (prog.upper(), SPLIT0 + idx),
             "statement": "Dino 8 models the exchange feature described as \"%s\" by one typed option, the model setting %s, %s: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change." % (name, key, type_text(spec)),
             "rest": "what the setting does in the application (%s), the reference application's own panel, values, ranges and defaults, and its own file format" % does,
-            "corpus": "fam_censusseventyone_tests.cpp: %s offered the oracle's accepted and refused texts, saved and reloaded, loaded from a set of settings texts (%d to %d per setting, including repeated lines for one key), and walked through an undo and redo script" % (key, lo_n, hi_n),
+            "corpus": "fam_censusseventyone_tests.cpp: %s offered the oracle's accepted and refused texts, saved and reloaded, loaded from a set of settings texts (%d to %d per setting, including repeated lines for one key and up to five lines that cannot be applied, of every kind), and walked through an undo and redo script" % (key, lo_n, hi_n),
         })
     return rows
 
@@ -472,10 +572,10 @@ def emit(reg):
         script = undo_script(spec, acc)
         lc = load_cases(spec, acc, rej)
         D.append("    {%s, %s, '%s', %s, %s," % (q(r["id"]), q(r["key"]), spec[2], q(default_text(spec)), q(r["token"] or "")))
-        D.append("     {" + ", ".join("{%s, %s}" % (q(a), q(c)) for a, c in acc) + "},")
-        D.append("     {" + ", ".join(q(x) for x in rej) + "},")
+        D.append("     {" + ", ".join("{%s, %s}" % (qs(a), q(c)) for a, c in acc) + "},")
+        D.append("     {" + ", ".join(qs(x) for x in rej) + "},")
         D.append("     {" + ", ".join("{'%s', %s, %s, %s, %d, %d}" % (o, q(t), "true" if ok else "false", q(v), u, rd) for o, t, ok, v, u, rd in script) + "},")
-        D.append("     {" + ", ".join("{%s, %d, %s}" % (q(t), b, q(v)) for t, b, v in lc) + "}},")
+        D.append("     {" + ", ".join("{%s, %d, %s}" % (qs(t), b, q(v)) for t, b, v in lc) + "}},")
     D.append("};")
     D.append("")
     D.append("}  // namespace fam_censusseventyone")

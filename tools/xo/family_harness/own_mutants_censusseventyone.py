@@ -16,7 +16,7 @@ H2 = "dino8-kernel/include/dino8/kernel/model_settings_table.h"
 
 
 def run(cmd, **kw):
-    return subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True, **kw)
+    return subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True, encoding="utf-8", errors="replace", **kw)
 
 
 def main():
@@ -185,17 +185,49 @@ def main():
     # Set keeps the earlier journal entries (clause c6): the entry list is cut at the cursor, never emptied
     sj = [n for n, l in enumerate(lines) if l.strip() == "journal_.resize(cursor_);"]
     assert len(sj) == 1, sj
-    new = list(lines)
-    new[sj[0]] = "    journal_.clear();"
-    rounds.append(("Set clears the journal", new, {rid: (sj[0] + 1, lines[sj[0]].strip(), new[sj[0]].strip()) for rid in all_rows}, H))
+    # and cuts exactly at the cursor, whatever the cursor and the number of undone entries (a Set inside the journal with one, two and three entries pending)
+    for name, body in (("Set clears the journal", "journal_.clear();"),
+                       ("Set clears the journal when the cursor is inside it (not at its start)", "if (cursor_ > 0 && cursor_ < journal_.size()) journal_.clear(); else journal_.resize(cursor_);"),
+                       ("Set clears the journal when entries are pending", "if (cursor_ < journal_.size()) journal_.clear();"),
+                       ("Set clears the journal at cursor 1", "if (cursor_ == 1) journal_.clear(); else journal_.resize(cursor_);"),
+                       ("Set clears the journal at cursor 2", "if (cursor_ == 2) journal_.clear(); else journal_.resize(cursor_);"),
+                       ("Set erases the first entry when the cursor is inside the journal", "if (cursor_ > 0 && cursor_ < journal_.size()) journal_.erase(journal_.begin()); journal_.resize(cursor_);"),
+                       ("Set erases the first entry and cuts one short when the cursor is inside the journal", "if (cursor_ > 0 && cursor_ < journal_.size()) { journal_.erase(journal_.begin()); journal_.resize(cursor_ - 1); } else journal_.resize(cursor_);"),
+                       ("Set cuts one entry short above cursor 1", "journal_.resize(cursor_ > 1 ? cursor_ - 1 : cursor_);"),
+                       ("Set keeps one stale entry when two or more are pending", "if (journal_.size() >= cursor_ + 2) journal_.resize(cursor_ + 1); else journal_.resize(cursor_);"),
+                       ("Set drops only the last pending entry", "if (journal_.size() > cursor_) journal_.pop_back();"),
+                       ("Set cuts at the cursor only when it is not the start", "if (cursor_ > 0) journal_.resize(cursor_);")):
+        new = list(lines)
+        new[sj[0]] = "    " + body
+        rounds.append((name, new, {rid: (sj[0] + 1, lines[sj[0]].strip(), new[sj[0]].strip()) for rid in all_rows}, H))
+    # Load counts every line it cannot apply (clause c5): the count is a sum over lines of any kind (no equals sign, unknown key, refused value) and is not capped
+    eqn = [n for n, l in enumerate(lines) if l.strip() == "if (eq == std::string::npos) { ++bad; continue; }"]
+    inv = [n for n, l in enumerate(lines) if l.strip() == "if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }"]
+    rt = [n for n, l in enumerate(lines) if l.strip() == "return bad;"]
+    assert len(eqn) == 1 and len(inv) == 1 and len(rt) == 1, (eqn, inv, rt)
+    for name, n, body in (("Load flags a line without an equals sign instead of counting it", eqn[0], "if (eq == std::string::npos) { bad = 1; continue; }"),
+                          ("Load flags a refused or unknown line instead of counting it", inv[0], "if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { bad = 1; continue; }"),
+                          ("Load returns only whether a line was bad", rt[0], "return bad ? 1 : 0;"),
+                          ("Load caps the count at 2", rt[0], "return bad > 2 ? 2 : bad;"),
+                          ("Load caps the count at 3", rt[0], "return bad > 3 ? 3 : bad;"),
+                          ("Load caps the count at 4", rt[0], "return bad > 4 ? 4 : bad;")):
+        new = list(lines)
+        new[n] = "      " + body if n != rt[0] else "    " + body
+        rounds.append((name, new, {rid: (n + 1, lines[n].strip(), new[n].strip()) for rid in all_rows}, H))
     # TrimBlanks (blank handling of every offered text and every Load line): a tab is a blank, a vertical tab is not
     tb = [n for n, l in enumerate(lines2) if l.strip().startswith("while (a < b && (s[a] ==")]
     te = [n for n, l in enumerate(lines2) if l.strip().startswith("while (b > a && (s[b - 1] ==")]
     assert len(tb) == 1 and len(te) == 1, (tb, te)
-    for name, n, a_, b_ in (("TrimBlanks does not trim a leading tab", tb[0], " || s[a] == '\\t'", ""),
+    extra = []
+    for cname, cexp in (("carriage return", "'\\r'"), ("newline", "'\\n'"), ("form feed", "'\\f'"), ("NUL", "'\\0'"), ("0xA0 byte", "static_cast<char>(0xA0)")):
+        extra.append(("TrimBlanks also trims a leading " + cname, tb[0], " || s[a] == '\\t'", " || s[a] == '\\t' || s[a] == " + cexp))
+        extra.append(("TrimBlanks also trims a trailing " + cname, te[0], " || s[b - 1] == '\\t'", " || s[b - 1] == '\\t' || s[b - 1] == " + cexp))
+    extra.append(("TrimBlanks trims every isspace character at the start", tb[0], " || s[a] == '\\t'", " || std::isspace(static_cast<unsigned char>(s[a]))"))
+    extra.append(("TrimBlanks trims every isspace character at the end", te[0], " || s[b - 1] == '\\t'", " || std::isspace(static_cast<unsigned char>(s[b - 1]))"))
+    for name, n, a_, b_ in extra + [("TrimBlanks does not trim a leading tab", tb[0], " || s[a] == '\\t'", ""),
                             ("TrimBlanks does not trim a trailing tab", te[0], " || s[b - 1] == '\\t'", ""),
                             ("TrimBlanks also trims a leading vertical tab", tb[0], " || s[a] == '\\t'", " || s[a] == '\\t' || s[a] == '\\v'"),
-                            ("TrimBlanks also trims a trailing vertical tab", te[0], " || s[b - 1] == '\\t'", " || s[b - 1] == '\\t' || s[b - 1] == '\\v'")):
+                            ("TrimBlanks also trims a trailing vertical tab", te[0], " || s[b - 1] == '\\t'", " || s[b - 1] == '\\t' || s[b - 1] == '\\v'")]:
         assert a_ in lines2[n], (name, lines2[n])
         new_lines = list(lines2)
         new_lines[n] = lines2[n].replace(a_, b_)

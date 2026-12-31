@@ -27,7 +27,7 @@ struct Step {
 
 // A settings text offered to Load, the number of lines wanted back as not applied, and the value of the row's key afterwards.
 struct LoadCase {
-  const char* text;
+  std::string text;  // may hold NUL bytes
   int bad;
   const char* value;
 };
@@ -38,8 +38,8 @@ struct RowCase {
   char kind;
   const char* def;
   const char* token;  // the word a choice row stands for ("" when none)
-  std::vector<std::pair<const char*, const char*>> accept;  // text offered, canonical spelling wanted
-  std::vector<const char*> refuse;
+  std::vector<std::pair<std::string, const char*>> accept;  // text offered, canonical spelling wanted
+  std::vector<std::string> refuse;
   std::vector<Step> script;
   std::vector<LoadCase> loads;
 };
