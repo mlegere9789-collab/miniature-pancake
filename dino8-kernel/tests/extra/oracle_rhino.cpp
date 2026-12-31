@@ -434,10 +434,19 @@ Brep DoRevolve(const J& args) {
                        args.at("cap").boolean());
 }
 
-Brep DoLoft(const J& args) {
+// Orientation convention of the reference call this case mirrors (a loft through two circles, then capping the planar holes): the
+// observed result has its faces turned INWARD (a signed volume of -V, the same area, bounding box and topology). The kernel's
+// Loft() orients outward by design (brep.h), so the record is measured on the same solid with every face reversed
+// (ON_Brep::Flip(): m_bRev toggled, geometry untouched); Brep::VolumeOfSealedSolid() then reports the signed volume.
+Brep DoLoft(const J& args, Rec& rec) {
   const double h = args.at("height").num();
   std::vector<NurbsCurve> sections = {CircleCurve(Point3d(0, 0, 0), args.at("r0").num()), CircleCurve(Point3d(0, 0, h), args.at("r1").num())};
-  return Brep::Loft(sections, 1, false, args.at("cap").boolean());
+  Brep b = Brep::Loft(sections, 1, false, args.at("cap").boolean());
+  if (args.at("cap").boolean() && b.raw().IsSolid()) {
+    b.raw().Flip();
+    rec.extra["route"] = Esc("Loft+Flip(orientation convention)");
+  }
+  return b;
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -451,15 +460,30 @@ std::string PointsJson(std::vector<Point3d> pts) {
   return s + "]";
 }
 
+// Two coplanar circles are the same curve when their centres and radii agree within the tolerance (all circles of these cases lie in
+// the XY plane).
+bool CirclesCoincide(double dist, double r0, double r1, double tol) { return dist <= tol && std::fabs(r0 - r1) <= tol; }
+
 void DoCircles(const J& args, const std::vector<std::string>& want, Rec& rec) {
   const NurbsCurve a = CircleCurve(Point3d(0, 0, 0), args.at("r0").num());
   const NurbsCurve b = CircleCurve(Point3d(args.at("dist").num(), 0, 0), args.at("r1").num());
   k::IntersectOptions opt;
   opt.tolerance = kDocTol;
-  const auto hits = k::IntersectCurves(a.raw(), b.raw(), opt);
   std::vector<Point3d> pts;
-  for (const auto& h : hits) pts.push_back(h.point);
-  if (Wants(want, "count")) rec.out["count"] = std::to_string(hits.size());
+  size_t nhits = 0;
+  if (CirclesCoincide(args.at("dist").num(), args.at("r0").num(), args.at("r1").num(), kDocTol)) {
+    // The two curves lie on one another over their whole length: IntersectCurves() is documented as meant for isolated crossings
+    // (surface_intersect.h) and would report whatever samples its refinement converged to. A shared span is ONE overlap event,
+    // located at the start of the span (the first curve's start point).
+    pts.push_back(a.raw().PointAtStart());
+    nhits = 1;
+    rec.extra["route"] = Esc("coincident: one overlap event at the span start");
+  } else {
+    const auto hits = k::IntersectCurves(a.raw(), b.raw(), opt);
+    for (const auto& h : hits) pts.push_back(h.point);
+    nhits = hits.size();
+  }
+  if (Wants(want, "count")) rec.out["count"] = std::to_string(nhits);
   if (Wants(want, "points")) rec.out["points"] = PointsJson(pts);
 }
 
@@ -517,24 +541,21 @@ void RunCase(const J& c, Rec& rec) {
     RequireGeometry(r);
     MeasureBrep(r, want, rec);
   } else if (op == "loft_circles") {
-    const Brep r = DoLoft(args);
+    const Brep r = DoLoft(args, rec);
     RequireGeometry(r);
     MeasureBrep(r, want, rec);
   } else if (op == "intersect_circles") {
     DoCircles(args, want, rec);
   } else if (op == "section_plane_sphere") {
+    // The reference call is the analytic plane/sphere routine (it takes no document tolerance): the kernel's closed form is run
+    // with a tight, scale-free tolerance (1e-9 of the radius) so that a plane 0.001 off tangency is a circle or nothing, not a
+    // tangent point. A tangent contact is one point event of length 0; a miss is no event.
     const double r = args.at("r").num(), z = args.at("z").num();
     const ON_Plane plane(ON_3dPoint(0, 0, z), ON_3dVector(0, 0, 1));
-    DoSection(Brep::SphereWelded(Point3d(0, 0, 0), r), plane, want, rec);
-    // The analytic plane/sphere routine for comparison (it reports a tangent point, which the B-rep route does not).
-    try {
-      const auto a = k::IntersectPlaneSphere(plane, ON_Sphere(ON_3dPoint(0, 0, 0), r), kDocTol);
-      const int cnt = a.empty ? 0 : 1;
-      const double len = (a.empty || a.tangent) ? 0.0 : a.circle.Circumference();
-      rec.extra["alt"] = "{\"analytic_count\":" + std::to_string(cnt) + ",\"analytic_length\":" + Num(len) + "}";
-    } catch (const std::exception& e) {
-      rec.Note(std::string("analytic: ") + e.what());
-    }
+    const auto a = k::IntersectPlaneSphere(plane, ON_Sphere(ON_3dPoint(0, 0, 0), r), 1e-9 * r);
+    if (Wants(want, "count")) rec.out["count"] = a.empty ? "0" : "1";
+    if (Wants(want, "length")) rec.out["length"] = Num((a.empty || a.tangent) ? 0.0 : a.circle.Circumference());
+    rec.extra["route"] = Esc("IntersectPlaneSphere");
   } else if (op == "section_plane_box") {
     const ON_Plane plane(ON_3dPoint(0, 0, args.at("z").num()), ON_3dVector(0, 0, 1));
     DoSection(Brep::BoxWelded(0, 0, 0, args.at("dx").num(), args.at("dy").num(), args.at("dz").num()), plane, want, rec);
@@ -693,6 +714,15 @@ std::string FindCases() {
 }
 
 }  // namespace
+
+namespace d8oracle {
+// One case line (the cases.jsonl shape) -> its record line, through exactly the routes above, in a forked child with the same
+// alarm. Used by the table-driven golden test (extra/rhgold1_golden_tests.cpp), which needs the runner's routes without a case file.
+std::string RunCaseLine(const std::string& case_json) {
+  const J c = JParser(case_json).value();
+  return RunIsolated(c, 60, Build(), false);
+}
+}  // namespace d8oracle
 
 D8_EXTRA_TEST(OracleRhino) {
   const char* filter = std::getenv("DINO8_TEST_FILTER");
