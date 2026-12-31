@@ -512,7 +512,6 @@ class AttributeStore {
       out.push_back(s.substr(from, at - from));
       from = at + 1;
     }
-    if (out.size() == 1 && out[0].empty()) out.clear();
     return out;
   }
 
@@ -599,7 +598,7 @@ class PropertyStore {
     if (!CleanName(element, "element", el, msg)) return false;
     const PropertyDef* d = FindDef(ms::TrimBlanks(prop));
     if (!d) { msg = "property: no property named " + prop; return false; }
-    std::vector<bool> chosen(d->options.size(), false);
+    std::vector<char> chosen(d->options.size(), 0);
     size_t from = 0;
     const std::string body = ms::TrimBlanks(text);
     if (!(d->multi && body.empty())) {
@@ -611,7 +610,7 @@ class PropertyStore {
           if (SameName(d->options[i]) == SameName(item)) hit = i;
         if (hit == d->options.size()) { msg = "property: " + d->name + " has no option " + item; return false; }
         if (chosen[hit]) { msg = "property: " + d->name + " option " + d->options[hit] + " is chosen twice"; return false; }
-        chosen[hit] = true;
+        chosen[hit] = 1;
         if (at == std::string::npos) break;
         from = at + 1;
       }

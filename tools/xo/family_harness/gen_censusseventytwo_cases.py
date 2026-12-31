@@ -50,7 +50,7 @@ def story_rows(R):
             (row, "c2", "end of the table", [("S", A3)] + c2),
             (row, "c2", "one story only", [(fwd, None), (fwd, None)]),
             (row, "c3", "not an undoable change", [("S", A3)] + go + [(fwd, None), (fwd, None), ("U", None), ("R", None), ("U", None), ("U", None)]),
-            (row, "c4", "select then move", [("S", A3), ("L", "second"), (fwd, None), ("L", " First "), (fwd, None), ("L", "Nowhere"), (fwd, None), ("L", ""), ("L", "Firs")]),
+            (row, "c4", "select then move", [("S", A3), ("N", None), ("N", None), ("L", "ground"), (fwd, None), ("L", "second"), (fwd, None), ("L", " First "), (fwd, None), ("L", "Nowhere"), (fwd, None), ("L", ""), ("L", "Firs")]),
             (row, "c5", "set keeps the active name", [("S", A3), ("N", None), ("N", None), ("S", A3 + [("Attic", "20")]), (fwd, None), ("S", [("Ground", "0"), ("First", "3")]), (fwd, None)]),
             (row, "c5", "set keeps the active name, case", [("S", A3), ("L", "Roof"), ("S", [("roof", "10"), ("Ground", "0")]), ("Z", None), ("S", [("ROOF", "11"), ("Ground", "0")]), ("Z", None)]),
         ]
@@ -69,6 +69,11 @@ def story_rows(R):
     story(r, "c5", "load: elevation not finite", [("D", "story=A|nan\nstory=B|3\n")])
     story(r, "c5", "load: unknown active name", [("D", "active=Zed\nstory=A|1\nstory=B|2\n")])
     story(r, "c5", "load: last active wins, blank lines", [("D", "\nactive=A\n\nstory=A|1\nstory=B|2\nactive=B\n")])
+    story(r, "c5", "load: no final newline", [("D", "active=B\nstory=A|1\nstory=B|2")])
+    story(r, "c5", "load: unknown line holding a bar", [("D", "junk|3\nstory=A|1\n")])
+    story(r, "c5", "load clears the redo list", [("S", A3), ("U", None), ("D", "story=A|1\n"), ("R", None)])
+    story(r, "c5", "load: refused set resets the active story", [("S", A3), ("N", None), ("D", "story=A|1\nstory=a|2\n")])
+    story(r, "c5", "load: no active line resets the active story", [("S", A3), ("N", None), ("N", None), ("D", "story=A|1\nstory=B|2\n")])
     story(r, "c5", "load: empty text", [("S", A3), ("D", "")])
     story(r, "c5", "load: story line without bar", [("D", "story=A1\nstory=B|2\n")])
     story(r, "c5", "load: elevation trailing text", [("D", "story=A|1x\nstory=B|2\n")])
@@ -190,7 +195,7 @@ class AttrSim:
         elif cmd == "T":
             ok, tok, out = m.listing(a[0]); args = [a[0]]
         elif cmd == "N":
-            ok = True; out = str(len(m.d[a[0]])); args = [a[0]]
+            ok = True; out = str(len(m.d.get(a[0], []))); args = [a[0]]
         elif cmd == "V":
             out = m.save(); args = []
         elif cmd == "D":
@@ -255,7 +260,7 @@ def attr_kind_cases(row, kind, clauses=("c1", "c2", "c3", "c4", "c5", "c6")):
             s.add("C", "building_material", "Brick", [("density", "1900")], [])
             s.add("C", "building_material", "Wool", [("category", "insulation")], [])
         return s
-    skin_set = [("brick", "0.1"), ("Wool", "0.05")] if kind == "composite" else []
+    skin_set = [("brick", "1.25"), ("Wool", "0.75")] if kind == "composite" else []
     if "c1" in clauses:
         s = start("c1", "defaults and index order")
         s.add("C", kind, "First", [], skin_set).add("G", kind, 1).add("C", kind, "Second", [], skin_set).add("G", kind, 2).add("N", kind).add("T", kind)
@@ -302,7 +307,7 @@ def attr_kind_cases(row, kind, clauses=("c1", "c2", "c3", "c4", "c5", "c6")):
         s = start("c4", "index range")
         s.add("G", kind, 0).add("G", kind, 1)
         s.add("C", kind, "One", [], skin_set).add("G", kind, 0).add("G", kind, 1).add("G", kind, 2).add("G", kind, -1).add("G", kind, 100)
-        s.add("C", kind, "Two", [], skin_set).add("G", kind, 2).add("G", kind, 3).add("G", "nosuch", 1).add("G", "", 1).add("G", kind.upper(), 1)
+        s.add("C", kind, "Two", [], skin_set).add("G", kind, 2).add("G", kind, 3).add("N", "nosuch").add("G", "nosuch", 1).add("G", "", 1).add("G", kind.upper(), 1)
         s.done()
     if "c5" in clauses:
         s = start("c5", "save and load")
@@ -310,7 +315,8 @@ def attr_kind_cases(row, kind, clauses=("c1", "c2", "c3", "c4", "c5", "c6")):
             fl = [(k, probes((k, kd, df, par))[0][min(i, len(probes((k, kd, df, par))[0]) - 1)]) for k, kd, df, par in specs]
             s.add("C", kind, "rec %d" % i, fl, skin_set)
         saved = s.m.save()
-        s.add("V").add("D", saved).add("V").add("G", kind, 1).add("G", kind, 3).add("U").add("H")
+        s.add("V").add("U").add("D", saved).add("H").add("R").add("V").add("G", kind, 1).add("G", kind, 3).add("U").add("H")
+        s.add("D", saved.rstrip("\n")).add("N", kind).add("V")
         junk = saved + "nosuchkind|a||\nonlyone\n" + kind + "|dup|" + "|\n" + kind + "|DUP|" + "|\n" + kind + "|bad;name||\n"
         s.add("D", junk).add("N", kind).add("V")
         s.add("D", "").add("N", kind)
@@ -323,6 +329,10 @@ def attr_kind_cases(row, kind, clauses=("c1", "c2", "c3", "c4", "c5", "c6")):
             alt = [t for t in acc if M.canon(key, kd, par, t)[1] != df][0]
             s.add("F", kind, " rec ", key, alt).add("G", kind, 1).add("H").add("F", kind, "REC", key, alt).add("H").add("U").add("G", kind, 1).add("R").add("G", kind, 1)
         s.add("U").add("U").add("H").add("F", kind, "Rec", specs[0][0], probes(specs[0])[1][0]).add("H").add("R").add("H")
+        k0, kd0, df0, par0 = specs[0]
+        a0, _ = probes(specs[0])
+        alt = [t for t in a0 if M.canon(k0, kd0, par0, t)[1] != df0][0]
+        s.add("F", kind, "Rec", k0, alt).add("F", kind, "Rec", k0, df0).add("U").add("F", kind, "Rec", k0, df0).add("R").add("H")
         s.done()
 
 

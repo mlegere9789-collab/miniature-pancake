@@ -105,7 +105,14 @@ inline int RunAttrCase(const ScriptCase& c) {
       }
       case 'F': ok = st.SetField(s.a[0], s.a[1], s.a[2], s.a[3], msg); break;
       case 'G': ok = st.Describe(s.a[0], static_cast<size_t>(std::atoll(s.a[1].c_str())), out, msg); break;
-      case 'T': ok = st.List(s.a[0], out, msg); break;
+      case 'T':
+        ok = st.List(s.a[0], out, msg);
+        if (ok) {  // a second call into the same string must give the same text (the list replaces what was there)
+          std::string again = out;
+          st.List(s.a[0], again, msg);
+          CkText(c.row, label, "second list", again, s.out);
+        }
+        break;
       case 'N': out = std::to_string(st.Count(s.a[0])); break;
       case 'V': out = st.Save(); break;
       case 'D': {
