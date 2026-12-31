@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes the presubmit manifest and the QC mutants record of the censusonehundredone family (Blender rows) from censusonehundredone_rows.json and the mutation-gate JSONs.
+"""Writes the presubmit manifest and the QC mutants record of the censusonehundredone family (AutoCAD rows) from censusonehundredone_rows.json and the mutation-gate JSONs.
 
     python3 tools/xo/family_harness/make_manifest_censusonehundredone.py --gate normals=S/g/normals.json --gate rings=S/g/rings.json ...
         [--claims claims.json] [--justify TEXT ...] [--scope TEXT]
@@ -60,7 +60,7 @@ def row_gates(rid):
 
 
 manifest = {"batch_id": a.batch_id, "branch": a.branch,
-            "scope_note": "These credits cover 60 Blender census rows (viewport overlays, gizmos, snapping options and shading choices) whose feature the kernel has as a typed viewport settings table; each row is rewritten into a measurable clause set (declared kind and default, accepted and refused texts, save and reload, load counting, undo and redo, and for one row a closed-form blend effect) and pinned by tables from an independent Python model; none claims that a displayed picture or an edit equals the reference application result.",
+            "scope_note": "These credits cover 60 AutoCAD census rows (system variables and Options dialog settings) whose feature the kernel has as a typed drafting and system option settings table; each row is rewritten into a measurable clause set (declared kind and default, accepted and refused texts, save and reload, load counting, undo and redo) and pinned by tables from an independent Python model; none claims that a drawing or an edit equals the reference application result.",
             "claim_map": claims, "rows": []}
 lines = []
 for r in rows:
