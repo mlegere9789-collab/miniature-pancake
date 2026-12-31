@@ -10,6 +10,7 @@
 #include <vector>
 
 #include "dino8/kernel/cad2d_sysvars.h"
+#include "data/fam_censusthirtyseven_data.h"
 #include "fam_censusthirtyseven_types.h"
 #include "fam_harness.h"
 #include "test_registry.h"
