@@ -696,6 +696,8 @@ class POptions:
                 continue
             if w[0] not in ("toggle", "integer", "number", "colour", "choice", "set") or d.exec(ln) != "ok":
                 bad += 1
+        d.undo = []
+        d.redo = []
         return bad, (d if bad == 0 else None)
 
 
@@ -711,12 +713,15 @@ def run_case(row, tag, lines, mode=0):
     return m
 
 
-def run_load(row, setup, text, mode=0):
+def run_load(row, setup, text, mode=0, after=()):
     m = PDoc() if mode == 0 else POptions()
     for l in setup:
         m.exec(l)
     bad, nd = m.load(text)
-    LOADS.append({"row": row, "mode": mode, "setup": setup, "text": text, "bad": bad, "dump": (nd or m).dump() if True else ""})
+    if nd is not None:
+        m = nd
+    res = [m.exec(l) for l in after]
+    LOADS.append({"row": row, "mode": mode, "setup": setup, "text": text, "bad": bad, "after": list(after), "after_results": res, "dump": m.dump()})
 
 
 B3 = ["add a 0 0", "add b 10 0", "add c 10 20"]
@@ -738,7 +743,7 @@ def row_new():
     run_case(r, "reject", B3 + ["new now", "new  x y"])
     bad_names = ["", "Ab", "1a", "a-b", "a b", "_a", "abcdefghijklmnopq", "a.b", "a:b"]
     run_case(r, "reject", B3 + ["add %s 1 1" % n for n in bad_names if n and " " not in n] + ["add", "add x", "add x 1", "add x 1 2 3", "add a 5 5", "add c 1 1", "frobnicate", "", "   "])
-    run_case(r, "effect", ["add abcdefghijklmnop 1 1", "add a1_b2 2 2", "add z 3 3", "add zz9_ 4 4"])
+    run_case(r, "effect", ["add abcdefghijklmnop 1 1", "add a1_b2 2 2", "add z 3 3", "add zz9_ 4 4", "add n24 0." + "0" * 21 + "1 1", "add n25 0." + "0" * 22 + "1 1"])
     bad_nums = ["1.", ".5", "1e", "1e+", "abc", "1e10", "1000000001", "-1000000001", "nan", "inf", "-inf", "1,5", "1 2", "0x10", "--1", "+-1", "1.2.3", "1e5.5",
                 "123456789012345678901234", "0.00000000000000000000001", "1e1000", "1ee5", "e5", "+", "-", "+.5"]
     run_case(r, "reject", B3 + ["add q%d %s 0" % (i, t) if " " not in t else "add q%d 0 0" % i for i, t in enumerate(bad_nums) if " " not in t] + ["add y 0 %s" % bad_nums[0], "add y 0 %s" % bad_nums[4]])
@@ -755,6 +760,9 @@ def row_open():
     good = m.save()
     run_case(r, "effect", rich_setup() + ["select-all", "cut", "paste"])
     run_load(r, [], good)
+    run_load(r, [], "obj a node 1 1 - 0\nobj b node 2 2 - 0", 0, ["group g a b", "group h a", "ungroup g", "cluster k a b"])
+    run_load(r, [], "obj a node 1 1 - 0\nobj b node 2 2 - 0\nx", 0, ["wire a b"])
+    run_load(r, [], "x", 0, ["add a 1 1"])
     run_load(r, ["add old 5 5", "select old", "cut", "add z 9 9", "select z", "wire z z"], good)
     run_load(r, ["add old 5 5", "select old", "cut", "paste", "undo"], "doc w1 compact 4\nview 1.5 -2 3e-05\n")
     run_load(r, [], "\n  \n" + good.replace("\n", "\n\n") + "   \n")
@@ -811,6 +819,8 @@ def row_cut():
     run_case(r, "effect", B5 + ["select e a", "cut", "paste", "select b", "cut"])
     run_case(r, "effect", B5 + ["group g a b", "recompute", "recompute", "select a b", "cut", "paste"])
     run_case(r, "effect", B3 + ["select a", "cut", "add a 1 1", "paste", "select b", "cut", "paste"])
+    run_case(r, "effect", B3 + ["select a", "cut", "paste", "undo", "redo", "undo", "undo"])
+    run_case(r, "effect", B5 + ["select a", "cut", "select b c", "paste"])
     run_case(r, "reject", B3 + ["cut", "cut now", "paste", "paste x", "select a", "cut", "paste", "paste"])
     run_case(r, "undo", B5 + ["wire a b", "select a b", "cut", "undo", "redo", "undo", "paste", "undo", "redo", "paste", "undo", "undo"])
     run_case(r, "effect", ["script s 0 0", "script-input s i number", "vlist v 1 1", "vlist-item v one 1", "select s v", "cut", "paste"])
@@ -822,6 +832,7 @@ def row_delete():
     run_case(r, "effect", B5 + ["select a", "cut", "select e", "delete", "paste"])
     run_case(r, "effect", B3 + ["select a b c", "delete", "add a 2 2", "select-all", "delete"])
     run_case(r, "reject", B3 + ["delete", "delete x", "select a", "delete", "delete"])
+    run_case(r, "reject", B3 + ["undo now", "redo now", "undo 1", "select a", "delete", "undo", "redo 2"])
     run_case(r, "undo", B3 + ["wire a b", "select a", "delete", "undo", "redo", "undo", "undo", "redo", "redo", "undo"])
     run_case(r, "undo", ["add a 0 0", "add b 1 1", "select a b", "undo", "undo", "redo", "undo", "undo", "undo", "redo"])
     run_case(r, "undo", B3 + ["select a c", "undo", "undo", "undo", "redo", "redo", "redo"])
@@ -846,6 +857,11 @@ def row_zoomext():
     run_case(r, "effect", ["add a -30.5 20", "add b 12 -7", "add c 0.5 3", "zoom-extents"])
     run_case(r, "effect", ["add a 10 10", "add b 20 10", "add c 15 10", "select a", "zoom-extents", "zoom-extents"])
     run_case(r, "effect", ["add a 1e-3 2e-3", "add b 2e-3 5e-3", "zoom-extents"])
+    run_case(r, "effect", ["add a 0 0", "add b 0.5 0", "zoom-extents"])
+    run_case(r, "effect", ["add a 0 0", "add b 0 0.5", "zoom-extents"])
+    run_case(r, "effect", ["add a 0 0", "add b 1 0", "zoom-extents"])
+    run_case(r, "effect", ["add a 0 0", "add b 0 1", "zoom-extents"])
+    run_case(r, "effect", ["add a 0 0", "add b 0.5 0.25", "zoom-extents"])
     run_case(r, "effect", ["add a -1000000000 -1000000000", "add b 1000000000 1000000000", "zoom-extents"])
     run_case(r, "effect", ["add a 0 0", "add b 1 0", "select b", "zoom-extents", "delete", "zoom-extents"])
     run_case(r, "effect", ["add a 0 0", "add b 10 6", "add c 5 3", "cluster k a b", "zoom-extents"])
@@ -921,6 +937,7 @@ def row_ungroup():
     run_case(r, "effect", B5 + ["group g1 a b", "group g2 c d", "ungroup g1"])
     run_case(r, "effect", B5 + ["group g1 a b c", "ungroup g1", "group g1 e a", "group g_2 b"])
     run_case(r, "effect", B5 + ["group abcdefghijklmnop e", "group a1_ d", "ungroup abcdefghijklmnop", "ungroup a1_"])
+    run_case(r, "effect", B3 + ["group a a b", "ungroup a", "group b b"])
     run_case(r, "reject", B3 + ["group", "group g", "group g zz", "group Bad a", "group 1a a", "group abcdefghijklmnopq a", "group g a a", "group g a", "group g b", "group h a",
                                 "group h b b", "group h b zz", "group h zz b", "ungroup", "ungroup zz", "ungroup g x", "ungroup Bad", "ungroup g", "ungroup g"])
     run_case(r, "undo", B3 + ["group g a b", "ungroup g", "undo", "undo", "redo", "redo", "undo", "undo", "undo", "redo"])
@@ -938,6 +955,8 @@ def row_explode():
     run_case(r, "reject", B5 + ["script s 0 0", "group g c d", "cluster", "cluster k", "cluster Bad a", "cluster k zz", "cluster k a zz", "cluster k s a", "cluster k c a", "cluster k a a",
                                 "cluster a b e", "cluster abcdefghijklmnopq a b", "cluster k a b", "cluster k e", "cluster e1 a", "cluster b e", "add a 9 9", "add b 9 9",
                                 "explode", "explode zz", "explode e", "explode k x", "explode a", "explode s"])
+    run_case(r, "effect", B5 + ["select c e", "cluster k a b"])
+    run_case(r, "effect", B5 + ["cluster k a b", "select c e", "explode k"])
     run_case(r, "undo", B5 + ["cluster k a b", "explode k", "undo", "undo", "redo", "redo", "undo", "undo", "undo", "undo", "redo"])
     run_case(r, "effect", B5 + ["cluster k a b", "add x 1 2", "recompute", "explode k", "recompute"])
 
@@ -950,7 +969,7 @@ def row_vlist():
     run_case(r, "effect", ["vlist v 0 0", "vlist w 1 1", "vlist-item v one 1", "vlist-item w one 2", "vlist-edit w 0 one 3", "vlist-edit v 0 two 4"])
     run_case(r, "effect", ["vlist v 0 0"] + ["vlist-item v i%d %d" % (i, i) for i in range(12)] + ["vlist-item v i12 12", "vlist-edit v 11 last 99", "vlist-edit v 0 first 0"])
     run_case(r, "reject", ["vlist v 0 0", "vlist-item v one 1", "vlist-item v two 2", "vlist-edit v 0 one 1", "vlist-edit v 0 two 1", "vlist-edit v 1 one 1", "vlist-edit v 2 x 1",
-                           "vlist-edit v 99 x 1", "vlist-edit v -1 x 1", "vlist-edit v a x 1", "vlist-edit v 1.5 x 1", "vlist-edit v 0 Bad 1", "vlist-edit v 0 x one", "vlist-edit v 0 x",
+                           "vlist-edit v 99 x 1", "vlist-edit v 000001 two 1", "vlist-edit v 0000001 two 1", "vlist-edit v -1 x 1", "vlist-edit v a x 1", "vlist-edit v 1.5 x 1", "vlist-edit v 0 Bad 1", "vlist-edit v 0 x one", "vlist-edit v 0 x",
                            "vlist-edit v 0", "vlist-edit v", "vlist-edit", "vlist-edit v 0 x 1 2", "vlist-edit zz 0 x 1", "vlist-item", "vlist-item v", "vlist-item v x", "vlist-item v x 1 2",
                            "vlist-item zz x 1", "vlist-item v one 5", "vlist-item v Bad 1", "vlist-item v 1x 1", "vlist-item v x 1e10", "vlist-item v x abc", "vlist-edit v 0000001 x 1",
                            "vlist-edit v 1234567 x 1", "vlist-edit v 0 x 1e10"])
@@ -1033,6 +1052,10 @@ def row_options():
                            "choice N", "choice N x1", "choice", "pick M", "pick M c3"], 1)
     names = ["Opt%d" % i for i in range(13)]
     run_case(r, "reject", ["toggle %s on" % n for n in names] + ["integer Opt13 1 0 2", "set Opt12 off", "reset"], 1)
+    run_case(r, "reject", ["toggle Az on", "toggle AZ on", "toggle az on", "toggle Zz on", "toggle zZ on"], 1)
+    run_case(r, "effect", ["toggle A on", "reset", "undo", "toggle B on", "set A off", "reset", "reset", "undo", "undo"], 1)
+    run_case(r, "effect", ["toggle A on", "set A off", "toggle B on", "undo", "redo", "set B off", "undo"], 1)
+    run_case(r, "effect", ["toggle A on", "set A off", "undo", "toggle B on", "redo", "undo"], 1)
     run_case(r, "reject", ["toggle Density on", "toggle DENSITY on", "toggle density on", "toggle Dens1ty on", "number DeNsItY 0 0 1", "toggle 1A on", "toggle A_B on", "toggle A-B on", "toggle A.B on",
                            "toggle Abcdefghijklmnopqrstuvwx on", "toggle Abcdefghijklmnopqrstuvwxy on", "toggle Z on", "toggle Z2 on", "toggle A on", "toggle a on", "frobnicate", "", "set", "set A", "pick A B C", "reset now",
                            "undo now", "redo now", "preset", "preset meshing extra", "integer"], 1)
@@ -1095,6 +1118,10 @@ def option_loads():
     run_load(r, ["toggle Old on"], "\n\ntoggle A on\n\n  \nset A off\n", 1)
     run_load(r, ["toggle Old on"], "toggle A on\ntoggle A off\ninteger N 1 5 0\nnumber M x 0 1\nchoice C a1 a1\ncolour K zz\n", 1)
     run_load(r, ["toggle Old on"], "", 1)
+    run_load(r, ["toggle Old on"], "toggle A on\nx", 1, ["undo"])
+    run_load(r, ["toggle Old on"], "toggle A on\nset A off", 1, ["undo", "redo"])
+    run_load(r, ["toggle Old on"], "toggle A on\nset A off\nset A on\n", 1, ["undo"])
+    run_load(r, ["toggle Old on", "set Old off", "pick Old"], "toggle A on\nset A off\n", 1, ["redo", "reset", "undo"])
     run_load(r, ["toggle Old on", "set Old off"], "toggle Q on\npick Q\n", 1)
 
 
@@ -1264,7 +1291,8 @@ def emit_data():
         L.append("     %s}," % cstr(c["dump"]))
     L += ["};", "", "inline const std::vector<LoadCase> k_loads = {"]
     for l in LOADS:
-        L.append("    {%s, %d, {%s}, %s, %d, %s}," % (cstr(l["row"]), l["mode"], ", ".join(cstr(x) for x in l["setup"]), cstr(l["text"]), l["bad"], cstr(l["dump"])))
+        L.append("    {%s, %d, {%s}, %s, %d, {%s}, {%s}, %s}," % (cstr(l["row"]), l["mode"], ", ".join(cstr(x) for x in l["setup"]), cstr(l["text"]), l["bad"],
+                                                         ", ".join(cstr(x) for x in l["after"]), ", ".join(cstr(x) for x in l["after_results"]), cstr(l["dump"])))
     L += ["};", "", "}  // namespace %s" % NS, ""]
     return "\n".join(L)
 

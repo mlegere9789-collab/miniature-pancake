@@ -24,6 +24,8 @@ struct LoadCase {
   std::vector<const char*> setup;
   const char* text;
   int bad;
+  std::vector<const char*> after;
+  std::vector<const char*> after_results;
   const char* dump;
 };
 

@@ -66,6 +66,11 @@ inline void LoadOne(const char* row, const std::string& label, const LoadCase& l
   for (const char* s : lc.setup) m.Exec(s);
   const int bad = m.Load(lc.text);
   Ck(bad == lc.bad, row, label.c_str(), "bad line count " + std::to_string(bad) + " want " + std::to_string(lc.bad));
+  Ck(lc.after.size() == lc.after_results.size(), row, label.c_str(), "one expected result per follow-up line");
+  for (std::size_t i = 0; i < lc.after.size() && i < lc.after_results.size(); ++i) {
+    const std::string got = m.Exec(lc.after[i]);
+    Ck(got == lc.after_results[i], row, label.c_str(), "follow-up [" + std::string(lc.after[i]) + "] gave [" + got + "], want [" + lc.after_results[i] + "]");
+  }
   Ck(m.Dump() == lc.dump, row, label.c_str(), "state after Load [" + m.Dump() + "] want [" + lc.dump + "]");
 }
 

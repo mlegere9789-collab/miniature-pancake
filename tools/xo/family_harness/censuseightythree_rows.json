@@ -47,7 +47,7 @@
   "program": "grasshopper",
   "op": "the typed model of canvas_doc_censuseightythree.h",
   "statement": "Dino 8 provides Open Document (canvas command) as the canvas document command open of its document model: a saved document text is read back to the same document (objects of every kind with their parameters, items and members, wires, groups, named views, view, solution counter, name and format), replacing the previous content, selection, clipboard and undo history, and a text with any bad line (unknown line kind, wrong field count, invalid name, kind, number, format or counter, parameter or item or member line before any object, repeated object name, a member name equal to an object name) is refused as a whole with the count of its bad lines and leaves the document unchanged; the text grammar, messages and limits are this model's own choice, pinned by the tests, and no statement about any other program.",
-  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 1 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), 30 load texts with their bad-line counts, each also saved and reloaded",
+  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 1 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), 33 load texts with their bad-line counts, each also saved and reloaded",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "result words, messages, saved and dumped texts, counts equal exactly; numbers are compared as the %.10g text of the oracle's value"
@@ -152,7 +152,7 @@
   "program": "grasshopper",
   "op": "the typed model of canvas_doc_censuseightythree.h",
   "statement": "Dino 8 provides Cut (canvas command) as the canvas document command cut of its document model: cut moves the selected objects to the clipboard in document order, removes every wire that touches them and clears the selection, paste puts the clipboard objects back at the end of the document with their positions, no group and a zero run mark and selects them, and both are refused with a message when nothing is selected, the clipboard is empty or a pasted name is in use; the text grammar, messages and limits are this model's own choice, pinned by the tests, and no statement about any other program.",
-  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 7 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), each also saved and reloaded",
+  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 9 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), each also saved and reloaded",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "result words, messages, saved and dumped texts, counts equal exactly; numbers are compared as the %.10g text of the oracle's value"
@@ -191,7 +191,7 @@
   "program": "grasshopper",
   "op": "the typed model of canvas_doc_censuseightythree.h",
   "statement": "Dino 8 provides Delete (canvas command) as the canvas document command delete of its document model: delete removes the selected objects and every wire that touches them, clears the selection and leaves the clipboard alone, and is refused with a message when nothing is selected; the text grammar, messages and limits are this model's own choice, pinned by the tests, and no statement about any other program.",
-  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 7 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), each also saved and reloaded",
+  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 8 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), each also saved and reloaded",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "result words, messages, saved and dumped texts, counts equal exactly; numbers are compared as the %.10g text of the oracle's value"
@@ -265,7 +265,7 @@
   "program": "grasshopper",
   "op": "the typed model of canvas_doc_censuseightythree.h",
   "statement": "Dino 8 provides Zoom Extents (canvas command) as the canvas document command zoom-extents of its document model: zoom-extents centres the view on the middle of the bounding box of all objects with scale = the smaller of 800/(1.2 w) and 600/(1.2 h) over the box sides that are above zero (scale 1 when the box is a point), and is refused on an empty document; the text grammar, messages and limits are this model's own choice, pinned by the tests, and no statement about any other program.",
-  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 12 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), each also saved and reloaded",
+  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 17 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), each also saved and reloaded",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "result words, messages, saved and dumped texts, counts equal exactly; numbers are compared as the %.10g text of the oracle's value"
@@ -522,7 +522,7 @@
   "program": "grasshopper",
   "op": "the typed model of canvas_doc_censuseightythree.h",
   "statement": "Dino 8 provides Ungroup (canvas command) as the canvas document command ungroup of its document model: group gives every listed object the group name (each object is in at most one group, the names are checked before anything changes), ungroup clears the group name of its members and keeps the objects, and unknown or repeated or reused names are refused with a message; the text grammar, messages and limits are this model's own choice, pinned by the tests, and no statement about any other program.",
-  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 6 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), each also saved and reloaded",
+  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 7 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), each also saved and reloaded",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "result words, messages, saved and dumped texts, counts equal exactly; numbers are compared as the %.10g text of the oracle's value"
@@ -600,7 +600,7 @@
   "program": "grasshopper",
   "op": "the typed model of canvas_doc_censuseightythree.h",
   "statement": "Dino 8 provides Explode Cluster (canvas command) as the canvas document command explode of its document model: cluster replaces the listed plain nodes by one cluster object at the place of the first of them in the document, positioned at the mean of their coordinates and remembering them in the order listed, explode puts them back at their own positions in that order in place of the cluster and selects them, and non-nodes, grouped, repeated, unknown or name-clashing members and non-clusters are refused with a message; the text grammar, messages and limits are this model's own choice, pinned by the tests, and no statement about any other program.",
-  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 9 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), each also saved and reloaded",
+  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 11 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), each also saved and reloaded",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "result words, messages, saved and dumped texts, counts equal exactly; numbers are compared as the %.10g text of the oracle's value"
@@ -912,7 +912,7 @@
   "program": "rhino",
   "op": "the typed model of canvas_doc_censuseightythree.h",
   "statement": "Dino 8 provides the GetOption item (class that prompts for options) as a typed option object of its option model: an option set holds up to 12 options in declaration order with unique names (a capital letter then up to 23 letters and digits, compared without letter case), of the kinds switch, whole number, decimal number, colour and word of a list of 2 to 8 words, set and pick change one value with the rules of its kind, pick records the last option picked, reset puts every default back in one undo step, undo and redo walk the value changes, and a definition or value that breaks the rules is refused with a message and changes nothing; the text grammar, messages and limits are this model's own choice, pinned by the tests, and no statement about any other program.",
-  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 9 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), 10 load texts with their bad-line counts, each also saved and reloaded",
+  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 13 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), 14 load texts with their bad-line counts, each also saved and reloaded",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "result words, messages, saved and dumped texts, counts equal exactly; numbers are compared as the %.10g text of the oracle's value"

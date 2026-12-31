@@ -190,7 +190,8 @@ class Doc {
     if (c == "ungroup") return Ungroup(w);
     if (c == "cluster") return Cluster(w);
     if (c == "explode") return Explode(w);
-    if (c == "script-input" || c == "script-output" || c == "hops-input" || c == "hops-output") return AddParam(c, w);
+    if (c == "script-input" || c == "script-output") return AddParam(true, c == "script-input", w);
+    if (c == "hops-input" || c == "hops-output") return AddParam(false, c == "hops-input", w);
     if (c == "vlist-item") return VlistItem(w);
     if (c == "vlist-edit") return VlistEdit(w);
     if (c == "zoom-extents") return ZoomExtents(n);
@@ -259,10 +260,7 @@ class Doc {
       if (w.empty()) continue;
       if (!d.LoadLine(w, last)) ++bad;
     }
-    if (bad == 0) {
-      d.clip_.clear();
-      *this = d;
-    }
+    if (bad == 0) *this = d;
     return bad;
   }
 
@@ -483,10 +481,7 @@ class Doc {
     std::vector<Obj> keep;
     for (size_t i = 0; i < st_.objs.size(); ++i) {
       const Obj& o = st_.objs[i];
-      bool member = false;
-      for (size_t j = 2; j < w.size(); ++j)
-        if (w[j] == o.name) member = true;
-      if (member) {
+      if (std::find(w.begin() + 2, w.end(), o.name) != w.end()) {
         if (at == st_.objs.size()) at = keep.size();
         continue;
       }
@@ -533,9 +528,7 @@ class Doc {
     return "ok";
   }
 
-  std::string AddParam(const std::string& c, const std::vector<std::string>& w) {
-    const bool script = c[0] == 's';
-    const bool input = c.size() >= 5 && c.compare(c.size() - 5, 5, "input") == 0;
+  std::string AddParam(bool script, bool input, const std::vector<std::string>& w) {
     if (w.size() < 3 || w.size() > (script ? 4u : 5u)) return Err("wrong number of arguments");
     Obj* o = Find(w[1]);
     if (o == nullptr) return Err("no such object");
@@ -582,8 +575,11 @@ class Doc {
     double v = 0;
     if (!ValidName(w[3])) return Err("invalid label");
     if (!ParseNumber(w[4], v)) return Err("bad value");
-    for (size_t i = 0; i < o->items.size(); ++i)
-      if (i != idx && o->items[i].label == w[3]) return Err("label in use");
+    size_t at = 0;
+    for (const Item& it : o->items) {
+      if (at != idx && it.label == w[3]) return Err("label in use");
+      ++at;
+    }
     Journal();
     Item& it = Find(w[1])->items[idx];
     it.label = w[3];
@@ -851,8 +847,6 @@ class OptionSet {
     }
     if (bad == 0) {
       d.undo_.clear();
-      d.redo_.clear();
-      d.picked_.clear();
       *this = d;
     }
     return bad;
