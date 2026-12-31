@@ -1867,8 +1867,8 @@
     "parity/qc/w0_p2_census59_gate/store.json",
     "parity/qc/w0_p2_census59_gate/table.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 18,
+   "own_killed": 18,
    "split_rows": [
     "D8-ENSCAPE-SPLITB-2042"
    ]
@@ -1900,8 +1900,8 @@
     "parity/qc/w0_p2_census59_gate/store.json",
     "parity/qc/w0_p2_census59_gate/table.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-ENSCAPE-SPLITB-2043"
    ]
@@ -1925,8 +1925,8 @@
     "parity/qc/w0_p2_census59_gate/store.json",
     "parity/qc/w0_p2_census59_gate/table.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 3,
+   "own_killed": 3,
    "split_rows": [
     "D8-ENSCAPE-SPLITB-2044"
    ]
