@@ -880,20 +880,22 @@ D8_EXTRA_TEST(FamCensusSixtyNineMoveTool) {
   // clause: D8-FORMA-CENSUS-0014 c4
   fam_censussixtynine::Run("D8-FORMA-CENSUS-0014", "c4", "formacensus0014_c4");
   // clause: D8-FORMA-CENSUS-0014 c5
-  fam_censussixtynine::Run("D8-FORMA-CENSUS-0014", "c5", "fuzze00");
-  fam_censussixtynine::Run("D8-FORMA-CENSUS-0014", "c5", "fuzze01");
-  fam_censussixtynine::Run("D8-FORMA-CENSUS-0014", "c5", "fuzze02");
-  fam_censussixtynine::Run("D8-FORMA-CENSUS-0014", "c5", "fuzze03");
-  fam_censussixtynine::Run("D8-FORMA-CENSUS-0014", "c5", "fuzze04");
-  fam_censussixtynine::Run("D8-FORMA-CENSUS-0014", "c5", "fuzze05");
-  fam_censussixtynine::Run("D8-FORMA-CENSUS-0014", "c5", "fuzze06");
-  fam_censussixtynine::Run("D8-FORMA-CENSUS-0014", "c5", "fuzze07");
-  fam_censussixtynine::Run("D8-FORMA-CENSUS-0014", "c5", "fuzze08");
-  fam_censussixtynine::Run("D8-FORMA-CENSUS-0014", "c5", "fuzze09");
-  fam_censussixtynine::Run("D8-FORMA-CENSUS-0014", "c5", "fuzze10");
-  fam_censussixtynine::Run("D8-FORMA-CENSUS-0014", "c5", "fuzze11");
-  fam_censussixtynine::Run("D8-FORMA-CENSUS-0014", "c5", "fuzze12");
-  fam_censussixtynine::Run("D8-FORMA-CENSUS-0014", "c5", "fuzze13");
+  fam_censussixtynine::Run("D8-FORMA-CENSUS-0014", "c5", "formacensus0014_c5");
+  // clause: D8-FORMA-CENSUS-0014 c6
+  fam_censussixtynine::Run("D8-FORMA-CENSUS-0014", "c6", "fuzze00");
+  fam_censussixtynine::Run("D8-FORMA-CENSUS-0014", "c6", "fuzze01");
+  fam_censussixtynine::Run("D8-FORMA-CENSUS-0014", "c6", "fuzze02");
+  fam_censussixtynine::Run("D8-FORMA-CENSUS-0014", "c6", "fuzze03");
+  fam_censussixtynine::Run("D8-FORMA-CENSUS-0014", "c6", "fuzze04");
+  fam_censussixtynine::Run("D8-FORMA-CENSUS-0014", "c6", "fuzze05");
+  fam_censussixtynine::Run("D8-FORMA-CENSUS-0014", "c6", "fuzze06");
+  fam_censussixtynine::Run("D8-FORMA-CENSUS-0014", "c6", "fuzze07");
+  fam_censussixtynine::Run("D8-FORMA-CENSUS-0014", "c6", "fuzze08");
+  fam_censussixtynine::Run("D8-FORMA-CENSUS-0014", "c6", "fuzze09");
+  fam_censussixtynine::Run("D8-FORMA-CENSUS-0014", "c6", "fuzze10");
+  fam_censussixtynine::Run("D8-FORMA-CENSUS-0014", "c6", "fuzze11");
+  fam_censussixtynine::Run("D8-FORMA-CENSUS-0014", "c6", "fuzze12");
+  fam_censussixtynine::Run("D8-FORMA-CENSUS-0014", "c6", "fuzze13");
 }
 
 D8_EXTRA_TEST(FamCensusSixtyNineRotateTool) {

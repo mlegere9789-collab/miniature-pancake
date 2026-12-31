@@ -82,7 +82,7 @@ row("D8-REVIT-CENSUS-0580", R, "w", "CloudWorksharing",
       ["enable|network|//srv/p1", "local|ann", "addelem|1|-", "editable|ann|1", "edit|ann|1|42", "value|1", "lvalue|ann|1", "syncwith|ann|first|off", "value|1", "history", "central"])], "collab-cloud")
 
 row("D8-REVIT-CENSUS-0537", R, "w", "Worksets",
-    "Dino 8 keeps a list of worksets in the order they were made, starting with one default workset: a new name is trimmed and must be 1 to 64 bytes without control bytes or the separators | ; , : =, must differ from every workset ignoring upper and lower case, and one workset is active; a new element joins the active workset unless one is named.",
+    "Dino 8 keeps a list of worksets in the order they were made, starting with one default workset: a new name is trimmed and must be 1 to 64 bytes without control bytes or the separators | ; , : =, must differ from every workset ignoring upper and lower case, and one workset is active; a new element joins the active workset unless one is named; element numbers are whole numbers of 1 to 9 digits in this model.",
     "the dialog that lists them, the open and editable columns, per-workset visibility and the user-created and system workset kinds",
     [("the default workset exists, new worksets are listed in creation order with trimmed names and the first becomes active until another is chosen",
       ["enable|network|//s/a", "worksets", "workset|  Structure ", "workset|Facade", "worksets", "active|Facade", "active|structure", "active|nothing"]),
@@ -353,7 +353,7 @@ row("D8-REVIT-CENSUS-0587", R, "p", "CreateIssue",
       ["reopen|i1", "reopen|x1", "reopen|i0", "reopen|", "ilog|i1"])], "collab-cloud")
 
 row("D8-FORMA-CENSUS-0031", F, "p", "IssuePushpins",
-    "Dino 8 places an issue pushpin at a point on a published sheet (sheet number and x, y) or at a point in a model (x, y, z) and gives back that place as text when the issue is reopened, with the numbers written with at most six decimals; an unpublished sheet or a bad number is refused.",
+    "Dino 8 places an issue pushpin at a point on a published sheet (sheet number and x, y) or at a point in a model (x, y, z) and gives back that place as text when the issue is reopened, with the numbers written with at most six decimals; an unpublished sheet or a bad number (including one longer than 20 bytes) is refused.",
     "opening the view on a click, the camera of the stored view and the pin drawing",
     [("a sheet pin and a model pin give back their place with trimmed decimals",
       ["publish|S1|Site plan", "issue|Pin A|pinsheet|S1|10.250000|-3", "issue|Pin B|pinmodel|0.1234567|2|3.5", "issue|Pin C|pinmodel|-0|0|0", "reopen|i1", "reopen|i2", "reopen|i3"]),
@@ -400,12 +400,14 @@ row("D8-FORMA-CENSUS-0012", F, "e", "PropertiesPanel",
       E0 + ["toggle|1", "toggle|2", "set|floors|200", "set|floors|1", "get|1|floors", "depth", "undo", "get|2|floors", "undo", "get|2|floors"])], "direct-modeling")
 
 row("D8-FORMA-CENSUS-0014", F, "e", "MoveTool",
-    "Dino 8 moves the selected elements by a typed distance, adding it to every footprint vertex, and with snapping rounds each distance to the nearest multiple of a positive grid (halves rounding up) first; it refuses an empty selection, a bad number and a grid that is not above zero.",
+    "Dino 8 moves the selected elements by a typed distance, adding it to every footprint vertex, and with snapping rounds each distance to the nearest multiple of a positive grid (halves rounding up, so -0.5 gives 0 and -1.5 gives -1) first; it refuses an empty selection, a bad number and a grid that is not above zero.",
     "dragging a handle, snapping to other geometry and the drawing of the move",
     [("a typed move adds the distance to every vertex of the selected elements only",
       E0 + ["select|2", "move|1.5|-2", "get|1|poly", "get|2|poly", "get|2|area"]),
      ("snapping rounds each distance to the grid, halves up, also for negative values",
       E0 + ["select|1", "movesnap|2.4|-2.6|1", "get|1|poly", "movesnap|0.5|-0.5|1", "get|1|poly", "movesnap|7|7|5", "get|1|poly", "movesnap|2.5|2.4999|0.5", "get|1|poly"]),
+     ("a negative half of the grid in x rounds up too, alone and mixed with a half in y",
+      E0 + ["select|1", "movesnap|-0.5|0|1", "get|1|poly", "movesnap|-1.5|0|1", "get|1|poly", "movesnap|-0.5|-1.5|1", "get|1|poly", "movesnap|-1.5|0.5|1", "get|1|poly", "movesnap|-2.5|-0.5|5", "get|1|poly", "movesnap|-0.25|-0.75|0.5", "get|1|poly", "movesnap|-1|-1|2", "get|1|poly"]),
      ("an empty selection, bad numbers, a zero or negative grid are refused",
       E0 + ["move|1|1", "select|1", "move|a|1", "move|1|", "movesnap|1|1|0", "movesnap|1|1|-1", "movesnap|1|1|x", "movesnap|x|1|1", "get|1|poly", "depth"]),
      ("a decimal number is at most 20 bytes, digits with an optional minus and one point with digits after it; other forms are refused",
@@ -551,7 +553,7 @@ row("D8-FORMA-CENSUS-0004", F, "p", "DeleteSite",
       P0 + ["addsite|p1|A|x|1", "addsite|p1|B|x|2", "addsite|p1|C|x|3", "deletesite|s3|yes|10", "deletesite|s1|yes|10", "deletesite|s2|yes|5", "bin|11", "bin|x", "recover|s1|abc", "bin|3000000"])], "interop-migration")
 
 row("D8-FORMA-CENSUS-0053", F, "p", "HomePage",
-    "Dino 8 keeps the home page lists: the five most recently opened projects, newest first without repeats, where creating or opening a project or a site of it counts as opening, and a quick site creation that adds a site to the most recent project; it refuses a quick site when no project has been opened.",
+    "Dino 8 keeps the home page lists: the five most recently opened projects, newest first without repeats, where creating or opening a project or a site of it counts as opening, and a quick site creation that adds a site to the most recent project; it refuses a quick site when no project has been opened; times are whole numbers of at most twelve digits in this model and a longer one is refused.",
     "thumbnails, the layout of the page and the lists from a cloud service",
     [("opening moves a project to the front without repeats and the list stops at five",
       ["addhub|H"] + ["createproject|H|P%d|-" % i for i in range(1, 7)] + ["recent", "openproject|p3", "recent", "openproject|p3", "recent", "openproject|p1", "recent", "openproject|p9", "openproject|x", "recent"]),

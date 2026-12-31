@@ -152,7 +152,7 @@
   "split_id": "D8-REVIT-SPLITB-0854",
   "test": "extra::FamCensusSixtyNineWorksets",
   "program": "revit",
-  "statement": "Dino 8 keeps a list of worksets in the order they were made, starting with one default workset: a new name is trimmed and must be 1 to 64 bytes without control bytes or the separators | ; , : =, must differ from every workset ignoring upper and lower case, and one workset is active; a new element joins the active workset unless one is named.",
+  "statement": "Dino 8 keeps a list of worksets in the order they were made, starting with one default workset: a new name is trimmed and must be 1 to 64 bytes without control bytes or the separators | ; , : =, must differ from every workset ignoring upper and lower case, and one workset is active; a new element joins the active workset unless one is named; element numbers are whole numbers of 1 to 9 digits in this model.",
   "rest": "the dialog that lists them, the open and editable columns, per-workset visibility and the user-created and system workset kinds",
   "factory": "collab-cloud",
   "model": "w",
@@ -1101,7 +1101,7 @@
   "split_id": "D8-FORMA-SPLITB-0881",
   "test": "extra::FamCensusSixtyNineIssuePushpins",
   "program": "forma",
-  "statement": "Dino 8 places an issue pushpin at a point on a published sheet (sheet number and x, y) or at a point in a model (x, y, z) and gives back that place as text when the issue is reopened, with the numbers written with at most six decimals; an unpublished sheet or a bad number is refused.",
+  "statement": "Dino 8 places an issue pushpin at a point on a published sheet (sheet number and x, y) or at a point in a model (x, y, z) and gives back that place as text when the issue is reopened, with the numbers written with at most six decimals; an unpublished sheet or a bad number (including one longer than 20 bytes) is refused.",
   "rest": "opening the view on a click, the camera of the stored view and the pin drawing",
   "factory": "collab-cloud",
   "model": "p",
@@ -1268,12 +1268,12 @@
   "split_id": "D8-FORMA-SPLITB-0886",
   "test": "extra::FamCensusSixtyNineMoveTool",
   "program": "forma",
-  "statement": "Dino 8 moves the selected elements by a typed distance, adding it to every footprint vertex, and with snapping rounds each distance to the nearest multiple of a positive grid (halves rounding up) first; it refuses an empty selection, a bad number and a grid that is not above zero.",
+  "statement": "Dino 8 moves the selected elements by a typed distance, adding it to every footprint vertex, and with snapping rounds each distance to the nearest multiple of a positive grid (halves rounding up, so -0.5 gives 0 and -1.5 gives -1) first; it refuses an empty selection, a bad number and a grid that is not above zero.",
   "rest": "dragging a handle, snapping to other geometry and the drawing of the move",
   "factory": "direct-modeling",
   "model": "e",
   "op": "the kernel's own edit-session model (collab_session_model.h)",
-  "corpus": "fam_censussixtynine_tests.cpp: 18 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 4 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
+  "corpus": "fam_censussixtynine_tests.cpp: 19 scripts of commands on the kernel model (data/fam_censussixtynine_data.h), 5 of them specific to this row and 14 random ones shared by the family; every command's result or refusal text is compared with the oracle's",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every result and refusal text equal to the oracle's; numbers are written with six decimals from closed forms the oracle computes with its own math library"
@@ -1289,18 +1289,22 @@
    },
    {
     "id": "c3",
-    "text": "an empty selection, bad numbers, a zero or negative grid are refused"
+    "text": "a negative half of the grid in x rounds up too, alone and mixed with a half in y"
    },
    {
     "id": "c4",
-    "text": "a decimal number is at most 20 bytes, digits with an optional minus and one point with digits after it; other forms are refused"
+    "text": "an empty selection, bad numbers, a zero or negative grid are refused"
    },
    {
     "id": "c5",
+    "text": "a decimal number is at most 20 bytes, digits with an optional minus and one point with digits after it; other forms are refused"
+   },
+   {
+    "id": "c6",
     "text": "the whole edit-session model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineMoveTool in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel's own edit-session model, remainder in open row D8-FORMA-SPLITB-0886"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineMoveTool in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the kernel's own edit-session model, remainder in open row D8-FORMA-SPLITB-0886"
  },
  {
   "id": "D8-FORMA-CENSUS-0015",
@@ -1778,7 +1782,7 @@
   "split_id": "D8-FORMA-SPLITB-0900",
   "test": "extra::FamCensusSixtyNineHomePage",
   "program": "forma",
-  "statement": "Dino 8 keeps the home page lists: the five most recently opened projects, newest first without repeats, where creating or opening a project or a site of it counts as opening, and a quick site creation that adds a site to the most recent project; it refuses a quick site when no project has been opened.",
+  "statement": "Dino 8 keeps the home page lists: the five most recently opened projects, newest first without repeats, where creating or opening a project or a site of it counts as opening, and a quick site creation that adds a site to the most recent project; it refuses a quick site when no project has been opened; times are whole numbers of at most twelve digits in this model and a longer one is refused.",
   "rest": "thumbnails, the layout of the page and the lists from a cloud service",
   "factory": "interop-migration",
   "model": "p",

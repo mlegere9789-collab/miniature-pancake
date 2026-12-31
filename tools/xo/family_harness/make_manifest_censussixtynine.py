@@ -56,7 +56,8 @@ for rel in gates:
 def row_gates(rid):
     """the gate files of the claim groups that name this row (all gate files when no claim map names it)"""
     mine = [g["gate"] for g in claims.get("groups", []) if rid in g.get("rows", [])]
-    return mine or gates
+    helpers = [g for g in gates if g.endswith("/ws.json")]  # the shared helpers (Cat, CleanName, ParseWhole, ParseReal, Num, ...) are gated only there
+    return (mine or gates) + [h for h in helpers if h not in (mine or gates)]
 
 
 manifest = {"batch_id": a.batch_id, "branch": a.branch,
