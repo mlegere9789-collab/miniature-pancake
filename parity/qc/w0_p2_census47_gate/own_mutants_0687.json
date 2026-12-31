@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 61,
+"original": "ms::MkColour(\"selection.marquee_colour\", \"#3366FF\"),",
+"mutated": "ms::MkColour(\"selection.marquee_colour\", \"#0366FF\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 61,
+"original": "ms::MkColour(\"selection.marquee_colour\", \"#3366FF\"),",
+"mutated": "ms::MkColour(\"selection.marquee_colourx\", \"#3366FF\"),",
+"status": "killed",
+"round": "key renamed"
+}
+]

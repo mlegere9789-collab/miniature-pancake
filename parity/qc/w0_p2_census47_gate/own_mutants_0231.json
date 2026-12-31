@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 39,
+"original": "ms::MkChoice(\"ui.language\", {\"en\", \"de\", \"fr\", \"es\", \"it\", \"ja\"}, \"en\"),",
+"mutated": "ms::MkChoice(\"ui.language\", {\"en\", \"de\", \"fr\", \"es\", \"it\", \"ja\"}, \"de\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 39,
+"original": "ms::MkChoice(\"ui.language\", {\"en\", \"de\", \"fr\", \"es\", \"it\", \"ja\"}, \"en\"),",
+"mutated": "ms::MkChoice(\"ui.languagex\", {\"en\", \"de\", \"fr\", \"es\", \"it\", \"ja\"}, \"en\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 39,
+"original": "ms::MkChoice(\"ui.language\", {\"en\", \"de\", \"fr\", \"es\", \"it\", \"ja\"}, \"en\"),",
+"mutated": "ms::MkChoice(\"ui.language\", {\"enz\", \"de\", \"fr\", \"es\", \"it\", \"ja\"}, \"en\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/archicad_options_table.h",
+"line": 39,
+"original": "ms::MkChoice(\"ui.language\", {\"en\", \"de\", \"fr\", \"es\", \"it\", \"ja\"}, \"en\"),",
+"mutated": "ms::MkChoice(\"ui.language\", {\"en\", \"de\", \"fr\", \"es\", \"it\"}, \"en\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]
