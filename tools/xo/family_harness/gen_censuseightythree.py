@@ -471,7 +471,7 @@ class PDoc:
                     last["inner"].append({"name": w[1], "x": num_ok(w[2]), "y": num_ok(w[3])})
                     ok = True
             elif k == "wire" and len(w) == 3:
-                if NAME_RE.match(w[1]) and NAME_RE.match(w[2]):
+                if d.get(w[1]) is not None and d.get(w[2]) is not None and w[1] != w[2] and (w[1], w[2]) not in d.wires:
                     d.wires.append((w[1], w[2]))
                     ok = True
             if not ok:
@@ -739,6 +739,8 @@ def row_new():
     r = "D8-GH-CENSUS-0052"
     run_case(r, "effect", B3 + ["select a b", "wire a b", "recompute", "saveas mine compact", "view-save v1", "zoom-extents", "cut"] + ["new"])
     run_case(r, "effect", rich_setup() + ["new", "undo", "redo", "add a 1 1", "undo", "redo"])
+    run_case(r, "effect", B3 + ["select a c", "new"])
+    run_case(r, "effect", B3 + ["select a c", "saveas keep compact", "new", "select-all", "paste"])
     run_case(r, "effect", ["new", "add n1 1.5e3 -2", "add n2 +3 0", "add n3 -0 0.25", "add n4 1E2 1e-3", "add n5 0.000001 1000000000", "add n_6 999999999.5 -1000000000"])
     run_case(r, "reject", B3 + ["new now", "new  x y"])
     bad_names = ["", "Ab", "1a", "a-b", "a b", "_a", "abcdefghijklmnopq", "a.b", "a:b"]
@@ -763,6 +765,16 @@ def row_open():
     run_load(r, [], "obj a node 1 1 - 0\nobj b node 2 2 - 0", 0, ["group g a b", "group h a", "ungroup g", "cluster k a b"])
     run_load(r, [], "obj a node 1 1 - 0\nobj b node 2 2 - 0\nx", 0, ["wire a b"])
     run_load(r, [], "x", 0, ["add a 1 1"])
+    run_load(r, ["add o 1 1", "add p 2 2"], "obj a node 1 1 - 0\n", 0, ["undo", "redo"])
+    run_load(r, ["add o 1 1", "add p 2 2", "undo"], "obj a node 1 1 - 0\n", 0, ["redo", "undo"])
+    run_load(r, ["add o 1 1", "add p 2 2", "undo"], "obj a node 1 1 - 0\nobj b node 2 2 - 0\nx\n", 0, ["redo", "undo"])
+    run_load(r, [], "obj a node 1 1 - 0\nobj b node 2 2 - 0\nwire a b\nwire b a\n")
+    run_load(r, [], "obj a node 1 1 - 0\nobj b node 2 2 - 0\nwire a a\n")
+    run_load(r, [], "obj a node 1 1 - 0\nobj b node 2 2 - 0\nwire a b\nwire a b\n")
+    run_load(r, [], "obj a node 1 1 - 0\nobj b node 2 2 - 0\nwire a zz\n")
+    run_load(r, [], "obj a node 1 1 - 0\nobj b node 2 2 - 0\nwire zz b\n")
+    run_load(r, [], "wire a b\n")
+    run_load(r, [], "wire a b\nobj a node 1 1 - 0\nobj b node 2 2 - 0\n")
     run_load(r, ["add old 5 5", "select old", "cut", "add z 9 9", "select z", "wire z z"], good)
     run_load(r, ["add old 5 5", "select old", "cut", "paste", "undo"], "doc w1 compact 4\nview 1.5 -2 3e-05\n")
     run_load(r, [], "\n  \n" + good.replace("\n", "\n\n") + "   \n")
@@ -947,6 +959,9 @@ def row_ungroup():
 def row_explode():
     r = "D8-GH-CENSUS-0113"
     run_case(r, "effect", B5 + ["cluster k a b", "explode k"])
+    run_case(r, "effect", ["add a 0 0", "add b 3 4", "add c 7 -9", "cluster k a b c"])
+    run_case(r, "effect", ["add a 0 1", "add b 3 4", "add c 7 -9", "add d 2 10", "cluster k a b c d"])
+    run_case(r, "effect", ["add a 0 0", "add b 3 4", "add c 7 -9", "cluster k c a", "select k", "undo"])
     run_case(r, "effect", B5 + ["cluster k c a e", "explode k"])
     run_case(r, "effect", B5 + ["cluster k b d", "select k", "explode k", "cluster q d b", "explode q"])
     run_case(r, "effect", ["add a 0 0", "add b 3 4", "add c 7 -9", "add d 1.5 2.5", "cluster k a b c", "cluster m d", "explode m", "explode k"])
@@ -1096,11 +1111,11 @@ def preset_cases(pname, rid):
         elif k == "colour":
             acc += ["set %s #00ff7f" % n, "set %s 123abc" % n]
             rej += ["set %s #12345" % n, "set %s #12345g" % n]
-    run_case(rid, "effect", ["preset " + pname] + acc)
-    run_case(rid, "reject", ["preset " + pname] + rej)
-    run_case(rid, "undo", ["preset " + pname] + acc[:4] + ["undo", "undo", "redo", "reset", "undo", "undo", "undo", "undo", "undo", "redo", "redo"] + acc[4:6] + ["reset", "reset", "undo", "redo"])
-    run_case(rid, "effect", ["preset " + pname, "reset"] + acc[:3] + ["reset", "reset", "undo"])
-    run_case(rid, "effect", ["preset " + pname] + acc + ["pick %s" % lines[-1].split()[1]])
+    run_case(rid, "effect", ["preset " + pname] + acc, 1)
+    run_case(rid, "reject", ["preset " + pname] + rej, 1)
+    run_case(rid, "undo", ["preset " + pname] + acc[:4] + ["undo", "undo", "redo", "reset", "undo", "undo", "undo", "undo", "undo", "redo", "redo"] + acc[4:6] + ["reset", "reset", "undo", "redo"], 1)
+    run_case(rid, "effect", ["preset " + pname, "reset"] + acc[:3] + ["reset", "reset", "undo"], 1)
+    run_case(rid, "effect", ["preset " + pname] + acc + ["pick %s" % lines[-1].split()[1]], 1)
 
 
 def option_loads():
@@ -1125,14 +1140,25 @@ def option_loads():
     run_load(r, ["toggle Old on", "set Old off"], "toggle Q on\npick Q\n", 1)
 
 
+# Rows withdrawn after review: D8-GH-CENSUS-0056 is held by branch w0-p2-census82 (a different statement), and D8-RHINO-CENSUS-0295, 0297, 0298, 0299, 0300, 0320, 0321, 0322 by
+# branch w0-p2-census88; their cases are not part of this family any more (the functions row_saveas, row_options and option_loads stay in the file as history and are not called).
+WITHDRAWN = ["D8-GH-CENSUS-0056", "D8-RHINO-CENSUS-0295", "D8-RHINO-CENSUS-0297", "D8-RHINO-CENSUS-0298", "D8-RHINO-CENSUS-0299", "D8-RHINO-CENSUS-0300",
+             "D8-RHINO-CENSUS-0320", "D8-RHINO-CENSUS-0321", "D8-RHINO-CENSUS-0322"]
+SPLIT_BASE = ["D8-GH-CENSUS-0052", "D8-GH-CENSUS-0053", "D8-GH-CENSUS-0055", "D8-GH-CENSUS-0056", "D8-GH-CENSUS-0063", "D8-GH-CENSUS-0064", "D8-GH-CENSUS-0065", "D8-GH-CENSUS-0066",
+              "D8-GH-CENSUS-0067", "D8-GH-CENSUS-0068", "D8-GH-CENSUS-0069", "D8-GH-CENSUS-0079", "D8-GH-CENSUS-0085", "D8-GH-CENSUS-0086", "D8-GH-CENSUS-0087", "D8-GH-CENSUS-0112",
+              "D8-GH-CENSUS-0113", "D8-GH-CENSUS-0125", "D8-GH-CENSUS-0126", "D8-GH-CENSUS-0127", "D8-GH-CENSUS-0128", "D8-RHINO-CENSUS-0163", "D8-RHINO-CENSUS-0196", "D8-RHINO-CENSUS-0208",
+              "D8-RHINO-CENSUS-0295", "D8-RHINO-CENSUS-0297", "D8-RHINO-CENSUS-0298", "D8-RHINO-CENSUS-0299", "D8-RHINO-CENSUS-0300", "D8-RHINO-CENSUS-0320", "D8-RHINO-CENSUS-0321",
+              "D8-RHINO-CENSUS-0322"]
+
+
 def build():
-    row_new(); row_open(); row_save(); row_saveas(); row_cut(); row_delete(); row_selectall(); row_zoomext(); row_zoomsel(); row_zoomreg(); row_views(); row_recompute()
+    row_new(); row_open(); row_save(); row_cut(); row_delete(); row_selectall(); row_zoomext(); row_zoomsel(); row_zoomreg(); row_views(); row_recompute()
     row_wireadd(); row_wirerem(); row_ungroup(); row_explode(); row_vlist()
     for script in (True, False):
         for side in ("in", "out"):
             param_rows(script, side)
-    row_options()
-    option_loads()
+    for pname, rid in (("meshing", "D8-RHINO-CENSUS-0196"), ("subd", "D8-RHINO-CENSUS-0208"), ("application", "D8-RHINO-CENSUS-0163")):
+        preset_cases(pname, rid)
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------- rows
@@ -1174,7 +1200,7 @@ OPT_ROWS = {
 }
 EFFECT_TEXT = {
     "D8-GH-CENSUS-0052": "new empties the document: no objects, wires, groups, saved views, selection or clipboard, name untitled, format text, solution counter 0 and no undo history, and objects are created with a unique name of a lower-case letter and up to 15 lower-case letters, digits or underscores and two decimal coordinates (sign, digits, point with digits, exponent; at most 24 characters; absolute value at most 1e9)",
-    "D8-GH-CENSUS-0053": "a saved document text is read back to the same document (objects of every kind with their parameters, items and members, wires, groups, named views, view, solution counter, name and format), replacing the previous content, selection, clipboard and undo history, and a text with any bad line (unknown line kind, wrong field count, invalid name, kind, number, format or counter, parameter or item or member line before any object, repeated object name, a member name equal to an object name) is refused as a whole with the count of its bad lines and leaves the document unchanged",
+    "D8-GH-CENSUS-0053": "a saved document text is read back to the same document (objects of every kind with their parameters, items and members, wires, groups, named views, view, solution counter, name and format), replacing the previous content, selection, clipboard and undo history, and a text with any bad line (unknown line kind, wrong field count, invalid name, kind, number, format or counter, parameter or item or member line before any object, repeated object name, an object line whose name is already a member name, a wire line whose ends are not two different objects already read or that repeats a wire) is refused as a whole with the count of its bad lines and leaves the document unchanged",
     "D8-GH-CENSUS-0055": "the document is written as lines in a fixed order (doc, view, named views in name order, each object with its parameter, item and member lines, then the wires) with numbers in the %.10g form, and the written text reads back to the same text",
     "D8-GH-CENSUS-0056": "saveas takes a valid name and one of the formats text or compact, sets both, refuses any other name or format with a message and changes nothing, and is not part of the undo history",
     "D8-GH-CENSUS-0063": "cut moves the selected objects to the clipboard in document order, removes every wire that touches them and clears the selection, paste puts the clipboard objects back at the end of the document with their positions, no group and a zero run mark and selects them, and both are refused with a message when nothing is selected, the clipboard is empty or a pasted name is in use",
@@ -1235,8 +1261,8 @@ REMAINDER = ("the reference application's own definition of this feature, equali
 
 def build_rows():
     rows = []
-    split = 3710
     for rid in sorted(set(c["row"] for c in CASES) | set(l["row"] for l in LOADS)):
+        assert rid not in WITHDRAWN
         gh = rid.startswith("D8-GH")
         if gh:
             name, what, cmd, cmds, tname = DOC_COMMANDS[rid]
@@ -1256,9 +1282,8 @@ def build_rows():
         stmt = lead + eff + "; the text grammar, messages and limits are this model's own choice, pinned by the tests, and no statement about any other program."
         clauses = doc_clauses(rid, "undo" in tags, "reject" in tags or bool(loads))
         rows.append({"id": rid, "program": "grasshopper" if gh else "rhino", "name": name, "what": what, "tname": tname, "cmds": cmds, "mode": 0 if gh else 1,
-                     "statement": stmt, "clauses": clauses, "split_id": "D8-%s-SPLITB-%d" % ("GH" if gh else "RHINO", split), "has_load": bool(loads),
+                     "statement": stmt, "clauses": clauses, "split_id": "D8-%s-SPLITB-%d" % ("GH" if gh else "RHINO", 3710 + SPLIT_BASE.index(rid)), "has_load": bool(loads),
                      "has_undo": "undo" in tags, "has_reject": "reject" in tags, "ncases": len(cases), "nloads": len(loads)})
-        split += 1
     return rows
 
 
