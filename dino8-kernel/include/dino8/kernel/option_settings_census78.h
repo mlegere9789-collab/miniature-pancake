@@ -345,7 +345,7 @@ inline Vec3 DirectionPoint(bool on, const Vec3& last, const Vec3& direction, con
 inline Vec2 OrthoPoint(bool on, double last_x, double last_y, double x, double y) {
   if (!on) return {x, y};
   const double dx = x - last_x, dy = y - last_y;
-  const double ax = dx < 0 ? -dx : dx, ay = dy < 0 ? -dy : dy;
+  const double ax = std::fabs(dx), ay = std::fabs(dy);
   if (ax >= ay) return {x, last_y};
   return {last_x, y};
 }
