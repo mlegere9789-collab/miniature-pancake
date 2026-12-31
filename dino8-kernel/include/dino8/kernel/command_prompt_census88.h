@@ -18,12 +18,12 @@
 
 namespace dino8::kernel::commandprompt_censuseightyeight {
 
-enum class Result { Success = 0, Cancel = 1, Failure = 2, Nothing = 3 };
+enum class Result { Cancel = 0, Success = 1, Failure = 2, Nothing = 3 };
 
 inline const char* ResultName(Result r) {
   switch (r) {
-    case Result::Success: return "success";
     case Result::Cancel: return "cancel";
+    case Result::Success: return "success";
     case Result::Failure: return "failure";
     default: return "nothing";
   }
@@ -43,8 +43,8 @@ inline bool ParseResult(const std::string& t, Result* out) {
 
 inline std::string Trim(const std::string& s) {
   std::size_t a = s.find_first_not_of(" \t");
-  if (a == std::string::npos) return "";
-  return s.substr(a, s.find_last_not_of(" \t") - a + 1);
+  std::size_t b = s.find_last_not_of(" \t");
+  return a == std::string::npos ? std::string() : s.substr(a, b - a + 1);
 }
 
 inline std::string Lower(std::string s) {
@@ -118,7 +118,6 @@ struct Outcome {
 
 inline Outcome Fail(const char* who, const std::string& why) {
   Outcome o;
-  o.result = Result::Failure;
   o.message = std::string(who) + ": " + why;
   return o;
 }
@@ -290,18 +289,15 @@ struct OptSpec {
   std::vector<std::string> words;
 };
 
-// Value of one hexadecimal digit, or -1.
-inline int HexValue(char h) {
-  std::size_t k = std::string("0123456789abcdef").find(Lower(std::string(1, h)));
-  return k == std::string::npos ? -1 : static_cast<int>(k);
-}
+// Value of one hexadecimal digit, or npos.
+inline std::size_t HexValue(char h) { return std::string("0123456789abcdef").find(Lower(std::string(1, h))); }
 
 // Two hexadecimal digits of t starting at pos.
 inline bool HexPair(const std::string& t, std::size_t pos, int* out) {
-  int hi = HexValue(t[pos]);
-  int lo = HexValue(t[pos + 1]);
-  if (hi < 0 || lo < 0) return false;
-  *out = hi * 16 + lo;
+  std::size_t hi = HexValue(t[pos]);
+  std::size_t lo = HexValue(t[pos + 1]);
+  if (hi == std::string::npos || lo == std::string::npos) return false;
+  *out = static_cast<int>(hi * 16 + lo);
   return true;
 }
 
@@ -387,10 +383,8 @@ class Prompt {
 
   std::size_t Count() const { return specs_.size(); }
   int IndexOf(const std::string& name) const {
-    for (std::size_t i = 0; i < specs_.size(); ++i) {
-      if (specs_[i].name == name) return static_cast<int>(i);
-    }
-    return -1;
+    auto it = std::find_if(specs_.begin(), specs_.end(), [&name](const OptSpec& sp) { return sp.name == name; });
+    return it == specs_.end() ? -1 : static_cast<int>(it - specs_.begin());
   }
   const std::string& Value(std::size_t i) const { return values_[i]; }
   std::size_t UndoDepth() const { return undo_.size(); }
@@ -483,7 +477,6 @@ class Prompt {
 inline OptSpec Flag(const char* name, bool on) {
   OptSpec s;
   s.name = name;
-  s.kind = OptKind::Switch;
   s.def = on ? "on" : "off";
   return s;
 }

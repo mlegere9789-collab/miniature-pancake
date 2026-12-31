@@ -9,8 +9,8 @@ REAL_RE = re.compile(r"[+-]?[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?")
 WHOLE_RE = re.compile(r"[+-]?[0-9]{1,9}")
 HEX6_RE = re.compile(r"#[0-9a-fA-F]{6}")
 
-SUCCESS, CANCEL, FAILURE, NOTHING = 0, 1, 2, 3
-RESULT_NAMES = ["success", "cancel", "failure", "nothing"]
+CANCEL, SUCCESS, FAILURE, NOTHING = 0, 1, 2, 3
+RESULT_NAMES = ["cancel", "success", "failure", "nothing"]
 
 
 def trim(s):

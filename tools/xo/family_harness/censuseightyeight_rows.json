@@ -7,7 +7,7 @@
   "test": "extra::FamCensusEightyEightResultWords",
   "program": "rhino",
   "op": "the command prompt model of command_prompt_census88.h",
-  "statement": "Dino 8 keeps the Result item (command result enumeration) as the result word set of its command prompt model (command_prompt_census88.h): exactly four results, code 0 success, 1 cancel, 2 failure, 3 nothing, each with its lower-case word; a result is read back from its lower-case word or its single code digit and every other text (other letter case, blanks, empty, codes outside 0 to 3, longer digit strings, signs) is refused; the text grammar below is this model's own choice, pinned by the tests, and is no statement about any other program.",
+  "statement": "Dino 8 keeps the Result item (command result enumeration) as the result word set of its command prompt model (command_prompt_census88.h): exactly four results, code 0 cancel, 1 success, 2 failure, 3 nothing, each with its lower-case word; a result is read back from its lower-case word or its single code digit and every other text (other letter case, blanks, empty, codes outside 0 to 3, longer digit strings, signs) is refused; the text grammar below is this model's own choice, pinned by the tests, and is no statement about any other program.",
   "corpus": "fam_censuseightyeight_tests.cpp with data/fam_censuseightyeight_data.h (gen_censuseightyeight.py): table cases of the Result getter computed by the oracle",
   "tolerance": {
    "class": "EXACT",
@@ -16,7 +16,7 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "the four codes 0 to 3 carry the words success, cancel, failure and nothing"
+    "text": "the four codes 0 to 3 carry the words cancel, success, failure and nothing"
    },
    {
     "id": "c2",

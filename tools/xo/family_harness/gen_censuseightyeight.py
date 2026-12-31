@@ -257,7 +257,7 @@ LASTS = [(0.0, 0.0, 0.0), (1.0, 2.0, 3.0), (-5.0, 0.5, 100.0)]
 POINT_IN = COMMON + ["1,2", "1,2,3", "  4 , 5 ,6 ", "@1,1", "@1,1,1", "@-1,-2,-3", "2<0", "2<90", "2<180", "2<270", "2<-90", "2<450", "@2<90", "10<30", "10<45",
                      "1e3<60", "2<", "<30", "@", "@@1,1", "1", "1,2,3,4", "1,,3", "a,b", "1e9,0", "1000000001,0", "-1e9,1", "@999999999,0", "@1e9,0", "1e9<0",
                      "1000000001<0", "2<1e999", "2<abc", " 3 < 45 ", "@ 1 , 2", "-3<-30", "0<45", "1,2,3 ", "7<360", "7<-360", "7<720", "5<135", "5<225", "5<315",
-                     "5<-45", "0.5<22.5", "2<1", "2<89", "2<91", "2<179", "2<181", "2<269", "2<271", "2<359", "2<-1", "7<-270", "7<-180", "7<540", "7<-450", "3<30.5", "1e9,1e9,1e9", "@1,2,1e9"]
+                     "5<-45", "0.5<22.5", "@0,1e9", "@0,999999999", "@0,999999998", "2<1", "2<89", "2<91", "2<179", "2<181", "2<269", "2<271", "2<359", "2<-1", "7<-270", "7<-180", "7<540", "7<-450", "3<30.5", "1e9,1e9,1e9", "@1,2,1e9"]
 WORD_LISTS = [["line", "circle", "arc", "area"], ["ar", "arc", "area"], ["x"]]
 WORD_IN = COMMON + ["line", "LINE", " Line ", "l", "li", "lin", "linee", "c", "ci", "cir", "circ", "circle", "circles", "a", "ar", "arc", "are", "area", "areas", "x", "q",
                     "ar c", "X", "xx"]
@@ -370,9 +370,9 @@ def addrow(r):
 
 addrow(dict(id="D8-RHINO-CENSUS-0289", test="ResultWords", base_name="Result", base_what="command result enumeration",
             statement=("Dino 8 keeps the Result item (command result enumeration) as the result word set of its command prompt model (command_prompt_census88.h): exactly four "
-                       "results, code 0 success, 1 cancel, 2 failure, 3 nothing, each with its lower-case word; a result is read back from its lower-case word or its single code digit "
+                       "results, code 0 cancel, 1 success, 2 failure, 3 nothing, each with its lower-case word; a result is read back from its lower-case word or its single code digit "
                        "and every other text (other letter case, blanks, empty, codes outside 0 to 3, longer digit strings, signs) is refused; " + GRAMMAR_NOTE + "."),
-            clauses=[("c1", "the four codes 0 to 3 carry the words success, cancel, failure and nothing"),
+            clauses=[("c1", "the four codes 0 to 3 carry the words cancel, success, failure and nothing"),
                      ("c2", "a text is read as a result exactly when it is one of the four lower-case words or one of the digits 0 to 3, and gives that code; every other text is refused")],
             rest="the full set of results of the reference application, the way commands return them and the way a script sees them",
             calls=[("c1", "CheckResults"), ("c2", "CheckResults")]))
@@ -569,7 +569,7 @@ def emit_data(path):
     for t, ok, v in result_cases():
         w("    {%s, %s, %d}," % (cs(t), str(ok).lower(), v))
     w("};")
-    w('inline const char* const k_result_names[4] = {"success", "cancel", "failure", "nothing"};')
+    w('inline const char* const k_result_names[4] = {"cancel", "success", "failure", "nothing"};')
     w("")
     w("}  // namespace %s" % NS)
     open(path, "w", encoding="utf-8", newline="\n").write("\n".join(L) + "\n")
