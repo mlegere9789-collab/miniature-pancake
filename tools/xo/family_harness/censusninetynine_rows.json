@@ -2487,8 +2487,8 @@
   "split_id": "D8-BLENDER-SPLITB-1765",
   "test": "extra::FamCensusNinetyNineViewShadingWireframeOpacity",
   "program": "blender",
-  "op": "the viewport workflow setting view.shading.wireframe_opacity as a decimal number from 0 up to 1, default 1",
-  "statement": "Dino 8 keeps the \"Wireframe Opacity\" option (opacity of wires in the wireframe mode) as the viewport workflow setting view.shading.wireframe_opacity, a decimal number from 0 up to 1, default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "op": "the viewport workflow setting view.shading.wireframe_opacity as a decimal number above 0.1 up to 1, default 1",
+  "statement": "Dino 8 keeps the \"Wireframe Opacity\" option (opacity of wires in the wireframe mode) as the viewport workflow setting view.shading.wireframe_opacity, a decimal number above 0.1 up to 1, default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
   "corpus": "fam_censusninetynine_tests.cpp: view.shading.wireframe_opacity offered the oracle's accepted and refused texts, saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -2521,6 +2521,6 @@
    }
   ],
   "rest": "what the setting does to the viewport picture or to an edit (opacity of wires in the wireframe mode), the reference application's own panel, values, ranges, defaults and file format, and equality of any displayed or edited result with it",
-  "notes": "P2 census99 2026-12-31: test extra::FamCensusNinetyNineViewShadingWireframeOpacity in dino8-kernel/tests/extra/fam_censusninetynine_tests.cpp, tables from tools/xo/family_harness/gen_censusninetynine.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the viewport workflow setting view.shading.wireframe_opacity as a decimal number from 0 up to 1, default 1, remainder in open row D8-BLENDER-SPLITB-1765"
+  "notes": "P2 census99 2026-12-31: test extra::FamCensusNinetyNineViewShadingWireframeOpacity in dino8-kernel/tests/extra/fam_censusninetynine_tests.cpp, tables from tools/xo/family_harness/gen_censusninetynine.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the viewport workflow setting view.shading.wireframe_opacity as a decimal number above 0.1 up to 1, default 1, remainder in open row D8-BLENDER-SPLITB-1765"
  }
 ]

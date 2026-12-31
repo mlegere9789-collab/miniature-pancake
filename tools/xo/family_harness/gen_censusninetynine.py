@@ -60,7 +60,7 @@ _words("view.shading.light", "studio", [("1654", "studio"), ("1655", "matcap"), 
 _words("view.shading.color_type", "material", [("1657", "material"), ("1658", "object"), ("1659", "attribute"), ("1660", "single"), ("1661", "random")])
 _words("view.shading.background", "theme", [("1662", "theme"), ("1663", "world"), ("1664", "viewport")])
 SPEC.append(("1674", "view.shading.hdri_world_opacity", "r", 0.0, (0.0, 1.0, False)))
-SPEC.append(("1676", "view.shading.wireframe_opacity", "r", 1.0, (0.0, 1.0, False)))
+SPEC.append(("1676", "view.shading.wireframe_opacity", "r", 1.0, (0.1, 1.0, True)))
 
 
 def q(s):
@@ -195,6 +195,8 @@ def offers(spec):
             for sgn in ("", "-"):
                 for m10 in ("1.2345678907", "1.2345678901234", "1.234567890149", "9.876543210987654", "1.00000000004"):
                     cands.append("%s%se%d" % (sgn, m10, e))
+        # a number with a stray tail after the exponent digits, and one with two dots in a different place (each must be refused whatever its value as read by a library routine)
+        cands += ["1e5x", "1ex", "1e+x", "1e5.5", "1e-5-", "1e5e5", "0.1.2", "0.5.5", ".5.", "1..", "0..5", "0.5x", "0.5e", "0.5e+", "0.5e-x", "0.5e5x"]
         cands += ["12.345678901234", "0.12345678901", "0.123456789012345", "-12.345678901234", "-0.12345678901", "0.99999999994", "0.99999999996"]
         cands += ["%.3e" % mid,"+" + repr(mid), " " + repr(mid) + " ", "." + "5", "5.", "0", "-0", "-0.0", str(int(hi)), str(int(hi) + 1), "1e999", "-1e999", "nan", "inf", "-inf", "", "abc", "1.2.3",
                   "0x1p3", "1,5", "1 2", "e5", ".", "+", "1e", "1e+", "--1", "1d2", "1f", "٣", g12(mid) + "e0", g12(mid) + "E+0", g12(mid) + "e-0", g12(mid) + "e00", g12(mid / 10.0) + "e1", g12(mid * 10.0) + "e-1", "\t" + g12(mid), g12(mid) + "\t"]

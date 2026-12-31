@@ -74,7 +74,7 @@ inline std::vector<ms::Spec> BuildRegistry() {
       MkChoice("view.shading.color_type", {"material", "object", "attribute", "single", "random"}, "material"),
       MkChoice("view.shading.background", {"theme", "world", "viewport"}, "theme"),
       MkReal("view.shading.hdri_world_opacity", 0, 0, 1, false),
-      MkReal("view.shading.wireframe_opacity", 1, 0, 1, false),
+      MkReal("view.shading.wireframe_opacity", 1, 0.1, 1, true),
   };
 }
 
