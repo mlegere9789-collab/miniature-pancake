@@ -224,7 +224,7 @@ def probes(spec):
         return [w[0], w[-1].upper(), " " + w[1] + " "], ["", w[0] + "x", w[0][:-1] if len(w[0]) > 1 else "zz", "none", w[0] + " " + w[1]]
     if kd == "i":
         lo, hi = par
-        return [str(lo), str(hi), "+%d" % hi, "00%d" % lo, str((lo + hi) // 2)], [str(lo - 1), str(hi + 1), "", "1.5", "1e1", "abc", "- 3", "%d0" % hi, "99999999999999999999", "x5", "%dx" % lo]
+        return [str(lo), str(hi), "+%d" % hi, ("00%d" % lo if lo >= 0 else "-00%d" % -lo), str((lo + hi) // 2)], [str(lo - 1), str(hi + 1), "", "1.5", "1e1", "abc", "- 3", "%d0" % hi, "99999999999999999999", "x5", "%dx" % lo]
     if kd == "r":
         lo, hi, ex = par
         acc = [g for g in [("%g" % hi), ("%g" % (hi / 2)), "%g" % (lo + (hi - lo) / 4), "+%g" % (hi / 4), " %g " % (hi / 8), "%ge0" % (hi / 4)]]

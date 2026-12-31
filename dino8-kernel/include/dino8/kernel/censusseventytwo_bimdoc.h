@@ -334,7 +334,7 @@ inline const std::vector<KindDef>& Kinds() {
       {"line", {ms::MkChoice("type", {"solid", "dashed", "dotted", "symbol"}, "solid"), ms::MkReal("period", 1, 0, 1000, true), ms::MkReal("weight", 0.25, 0, 100, true)}},
       {"surface", {ms::MkColour("colour", "#D2D2D2"), ms::MkReal("roughness", 0.5, 0, 1, false), ms::MkReal("transparency", 0, 0, 1, false)}},
       {"profile", {ms::MkReal("width", 1, 0, 100000, true), ms::MkReal("depth", 1, 0, 100000, true), ms::MkReal("rotation", 0, -180, 180, false)}},
-      {"pen_table", {ms::MkWhole("pen_count", 16, 1, 255), ms::MkColour("background", "#FFFFFF"), ms::MkChoice("unit", {"mm", "pt"}, "mm")}},
+      {"pen_table", {ms::MkWhole("pen_count", 16, 1, 255), ms::MkColour("background", "#FFFFFF"), ms::MkChoice("unit", {"mm", "pt"}, "mm"), ms::MkWhole("shift", 0, -50, 50)}},
       {"zone_category", {ms::MkColour("colour", "#C8C8C8"), ms::MkText("code", "Z", 16, false), ms::MkReal("min_area", 0, 0, 1000000, false), ms::MkText("note", "", 32, true)}},
   };
   return k;
