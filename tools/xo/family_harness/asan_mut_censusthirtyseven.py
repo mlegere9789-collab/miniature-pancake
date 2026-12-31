@@ -19,11 +19,16 @@ for ln, sub in want:
     text = open(src, encoding="utf-8").read().split("\n")
     assert text[ln - 1].strip() == m["original"].strip(), (text[ln - 1], m["original"])
     text[ln - 1] = m["mutated"]
-    mut = os.path.join(work, "mut_%d.cpp" % ln)
-    open(mut, "w", encoding="utf-8").write("\n".join(text))
+    # the code under test is a header: the mutated copy goes first on the include path, under the same relative name
+    incdir = os.path.join(work, "inc_%d" % ln)
+    rel = os.path.relpath(src, os.path.join(W, "dino8-kernel", "include"))
+    os.makedirs(os.path.dirname(os.path.join(incdir, rel)), exist_ok=True)
+    open(os.path.join(incdir, rel), "w", encoding="utf-8").write("\n".join(text))
+    mut = os.path.join(work, "empty_%d.cpp" % ln)
+    open(mut, "w").write("")
     exe = os.path.join(work, "t_%d" % ln)
     cmd = ["g++", "-std=gnu++17", "-O1", "-g", "-fsanitize=address,undefined", "-fno-omit-frame-pointer", "-fno-sanitize-recover=undefined", "-D_GLIBCXX_ASSERTIONS",
-           "-I" + W + "/dino8-kernel/include", "-I" + os.environ.get("D8_ONURBS_INC", ""), "-I" + W + "/dino8-kernel/tests", "-I" + W + "/dino8-kernel/tests/extra", W + "/dino8-kernel/tests/test_registry.cpp",
+           "-I" + incdir, "-I" + W + "/dino8-kernel/include", "-I" + os.environ.get("D8_ONURBS_INC", ""), "-I" + W + "/dino8-kernel/tests", "-I" + W + "/dino8-kernel/tests/extra", W + "/dino8-kernel/tests/test_registry.cpp",
            W + "/dino8-kernel/tests/extra/fam_censusthirtyseven_tests.cpp", main_cpp, mut, "-o", exe]
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode != 0:
