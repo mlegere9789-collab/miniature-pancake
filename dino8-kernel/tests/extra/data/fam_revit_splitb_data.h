@@ -122,6 +122,8 @@ inline const std::vector<CalcCase> k_cases = {
     {"D8-REVIT-STRUCT-0078", "c2", "four pieces", "StockSplit", {40.0, 12.0, 0.6}, false, {4.0, 5.799999999999997, 41.8}, -1e-09},
     {"D8-REVIT-STRUCT-0078", "c2", "exact two pieces", "StockSplit", {23.0, 12.0, 1.0}, false, {2.0, 12.0, 24.0}, -1e-09},
     {"D8-REVIT-STRUCT-0078", "c2", "zero lap", "StockSplit", {30.0, 12.0, 0.0}, false, {3.0, 6.0, 30.0}, -1e-09},
+    {"D8-REVIT-STRUCT-0078", "c2", "just beyond what two pieces supply", "StockSplit", {24.0, 12.0, 1.0}, false, {3.0, 2.0, 26.0}, -1e-09},
+    {"D8-REVIT-STRUCT-0078", "c2", "just short of what two pieces supply", "StockSplit", {22.5, 12.0, 1.0}, false, {2.0, 11.5, 23.5}, -1e-09},
     {"D8-REVIT-STRUCT-0078", "c2", "within the 1e-9 slack above the stock", "StockSplit", {12.0000000005, 12.0, 1.0}, false, {1.0, 12.0000000005, 12.0000000005}, -1e-09},
     {"D8-REVIT-STRUCT-0078", "c2", "beyond the 1e-9 slack above the stock", "StockSplit", {12.000000002, 12.0, 1.0}, false, {2.0, 1.0000000020000002, 13.000000002}, -1e-09},
     {"D8-REVIT-STRUCT-0078", "c3", "zero length", "StockSplit", {0.0, 12.0, 1.0}, true, {}, -1e-09},
