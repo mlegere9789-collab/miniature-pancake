@@ -1253,8 +1253,8 @@
   "split_id": "D8-REVIT-SPLITB-3030",
   "test": "extra::FamCensusFiftyTwoSketchyJitter",
   "program": "revit",
-  "op": "the model setting sketchy.jitter as a whole number from 0 to 10, default 0",
-  "statement": "Dino 8 keeps the Jitter setting (sketchy lines setting for waviness) as the model setting sketchy.jitter, a whole number from 0 to 10, default 0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "op": "the model setting sketchy.jitter as a decimal number from 0 up to 10, default 0",
+  "statement": "Dino 8 keeps the Jitter setting (sketchy lines setting for waviness) as the model setting sketchy.jitter, a decimal number from 0 up to 10, default 0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
   "corpus": "fam_censusfiftytwo_tests.cpp: sketchy.jitter offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -1287,15 +1287,15 @@
    }
   ],
   "rest": "what the setting does in the application (sketchy lines setting for waviness), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census52 2026-12-31: test extra::FamCensusFiftyTwoSketchyJitter in dino8-kernel/tests/extra/fam_censusfiftytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftytwo.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting sketchy.jitter as a whole number from 0 to 10, default 0, remainder in open row D8-REVIT-SPLITB-3030"
+  "notes": "P2 census52 2026-12-31: test extra::FamCensusFiftyTwoSketchyJitter in dino8-kernel/tests/extra/fam_censusfiftytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftytwo.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting sketchy.jitter as a decimal number from 0 up to 10, default 0, remainder in open row D8-REVIT-SPLITB-3030"
  },
  {
   "id": "D8-REVIT-CENSUS-0667",
   "split_id": "D8-REVIT-SPLITB-3031",
   "test": "extra::FamCensusFiftyTwoSketchyExtension",
   "program": "revit",
-  "op": "the model setting sketchy.extension as a whole number from 0 to 10, default 0",
-  "statement": "Dino 8 keeps the Extension setting (sketchy lines setting for line overshoot) as the model setting sketchy.extension, a whole number from 0 to 10, default 0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "op": "the model setting sketchy.extension as a decimal number from 0 up to 10, default 0",
+  "statement": "Dino 8 keeps the Extension setting (sketchy lines setting for line overshoot) as the model setting sketchy.extension, a decimal number from 0 up to 10, default 0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
   "corpus": "fam_censusfiftytwo_tests.cpp: sketchy.extension offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -1328,7 +1328,7 @@
    }
   ],
   "rest": "what the setting does in the application (sketchy lines setting for line overshoot), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census52 2026-12-31: test extra::FamCensusFiftyTwoSketchyExtension in dino8-kernel/tests/extra/fam_censusfiftytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftytwo.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting sketchy.extension as a whole number from 0 to 10, default 0, remainder in open row D8-REVIT-SPLITB-3031"
+  "notes": "P2 census52 2026-12-31: test extra::FamCensusFiftyTwoSketchyExtension in dino8-kernel/tests/extra/fam_censusfiftytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftytwo.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting sketchy.extension as a decimal number from 0 up to 10, default 0, remainder in open row D8-REVIT-SPLITB-3031"
  },
  {
   "id": "D8-REVIT-CENSUS-0694",
