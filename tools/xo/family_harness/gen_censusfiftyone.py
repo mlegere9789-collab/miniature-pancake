@@ -53,12 +53,12 @@ SPEC = [
     ("D8-RHINO-CENSUS-0402", "snap.perpendicular_from", "b", False, None),
     ("D8-RHINO-CENSUS-0403", "display.ambient_occlusion", "b", False, None),
     ("D8-RHINO-CENSUS-0404", "display.silhouettes", "b", False, None),
-    ("D8-RHINO-CENSUS-0423", "viewport.rotation", "r", 0.0, (-180.0, 180.0, False)),
+    ("D8-RHINO-CENSUS-0423", "viewport.rotation", "i", 0, (-180, 180)),
     ("D8-RHINO-CENSUS-0494", "material.base_color", "k", "#CCCCCC", None),
     ("D8-RHINO-CENSUS-0495", "material.metallic", "r", 0.0, (0.0, 1.0, False)),
     ("D8-RHINO-CENSUS-0496", "material.roughness", "r", 0.5, (0.0, 1.0, False)),
     ("D8-RHINO-CENSUS-0497", "material.opacity", "r", 1.0, (0.0, 1.0, False)),
-    ("D8-RHINO-CENSUS-0498", "material.ior", "r", 1.5, (1.0, 3.0, False)),
+    ("D8-RHINO-CENSUS-0498", "material.ior", "r", 1.5, (0.0, 3.0, True)),
     ("D8-RHINO-CENSUS-0499", "material.emission", "r", 0.0, (0.0, 1000.0, False)),
     ("D8-RHINO-CENSUS-0500", "material.bump_map", "t", "", (64, True)),
     ("D8-RHINO-CENSUS-0523", "environment.use_background", "b", True, None),
@@ -189,6 +189,11 @@ def offers(spec):
             cands += [str(v)]
         cands += ["+%d" % hi, " %d " % mid, "00%d" % hi, str(lo - 1), str(hi + 1), str(hi * 10 + 3), "-" + str(hi + 1), "1.5", str(mid) + ".0", "", "abc", "1e2", "0x10", "--1", "1 2", "99999999999999999999",
                   "+", "-", " ", "5-", "٣", "0" * 12 + str(mid), "+" + "0" * 12 + str(hi), "9" * 9, "1" + "0" * 9, "0" * 9 + str(lo if lo > 0 else hi), "-" + "0" * 9 + "1", "\t" + str(mid), str(mid) + "\t"]
+        # a trailing character just below or above the digits that a sloppy digit sum would read as a small digit
+        for p in range(0, 10):
+            for ch in "/.,+-:;<=>?@":
+                cands.append("%d%s" % (p, ch))
+        cands += ["%d%s" % (p, ch) for p in (1, 2) for ch in "x!"]
         if lo >= 1:
             cands.append("0")
         if lo <= 0:
