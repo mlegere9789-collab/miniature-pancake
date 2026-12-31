@@ -18,7 +18,7 @@ import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 BASE_REF = "origin/claude/pdf-audit-i2bvwm"
-SPLIT0 = 2330
+SPLIT0 = 1230
 ROOT_NAME = "Scene Collection"
 
 CREATE = [  # op, kind, base name

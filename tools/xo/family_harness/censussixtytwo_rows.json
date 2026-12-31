@@ -1,7 +1,7 @@
 [
  {
   "id": "D8-BLENDER-OBJECT-0006",
-  "split_id": "D8-BLENDER-SPLITB-2330",
+  "split_id": "D8-BLENDER-SPLITB-1230",
   "test": "extra::FamCensusSixtyTwoObjectArmatureAdd",
   "program": "blender",
   "op": "object.armature_add",
@@ -34,11 +34,11 @@
    }
   ],
   "rest": "the values the reference application gives the new object (its default name, placement, data block and options), its operator panel and redo options, viewport behaviour and the reference application's own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoObjectArmatureAdd in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2330"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoObjectArmatureAdd in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1230"
  },
  {
   "id": "D8-BLENDER-OBJECT-0010",
-  "split_id": "D8-BLENDER-SPLITB-2331",
+  "split_id": "D8-BLENDER-SPLITB-1231",
   "test": "extra::FamCensusSixtyTwoObjectCameraAdd",
   "program": "blender",
   "op": "object.camera_add",
@@ -71,11 +71,11 @@
    }
   ],
   "rest": "the values the reference application gives the new object (its default name, placement, data block and options), its operator panel and redo options, viewport behaviour and the reference application's own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoObjectCameraAdd in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2331"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoObjectCameraAdd in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1231"
  },
  {
   "id": "D8-BLENDER-OBJECT-0028",
-  "split_id": "D8-BLENDER-SPLITB-2332",
+  "split_id": "D8-BLENDER-SPLITB-1232",
   "test": "extra::FamCensusSixtyTwoObjectCurvesEmptyHairAdd",
   "program": "blender",
   "op": "object.curves_empty_hair_add",
@@ -108,11 +108,11 @@
    }
   ],
   "rest": "the values the reference application gives the new object (its default name, placement, data block and options), its operator panel and redo options, viewport behaviour and the reference application's own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoObjectCurvesEmptyHairAdd in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2332"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoObjectCurvesEmptyHairAdd in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1232"
  },
  {
   "id": "D8-BLENDER-OBJECT-0029",
-  "split_id": "D8-BLENDER-SPLITB-2333",
+  "split_id": "D8-BLENDER-SPLITB-1233",
   "test": "extra::FamCensusSixtyTwoObjectCurvesRandomAdd",
   "program": "blender",
   "op": "object.curves_random_add",
@@ -145,11 +145,11 @@
    }
   ],
   "rest": "the values the reference application gives the new object (its default name, placement, data block and options), its operator panel and redo options, viewport behaviour and the reference application's own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoObjectCurvesRandomAdd in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2333"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoObjectCurvesRandomAdd in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1233"
  },
  {
   "id": "D8-BLENDER-OBJECT-0043",
-  "split_id": "D8-BLENDER-SPLITB-2334",
+  "split_id": "D8-BLENDER-SPLITB-1234",
   "test": "extra::FamCensusSixtyTwoObjectEmptyAdd",
   "program": "blender",
   "op": "object.empty_add",
@@ -182,11 +182,11 @@
    }
   ],
   "rest": "the values the reference application gives the new object (its default name, placement, data block and options), its operator panel and redo options, viewport behaviour and the reference application's own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoObjectEmptyAdd in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2334"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoObjectEmptyAdd in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1234"
  },
  {
   "id": "D8-BLENDER-OBJECT-0055",
-  "split_id": "D8-BLENDER-SPLITB-2335",
+  "split_id": "D8-BLENDER-SPLITB-1235",
   "test": "extra::FamCensusSixtyTwoObjectGreasePencilAdd",
   "program": "blender",
   "op": "object.grease_pencil_add",
@@ -219,11 +219,11 @@
    }
   ],
   "rest": "the values the reference application gives the new object (its default name, placement, data block and options), its operator panel and redo options, viewport behaviour and the reference application's own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoObjectGreasePencilAdd in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2335"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoObjectGreasePencilAdd in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1235"
  },
  {
   "id": "D8-BLENDER-OBJECT-0082",
-  "split_id": "D8-BLENDER-SPLITB-2336",
+  "split_id": "D8-BLENDER-SPLITB-1236",
   "test": "extra::FamCensusSixtyTwoObjectLightAdd",
   "program": "blender",
   "op": "object.light_add",
@@ -256,11 +256,11 @@
    }
   ],
   "rest": "the values the reference application gives the new object (its default name, placement, data block and options), its operator panel and redo options, viewport behaviour and the reference application's own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoObjectLightAdd in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2336"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoObjectLightAdd in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1236"
  },
  {
   "id": "D8-BLENDER-OBJECT-0090",
-  "split_id": "D8-BLENDER-SPLITB-2337",
+  "split_id": "D8-BLENDER-SPLITB-1237",
   "test": "extra::FamCensusSixtyTwoObjectLightprobeAdd",
   "program": "blender",
   "op": "object.lightprobe_add",
@@ -293,11 +293,11 @@
    }
   ],
   "rest": "the values the reference application gives the new object (its default name, placement, data block and options), its operator panel and redo options, viewport behaviour and the reference application's own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoObjectLightprobeAdd in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2337"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoObjectLightprobeAdd in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1237"
  },
  {
   "id": "D8-BLENDER-OBJECT-0113",
-  "split_id": "D8-BLENDER-SPLITB-2338",
+  "split_id": "D8-BLENDER-SPLITB-1238",
   "test": "extra::FamCensusSixtyTwoObjectMetaballAdd",
   "program": "blender",
   "op": "object.metaball_add",
@@ -330,11 +330,11 @@
    }
   ],
   "rest": "the values the reference application gives the new object (its default name, placement, data block and options), its operator panel and redo options, viewport behaviour and the reference application's own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoObjectMetaballAdd in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2338"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoObjectMetaballAdd in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1238"
  },
  {
   "id": "D8-BLENDER-OBJECT-0153",
-  "split_id": "D8-BLENDER-SPLITB-2339",
+  "split_id": "D8-BLENDER-SPLITB-1239",
   "test": "extra::FamCensusSixtyTwoObjectPointcloudRandomAdd",
   "program": "blender",
   "op": "object.pointcloud_random_add",
@@ -367,11 +367,11 @@
    }
   ],
   "rest": "the values the reference application gives the new object (its default name, placement, data block and options), its operator panel and redo options, viewport behaviour and the reference application's own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoObjectPointcloudRandomAdd in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2339"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoObjectPointcloudRandomAdd in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1239"
  },
  {
   "id": "D8-BLENDER-OBJECT-0204",
-  "split_id": "D8-BLENDER-SPLITB-2340",
+  "split_id": "D8-BLENDER-SPLITB-1240",
   "test": "extra::FamCensusSixtyTwoObjectSpeakerAdd",
   "program": "blender",
   "op": "object.speaker_add",
@@ -404,11 +404,11 @@
    }
   ],
   "rest": "the values the reference application gives the new object (its default name, placement, data block and options), its operator panel and redo options, viewport behaviour and the reference application's own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoObjectSpeakerAdd in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2340"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoObjectSpeakerAdd in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1240"
  },
  {
   "id": "D8-BLENDER-OBJECT-0207",
-  "split_id": "D8-BLENDER-SPLITB-2341",
+  "split_id": "D8-BLENDER-SPLITB-1241",
   "test": "extra::FamCensusSixtyTwoObjectTextAdd",
   "program": "blender",
   "op": "object.text_add",
@@ -441,11 +441,11 @@
    }
   ],
   "rest": "the values the reference application gives the new object (its default name, placement, data block and options), its operator panel and redo options, viewport behaviour and the reference application's own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoObjectTextAdd in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2341"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoObjectTextAdd in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1241"
  },
  {
   "id": "D8-BLENDER-OBJECT-0247",
-  "split_id": "D8-BLENDER-SPLITB-2342",
+  "split_id": "D8-BLENDER-SPLITB-1242",
   "test": "extra::FamCensusSixtyTwoObjectVolumeAdd",
   "program": "blender",
   "op": "object.volume_add",
@@ -478,11 +478,11 @@
    }
   ],
   "rest": "the values the reference application gives the new object (its default name, placement, data block and options), its operator panel and redo options, viewport behaviour and the reference application's own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoObjectVolumeAdd in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2342"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoObjectVolumeAdd in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1242"
  },
  {
   "id": "D8-BLENDER-MODIFIER-0003",
-  "split_id": "D8-BLENDER-SPLITB-2343",
+  "split_id": "D8-BLENDER-SPLITB-1243",
   "test": "extra::FamCensusSixtyTwoModifierBevel",
   "program": "blender",
   "op": "object.modifier_add bevel",
@@ -523,11 +523,11 @@
    }
   ],
   "rest": "what the modifier does to the geometry or data (its parameters and results), the reference application's own list of object kinds that accept it, its default names and panel, and its own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierBevel in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2343"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierBevel in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1243"
  },
  {
   "id": "D8-BLENDER-MODIFIER-0008",
-  "split_id": "D8-BLENDER-SPLITB-2344",
+  "split_id": "D8-BLENDER-SPLITB-1244",
   "test": "extra::FamCensusSixtyTwoModifierCollision",
   "program": "blender",
   "op": "object.modifier_add collision",
@@ -568,11 +568,11 @@
    }
   ],
   "rest": "what the modifier does to the geometry or data (its parameters and results), the reference application's own list of object kinds that accept it, its default names and panel, and its own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierCollision in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2344"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierCollision in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1244"
  },
  {
   "id": "D8-BLENDER-MODIFIER-0009",
-  "split_id": "D8-BLENDER-SPLITB-2345",
+  "split_id": "D8-BLENDER-SPLITB-1245",
   "test": "extra::FamCensusSixtyTwoModifierCorrectiveSmooth",
   "program": "blender",
   "op": "object.modifier_add corrective_smooth",
@@ -613,11 +613,11 @@
    }
   ],
   "rest": "what the modifier does to the geometry or data (its parameters and results), the reference application's own list of object kinds that accept it, its default names and panel, and its own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierCorrectiveSmooth in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2345"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierCorrectiveSmooth in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1245"
  },
  {
   "id": "D8-BLENDER-MODIFIER-0011",
-  "split_id": "D8-BLENDER-SPLITB-2346",
+  "split_id": "D8-BLENDER-SPLITB-1246",
   "test": "extra::FamCensusSixtyTwoModifierDataTransfer",
   "program": "blender",
   "op": "object.modifier_add data_transfer",
@@ -658,11 +658,11 @@
    }
   ],
   "rest": "what the modifier does to the geometry or data (its parameters and results), the reference application's own list of object kinds that accept it, its default names and panel, and its own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierDataTransfer in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2346"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierDataTransfer in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1246"
  },
  {
   "id": "D8-BLENDER-MODIFIER-0014",
-  "split_id": "D8-BLENDER-SPLITB-2347",
+  "split_id": "D8-BLENDER-SPLITB-1247",
   "test": "extra::FamCensusSixtyTwoModifierDynamicPaint",
   "program": "blender",
   "op": "object.modifier_add dynamic_paint",
@@ -703,11 +703,11 @@
    }
   ],
   "rest": "what the modifier does to the geometry or data (its parameters and results), the reference application's own list of object kinds that accept it, its default names and panel, and its own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierDynamicPaint in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2347"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierDynamicPaint in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1247"
  },
  {
   "id": "D8-BLENDER-MODIFIER-0016",
-  "split_id": "D8-BLENDER-SPLITB-2348",
+  "split_id": "D8-BLENDER-SPLITB-1248",
   "test": "extra::FamCensusSixtyTwoModifierExplode",
   "program": "blender",
   "op": "object.modifier_add explode",
@@ -748,11 +748,11 @@
    }
   ],
   "rest": "what the modifier does to the geometry or data (its parameters and results), the reference application's own list of object kinds that accept it, its default names and panel, and its own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierExplode in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2348"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierExplode in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1248"
  },
  {
   "id": "D8-BLENDER-MODIFIER-0017",
-  "split_id": "D8-BLENDER-SPLITB-2349",
+  "split_id": "D8-BLENDER-SPLITB-1249",
   "test": "extra::FamCensusSixtyTwoModifierFluid",
   "program": "blender",
   "op": "object.modifier_add fluid",
@@ -793,11 +793,11 @@
    }
   ],
   "rest": "what the modifier does to the geometry or data (its parameters and results), the reference application's own list of object kinds that accept it, its default names and panel, and its own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierFluid in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2349"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierFluid in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1249"
  },
  {
   "id": "D8-BLENDER-MODIFIER-0019",
-  "split_id": "D8-BLENDER-SPLITB-2350",
+  "split_id": "D8-BLENDER-SPLITB-1250",
   "test": "extra::FamCensusSixtyTwoModifierInstance",
   "program": "blender",
   "op": "object.modifier_add instance",
@@ -838,11 +838,11 @@
    }
   ],
   "rest": "what the modifier does to the geometry or data (its parameters and results), the reference application's own list of object kinds that accept it, its default names and panel, and its own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierInstance in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2350"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierInstance in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1250"
  },
  {
   "id": "D8-BLENDER-MODIFIER-0021",
-  "split_id": "D8-BLENDER-SPLITB-2351",
+  "split_id": "D8-BLENDER-SPLITB-1251",
   "test": "extra::FamCensusSixtyTwoModifierGpColor",
   "program": "blender",
   "op": "object.modifier_add gp_color",
@@ -883,11 +883,11 @@
    }
   ],
   "rest": "what the modifier does to the geometry or data (its parameters and results), the reference application's own list of object kinds that accept it, its default names and panel, and its own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierGpColor in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2351"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierGpColor in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1251"
  },
  {
   "id": "D8-BLENDER-MODIFIER-0022",
-  "split_id": "D8-BLENDER-SPLITB-2352",
+  "split_id": "D8-BLENDER-SPLITB-1252",
   "test": "extra::FamCensusSixtyTwoModifierGpDash",
   "program": "blender",
   "op": "object.modifier_add gp_dash",
@@ -928,11 +928,11 @@
    }
   ],
   "rest": "what the modifier does to the geometry or data (its parameters and results), the reference application's own list of object kinds that accept it, its default names and panel, and its own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierGpDash in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2352"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierGpDash in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1252"
  },
  {
   "id": "D8-BLENDER-MODIFIER-0023",
-  "split_id": "D8-BLENDER-SPLITB-2353",
+  "split_id": "D8-BLENDER-SPLITB-1253",
   "test": "extra::FamCensusSixtyTwoModifierGpEnvelope",
   "program": "blender",
   "op": "object.modifier_add gp_envelope",
@@ -973,11 +973,11 @@
    }
   ],
   "rest": "what the modifier does to the geometry or data (its parameters and results), the reference application's own list of object kinds that accept it, its default names and panel, and its own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierGpEnvelope in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2353"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierGpEnvelope in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1253"
  },
  {
   "id": "D8-BLENDER-MODIFIER-0025",
-  "split_id": "D8-BLENDER-SPLITB-2354",
+  "split_id": "D8-BLENDER-SPLITB-1254",
   "test": "extra::FamCensusSixtyTwoModifierGpLattice",
   "program": "blender",
   "op": "object.modifier_add gp_lattice",
@@ -1018,11 +1018,11 @@
    }
   ],
   "rest": "what the modifier does to the geometry or data (its parameters and results), the reference application's own list of object kinds that accept it, its default names and panel, and its own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierGpLattice in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2354"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierGpLattice in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1254"
  },
  {
   "id": "D8-BLENDER-MODIFIER-0026",
-  "split_id": "D8-BLENDER-SPLITB-2355",
+  "split_id": "D8-BLENDER-SPLITB-1255",
   "test": "extra::FamCensusSixtyTwoModifierLength",
   "program": "blender",
   "op": "object.modifier_add length",
@@ -1063,11 +1063,11 @@
    }
   ],
   "rest": "what the modifier does to the geometry or data (its parameters and results), the reference application's own list of object kinds that accept it, its default names and panel, and its own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierLength in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2355"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierLength in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1255"
  },
  {
   "id": "D8-BLENDER-MODIFIER-0027",
-  "split_id": "D8-BLENDER-SPLITB-2356",
+  "split_id": "D8-BLENDER-SPLITB-1256",
   "test": "extra::FamCensusSixtyTwoModifierLineArt",
   "program": "blender",
   "op": "object.modifier_add line_art",
@@ -1108,11 +1108,11 @@
    }
   ],
   "rest": "what the modifier does to the geometry or data (its parameters and results), the reference application's own list of object kinds that accept it, its default names and panel, and its own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierLineArt in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2356"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierLineArt in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1256"
  },
  {
   "id": "D8-BLENDER-MODIFIER-0028",
-  "split_id": "D8-BLENDER-SPLITB-2357",
+  "split_id": "D8-BLENDER-SPLITB-1257",
   "test": "extra::FamCensusSixtyTwoModifierGpMirror",
   "program": "blender",
   "op": "object.modifier_add gp_mirror",
@@ -1153,11 +1153,11 @@
    }
   ],
   "rest": "what the modifier does to the geometry or data (its parameters and results), the reference application's own list of object kinds that accept it, its default names and panel, and its own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierGpMirror in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2357"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierGpMirror in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1257"
  },
  {
   "id": "D8-BLENDER-MODIFIER-0029",
-  "split_id": "D8-BLENDER-SPLITB-2358",
+  "split_id": "D8-BLENDER-SPLITB-1258",
   "test": "extra::FamCensusSixtyTwoModifierMultiply",
   "program": "blender",
   "op": "object.modifier_add multiply",
@@ -1198,11 +1198,11 @@
    }
   ],
   "rest": "what the modifier does to the geometry or data (its parameters and results), the reference application's own list of object kinds that accept it, its default names and panel, and its own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierMultiply in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2358"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierMultiply in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1258"
  },
  {
   "id": "D8-BLENDER-MODIFIER-0030",
-  "split_id": "D8-BLENDER-SPLITB-2359",
+  "split_id": "D8-BLENDER-SPLITB-1259",
   "test": "extra::FamCensusSixtyTwoModifierGpNoise",
   "program": "blender",
   "op": "object.modifier_add gp_noise",
@@ -1243,11 +1243,11 @@
    }
   ],
   "rest": "what the modifier does to the geometry or data (its parameters and results), the reference application's own list of object kinds that accept it, its default names and panel, and its own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierGpNoise in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2359"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierGpNoise in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1259"
  },
  {
   "id": "D8-BLENDER-MODIFIER-0031",
-  "split_id": "D8-BLENDER-SPLITB-2360",
+  "split_id": "D8-BLENDER-SPLITB-1260",
   "test": "extra::FamCensusSixtyTwoModifierGpOffset",
   "program": "blender",
   "op": "object.modifier_add gp_offset",
@@ -1288,11 +1288,11 @@
    }
   ],
   "rest": "what the modifier does to the geometry or data (its parameters and results), the reference application's own list of object kinds that accept it, its default names and panel, and its own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierGpOffset in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2360"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierGpOffset in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1260"
  },
  {
   "id": "D8-BLENDER-MODIFIER-0032",
-  "split_id": "D8-BLENDER-SPLITB-2361",
+  "split_id": "D8-BLENDER-SPLITB-1261",
   "test": "extra::FamCensusSixtyTwoModifierGpOpacity",
   "program": "blender",
   "op": "object.modifier_add gp_opacity",
@@ -1333,11 +1333,11 @@
    }
   ],
   "rest": "what the modifier does to the geometry or data (its parameters and results), the reference application's own list of object kinds that accept it, its default names and panel, and its own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierGpOpacity in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2361"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierGpOpacity in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1261"
  },
  {
   "id": "D8-BLENDER-MODIFIER-0033",
-  "split_id": "D8-BLENDER-SPLITB-2362",
+  "split_id": "D8-BLENDER-SPLITB-1262",
   "test": "extra::FamCensusSixtyTwoModifierOutline",
   "program": "blender",
   "op": "object.modifier_add outline",
@@ -1378,11 +1378,11 @@
    }
   ],
   "rest": "what the modifier does to the geometry or data (its parameters and results), the reference application's own list of object kinds that accept it, its default names and panel, and its own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierOutline in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2362"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierOutline in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1262"
  },
  {
   "id": "D8-BLENDER-MODIFIER-0035",
-  "split_id": "D8-BLENDER-SPLITB-2363",
+  "split_id": "D8-BLENDER-SPLITB-1263",
   "test": "extra::FamCensusSixtyTwoModifierSimplify",
   "program": "blender",
   "op": "object.modifier_add simplify",
@@ -1423,11 +1423,11 @@
    }
   ],
   "rest": "what the modifier does to the geometry or data (its parameters and results), the reference application's own list of object kinds that accept it, its default names and panel, and its own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierSimplify in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2363"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierSimplify in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1263"
  },
  {
   "id": "D8-BLENDER-MODIFIER-0038",
-  "split_id": "D8-BLENDER-SPLITB-2364",
+  "split_id": "D8-BLENDER-SPLITB-1264",
   "test": "extra::FamCensusSixtyTwoModifierGpTexture",
   "program": "blender",
   "op": "object.modifier_add gp_texture",
@@ -1468,11 +1468,11 @@
    }
   ],
   "rest": "what the modifier does to the geometry or data (its parameters and results), the reference application's own list of object kinds that accept it, its default names and panel, and its own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierGpTexture in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2364"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierGpTexture in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1264"
  },
  {
   "id": "D8-BLENDER-MODIFIER-0039",
-  "split_id": "D8-BLENDER-SPLITB-2365",
+  "split_id": "D8-BLENDER-SPLITB-1265",
   "test": "extra::FamCensusSixtyTwoModifierGpThickness",
   "program": "blender",
   "op": "object.modifier_add gp_thickness",
@@ -1513,11 +1513,11 @@
    }
   ],
   "rest": "what the modifier does to the geometry or data (its parameters and results), the reference application's own list of object kinds that accept it, its default names and panel, and its own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierGpThickness in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2365"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierGpThickness in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1265"
  },
  {
   "id": "D8-BLENDER-MODIFIER-0040",
-  "split_id": "D8-BLENDER-SPLITB-2366",
+  "split_id": "D8-BLENDER-SPLITB-1266",
   "test": "extra::FamCensusSixtyTwoModifierGpTime",
   "program": "blender",
   "op": "object.modifier_add gp_time",
@@ -1558,11 +1558,11 @@
    }
   ],
   "rest": "what the modifier does to the geometry or data (its parameters and results), the reference application's own list of object kinds that accept it, its default names and panel, and its own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierGpTime in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2366"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierGpTime in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1266"
  },
  {
   "id": "D8-BLENDER-MODIFIER-0041",
-  "split_id": "D8-BLENDER-SPLITB-2367",
+  "split_id": "D8-BLENDER-SPLITB-1267",
   "test": "extra::FamCensusSixtyTwoModifierGpTint",
   "program": "blender",
   "op": "object.modifier_add gp_tint",
@@ -1603,11 +1603,11 @@
    }
   ],
   "rest": "what the modifier does to the geometry or data (its parameters and results), the reference application's own list of object kinds that accept it, its default names and panel, and its own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierGpTint in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2367"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierGpTint in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1267"
  },
  {
   "id": "D8-BLENDER-MODIFIER-0042",
-  "split_id": "D8-BLENDER-SPLITB-2368",
+  "split_id": "D8-BLENDER-SPLITB-1268",
   "test": "extra::FamCensusSixtyTwoModifierWeightAngle",
   "program": "blender",
   "op": "object.modifier_add weight_angle",
@@ -1648,11 +1648,11 @@
    }
   ],
   "rest": "what the modifier does to the geometry or data (its parameters and results), the reference application's own list of object kinds that accept it, its default names and panel, and its own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierWeightAngle in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2368"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierWeightAngle in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1268"
  },
  {
   "id": "D8-BLENDER-MODIFIER-0043",
-  "split_id": "D8-BLENDER-SPLITB-2369",
+  "split_id": "D8-BLENDER-SPLITB-1269",
   "test": "extra::FamCensusSixtyTwoModifierWeightProximity",
   "program": "blender",
   "op": "object.modifier_add weight_proximity",
@@ -1693,11 +1693,11 @@
    }
   ],
   "rest": "what the modifier does to the geometry or data (its parameters and results), the reference application's own list of object kinds that accept it, its default names and panel, and its own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierWeightProximity in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2369"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierWeightProximity in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1269"
  },
  {
   "id": "D8-BLENDER-MODIFIER-0045",
-  "split_id": "D8-BLENDER-SPLITB-2370",
+  "split_id": "D8-BLENDER-SPLITB-1270",
   "test": "extra::FamCensusSixtyTwoModifierLaplacianDeform",
   "program": "blender",
   "op": "object.modifier_add laplacian_deform",
@@ -1738,11 +1738,11 @@
    }
   ],
   "rest": "what the modifier does to the geometry or data (its parameters and results), the reference application's own list of object kinds that accept it, its default names and panel, and its own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierLaplacianDeform in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2370"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierLaplacianDeform in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1270"
  },
  {
   "id": "D8-BLENDER-MODIFIER-0049",
-  "split_id": "D8-BLENDER-SPLITB-2371",
+  "split_id": "D8-BLENDER-SPLITB-1271",
   "test": "extra::FamCensusSixtyTwoModifierCache",
   "program": "blender",
   "op": "object.modifier_add cache",
@@ -1783,11 +1783,11 @@
    }
   ],
   "rest": "what the modifier does to the geometry or data (its parameters and results), the reference application's own list of object kinds that accept it, its default names and panel, and its own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierCache in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2371"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierCache in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1271"
  },
  {
   "id": "D8-BLENDER-MODIFIER-0050",
-  "split_id": "D8-BLENDER-SPLITB-2372",
+  "split_id": "D8-BLENDER-SPLITB-1272",
   "test": "extra::FamCensusSixtyTwoModifierMeshDeform",
   "program": "blender",
   "op": "object.modifier_add mesh_deform",
@@ -1828,11 +1828,11 @@
    }
   ],
   "rest": "what the modifier does to the geometry or data (its parameters and results), the reference application's own list of object kinds that accept it, its default names and panel, and its own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierMeshDeform in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2372"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierMeshDeform in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1272"
  },
  {
   "id": "D8-BLENDER-MODIFIER-0052",
-  "split_id": "D8-BLENDER-SPLITB-2373",
+  "split_id": "D8-BLENDER-SPLITB-1273",
   "test": "extra::FamCensusSixtyTwoModifierMeshToVolume",
   "program": "blender",
   "op": "object.modifier_add mesh_to_volume",
@@ -1873,11 +1873,11 @@
    }
   ],
   "rest": "what the modifier does to the geometry or data (its parameters and results), the reference application's own list of object kinds that accept it, its default names and panel, and its own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierMeshToVolume in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2373"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierMeshToVolume in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1273"
  },
  {
   "id": "D8-BLENDER-MODIFIER-0055",
-  "split_id": "D8-BLENDER-SPLITB-2374",
+  "split_id": "D8-BLENDER-SPLITB-1274",
   "test": "extra::FamCensusSixtyTwoModifierNodes",
   "program": "blender",
   "op": "object.modifier_add nodes",
@@ -1918,11 +1918,11 @@
    }
   ],
   "rest": "what the modifier does to the geometry or data (its parameters and results), the reference application's own list of object kinds that accept it, its default names and panel, and its own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierNodes in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2374"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierNodes in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1274"
  },
  {
   "id": "D8-BLENDER-MODIFIER-0057",
-  "split_id": "D8-BLENDER-SPLITB-2375",
+  "split_id": "D8-BLENDER-SPLITB-1275",
   "test": "extra::FamCensusSixtyTwoModifierOcean",
   "program": "blender",
   "op": "object.modifier_add ocean",
@@ -1963,11 +1963,11 @@
    }
   ],
   "rest": "what the modifier does to the geometry or data (its parameters and results), the reference application's own list of object kinds that accept it, its default names and panel, and its own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierOcean in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2375"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierOcean in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1275"
  },
  {
   "id": "D8-BLENDER-MODIFIER-0058",
-  "split_id": "D8-BLENDER-SPLITB-2376",
+  "split_id": "D8-BLENDER-SPLITB-1276",
   "test": "extra::FamCensusSixtyTwoModifierParticleInstance",
   "program": "blender",
   "op": "object.modifier_add particle_instance",
@@ -2008,11 +2008,11 @@
    }
   ],
   "rest": "what the modifier does to the geometry or data (its parameters and results), the reference application's own list of object kinds that accept it, its default names and panel, and its own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierParticleInstance in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2376"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierParticleInstance in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1276"
  },
  {
   "id": "D8-BLENDER-MODIFIER-0059",
-  "split_id": "D8-BLENDER-SPLITB-2377",
+  "split_id": "D8-BLENDER-SPLITB-1277",
   "test": "extra::FamCensusSixtyTwoModifierParticleSystem",
   "program": "blender",
   "op": "object.modifier_add particle_system",
@@ -2053,11 +2053,11 @@
    }
   ],
   "rest": "what the modifier does to the geometry or data (its parameters and results), the reference application's own list of object kinds that accept it, its default names and panel, and its own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierParticleSystem in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2377"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierParticleSystem in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1277"
  },
  {
   "id": "D8-BLENDER-MODIFIER-0066",
-  "split_id": "D8-BLENDER-SPLITB-2378",
+  "split_id": "D8-BLENDER-SPLITB-1278",
   "test": "extra::FamCensusSixtyTwoModifierSoftBody",
   "program": "blender",
   "op": "object.modifier_add soft_body",
@@ -2098,11 +2098,11 @@
    }
   ],
   "rest": "what the modifier does to the geometry or data (its parameters and results), the reference application's own list of object kinds that accept it, its default names and panel, and its own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierSoftBody in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2378"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierSoftBody in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1278"
  },
  {
   "id": "D8-BLENDER-MODIFIER-0069",
-  "split_id": "D8-BLENDER-SPLITB-2379",
+  "split_id": "D8-BLENDER-SPLITB-1279",
   "test": "extra::FamCensusSixtyTwoModifierSurfaceDeform",
   "program": "blender",
   "op": "object.modifier_add surface_deform",
@@ -2143,11 +2143,11 @@
    }
   ],
   "rest": "what the modifier does to the geometry or data (its parameters and results), the reference application's own list of object kinds that accept it, its default names and panel, and its own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierSurfaceDeform in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2379"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierSurfaceDeform in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1279"
  },
  {
   "id": "D8-BLENDER-MODIFIER-0070",
-  "split_id": "D8-BLENDER-SPLITB-2380",
+  "split_id": "D8-BLENDER-SPLITB-1280",
   "test": "extra::FamCensusSixtyTwoModifierSurface",
   "program": "blender",
   "op": "object.modifier_add surface",
@@ -2188,11 +2188,11 @@
    }
   ],
   "rest": "what the modifier does to the geometry or data (its parameters and results), the reference application's own list of object kinds that accept it, its default names and panel, and its own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierSurface in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2380"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierSurface in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1280"
  },
  {
   "id": "D8-BLENDER-MODIFIER-0077",
-  "split_id": "D8-BLENDER-SPLITB-2381",
+  "split_id": "D8-BLENDER-SPLITB-1281",
   "test": "extra::FamCensusSixtyTwoModifierVolumeDisplace",
   "program": "blender",
   "op": "object.modifier_add volume_displace",
@@ -2233,11 +2233,11 @@
    }
   ],
   "rest": "what the modifier does to the geometry or data (its parameters and results), the reference application's own list of object kinds that accept it, its default names and panel, and its own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierVolumeDisplace in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2381"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierVolumeDisplace in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1281"
  },
  {
   "id": "D8-BLENDER-MODIFIER-0078",
-  "split_id": "D8-BLENDER-SPLITB-2382",
+  "split_id": "D8-BLENDER-SPLITB-1282",
   "test": "extra::FamCensusSixtyTwoModifierVolumeToMesh",
   "program": "blender",
   "op": "object.modifier_add volume_to_mesh",
@@ -2278,11 +2278,11 @@
    }
   ],
   "rest": "what the modifier does to the geometry or data (its parameters and results), the reference application's own list of object kinds that accept it, its default names and panel, and its own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierVolumeToMesh in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2382"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoModifierVolumeToMesh in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1282"
  },
  {
   "id": "D8-BLENDER-OBJECT-0033",
-  "split_id": "D8-BLENDER-SPLITB-2383",
+  "split_id": "D8-BLENDER-SPLITB-1283",
   "test": "extra::FamCensusSixtyTwoObjectDelete",
   "program": "blender",
   "op": "object.delete",
@@ -2315,11 +2315,11 @@
    }
   ],
   "rest": "what happens to the data the objects used, their children, constraints and references, the reference application's confirmation and options, and its own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoObjectDelete in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2383"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoObjectDelete in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1283"
  },
  {
   "id": "D8-BLENDER-COLLECTI-0001",
-  "split_id": "D8-BLENDER-SPLITB-2384",
+  "split_id": "D8-BLENDER-SPLITB-1284",
   "test": "extra::FamCensusSixtyTwoCollectionCreate",
   "program": "blender",
   "op": "collection.create",
@@ -2352,11 +2352,11 @@
    }
   ],
   "rest": "where the reference application puts the new collection in its hierarchy, its colour tags and flags, the options of its operator, and its own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoCollectionCreate in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2384"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoCollectionCreate in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1284"
  },
  {
   "id": "D8-BLENDER-COLLECTI-0013",
-  "split_id": "D8-BLENDER-SPLITB-2385",
+  "split_id": "D8-BLENDER-SPLITB-1285",
   "test": "extra::FamCensusSixtyTwoCollectionObjectsAddActive",
   "program": "blender",
   "op": "collection.objects_add_active",
@@ -2389,11 +2389,11 @@
    }
   ],
   "rest": "the reference application's own definition of the active object's collection set, its handling of the scene collection and linked data, and its own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoCollectionObjectsAddActive in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2385"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoCollectionObjectsAddActive in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1285"
  },
  {
   "id": "D8-BLENDER-COLLECTI-0014",
-  "split_id": "D8-BLENDER-SPLITB-2386",
+  "split_id": "D8-BLENDER-SPLITB-1286",
   "test": "extra::FamCensusSixtyTwoCollectionObjectsRemove",
   "program": "blender",
   "op": "collection.objects_remove",
@@ -2426,11 +2426,11 @@
    }
   ],
   "rest": "the reference application's chooser for the collection, its handling of the last collection of an object and of linked data, and its own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoCollectionObjectsRemove in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2386"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoCollectionObjectsRemove in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1286"
  },
  {
   "id": "D8-BLENDER-COLLECTI-0015",
-  "split_id": "D8-BLENDER-SPLITB-2387",
+  "split_id": "D8-BLENDER-SPLITB-1287",
   "test": "extra::FamCensusSixtyTwoCollectionObjectsRemoveActive",
   "program": "blender",
   "op": "collection.objects_remove_active",
@@ -2463,11 +2463,11 @@
    }
   ],
   "rest": "the reference application's treatment of child collections and instances, and its own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoCollectionObjectsRemoveActive in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2387"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoCollectionObjectsRemoveActive in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1287"
  },
  {
   "id": "D8-BLENDER-COLLECTI-0016",
-  "split_id": "D8-BLENDER-SPLITB-2388",
+  "split_id": "D8-BLENDER-SPLITB-1288",
   "test": "extra::FamCensusSixtyTwoCollectionObjectsRemoveAll",
   "program": "blender",
   "op": "collection.objects_remove_all",
@@ -2500,6 +2500,6 @@
    }
   ],
   "rest": "the reference application's treatment of objects that belong to no collection (orphan data and deletion), and its own file format",
-  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoCollectionObjectsRemoveAll in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-2388"
+  "notes": "P2 census62 2026-12-31: test extra::FamCensusSixtyTwoCollectionObjectsRemoveAll in dino8-kernel/tests/extra/fam_censussixtytwo_tests.cpp, scenarios from tools/xo/family_harness/gen_censussixtytwo.py (oracle: a separate Python model of the scene document, its operators, undo journal and save text; Dino 8's own operator, kind and modifier tables); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the Dino 8 scene document model, remainder in open row D8-BLENDER-SPLITB-1288"
  }
 ]
