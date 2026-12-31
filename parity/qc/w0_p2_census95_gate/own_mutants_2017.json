@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 49,
+"original": "MkSwitch(\"armature.pose.mirror\", false),",
+"mutated": "MkSwitch(\"armature.pose.mirror\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 49,
+"original": "MkSwitch(\"armature.pose.mirror\", false),",
+"mutated": "MkSwitch(\"armature.pose.mirrorx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

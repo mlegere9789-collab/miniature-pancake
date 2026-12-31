@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 59,
+"original": "MkWhole(\"sculpt.pose.smooth_iterations\", 4, 0, 100),",
+"mutated": "MkWhole(\"sculpt.pose.smooth_iterations\", 5, 0, 100),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 59,
+"original": "MkWhole(\"sculpt.pose.smooth_iterations\", 4, 0, 100),",
+"mutated": "MkWhole(\"sculpt.pose.smooth_iterationsx\", 4, 0, 100),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 59,
+"original": "MkWhole(\"sculpt.pose.smooth_iterations\", 4, 0, 100),",
+"mutated": "MkWhole(\"sculpt.pose.smooth_iterations\", 4, 1, 100),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 59,
+"original": "MkWhole(\"sculpt.pose.smooth_iterations\", 4, 0, 100),",
+"mutated": "MkWhole(\"sculpt.pose.smooth_iterations\", 4, -1, 100),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 59,
+"original": "MkWhole(\"sculpt.pose.smooth_iterations\", 4, 0, 100),",
+"mutated": "MkWhole(\"sculpt.pose.smooth_iterations\", 4, 0, 101),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 59,
+"original": "MkWhole(\"sculpt.pose.smooth_iterations\", 4, 0, 100),",
+"mutated": "MkWhole(\"sculpt.pose.smooth_iterations\", 4, 0, 99),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 32,
+"original": "MkChoice(\"anim.key.type\", {\"keyframe\", \"breakdown\", \"moving_hold\", \"extreme\", \"jitter\", \"generated\"}, \"keyframe\"),",
+"mutated": "MkChoice(\"anim.key.type\", {\"keyframe\", \"breakdown\", \"moving_hold\", \"extreme\", \"jitter\", \"generated\"}, \"breakdown\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 32,
+"original": "MkChoice(\"anim.key.type\", {\"keyframe\", \"breakdown\", \"moving_hold\", \"extreme\", \"jitter\", \"generated\"}, \"keyframe\"),",
+"mutated": "MkChoice(\"anim.key.typex\", {\"keyframe\", \"breakdown\", \"moving_hold\", \"extreme\", \"jitter\", \"generated\"}, \"keyframe\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 32,
+"original": "MkChoice(\"anim.key.type\", {\"keyframe\", \"breakdown\", \"moving_hold\", \"extreme\", \"jitter\", \"generated\"}, \"keyframe\"),",
+"mutated": "MkChoice(\"anim.key.type\", {\"keyframez\", \"breakdown\", \"moving_hold\", \"extreme\", \"jitter\", \"generated\"}, \"keyframe\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 32,
+"original": "MkChoice(\"anim.key.type\", {\"keyframe\", \"breakdown\", \"moving_hold\", \"extreme\", \"jitter\", \"generated\"}, \"keyframe\"),",
+"mutated": "MkChoice(\"anim.key.type\", {\"keyframe\", \"breakdown\", \"moving_hold\", \"extreme\", \"jitter\"}, \"keyframe\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/anim_physics_settings_census95.h",
+"line": 32,
+"original": "MkChoice(\"anim.key.type\", {\"keyframe\", \"breakdown\", \"moving_hold\", \"extreme\", \"jitter\", \"generated\"}, \"keyframe\"),",
+"mutated": "MkChoice(\"anim.key.type\", {\"keyframe\", \"breakdown\", \"moving_hold\", \"extreme\", \"jitter\", \"generated\", \"zz\"}, \"keyframe\"),",
+"status": "killed",
+"round": "word added"
+}
+]
