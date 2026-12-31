@@ -595,6 +595,7 @@ def create_clauses(op):
              "object w|%s|0|%s||" % (kind, ROOT_NAME), "object  lead|%s|0|%s|" % (kind, ROOT_NAME), "object a:b|%s|0|%s|" % (kind, ROOT_NAME),
              "object ok|%s|1|%s|" % (kind, ROOT_NAME), "object -|%s|0|%s|" % (kind, ROOT_NAME), "mode object", "mode edit", "scene 2", "what", "mode sideways", "active_object nobody", "active_object -", "active_collection Nowhere"]
     g.load("\n".join(lines) + "\n", 14)
+    g.run("collection.objects_remove", [ROOT_NAME], False)
     g.run("object.select_set", ["-", "1"], True)
     g.run(op, (), True)
     g.undo(True)
