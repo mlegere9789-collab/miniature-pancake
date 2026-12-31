@@ -1,0 +1,2081 @@
+{
+ "batch_id": "p2-census85",
+ "branch": "w0-p2-census85",
+ "scope_note": "These credits cover 44 Enscape rows (assets, materials, cameras, saved views, lens, video and image output) whose feature the kernel has as a typed option settings table and, for 15 of them, a small closed-form helper; each row is rewritten into a measurable clause set (declared kind and default, accepted and refused texts, save and reload, load counting, undo and redo, and the helper formula where one exists) and pinned by tables from an independent Python model and independently written formulas; none claims equality with the reference application, and every remainder is an open SPLITB row.",
+ "claim_map": {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "note": "Claimed code: the option settings table header vantage_option_settings.h: lines 28-179 (BuildRegistry, Registry, FindSpec and the Model class: Has/Get/Number/Set/ResetKey/Undo/Redo/UndoDepth/RedoDepth/Save/Load/Reset) and lines 181-319 (the closed-form helpers ShutterSeconds, FocalMm, FovDegrees, MotionBlurActive, IdColour, Premultiply, Unpremultiply, PlaceFrame, SnapOffset, LodBlend, MeshFormatOf, FilterAssets, DetailUsed, LensEffectActive, TriplanarWeights, LoopPhase); and the relied-on parts of model_settings_table.h that it reuses (TrimBlanks, Lower, the Mk builders, RealText at lines 36-110, AllDigits and Canonical at lines 184-267; the colour kind is not used by any of these 44 rows, is not run, produced no mutants and is not claimed). Every mutant the tool generates (--max-per-line 100, --max 3000, above the candidate count, nothing sampled out), at the branch tip. The Mk builder calls in BuildRegistry (keys, defaults, bounds, words, limits) are additionally covered by hand-made mutants (own_mutants_*.json; key renamed and shortened, defaults flipped or changed, words dropped, added or renamed, every numeric argument changed, text limits and empty rule changed); all killed or labelled.",
+  "tests_run": "all 44 tests of the family (filter FamCensusEightyFive)",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census85_gate/options.json",
+    "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+    "lines": "28-179",
+    "what": "the option settings registry and model",
+    "excluded": "nothing",
+    "rows": [
+     "D8-ENSCAPE-VIEWS-0001",
+     "D8-ENSCAPE-VIEWS-0002",
+     "D8-ENSCAPE-VIEWS-0004",
+     "D8-ENSCAPE-VIEWS-0006",
+     "D8-ENSCAPE-VIEWS-0007",
+     "D8-ENSCAPE-VIEWS-0008",
+     "D8-ENSCAPE-VIEWS-0009",
+     "D8-ENSCAPE-VIEWS-0010",
+     "D8-ENSCAPE-VIEWS-0012",
+     "D8-ENSCAPE-CAMERA-0012",
+     "D8-ENSCAPE-CAMERA-0014",
+     "D8-ENSCAPE-CAMERA-0015",
+     "D8-ENSCAPE-CAMERA-0021",
+     "D8-ENSCAPE-CAMERA-0022",
+     "D8-ENSCAPE-VIDEO-0010",
+     "D8-ENSCAPE-VIDEO-0015",
+     "D8-ENSCAPE-VIDEO-0017",
+     "D8-ENSCAPE-VIDEO-0019",
+     "D8-ENSCAPE-EXPORT-0001",
+     "D8-ENSCAPE-EXPORT-0004",
+     "D8-ENSCAPE-EXPORT-0006",
+     "D8-ENSCAPE-EXPORT-0007",
+     "D8-ENSCAPE-EXPORT-0020",
+     "D8-ENSCAPE-ASSETS-0002",
+     "D8-ENSCAPE-ASSETS-0003",
+     "D8-ENSCAPE-ASSETS-0004",
+     "D8-ENSCAPE-ASSETS-0005",
+     "D8-ENSCAPE-ASSETS-0006",
+     "D8-ENSCAPE-ASSETS-0008",
+     "D8-ENSCAPE-ASSETS-0009",
+     "D8-ENSCAPE-ASSETS-0010",
+     "D8-ENSCAPE-ASSETS-0012",
+     "D8-ENSCAPE-ASSETS-0013",
+     "D8-ENSCAPE-ASSETS-0017",
+     "D8-ENSCAPE-ASSETS-0018",
+     "D8-ENSCAPE-ASSETS-0019",
+     "D8-ENSCAPE-MATERIAL-0001",
+     "D8-ENSCAPE-MATERIAL-0015",
+     "D8-ENSCAPE-MATERIAL-0017",
+     "D8-ENSCAPE-MATERIAL-0019",
+     "D8-ENSCAPE-MATERIAL-0026",
+     "D8-ENSCAPE-MATERIAL-0030",
+     "D8-ENSCAPE-LENS-0004",
+     "D8-ENSCAPE-LENS-0014"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census85_gate/helpers.json",
+    "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+    "lines": "181-319",
+    "what": "the closed-form helpers the options drive",
+    "excluded": "nothing",
+    "rows": [
+     "D8-ENSCAPE-VIEWS-0001",
+     "D8-ENSCAPE-VIEWS-0002",
+     "D8-ENSCAPE-VIEWS-0004",
+     "D8-ENSCAPE-VIEWS-0006",
+     "D8-ENSCAPE-VIEWS-0007",
+     "D8-ENSCAPE-VIEWS-0008",
+     "D8-ENSCAPE-VIEWS-0009",
+     "D8-ENSCAPE-VIEWS-0010",
+     "D8-ENSCAPE-VIEWS-0012",
+     "D8-ENSCAPE-CAMERA-0012",
+     "D8-ENSCAPE-CAMERA-0014",
+     "D8-ENSCAPE-CAMERA-0015",
+     "D8-ENSCAPE-CAMERA-0021",
+     "D8-ENSCAPE-CAMERA-0022",
+     "D8-ENSCAPE-VIDEO-0010",
+     "D8-ENSCAPE-VIDEO-0015",
+     "D8-ENSCAPE-VIDEO-0017",
+     "D8-ENSCAPE-VIDEO-0019",
+     "D8-ENSCAPE-EXPORT-0001",
+     "D8-ENSCAPE-EXPORT-0004",
+     "D8-ENSCAPE-EXPORT-0006",
+     "D8-ENSCAPE-EXPORT-0007",
+     "D8-ENSCAPE-EXPORT-0020",
+     "D8-ENSCAPE-ASSETS-0002",
+     "D8-ENSCAPE-ASSETS-0003",
+     "D8-ENSCAPE-ASSETS-0004",
+     "D8-ENSCAPE-ASSETS-0005",
+     "D8-ENSCAPE-ASSETS-0006",
+     "D8-ENSCAPE-ASSETS-0008",
+     "D8-ENSCAPE-ASSETS-0009",
+     "D8-ENSCAPE-ASSETS-0010",
+     "D8-ENSCAPE-ASSETS-0012",
+     "D8-ENSCAPE-ASSETS-0013",
+     "D8-ENSCAPE-ASSETS-0017",
+     "D8-ENSCAPE-ASSETS-0018",
+     "D8-ENSCAPE-ASSETS-0019",
+     "D8-ENSCAPE-MATERIAL-0001",
+     "D8-ENSCAPE-MATERIAL-0015",
+     "D8-ENSCAPE-MATERIAL-0017",
+     "D8-ENSCAPE-MATERIAL-0019",
+     "D8-ENSCAPE-MATERIAL-0026",
+     "D8-ENSCAPE-MATERIAL-0030",
+     "D8-ENSCAPE-LENS-0004",
+     "D8-ENSCAPE-LENS-0014"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census85_gate/table.json",
+    "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+    "lines": "36-110, 184-267",
+    "what": "the setting kinds, builders and text checker the registry reuses",
+    "excluded": "the colour kind and the unused SketchUp registry and Model of the same header (lines 111-183 and 269-end), which these rows do not use",
+    "rows": [
+     "D8-ENSCAPE-VIEWS-0001",
+     "D8-ENSCAPE-VIEWS-0002",
+     "D8-ENSCAPE-VIEWS-0004",
+     "D8-ENSCAPE-VIEWS-0006",
+     "D8-ENSCAPE-VIEWS-0007",
+     "D8-ENSCAPE-VIEWS-0008",
+     "D8-ENSCAPE-VIEWS-0009",
+     "D8-ENSCAPE-VIEWS-0010",
+     "D8-ENSCAPE-VIEWS-0012",
+     "D8-ENSCAPE-CAMERA-0012",
+     "D8-ENSCAPE-CAMERA-0014",
+     "D8-ENSCAPE-CAMERA-0015",
+     "D8-ENSCAPE-CAMERA-0021",
+     "D8-ENSCAPE-CAMERA-0022",
+     "D8-ENSCAPE-VIDEO-0010",
+     "D8-ENSCAPE-VIDEO-0015",
+     "D8-ENSCAPE-VIDEO-0017",
+     "D8-ENSCAPE-VIDEO-0019",
+     "D8-ENSCAPE-EXPORT-0001",
+     "D8-ENSCAPE-EXPORT-0004",
+     "D8-ENSCAPE-EXPORT-0006",
+     "D8-ENSCAPE-EXPORT-0007",
+     "D8-ENSCAPE-EXPORT-0020",
+     "D8-ENSCAPE-ASSETS-0002",
+     "D8-ENSCAPE-ASSETS-0003",
+     "D8-ENSCAPE-ASSETS-0004",
+     "D8-ENSCAPE-ASSETS-0005",
+     "D8-ENSCAPE-ASSETS-0006",
+     "D8-ENSCAPE-ASSETS-0008",
+     "D8-ENSCAPE-ASSETS-0009",
+     "D8-ENSCAPE-ASSETS-0010",
+     "D8-ENSCAPE-ASSETS-0012",
+     "D8-ENSCAPE-ASSETS-0013",
+     "D8-ENSCAPE-ASSETS-0017",
+     "D8-ENSCAPE-ASSETS-0018",
+     "D8-ENSCAPE-ASSETS-0019",
+     "D8-ENSCAPE-MATERIAL-0001",
+     "D8-ENSCAPE-MATERIAL-0015",
+     "D8-ENSCAPE-MATERIAL-0017",
+     "D8-ENSCAPE-MATERIAL-0019",
+     "D8-ENSCAPE-MATERIAL-0026",
+     "D8-ENSCAPE-MATERIAL-0030",
+     "D8-ENSCAPE-LENS-0004",
+     "D8-ENSCAPE-LENS-0014"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-ENSCAPE-VIEWS-0001",
+   "tests": [
+    "extra::FamCensusEightyFiveViewFovDegrees"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census85_gate/options.json",
+    "parity/qc/w0_p2_census85_gate/helpers.json",
+    "parity/qc/w0_p2_census85_gate/table.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5050"
+   ]
+  },
+  {
+   "id": "D8-ENSCAPE-VIEWS-0002",
+   "tests": [
+    "extra::FamCensusEightyFiveViewName"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census85_gate/options.json",
+    "parity/qc/w0_p2_census85_gate/helpers.json",
+    "parity/qc/w0_p2_census85_gate/table.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5051"
+   ]
+  },
+  {
+   "id": "D8-ENSCAPE-VIEWS-0004",
+   "tests": [
+    "extra::FamCensusEightyFiveViewOrthoScale"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census85_gate/options.json",
+    "parity/qc/w0_p2_census85_gate/helpers.json",
+    "parity/qc/w0_p2_census85_gate/table.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5052"
+   ]
+  },
+  {
+   "id": "D8-ENSCAPE-VIEWS-0006",
+   "tests": [
+    "extra::FamCensusEightyFiveViewFollowHostCamera"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census85_gate/options.json",
+    "parity/qc/w0_p2_census85_gate/helpers.json",
+    "parity/qc/w0_p2_census85_gate/table.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5053"
+   ]
+  },
+  {
+   "id": "D8-ENSCAPE-VIEWS-0007",
+   "tests": [
+    "extra::FamCensusEightyFiveViewLayerOverride"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census85_gate/options.json",
+    "parity/qc/w0_p2_census85_gate/helpers.json",
+    "parity/qc/w0_p2_census85_gate/table.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5054"
+   ]
+  },
+  {
+   "id": "D8-ENSCAPE-VIEWS-0008",
+   "tests": [
+    "extra::FamCensusEightyFiveViewFogDensity"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census85_gate/options.json",
+    "parity/qc/w0_p2_census85_gate/helpers.json",
+    "parity/qc/w0_p2_census85_gate/table.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5055"
+   ]
+  },
+  {
+   "id": "D8-ENSCAPE-VIEWS-0009",
+   "tests": [
+    "extra::FamCensusEightyFiveViewTimeOfDay"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census85_gate/options.json",
+    "parity/qc/w0_p2_census85_gate/helpers.json",
+    "parity/qc/w0_p2_census85_gate/table.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5056"
+   ]
+  },
+  {
+   "id": "D8-ENSCAPE-VIEWS-0010",
+   "tests": [
+    "extra::FamCensusEightyFiveViewTransitionSeconds"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census85_gate/options.json",
+    "parity/qc/w0_p2_census85_gate/helpers.json",
+    "parity/qc/w0_p2_census85_gate/table.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5057"
+   ]
+  },
+  {
+   "id": "D8-ENSCAPE-VIEWS-0012",
+   "tests": [
+    "extra::FamCensusEightyFiveViewStartupSource"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census85_gate/options.json",
+    "parity/qc/w0_p2_census85_gate/helpers.json",
+    "parity/qc/w0_p2_census85_gate/table.json"
+   ],
+   "own_mutants": 9,
+   "own_killed": 9,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5058"
+   ]
+  },
+  {
+   "id": "D8-ENSCAPE-CAMERA-0012",
+   "tests": [
+    "extra::FamCensusEightyFiveCameraMotionBlur"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "motion blur is drawn exactly when it is switched on, the output is a clip and the camera or an asset moves, over all sixteen combinations"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census85_gate/options.json",
+    "parity/qc/w0_p2_census85_gate/helpers.json",
+    "parity/qc/w0_p2_census85_gate/table.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5059"
+   ]
+  },
+  {
+   "id": "D8-ENSCAPE-CAMERA-0014",
+   "tests": [
+    "extra::FamCensusEightyFiveCameraEyeHeight"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census85_gate/options.json",
+    "parity/qc/w0_p2_census85_gate/helpers.json",
+    "parity/qc/w0_p2_census85_gate/table.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5060"
+   ]
+  },
+  {
+   "id": "D8-ENSCAPE-CAMERA-0015",
+   "tests": [
+    "extra::FamCensusEightyFiveCameraLensPreset"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the focal length of each preset is 18, 35 or 85 millimetres (0 for any other word) and the field of view equals twice the arctangent of half the sensor width over the focal length, to 1e-9 relative"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census85_gate/options.json",
+    "parity/qc/w0_p2_census85_gate/helpers.json",
+    "parity/qc/w0_p2_census85_gate/table.json"
+   ],
+   "own_mutants": 9,
+   "own_killed": 9,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5061"
+   ]
+  },
+  {
+   "id": "D8-ENSCAPE-CAMERA-0021",
+   "tests": [
+    "extra::FamCensusEightyFiveCameraDofFNumber"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census85_gate/options.json",
+    "parity/qc/w0_p2_census85_gate/helpers.json",
+    "parity/qc/w0_p2_census85_gate/table.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5062"
+   ]
+  },
+  {
+   "id": "D8-ENSCAPE-CAMERA-0022",
+   "tests": [
+    "extra::FamCensusEightyFiveCameraRollDegrees"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census85_gate/options.json",
+    "parity/qc/w0_p2_census85_gate/helpers.json",
+    "parity/qc/w0_p2_census85_gate/table.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5063"
+   ]
+  },
+  {
+   "id": "D8-ENSCAPE-VIDEO-0010",
+   "tests": [
+    "extra::FamCensusEightyFiveVideoQuality"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census85_gate/options.json",
+    "parity/qc/w0_p2_census85_gate/helpers.json",
+    "parity/qc/w0_p2_census85_gate/table.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5064"
+   ]
+  },
+  {
+   "id": "D8-ENSCAPE-VIDEO-0015",
+   "tests": [
+    "extra::FamCensusEightyFiveVideoPanoramic"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census85_gate/options.json",
+    "parity/qc/w0_p2_census85_gate/helpers.json",
+    "parity/qc/w0_p2_census85_gate/table.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5065"
+   ]
+  },
+  {
+   "id": "D8-ENSCAPE-VIDEO-0017",
+   "tests": [
+    "extra::FamCensusEightyFiveVideoPreviewFraction"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census85_gate/options.json",
+    "parity/qc/w0_p2_census85_gate/helpers.json",
+    "parity/qc/w0_p2_census85_gate/table.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5066"
+   ]
+  },
+  {
+   "id": "D8-ENSCAPE-VIDEO-0019",
+   "tests": [
+    "extra::FamCensusEightyFiveVideoShutterAngle"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the shutter exposure time of a frame equals the shutter angle divided by 360 times the frame rate, at every angle and rate offered (a 0.1 per cent error in any term changes the result beyond the tolerance of 1e-9 relative)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census85_gate/options.json",
+    "parity/qc/w0_p2_census85_gate/helpers.json",
+    "parity/qc/w0_p2_census85_gate/table.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5067"
+   ]
+  },
+  {
+   "id": "D8-ENSCAPE-EXPORT-0001",
+   "tests": [
+    "extra::FamCensusEightyFiveOutputWidth"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census85_gate/options.json",
+    "parity/qc/w0_p2_census85_gate/helpers.json",
+    "parity/qc/w0_p2_census85_gate/table.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5068"
+   ]
+  },
+  {
+   "id": "D8-ENSCAPE-EXPORT-0004",
+   "tests": [
+    "extra::FamCensusEightyFiveOutputAllViews"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census85_gate/options.json",
+    "parity/qc/w0_p2_census85_gate/helpers.json",
+    "parity/qc/w0_p2_census85_gate/table.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5069"
+   ]
+  },
+  {
+   "id": "D8-ENSCAPE-EXPORT-0006",
+   "tests": [
+    "extra::FamCensusEightyFiveOutputIdUniqueColours"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the identifier colour of an index is the index plus one times 2654435761 modulo 2 to the 24th, and a run of consecutive indices gives all distinct colours and never black"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census85_gate/options.json",
+    "parity/qc/w0_p2_census85_gate/helpers.json",
+    "parity/qc/w0_p2_census85_gate/table.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5070"
+   ]
+  },
+  {
+   "id": "D8-ENSCAPE-EXPORT-0007",
+   "tests": [
+    "extra::FamCensusEightyFiveOutputAlphaMode"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "premultiplying multiplies the channel by the alpha and unpremultiplying divides by it, giving zero where the alpha is zero"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census85_gate/options.json",
+    "parity/qc/w0_p2_census85_gate/helpers.json",
+    "parity/qc/w0_p2_census85_gate/table.json"
+   ],
+   "own_mutants": 9,
+   "own_killed": 9,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5071"
+   ]
+  },
+  {
+   "id": "D8-ENSCAPE-EXPORT-0020",
+   "tests": [
+    "extra::FamCensusEightyFiveOutputReport"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census85_gate/options.json",
+    "parity/qc/w0_p2_census85_gate/helpers.json",
+    "parity/qc/w0_p2_census85_gate/table.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5072"
+   ]
+  },
+  {
+   "id": "D8-ENSCAPE-ASSETS-0002",
+   "tests": [
+    "extra::FamCensusEightyFiveAssetSearchText"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the search returns the library indices whose category equals the chosen one (empty chooses all) and whose name contains the text (empty matches all), letter case ignored, in library order"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census85_gate/options.json",
+    "parity/qc/w0_p2_census85_gate/helpers.json",
+    "parity/qc/w0_p2_census85_gate/table.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5073"
+   ]
+  },
+  {
+   "id": "D8-ENSCAPE-ASSETS-0003",
+   "tests": [
+    "extra::FamCensusEightyFiveAssetAlignToNormal"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the placement frame has its origin at the hit point and its up axis along the unit normal, the other two axes orthonormal and reached by the smallest rotation from the world up axis (axis and angle form), and a zero normal fails"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census85_gate/options.json",
+    "parity/qc/w0_p2_census85_gate/helpers.json",
+    "parity/qc/w0_p2_census85_gate/table.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5074"
+   ]
+  },
+  {
+   "id": "D8-ENSCAPE-ASSETS-0004",
+   "tests": [
+    "extra::FamCensusEightyFiveAssetScale"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census85_gate/options.json",
+    "parity/qc/w0_p2_census85_gate/helpers.json",
+    "parity/qc/w0_p2_census85_gate/table.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5075"
+   ]
+  },
+  {
+   "id": "D8-ENSCAPE-ASSETS-0005",
+   "tests": [
+    "extra::FamCensusEightyFiveAssetDisplay"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the representation used is full when rendering and the display choice otherwise"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census85_gate/options.json",
+    "parity/qc/w0_p2_census85_gate/helpers.json",
+    "parity/qc/w0_p2_census85_gate/table.json"
+   ],
+   "own_mutants": 9,
+   "own_killed": 9,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5076"
+   ]
+  },
+  {
+   "id": "D8-ENSCAPE-ASSETS-0006",
+   "tests": [
+    "extra::FamCensusEightyFiveAssetLibraryId"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census85_gate/options.json",
+    "parity/qc/w0_p2_census85_gate/helpers.json",
+    "parity/qc/w0_p2_census85_gate/table.json"
+   ],
+   "own_mutants": 10,
+   "own_killed": 10,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5077"
+   ]
+  },
+  {
+   "id": "D8-ENSCAPE-ASSETS-0008",
+   "tests": [
+    "extra::FamCensusEightyFiveAssetSnapToGround"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the ground snapping shift is the ground height minus the lowest point"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census85_gate/options.json",
+    "parity/qc/w0_p2_census85_gate/helpers.json",
+    "parity/qc/w0_p2_census85_gate/table.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5078"
+   ]
+  },
+  {
+   "id": "D8-ENSCAPE-ASSETS-0009",
+   "tests": [
+    "extra::FamCensusEightyFiveAssetVariant"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census85_gate/options.json",
+    "parity/qc/w0_p2_census85_gate/helpers.json",
+    "parity/qc/w0_p2_census85_gate/table.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5079"
+   ]
+  },
+  {
+   "id": "D8-ENSCAPE-ASSETS-0010",
+   "tests": [
+    "extra::FamCensusEightyFiveAssetMotionLoop"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the position in a loop is the time modulo the loop length, zero when the length is not positive"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census85_gate/options.json",
+    "parity/qc/w0_p2_census85_gate/helpers.json",
+    "parity/qc/w0_p2_census85_gate/table.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5080"
+   ]
+  },
+  {
+   "id": "D8-ENSCAPE-ASSETS-0012",
+   "tests": [
+    "extra::FamCensusEightyFiveAssetGrowthStage"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census85_gate/options.json",
+    "parity/qc/w0_p2_census85_gate/helpers.json",
+    "parity/qc/w0_p2_census85_gate/table.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5081"
+   ]
+  },
+  {
+   "id": "D8-ENSCAPE-ASSETS-0013",
+   "tests": [
+    "extra::FamCensusEightyFiveAssetLodFadeWidth"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the detail weight is 0 up to half a fade width before the switch distance, 1 from half a fade width after it and a smooth step between, continuous across the whole range, a hard switch for no fade width"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census85_gate/options.json",
+    "parity/qc/w0_p2_census85_gate/helpers.json",
+    "parity/qc/w0_p2_census85_gate/table.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5082"
+   ]
+  },
+  {
+   "id": "D8-ENSCAPE-ASSETS-0017",
+   "tests": [
+    "extra::FamCensusEightyFiveAssetImportScale"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the mesh format of a file name comes from its last extension in any letter case: obj, fbx, gltf or glb (as gltf), and is empty for anything else including a name with nothing before the dot"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census85_gate/options.json",
+    "parity/qc/w0_p2_census85_gate/helpers.json",
+    "parity/qc/w0_p2_census85_gate/table.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5083"
+   ]
+  },
+  {
+   "id": "D8-ENSCAPE-ASSETS-0018",
+   "tests": [
+    "extra::FamCensusEightyFiveAssetPersonHeight"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census85_gate/options.json",
+    "parity/qc/w0_p2_census85_gate/helpers.json",
+    "parity/qc/w0_p2_census85_gate/table.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5084"
+   ]
+  },
+  {
+   "id": "D8-ENSCAPE-ASSETS-0019",
+   "tests": [
+    "extra::FamCensusEightyFiveAssetHiddenInView"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census85_gate/options.json",
+    "parity/qc/w0_p2_census85_gate/helpers.json",
+    "parity/qc/w0_p2_census85_gate/table.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5085"
+   ]
+  },
+  {
+   "id": "D8-ENSCAPE-MATERIAL-0001",
+   "tests": [
+    "extra::FamCensusEightyFiveMaterialRoughness"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census85_gate/options.json",
+    "parity/qc/w0_p2_census85_gate/helpers.json",
+    "parity/qc/w0_p2_census85_gate/table.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5086"
+   ]
+  },
+  {
+   "id": "D8-ENSCAPE-MATERIAL-0015",
+   "tests": [
+    "extra::FamCensusEightyFiveMaterialProjection"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the three weights are the absolute components raised to the sharpness over their sum, summing to one, and a zero normal is refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census85_gate/options.json",
+    "parity/qc/w0_p2_census85_gate/helpers.json",
+    "parity/qc/w0_p2_census85_gate/table.json"
+   ],
+   "own_mutants": 9,
+   "own_killed": 9,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5087"
+   ]
+  },
+  {
+   "id": "D8-ENSCAPE-MATERIAL-0017",
+   "tests": [
+    "extra::FamCensusEightyFiveMaterialEmissionLuminance"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census85_gate/options.json",
+    "parity/qc/w0_p2_census85_gate/helpers.json",
+    "parity/qc/w0_p2_census85_gate/table.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5088"
+   ]
+  },
+  {
+   "id": "D8-ENSCAPE-MATERIAL-0019",
+   "tests": [
+    "extra::FamCensusEightyFiveMaterialEmissionSource"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census85_gate/options.json",
+    "parity/qc/w0_p2_census85_gate/helpers.json",
+    "parity/qc/w0_p2_census85_gate/table.json"
+   ],
+   "own_mutants": 9,
+   "own_killed": 9,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5089"
+   ]
+  },
+  {
+   "id": "D8-ENSCAPE-MATERIAL-0026",
+   "tests": [
+    "extra::FamCensusEightyFiveMaterialMetallic"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "a reset puts the setting back at its declared default as one journaled change (none when it already is), undo restores the earlier value and redo the default again, and an unknown key is refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census85_gate/options.json",
+    "parity/qc/w0_p2_census85_gate/helpers.json",
+    "parity/qc/w0_p2_census85_gate/table.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5090"
+   ]
+  },
+  {
+   "id": "D8-ENSCAPE-MATERIAL-0030",
+   "tests": [
+    "extra::FamCensusEightyFiveMaterialPreset"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census85_gate/options.json",
+    "parity/qc/w0_p2_census85_gate/helpers.json",
+    "parity/qc/w0_p2_census85_gate/table.json"
+   ],
+   "own_mutants": 9,
+   "own_killed": 9,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5091"
+   ]
+  },
+  {
+   "id": "D8-ENSCAPE-LENS-0004",
+   "tests": [
+    "extra::FamCensusEightyFiveLensGlareRays"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census85_gate/options.json",
+    "parity/qc/w0_p2_census85_gate/helpers.json",
+    "parity/qc/w0_p2_census85_gate/table.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5092"
+   ]
+  },
+  {
+   "id": "D8-ENSCAPE-LENS-0014",
+   "tests": [
+    "extra::FamCensusEightyFiveLensSkipInPanorama"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "vignette, flare and glare are drawn for stills and clips but skipped for panoramas, bloom is drawn for all three, and an unknown kind or effect is not drawn"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census85_gate/options.json",
+    "parity/qc/w0_p2_census85_gate/helpers.json",
+    "parity/qc/w0_p2_census85_gate/table.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5093"
+   ]
+  }
+ ]
+}

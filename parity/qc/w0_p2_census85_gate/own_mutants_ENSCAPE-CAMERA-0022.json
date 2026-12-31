@@ -1,0 +1,50 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 43,
+  "original": "ms::MkReal(\"camera.roll_degrees\", 0, -180, 180, false),",
+  "mutated": "ms::MkReal(\"camera.roll_degreesx\", 0, -180, 180, false),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 43,
+  "original": "ms::MkReal(\"camera.roll_degrees\", 0, -180, 180, false),",
+  "mutated": "ms::MkReal(\"amera.roll_degrees\", 0, -180, 180, false),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 43,
+  "original": "ms::MkReal(\"camera.roll_degrees\", 0, -180, 180, false),",
+  "mutated": "ms::MkReal(\"camera.roll_degrees\", 1, -180, 180, false),",
+  "status": "killed",
+  "round": "argument 1 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 43,
+  "original": "ms::MkReal(\"camera.roll_degrees\", 0, -180, 180, false),",
+  "mutated": "ms::MkReal(\"camera.roll_degrees\", 0, -179, 180, false),",
+  "status": "killed",
+  "round": "argument 2 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 43,
+  "original": "ms::MkReal(\"camera.roll_degrees\", 0, -180, 180, false),",
+  "mutated": "ms::MkReal(\"camera.roll_degrees\", 0, -180, 181, false),",
+  "status": "killed",
+  "round": "argument 3 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 43,
+  "original": "ms::MkReal(\"camera.roll_degrees\", 0, -180, 180, false),",
+  "mutated": "ms::MkReal(\"camera.roll_degrees\", 0, -180, 180, true),",
+  "status": "killed",
+  "round": "argument 4 changed"
+ }
+]

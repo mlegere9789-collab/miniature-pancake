@@ -1,0 +1,26 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 49,
+  "original": "ms::MkSwitch(\"output.all_views\", false),",
+  "mutated": "ms::MkSwitch(\"output.all_viewsx\", false),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 49,
+  "original": "ms::MkSwitch(\"output.all_views\", false),",
+  "mutated": "ms::MkSwitch(\"utput.all_views\", false),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 49,
+  "original": "ms::MkSwitch(\"output.all_views\", false),",
+  "mutated": "ms::MkSwitch(\"output.all_views\", true),",
+  "status": "killed",
+  "round": "default flipped"
+ }
+]

@@ -1,0 +1,50 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 64,
+  "original": "ms::MkReal(\"asset.person_height\", 1.7, 1, 2.5, false),",
+  "mutated": "ms::MkReal(\"asset.person_heightx\", 1.7, 1, 2.5, false),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 64,
+  "original": "ms::MkReal(\"asset.person_height\", 1.7, 1, 2.5, false),",
+  "mutated": "ms::MkReal(\"sset.person_height\", 1.7, 1, 2.5, false),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 64,
+  "original": "ms::MkReal(\"asset.person_height\", 1.7, 1, 2.5, false),",
+  "mutated": "ms::MkReal(\"asset.person_height\", 2.2, 1, 2.5, false),",
+  "status": "killed",
+  "round": "argument 1 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 64,
+  "original": "ms::MkReal(\"asset.person_height\", 1.7, 1, 2.5, false),",
+  "mutated": "ms::MkReal(\"asset.person_height\", 1.7, 2, 2.5, false),",
+  "status": "killed",
+  "round": "argument 2 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 64,
+  "original": "ms::MkReal(\"asset.person_height\", 1.7, 1, 2.5, false),",
+  "mutated": "ms::MkReal(\"asset.person_height\", 1.7, 1, 3.0, false),",
+  "status": "killed",
+  "round": "argument 3 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 64,
+  "original": "ms::MkReal(\"asset.person_height\", 1.7, 1, 2.5, false),",
+  "mutated": "ms::MkReal(\"asset.person_height\", 1.7, 1, 2.5, true),",
+  "status": "killed",
+  "round": "argument 4 changed"
+ }
+]

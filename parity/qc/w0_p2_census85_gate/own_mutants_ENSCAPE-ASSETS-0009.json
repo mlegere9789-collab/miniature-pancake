@@ -1,0 +1,42 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 59,
+  "original": "ms::MkWhole(\"asset.variant\", 0, 0, 63),",
+  "mutated": "ms::MkWhole(\"asset.variantx\", 0, 0, 63),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 59,
+  "original": "ms::MkWhole(\"asset.variant\", 0, 0, 63),",
+  "mutated": "ms::MkWhole(\"sset.variant\", 0, 0, 63),",
+  "status": "killed",
+  "round": "key shortened"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 59,
+  "original": "ms::MkWhole(\"asset.variant\", 0, 0, 63),",
+  "mutated": "ms::MkWhole(\"asset.variant\", 1, 0, 63),",
+  "status": "killed",
+  "round": "argument 1 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 59,
+  "original": "ms::MkWhole(\"asset.variant\", 0, 0, 63),",
+  "mutated": "ms::MkWhole(\"asset.variant\", 0, 1, 63),",
+  "status": "killed",
+  "round": "argument 2 changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/vantage_option_settings.h",
+  "line": 59,
+  "original": "ms::MkWhole(\"asset.variant\", 0, 0, 63),",
+  "mutated": "ms::MkWhole(\"asset.variant\", 0, 0, 64),",
+  "status": "killed",
+  "round": "argument 3 changed"
+ }
+]
