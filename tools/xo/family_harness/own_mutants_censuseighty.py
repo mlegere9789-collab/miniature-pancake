@@ -176,6 +176,14 @@ def main():
         new_lines = list(mlines)
         new_lines[pn[0]] = mlines[pn[0]].replace("%.10g", lit)
         rounds.append((name, new_lines, {rid: (pn[0] + 1, mlines[pn[0]].strip(), new_lines[pn[0]].strip()) for rid in real_rows}, HM))
+    # the text rules of Canonical: control-character upper edge (0x1f, a unit separator, must be refused) and blanks removed before the length is counted
+    text_rows = [rid for k, ids in key_rows.items() if re.search(r'^\s+MkText\("%s",' % re.escape(k), lines[idx[k]]) for rid in ids]
+    for name, old, rep in (("control character edge lowered to 0x1f", "< 0x20", "< 0x1f"), ("length counted before blanks are removed", "if (t.size() > sp.max_len)", "if (raw.size() > sp.max_len)")):
+        pn2 = [n for n, l in enumerate(mlines) if old in l]
+        assert len(pn2) == 1 and text_rows, (name, pn2)
+        new_lines = list(mlines)
+        new_lines[pn2[0]] = mlines[pn2[0]].replace(old, rep)
+        rounds.append((name, new_lines, {rid: (pn2[0] + 1, mlines[pn2[0]].strip(), new_lines[pn2[0]].strip()) for rid in text_rows}, HM))
     per_row = {r["id"]: [] for r in rows}
     ovl = os.path.join(scratch, "ovl")
     for name, new, meta, hfile in rounds:
