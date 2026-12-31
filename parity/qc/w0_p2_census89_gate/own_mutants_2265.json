@@ -1,38 +1,6 @@
 [
  {
   "file": "dino8-kernel/include/dino8/kernel/workspace_layout_censuseightynine.h",
-  "line": 133,
-  "original": "MkItem(P, \"Build\", \"Architecture\", {\"wall\", \"door\", \"window\", \"column\", \"floor\", \"roof\", \"ceiling\"}),",
-  "mutated": "MkItem(P, \"Build\", \"Architecture\", {\"wall\", \"door\", \"window\", \"column\", \"floor\", \"roof\", \"ceilingZ\"}),",
-  "operator": "table-string",
-  "status": "killed (test)"
- },
- {
-  "file": "dino8-kernel/include/dino8/kernel/workspace_layout_censuseightynine.h",
-  "line": 142,
-  "original": "MkItem(P, \"Text\", \"Annotate\", {\"text\", \"spell_check\"}),",
-  "mutated": "MkItem(P, \"Text\", \"AnnotateZ\", {\"text\", \"spell_check\"}),",
-  "operator": "table-string",
-  "status": "killed (test)"
- },
- {
-  "file": "dino8-kernel/include/dino8/kernel/workspace_layout_censuseightynine.h",
-  "line": 157,
-  "original": "MkItem(B, \"Sandbox\", \"\", {\"from_contours\", \"from_scratch\", \"smoove\", \"stamp\", \"drape\", \"add_detail\", \"flip_edge\"}),",
-  "mutated": "MkItem(B, \"Sandbox\", \"\", {\"from_contours\", \"from_scratch\", \"smoove\", \"stamp\", \"drape\", \"add_detail\", \"flip_edgeZ\"}),",
-  "operator": "table-string",
-  "status": "killed (test)"
- },
- {
-  "file": "dino8-kernel/include/dino8/kernel/workspace_layout_censuseightynine.h",
-  "line": 140,
-  "original": "MkItem(P, \"Detail\", \"Annotate\", {\"detail_line\", \"region\", \"component\"}),",
-  "mutated": "MkItem(P, \"Detail\", \"AnnotateZ\", {\"detail_line\", \"region\", \"component\"}),",
-  "operator": "table-string",
-  "status": "killed (test)"
- },
- {
-  "file": "dino8-kernel/include/dino8/kernel/workspace_layout_censuseightynine.h",
   "line": 152,
   "original": "MkItem(B, \"Sections\", \"\", {\"section_plane\", \"display_planes\", \"display_cuts\", \"display_fill\"}),",
   "mutated": "MkItem(B, \"Sections\", \"\", {\"section_plane\", \"display_planes\", \"display_cuts\", \"display_fillZ\"}),",
@@ -41,17 +9,65 @@
  },
  {
   "file": "dino8-kernel/include/dino8/kernel/workspace_layout_censuseightynine.h",
-  "line": 143,
-  "original": "MkItem(B, \"Getting Started\", \"\", {\"select\", \"line\", \"rectangle\", \"push_pull\", \"orbit\", \"zoom\"}),",
-  "mutated": "MkItem(B, \"Getting Started\", \"\", {\"select\", \"lineZ\", \"rectangle\", \"push_pull\", \"orbit\", \"zoom\"}),",
+  "line": 148,
+  "original": "MkItem(B, \"Edit\", \"\", {\"move\", \"push_pull\", \"rotate\", \"follow_me\", \"scale\", \"offset\"}),",
+  "mutated": "MkItem(B, \"EditZ\", \"\", {\"move\", \"push_pull\", \"rotate\", \"follow_me\", \"scale\", \"offset\"}),",
   "operator": "table-string",
   "status": "killed (test)"
  },
  {
   "file": "dino8-kernel/include/dino8/kernel/workspace_layout_censuseightynine.h",
-  "line": 137,
-  "original": "MkItem(P, \"Datum\", \"Architecture\", {\"level\", \"grid\", \"reference_plane\"}),",
-  "mutated": "MkItem(P, \"Datum\", \"Architecture\", {\"levelZ\", \"grid\", \"reference_plane\"}),",
+  "line": 113,
+  "original": "MkItem(T, \"Steel\", \"\", {}),",
+  "mutated": "MkItem(T, \"SteelZ\", \"\", {}),",
+  "operator": "table-string",
+  "status": "killed (test)"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/workspace_layout_censuseightynine.h",
+  "line": 154,
+  "original": "MkItem(B, \"Views\", \"\", {\"iso\", \"top\", \"front\", \"right\", \"back\", \"left\"}),",
+  "mutated": "MkItem(B, \"Views\", \"\", {\"iso\", \"top\", \"front\", \"right\", \"backZ\", \"left\"}),",
+  "operator": "table-string",
+  "status": "killed (test)"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/workspace_layout_censuseightynine.h",
+  "line": 159,
+  "original": "MkItem(B, \"Warehouse\", \"\", {\"get_models\", \"share_model\", \"share_component\", \"extension_store\"}),",
+  "mutated": "MkItem(B, \"Warehouse\", \"\", {\"get_models\", \"share_modelZ\", \"share_component\", \"extension_store\"}),",
+  "operator": "table-string",
+  "status": "killed (test)"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/workspace_layout_censuseightynine.h",
+  "line": 135,
+  "original": "MkItem(P, \"Model\", \"Architecture\", {\"model_text\", \"model_line\", \"group\"}),",
+  "mutated": "MkItem(P, \"ModelZ\", \"Architecture\", {\"model_text\", \"model_line\", \"group\"}),",
+  "operator": "table-string",
+  "status": "killed (test)"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/workspace_layout_censuseightynine.h",
+  "line": 161,
+  "original": "MkItem(B, \"Standard Row\", \"\", {\"new\", \"open\", \"save\", \"undo\", \"redo\", \"print\"}),",
+  "mutated": "MkItem(B, \"Standard Row\", \"\", {\"new\", \"open\", \"save\", \"undoZ\", \"redo\", \"print\"}),",
+  "operator": "table-string",
+  "status": "killed (test)"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/workspace_layout_censuseightynine.h",
+  "line": 139,
+  "original": "MkItem(P, \"Dimension\", \"Annotate\", {\"aligned\", \"linear\", \"angular\", \"radial\"}),",
+  "mutated": "MkItem(P, \"Dimension\", \"Annotate\", {\"alignedZ\", \"linear\", \"angular\", \"radial\"}),",
+  "operator": "table-string",
+  "status": "killed (test)"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/workspace_layout_censuseightynine.h",
+  "line": 166,
+  "original": "MkItem(P, \"Listing and Labeling\", \"Tool Settings\", {\"id\", \"layer\", \"structural_role\"}),",
+  "mutated": "MkItem(P, \"Listing and LabelingZ\", \"Tool Settings\", {\"id\", \"layer\", \"structural_role\"}),",
   "operator": "table-string",
   "status": "killed (test)"
  },
@@ -59,15 +75,55 @@
   "file": "dino8-kernel/include/dino8/kernel/workspace_layout_censuseightynine.h",
   "line": 140,
   "original": "MkItem(P, \"Detail\", \"Annotate\", {\"detail_line\", \"region\", \"component\"}),",
-  "mutated": "MkItem(P, \"DetailZ\", \"Annotate\", {\"detail_line\", \"region\", \"component\"}),",
+  "mutated": "MkItem(P, \"Detail\", \"Annotate\", {\"detail_line\", \"regionZ\", \"component\"}),",
   "operator": "table-string",
   "status": "killed (test)"
  },
  {
   "file": "dino8-kernel/include/dino8/kernel/workspace_layout_censuseightynine.h",
-  "line": 127,
-  "original": "MkItem(P, \"Geometry\", \"Modify\", {\"join\", \"cut_geometry\"}),",
-  "mutated": "MkItem(P, \"GeometryZ\", \"Modify\", {\"join\", \"cut_geometry\"}),",
+  "line": 123,
+  "original": "MkItem(T, \"Docs\", \"\", {}),",
+  "mutated": "MkItem(T, \"DocsZ\", \"\", {}),",
+  "operator": "table-string",
+  "status": "killed (test)"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/workspace_layout_censuseightynine.h",
+  "line": 144,
+  "original": "MkItem(B, \"Large Tool Set\", \"\", {\"select\", \"make_component\", \"paint\", \"erase\", \"line\", \"rectangle\", \"arc\", \"move\", \"rotate\", \"push_pull\", \"tape\", \"orbit\", \"pan\"",
+  "mutated": "MkItem(B, \"Large Tool Set\", \"\", {\"select\", \"make_component\", \"paint\", \"erase\", \"line\", \"rectangle\", \"arc\", \"move\", \"rotate\", \"push_pull\", \"tape\", \"orbit\", \"panZ",
+  "operator": "table-string",
+  "status": "killed (test)"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/workspace_layout_censuseightynine.h",
+  "line": 138,
+  "original": "MkItem(P, \"Foundation\", \"Structure\", {\"wall_foundation\", \"isolated\", \"slab\"}),",
+  "mutated": "MkItem(P, \"Foundation\", \"Structure\", {\"wall_foundation\", \"isolated\", \"slabZ\"}),",
+  "operator": "table-string",
+  "status": "killed (test)"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/workspace_layout_censuseightynine.h",
+  "line": 155,
+  "original": "MkItem(B, \"Layers\", \"\", {\"tag_selector\"}),",
+  "mutated": "MkItem(B, \"LayersZ\", \"\", {\"tag_selector\"}),",
+  "operator": "table-string",
+  "status": "killed (test)"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/workspace_layout_censuseightynine.h",
+  "line": 142,
+  "original": "MkItem(P, \"Text\", \"Annotate\", {\"text\", \"spell_check\"}),",
+  "mutated": "MkItem(P, \"TextZ\", \"Annotate\", {\"text\", \"spell_check\"}),",
+  "operator": "table-string",
+  "status": "killed (test)"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/workspace_layout_censuseightynine.h",
+  "line": 145,
+  "original": "MkItem(B, \"Standard\", \"\", {\"new\", \"open\", \"save\", \"cut\", \"copy\", \"paste\", \"erase\", \"undo\", \"redo\", \"print\"}),",
+  "mutated": "MkItem(B, \"Standard\", \"\", {\"new\", \"open\", \"save\", \"cut\", \"copy\", \"pasteZ\", \"erase\", \"undo\", \"redo\", \"print\"}),",
   "operator": "table-string",
   "status": "killed (test)"
  },
@@ -81,17 +137,17 @@
  },
  {
   "file": "dino8-kernel/include/dino8/kernel/workspace_layout_censuseightynine.h",
-  "line": 135,
-  "original": "MkItem(P, \"Model\", \"Architecture\", {\"model_text\", \"model_line\", \"group\"}),",
-  "mutated": "MkItem(P, \"Model\", \"Architecture\", {\"model_textZ\", \"model_line\", \"group\"}),",
+  "line": 149,
+  "original": "MkItem(B, \"Construction\", \"\", {\"tape\", \"protractor\", \"axes\", \"dimensions\", \"text\"}),",
+  "mutated": "MkItem(B, \"Construction\", \"\", {\"tape\", \"protractor\", \"axes\", \"dimensionsZ\", \"text\"}),",
   "operator": "table-string",
   "status": "killed (test)"
  },
  {
   "file": "dino8-kernel/include/dino8/kernel/workspace_layout_censuseightynine.h",
-  "line": 126,
-  "original": "MkItem(P, \"Clipboard\", \"Modify\", {\"paste\", \"copy\", \"cut\"}),",
-  "mutated": "MkItem(P, \"ClipboardZ\", \"Modify\", {\"paste\", \"copy\", \"cut\"}),",
+  "line": 164,
+  "original": "MkItem(P, \"Geometry and Positioning\", \"Tool Settings\", {\"size\", \"position\", \"story_link\"}),",
+  "mutated": "MkItem(P, \"Geometry and Positioning\", \"Tool SettingsZ\", {\"size\", \"position\", \"story_link\"}),",
   "operator": "table-string",
   "status": "killed (test)"
  },
@@ -105,17 +161,17 @@
  },
  {
   "file": "dino8-kernel/include/dino8/kernel/workspace_layout_censuseightynine.h",
-  "line": 150,
-  "original": "MkItem(B, \"Camera\", \"\", {\"orbit\", \"pan\", \"zoom\", \"zoom_window\", \"previous_view\", \"next_view\", \"zoom_extents\"}),",
-  "mutated": "MkItem(B, \"Camera\", \"\", {\"orbit\", \"pan\", \"zoom\", \"zoom_window\", \"previous_view\", \"next_viewZ\", \"zoom_extents\"}),",
+  "line": 128,
+  "original": "MkItem(P, \"Modify\", \"Modify\", {\"move\", \"copy\", \"rotate\", \"mirror\", \"trim\", \"offset\"}),",
+  "mutated": "MkItem(P, \"Modify\", \"Modify\", {\"move\", \"copy\", \"rotate\", \"mirror\", \"trim\", \"offsetZ\"}),",
   "operator": "table-string",
   "status": "killed (test)"
  },
  {
   "file": "dino8-kernel/include/dino8/kernel/workspace_layout_censuseightynine.h",
-  "line": 133,
-  "original": "MkItem(P, \"Build\", \"Architecture\", {\"wall\", \"door\", \"window\", \"column\", \"floor\", \"roof\", \"ceiling\"}),",
-  "mutated": "MkItem(P, \"Build\", \"Architecture\", {\"wall\", \"door\", \"window\", \"columnZ\", \"floor\", \"roof\", \"ceiling\"}),",
+  "line": 154,
+  "original": "MkItem(B, \"Views\", \"\", {\"iso\", \"top\", \"front\", \"right\", \"back\", \"left\"}),",
+  "mutated": "MkItem(B, \"Views\", \"\", {\"iso\", \"top\", \"front\", \"right\", \"back\", \"leftZ\"}),",
   "operator": "table-string",
   "status": "killed (test)"
  },
@@ -129,89 +185,9 @@
  },
  {
   "file": "dino8-kernel/include/dino8/kernel/workspace_layout_censuseightynine.h",
-  "line": 145,
-  "original": "MkItem(B, \"Standard\", \"\", {\"new\", \"open\", \"save\", \"cut\", \"copy\", \"paste\", \"erase\", \"undo\", \"redo\", \"print\"}),",
-  "mutated": "MkItem(B, \"Standard\", \"\", {\"new\", \"open\", \"save\", \"cut\", \"copy\", \"paste\", \"erase\", \"undo\", \"redo\", \"printZ\"}),",
-  "operator": "table-string",
-  "status": "killed (test)"
- },
- {
-  "file": "dino8-kernel/include/dino8/kernel/workspace_layout_censuseightynine.h",
-  "line": 151,
-  "original": "MkItem(B, \"Walkthrough\", \"\", {\"position_camera\", \"walk\", \"look_around\"}),",
-  "mutated": "MkItem(B, \"Walkthrough\", \"\", {\"position_camera\", \"walkZ\", \"look_around\"}),",
-  "operator": "table-string",
-  "status": "killed (test)"
- },
- {
-  "file": "dino8-kernel/include/dino8/kernel/workspace_layout_censuseightynine.h",
-  "line": 132,
-  "original": "MkItem(P, \"Draw\", \"Modify\", {\"line\", \"rectangle\", \"circle\", \"arc\"}),",
-  "mutated": "MkItem(P, \"Draw\", \"ModifyZ\", {\"line\", \"rectangle\", \"circle\", \"arc\"}),",
-  "operator": "table-string",
-  "status": "killed (test)"
- },
- {
-  "file": "dino8-kernel/include/dino8/kernel/workspace_layout_censuseightynine.h",
-  "line": 138,
-  "original": "MkItem(P, \"Foundation\", \"Structure\", {\"wall_foundation\", \"isolated\", \"slab\"}),",
-  "mutated": "MkItem(P, \"FoundationZ\", \"Structure\", {\"wall_foundation\", \"isolated\", \"slab\"}),",
-  "operator": "table-string",
-  "status": "killed (test)"
- },
- {
-  "file": "dino8-kernel/include/dino8/kernel/workspace_layout_censuseightynine.h",
-  "line": 134,
-  "original": "MkItem(P, \"Circulation\", \"Architecture\", {\"stair\", \"ramp\", \"railing\"}),",
-  "mutated": "MkItem(P, \"Circulation\", \"Architecture\", {\"stair\", \"rampZ\", \"railing\"}),",
-  "operator": "table-string",
-  "status": "killed (test)"
- },
- {
-  "file": "dino8-kernel/include/dino8/kernel/workspace_layout_censuseightynine.h",
-  "line": 144,
-  "original": "MkItem(B, \"Large Tool Set\", \"\", {\"select\", \"make_component\", \"paint\", \"erase\", \"line\", \"rectangle\", \"arc\", \"move\", \"rotate\", \"push_pull\", \"tape\", \"orbit\", \"pan\"",
-  "mutated": "MkItem(B, \"Large Tool Set\", \"\", {\"select\", \"make_componentZ\", \"paint\", \"erase\", \"line\", \"rectangle\", \"arc\", \"move\", \"rotate\", \"push_pull\", \"tape\", \"orbit\", \"pan",
-  "operator": "table-string",
-  "status": "killed (test)"
- },
- {
-  "file": "dino8-kernel/include/dino8/kernel/workspace_layout_censuseightynine.h",
-  "line": 145,
-  "original": "MkItem(B, \"Standard\", \"\", {\"new\", \"open\", \"save\", \"cut\", \"copy\", \"paste\", \"erase\", \"undo\", \"redo\", \"print\"}),",
-  "mutated": "MkItem(B, \"Standard\", \"\", {\"newZ\", \"open\", \"save\", \"cut\", \"copy\", \"paste\", \"erase\", \"undo\", \"redo\", \"print\"}),",
-  "operator": "table-string",
-  "status": "killed (test)"
- },
- {
-  "file": "dino8-kernel/include/dino8/kernel/workspace_layout_censuseightynine.h",
   "line": 126,
   "original": "MkItem(P, \"Clipboard\", \"Modify\", {\"paste\", \"copy\", \"cut\"}),",
-  "mutated": "MkItem(P, \"Clipboard\", \"Modify\", {\"paste\", \"copyZ\", \"cut\"}),",
-  "operator": "table-string",
-  "status": "killed (test)"
- },
- {
-  "file": "dino8-kernel/include/dino8/kernel/workspace_layout_censuseightynine.h",
-  "line": 164,
-  "original": "MkItem(P, \"Geometry and Positioning\", \"Tool Settings\", {\"size\", \"position\", \"story_link\"}),",
-  "mutated": "MkItem(P, \"Geometry and Positioning\", \"Tool Settings\", {\"size\", \"positionZ\", \"story_link\"}),",
-  "operator": "table-string",
-  "status": "killed (test)"
- },
- {
-  "file": "dino8-kernel/include/dino8/kernel/workspace_layout_censuseightynine.h",
-  "line": 122,
-  "original": "MkItem(T, \"Modify\", \"\", {}),",
-  "mutated": "MkItem(T, \"ModifyZ\", \"\", {}),",
-  "operator": "table-string",
-  "status": "killed (test)"
- },
- {
-  "file": "dino8-kernel/include/dino8/kernel/workspace_layout_censuseightynine.h",
-  "line": 147,
-  "original": "MkItem(B, \"Drawing\", \"\", {\"line\", \"rectangle\", \"circle\", \"arc\", \"freehand\"}),",
-  "mutated": "MkItem(B, \"Drawing\", \"\", {\"line\", \"rectangleZ\", \"circle\", \"arc\", \"freehand\"}),",
+  "mutated": "MkItem(P, \"Clipboard\", \"Modify\", {\"paste\", \"copy\", \"cutZ\"}),",
   "operator": "table-string",
   "status": "killed (test)"
  },
@@ -219,23 +195,47 @@
   "file": "dino8-kernel/include/dino8/kernel/workspace_layout_censuseightynine.h",
   "line": 161,
   "original": "MkItem(B, \"Standard Row\", \"\", {\"new\", \"open\", \"save\", \"undo\", \"redo\", \"print\"}),",
-  "mutated": "MkItem(B, \"Standard Row\", \"\", {\"new\", \"open\", \"saveZ\", \"undo\", \"redo\", \"print\"}),",
+  "mutated": "MkItem(B, \"Standard Row\", \"\", {\"new\", \"openZ\", \"save\", \"undo\", \"redo\", \"print\"}),",
   "operator": "table-string",
   "status": "killed (test)"
  },
  {
   "file": "dino8-kernel/include/dino8/kernel/workspace_layout_censuseightynine.h",
-  "line": 111,
-  "original": "MkItem(T, \"Architecture\", \"\", {}),",
-  "mutated": "MkItem(T, \"ArchitectureZ\", \"\", {}),",
+  "line": 116,
+  "original": "MkItem(T, \"Insert\", \"\", {}),",
+  "mutated": "MkItem(T, \"InsertZ\", \"\", {}),",
   "operator": "table-string",
   "status": "killed (test)"
  },
  {
   "file": "dino8-kernel/include/dino8/kernel/workspace_layout_censuseightynine.h",
-  "line": 164,
-  "original": "MkItem(P, \"Geometry and Positioning\", \"Tool Settings\", {\"size\", \"position\", \"story_link\"}),",
-  "mutated": "MkItem(P, \"Geometry and Positioning\", \"Tool Settings\", {\"sizeZ\", \"position\", \"story_link\"}),",
+  "line": 148,
+  "original": "MkItem(B, \"Edit\", \"\", {\"move\", \"push_pull\", \"rotate\", \"follow_me\", \"scale\", \"offset\"}),",
+  "mutated": "MkItem(B, \"Edit\", \"\", {\"move\", \"push_pullZ\", \"rotate\", \"follow_me\", \"scale\", \"offset\"}),",
+  "operator": "table-string",
+  "status": "killed (test)"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/workspace_layout_censuseightynine.h",
+  "line": 132,
+  "original": "MkItem(P, \"Draw\", \"Modify\", {\"line\", \"rectangle\", \"circle\", \"arc\"}),",
+  "mutated": "MkItem(P, \"DrawZ\", \"Modify\", {\"line\", \"rectangle\", \"circle\", \"arc\"}),",
+  "operator": "table-string",
+  "status": "killed (test)"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/workspace_layout_censuseightynine.h",
+  "line": 160,
+  "original": "MkItem(B, \"Location\", \"\", {\"add_location\", \"toggle_terrain\"}),",
+  "mutated": "MkItem(B, \"LocationZ\", \"\", {\"add_location\", \"toggle_terrain\"}),",
+  "operator": "table-string",
+  "status": "killed (test)"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/workspace_layout_censuseightynine.h",
+  "line": 125,
+  "original": "MkItem(P, \"Properties\", \"Modify\", {\"properties\", \"type_properties\"}),",
+  "mutated": "MkItem(P, \"Properties\", \"ModifyZ\", {\"properties\", \"type_properties\"}),",
   "operator": "table-string",
   "status": "killed (test)"
  }
