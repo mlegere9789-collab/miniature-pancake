@@ -1,7 +1,7 @@
 [
  {
   "id": "D8-REVIT-CENSUS-0534",
-  "split_id": "D8-REVIT-SPLITB-0101",
+  "split_id": "D8-REVIT-SPLITB-0850",
   "test": "extra::FamCensusSixtyNineCollaborationStart",
   "program": "revit",
   "statement": "Dino 8 starts collaboration on a model from a mode word (cloud or network) and a central path: only those two modes and a non-empty path of at most 200 bytes without control bytes are accepted, a second start is refused, nothing else works before it, and a started model has one workset, revision 1 and no history.",
@@ -36,11 +36,11 @@
     "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineCollaborationStart in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0101"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineCollaborationStart in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0850"
  },
  {
   "id": "D8-REVIT-CENSUS-0535",
-  "split_id": "D8-REVIT-SPLITB-0102",
+  "split_id": "D8-REVIT-SPLITB-0851",
   "test": "extra::FamCensusSixtyNineCollaborationCloud",
   "program": "revit",
   "statement": "Dino 8 enables collaboration in the cloud mode only for a central path that starts with the text cloud: and refuses any other path in that mode, naming the rule.",
@@ -71,11 +71,11 @@
     "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineCollaborationCloud in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0102"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineCollaborationCloud in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0851"
  },
  {
   "id": "D8-REVIT-CENSUS-0536",
-  "split_id": "D8-REVIT-SPLITB-0103",
+  "split_id": "D8-REVIT-SPLITB-0852",
   "test": "extra::FamCensusSixtyNineCollaborationNetwork",
   "program": "revit",
   "statement": "Dino 8 enables collaboration on a network or local server in the network mode only for a central path that does not start with cloud: and refuses a cloud path in that mode, naming the rule.",
@@ -110,11 +110,11 @@
     "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineCollaborationNetwork in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0103"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineCollaborationNetwork in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0852"
  },
  {
   "id": "D8-REVIT-CENSUS-0580",
-  "split_id": "D8-REVIT-SPLITB-0104",
+  "split_id": "D8-REVIT-SPLITB-0853",
   "test": "extra::FamCensusSixtyNineCloudWorksharing",
   "program": "revit",
   "statement": "Dino 8 runs the whole worksharing cycle (local copy, make editable, edit, synchronise with a comment, history, restore a backup) on a model started in the cloud mode with the same results as on a network model.",
@@ -145,11 +145,11 @@
     "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineCloudWorksharing in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0104"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineCloudWorksharing in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0853"
  },
  {
   "id": "D8-REVIT-CENSUS-0537",
-  "split_id": "D8-REVIT-SPLITB-0105",
+  "split_id": "D8-REVIT-SPLITB-0854",
   "test": "extra::FamCensusSixtyNineWorksets",
   "program": "revit",
   "statement": "Dino 8 keeps a list of worksets in the order they were made, starting with one default workset: a new name is trimmed and must be 1 to 64 bytes without control bytes or the separators | ; , : =, must differ from every workset ignoring upper and lower case, and one workset is active; a new element joins the active workset unless one is named.",
@@ -180,11 +180,11 @@
     "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineWorksets in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0105"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineWorksets in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0854"
  },
  {
   "id": "D8-REVIT-CENSUS-0539",
-  "split_id": "D8-REVIT-SPLITB-0106",
+  "split_id": "D8-REVIT-SPLITB-0855",
   "test": "extra::FamCensusSixtyNineGrayInactiveWorksets",
   "program": "revit",
   "statement": "Dino 8 reports an element as greyed exactly when the grey option is on and the element is not in the active workset; the report follows the active workset, switching the option off clears it, and an unknown element is never greyed.",
@@ -211,11 +211,11 @@
     "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineGrayInactiveWorksets in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0106"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineGrayInactiveWorksets in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0855"
  },
  {
   "id": "D8-REVIT-CENSUS-0540",
-  "split_id": "D8-REVIT-SPLITB-0107",
+  "split_id": "D8-REVIT-SPLITB-0856",
   "test": "extra::FamCensusSixtyNineSynchronizeWithSettings",
   "program": "revit",
   "statement": "Dino 8 synchronises a user's local changes into the central model with a comment of at most 200 bytes (without control bytes or | ; :) and a choice to relinquish ownership, makes those two choices the stored settings for later plain synchronises, and refuses a bad comment or a user without a local copy, changing nothing and keeping the earlier settings.",
@@ -250,11 +250,11 @@
     "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineSynchronizeWithSettings in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0107"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineSynchronizeWithSettings in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0856"
  },
  {
   "id": "D8-REVIT-CENSUS-0541",
-  "split_id": "D8-REVIT-SPLITB-0108",
+  "split_id": "D8-REVIT-SPLITB-0857",
   "test": "extra::FamCensusSixtyNineSynchronizeNow",
   "program": "revit",
   "statement": "Dino 8 synchronises with the stored settings: a user's pending edits become one new central revision whose history line carries the user, the change count and the stored comment; with no pending edit the revision and history stay as they are; the result names the revision and the count.",
@@ -289,11 +289,11 @@
     "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineSynchronizeNow in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0108"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineSynchronizeNow in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0857"
  },
  {
   "id": "D8-REVIT-CENSUS-0542",
-  "split_id": "D8-REVIT-SPLITB-0109",
+  "split_id": "D8-REVIT-SPLITB-0858",
   "test": "extra::FamCensusSixtyNineRelinquishAllMine",
   "program": "revit",
   "statement": "Dino 8 releases every element a user owns that has no unsynchronised change, returns how many were released, leaves elements with pending changes and elements of other users owned, and refuses a user without a local copy.",
@@ -324,11 +324,11 @@
     "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineRelinquishAllMine in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0109"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineRelinquishAllMine in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0858"
  },
  {
   "id": "D8-REVIT-CENSUS-0543",
-  "split_id": "D8-REVIT-SPLITB-0110",
+  "split_id": "D8-REVIT-SPLITB-0859",
   "test": "extra::FamCensusSixtyNineShowHistory",
   "program": "revit",
   "statement": "Dino 8 lists the central model's synchronisation history as lines revision:user:changes:comment in the order they happened, starting empty, with a line for a saved central file and one for each restore (user empty, zero changes).",
@@ -359,11 +359,11 @@
     "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineShowHistory in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0110"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineShowHistory in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0859"
  },
  {
   "id": "D8-REVIT-CENSUS-0544",
-  "split_id": "D8-REVIT-SPLITB-0111",
+  "split_id": "D8-REVIT-SPLITB-0860",
   "test": "extra::FamCensusSixtyNineRestoreBackup",
   "program": "revit",
   "statement": "Dino 8 keeps the element values of every revision and restores one of them: the values return, the revision number goes up by one (history line 'restored n'), a revision that is the current one, a later one or never existed is refused, and nothing changes on refusal.",
@@ -398,11 +398,11 @@
     "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineRestoreBackup in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0111"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineRestoreBackup in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0860"
  },
  {
   "id": "D8-REVIT-CENSUS-0545",
-  "split_id": "D8-REVIT-SPLITB-0112",
+  "split_id": "D8-REVIT-SPLITB-0861",
   "test": "extra::FamCensusSixtyNineEditingRequests",
   "program": "revit",
   "statement": "Dino 8 lists the pending requests for the elements a user owns as element:requester pairs in the order they were placed, only for elements that user currently owns, and the list follows grants, denials and releases.",
@@ -433,11 +433,11 @@
     "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineEditingRequests in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0112"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineEditingRequests in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0861"
  },
  {
   "id": "D8-REVIT-CENSUS-0546",
-  "split_id": "D8-REVIT-SPLITB-0113",
+  "split_id": "D8-REVIT-SPLITB-0862",
   "test": "extra::FamCensusSixtyNinePlaceRequest",
   "program": "revit",
   "statement": "Dino 8 lets a user place a request for an element owned by someone else, returning the owner; it refuses an unowned element, one's own element, a repeated request, an unknown element and a user without a local copy, each with a message.",
@@ -464,11 +464,11 @@
     "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNinePlaceRequest in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0113"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNinePlaceRequest in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0862"
  },
  {
   "id": "D8-REVIT-CENSUS-0547",
-  "split_id": "D8-REVIT-SPLITB-0114",
+  "split_id": "D8-REVIT-SPLITB-0863",
   "test": "extra::FamCensusSixtyNineGrantRequest",
   "program": "revit",
   "statement": "Dino 8 lets the owner grant a request: ownership passes to the requester and the request goes; other requests on the element stay and now address the new owner; it refuses a wrong owner, a missing request, an unknown element and an owner whose change on the element is not yet synchronised.",
@@ -503,11 +503,11 @@
     "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineGrantRequest in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0114"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineGrantRequest in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0863"
  },
  {
   "id": "D8-REVIT-CENSUS-0548",
-  "split_id": "D8-REVIT-SPLITB-0115",
+  "split_id": "D8-REVIT-SPLITB-0864",
   "test": "extra::FamCensusSixtyNineDenyRequest",
   "program": "revit",
   "statement": "Dino 8 lets the owner deny a request: the request is removed and ownership stays; it refuses a wrong owner, a missing request, an unknown element and a repeated denial.",
@@ -538,11 +538,11 @@
     "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineDenyRequest in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0115"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineDenyRequest in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0864"
  },
  {
   "id": "D8-REVIT-CENSUS-0549",
-  "split_id": "D8-REVIT-SPLITB-0116",
+  "split_id": "D8-REVIT-SPLITB-0865",
   "test": "extra::FamCensusSixtyNineWorksharingDisplayOptions",
   "program": "revit",
   "statement": "Dino 8 colours an element by one of four display modes: off gives none, owners gives the colour of the owner's place in the order users made local copies (six colours repeating) or the free colour when unowned, checkout gives the colour for free, mine or others relative to a viewer, and worksets gives the colour of the workset's place in the list; an unknown mode, element or viewer is refused.",
@@ -577,11 +577,11 @@
     "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineWorksharingDisplayOptions in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0116"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineWorksharingDisplayOptions in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0865"
  },
  {
   "id": "D8-REVIT-CENSUS-0554",
-  "split_id": "D8-REVIT-SPLITB-0117",
+  "split_id": "D8-REVIT-SPLITB-0866",
   "test": "extra::FamCensusSixtyNineWorksharingDisplaySettings",
   "program": "revit",
   "statement": "Dino 8 keeps three settable colours (free, mine, others) for the checkout display, accepting only a # and six hex digits, storing them in lower case, refusing another slot or form with a message, and using them at once in the checkout display.",
@@ -612,11 +612,11 @@
     "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineWorksharingDisplaySettings in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0117"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineWorksharingDisplaySettings in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0866"
  },
  {
   "id": "D8-REVIT-CENSUS-0563",
-  "split_id": "D8-REVIT-SPLITB-0118",
+  "split_id": "D8-REVIT-SPLITB-0867",
   "test": "extra::FamCensusSixtyNineSaveAsCentral",
   "program": "revit",
   "statement": "Dino 8 saves the current model as a central file at a path: the path must be valid and different from the current central path, the model becomes a started model (network when it was not) with revision 1, a single history line, no owners and no requests or local copies, and its worksets and elements stay.",
@@ -651,11 +651,11 @@
     "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineSaveAsCentral in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0118"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineSaveAsCentral in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0867"
  },
  {
   "id": "D8-REVIT-CENSUS-0564",
-  "split_id": "D8-REVIT-SPLITB-0119",
+  "split_id": "D8-REVIT-SPLITB-0868",
   "test": "extra::FamCensusSixtyNineCreateNewLocal",
   "program": "revit",
   "statement": "Dino 8 makes a named local copy of the central model that remembers the central revision at the time; a user name is 1 to 64 bytes without control bytes or separators and has only one local copy; a not started model refuses.",
@@ -682,11 +682,11 @@
     "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineCreateNewLocal in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0119"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineCreateNewLocal in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0868"
  },
  {
   "id": "D8-REVIT-CENSUS-0565",
-  "split_id": "D8-REVIT-SPLITB-0120",
+  "split_id": "D8-REVIT-SPLITB-0869",
   "test": "extra::FamCensusSixtyNineDetachFromCentral",
   "program": "revit",
   "statement": "Dino 8 detaches a model from its central file into a stand-alone model that is off, has no owners, history or local copies, restarts at revision 1, carries the detaching user's local values and keeps its elements; an unknown user or option is refused.",
@@ -717,11 +717,11 @@
     "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineDetachFromCentral in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0120"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineDetachFromCentral in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0869"
  },
  {
   "id": "D8-REVIT-CENSUS-0566",
-  "split_id": "D8-REVIT-SPLITB-0121",
+  "split_id": "D8-REVIT-SPLITB-0870",
   "test": "extra::FamCensusSixtyNineDetachPreserveWorksets",
   "program": "revit",
   "statement": "Dino 8 detaches with the preserve option so that the stand-alone model keeps its worksets and each element's workset, and the active workset is kept.",
@@ -752,11 +752,11 @@
     "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineDetachPreserveWorksets in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0121"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineDetachPreserveWorksets in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0870"
  },
  {
   "id": "D8-REVIT-CENSUS-0567",
-  "split_id": "D8-REVIT-SPLITB-0122",
+  "split_id": "D8-REVIT-SPLITB-0871",
   "test": "extra::FamCensusSixtyNineDetachDiscardWorksets",
   "program": "revit",
   "statement": "Dino 8 detaches with the discard option so that the stand-alone model has the single default workset and every element belongs to it.",
@@ -787,11 +787,11 @@
     "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineDetachDiscardWorksets in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0122"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineDetachDiscardWorksets in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0871"
  },
  {
   "id": "D8-REVIT-CENSUS-0569",
-  "split_id": "D8-REVIT-SPLITB-0123",
+  "split_id": "D8-REVIT-SPLITB-0872",
   "test": "extra::FamCensusSixtyNineOpenSpecify",
   "program": "revit",
   "statement": "Dino 8 opens exactly the named worksets when opened with the specify option: a comma list of names (blanks around names ignored, case ignored), each must exist; the open set is reported in workset order, and an unknown name refuses and leaves the open set as it was.",
@@ -818,11 +818,11 @@
     "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineOpenSpecify in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0123"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineOpenSpecify in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0872"
  },
  {
   "id": "D8-REVIT-CENSUS-0570",
-  "split_id": "D8-REVIT-SPLITB-0124",
+  "split_id": "D8-REVIT-SPLITB-0873",
   "test": "extra::FamCensusSixtyNineOpenNewLocal",
   "program": "revit",
   "statement": "Dino 8 opens with the new-local option by making a local copy for the named user and opening every workset; a repeated or invalid user name is refused and opens nothing.",
@@ -849,11 +849,11 @@
     "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineOpenNewLocal in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0124"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineOpenNewLocal in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0873"
  },
  {
   "id": "D8-REVIT-CENSUS-0571",
-  "split_id": "D8-REVIT-SPLITB-0125",
+  "split_id": "D8-REVIT-SPLITB-0874",
   "test": "extra::FamCensusSixtyNineOpenLastViewed",
   "program": "revit",
   "statement": "Dino 8 opens with the last-viewed option the worksets that were open when the file was last closed, and refuses it when no earlier session exists; closing records the open set and empties it.",
@@ -880,11 +880,11 @@
     "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineOpenLastViewed in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0125"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineOpenLastViewed in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0874"
  },
  {
   "id": "D8-REVIT-CENSUS-0572",
-  "split_id": "D8-REVIT-SPLITB-0126",
+  "split_id": "D8-REVIT-SPLITB-0875",
   "test": "extra::FamCensusSixtyNineOpenEditable",
   "program": "revit",
   "statement": "Dino 8 opens every workset when opened with the editable option, reported in workset order, including worksets made afterwards.",
@@ -911,11 +911,11 @@
     "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineOpenEditable in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0126"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineOpenEditable in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0875"
  },
  {
   "id": "D8-REVIT-CENSUS-0573",
-  "split_id": "D8-REVIT-SPLITB-0127",
+  "split_id": "D8-REVIT-SPLITB-0876",
   "test": "extra::FamCensusSixtyNineOpenClosed",
   "program": "revit",
   "statement": "Dino 8 opens no workset when opened with the closed option and reports an empty list; an unknown open option is refused with a message.",
@@ -942,11 +942,11 @@
     "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineOpenClosed in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0127"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineOpenClosed in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0876"
  },
  {
   "id": "D8-REVIT-CENSUS-0574",
-  "split_id": "D8-REVIT-SPLITB-0128",
+  "split_id": "D8-REVIT-SPLITB-0877",
   "test": "extra::FamCensusSixtyNineSaveReminderInterval",
   "program": "revit",
   "statement": "Dino 8 keeps a save reminder interval that accepts only 0 (off), 15, 30, 60 or 120 minutes, starts at 30, and reports a save as due when the interval is above zero and the minutes since the last save reach it.",
@@ -973,11 +973,11 @@
     "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineSaveReminderInterval in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0128"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineSaveReminderInterval in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0877"
  },
  {
   "id": "D8-REVIT-CENSUS-0575",
-  "split_id": "D8-REVIT-SPLITB-0129",
+  "split_id": "D8-REVIT-SPLITB-0878",
   "test": "extra::FamCensusSixtyNineSynchronizeReminderInterval",
   "program": "revit",
   "statement": "Dino 8 keeps a synchronise reminder interval that accepts only 0 (off), 30, 60, 120 or 240 minutes, starts at 60, and reports a synchronise as due when the interval is above zero and the minutes since the last synchronise reach it.",
@@ -1004,11 +1004,11 @@
     "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineSynchronizeReminderInterval in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0129"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineSynchronizeReminderInterval in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0878"
  },
  {
   "id": "D8-REVIT-CENSUS-0576",
-  "split_id": "D8-REVIT-SPLITB-0130",
+  "split_id": "D8-REVIT-SPLITB-0879",
   "test": "extra::FamCensusSixtyNineMakeElementsEditable",
   "program": "revit",
   "statement": "Dino 8 gives a user ownership of an element when it is free and the user's local copy is as new as the element's last change; it is idempotent for the owner and refuses another user's element, an element changed in the central model since the copy, an unknown element and a user without a local copy.",
@@ -1047,11 +1047,11 @@
     "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineMakeElementsEditable in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0130"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineMakeElementsEditable in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0879"
  },
  {
   "id": "D8-REVIT-CENSUS-0577",
-  "split_id": "D8-REVIT-SPLITB-0131",
+  "split_id": "D8-REVIT-SPLITB-0880",
   "test": "extra::FamCensusSixtyNineElementOwnership",
   "program": "revit",
   "statement": "Dino 8 reports which user owns an element, or none, through its life: free at first, the user after make-editable, the requester after a grant, none after a release, a restore or a synchronise with relinquish; an unknown element reports none.",
@@ -1078,11 +1078,11 @@
     "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineElementOwnership in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0131"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineElementOwnership in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0880"
  },
  {
   "id": "D8-REVIT-CENSUS-0593",
-  "split_id": "D8-REVIT-SPLITB-0132",
+  "split_id": "D8-REVIT-SPLITB-0881",
   "test": "extra::FamCensusSixtyNineCentralFilePath",
   "program": "revit",
   "statement": "Dino 8 reports the central file path as the mode word and the trimmed path, off when not started, and a new path after save-as-central.",
@@ -1113,11 +1113,11 @@
     "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineCentralFilePath in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0132"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineCentralFilePath in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0881"
  },
  {
   "id": "D8-REVIT-CENSUS-0594",
-  "split_id": "D8-REVIT-SPLITB-0133",
+  "split_id": "D8-REVIT-SPLITB-0882",
   "test": "extra::FamCensusSixtyNineRelinquishOwnership",
   "program": "revit",
   "statement": "Dino 8 lets an owner release one element, which becomes free for others; it refuses a user who is not the owner, an element with an unsynchronised change, an unknown element and a user without a local copy.",
@@ -1148,11 +1148,11 @@
     "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineRelinquishOwnership in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0133"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineRelinquishOwnership in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0882"
  },
  {
   "id": "D8-REVIT-CENSUS-0595",
-  "split_id": "D8-REVIT-SPLITB-0134",
+  "split_id": "D8-REVIT-SPLITB-0883",
   "test": "extra::FamCensusSixtyNineCentralModel",
   "program": "revit",
   "statement": "Dino 8 treats the central model as the shared master: element values change in it only by a synchronise or a restore; a user's pending edit shows in that user's own view but not in the central value; an edit needs ownership.",
@@ -1183,11 +1183,11 @@
     "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineCentralModel in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0134"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineCentralModel in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own worksharing model, remainder in open row D8-REVIT-SPLITB-0883"
  },
  {
   "id": "D8-REVIT-CENSUS-0587",
-  "split_id": "D8-REVIT-SPLITB-0135",
+  "split_id": "D8-REVIT-SPLITB-0884",
   "test": "extra::FamCensusSixtyNineCreateIssue",
   "program": "revit",
   "statement": "Dino 8 creates an issue with a title (1 to 64 bytes, no control bytes or separators) on an element number, a named view, a point of a sheet or a point of a model, numbering issues i1, i2 in order; a bad title, an unknown kind, a sheet that was not published and bad numbers are refused with a message.",
@@ -1218,11 +1218,11 @@
     "text": "the whole project-store model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineCreateIssue in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own project-store model, remainder in open row D8-REVIT-SPLITB-0135"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineCreateIssue in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own project-store model, remainder in open row D8-REVIT-SPLITB-0884"
  },
  {
   "id": "D8-FORMA-CENSUS-0031",
-  "split_id": "D8-FORMA-SPLITB-0136",
+  "split_id": "D8-FORMA-SPLITB-0885",
   "test": "extra::FamCensusSixtyNineIssuePushpins",
   "program": "forma",
   "statement": "Dino 8 places an issue pushpin at a point on a published sheet (sheet number and x, y) or at a point in a model (x, y, z) and gives back that place as text when the issue is reopened, with the numbers written with at most six decimals; an unpublished sheet or a bad number is refused.",
@@ -1249,11 +1249,11 @@
     "text": "the whole project-store model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineIssuePushpins in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3 all asserted; narrowed to the kernel's own project-store model, remainder in open row D8-FORMA-SPLITB-0136"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineIssuePushpins in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3 all asserted; narrowed to the kernel's own project-store model, remainder in open row D8-FORMA-SPLITB-0885"
  },
  {
   "id": "D8-FORMA-CENSUS-0033",
-  "split_id": "D8-FORMA-SPLITB-0137",
+  "split_id": "D8-FORMA-SPLITB-0886",
   "test": "extra::FamCensusSixtyNineIssueAttachments",
   "program": "forma",
   "statement": "Dino 8 keeps attachments on an issue, each a name and a size of 1 to 52428800 bytes, listed in the order added and recorded in the issue's log next to its creation; a bad name, size or issue is refused.",
@@ -1280,11 +1280,11 @@
     "text": "the whole project-store model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineIssueAttachments in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3 all asserted; narrowed to the kernel's own project-store model, remainder in open row D8-FORMA-SPLITB-0137"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineIssueAttachments in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3 all asserted; narrowed to the kernel's own project-store model, remainder in open row D8-FORMA-SPLITB-0886"
  },
  {
   "id": "D8-FORMA-CENSUS-0010",
-  "split_id": "D8-FORMA-SPLITB-0138",
+  "split_id": "D8-FORMA-SPLITB-0887",
   "test": "extra::FamCensusSixtyNineSelectTool",
   "program": "forma",
   "statement": "Dino 8 selects one element of the current proposal by number, replacing the earlier selection and reporting the selected numbers; an element that is not in the proposal (also a base-scene item or one of another proposal) is refused and the selection stays.",
@@ -1315,11 +1315,11 @@
     "text": "the whole edit-session model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineSelectTool in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own edit-session model, remainder in open row D8-FORMA-SPLITB-0138"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineSelectTool in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own edit-session model, remainder in open row D8-FORMA-SPLITB-0887"
  },
  {
   "id": "D8-FORMA-CENSUS-0011",
-  "split_id": "D8-FORMA-SPLITB-0139",
+  "split_id": "D8-FORMA-SPLITB-0888",
   "test": "extra::FamCensusSixtyNineMultiSelect",
   "program": "forma",
   "statement": "Dino 8 adds an element to the selection or removes it when it is chosen again with the toggle, keeping the order of choosing, and applies the following attribute edits and moves to all selected elements; an element not in the proposal is refused.",
@@ -1350,11 +1350,11 @@
     "text": "the whole edit-session model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineMultiSelect in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own edit-session model, remainder in open row D8-FORMA-SPLITB-0139"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineMultiSelect in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own edit-session model, remainder in open row D8-FORMA-SPLITB-0888"
  },
  {
   "id": "D8-FORMA-CENSUS-0012",
-  "split_id": "D8-FORMA-SPLITB-0140",
+  "split_id": "D8-FORMA-SPLITB-0889",
   "test": "extra::FamCensusSixtyNinePropertiesPanel",
   "program": "forma",
   "statement": "Dino 8 shows the name, function, floors, footprint area and gross floor area of an element and edits name (a valid name), function (one of housing, office, retail, civic, industry) and floors (a whole number 1 to 200) of the selected elements together, refusing anything else with nothing changed; the area is the polygon area and the gross area is that times floors.",
@@ -1385,11 +1385,11 @@
     "text": "the whole edit-session model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNinePropertiesPanel in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own edit-session model, remainder in open row D8-FORMA-SPLITB-0140"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNinePropertiesPanel in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own edit-session model, remainder in open row D8-FORMA-SPLITB-0889"
  },
  {
   "id": "D8-FORMA-CENSUS-0014",
-  "split_id": "D8-FORMA-SPLITB-0141",
+  "split_id": "D8-FORMA-SPLITB-0890",
   "test": "extra::FamCensusSixtyNineMoveTool",
   "program": "forma",
   "statement": "Dino 8 moves the selected elements by a typed distance, adding it to every footprint vertex, and with snapping rounds each distance to the nearest multiple of a positive grid (halves rounding up) first; it refuses an empty selection, a bad number and a grid that is not above zero.",
@@ -1424,11 +1424,11 @@
     "text": "the whole edit-session model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineMoveTool in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel's own edit-session model, remainder in open row D8-FORMA-SPLITB-0141"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineMoveTool in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel's own edit-session model, remainder in open row D8-FORMA-SPLITB-0890"
  },
  {
   "id": "D8-FORMA-CENSUS-0015",
-  "split_id": "D8-FORMA-SPLITB-0142",
+  "split_id": "D8-FORMA-SPLITB-0891",
   "test": "extra::FamCensusSixtyNineRotateTool",
   "program": "forma",
   "statement": "Dino 8 rotates the selected elements about a vertical axis through the mean of their footprint vertices by a typed angle in degrees (positive counter-clockwise), by the closed form of a plane rotation; a bad angle or an empty selection is refused.",
@@ -1459,11 +1459,11 @@
     "text": "the whole edit-session model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineRotateTool in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own edit-session model, remainder in open row D8-FORMA-SPLITB-0142"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineRotateTool in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own edit-session model, remainder in open row D8-FORMA-SPLITB-0891"
  },
  {
   "id": "D8-FORMA-CENSUS-0016",
-  "split_id": "D8-FORMA-SPLITB-0143",
+  "split_id": "D8-FORMA-SPLITB-0892",
   "test": "extra::FamCensusSixtyNineCopyPaste",
   "program": "forma",
   "statement": "Dino 8 copies the selected elements and pastes them into a chosen proposal with new numbers, keeping name, function, floors and footprint; pasting into the current proposal selects the new elements; an empty selection or clipboard and an unknown proposal are refused.",
@@ -1498,11 +1498,11 @@
     "text": "the whole edit-session model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineCopyPaste in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel's own edit-session model, remainder in open row D8-FORMA-SPLITB-0143"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineCopyPaste in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel's own edit-session model, remainder in open row D8-FORMA-SPLITB-0892"
  },
  {
   "id": "D8-FORMA-CENSUS-0017",
-  "split_id": "D8-FORMA-SPLITB-0144",
+  "split_id": "D8-FORMA-SPLITB-0893",
   "test": "extra::FamCensusSixtyNineUndoCommand",
   "program": "forma",
   "statement": "Dino 8 undoes the last edit, one step at a time, across drawing, attribute change, move, rotate, vertex edit, paste, delete, proposal creation and removing a base item, restoring the earlier scene, and refuses when there is nothing to undo; selection is not an edit.",
@@ -1533,11 +1533,11 @@
     "text": "the whole edit-session model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineUndoCommand in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own edit-session model, remainder in open row D8-FORMA-SPLITB-0144"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineUndoCommand in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own edit-session model, remainder in open row D8-FORMA-SPLITB-0893"
  },
  {
   "id": "D8-FORMA-CENSUS-0018",
-  "split_id": "D8-FORMA-SPLITB-0145",
+  "split_id": "D8-FORMA-SPLITB-0894",
   "test": "extra::FamCensusSixtyNineRedoCommand",
   "program": "forma",
   "statement": "Dino 8 reapplies the last undone edit, one step at a time, refuses when nothing was undone, and loses the undone steps as soon as a new edit is made; undoing and redoing give back the same scene.",
@@ -1572,11 +1572,11 @@
     "text": "the whole edit-session model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineRedoCommand in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel's own edit-session model, remainder in open row D8-FORMA-SPLITB-0145"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineRedoCommand in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel's own edit-session model, remainder in open row D8-FORMA-SPLITB-0894"
  },
  {
   "id": "D8-FORMA-CENSUS-0019",
-  "split_id": "D8-FORMA-SPLITB-0146",
+  "split_id": "D8-FORMA-SPLITB-0895",
   "test": "extra::FamCensusSixtyNineDeleteCommand",
   "program": "forma",
   "statement": "Dino 8 deletes the selected elements from the current proposal, empties the selection, returns how many were removed, and the totals (count and gross floor area) follow; it refuses an empty selection; one undo restores them.",
@@ -1607,11 +1607,11 @@
     "text": "the whole edit-session model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineDeleteCommand in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own edit-session model, remainder in open row D8-FORMA-SPLITB-0146"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineDeleteCommand in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own edit-session model, remainder in open row D8-FORMA-SPLITB-0895"
  },
  {
   "id": "D8-FORMA-CENSUS-0020",
-  "split_id": "D8-FORMA-SPLITB-0147",
+  "split_id": "D8-FORMA-SPLITB-0896",
   "test": "extra::FamCensusSixtyNineVertexEditing",
   "program": "forma",
   "statement": "Dino 8 moves one footprint vertex of an element to typed coordinates so that the footprint area, the gross floor area and the totals follow; a vertex number out of range, an unknown element and bad coordinates are refused and change nothing.",
@@ -1642,11 +1642,11 @@
     "text": "the whole edit-session model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineVertexEditing in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own edit-session model, remainder in open row D8-FORMA-SPLITB-0147"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineVertexEditing in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own edit-session model, remainder in open row D8-FORMA-SPLITB-0896"
  },
  {
   "id": "D8-FORMA-CENSUS-0021",
-  "split_id": "D8-FORMA-SPLITB-0148",
+  "split_id": "D8-FORMA-SPLITB-0897",
   "test": "extra::FamCensusSixtyNineTypedDimensionEntry",
   "program": "forma",
   "statement": "Dino 8 reads a typed length as a decimal number with an optional unit m, cm or mm (metres when none) that must be above zero, gives it in metres, and finds the end point of a typed length and direction angle from a start point by the polar formula; bad text, zero, a negative length and a bad angle are refused.",
@@ -1677,11 +1677,11 @@
     "text": "the whole edit-session model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineTypedDimensionEntry in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own edit-session model, remainder in open row D8-FORMA-SPLITB-0148"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineTypedDimensionEntry in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own edit-session model, remainder in open row D8-FORMA-SPLITB-0897"
  },
  {
   "id": "D8-FORMA-CENSUS-0024",
-  "split_id": "D8-FORMA-SPLITB-0149",
+  "split_id": "D8-FORMA-SPLITB-0898",
   "test": "extra::FamCensusSixtyNineBaseScene",
   "program": "forma",
   "statement": "Dino 8 keeps a base scene of existing items shared beneath every proposal: all proposals list the base items first, adding a base item or editing a proposal never changes another proposal, and the totals add the base items' gross floor area to the proposal's own.",
@@ -1712,11 +1712,11 @@
     "text": "the whole edit-session model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineBaseScene in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own edit-session model, remainder in open row D8-FORMA-SPLITB-0149"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineBaseScene in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own edit-session model, remainder in open row D8-FORMA-SPLITB-0898"
  },
  {
   "id": "D8-FORMA-CENSUS-0052",
-  "split_id": "D8-FORMA-SPLITB-0150",
+  "split_id": "D8-FORMA-SPLITB-0899",
   "test": "extra::FamCensusSixtyNineRemoveContextBuilding",
   "program": "forma",
   "statement": "Dino 8 removes a base-scene item from the current proposal only, so that it is missing from that proposal's list and totals but present in the others; removing a non-base item or the same item twice is refused; an undo brings it back.",
@@ -1747,11 +1747,11 @@
     "text": "the whole edit-session model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineRemoveContextBuilding in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own edit-session model, remainder in open row D8-FORMA-SPLITB-0150"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineRemoveContextBuilding in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own edit-session model, remainder in open row D8-FORMA-SPLITB-0899"
  },
  {
   "id": "D8-FORMA-CENSUS-0039",
-  "split_id": "D8-FORMA-SPLITB-0151",
+  "split_id": "D8-FORMA-SPLITB-0900",
   "test": "extra::FamCensusSixtyNineMeasureTool",
   "program": "forma",
   "statement": "Dino 8 measures with a calibration scale (a known real length over the length measured on the drawing, both above zero, starting at 1): distance between two points, the area of a polygon of at least three points (times the scale squared) and the angle at the middle of three points in degrees from 0 to 180; bad numbers, too few points and an arm without length are refused.",
@@ -1782,11 +1782,11 @@
     "text": "the whole edit-session model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineMeasureTool in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own edit-session model, remainder in open row D8-FORMA-SPLITB-0151"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineMeasureTool in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own edit-session model, remainder in open row D8-FORMA-SPLITB-0900"
  },
  {
   "id": "D8-FORMA-CENSUS-0001",
-  "split_id": "D8-FORMA-SPLITB-0152",
+  "split_id": "D8-FORMA-SPLITB-0901",
   "test": "extra::FamCensusSixtyNineCreateProject",
   "program": "forma",
   "statement": "Dino 8 creates a project in a chosen hub with a name (1 to 64 bytes, no separators, different from every project name of that hub ignoring case) and an optional template (blank, residential, mixed_use or campus), numbers projects p1, p2 in order and opens the new project with no sites; an unknown hub, template or bad or repeated name is refused.",
@@ -1817,11 +1817,11 @@
     "text": "the whole project-store model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineCreateProject in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own project-store model, remainder in open row D8-FORMA-SPLITB-0152"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineCreateProject in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own project-store model, remainder in open row D8-FORMA-SPLITB-0901"
  },
  {
   "id": "D8-FORMA-CENSUS-0002",
-  "split_id": "D8-FORMA-SPLITB-0153",
+  "split_id": "D8-FORMA-SPLITB-0902",
   "test": "extra::FamCensusSixtyNineSitesList",
   "program": "forma",
   "statement": "Dino 8 lists the sites of a project as number, name, location and last edit time, newest edit first and then by name, leaves deleted sites out, and opens a site by its number making it the current site; site names are unique inside a project ignoring case; unknown, bad or deleted sites are refused.",
@@ -1856,11 +1856,11 @@
     "text": "the whole project-store model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineSitesList in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel's own project-store model, remainder in open row D8-FORMA-SPLITB-0153"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineSitesList in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel's own project-store model, remainder in open row D8-FORMA-SPLITB-0902"
  },
  {
   "id": "D8-FORMA-CENSUS-0004",
-  "split_id": "D8-FORMA-SPLITB-0154",
+  "split_id": "D8-FORMA-SPLITB-0903",
   "test": "extra::FamCensusSixtyNineDeleteSite",
   "program": "forma",
   "statement": "Dino 8 deletes a site only when confirmed (the word yes), takes it and its proposals out of the lists, keeps it in a bin and recovers it while at most 30 days (2592000 seconds) have passed since the deletion, refusing later recovery, an unconfirmed deletion, an unknown site and a name that has been taken again.",
@@ -1895,11 +1895,11 @@
     "text": "the whole project-store model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineDeleteSite in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel's own project-store model, remainder in open row D8-FORMA-SPLITB-0154"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineDeleteSite in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel's own project-store model, remainder in open row D8-FORMA-SPLITB-0903"
  },
  {
   "id": "D8-FORMA-CENSUS-0053",
-  "split_id": "D8-FORMA-SPLITB-0155",
+  "split_id": "D8-FORMA-SPLITB-0904",
   "test": "extra::FamCensusSixtyNineHomePage",
   "program": "forma",
   "statement": "Dino 8 keeps the home page lists: the five most recently opened projects, newest first without repeats, where creating or opening a project or a site of it counts as opening, and a quick site creation that adds a site to the most recent project; it refuses a quick site when no project has been opened.",
@@ -1934,11 +1934,11 @@
     "text": "the whole project-store model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineHomePage in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel's own project-store model, remainder in open row D8-FORMA-SPLITB-0155"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineHomePage in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel's own project-store model, remainder in open row D8-FORMA-SPLITB-0904"
  },
  {
   "id": "D8-FORMA-CENSUS-0036",
-  "split_id": "D8-FORMA-SPLITB-0156",
+  "split_id": "D8-FORMA-SPLITB-0905",
   "test": "extra::FamCensusSixtyNineSheetsTool",
   "program": "forma",
   "statement": "Dino 8 holds sheets by number and title: publishing a number makes version 1, publishing it again makes the next version with the new title, the list is in byte order of the numbers with the latest title and version, and any earlier version's title can be read; bad names and unknown versions are refused.",
@@ -1969,11 +1969,11 @@
     "text": "the whole project-store model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineSheetsTool in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own project-store model, remainder in open row D8-FORMA-SPLITB-0156"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineSheetsTool in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own project-store model, remainder in open row D8-FORMA-SPLITB-0905"
  },
  {
   "id": "D8-FORMA-CENSUS-0037",
-  "split_id": "D8-FORMA-SPLITB-0157",
+  "split_id": "D8-FORMA-SPLITB-0906",
   "test": "extra::FamCensusSixtyNineSheetVersionSets",
   "program": "forma",
   "statement": "Dino 8 issues the latest version of every sheet as a named set that stays unchanged when sheets are published again; set names are unique and valid, and an issue with no sheets, a repeated or a bad set name and an unknown set are refused.",
@@ -2000,11 +2000,11 @@
     "text": "the whole project-store model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineSheetVersionSets in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3 all asserted; narrowed to the kernel's own project-store model, remainder in open row D8-FORMA-SPLITB-0157"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineSheetVersionSets in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3 all asserted; narrowed to the kernel's own project-store model, remainder in open row D8-FORMA-SPLITB-0906"
  },
  {
   "id": "D8-FORMA-CENSUS-0040",
-  "split_id": "D8-FORMA-SPLITB-0158",
+  "split_id": "D8-FORMA-SPLITB-0907",
   "test": "extra::FamCensusSixtyNineModelBrowser",
   "program": "forma",
   "statement": "Dino 8 keeps the element tree of a model as nodes with a number, a parent (0 for a root) and a name, lists it depth first with depth numbers, children in number order, and isolates one node so that only it and its descendants are shown, until the isolation is removed; bad numbers, repeated numbers, unknown parents and bad names are refused.",
@@ -2035,6 +2035,6 @@
     "text": "the whole project-store model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
    }
   ],
-  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineModelBrowser in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own project-store model, remainder in open row D8-FORMA-SPLITB-0158"
+  "notes": "P2 census69 2026-12-31: test extra::FamCensusSixtyNineModelBrowser in dino8-kernel/tests/extra/fam_censussixtynine_tests.cpp, scripts from tools/xo/family_harness/gen_censussixtynine.py (oracle: oracle_censussixtynine.py, a separately written model); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel's own project-store model, remainder in open row D8-FORMA-SPLITB-0907"
  }
 ]

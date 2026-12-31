@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import oracle_censussixtynine as orc  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
-SPLIT0 = 101
+SPLIT0 = 850
 
 # preambles shared by many scripts
 W0 = ["enable|network|//srv/models/tower.cen", "workset|Structure", "workset|Facade", "local|ann", "local|bob", "addelem|1|-", "addelem|2|Structure", "addelem|3|Facade"]
