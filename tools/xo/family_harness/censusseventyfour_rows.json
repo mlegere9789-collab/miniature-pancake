@@ -647,8 +647,8 @@
   "split_id": "D8-BLENDER-SPLITB-0216",
   "test": "extra::FamCensusSeventyFourPhysicsFluidDiffusion",
   "program": "blender",
-  "op": "the model setting physics.fluid.diffusion as a decimal number from 0 up to 100, default 1",
-  "statement": "Dino 8 keeps the Fluid Diffusion setting (dye and fluid diffusion setting) as the model setting physics.fluid.diffusion, a decimal number from 0 up to 100, default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "op": "the model setting physics.fluid.diffusion as a decimal number above 0 up to 100, default 1",
+  "statement": "Dino 8 keeps the Fluid Diffusion setting (dye and fluid diffusion setting) as the model setting physics.fluid.diffusion, a decimal number above 0 up to 100, default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
   "corpus": "fam_censusseventyfour_tests.cpp: physics.fluid.diffusion offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -681,7 +681,7 @@
    }
   ],
   "rest": "what the setting does in the application (dye and fluid diffusion setting), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census74 2026-12-30: test extra::FamCensusSeventyFourPhysicsFluidDiffusion in dino8-kernel/tests/extra/fam_censusseventyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting physics.fluid.diffusion as a decimal number from 0 up to 100, default 1, remainder in open row D8-BLENDER-SPLITB-0216"
+  "notes": "P2 census74 2026-12-30: test extra::FamCensusSeventyFourPhysicsFluidDiffusion in dino8-kernel/tests/extra/fam_censusseventyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting physics.fluid.diffusion as a decimal number above 0 up to 100, default 1, remainder in open row D8-BLENDER-SPLITB-0216"
  },
  {
   "id": "D8-BLENDER-CENSUS-0327",
@@ -2031,8 +2031,8 @@
   "split_id": "D8-BLENDER-SPLITB-0248",
   "test": "extra::FamCensusSeventyFourPhysicsParticlesDensityGroup",
   "program": "blender",
-  "op": "the model setting physics.particles.density_group as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\"",
-  "statement": "Dino 8 keeps the Particle Vertex Groups setting (vertex groups controlling particle attributes) as the model setting physics.particles.density_group, text of at most 64 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "op": "the model setting physics.particles.density_group as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Density\"",
+  "statement": "Dino 8 keeps the Particle Vertex Groups setting (vertex groups controlling particle attributes) as the model setting physics.particles.density_group, text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Density\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
   "corpus": "fam_censusseventyfour_tests.cpp: physics.particles.density_group offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -2065,7 +2065,7 @@
    }
   ],
   "rest": "what the setting does in the application (vertex groups controlling particle attributes), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census74 2026-12-30: test extra::FamCensusSeventyFourPhysicsParticlesDensityGroup in dino8-kernel/tests/extra/fam_censusseventyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting physics.particles.density_group as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\", remainder in open row D8-BLENDER-SPLITB-0248"
+  "notes": "P2 census74 2026-12-30: test extra::FamCensusSeventyFourPhysicsParticlesDensityGroup in dino8-kernel/tests/extra/fam_censusseventyfour_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting physics.particles.density_group as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Density\", remainder in open row D8-BLENDER-SPLITB-0248"
  },
  {
   "id": "D8-BLENDER-CENSUS-0380",
