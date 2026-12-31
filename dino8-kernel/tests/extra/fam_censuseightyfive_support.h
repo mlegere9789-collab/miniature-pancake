@@ -246,7 +246,8 @@ inline std::vector<std::string> RunFunc(const FuncCase& f) {
     return {out};
   }
   if (fn == "frame") {
-    std::array<double, 12> fr{};
+    std::array<double, 12> fr;
+    fr.fill(-7.25);  // every entry must be written by the helper
     if (!vo::PlaceFrame(ArgD(f, 0), ArgD(f, 1), ArgD(f, 2), ArgD(f, 3), ArgD(f, 4), ArgD(f, 5), fr)) return {"fail"};
     std::vector<std::string> out;
     for (double v : fr) out.push_back(Num(v));
@@ -259,7 +260,8 @@ inline std::vector<std::string> RunFunc(const FuncCase& f) {
   if (fn == "meshfmt") return {vo::MeshFormatOf(f.in[0])};
   if (fn == "lens") return {vo::LensEffectActive(f.in[0], f.in[1]) ? "1" : "0"};
   if (fn == "tri") {
-    std::array<double, 3> w{};
+    std::array<double, 3> w;
+    w.fill(-7.25);
     if (!vo::TriplanarWeights(ArgD(f, 0), ArgD(f, 1), ArgD(f, 2), ArgD(f, 3), w)) return {"fail"};
     return {Num(w[0]), Num(w[1]), Num(w[2])};
   }
