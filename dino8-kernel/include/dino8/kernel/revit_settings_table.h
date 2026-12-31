@@ -42,7 +42,7 @@ inline std::vector<Spec> BuildRegistry() {
       ms::MkChoice("render.background", {"sky", "colour", "image"}, "sky"),
       ms::MkChoice("align.prefer", {"wall_face", "wall_centre"}, "wall_face"),
       ms::MkChoice("import.units", {"auto", "inches", "feet", "millimeters", "centimeters", "meters"}, "auto"),
-      ms::MkWhole("material.transparency", 0, 0, 100),
+      ms::MkReal("material.transparency", 0, 0, 1, false),
       ms::MkReal("sketchy.jitter", 1, 0.25, 10, false),
       ms::MkReal("sketchy.extension", 1, 0, 10, true),
       ms::MkWhole("render.dpi", 150, 72, 1200),

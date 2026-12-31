@@ -53,7 +53,7 @@ SPEC = [
     ("0697", "render.background", "c", "sky", ["sky", "colour", "image"]),
     ("0865", "align.prefer", "c", "wall_face", ["wall_face", "wall_centre"]),
     ("0367", "import.units", "c", "auto", ["auto", "inches", "feet", "millimeters", "centimeters", "meters"]),
-    ("1006", "material.transparency", "i", 0, (0, 100)),
+    ("1006", "material.transparency", "r", 0.0, (0.0, 1.0, False)),
     ("0666", "sketchy.jitter", "r", 1.0, (0.25, 10.0, False)),
     ("0667", "sketchy.extension", "r", 1.0, (0.0, 10.0, True)),
     ("0694", "render.dpi", "i", 150, (72, 1200)),
