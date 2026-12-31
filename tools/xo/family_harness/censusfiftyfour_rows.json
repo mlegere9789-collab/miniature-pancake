@@ -1,0 +1,1654 @@
+[
+ {
+  "id": "D8-ARCHICAD-CENSUS-0542",
+  "test": "extra::FamCensusFiftyFourArchicadCreateColumns",
+  "program": "archicad",
+  "op": "the model command create_column: adds, for every x y z triple of whole numbers (9 digits at most), one new column element with the next free number, the tag Untagged, not hidden, not locked and in no group, in the order given, leaving the selection as it was, in one undo step",
+  "statement": "Dino 8 keeps the API.CreateColumns (JSON API) feature as the command create_column of its document model: it adds, for every x y z triple of whole numbers (9 digits at most), one new column element with the next free number, the tag Untagged, not hidden, not locked and in no group, in the order given, leaving the selection as it was, in one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": null,
+  "rest": "the argument and result shapes of the real programming interface, element attributes beyond position, and geometry",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 38 scripted calls of the model command create_column (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0543",
+  "test": "extra::FamCensusFiftyFourArchicadCreateSlabs",
+  "program": "archicad",
+  "op": "the model command create_slab: adds, for every x y z triple of whole numbers (9 digits at most), one new slab element with the next free number, the tag Untagged, not hidden, not locked and in no group, in the order given, leaving the selection as it was, in one undo step",
+  "statement": "Dino 8 keeps the API.CreateSlabs (JSON API) feature as the command create_slab of its document model: it adds, for every x y z triple of whole numbers (9 digits at most), one new slab element with the next free number, the tag Untagged, not hidden, not locked and in no group, in the order given, leaving the selection as it was, in one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": null,
+  "rest": "the argument and result shapes of the real programming interface, element attributes beyond position, and geometry",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 38 scripted calls of the model command create_slab (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0544",
+  "test": "extra::FamCensusFiftyFourArchicadCreateZones",
+  "program": "archicad",
+  "op": "the model command create_zone: adds, for every x y z triple of whole numbers (9 digits at most), one new zone element with the next free number, the tag Untagged, not hidden, not locked and in no group, in the order given, leaving the selection as it was, in one undo step",
+  "statement": "Dino 8 keeps the API.CreateZones (JSON API) feature as the command create_zone of its document model: it adds, for every x y z triple of whole numbers (9 digits at most), one new zone element with the next free number, the tag Untagged, not hidden, not locked and in no group, in the order given, leaving the selection as it was, in one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": null,
+  "rest": "the argument and result shapes of the real programming interface, element attributes beyond position, and geometry",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 38 scripted calls of the model command create_zone (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0545",
+  "test": "extra::FamCensusFiftyFourArchicadCreateMeshes",
+  "program": "archicad",
+  "op": "the model command create_mesh: adds, for every x y z triple of whole numbers (9 digits at most), one new mesh element with the next free number, the tag Untagged, not hidden, not locked and in no group, in the order given, leaving the selection as it was, in one undo step",
+  "statement": "Dino 8 keeps the API.CreateMeshes (JSON API) feature as the command create_mesh of its document model: it adds, for every x y z triple of whole numbers (9 digits at most), one new mesh element with the next free number, the tag Untagged, not hidden, not locked and in no group, in the order given, leaving the selection as it was, in one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": null,
+  "rest": "the argument and result shapes of the real programming interface, element attributes beyond position, and geometry",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 38 scripted calls of the model command create_mesh (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0016",
+  "test": "extra::FamCensusFiftyFourArchicadClear",
+  "program": "archicad",
+  "op": "the model command clear: removes every selected element that is not locked (locked ones stay and stay selected), leaves the selection holding only the kept ones, and is refused when nothing is selected or every selected element is locked, in one undo step",
+  "statement": "Dino 8 keeps the Clear (Edit) feature as the command clear of its document model: it removes every selected element that is not locked (locked ones stay and stay selected), leaves the selection holding only the kept ones, and is refused when nothing is selected or every selected element is locked, in one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": null,
+  "rest": "confirmation prompts, dependent elements and what the reference program removes with an element",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 101 scripted calls of the model command clear (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0548",
+  "test": "extra::FamCensusFiftyFourArchicadDeleteElements",
+  "program": "archicad",
+  "op": "the model command delete_ids: removes the elements whose numbers are listed (a number named twice counts once; locked elements too), takes them out of the selection, and refuses the whole call when a number is missing or not a positive whole number, in one undo step",
+  "statement": "Dino 8 keeps the API.DeleteElements (JSON API) feature as the command delete_ids of its document model: it removes the elements whose numbers are listed (a number named twice counts once; locked elements too), takes them out of the selection, and refuses the whole call when a number is missing or not a positive whole number, in one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": null,
+  "rest": "the interface's request and response format and its error codes",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 111 scripted calls of the model command delete_ids (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0549",
+  "test": "extra::FamCensusFiftyFourArchicadMoveElements",
+  "program": "archicad",
+  "op": "the model command move_ids: adds the whole-number vector dx dy dz to the position of every listed element once (a number named twice counts once), and refuses the whole call when a number is missing or an element is locked or the vector or list is malformed, in one undo step",
+  "statement": "Dino 8 keeps the API.MoveElements (JSON API) feature as the command move_ids of its document model: it adds the whole-number vector dx dy dz to the position of every listed element once (a number named twice counts once), and refuses the whole call when a number is missing or an element is locked or the vector or list is malformed, in one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": null,
+  "rest": "rotation, copies, dependent elements and the reference program's own result format",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 103 scripted calls of the model command move_ids (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0017",
+  "test": "extra::FamCensusFiftyFourArchicadSelectAll",
+  "program": "archicad",
+  "op": "the model command select_all: makes the selection exactly the elements that are not hidden (locked ones included), in ascending number order, and is not an undo step",
+  "statement": "Dino 8 keeps the Select All (Edit) feature as the command select_all of its document model: it makes the selection exactly the elements that are not hidden (locked ones included), in ascending number order, and is not an undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": null,
+  "rest": "views, floors, filters and element types of the reference program's active view",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 61 scripted calls of the model command select_all (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0550",
+  "test": "extra::FamCensusFiftyFourArchicadChangeSelection",
+  "program": "archicad",
+  "op": "the model command change_selection: with the word add or remove and a list of element numbers, adds them to or removes them from the selection (removing one that is not selected is fine, a number named twice counts once), keeps it in ascending order, refuses the whole call when a number is missing or the word is neither, and is not an undo step",
+  "statement": "Dino 8 keeps the API.ChangeSelectionOfElements (JSON API) feature as the command change_selection of its document model: it with the word add or remove and a list of element numbers, adds them to or removes them from the selection (removing one that is not selected is fine, a number named twice counts once), keeps it in ascending order, refuses the whole call when a number is missing or the word is neither, and is not an undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": null,
+  "rest": "the interface's request format and response",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 104 scripted calls of the model command change_selection (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0574",
+  "test": "extra::FamCensusFiftyFourArchicadElementSelect",
+  "program": "archicad",
+  "op": "the model command element_select: makes the selection exactly the listed element numbers (ascending, a number named twice counts once), refuses the whole call when a number is missing or malformed or the list is empty, and is not an undo step",
+  "statement": "Dino 8 keeps the ACAPI_Element_Select (Add-On API) feature as the command element_select of its document model: it makes the selection exactly the listed element numbers (ascending, a number named twice counts once), refuses the whole call when a number is missing or malformed or the list is empty, and is not an undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": null,
+  "rest": "the add-on programming interface's calling convention and notification of observers",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 80 scripted calls of the model command element_select (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0019",
+  "test": "extra::FamCensusFiftyFourArchicadUngroup",
+  "program": "archicad",
+  "op": "the model command ungroup: clears the group number of every member of every group that has a selected element, leaving the selection, and is refused when nothing selected is grouped, in one undo step",
+  "statement": "Dino 8 keeps the Ungroup (Edit > Grouping) feature as the command ungroup of its document model: it clears the group number of every member of every group that has a selected element, leaving the selection, and is refused when nothing selected is grouped, in one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": null,
+  "rest": "nested groups, group suspension and the reference program's group editing",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 90 scripted calls of the model command ungroup (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0577",
+  "test": "extra::FamCensusFiftyFourArchicadElementTool",
+  "program": "archicad",
+  "op": "the model command lock: offers two tool operations on the selection: lock sets the locked flag of every selected element (refused when nothing is selected or all are already locked) and group gives two or more selected unlocked ungrouped elements one new group number (counting up from 1, refused otherwise), each in one undo step",
+  "statement": "Dino 8 keeps the ACAPI_Element_Tool (Add-On API) feature as the command lock of its document model: it offers two tool operations on the selection: lock sets the locked flag of every selected element (refused when nothing is selected or all are already locked) and group gives two or more selected unlocked ungrouped elements one new group number (counting up from 1, refused otherwise), each in one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": null,
+  "rest": "the other tool operations of the interface and its calling convention",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 132 scripted calls of the model command lock (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0584",
+  "test": "extra::FamCensusFiftyFourArchicadUndoableCommand",
+  "program": "archicad",
+  "op": "the model command group: runs several commands written on one line, separated by semicolons, as one all-or-nothing group: all succeed and make one undo step (none when none of them is an undo step), or the first refusal undoes the earlier ones, restores the clipboard and answers a message naming the step; undo and redo are not allowed inside a group",
+  "statement": "Dino 8 keeps the ACAPI_CallUndoableCommand (Add-On API) feature as the command group of its document model: it runs several commands written on one line, separated by semicolons, as one all-or-nothing group: all succeed and make one undo step (none when none of them is an undo step), or the first refusal undoes the earlier ones, restores the clipboard and answers a message naming the step; undo and redo are not allowed inside a group; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": null,
+  "rest": "the interface's callback form and the names the reference program shows in its history",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 113 scripted calls of the model command group (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0021",
+  "test": "extra::FamCensusFiftyFourArchicadCreateStory",
+  "program": "archicad",
+  "op": "the model command story_add: with above or below, a name and a height from 1 to 100000 adds a story on top of the others or under them (the new story becomes the active one), refuses a name used before (letter case ignored), a malformed name, a height outside the range and any other word, in one undo step; every story's elevation is the sum of the heights of the stories below it",
+  "statement": "Dino 8 keeps the CreateStory feature as the command story_add of its document model: it with above or below, a name and a height from 1 to 100000 adds a story on top of the others or under them (the new story becomes the active one), refuses a name used before (letter case ignored), a malformed name, a height outside the range and any other word, in one undo step; every story's elevation is the sum of the heights of the stories below it; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": null,
+  "rest": "story levels shown in the reference program's dialogs, offsets and linked elements",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 24 scripted calls of the model command story_add (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0023",
+  "test": "extra::FamCensusFiftyFourArchicadInsertStory",
+  "program": "archicad",
+  "op": "the model command story_insert: with an index from 0 to the number of stories, a name and a height from 1 to 100000 inserts a story at that index (stories from there on move up, the new story becomes the active one) and is refused for an index outside that range, a used name or a bad height, in one undo step",
+  "statement": "Dino 8 keeps the InsertStory feature as the command story_insert of its document model: it with an index from 0 to the number of stories, a name and a height from 1 to 100000 inserts a story at that index (stories from there on move up, the new story becomes the active one) and is refused for an index outside that range, a used name or a bad height, in one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": null,
+  "rest": "inserted stories' effect on elements and views in the reference program",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 27 scripted calls of the model command story_insert (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0022",
+  "test": "extra::FamCensusFiftyFourArchicadDeleteStory",
+  "program": "archicad",
+  "op": "the model command story_delete: with a story index removes that story (the heights above it come down; the active story follows its story, or the nearest one when it was the removed one) and is refused for the last remaining story or an index outside the list, in one undo step",
+  "statement": "Dino 8 keeps the DeleteStory feature as the command story_delete of its document model: it with a story index removes that story (the heights above it come down; the active story follows its story, or the nearest one when it was the removed one) and is refused for the last remaining story or an index outside the list, in one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": null,
+  "rest": "elements living on a deleted story in the reference program",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 60 scripted calls of the model command story_delete (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0020",
+  "test": "extra::FamCensusFiftyFourArchicadGoToStory",
+  "program": "archicad",
+  "op": "the model command story_switch: with a story index makes that story the active one, refuses an index outside the list, and is not an undo step",
+  "statement": "Dino 8 keeps the GoToStory feature as the command story_switch of its document model: it with a story index makes that story the active one, refuses an index outside the list, and is not an undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": null,
+  "rest": "views, windows and the reference program's story navigation",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 39 scripted calls of the model command story_switch (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ]
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0649",
+  "test": "extra::FamCensusFiftyFourSketchupDelete",
+  "program": "sketchup",
+  "op": "the model command delete: removes every selected entity that is not locked (locked ones stay and stay selected), leaves the selection holding only the kept ones, and is refused when nothing is selected or every selected entity is locked, in one undo step",
+  "statement": "Dino 8 keeps the Delete (command, SketchUp > Edit menu) feature as the command delete of its document model: it removes every selected entity that is not locked (locked ones stay and stay selected), leaves the selection holding only the kept ones, and is refused when nothing is selected or every selected entity is locked, in one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": null,
+  "rest": "confirmation prompts, hidden children and what the reference program removes with an entity",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 101 scripted calls of the model command delete (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ]
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0023",
+  "test": "extra::FamCensusFiftyFourSketchupSelectNone",
+  "program": "sketchup",
+  "op": "the model command select_none: empties the selection (also when it is already empty) without touching any entity, and is not an undo step",
+  "statement": "Dino 8 keeps the Select None (command, SketchUp > Edit menu) feature as the command select_none of its document model: it empties the selection (also when it is already empty) without touching any entity, and is not an undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": null,
+  "rest": "the reference program's selection highlight and inference state",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 51 scripted calls of the model command select_none (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ]
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0515",
+  "test": "extra::FamCensusFiftyFourSketchupSelectAllUnlocked",
+  "program": "sketchup",
+  "op": "the model command select_all_unlocked: makes the selection exactly the entities that are neither hidden nor locked, in ascending number order, and is not an undo step",
+  "statement": "Dino 8 keeps the Select All (LayOut) (command, LayOut > Edit menu) feature as the command select_all_unlocked of its document model: it makes the selection exactly the entities that are neither hidden nor locked, in ascending number order, and is not an undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": null,
+  "rest": "layers, pages and the reference program's visible layer rules",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 61 scripted calls of the model command select_all_unlocked (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ]
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0101",
+  "test": "extra::FamCensusFiftyFourSketchupSelectSameTag",
+  "program": "sketchup",
+  "op": "the model command select_same_tag: adds to the selection every entity that is not hidden and whose tag is the tag of some selected entity (the selected ones stay selected, even hidden or locked ones), and is refused when nothing is selected, and is not an undo step",
+  "statement": "Dino 8 keeps the Select All on Same Tag (command, SketchUp > Select tool) feature as the command select_same_tag of its document model: it adds to the selection every entity that is not hidden and whose tag is the tag of some selected entity (the selected ones stay selected, even hidden or locked ones), and is refused when nothing is selected, and is not an undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": null,
+  "rest": "the reference program's tag folders, visibility by tag and the context menu itself",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 145 scripted calls of the model command select_same_tag (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ]
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0648",
+  "test": "extra::FamCensusFiftyFourSketchupCopy",
+  "program": "sketchup",
+  "op": "the model command copy: replaces the clipboard by copies of the selected entities (locked and hidden ones too; the count is what the document text shows) without changing the document, and is refused when nothing is selected, and is not an undo step",
+  "statement": "Dino 8 keeps the Copy (command, SketchUp > Edit menu) feature as the command copy of its document model: it replaces the clipboard by copies of the selected entities (locked and hidden ones too; the count is what the document text shows) without changing the document, and is refused when nothing is selected, and is not an undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": null,
+  "rest": "the system clipboard, other applications and the clipboard's content formats",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 81 scripted calls of the model command copy (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ]
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0020",
+  "test": "extra::FamCensusFiftyFourSketchupCut",
+  "program": "sketchup",
+  "op": "the model command cut: puts copies of the selected entities on the clipboard and removes them, selection emptied, in one undo step, and is refused when nothing is selected or one selected entity is locked",
+  "statement": "Dino 8 keeps the Cut (command, SketchUp > Edit menu) feature as the command cut of its document model: it puts copies of the selected entities on the clipboard and removes them, selection emptied, in one undo step, and is refused when nothing is selected or one selected entity is locked; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": null,
+  "rest": "the system clipboard and what the reference program does with locked entities inside groups",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 89 scripted calls of the model command cut (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ]
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0021",
+  "test": "extra::FamCensusFiftyFourSketchupPaste",
+  "program": "sketchup",
+  "op": "the model command paste: adds a copy of every clipboard entity with the offset dx dy dz added to its position, a new number, its tag if the document still has it (else Untagged), not hidden, not locked and in no group; the copies become the selection; refused for an empty clipboard or a bad offset; one undo step",
+  "statement": "Dino 8 keeps the Paste (command, SketchUp > Edit menu) feature as the command paste of its document model: it adds a copy of every clipboard entity with the offset dx dy dz added to its position, a new number, its tag if the document still has it (else Untagged), not hidden, not locked and in no group; the copies become the selection; refused for an empty clipboard or a bad offset; one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": null,
+  "rest": "cursor placement, inference and the reference program's paste preview",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 122 scripted calls of the model command paste (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ]
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0022",
+  "test": "extra::FamCensusFiftyFourSketchupPasteInPlace",
+  "program": "sketchup",
+  "op": "the model command paste_in_place: adds a copy of every clipboard entity at its original position, with a new number, its tag if the document still has it (else Untagged), not hidden, not locked and in no group; the copies become the selection; refused for an empty clipboard or any argument; one undo step",
+  "statement": "Dino 8 keeps the Paste In Place (command, SketchUp > Edit menu) feature as the command paste_in_place of its document model: it adds a copy of every clipboard entity at its original position, with a new number, its tag if the document still has it (else Untagged), not hidden, not locked and in no group; the copies become the selection; refused for an empty clipboard or any argument; one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": null,
+  "rest": "the reference program's placement of pasted groups and components inside other contexts",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 104 scripted calls of the model command paste_in_place (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ]
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0024",
+  "test": "extra::FamCensusFiftyFourSketchupUnhideSelected",
+  "program": "sketchup",
+  "op": "the model command unhide_selected: clears the hidden flag of the selected entities that have it, leaving the selection, and is refused when nothing is selected or no selected entity is hidden, in one undo step; the companion command hide sets the flag on the selection (refused when nothing is selected or all are hidden already)",
+  "statement": "Dino 8 keeps the Unhide Selected (command, SketchUp > Edit menu) feature as the command unhide_selected of its document model: it clears the hidden flag of the selected entities that have it, leaving the selection, and is refused when nothing is selected or no selected entity is hidden, in one undo step; the companion command hide sets the flag on the selection (refused when nothing is selected or all are hidden already); it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": null,
+  "rest": "the reference program's hidden geometry display and soft or smooth edges",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 107 scripted calls of the model command unhide_selected (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ]
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0026",
+  "test": "extra::FamCensusFiftyFourSketchupUnhideAll",
+  "program": "sketchup",
+  "op": "the model command unhide_all: clears the hidden flag of every entity, refuses when none is hidden, leaves the selection, in one undo step",
+  "statement": "Dino 8 keeps the Unhide All (command, SketchUp > Edit menu) feature as the command unhide_all of its document model: it clears the hidden flag of every entity, refuses when none is hidden, leaves the selection, in one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": null,
+  "rest": "hidden items inside other contexts and the reference program's unhide of geometry and guides",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 68 scripted calls of the model command unhide_all (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ]
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0027",
+  "test": "extra::FamCensusFiftyFourSketchupUnlockSelected",
+  "program": "sketchup",
+  "op": "the model command unlock_selected: clears the locked flag of the selected entities that have it, leaving the selection, and is refused when nothing is selected or no selected entity is locked, in one undo step",
+  "statement": "Dino 8 keeps the Unlock Selected (command, SketchUp > Edit menu) feature as the command unlock_selected of its document model: it clears the locked flag of the selected entities that have it, leaving the selection, and is refused when nothing is selected or no selected entity is locked, in one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": null,
+  "rest": "locked groups inside other contexts and the reference program's lock appearance",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 64 scripted calls of the model command unlock_selected (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ]
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0028",
+  "test": "extra::FamCensusFiftyFourSketchupUnlockAll",
+  "program": "sketchup",
+  "op": "the model command unlock_all: clears the locked flag of every entity, refuses when none is locked, leaves the selection, in one undo step",
+  "statement": "Dino 8 keeps the Unlock All (command, SketchUp > Edit menu) feature as the command unlock_all of its document model: it clears the locked flag of every entity, refuses when none is locked, leaves the selection, in one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": null,
+  "rest": "locks inside other contexts in the reference program",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 55 scripted calls of the model command unlock_all (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ]
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0410",
+  "test": "extra::FamCensusFiftyFourSketchupAddTag",
+  "program": "sketchup",
+  "op": "the model command tag_create: appends a tag with the given name (1 to 32 letters, digits, '_' or '-', kept in the spelling given) to the tag list, refuses a name already in the list (letter case ignored, Untagged included), a malformed name and a wrong number of words, in one undo step",
+  "statement": "Dino 8 keeps the Add Tag (command, SketchUp > Tags panel) feature as the command tag_create of its document model: it appends a tag with the given name (1 to 32 letters, digits, '_' or '-', kept in the spelling given) to the tag list, refuses a name already in the list (letter case ignored, Untagged included), a malformed name and a wrong number of words, in one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": null,
+  "rest": "tag colour, visibility, folders and the reference program's naming rules",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 22 scripted calls of the model command tag_create (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ]
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0414",
+  "test": "extra::FamCensusFiftyFourSketchupDeleteTag",
+  "program": "sketchup",
+  "op": "the model command tag_delete: removes the named tags (letter case ignored) from the tag list and moves every entity that carried one to Untagged; the whole call is refused when a name is unknown or is Untagged or none is given; the companion command tag_assign gives the selected entities a tag (refused for an unknown tag or an empty selection); one undo step each",
+  "statement": "Dino 8 keeps the Tags Delete Tag (command, SketchUp > Tags panel) feature as the command tag_delete of its document model: it removes the named tags (letter case ignored) from the tag list and moves every entity that carried one to Untagged; the whole call is refused when a name is unknown or is Untagged or none is given; the companion command tag_assign gives the selected entities a tag (refused for an unknown tag or an empty selection); one undo step each; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": null,
+  "rest": "which tags are 'selected' in the reference program's panel and its prompt about contents",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 192 scripted calls of the model command tag_delete (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ]
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0413",
+  "test": "extra::FamCensusFiftyFourSketchupPurgeUnusedTags",
+  "program": "sketchup",
+  "op": "the model command tag_purge_unused: removes every tag (Untagged never) that no entity carries, keeping the order of the others, refuses when there is none to remove or an argument is given, in one undo step",
+  "statement": "Dino 8 keeps the Tags Purge Unused (command, SketchUp > Tags panel) feature as the command tag_purge_unused of its document model: it removes every tag (Untagged never) that no entity carries, keeping the order of the others, refuses when there is none to remove or an argument is given, in one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": null,
+  "rest": "the reference program's unused-tag purge of tags used only inside nested definitions",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 74 scripted calls of the model command tag_purge_unused (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ]
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0037",
+  "test": "extra::FamCensusFiftyFourSketchupDeleteScene",
+  "program": "sketchup",
+  "op": "the model command scene_delete: removes the current scene from the ordered scene list, after which the current one is the scene that took its place (the last one when the removed scene was last, none when the list is empty), refuses when there is no scene or an argument, in one undo step",
+  "statement": "Dino 8 keeps the Delete Scene (command, SketchUp > View menu) feature as the command scene_delete of its document model: it removes the current scene from the ordered scene list, after which the current one is the scene that took its place (the last one when the removed scene was last, none when the list is empty), refuses when there is no scene or an argument, in one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": null,
+  "rest": "scene thumbnails, saved camera and style properties and tabs of the reference program",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 41 scripted calls of the model command scene_delete (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ]
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0394",
+  "test": "extra::FamCensusFiftyFourSketchupRemoveScene",
+  "program": "sketchup",
+  "op": "the model command scene_remove: removes the scene with the given name (letter case ignored), keeping the current scene on the same scene, or on the scene that takes the removed place when it was the current one (none when the list becomes empty), refuses an unknown name or a wrong number of words, in one undo step",
+  "statement": "Dino 8 keeps the Remove Scene (command, SketchUp > Scenes panel) feature as the command scene_remove of its document model: it removes the scene with the given name (letter case ignored), keeping the current scene on the same scene, or on the scene that takes the removed place when it was the current one (none when the list becomes empty), refuses an unknown name or a wrong number of words, in one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": null,
+  "rest": "the panel itself, the scene thumbnails and animation order of the reference program",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 57 scripted calls of the model command scene_remove (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ]
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0395",
+  "test": "extra::FamCensusFiftyFourSketchupMoveSceneUp",
+  "program": "sketchup",
+  "op": "the model command scene_move_up: swaps the named scene (letter case ignored) with the one before it, the current scene staying on the same scene, refuses the first scene, an unknown name or a wrong number of words, in one undo step",
+  "statement": "Dino 8 keeps the Move Scene Up (command, SketchUp > Scenes panel) feature as the command scene_move_up of its document model: it swaps the named scene (letter case ignored) with the one before it, the current scene staying on the same scene, refuses the first scene, an unknown name or a wrong number of words, in one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": null,
+  "rest": "the panel's drag handling and the animation effect of the order in the reference program",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 56 scripted calls of the model command scene_move_up (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ]
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0396",
+  "test": "extra::FamCensusFiftyFourSketchupMoveSceneDown",
+  "program": "sketchup",
+  "op": "the model command scene_move_down: swaps the named scene (letter case ignored) with the one after it, the current scene staying on the same scene, refuses the last scene, an unknown name or a wrong number of words, in one undo step",
+  "statement": "Dino 8 keeps the Move Scene Down (command, SketchUp > Scenes panel) feature as the command scene_move_down of its document model: it swaps the named scene (letter case ignored) with the one after it, the current scene staying on the same scene, refuses the last scene, an unknown name or a wrong number of words, in one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": null,
+  "rest": "the panel's drag handling and the animation effect of the order in the reference program",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 56 scripted calls of the model command scene_move_down (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ]
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0038",
+  "test": "extra::FamCensusFiftyFourSketchupPreviousScene",
+  "program": "sketchup",
+  "op": "the model command scene_prev: moves the current scene one place towards the start of the scene list, refuses when there is no scene or the current one is the first or an argument is given, and is not an undo step",
+  "statement": "Dino 8 keeps the PreviousScene feature as the command scene_prev of its document model: it moves the current scene one place towards the start of the scene list, refuses when there is no scene or the current one is the first or an argument is given, and is not an undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": null,
+  "rest": "camera transition, animation playback and the reference program's wrap-around setting",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 33 scripted calls of the model command scene_prev (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ]
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0039",
+  "test": "extra::FamCensusFiftyFourSketchupNextScene",
+  "program": "sketchup",
+  "op": "the model command scene_next: moves the current scene one place towards the end of the scene list, refuses when there is no scene or the current one is the last or an argument is given, and is not an undo step",
+  "statement": "Dino 8 keeps the NextScene feature as the command scene_next of its document model: it moves the current scene one place towards the end of the scene list, refuses when there is no scene or the current one is the last or an argument is given, and is not an undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": null,
+  "rest": "camera transition, animation playback and the reference program's wrap-around setting",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 38 scripted calls of the model command scene_next (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ]
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0537",
+  "test": "extra::FamCensusFiftyFourSketchupAddPage",
+  "program": "sketchup",
+  "op": "the model command page_add: appends an empty page named Page followed by a running count (the count of pages ever added plus the first page, so a name is never reused), makes it the current page, refuses an argument, in one undo step",
+  "statement": "Dino 8 keeps the Add Page (command, LayOut > Page menu) feature as the command page_add of its document model: it appends an empty page named Page followed by a running count (the count of pages ever added plus the first page, so a name is never reused), makes it the current page, refuses an argument, in one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": null,
+  "rest": "paper size, template, margins and page content of the reference program",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 20 scripted calls of the model command page_add (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ]
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0538",
+  "test": "extra::FamCensusFiftyFourSketchupDeletePage",
+  "program": "sketchup",
+  "op": "the model command page_delete: removes the current page (the one that takes its place becomes current, the last when it was last), refuses to remove the last remaining page or an argument, in one undo step",
+  "statement": "Dino 8 keeps the Delete Page (command, LayOut > Page menu) feature as the command page_delete of its document model: it removes the current page (the one that takes its place becomes current, the last when it was last), refuses to remove the last remaining page or an argument, in one undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": null,
+  "rest": "the reference program's confirmation, shared layers and page content removal",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 26 scripted calls of the model command page_delete (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ]
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0539",
+  "test": "extra::FamCensusFiftyFourSketchupDuplicatePage",
+  "program": "sketchup",
+  "op": "the model command page_duplicate: inserts after the current page a copy with the same item count and the name of the current page followed by _copy, makes the copy current, refuses an argument, in one undo step; the companion command page_item_add adds one item to the current page",
+  "statement": "Dino 8 keeps the Duplicate Page (command, LayOut > Page menu) feature as the command page_duplicate of its document model: it inserts after the current page a copy with the same item count and the name of the current page followed by _copy, makes the copy current, refuses an argument, in one undo step; the companion command page_item_add adds one item to the current page; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": null,
+  "rest": "page content objects, links and the reference program's naming of copies",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 23 scripted calls of the model command page_duplicate (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ]
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0540",
+  "test": "extra::FamCensusFiftyFourSketchupNextPage",
+  "program": "sketchup",
+  "op": "the model command page_next: makes the page after the current one current, refuses on the last page or an argument, and is not an undo step",
+  "statement": "Dino 8 keeps the NextPage feature as the command page_next of its document model: it makes the page after the current one current, refuses on the last page or an argument, and is not an undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": null,
+  "rest": "the reference program's page navigation and view update",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 20 scripted calls of the model command page_next (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ]
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0541",
+  "test": "extra::FamCensusFiftyFourSketchupPreviousPage",
+  "program": "sketchup",
+  "op": "the model command page_prev: makes the page before the current one current, refuses on the first page or an argument, and is not an undo step",
+  "statement": "Dino 8 keeps the PreviousPage feature as the command page_prev of its document model: it makes the page before the current one current, refuses on the first page or an argument, and is not an undo step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": null,
+  "rest": "the reference program's page navigation and view update",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 17 scripted calls of the model command page_prev (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ]
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0513",
+  "test": "extra::FamCensusFiftyFourSketchupUndo",
+  "program": "sketchup",
+  "op": "the model command undo: takes the document back to the state before the newest recorded step (entities, selection, tags, scenes, stories and pages as they were; the clipboard is kept), the step moves to the redo list, and it is refused when nothing is recorded or an argument is given; selection, clipboard and navigation commands are never recorded; a group of commands is one step",
+  "statement": "Dino 8 keeps the Undo (LayOut) (command, LayOut > Edit menu) feature as the command undo of its document model: it takes the document back to the state before the newest recorded step (entities, selection, tags, scenes, stories and pages as they were; the clipboard is kept), the step moves to the redo list, and it is refused when nothing is recorded or an argument is given; selection, clipboard and navigation commands are never recorded; a group of commands is one step; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": null,
+  "rest": "the reference program's history labels, memory limit and per-document history",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 68 scripted calls of the model command undo (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ]
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0514",
+  "test": "extra::FamCensusFiftyFourSketchupRedo",
+  "program": "sketchup",
+  "op": "the model command redo: puts back the newest undone step (the document returns to the state after it) and moves it to the undo list, refuses when nothing was undone or an argument is given; a new recorded command empties the redo list",
+  "statement": "Dino 8 keeps the Redo (LayOut) (command, LayOut > Edit menu) feature as the command redo of its document model: it puts back the newest undone step (the document returns to the state after it) and moves it to the undo list, refuses when nothing was undone or an argument is given; a new recorded command empties the redo list; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the document and the undo list as they were.",
+  "split_id": null,
+  "rest": "the reference program's redo after saving and its history limit",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 49 scripted calls of the model command redo (accepted, refused, undone, redone) replayed against the independent model's texts",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "document texts, refusal messages and depths compared exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every scripted call that the declared grammar accepts succeeds and leaves the document exactly as the independent model's text says (entities with kind, tag, position, hidden, locked and group, selection, clipboard count, tags, scenes, stories with their elevations, pages)"
+   },
+   {
+    "id": "c2",
+    "text": "every other scripted call is refused with exactly the model's message (it starts with the command name), and the document text and the two depths stay as they were"
+   },
+   {
+    "id": "c3",
+    "text": "after every call the undo and redo depths equal the model's, and for a call that is an undo step the text after one undo is the text from before the call and after one redo the text from after it; a call that is not an undo step leaves both depths as they were"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0400",
+  "test": "extra::FamCensusFiftyFourGdlAddX",
+  "program": "archicad",
+  "op": "the model command addx: pushes a step that adds the given number to the x coordinate of a point; each push multiplies the active transformation on the right by the new step (the newest step acts on a point first); the script is refused with a message starting with the command name for a wrong number of words, a word that is not a finite plain decimal number, or (for scaling) a zero factor",
+  "statement": "Dino 8 keeps the ADDX (GDL Transformations) feature as the command addx of its transformation script: it pushes a step that adds the given number to the x coordinate of a point; each push multiplies the active transformation on the right by the new step (the newest step acts on a point first); the script is refused with a message starting with the command name for a wrong number of words, a word that is not a finite plain decimal number, or (for scaling) a zero factor; it takes only the declared arguments and refuses every other call with a message that starts with the command name and leaving the step stack as it was.",
+  "split_id": null,
+  "rest": "the reference language's own script semantics, matrix storage order, angle conventions and what a transformation does to library part shapes",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 16 scripted lines of the transformation script command addx with three probe points each, replayed against the independent model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "messages and step counts exactly; probe points within 1e-9 relative (and absolute 1e-9 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every accepted line is answered ok and the point images of three probe points after the script equal the independent model's within 1e-9 relative (a 0.1 percent error in any term is far outside)"
+   },
+   {
+    "id": "c2",
+    "text": "every refused line is answered with exactly the model's message (it starts with the command name) and the number of active steps stays as it was"
+   },
+   {
+    "id": "c3",
+    "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0401",
+  "test": "extra::FamCensusFiftyFourGdlAddY",
+  "program": "archicad",
+  "op": "the model command addy: pushes a step that adds the given number to the y coordinate of a point; each push multiplies the active transformation on the right by the new step (the newest step acts on a point first); the script is refused with a message starting with the command name for a wrong number of words, a word that is not a finite plain decimal number, or (for scaling) a zero factor",
+  "statement": "Dino 8 keeps the ADDY (GDL Transformations) feature as the command addy of its transformation script: it pushes a step that adds the given number to the y coordinate of a point; each push multiplies the active transformation on the right by the new step (the newest step acts on a point first); the script is refused with a message starting with the command name for a wrong number of words, a word that is not a finite plain decimal number, or (for scaling) a zero factor; it takes only the declared arguments and refuses every other call with a message that starts with the command name and leaving the step stack as it was.",
+  "split_id": null,
+  "rest": "the reference language's own script semantics, matrix storage order, angle conventions and what a transformation does to library part shapes",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 11 scripted lines of the transformation script command addy with three probe points each, replayed against the independent model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "messages and step counts exactly; probe points within 1e-9 relative (and absolute 1e-9 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every accepted line is answered ok and the point images of three probe points after the script equal the independent model's within 1e-9 relative (a 0.1 percent error in any term is far outside)"
+   },
+   {
+    "id": "c2",
+    "text": "every refused line is answered with exactly the model's message (it starts with the command name) and the number of active steps stays as it was"
+   },
+   {
+    "id": "c3",
+    "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0402",
+  "test": "extra::FamCensusFiftyFourGdlAddZ",
+  "program": "archicad",
+  "op": "the model command addz: pushes a step that adds the given number to the z coordinate of a point; each push multiplies the active transformation on the right by the new step (the newest step acts on a point first); the script is refused with a message starting with the command name for a wrong number of words, a word that is not a finite plain decimal number, or (for scaling) a zero factor",
+  "statement": "Dino 8 keeps the ADDZ (GDL Transformations) feature as the command addz of its transformation script: it pushes a step that adds the given number to the z coordinate of a point; each push multiplies the active transformation on the right by the new step (the newest step acts on a point first); the script is refused with a message starting with the command name for a wrong number of words, a word that is not a finite plain decimal number, or (for scaling) a zero factor; it takes only the declared arguments and refuses every other call with a message that starts with the command name and leaving the step stack as it was.",
+  "split_id": null,
+  "rest": "the reference language's own script semantics, matrix storage order, angle conventions and what a transformation does to library part shapes",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 10 scripted lines of the transformation script command addz with three probe points each, replayed against the independent model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "messages and step counts exactly; probe points within 1e-9 relative (and absolute 1e-9 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every accepted line is answered ok and the point images of three probe points after the script equal the independent model's within 1e-9 relative (a 0.1 percent error in any term is far outside)"
+   },
+   {
+    "id": "c2",
+    "text": "every refused line is answered with exactly the model's message (it starts with the command name) and the number of active steps stays as it was"
+   },
+   {
+    "id": "c3",
+    "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0403",
+  "test": "extra::FamCensusFiftyFourGdlAdd2",
+  "program": "archicad",
+  "op": "the model command add2: pushes a step that adds the two given numbers to x and y of a point and leaves z; each push multiplies the active transformation on the right by the new step (the newest step acts on a point first); the script is refused with a message starting with the command name for a wrong number of words, a word that is not a finite plain decimal number, or (for scaling) a zero factor",
+  "statement": "Dino 8 keeps the ADD2 (GDL Transformations) feature as the command add2 of its transformation script: it pushes a step that adds the two given numbers to x and y of a point and leaves z; each push multiplies the active transformation on the right by the new step (the newest step acts on a point first); the script is refused with a message starting with the command name for a wrong number of words, a word that is not a finite plain decimal number, or (for scaling) a zero factor; it takes only the declared arguments and refuses every other call with a message that starts with the command name and leaving the step stack as it was.",
+  "split_id": null,
+  "rest": "the reference language's own script semantics, matrix storage order, angle conventions and what a transformation does to library part shapes",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 12 scripted lines of the transformation script command add2 with three probe points each, replayed against the independent model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "messages and step counts exactly; probe points within 1e-9 relative (and absolute 1e-9 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every accepted line is answered ok and the point images of three probe points after the script equal the independent model's within 1e-9 relative (a 0.1 percent error in any term is far outside)"
+   },
+   {
+    "id": "c2",
+    "text": "every refused line is answered with exactly the model's message (it starts with the command name) and the number of active steps stays as it was"
+   },
+   {
+    "id": "c3",
+    "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0404",
+  "test": "extra::FamCensusFiftyFourGdlMulX",
+  "program": "archicad",
+  "op": "the model command mulx: pushes a step that multiplies the x coordinate of a point by the given non-zero number; each push multiplies the active transformation on the right by the new step (the newest step acts on a point first); the script is refused with a message starting with the command name for a wrong number of words, a word that is not a finite plain decimal number, or (for scaling) a zero factor",
+  "statement": "Dino 8 keeps the MULX (GDL Transformations) feature as the command mulx of its transformation script: it pushes a step that multiplies the x coordinate of a point by the given non-zero number; each push multiplies the active transformation on the right by the new step (the newest step acts on a point first); the script is refused with a message starting with the command name for a wrong number of words, a word that is not a finite plain decimal number, or (for scaling) a zero factor; it takes only the declared arguments and refuses every other call with a message that starts with the command name and leaving the step stack as it was.",
+  "split_id": null,
+  "rest": "the reference language's own script semantics, matrix storage order, angle conventions and what a transformation does to library part shapes",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 15 scripted lines of the transformation script command mulx with three probe points each, replayed against the independent model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "messages and step counts exactly; probe points within 1e-9 relative (and absolute 1e-9 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every accepted line is answered ok and the point images of three probe points after the script equal the independent model's within 1e-9 relative (a 0.1 percent error in any term is far outside)"
+   },
+   {
+    "id": "c2",
+    "text": "every refused line is answered with exactly the model's message (it starts with the command name) and the number of active steps stays as it was"
+   },
+   {
+    "id": "c3",
+    "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0405",
+  "test": "extra::FamCensusFiftyFourGdlMulY",
+  "program": "archicad",
+  "op": "the model command muly: pushes a step that multiplies the y coordinate of a point by the given non-zero number; each push multiplies the active transformation on the right by the new step (the newest step acts on a point first); the script is refused with a message starting with the command name for a wrong number of words, a word that is not a finite plain decimal number, or (for scaling) a zero factor",
+  "statement": "Dino 8 keeps the MULY (GDL Transformations) feature as the command muly of its transformation script: it pushes a step that multiplies the y coordinate of a point by the given non-zero number; each push multiplies the active transformation on the right by the new step (the newest step acts on a point first); the script is refused with a message starting with the command name for a wrong number of words, a word that is not a finite plain decimal number, or (for scaling) a zero factor; it takes only the declared arguments and refuses every other call with a message that starts with the command name and leaving the step stack as it was.",
+  "split_id": null,
+  "rest": "the reference language's own script semantics, matrix storage order, angle conventions and what a transformation does to library part shapes",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 12 scripted lines of the transformation script command muly with three probe points each, replayed against the independent model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "messages and step counts exactly; probe points within 1e-9 relative (and absolute 1e-9 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every accepted line is answered ok and the point images of three probe points after the script equal the independent model's within 1e-9 relative (a 0.1 percent error in any term is far outside)"
+   },
+   {
+    "id": "c2",
+    "text": "every refused line is answered with exactly the model's message (it starts with the command name) and the number of active steps stays as it was"
+   },
+   {
+    "id": "c3",
+    "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0406",
+  "test": "extra::FamCensusFiftyFourGdlMulZ",
+  "program": "archicad",
+  "op": "the model command mulz: pushes a step that multiplies the z coordinate of a point by the given non-zero number; each push multiplies the active transformation on the right by the new step (the newest step acts on a point first); the script is refused with a message starting with the command name for a wrong number of words, a word that is not a finite plain decimal number, or (for scaling) a zero factor",
+  "statement": "Dino 8 keeps the MULZ (GDL Transformations) feature as the command mulz of its transformation script: it pushes a step that multiplies the z coordinate of a point by the given non-zero number; each push multiplies the active transformation on the right by the new step (the newest step acts on a point first); the script is refused with a message starting with the command name for a wrong number of words, a word that is not a finite plain decimal number, or (for scaling) a zero factor; it takes only the declared arguments and refuses every other call with a message that starts with the command name and leaving the step stack as it was.",
+  "split_id": null,
+  "rest": "the reference language's own script semantics, matrix storage order, angle conventions and what a transformation does to library part shapes",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 12 scripted lines of the transformation script command mulz with three probe points each, replayed against the independent model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "messages and step counts exactly; probe points within 1e-9 relative (and absolute 1e-9 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every accepted line is answered ok and the point images of three probe points after the script equal the independent model's within 1e-9 relative (a 0.1 percent error in any term is far outside)"
+   },
+   {
+    "id": "c2",
+    "text": "every refused line is answered with exactly the model's message (it starts with the command name) and the number of active steps stays as it was"
+   },
+   {
+    "id": "c3",
+    "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0407",
+  "test": "extra::FamCensusFiftyFourGdlMul2",
+  "program": "archicad",
+  "op": "the model command mul2: pushes a step that multiplies x and y of a point by the two given non-zero numbers and leaves z; each push multiplies the active transformation on the right by the new step (the newest step acts on a point first); the script is refused with a message starting with the command name for a wrong number of words, a word that is not a finite plain decimal number, or (for scaling) a zero factor",
+  "statement": "Dino 8 keeps the MUL2 (GDL Transformations) feature as the command mul2 of its transformation script: it pushes a step that multiplies x and y of a point by the two given non-zero numbers and leaves z; each push multiplies the active transformation on the right by the new step (the newest step acts on a point first); the script is refused with a message starting with the command name for a wrong number of words, a word that is not a finite plain decimal number, or (for scaling) a zero factor; it takes only the declared arguments and refuses every other call with a message that starts with the command name and leaving the step stack as it was.",
+  "split_id": null,
+  "rest": "the reference language's own script semantics, matrix storage order, angle conventions and what a transformation does to library part shapes",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 14 scripted lines of the transformation script command mul2 with three probe points each, replayed against the independent model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "messages and step counts exactly; probe points within 1e-9 relative (and absolute 1e-9 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every accepted line is answered ok and the point images of three probe points after the script equal the independent model's within 1e-9 relative (a 0.1 percent error in any term is far outside)"
+   },
+   {
+    "id": "c2",
+    "text": "every refused line is answered with exactly the model's message (it starts with the command name) and the number of active steps stays as it was"
+   },
+   {
+    "id": "c3",
+    "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0408",
+  "test": "extra::FamCensusFiftyFourGdlRotX",
+  "program": "archicad",
+  "op": "the model command rotx: pushes a step that turns a point about the x axis by the given angle in degrees, counter-clockwise looking against the axis (y towards z); each push multiplies the active transformation on the right by the new step (the newest step acts on a point first); the script is refused with a message starting with the command name for a wrong number of words, a word that is not a finite plain decimal number, or (for scaling) a zero factor",
+  "statement": "Dino 8 keeps the ROTX (GDL Transformations) feature as the command rotx of its transformation script: it pushes a step that turns a point about the x axis by the given angle in degrees, counter-clockwise looking against the axis (y towards z); each push multiplies the active transformation on the right by the new step (the newest step acts on a point first); the script is refused with a message starting with the command name for a wrong number of words, a word that is not a finite plain decimal number, or (for scaling) a zero factor; it takes only the declared arguments and refuses every other call with a message that starts with the command name and leaving the step stack as it was.",
+  "split_id": null,
+  "rest": "the reference language's own script semantics, matrix storage order, angle conventions and what a transformation does to library part shapes",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 21 scripted lines of the transformation script command rotx with three probe points each, replayed against the independent model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "messages and step counts exactly; probe points within 1e-9 relative (and absolute 1e-9 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every accepted line is answered ok and the point images of three probe points after the script equal the independent model's within 1e-9 relative (a 0.1 percent error in any term is far outside)"
+   },
+   {
+    "id": "c2",
+    "text": "every refused line is answered with exactly the model's message (it starts with the command name) and the number of active steps stays as it was"
+   },
+   {
+    "id": "c3",
+    "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0409",
+  "test": "extra::FamCensusFiftyFourGdlRotY",
+  "program": "archicad",
+  "op": "the model command roty: pushes a step that turns a point about the y axis by the given angle in degrees, counter-clockwise looking against the axis (z towards x); each push multiplies the active transformation on the right by the new step (the newest step acts on a point first); the script is refused with a message starting with the command name for a wrong number of words, a word that is not a finite plain decimal number, or (for scaling) a zero factor",
+  "statement": "Dino 8 keeps the ROTY (GDL Transformations) feature as the command roty of its transformation script: it pushes a step that turns a point about the y axis by the given angle in degrees, counter-clockwise looking against the axis (z towards x); each push multiplies the active transformation on the right by the new step (the newest step acts on a point first); the script is refused with a message starting with the command name for a wrong number of words, a word that is not a finite plain decimal number, or (for scaling) a zero factor; it takes only the declared arguments and refuses every other call with a message that starts with the command name and leaving the step stack as it was.",
+  "split_id": null,
+  "rest": "the reference language's own script semantics, matrix storage order, angle conventions and what a transformation does to library part shapes",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 18 scripted lines of the transformation script command roty with three probe points each, replayed against the independent model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "messages and step counts exactly; probe points within 1e-9 relative (and absolute 1e-9 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every accepted line is answered ok and the point images of three probe points after the script equal the independent model's within 1e-9 relative (a 0.1 percent error in any term is far outside)"
+   },
+   {
+    "id": "c2",
+    "text": "every refused line is answered with exactly the model's message (it starts with the command name) and the number of active steps stays as it was"
+   },
+   {
+    "id": "c3",
+    "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0410",
+  "test": "extra::FamCensusFiftyFourGdlRotZ",
+  "program": "archicad",
+  "op": "the model command rotz: pushes a step that turns a point about the z axis by the given angle in degrees, counter-clockwise looking against the axis (x towards y); each push multiplies the active transformation on the right by the new step (the newest step acts on a point first); the script is refused with a message starting with the command name for a wrong number of words, a word that is not a finite plain decimal number, or (for scaling) a zero factor",
+  "statement": "Dino 8 keeps the ROTZ (GDL Transformations) feature as the command rotz of its transformation script: it pushes a step that turns a point about the z axis by the given angle in degrees, counter-clockwise looking against the axis (x towards y); each push multiplies the active transformation on the right by the new step (the newest step acts on a point first); the script is refused with a message starting with the command name for a wrong number of words, a word that is not a finite plain decimal number, or (for scaling) a zero factor; it takes only the declared arguments and refuses every other call with a message that starts with the command name and leaving the step stack as it was.",
+  "split_id": null,
+  "rest": "the reference language's own script semantics, matrix storage order, angle conventions and what a transformation does to library part shapes",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 18 scripted lines of the transformation script command rotz with three probe points each, replayed against the independent model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "messages and step counts exactly; probe points within 1e-9 relative (and absolute 1e-9 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every accepted line is answered ok and the point images of three probe points after the script equal the independent model's within 1e-9 relative (a 0.1 percent error in any term is far outside)"
+   },
+   {
+    "id": "c2",
+    "text": "every refused line is answered with exactly the model's message (it starts with the command name) and the number of active steps stays as it was"
+   },
+   {
+    "id": "c3",
+    "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0411",
+  "test": "extra::FamCensusFiftyFourGdlRot2",
+  "program": "archicad",
+  "op": "the model command rot2: pushes a step that turns x and y of a point about the origin by the given angle in degrees, counter-clockwise, leaving z; each push multiplies the active transformation on the right by the new step (the newest step acts on a point first); the script is refused with a message starting with the command name for a wrong number of words, a word that is not a finite plain decimal number, or (for scaling) a zero factor",
+  "statement": "Dino 8 keeps the ROT2 (GDL Transformations) feature as the command rot2 of its transformation script: it pushes a step that turns x and y of a point about the origin by the given angle in degrees, counter-clockwise, leaving z; each push multiplies the active transformation on the right by the new step (the newest step acts on a point first); the script is refused with a message starting with the command name for a wrong number of words, a word that is not a finite plain decimal number, or (for scaling) a zero factor; it takes only the declared arguments and refuses every other call with a message that starts with the command name and leaving the step stack as it was.",
+  "split_id": null,
+  "rest": "the reference language's own script semantics, matrix storage order, angle conventions and what a transformation does to library part shapes",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 18 scripted lines of the transformation script command rot2 with three probe points each, replayed against the independent model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "messages and step counts exactly; probe points within 1e-9 relative (and absolute 1e-9 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every accepted line is answered ok and the point images of three probe points after the script equal the independent model's within 1e-9 relative (a 0.1 percent error in any term is far outside)"
+   },
+   {
+    "id": "c2",
+    "text": "every refused line is answered with exactly the model's message (it starts with the command name) and the number of active steps stays as it was"
+   },
+   {
+    "id": "c3",
+    "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0412",
+  "test": "extra::FamCensusFiftyFourGdlXform",
+  "program": "archicad",
+  "op": "the model command xform: pushes a step given by twelve numbers m11 m12 m13 t1 m21 m22 m23 t2 m31 m32 m33 t3 (row by row, the last of each row is the translation) that takes a point p to M p + t; each push multiplies the active transformation on the right by the new step (the newest step acts on a point first); the script is refused with a message starting with the command name for a wrong number of words, a word that is not a finite plain decimal number, or (for scaling) a zero factor",
+  "statement": "Dino 8 keeps the XFORM (GDL Transformations) feature as the command xform of its transformation script: it pushes a step given by twelve numbers m11 m12 m13 t1 m21 m22 m23 t2 m31 m32 m33 t3 (row by row, the last of each row is the translation) that takes a point p to M p + t; each push multiplies the active transformation on the right by the new step (the newest step acts on a point first); the script is refused with a message starting with the command name for a wrong number of words, a word that is not a finite plain decimal number, or (for scaling) a zero factor; it takes only the declared arguments and refuses every other call with a message that starts with the command name and leaving the step stack as it was.",
+  "split_id": null,
+  "rest": "the reference language's own script semantics, matrix storage order, angle conventions and what a transformation does to library part shapes",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 13 scripted lines of the transformation script command xform with three probe points each, replayed against the independent model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "messages and step counts exactly; probe points within 1e-9 relative (and absolute 1e-9 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every accepted line is answered ok and the point images of three probe points after the script equal the independent model's within 1e-9 relative (a 0.1 percent error in any term is far outside)"
+   },
+   {
+    "id": "c2",
+    "text": "every refused line is answered with exactly the model's message (it starts with the command name) and the number of active steps stays as it was"
+   },
+   {
+    "id": "c3",
+    "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0413",
+  "test": "extra::FamCensusFiftyFourGdlNtr",
+  "program": "archicad",
+  "op": "the model command ntr: answers the number of active steps as decimal text (0 when none), counting every accepted push and not the refused ones, and drops the newest n steps with del n (refused for a count of zero, a fraction or more than are active); at most 64 steps can be active; each push multiplies the active transformation on the right by the new step (the newest step acts on a point first); the script is refused with a message starting with the command name for a wrong number of words, a word that is not a finite plain decimal number, or (for scaling) a zero factor",
+  "statement": "Dino 8 keeps the NTR (GDL Transformations) feature as the command ntr of its transformation script: it answers the number of active steps as decimal text (0 when none), counting every accepted push and not the refused ones, and drops the newest n steps with del n (refused for a count of zero, a fraction or more than are active); at most 64 steps can be active; each push multiplies the active transformation on the right by the new step (the newest step acts on a point first); the script is refused with a message starting with the command name for a wrong number of words, a word that is not a finite plain decimal number, or (for scaling) a zero factor; it takes only the declared arguments and refuses every other call with a message that starts with the command name and leaving the step stack as it was.",
+  "split_id": null,
+  "rest": "the reference language's own script semantics, matrix storage order, angle conventions and what a transformation does to library part shapes",
+  "corpus": "fam_censusfiftyfour_tests.cpp: 241 scripted lines of the transformation script command ntr with three probe points each, replayed against the independent model",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "messages and step counts exactly; probe points within 1e-9 relative (and absolute 1e-9 near zero)"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every accepted line is answered ok and the point images of three probe points after the script equal the independent model's within 1e-9 relative (a 0.1 percent error in any term is far outside)"
+   },
+   {
+    "id": "c2",
+    "text": "every refused line is answered with exactly the model's message (it starts with the command name) and the number of active steps stays as it was"
+   },
+   {
+    "id": "c3",
+    "text": "after every line the number of active steps (Count) equals the model's, and the newest step acts on a point first (both orders of two unlike steps are listed)"
+   }
+  ]
+ }
+]
