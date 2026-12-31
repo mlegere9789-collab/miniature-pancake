@@ -25,7 +25,7 @@ inline std::vector<ms::Spec> BuildRegistry() {
   return {
       ms::MkWhole("document.drawing_scale", 100, 1, 100000),
       ms::MkSwitch("wall.link_to_home_story", true),
-      ms::MkReal("wall.top_offset", 0, -100000, 100000, false),
+      ms::MkWhole("wall.top_offset", 0, -100000, 100000),
       ms::MkReal("slab.offset_to_home_story", 0, -100000, 100000, false),
       ms::MkChoice("slab.structure_type", {"basic", "composite"}, "basic"),
       ms::MkReal("roof.thickness", 300, 0, 100000, true),

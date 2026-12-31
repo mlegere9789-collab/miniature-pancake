@@ -26,7 +26,7 @@ BASE_REF = "origin/claude/pdf-audit-i2bvwm"
 SPEC = [
     ("0040", "document.drawing_scale", "i", 100, (1, 100000)),
     ("0064", "wall.link_to_home_story", "b", True, None),
-    ("0066", "wall.top_offset", "r", 0.0, (-100000.0, 100000.0, False)),
+    ("0066", "wall.top_offset", "i", 0, (-100000, 100000)),
     ("0083", "slab.offset_to_home_story", "r", 0.0, (-100000.0, 100000.0, False)),
     ("0084", "slab.structure_type", "c", "basic", ["basic", "composite"]),
     ("0093", "roof.thickness", "r", 300.0, (0.0, 100000.0, True)),

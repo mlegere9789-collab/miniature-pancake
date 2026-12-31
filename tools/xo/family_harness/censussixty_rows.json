@@ -86,8 +86,8 @@
   "split_id": "D8-ARCHICAD-SPLITB-1202",
   "test": "extra::FamCensusSixtyWallTopOffset",
   "program": "archicad",
-  "op": "the option wall.top_offset as a decimal number from -100000 up to 100000, default 0",
-  "statement": "Dino 8 keeps the option behind Top Offset (vertical offset of the element top) as the option wall.top_offset, a decimal number from -100000 up to 100000, default 0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "op": "the option wall.top_offset as a whole number from -100000 to 100000, default 0",
+  "statement": "Dino 8 keeps the option behind Top Offset (vertical offset of the element top) as the option wall.top_offset, a whole number from -100000 to 100000, default 0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
   "corpus": "fam_censussixty_tests.cpp: wall.top_offset offered the oracle's accepted and refused texts, saved and reloaded, loaded from 17 to 19 settings texts (built from its accepted and refused offers and the line-handling cases), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -120,7 +120,7 @@
    }
   ],
   "rest": "what the setting does in the application (vertical offset of the element top), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyWallTopOffset in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option wall.top_offset as a decimal number from -100000 up to 100000, default 0, remainder in open row D8-ARCHICAD-SPLITB-1202"
+  "notes": "P2 census60 2026-12-30: test extra::FamCensusSixtyWallTopOffset in dino8-kernel/tests/extra/fam_censussixty_tests.cpp, tables from tools/xo/family_harness/gen_censussixty.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the option wall.top_offset as a whole number from -100000 to 100000, default 0, remainder in open row D8-ARCHICAD-SPLITB-1202"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0083",
