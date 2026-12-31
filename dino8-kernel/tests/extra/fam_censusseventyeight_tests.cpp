@@ -840,5 +840,9 @@ D8_EXTRA_TEST(FamCensusSeventyEightVisiblePrefpageDeveloper) {
 
 D8_EXTRA_TEST(FamCensusSeventyEightSettingsManagerExportImport) {
   // clause: D8-RHINO-CENSUS-0027 c1
-  fam_censusseventyeight::CheckManager("D8-RHINO-CENSUS-0027", fam_censusseventyeight::k_keys, fam_censusseventyeight::k_manager_full, fam_censusseventyeight::k_manager_default);
+  fam_censusseventyeight::CheckManagerExport("D8-RHINO-CENSUS-0027", fam_censusseventyeight::k_keys, fam_censusseventyeight::k_manager_full, fam_censusseventyeight::k_manager_default);
+  // clause: D8-RHINO-CENSUS-0027 c2
+  fam_censusseventyeight::CheckManagerImport("D8-RHINO-CENSUS-0027", fam_censusseventyeight::k_keys, fam_censusseventyeight::k_manager_full, fam_censusseventyeight::k_manager_default);
+  // clause: D8-RHINO-CENSUS-0027 c3
+  fam_censusseventyeight::CheckManagerDefaults("D8-RHINO-CENSUS-0027", fam_censusseventyeight::k_keys, fam_censusseventyeight::k_manager_default);
 }

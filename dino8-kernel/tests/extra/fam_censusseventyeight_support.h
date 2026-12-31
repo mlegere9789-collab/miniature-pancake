@@ -335,18 +335,25 @@ inline void CheckMatch(const char* row, const char* key, const std::vector<Match
   Ck(!k::LayerNameMatches("", "a", "a") && !k::LayerNameMatches("Contains", "a", "a") && !k::LayerNameMatches("contains ", "a", "a"), row, key, "an unknown mode matches nothing");
 }
 
-// c6 of the settings manager row: a full state written, read back in table order and in reverse line order, the defaults, and a duplicate line.
-inline void CheckManager(const char* row, const std::vector<KeyCase>& keys, const char* full_text, const char* default_text) {
+// The settings manager row. c1: a full state written (every entry set to its first accepted sample) and the defaults, as oracle texts, one line per entry
+// in table order.
+inline void CheckManagerExport(const char* row, const std::vector<KeyCase>& keys, const char* full_text, const char* default_text) {
   Ck(!keys.empty(), row, "manager", "the clause has cases");
   k::Settings s;
   for (const KeyCase& kc : keys) Ck(s.Set(kc.key, kc.valid[0].in).ok, row, kc.key, "accepted");
   Ck(s.Save() == full_text, row, "manager", "the saved text of the full state is the oracle text, one line per entry in table order");
   k::Settings fresh;
   Ck(fresh.Save() == default_text, row, "manager", "the saved text of the defaults is the oracle text");
+  Ck(Lines(full_text).size() == k::kSpecCount, row, "manager", "one line per entry");
+}
+
+// c2: importing the exported text reproduces the state, in any line order, and a later line for one entry wins.
+inline void CheckManagerImport(const char* row, const std::vector<KeyCase>& keys, const char* full_text, const char* default_text) {
+  Ck(!keys.empty(), row, "manager", "the clause has cases");
   k::Settings t;
   Ck(k::Settings::Load(full_text, t).ok && t.Save() == full_text, row, "manager", "importing the exported text reproduces the state");
+  Ck(t.UndoDepth() == 0 && t.RedoDepth() == 0, row, "manager", "an imported document has no history");
   const std::vector<std::string> ls = Lines(full_text);
-  Ck(ls.size() == k::kSpecCount, row, "manager", "one line per entry");
   std::string rev;
   for (std::size_t i = ls.size(); i-- > 0;) rev += ls[i] + "\n";
   k::Settings u;
@@ -354,8 +361,14 @@ inline void CheckManager(const char* row, const std::vector<KeyCase>& keys, cons
   k::Settings v;
   Ck(k::Settings::Load(std::string(default_text) + keys[0].key + "=" + keys[0].valid[0].in + "\n", v).ok && v.Get(keys[0].key) == keys[0].valid[0].canon, row, "manager",
      "a later line wins over an earlier one");
+}
+
+// c3: importing the defaults text resets every entry that was changed before.
+inline void CheckManagerDefaults(const char* row, const std::vector<KeyCase>& keys, const char* default_text) {
+  Ck(!keys.empty(), row, "manager", "the clause has cases");
   k::Settings w;
-  w.Set(keys[0].key, keys[0].valid[0].in);
+  for (const KeyCase& kc : keys) w.Set(kc.key, kc.valid[0].in);
+  Ck(w.Save() != default_text, row, "manager", "the changed state differs from the defaults");
   Ck(k::Settings::Load(default_text, w).ok && w.Save() == default_text, row, "manager", "importing the defaults resets every entry");
 }
 

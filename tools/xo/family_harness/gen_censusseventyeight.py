@@ -626,7 +626,7 @@ def build():
             "importing the defaults text resets every entry, and a loaded document has no history; every value of the full state is canonical and was accepted through the same "
             "checks as a typed value; this model's own text format is pinned by the tests and is no statement about any other program." % (name, what, len(SPEC)))
     clauses = [("c1", "the export of a full state (every entry set to a first accepted sample) is the oracle text, one line per entry in table order, and the export of a fresh store is the defaults text"),
-               ("c2", "importing the exported text reproduces the state and the same text; importing the lines in reverse order gives the same state; a later line for one entry wins over an earlier one"),
+               ("c2", "importing the exported text reproduces the state and the same text and leaves no history; importing the lines in reverse order gives the same state; a later line for one entry wins over an earlier one"),
                ("c3", "importing the defaults text resets every entry that was changed before")]
     rows.append(dict(id=full, program=prog, tname=tname, kind="manager", keys=[], effects=[], name=name, what=what, statement=stmt, clauses=clauses,
                      rest="whether the reference application's own settings export and import cover the same settings, its file format and extension, its option to pick which groups to import, and its messages",
@@ -733,7 +733,9 @@ def emit_tests(rows):
                 call(cl, [fn % cstr(key)])
             call("c6", ["CheckVisible(R, %sk_visible, %sk_groups, %s);" % (F, F, cstr(key))])
         else:
-            call("c1", ["CheckManager(R, %sk_keys, %sk_manager_full, %sk_manager_default);" % (F, F, F)])
+            call("c1", ["CheckManagerExport(R, %sk_keys, %sk_manager_full, %sk_manager_default);" % (F, F, F)])
+            call("c2", ["CheckManagerImport(R, %sk_keys, %sk_manager_full, %sk_manager_default);" % (F, F, F)])
+            call("c3", ["CheckManagerDefaults(R, %sk_keys, %sk_manager_default);" % (F, F)])
         L += ["}", ""]
     return "\n".join(L)
 

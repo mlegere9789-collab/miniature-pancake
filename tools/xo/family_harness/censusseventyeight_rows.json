@@ -2390,7 +2390,7 @@
    },
    {
     "id": "c2",
-    "text": "importing the exported text reproduces the state and the same text; importing the lines in reverse order gives the same state; a later line for one entry wins over an earlier one"
+    "text": "importing the exported text reproduces the state and the same text and leaves no history; importing the lines in reverse order gives the same state; a later line for one entry wins over an earlier one"
    },
    {
     "id": "c3",
