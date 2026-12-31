@@ -171,7 +171,7 @@ def assert_fg():
         focus()
 
 
-PREFER = {"Information": ["Continue"], "Warning": ["OK", "Continue", "Cancel"], "Question": ["Yes", "OK"]}
+PREFER = {"Information": ["Continue"], "Warning": ["OK", "Continue", "Cancel"], "Question": ["Yes", "OK"], "Error": ["OK"], "Log in to BIMcloud": ["Cancel"]}
 
 
 def _root():

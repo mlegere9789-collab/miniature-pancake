@@ -1,0 +1,73 @@
+{"build": "29.3000.INT", "error": "NotAttempted", "id": "ARC-JSON-CloneProjectMapItemToViewMap", "ms": 0, "ok": false, "out": {"attempted": 0}, "reason": "arguments need project objects this sweep does not build (see sweep notes)", "tolerance": 0}
+{"build": "29.3000.INT", "error": "NotAttempted", "id": "ARC-JSON-CreateAttributeFolders", "ms": 0, "ok": false, "out": {"attempted": 0}, "reason": "arguments need project objects this sweep does not build (see sweep notes)", "tolerance": 0}
+{"build": "29.3000.INT", "error": "NotAttempted", "id": "ARC-JSON-CreateLayout", "ms": 0, "ok": false, "out": {"attempted": 0}, "reason": "arguments need project objects this sweep does not build (see sweep notes)", "tolerance": 0}
+{"build": "29.3000.INT", "error": "NotAttempted", "id": "ARC-JSON-CreateLayoutSubset", "ms": 0, "ok": false, "out": {"attempted": 0}, "reason": "arguments need project objects this sweep does not build (see sweep notes)", "tolerance": 0}
+{"build": "29.3000.INT", "error": "NotAttempted", "id": "ARC-JSON-CreateViewMapFolder", "ms": 0, "ok": false, "out": {"attempted": 0}, "reason": "arguments need project objects this sweep does not build (see sweep notes)", "tolerance": 0}
+{"build": "29.3000.INT", "error": "NotAttempted", "id": "ARC-JSON-DeleteAttributeFolders", "ms": 0, "ok": false, "out": {"attempted": 0}, "reason": "arguments need project objects this sweep does not build (see sweep notes)", "tolerance": 0}
+{"build": "29.3000.INT", "error": "NotAttempted", "id": "ARC-JSON-DeleteAttributes", "ms": 0, "ok": false, "out": {"attempted": 0}, "reason": "arguments need project objects this sweep does not build (see sweep notes)", "tolerance": 0}
+{"build": "29.3000.INT", "error": "NotAttempted", "id": "ARC-JSON-DeleteNavigatorItems", "ms": 0, "ok": false, "out": {"attempted": 0}, "reason": "arguments need project objects this sweep does not build (see sweep notes)", "tolerance": 0}
+{"build": "29.3000.INT", "error": "NotAttempted", "id": "ARC-JSON-ExecuteAddOnCommand", "ms": 0, "ok": false, "out": {"attempted": 0}, "reason": "arguments need project objects this sweep does not build (see sweep notes)", "tolerance": 0}
+{"build": "29.3000.INT", "id": "ARC-JSON-Get2DBoundingBoxes", "ms": 24, "ok": true, "out": {"attempted": 1, "result_len": 5, "result_none": false}, "tolerance": 0}
+{"build": "29.3000.INT", "id": "ARC-JSON-Get3DBoundingBoxes", "ms": 24, "ok": true, "out": {"attempted": 1, "result_len": 5, "result_none": false}, "tolerance": 0}
+{"build": "29.3000.INT", "id": "ARC-JSON-GetActivePenTables", "ms": 15, "ok": true, "out": {"attempted": 1, "result_len": 2, "result_none": false}, "tolerance": 0}
+{"build": "29.3000.INT", "id": "ARC-JSON-GetAllClassificationSystems", "ms": 17, "ok": true, "out": {"attempted": 1, "result_len": 1, "result_none": false}, "tolerance": 0}
+{"build": "29.3000.INT", "id": "ARC-JSON-GetAllClassificationsInSystem", "ms": 73, "ok": true, "out": {"attempted": 1, "result_len": 5, "result_none": false}, "tolerance": 0}
+{"build": "29.3000.INT", "id": "ARC-JSON-GetAllElements", "ms": 26, "ok": true, "out": {"attempted": 1, "result_len": 48, "result_none": false}, "tolerance": 0}
+{"build": "29.3000.INT", "id": "ARC-JSON-GetAllPropertyGroupIds", "ms": 25, "ok": true, "out": {"attempted": 1, "result_len": 67, "result_none": false}, "tolerance": 0}
+{"build": "29.3000.INT", "id": "ARC-JSON-GetAllPropertyIds", "ms": 33, "ok": true, "out": {"attempted": 1, "result_len": 639, "result_none": false}, "tolerance": 0}
+{"build": "29.3000.INT", "id": "ARC-JSON-GetAllPropertyIdsOfElements", "ms": 50, "ok": true, "out": {"attempted": 1, "result_len": 5, "result_none": false}, "tolerance": 0}
+{"build": "29.3000.INT", "id": "ARC-JSON-GetAllPropertyNames", "ms": 49, "ok": true, "out": {"attempted": 1, "result_len": 807, "result_none": false}, "tolerance": 0}
+{"build": "29.3000.INT", "id": "ARC-JSON-GetAttributeFolderStructure", "ms": 34, "ok": true, "out": {"attempted": 1, "result_len": 1, "result_none": false}, "tolerance": 0}
+{"build": "29.3000.INT", "error": "NotAttempted", "id": "ARC-JSON-GetAttributeFolders", "ms": 0, "ok": false, "out": {"attempted": 0}, "reason": "arguments need project objects this sweep does not build (see sweep notes)", "tolerance": 0}
+{"build": "29.3000.INT", "id": "ARC-JSON-GetAttributesByType", "ms": 19, "ok": true, "out": {"attempted": 1, "result_len": 24, "result_none": false}, "tolerance": 0}
+{"build": "29.3000.INT", "error": "NotAttempted", "id": "ARC-JSON-GetAttributesIndices", "ms": 0, "ok": false, "out": {"attempted": 0}, "reason": "arguments need project objects this sweep does not build (see sweep notes)", "tolerance": 0}
+{"build": "29.3000.INT", "id": "ARC-JSON-GetBuildingMaterialAttributes", "ms": 31, "ok": true, "out": {"attempted": 1, "result_len": 5, "result_none": false}, "tolerance": 0}
+{"build": "29.3000.INT", "id": "ARC-JSON-GetBuiltInContainerNavigatorItems", "ms": 32, "ok": true, "out": {"attempted": 1, "result_len": 3, "result_none": false}, "tolerance": 0}
+{"build": "29.3000.INT", "error": "NotAttempted", "id": "ARC-JSON-GetClassificationItemAvailability", "ms": 0, "ok": false, "out": {"attempted": 0}, "reason": "arguments need project objects this sweep does not build (see sweep notes)", "tolerance": 0}
+{"build": "29.3000.INT", "id": "ARC-JSON-GetClassificationSystemIds", "ms": 16, "ok": true, "out": {"attempted": 1, "result_len": 1, "result_none": false}, "tolerance": 0}
+{"build": "29.3000.INT", "id": "ARC-JSON-GetClassificationSystems", "ms": 29, "ok": true, "out": {"attempted": 1, "result_len": 1, "result_none": false}, "tolerance": 0}
+{"build": "29.3000.INT", "id": "ARC-JSON-GetClassificationsOfElements", "ms": 31, "ok": true, "out": {"attempted": 1, "result_len": 3, "result_none": false}, "tolerance": 0}
+{"build": "29.3000.INT", "id": "ARC-JSON-GetComponentsOfElements", "ms": 16, "ok": true, "out": {"attempted": 1, "result_len": 5, "result_none": false}, "tolerance": 0}
+{"build": "29.3000.INT", "id": "ARC-JSON-GetCompositeAttributes", "ms": 34, "ok": true, "out": {"attempted": 1, "result_len": 5, "result_none": false}, "tolerance": 0}
+{"build": "29.3000.INT", "id": "ARC-JSON-GetDetailNavigatorItems", "ms": 40, "ok": true, "out": {"attempted": 1, "result_len": 3, "result_none": false}, "tolerance": 0}
+{"build": "29.3000.INT", "error": "NotAttempted", "id": "ARC-JSON-GetDetailsOfClassificationItems", "ms": 0, "ok": false, "out": {"attempted": 0}, "reason": "arguments need project objects this sweep does not build (see sweep notes)", "tolerance": 0}
+{"build": "29.3000.INT", "id": "ARC-JSON-GetDetailsOfProperties", "ms": 29, "ok": true, "out": {"attempted": 1, "result_len": 6, "result_none": false}, "tolerance": 0}
+{"build": "29.3000.INT", "id": "ARC-JSON-GetDocument3DNavigatorItems", "ms": 60, "ok": true, "out": {"attempted": 1, "result_len": 3, "result_none": false}, "tolerance": 0}
+{"build": "29.3000.INT", "error": "NotAttempted", "id": "ARC-JSON-GetElementsByClassification", "ms": 0, "ok": false, "out": {"attempted": 0}, "reason": "arguments need project objects this sweep does not build (see sweep notes)", "tolerance": 0}
+{"build": "29.3000.INT", "id": "ARC-JSON-GetElementsByType", "ms": 27, "ok": true, "out": {"attempted": 1, "result_len": 12, "result_none": false}, "tolerance": 0}
+{"build": "29.3000.INT", "error": "NotAttempted", "id": "ARC-JSON-GetElementsRelatedToZones", "ms": 14, "ok": false, "out": {"attempted": 0}, "reason": "no zone in the project", "tolerance": 0}
+{"build": "29.3000.INT", "id": "ARC-JSON-GetElevationNavigatorItems", "ms": 29, "ok": true, "out": {"attempted": 1, "result_len": 3, "result_none": false}, "tolerance": 0}
+{"build": "29.3000.INT", "id": "ARC-JSON-GetFillAttributes", "ms": 33, "ok": true, "out": {"attempted": 1, "result_len": 5, "result_none": false}, "tolerance": 0}
+{"build": "29.3000.INT", "id": "ARC-JSON-GetInteriorElevationNavigatorItems", "ms": 30, "ok": true, "out": {"attempted": 1, "result_len": 3, "result_none": false}, "tolerance": 0}
+{"build": "29.3000.INT", "id": "ARC-JSON-GetLayerAttributes", "ms": 31, "ok": true, "out": {"attempted": 1, "result_len": 5, "result_none": false}, "tolerance": 0}
+{"build": "29.3000.INT", "id": "ARC-JSON-GetLayerCombinationAttributes", "ms": 34, "ok": true, "out": {"attempted": 1, "result_len": 5, "result_none": false}, "tolerance": 0}
+{"build": "29.3000.INT", "error": "NotAttempted", "id": "ARC-JSON-GetLayoutSettings", "ms": 0, "ok": false, "out": {"attempted": 0}, "reason": "arguments need project objects this sweep does not build (see sweep notes)", "tolerance": 0}
+{"build": "29.3000.INT", "id": "ARC-JSON-GetLineAttributes", "ms": 31, "ok": true, "out": {"attempted": 1, "result_len": 5, "result_none": false}, "tolerance": 0}
+{"build": "29.3000.INT", "id": "ARC-JSON-GetNavigatorItemTree", "ms": 16, "ok": true, "out": {"attempted": 1, "result_len": 1, "result_none": false}, "tolerance": 0}
+{"build": "29.3000.INT", "id": "ARC-JSON-GetNavigatorItemsType", "ms": 27, "ok": true, "out": {"attempted": 1, "result_len": 3, "result_none": false}, "tolerance": 0}
+{"build": "29.3000.INT", "id": "ARC-JSON-GetPenTableAttributes", "ms": 89, "ok": true, "out": {"attempted": 1, "result_len": 5, "result_none": false}, "tolerance": 0}
+{"build": "29.3000.INT", "id": "ARC-JSON-GetProductInfo", "ms": 3, "ok": true, "out": {"attempted": 1, "result_len": 3, "result_none": false}, "tolerance": 0}
+{"build": "29.3000.INT", "id": "ARC-JSON-GetProfileAttributePreview", "ms": 42, "ok": true, "out": {"attempted": 1, "result_len": 5, "result_none": false}, "tolerance": 0}
+{"build": "29.3000.INT", "id": "ARC-JSON-GetProfileAttributes", "ms": 37, "ok": true, "out": {"attempted": 1, "result_len": 5, "result_none": false}, "tolerance": 0}
+{"build": "29.3000.INT", "id": "ARC-JSON-GetPropertyDefinitionAvailability", "ms": 14, "ok": true, "out": {"attempted": 1, "result_len": 6, "result_none": false}, "tolerance": 0}
+{"build": "29.3000.INT", "id": "ARC-JSON-GetPropertyGroups", "ms": 32, "ok": true, "out": {"attempted": 1, "result_len": 3, "result_none": false}, "tolerance": 0}
+{"build": "29.3000.INT", "error": "NotAttempted", "id": "ARC-JSON-GetPropertyIds", "ms": 0, "ok": false, "out": {"attempted": 0}, "reason": "arguments need project objects this sweep does not build (see sweep notes)", "tolerance": 0}
+{"build": "29.3000.INT", "error": "NotAttempted", "id": "ARC-JSON-GetPropertyValuesOfElementComponents", "ms": 0, "ok": false, "out": {"attempted": 0}, "reason": "arguments need project objects this sweep does not build (see sweep notes)", "tolerance": 0}
+{"build": "29.3000.INT", "id": "ARC-JSON-GetPropertyValuesOfElements", "ms": 17, "ok": true, "out": {"attempted": 1, "result_len": 5, "result_none": false}, "tolerance": 0}
+{"build": "29.3000.INT", "id": "ARC-JSON-GetPublisherSetNames", "ms": 14, "ok": true, "out": {"attempted": 1, "result_len": 2, "result_none": false}, "tolerance": 0}
+{"build": "29.3000.INT", "id": "ARC-JSON-GetSectionNavigatorItems", "ms": 30, "ok": true, "out": {"attempted": 1, "result_len": 3, "result_none": false}, "tolerance": 0}
+{"build": "29.3000.INT", "id": "ARC-JSON-GetSelectedElements", "ms": 15, "ok": true, "out": {"attempted": 1, "result_len": 0, "result_none": false}, "tolerance": 0}
+{"build": "29.3000.INT", "id": "ARC-JSON-GetStoryNavigatorItems", "ms": 31, "ok": true, "out": {"attempted": 1, "result_len": 3, "result_none": false}, "tolerance": 0}
+{"build": "29.3000.INT", "id": "ARC-JSON-GetSurfaceAttributes", "ms": 31, "ok": true, "out": {"attempted": 1, "result_len": 5, "result_none": false}, "tolerance": 0}
+{"build": "29.3000.INT", "id": "ARC-JSON-GetTypesOfElements", "ms": 17, "ok": true, "out": {"attempted": 1, "result_len": 5, "result_none": false}, "tolerance": 0}
+{"build": "29.3000.INT", "id": "ARC-JSON-GetWorksheetNavigatorItems", "ms": 48, "ok": true, "out": {"attempted": 1, "result_len": 3, "result_none": false}, "tolerance": 0}
+{"build": "29.3000.INT", "id": "ARC-JSON-GetZoneCategoryAttributes", "ms": 30, "ok": true, "out": {"attempted": 1, "result_len": 5, "result_none": false}, "tolerance": 0}
+{"build": "29.3000.INT", "id": "ARC-JSON-IsAddOnCommandAvailable", "ms": 17, "ok": true, "out": {"attempted": 1, "result_len": 1, "result_none": false}, "tolerance": 0}
+{"build": "29.3000.INT", "id": "ARC-JSON-IsAlive", "ms": 1, "ok": true, "out": {"attempted": 1, "result_len": 1, "result_none": false}, "tolerance": 0}
+{"build": "29.3000.INT", "error": "NotAttempted", "id": "ARC-JSON-MoveAttributesAndFolders", "ms": 0, "ok": false, "out": {"attempted": 0}, "reason": "arguments need project objects this sweep does not build (see sweep notes)", "tolerance": 0}
+{"build": "29.3000.INT", "error": "NotAttempted", "id": "ARC-JSON-MoveNavigatorItem", "ms": 0, "ok": false, "out": {"attempted": 0}, "reason": "arguments need project objects this sweep does not build (see sweep notes)", "tolerance": 0}
+{"build": "29.3000.INT", "error": "NotAttempted", "id": "ARC-JSON-RenameAttributeFolders", "ms": 0, "ok": false, "out": {"attempted": 0}, "reason": "arguments need project objects this sweep does not build (see sweep notes)", "tolerance": 0}
+{"build": "29.3000.INT", "error": "NotAttempted", "id": "ARC-JSON-RenameNavigatorItem", "ms": 0, "ok": false, "out": {"attempted": 0}, "reason": "arguments need project objects this sweep does not build (see sweep notes)", "tolerance": 0}
+{"build": "29.3000.INT", "error": "NotAttempted", "id": "ARC-JSON-SetClassificationsOfElements", "ms": 0, "ok": false, "out": {"attempted": 0}, "reason": "arguments need project objects this sweep does not build (see sweep notes)", "tolerance": 0}
+{"build": "29.3000.INT", "error": "NotAttempted", "id": "ARC-JSON-SetLayoutSettings", "ms": 0, "ok": false, "out": {"attempted": 0}, "reason": "arguments need project objects this sweep does not build (see sweep notes)", "tolerance": 0}
+{"build": "29.3000.INT", "error": "NotAttempted", "id": "ARC-JSON-SetPropertyValuesOfElements", "ms": 0, "ok": false, "out": {"attempted": 0}, "reason": "arguments need project objects this sweep does not build (see sweep notes)", "tolerance": 0}
