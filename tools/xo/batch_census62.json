@@ -3,7 +3,7 @@
  "branch": "w0-p2-census62",
  "scope_note": "These credits cover 59 Blender operator rows (object creation, object delete, modifier add, collection link and unlink) whose feature the kernel has as a scene document model with undo; each row is rewritten into a measurable clause set (declared tables, effect on the document, refusals, undo and redo, save and reload) and pinned by scenarios from an independent Python model; none claims equality with the reference application.",
  "claim_map": {
-  "note": "Claimed code: the whole of blenderscene_ops.h from the operator and modifier tables to the end of Scene (lines 1-511: CreateOps, ModTypes, EditKinds, the text helpers Split ListOf InCsv Has UniqueName GoodName ParseIndex, the document types and their comparisons, Find, Fail, KnownCollection, Apply with every operator, Describe, and Scene Run Undo Redo UndoDepth RedoDepth Evaluated ObjectLine Save Load). Every mutant the tool generates (--max-per-line 100, --max 3000, above the candidate count 615, nothing sampled out). The string and character literals of the tables, messages and save format are not mutated by the tool; they are covered by hand-made mutants (own_mutants_*.json: every literal changed once in an overlay copy of the header). The operator rows claim the operators they name; the helper operators of the scenarios (select_all, select_set, active_set, mode_set, set_active) are relied on and are exercised and gated with the rest.",
+  "note": "Claimed code: the whole of blenderscene_ops.h from the operator and modifier tables to the end of Scene (lines 1-511: CreateOps, ModTypes, EditKinds, the text helpers Split ListOf InCsv Has UniqueName GoodName ParseIndex, the document types and their comparisons, Find, Fail, KnownCollection, Apply with every operator, Describe, and Scene Run Undo Redo UndoDepth RedoDepth Evaluated ObjectLine Save Load). Every mutant the tool generates (--max-per-line 100, --max 3000, above the candidate count: 612 candidates were tried, 567 were valid mutants and 45 did not compile, nothing sampled out). The string and character literals of the tables, messages and save format are not mutated by the tool; they are covered by hand-made mutants (own_mutants_*.json: every literal changed once in an overlay copy of the header). The operator rows claim the operators they name; the helper operators of the scenarios (select_all, select_set, active_set, mode_set, set_active) are relied on and are exercised and gated with the rest.",
   "tests_run": "all 59 tests of the family",
   "groups": [
    {
@@ -2335,8 +2335,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census62_gate/scene.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 323,
+   "own_killed": 323,
    "split_rows": [
     "D8-BLENDER-SPLITB-1283"
    ]
@@ -2371,8 +2371,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census62_gate/scene.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 323,
+   "own_killed": 323,
    "split_rows": [
     "D8-BLENDER-SPLITB-1284"
    ]
@@ -2407,8 +2407,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census62_gate/scene.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 323,
+   "own_killed": 323,
    "split_rows": [
     "D8-BLENDER-SPLITB-1285"
    ]
@@ -2443,8 +2443,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census62_gate/scene.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 323,
+   "own_killed": 323,
    "split_rows": [
     "D8-BLENDER-SPLITB-1286"
    ]
@@ -2479,8 +2479,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census62_gate/scene.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 323,
+   "own_killed": 323,
    "split_rows": [
     "D8-BLENDER-SPLITB-1287"
    ]
@@ -2515,8 +2515,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census62_gate/scene.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 323,
+   "own_killed": 323,
    "split_rows": [
     "D8-BLENDER-SPLITB-1288"
    ]
