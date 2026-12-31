@@ -15,7 +15,7 @@ struct Declared {
   const char* def;
 };
 
-// One step of an undo script: S set the text, U undo, R redo; whether it reports true, the value afterwards and the two list depths afterwards.
+// One step of an undo script: S set the text (ok false: a refused text), K set a key that is not declared, L set the row's key with a letter more, U undo, R redo; whether it reports true, the value afterwards and the two list depths afterwards.
 struct Step {
   char op;
   const char* text;

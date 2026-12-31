@@ -118,27 +118,45 @@ inline void CheckAccepts(const char* row) {
 inline void CheckRefuses(const char* row) {
   const RowCase& c = RowFor(row);
   const auto alt = Alt(c);
-  for (int from_alt = 0; from_alt < 2; ++from_alt) {
+  // modes: 0 fresh model; 1 the alternative value set; 2 set then undone (one entry pending, cursor at the start); 3 two changes then both
+  // undone (two pending, cursor at the start); 4 two changes then one undone (one pending, cursor inside the journal)
+  for (int mode = 0; mode < 5; ++mode) {
     for (const std::string& r : c.refuse) {
       ms::Model m;
       std::string msg, msg2;
-      if (from_alt) Ck(m.Set(c.key, alt.first, msg2), row, "alt", "the alternative value is accepted first");
+      if (mode >= 1) Ck(m.Set(c.key, alt.first, msg2), row, "alt", "the alternative value is accepted first");
+      if (mode == 3 || mode == 4) Ck(m.Set(c.key, c.def, msg2), row, "def", "the default is set again");
+      if (mode == 2) Ck(m.Undo(), row, "undo", "the change is undone");
+      if (mode == 3) Ck(m.Undo() && m.Undo(), row, "undo", "both changes are undone");
+      if (mode == 4) Ck(m.Undo(), row, "undo", "the last change is undone");
       const std::string before = m.Get(c.key);
       const std::string save_before = m.Save();
-      const size_t depth = m.UndoDepth();
+      const size_t depth = m.UndoDepth(), redo = m.RedoDepth();
       const bool ok = m.Set(c.key, r, msg);
       const std::string label = "refused text #" + Short(r);
       Ck(!ok, row, label.c_str(), "the text is refused");
       Ck(Has(msg, c.key), row, label.c_str(), "the message names the setting, got '" + msg + "'");
       Ck(m.Get(c.key) == before, row, label.c_str(), "the stored value is unchanged");
       Ck(m.Save() == save_before, row, label.c_str(), "the saved text is unchanged");
-      Ck(m.UndoDepth() == depth && m.RedoDepth() == 0, row, label.c_str(), "the lists are unchanged");
+      Ck(m.UndoDepth() == depth && m.RedoDepth() == redo, row, label.c_str(), "the undo and redo lists are unchanged");
+      if (redo > 0) {
+        Ck(m.Redo() && m.UndoDepth() == depth + 1 && m.RedoDepth() == redo - 1, row, label.c_str(), "the pending redo entry is still there");
+        Ck(m.Undo() && m.Get(c.key) == before && m.UndoDepth() == depth && m.RedoDepth() == redo, row, label.c_str(), "and undoing it again restores the state");
+      }
     }
+    ms::Model m;
+    std::string msg;
+    if (mode >= 1) Ck(m.Set(c.key, alt.first, msg), row, "alt", "the alternative value is accepted first");
+    if (mode == 3 || mode == 4) Ck(m.Set(c.key, c.def, msg), row, "def", "the default is set again");
+    if (mode == 2) Ck(m.Undo(), row, "undo", "the change is undone");
+    if (mode == 3) Ck(m.Undo() && m.Undo(), row, "undo", "both changes are undone");
+    if (mode == 4) Ck(m.Undo(), row, "undo", "the last change is undone");
+    const std::string before = m.Get(c.key), save_before = m.Save();
+    const size_t depth = m.UndoDepth(), redo = m.RedoDepth();
+    Ck(!m.Set("nosuch.key", "1", msg) && Has(msg, "nosuch.key"), row, "unknown", "a key that is not declared is refused with a message naming it");
+    Ck(!m.Set(std::string(c.key) + "x", "1", msg), row, "longer", "a longer key is refused");
+    Ck(m.Get(c.key) == before && m.Save() == save_before && m.UndoDepth() == depth && m.RedoDepth() == redo, row, "unknown", "an unknown key leaves the value and both lists as they were");
   }
-  ms::Model m;
-  std::string msg;
-  Ck(!m.Set("nosuch.key", "1", msg) && Has(msg, "nosuch.key"), row, "unknown", "a key that is not declared is refused with a message naming it");
-  Ck(!m.Set(std::string(c.key) + "x", "1", msg), row, "longer", "a longer key is refused");
 }
 
 inline void CheckSaveReload(const char* row) {
@@ -189,9 +207,12 @@ inline void CheckUndoRedo(const char* row) {
     bool ok = false;
     std::string msg;
     if (s.op == 'S') ok = m.Set(c.key, s.text, msg);
+    else if (s.op == 'K') ok = m.Set("nosuch.key", s.text, msg);  // a key that is not declared
+    else if (s.op == 'L') ok = m.Set(std::string(c.key) + "x", s.text, msg);  // a key that is the row's key with a letter more
     else if (s.op == 'U') ok = m.Undo();
     else ok = m.Redo();
     Ck(ok == s.ok, row, label.c_str(), std::string("result ") + (s.ok ? "true" : "false"));
+    if (!s.ok && (s.op == 'S' || s.op == 'K' || s.op == 'L')) Ck(!msg.empty(), row, label.c_str(), "a refusal carries a message");
     Ck(m.Get(c.key) == s.value, row, label.c_str(), "value " + std::string(s.value) + ", got " + m.Get(c.key));
     Ck(m.UndoDepth() == static_cast<size_t>(s.undo_depth), row, label.c_str(), "undo depth " + std::to_string(s.undo_depth) + ", got " + std::to_string(m.UndoDepth()));
     Ck(m.RedoDepth() == static_cast<size_t>(s.redo_depth), row, label.c_str(), "redo depth " + std::to_string(s.redo_depth) + ", got " + std::to_string(m.RedoDepth()));

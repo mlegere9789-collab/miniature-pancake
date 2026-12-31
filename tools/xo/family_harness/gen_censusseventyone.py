@@ -194,6 +194,7 @@ def offers(spec):
     if kind == "b":
         cands = ["true", "TRUE", " True ", "1", "on", "ON", "false", "0", "off", "Off\t", "False", "tRuE"]
         cands += ["", "yes", "no", "2", "-1", "tru", "truee", "on off", "t", "01", "00", "y", "of", "onn", " ", "true false"]
+        cands += ["falsee", "offf", "off off", "11", "1x", "xon", "xtrue", "x1", "x0"]  # a word run on, doubled, or with a stray character before or after
     elif kind == "c":
         for w in par:
             cands += [w, w.upper(), "  " + w.capitalize() + " ", w + "x", w[:-1] if len(w) > 1 else w + "0", w + " " + w, "x" + w]
@@ -228,6 +229,8 @@ def offers(spec):
     elif kind == "t":
         mx, empty = par
         cands = ["x", "  padded  ", "a b", "a" * mx, "a" * (mx + 1), "", "   ", "tab\tinside", "line\nbreak", "ctl\001", "del\177", "\tlead", "trail \t", " ", "\t", "\t\t", "caf\u00e9", "\u00e9" * (mx // 2), "\u00e9" * (mx // 2 + 1), "a" * (mx - 1) + " "]
+        # blanks interior stay as typed, the length limit counts the trimmed text, a unit separator (0x1f) is a control character
+        cands += ["a  b", "a   b", " a  b ", "a" * mx + " ", " " + "a" * mx, "\t" + "a" * mx + "\t ", "\u00e9" * (mx // 2) + " ", "ctl\037", "\037", "\037x", "x\037", "a=b", " a = b "]
     # blank handling: tab padding on both sides is accepted (switch, choice, colour; the others carry tab cases above), a vertical tab is not a blank
     if kind == "b":
         cands += ["\ttrue\t", "\t0\t", "\t On \t"]
@@ -238,7 +241,7 @@ def offers(spec):
     sample = default_text(spec) if (default_text(spec) and kind != "t") else "x"
     cands += ["\v" + sample, sample + "\v", "\v" + sample + "\v"]
     # other characters that are not blanks: carriage return, form feed, newline, NUL, a raw 0xA0 byte (not for text, which takes any byte above 0x1F) and a no-break space (two bytes) around a good text
-    for pad in ("\r", "\f", "\n", "\0", "\udca0", "\u00a0"):
+    for pad in ("\r", "\f", "\n", "\0", "\udca0", "\u00a0", "\x7f", "\x1b", "\x1f"):
         if pad == "\udca0" and kind == "t":
             continue
         cands += [pad + sample, sample + pad, pad + sample + pad]
@@ -252,7 +255,7 @@ def offers(spec):
     return acc, rej
 
 
-def undo_script(spec, acc):
+def undo_script(spec, acc, rej):
     """ops [(op, text, ok, value, undo_depth, redo_depth)] simulated by a journal model; values are distinct canonical spellings"""
     d = default_text(spec)
     vals = []
@@ -276,6 +279,26 @@ def undo_script(spec, acc):
             redo = []
             cur = c
         rec("S", text, True)
+
+    nul_free = [x for x in rej if "\0" not in x]
+    r1, r2 = nul_free[0], nul_free[len(nul_free) // 2]
+
+    def refuse(text):
+        assert canon(spec, text) is None
+        rec("S", text, False)  # a refused text: nothing changes, both lists stay
+
+    def unknown():
+        rec("K", v1, False)  # a key that is not declared
+        rec("L", v1, False)  # the row's key with a letter more
+
+    def probe():
+        """refused texts, a same-value set and unknown keys with entries pending (the value and both depths are pinned after each)"""
+        refuse(r1)
+        setv(cur)  # accepted, nothing journaled, the redo list stays
+        unknown()
+        refuse(r2)
+        setv(cur)
+        refuse(r1)
 
     def do_undo():
         nonlocal cur
@@ -392,6 +415,25 @@ def undo_script(spec, acc):
     setv(pick(False))
     chain(2)
     walk(4)
+    # G: refused texts, same-value sets and unknown keys with one, two, three and four entries pending (cursor inside the journal and at its start)
+    to_start()
+    chain(4)
+    do_undo()
+    probe()  # one pending
+    do_undo()
+    probe()  # two pending
+    do_undo()
+    probe()  # three pending
+    do_undo()
+    probe()  # four pending, cursor at the start
+    walk(4)
+    to_start()
+    chain(1)
+    do_undo()
+    probe()  # the only entry pending
+    do_redo()
+    probe()  # none pending
+    walk(1)
     return out
 
 
@@ -460,6 +502,13 @@ def load_cases(spec, acc, rej):
     for pad in ("\r", "\f", "\0", "\udca0", "\u00a0"):
         texts += ["%s=%s%s\n" % (k, a1, pad), "%s=%s%s\n" % (k, pad, a1), "%s%s=%s\n" % (pad, k, a1), "%s%s=%s\n" % (k, pad, a1), "%s=%s\n%s=%s%s\n" % (k, a1, k, a2, pad)]
     texts.append("%s=%s\r\r\n" % (k, a1))
+    # many unusable lines (nine and twelve), with good lines after the fifth, the sixth and the eighth of them: the count is not capped and reading goes on
+    texts += ["j1\nj2\nj3\nj4\nj5\n%s=%s\nj6\nj7\nj8\nj9\n" % (k, a1),
+              "junk\nnosuch.key=1\n%s=%s\nj3\na.b=c\n%s=%s\nj7\n%s=%s\nq.r=1\nj10\n%s=%s\nj12\nj13\nj14\n" % (k, bv, k, a1, k, bv, k, a2),
+              "%s\n" % k * 8 + "%s=%s\n" % (k, a1) + "z\n" * 2,
+              "j1\nj2\nj3\nj4\nj5\nj6\nj7\nj8\n%s=%s\nj9\n" % (k, a1)]
+    # a second equals sign belongs to the value, a doubled blank inside a value stays, a unit separator in a line is a bad line
+    texts += ["%s=a=b\n" % k, "%s=%s=%s\n" % (k, a1, a1), "%s= a  b \n" % k, "%s=a  b\n" % k, "%s=a\037b\n" % k, "%s=%s\n%s=a=b\n" % (k, a1, k), "a=b=c\n%s=%s\n" % (k, a1)]
     seen = set()
     for t in texts:
         if t in seen:
@@ -467,7 +516,7 @@ def load_cases(spec, acc, rej):
         seen.add(t)
         v, b = model(t)
         cs.append((t, b, v))
-    assert {b for _, b, _ in cs} >= {0, 1, 2, 3, 4, 5}, (key, sorted({b for _, b, _ in cs}))
+    assert {b for _, b, _ in cs} >= {0, 1, 2, 3, 4, 5} and max(b for _, b, _ in cs) >= 12, (key, sorted({b for _, b, _ in cs}))
     return cs
 
 
@@ -516,10 +565,10 @@ def build_rows(reg):
     CL = {
         "c1": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds",
         "c2": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range",
-        "c3": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were",
+        "c3": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and both lists, undo and redo, stay as they were",
         "c4": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value",
         "c5": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty",
-        "c6": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list",
+        "c6": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry and keeps the redo list, a refused text or an unknown key changes nothing, and a new change after an undo discards the redo list",
     }
     for idx, spec in enumerate(SPEC):
         rid, key = spec[0], spec[1]
@@ -536,7 +585,7 @@ def build_rows(reg):
             "op": op, "name": name, "does": does, "clauses": cl, "split": "D8-%s-SPLITB-%04d" % (prog.upper(), SPLIT0 + idx),
             "statement": "Dino 8 models the exchange feature described as \"%s\" by one typed option, the model setting %s, %s: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change." % (name, key, type_text(spec)),
             "rest": "what the setting does in the application (%s), the reference application's own panel, values, ranges and defaults, and its own file format" % does,
-            "corpus": "fam_censusseventyone_tests.cpp: %s offered the oracle's accepted and refused texts, saved and reloaded, loaded from a set of settings texts (%d to %d per setting, including repeated lines for one key and up to five lines that cannot be applied, of every kind), and walked through an undo and redo script" % (key, lo_n, hi_n),
+            "corpus": "fam_censusseventyone_tests.cpp: %s offered the oracle's accepted and refused texts, saved and reloaded, loaded from a set of settings texts (%d to %d per setting, including repeated lines for one key and up to twelve lines that cannot be applied, of every kind), and walked through an undo and redo script" % (key, lo_n, hi_n),
         })
     return rows
 
@@ -569,7 +618,7 @@ def emit(reg):
         assert len(acc) >= 4 and len(rej) >= 4, (r["id"], len(acc), len(rej))
         vals = [c for _, c in acc if c != default_text(spec)]
         assert vals
-        script = undo_script(spec, acc)
+        script = undo_script(spec, acc, rej)
         lc = load_cases(spec, acc, rej)
         D.append("    {%s, %s, '%s', %s, %s," % (q(r["id"]), q(r["key"]), spec[2], q(default_text(spec)), q(r["token"] or "")))
         D.append("     {" + ", ".join("{%s, %s}" % (qs(a), q(c)) for a, c in acc) + "},")

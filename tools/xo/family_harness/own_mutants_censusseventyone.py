@@ -240,6 +240,91 @@ def main():
         new_lines = list(lines2)
         new_lines[pn[0]] = lines2[pn[0]].replace("%.10g", lit)
         rounds.append((name, new_lines, {rid: (pn[0] + 1, lines2[pn[0]].strip(), new_lines[pn[0]].strip()) for rid in real_rows}, H2))
+    # c6: a refused text, a same-value Set and an unknown key leave the value and both lists alone (also with entries pending)
+    def line_of(ls, text):
+        i = [n for n, l in enumerate(ls) if l.strip() == text]
+        assert len(i) == 1, (text, i)
+        return i[0]
+    same_n = line_of(lines, "if (canon == cur) return true;  // unchanged: accepted, nothing to undo")
+    canon_n = line_of(lines, "if (!ms::Canonical(*sp, text, canon, msg)) return false;")
+    unk_n = line_of(lines, 'if (!sp) { msg = key + ": no such setting"; return false; }')
+    for name, n, body in (
+            ("Set clears the redo list when the value is unchanged", same_n, "if (canon == cur) { journal_.resize(cursor_); return true; }"),
+            ("Set clears the redo list when the value is unchanged and two or more are pending", same_n, "if (canon == cur) { if (journal_.size() >= cursor_ + 2) journal_.resize(cursor_); return true; }"),
+            ("Set clears the journal when the value is unchanged at cursor 0 with redo pending", same_n, "if (canon == cur) { if (cursor_ == 0 && !journal_.empty()) journal_.clear(); return true; }"),
+            ("Set drops the last redo entry when the value is unchanged", same_n, "if (canon == cur) { if (journal_.size() > cursor_) journal_.pop_back(); return true; }"),
+            ("Set clears the redo list when the value is unchanged and exactly one is pending", same_n, "if (canon == cur) { if (journal_.size() == cursor_ + 1) journal_.resize(cursor_); return true; }"),
+            ("Set moves the cursor back when the value is unchanged", same_n, "if (canon == cur) { if (cursor_ > 0 && journal_.size() > cursor_) --cursor_; return true; }"),
+            ("a refused text clears the redo list", canon_n, "if (!ms::Canonical(*sp, text, canon, msg)) { journal_.resize(cursor_); return false; }"),
+            ("a refused text clears the redo list when two or more are pending", canon_n, "if (!ms::Canonical(*sp, text, canon, msg)) { if (journal_.size() >= cursor_ + 2) journal_.resize(cursor_); return false; }"),
+            ("a refused text clears the journal at cursor 0 with redo pending", canon_n, "if (!ms::Canonical(*sp, text, canon, msg)) { if (cursor_ == 0 && !journal_.empty()) journal_.clear(); return false; }"),
+            ("a refused text drops the last redo entry", canon_n, "if (!ms::Canonical(*sp, text, canon, msg)) { if (journal_.size() > cursor_) journal_.pop_back(); return false; }"),
+            ("a refused text moves the cursor back", canon_n, "if (!ms::Canonical(*sp, text, canon, msg)) { if (cursor_ > 0 && journal_.size() > cursor_) --cursor_; return false; }"),
+            ("an unknown key clears the redo list", unk_n, 'if (!sp) { msg = key + ": no such setting"; journal_.resize(cursor_); return false; }'),
+            ("an unknown key clears the whole journal", unk_n, 'if (!sp) { msg = key + ": no such setting"; journal_.clear(); cursor_ = 0; return false; }'),
+            ("an unknown key moves the cursor back", unk_n, 'if (!sp) { msg = key + ": no such setting"; if (cursor_ > 0 && journal_.size() > cursor_) --cursor_; return false; }')):
+        new = list(lines)
+        new[n] = "    " + body
+        rounds.append((name, new, {rid: (n + 1, lines[n].strip(), new[n].strip()) for rid in all_rows}, H))
+    # c5: Load counts without a cap, reads on after the fifth unusable line, splits at the first equals sign
+    for name, n, body in (("Load caps the count at 5", rt[0], "return bad > 5 ? 5 : bad;"),
+                          ("Load caps the count at 6", rt[0], "return bad > 6 ? 6 : bad;"),
+                          ("Load caps the count at 8", rt[0], "return bad > 8 ? 8 : bad;")):
+        new = list(lines)
+        new[n] = "    " + body
+        rounds.append((name, new, {rid: (n + 1, lines[n].strip(), new[n].strip()) for rid in all_rows}, H))
+    new = list(lines)
+    new[eqn[0]] = "      if (eq == std::string::npos) { if (++bad >= 5) break; continue; }"
+    new[inv[0]] = "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { if (++bad >= 5) break; continue; }"
+    rounds.append(("Load stops reading after the fifth unusable line", new, {rid: (eqn[0] + 1, lines[eqn[0]].strip(), new[eqn[0]].strip()) for rid in all_rows}, H))
+    text_rows = [rid for k, ids in key_rows.items() if re.search(r'^\s+MkText\("%s",' % re.escape(k), lines[idx[k]]) for rid in ids]
+    # a key never holds an equals sign, so for a setting that takes no equals sign in its value the last-sign split cannot be told apart from the first-sign split (a refused value or an unknown key, one bad line either way): claimed by the text rows only
+    fe = line_of(lines, "const size_t eq = t.find('=');")
+    new = list(lines)
+    new[fe] = "      const size_t eq = t.rfind('=');"
+    rounds.append(("Load splits a line at its last equals sign", new, {rid: (fe + 1, lines[fe].strip(), new[fe].strip()) for rid in text_rows}, H))
+    # blank and control character handling of every offered text (TrimBlanks, Canonical)
+    for cname, cexp in (("DEL", "'\\x7f'"), ("ESC", "'\\x1b'"), ("unit separator", "'\\x1f'")):
+        for side, n, anchor in (("leading", tb[0], " || s[a] == '\\t'"), ("trailing", te[0], " || s[b - 1] == '\\t'")):
+            var = "s[a]" if side == "leading" else "s[b - 1]"
+            new_lines = list(lines2)
+            new_lines[n] = lines2[n].replace(anchor, anchor + " || " + var + " == " + cexp)
+            assert new_lines[n] != lines2[n]
+            rounds.append(("TrimBlanks also trims a %s %s" % (side, cname), new_lines, {rid: (n + 1, lines2[n].strip(), new_lines[n].strip()) for rid in all_rows}, H2))
+    ctl = [n for n, l in enumerate(lines2) if "control characters are not allowed" in l]
+    assert len(ctl) == 1, ctl
+    for name, a_, b_ in (("a unit separator (0x1f) is accepted in a text", "< 0x20", "< 0x1f"),
+                         ("a DEL (0x7f) is accepted in a text", " || c == 0x7f", "")):
+        new_lines = list(lines2)
+        new_lines[ctl[0]] = lines2[ctl[0]].replace(a_, b_)
+        assert new_lines[ctl[0]] != lines2[ctl[0]]
+        rounds.append((name, new_lines, {rid: (ctl[0] + 1, lines2[ctl[0]].strip(), new_lines[ctl[0]].strip()) for rid in text_rows}, H2))
+    ln_n = line_of(lines2, 'if (t.size() > sp.max_len) { msg = sp.key + ": too long"; return false; }')
+    cn_n = line_of(lines2, "canon = t;")
+    for name, n, body in (("a text's length is measured before its blanks are removed", ln_n, 'if (raw.size() > sp.max_len) { msg = sp.key + ": too long"; return false; }'),
+                          ("a text's doubled blanks inside are collapsed", cn_n, "{ std::string u; for (char ch : t) if (!(ch == ' ' && !u.empty() && u.back() == ' ')) u += ch; canon = u; }"),
+                          ("a text's interior blanks are all removed", cn_n, "{ std::string u; for (char ch : t) if (ch != ' ') u += ch; canon = u; }")):
+        new_lines = list(lines2)
+        new_lines[n] = "      " + body
+        rounds.append((name, new_lines, {rid: (n + 1, lines2[n].strip(), new_lines[n].strip()) for rid in text_rows}, H2))
+    # a switch word is matched whole: no prefix, suffix or first-character acceptance
+    sw_n = [n for n, l in enumerate(lines2) if 'w == "true" || w == "1" || w == "on"' in l]
+    assert len(sw_n) == 1
+    sw_rows = [rid for k, ids in key_rows.items() if re.search(r'^\s+MkSwitch\("%s",' % re.escape(k), lines[idx[k]]) for rid in ids]
+    sf_n = [n for n, l in enumerate(lines2) if 'w == "false" || w == "0" || w == "off"' in l]
+    assert len(sf_n) == 1
+    for name, tcond, fcond in (("a switch accepts a text that starts with 'off' as false", None, 'w == "false" || w == "0" || w.rfind("off", 0) == 0'),
+                               ("a switch accepts a text whose first character is 1 as true", 'w == "true" || (!w.empty() && w[0] == \'1\') || w == "on"', None),
+                               ("a switch accepts a text that ends with 'on' as true", 'w == "true" || w == "1" || (w.size() >= 2 && w.compare(w.size() - 2, 2, "on") == 0)', None),
+                               ("a switch accepts a text that starts with 'true' as true", 'w.rfind("true", 0) == 0 || w == "1" || w == "on"', None),
+                               ("a switch accepts a text that starts with 'false' as false", None, 'w.rfind("false", 0) == 0 || w == "0" || w == "off"'),
+                               ("a switch accepts a text that starts with 'on' as true", 'w == "true" || w == "1" || w.rfind("on", 0) == 0', None),
+                               ("a switch accepts a text whose first character is 0 as false", None, 'w == "false" || (!w.empty() && w[0] == \'0\') || w == "off"')):
+        new_lines = list(lines2)
+        n = sw_n[0] if tcond else sf_n[0]
+        new_lines[n] = lines2[n].replace('w == "true" || w == "1" || w == "on"', tcond) if tcond else lines2[n].replace('w == "false" || w == "0" || w == "off"', fcond)
+        assert new_lines[n] != lines2[n]
+        rounds.append((name, new_lines, {rid: (n + 1, lines2[n].strip(), new_lines[n].strip()) for rid in sw_rows}, H2))
     per_row = {r["id"]: [] for r in rows}
     ovl = os.path.join(scratch, "ovl")
     for name, new, meta, hfile in rounds:
