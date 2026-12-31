@@ -1,6 +1,8 @@
 [
  {
   "id": "D8-RHINO-CENSUS-0005",
+  "base_name": "Language",
+  "base_what": "choose the interface language",
   "split_id": "D8-RHINO-SPLITB-9701",
   "test": "extra::FamCensusFortyThreeLanguage",
   "program": "rhino",
@@ -38,6 +40,8 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0007",
+  "base_name": "Background color",
+  "base_what": "colour behind the model in viewports",
   "split_id": "D8-RHINO-SPLITB-9702",
   "test": "extra::FamCensusFortyThreeBackgroundColor",
   "program": "rhino",
@@ -75,6 +79,8 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0009",
+  "base_name": "Selected object color",
+  "base_what": "highlight colour for selected objects",
   "split_id": "D8-RHINO-SPLITB-9703",
   "test": "extra::FamCensusFortyThreeSelectionColor",
   "program": "rhino",
@@ -112,6 +118,8 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0011",
+  "base_name": "Crosshair color",
+  "base_what": "colour of crosshair cursor",
   "split_id": "D8-RHINO-SPLITB-9704",
   "test": "extra::FamCensusFortyThreeCrosshairColor",
   "program": "rhino",
@@ -149,6 +157,8 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0012",
+  "base_name": "Double click action",
+  "base_what": "choose action of double clicking an object",
   "split_id": "D8-RHINO-SPLITB-9705",
   "test": "extra::FamCensusFortyThreeDoubleClickAction",
   "program": "rhino",
@@ -186,6 +196,8 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0015",
+  "base_name": "SmartTrack tangent and perpendicular",
+  "base_what": "track from tangent and perpendicular points",
   "split_id": "D8-RHINO-SPLITB-9706",
   "test": "extra::FamCensusFortyThreeSmartTrackTangentPerpendicular",
   "program": "rhino",
@@ -223,6 +235,8 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0018",
+  "base_name": "Auto-pan",
+  "base_what": "pan view when cursor reaches viewport edge",
   "split_id": "D8-RHINO-SPLITB-9707",
   "test": "extra::FamCensusFortyThreeAutoPan",
   "program": "rhino",
@@ -260,6 +274,8 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0023",
+  "base_name": "Save small by default",
+  "base_what": "save without render meshes",
   "split_id": "D8-RHINO-SPLITB-9708",
   "test": "extra::FamCensusFortyThreeSaveSmall",
   "program": "rhino",
@@ -297,12 +313,14 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0033",
+  "base_name": "Relative tolerance",
+  "base_what": "tolerance relative to object size",
   "split_id": "D8-RHINO-SPLITB-9709",
   "test": "extra::FamCensusFortyThreeRelativeTolerance",
   "program": "rhino",
   "op": "the typed settings model of option_settings_census43.h",
   "statement": "Dino 8 keeps the Relative tolerance setting (tolerance relative to object size) as the entry tolerance.relative of its settings model: a decimal number above 0 to 1, default 0.0001; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo; closed form: the absolute tolerance is the setting times the object size.",
-  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for tolerance.relative 8 accepted and 17 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts; effect table tol",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for tolerance.relative 10 accepted and 17 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts; effect table tol",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
@@ -338,6 +356,8 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0034",
+  "base_name": "Distance display mode",
+  "base_what": "decimal fractional or feet and inches display",
   "split_id": "D8-RHINO-SPLITB-9710",
   "test": "extra::FamCensusFortyThreeDistanceDisplayMode",
   "program": "rhino",
@@ -379,12 +399,14 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0036",
+  "base_name": "Earth anchor north direction",
+  "base_what": "north direction relative to model",
   "split_id": "D8-RHINO-SPLITB-9711",
   "test": "extra::FamCensusFortyThreeNorthDirection",
   "program": "rhino",
   "op": "the typed settings model of option_settings_census43.h",
   "statement": "Dino 8 keeps the Earth anchor north direction setting (north direction relative to model) as the entry site.north of its settings model: a decimal number from 0 and below 360, default 0; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo; closed form: the north direction vector is (sin a, cos a) for the angle a in degrees.",
-  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for site.north 10 accepted and 17 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts; effect table north",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for site.north 12 accepted and 17 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts; effect table north",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
@@ -420,12 +442,14 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0037",
+  "base_name": "Model location latitude",
+  "base_what": "latitude of model origin",
   "split_id": "D8-RHINO-SPLITB-9712",
   "test": "extra::FamCensusFortyThreeModelLatitude",
   "program": "rhino",
   "op": "the typed settings model of option_settings_census43.h",
   "statement": "Dino 8 keeps the Model location latitude setting (latitude of model origin) as the entry site.latitude of its settings model: a decimal number from -90 to 90, default 0; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo.",
-  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for site.latitude 11 accepted and 16 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for site.latitude 13 accepted and 16 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
@@ -457,12 +481,14 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0038",
+  "base_name": "Model location longitude",
+  "base_what": "longitude of model origin",
   "split_id": "D8-RHINO-SPLITB-9713",
   "test": "extra::FamCensusFortyThreeModelLongitude",
   "program": "rhino",
   "op": "the typed settings model of option_settings_census43.h",
   "statement": "Dino 8 keeps the Model location longitude setting (longitude of model origin) as the entry site.longitude of its settings model: a decimal number from -180 to 180, default 0; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo.",
-  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for site.longitude 11 accepted and 16 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for site.longitude 13 accepted and 16 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
@@ -494,12 +520,14 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0039",
+  "base_name": "Model elevation",
+  "base_what": "elevation of model origin",
   "split_id": "D8-RHINO-SPLITB-9714",
   "test": "extra::FamCensusFortyThreeModelElevation",
   "program": "rhino",
   "op": "the typed settings model of option_settings_census43.h",
   "statement": "Dino 8 keeps the Model elevation setting (elevation of model origin) as the entry site.elevation of its settings model: a decimal number from -12000 to 9000, default 0; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo.",
-  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for site.elevation 11 accepted and 16 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for site.elevation 13 accepted and 16 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
@@ -531,6 +559,8 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0040",
+  "base_name": "Minor grid lines every",
+  "base_what": "number of grid divisions between major lines",
   "split_id": "D8-RHINO-SPLITB-9715",
   "test": "extra::FamCensusFortyThreeMinorGridLines",
   "program": "rhino",
@@ -572,6 +602,8 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0042",
+  "base_name": "Show grid axes",
+  "base_what": "show X and Y axis lines",
   "split_id": "D8-RHINO-SPLITB-9716",
   "test": "extra::FamCensusFortyThreeGridAxes",
   "program": "rhino",
@@ -609,12 +641,14 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0046",
+  "base_name": "Mesh minimum edge length",
+  "base_what": "shortest allowed mesh edge",
   "split_id": "D8-RHINO-SPLITB-9717",
   "test": "extra::FamCensusFortyThreeMeshMinimumEdge",
   "program": "rhino",
   "op": "the typed settings model of option_settings_census43.h",
   "statement": "Dino 8 keeps the Mesh minimum edge length setting (shortest allowed mesh edge) as the entry mesh.min-edge of its settings model: a decimal number from 0 to 1000, default 0.0001; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo.",
-  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for mesh.min-edge 11 accepted and 16 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for mesh.min-edge 13 accepted and 16 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
@@ -646,12 +680,14 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0052",
+  "base_name": "Dimension text height",
+  "base_what": "height of annotation text",
   "split_id": "D8-RHINO-SPLITB-9718",
   "test": "extra::FamCensusFortyThreeDimTextHeight",
   "program": "rhino",
   "op": "the typed settings model of option_settings_census43.h",
   "statement": "Dino 8 keeps the Dimension text height setting (height of annotation text) as the entry dim.text-height of its settings model: a decimal number above 0 to 1000, default 1; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo.",
-  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for dim.text-height 8 accepted and 17 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for dim.text-height 10 accepted and 17 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
@@ -683,12 +719,14 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0053",
+  "base_name": "Dimension arrow size",
+  "base_what": "size of dimension arrow heads",
   "split_id": "D8-RHINO-SPLITB-9719",
   "test": "extra::FamCensusFortyThreeDimArrowSize",
   "program": "rhino",
   "op": "the typed settings model of option_settings_census43.h",
   "statement": "Dino 8 keeps the Dimension arrow size setting (size of dimension arrow heads) as the entry dim.arrow-size of its settings model: a decimal number above 0 to 1000, default 1; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo.",
-  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for dim.arrow-size 8 accepted and 17 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for dim.arrow-size 10 accepted and 17 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
@@ -720,12 +758,14 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0055",
+  "base_name": "Dimension extension line extension",
+  "base_what": "how far witness lines pass the dimension line",
   "split_id": "D8-RHINO-SPLITB-9720",
   "test": "extra::FamCensusFortyThreeDimExtensionLength",
   "program": "rhino",
   "op": "the typed settings model of option_settings_census43.h",
   "statement": "Dino 8 keeps the Dimension extension line extension setting (how far witness lines pass the dimension line) as the entry dim.ext-extension of its settings model: a decimal number from 0 to 1000, default 0.125; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo.",
-  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for dim.ext-extension 11 accepted and 16 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for dim.ext-extension 13 accepted and 16 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
@@ -757,12 +797,14 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0056",
+  "base_name": "Dimension extension line offset",
+  "base_what": "gap between object and witness line",
   "split_id": "D8-RHINO-SPLITB-9721",
   "test": "extra::FamCensusFortyThreeDimExtensionOffset",
   "program": "rhino",
   "op": "the typed settings model of option_settings_census43.h",
   "statement": "Dino 8 keeps the Dimension extension line offset setting (gap between object and witness line) as the entry dim.ext-offset of its settings model: a decimal number from 0 to 1000, default 0.0625; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo.",
-  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for dim.ext-offset 11 accepted and 16 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for dim.ext-offset 13 accepted and 16 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
@@ -794,12 +836,14 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0057",
+  "base_name": "Dimension baseline spacing",
+  "base_what": "spacing between stacked baseline dimensions",
   "split_id": "D8-RHINO-SPLITB-9722",
   "test": "extra::FamCensusFortyThreeDimBaselineSpacing",
   "program": "rhino",
   "op": "the typed settings model of option_settings_census43.h",
   "statement": "Dino 8 keeps the Dimension baseline spacing setting (spacing between stacked baseline dimensions) as the entry dim.baseline-spacing of its settings model: a decimal number above 0 to 1000, default 3; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo.",
-  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for dim.baseline-spacing 8 accepted and 17 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for dim.baseline-spacing 10 accepted and 17 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
@@ -831,6 +875,8 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0058",
+  "base_name": "Dimension text alignment",
+  "base_what": "text above in line or horizontal",
   "split_id": "D8-RHINO-SPLITB-9723",
   "test": "extra::FamCensusFortyThreeDimTextAlignment",
   "program": "rhino",
@@ -868,6 +914,8 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0063",
+  "base_name": "Dimension tolerance",
+  "base_what": "plus minus tolerance display",
   "split_id": "D8-RHINO-SPLITB-9724",
   "test": "extra::FamCensusFortyThreeDimTolerance",
   "program": "rhino",
@@ -905,6 +953,8 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0065",
+  "base_name": "Dimension text mask",
+  "base_what": "background rectangle behind text",
   "split_id": "D8-RHINO-SPLITB-9725",
   "test": "extra::FamCensusFortyThreeDimTextMask",
   "program": "rhino",
@@ -942,6 +992,8 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0066",
+  "base_name": "Dimension font",
+  "base_what": "font of dimension text",
   "split_id": "D8-RHINO-SPLITB-9726",
   "test": "extra::FamCensusFortyThreeDimFont",
   "program": "rhino",
@@ -979,6 +1031,8 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0067",
+  "base_name": "Dimension text color",
+  "base_what": "colour of text",
   "split_id": "D8-RHINO-SPLITB-9727",
   "test": "extra::FamCensusFortyThreeDimTextColor",
   "program": "rhino",
@@ -1016,12 +1070,14 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0070",
+  "base_name": "Text mask offset",
+  "base_what": "border around text mask",
   "split_id": "D8-RHINO-SPLITB-9728",
   "test": "extra::FamCensusFortyThreeDimMaskOffset",
   "program": "rhino",
   "op": "the typed settings model of option_settings_census43.h",
   "statement": "Dino 8 keeps the Text mask offset setting (border around text mask) as the entry dim.mask-offset of its settings model: a decimal number from 0 to 1000, default 0.25; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo.",
-  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for dim.mask-offset 11 accepted and 16 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for dim.mask-offset 13 accepted and 16 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
@@ -1053,12 +1109,14 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0071",
+  "base_name": "Hatch rotation",
+  "base_what": "angle of hatch pattern",
   "split_id": "D8-RHINO-SPLITB-9729",
   "test": "extra::FamCensusFortyThreeHatchRotation",
   "program": "rhino",
   "op": "the typed settings model of option_settings_census43.h",
   "statement": "Dino 8 keeps the Hatch rotation setting (angle of hatch pattern) as the entry hatch.rotation of its settings model: a decimal number from 0 and below 360, default 0; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo; closed form: the hatch direction is (cos a, sin a) for the angle a in degrees.",
-  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for hatch.rotation 10 accepted and 17 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts; effect table hatchrot",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for hatch.rotation 12 accepted and 17 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts; effect table hatchrot",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
@@ -1094,12 +1152,14 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0072",
+  "base_name": "Linetype segments",
+  "base_what": "dash and gap lengths",
   "split_id": "D8-RHINO-SPLITB-9730",
   "test": "extra::FamCensusFortyThreeLinetypeSegments",
   "program": "rhino",
   "op": "the typed settings model of option_settings_census43.h",
   "statement": "Dino 8 keeps the Linetype segments setting (dash and gap lengths) as the entry linetype.segments of its settings model: an even count of 2 to 16 lengths, each above 0 to 1000000, default 4,2; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo; closed form: the length of one pattern repeat is the sum of its segments.",
-  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for linetype.segments 8 accepted and 13 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts; effect table pattern",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for linetype.segments 9 accepted and 13 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts; effect table pattern",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
@@ -1135,6 +1195,8 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0073",
+  "base_name": "Render resolution",
+  "base_what": "width and height of render",
   "split_id": "D8-RHINO-SPLITB-9731",
   "test": "extra::FamCensusFortyThreeRenderResolution",
   "program": "rhino",
@@ -1176,12 +1238,14 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0076",
+  "base_name": "Render exposure",
+  "base_what": "image exposure",
   "split_id": "D8-RHINO-SPLITB-9732",
   "test": "extra::FamCensusFortyThreeRenderExposure",
   "program": "rhino",
   "op": "the typed settings model of option_settings_census43.h",
   "statement": "Dino 8 keeps the Render exposure setting (image exposure) as the entry render.exposure of its settings model: a decimal number from -10 to 10, default 0; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo; closed form: the exposure scale is 2 to the power of the stops.",
-  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for render.exposure 11 accepted and 16 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts; effect table exposure",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for render.exposure 13 accepted and 16 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts; effect table exposure",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
@@ -1217,12 +1281,14 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0077",
+  "base_name": "Render gamma",
+  "base_what": "gamma setting",
   "split_id": "D8-RHINO-SPLITB-9733",
   "test": "extra::FamCensusFortyThreeRenderGamma",
   "program": "rhino",
   "op": "the typed settings model of option_settings_census43.h",
   "statement": "Dino 8 keeps the Render gamma setting (gamma setting) as the entry render.gamma of its settings model: a decimal number above 0 to 10, default 2.2; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo; closed form: encoding a linear value v gives v to the power 1/gamma.",
-  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for render.gamma 8 accepted and 17 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts; effect table gamma",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for render.gamma 10 accepted and 17 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts; effect table gamma",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
@@ -1258,6 +1324,8 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0405",
+  "base_name": "Display attribute Backface display",
+  "base_what": "how back faces are drawn",
   "split_id": "D8-RHINO-SPLITB-9734",
   "test": "extra::FamCensusFortyThreeBackfaceDisplay",
   "program": "rhino",
@@ -1295,12 +1363,14 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0421",
+  "base_name": "Viewport Properties camera location",
+  "base_what": "position of camera",
   "split_id": "D8-RHINO-SPLITB-9735",
   "test": "extra::FamCensusFortyThreeCameraLocation",
   "program": "rhino",
   "op": "the typed settings model of option_settings_census43.h",
   "statement": "Dino 8 keeps the Viewport Properties camera location setting (position of camera) as the entry camera.location of its settings model: three decimal numbers x,y,z, each from -1000000000 to 1000000000, default 0,0,10; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo; closed form: the viewing distance is the distance between the camera location and target points.",
-  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for camera.location 7 accepted and 10 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts; effect table camera",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for camera.location 8 accepted and 10 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts; effect table camera",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
@@ -1336,12 +1406,14 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0422",
+  "base_name": "Viewport Properties target location",
+  "base_what": "target point of camera",
   "split_id": "D8-RHINO-SPLITB-9736",
   "test": "extra::FamCensusFortyThreeCameraTarget",
   "program": "rhino",
   "op": "the typed settings model of option_settings_census43.h",
   "statement": "Dino 8 keeps the Viewport Properties target location setting (target point of camera) as the entry camera.target of its settings model: three decimal numbers x,y,z, each from -1000000000 to 1000000000, default 0,0,0; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo; closed form: the viewing distance is the distance between the camera location and target points.",
-  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for camera.target 7 accepted and 10 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts; effect table camera",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for camera.target 8 accepted and 10 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts; effect table camera",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
@@ -1377,6 +1449,8 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0442",
+  "base_name": "Offset (corner style)",
+  "base_what": "sharp round smooth or chamfer corners on offsets",
   "split_id": "D8-RHINO-SPLITB-9737",
   "test": "extra::FamCensusFortyThreeOffsetCornerStyle",
   "program": "rhino",
@@ -1414,12 +1488,14 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0468",
+  "base_name": "Extrude (taper angle)",
+  "base_what": "taper angle for extrusion",
   "split_id": "D8-RHINO-SPLITB-9738",
   "test": "extra::FamCensusFortyThreeExtrudeTaperAngle",
   "program": "rhino",
   "op": "the typed settings model of option_settings_census43.h",
   "statement": "Dino 8 keeps the Extrude (taper angle) setting (taper angle for extrusion) as the entry extrude.taper of its settings model: a decimal number above -90 and below 90, default 0; it accepts exactly the declared values and stores them in a canonical text, refuses every other value with a message that names the entry and leaves the stored value, the saved text and the history unchanged, writes it into the saved settings text so that a reload gives the same value, and restores it by undo and redo; closed form: the sideways offset of a taper over a height h is h times tan of the angle.",
-  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for extrude.taper 9 accepted and 18 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts; effect table taper",
+  "corpus": "fam_censusfortythree_tests.cpp with data/fam_censusfortythree_data.h (gen_censusfortythree.py): for extrude.taper 11 accepted and 18 refused inputs from the range edges, word near misses and digit-count limits, saved-text round trips, bad-text refusals and undo/redo scripts; effect table taper",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "stored texts, counts, history depths, messages' leading entry name and refusals equal exactly; closed-form effects within a relative 1e-12 (absolute 1e-15 near zero)"
@@ -1455,6 +1531,8 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0550",
+  "base_name": "Distance display Decimal",
+  "base_what": "show lengths as decimal numbers",
   "split_id": "D8-RHINO-SPLITB-9739",
   "test": "extra::FamCensusFortyThreeDistanceDecimal",
   "program": "rhino",
@@ -1492,6 +1570,8 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0551",
+  "base_name": "Distance display Fractional",
+  "base_what": "show lengths as fractions",
   "split_id": "D8-RHINO-SPLITB-9740",
   "test": "extra::FamCensusFortyThreeDistanceFractional",
   "program": "rhino",
@@ -1529,6 +1609,8 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0552",
+  "base_name": "Distance display Feet and Inches",
+  "base_what": "show lengths as feet plus inches",
   "split_id": "D8-RHINO-SPLITB-9741",
   "test": "extra::FamCensusFortyThreeDistanceFeetInches",
   "program": "rhino",
@@ -1566,6 +1648,8 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0444",
+  "base_name": "Loft (normal style)",
+  "base_what": "loft with moderately smooth section transitions",
   "split_id": "D8-RHINO-SPLITB-9742",
   "test": "extra::FamCensusFortyThreeLoftNormal",
   "program": "rhino",
@@ -1599,6 +1683,8 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0445",
+  "base_name": "Loft (loose style)",
+  "base_what": "loft with a loose control point surface",
   "split_id": "D8-RHINO-SPLITB-9743",
   "test": "extra::FamCensusFortyThreeLoftLoose",
   "program": "rhino",
@@ -1632,6 +1718,8 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0446",
+  "base_name": "Loft (tight style)",
+  "base_what": "loft that tightly follows section curves",
   "split_id": "D8-RHINO-SPLITB-9744",
   "test": "extra::FamCensusFortyThreeLoftTight",
   "program": "rhino",
@@ -1665,6 +1753,8 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0447",
+  "base_name": "Loft (straight sections)",
+  "base_what": "loft with ruled segments between curves",
   "split_id": "D8-RHINO-SPLITB-9745",
   "test": "extra::FamCensusFortyThreeLoftStraight",
   "program": "rhino",
@@ -1698,6 +1788,8 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0448",
+  "base_name": "Loft (developable)",
+  "base_what": "loft that can be unrolled",
   "split_id": "D8-RHINO-SPLITB-9746",
   "test": "extra::FamCensusFortyThreeLoftDevelopable",
   "program": "rhino",
@@ -1731,6 +1823,8 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0449",
+  "base_name": "Loft (uniform)",
+  "base_what": "loft with uniform knots",
   "split_id": "D8-RHINO-SPLITB-9747",
   "test": "extra::FamCensusFortyThreeLoftUniform",
   "program": "rhino",
@@ -1764,6 +1858,8 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0553",
+  "base_name": "Hatch pattern Solid",
+  "base_what": "fill hatch with a solid colour",
   "split_id": "D8-RHINO-SPLITB-9748",
   "test": "extra::FamCensusFortyThreeHatchSolid",
   "program": "rhino",
@@ -1797,6 +1893,8 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0554",
+  "base_name": "Hatch pattern Hatch1",
+  "base_what": "default line hatch pattern",
   "split_id": "D8-RHINO-SPLITB-9749",
   "test": "extra::FamCensusFortyThreeHatchHatch1",
   "program": "rhino",
@@ -1830,6 +1928,8 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0555",
+  "base_name": "Hatch pattern Hatch2",
+  "base_what": "default line hatch pattern with different spacing",
   "split_id": "D8-RHINO-SPLITB-9750",
   "test": "extra::FamCensusFortyThreeHatchHatch2",
   "program": "rhino",
@@ -1863,6 +1963,8 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0556",
+  "base_name": "Hatch pattern Hatch3",
+  "base_what": "default line hatch pattern at another angle",
   "split_id": "D8-RHINO-SPLITB-9751",
   "test": "extra::FamCensusFortyThreeHatchHatch3",
   "program": "rhino",
@@ -1896,6 +1998,8 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0557",
+  "base_name": "Hatch pattern Dash",
+  "base_what": "default dashed line hatch",
   "split_id": "D8-RHINO-SPLITB-9752",
   "test": "extra::FamCensusFortyThreeHatchDash",
   "program": "rhino",
@@ -1929,6 +2033,8 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0558",
+  "base_name": "Hatch pattern Grid",
+  "base_what": "default square grid hatch",
   "split_id": "D8-RHINO-SPLITB-9753",
   "test": "extra::FamCensusFortyThreeHatchGrid",
   "program": "rhino",
@@ -1962,6 +2068,8 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0559",
+  "base_name": "Hatch pattern Grid60",
+  "base_what": "default grid hatch at sixty degrees",
   "split_id": "D8-RHINO-SPLITB-9754",
   "test": "extra::FamCensusFortyThreeHatchGrid60",
   "program": "rhino",
@@ -1995,6 +2103,8 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0560",
+  "base_name": "Hatch pattern Plus",
+  "base_what": "default plus sign hatch",
   "split_id": "D8-RHINO-SPLITB-9755",
   "test": "extra::FamCensusFortyThreeHatchPlus",
   "program": "rhino",
@@ -2028,6 +2138,8 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0561",
+  "base_name": "Hatch pattern Squares",
+  "base_what": "default square cell hatch",
   "split_id": "D8-RHINO-SPLITB-9756",
   "test": "extra::FamCensusFortyThreeHatchSquares",
   "program": "rhino",
@@ -2061,6 +2173,8 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0562",
+  "base_name": "Arrowhead Solid triangle",
+  "base_what": "dimension arrowhead style",
   "split_id": "D8-RHINO-SPLITB-9757",
   "test": "extra::FamCensusFortyThreeArrowSolidTriangle",
   "program": "rhino",
@@ -2094,6 +2208,8 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0563",
+  "base_name": "Arrowhead Dot",
+  "base_what": "dimension arrowhead style",
   "split_id": "D8-RHINO-SPLITB-9758",
   "test": "extra::FamCensusFortyThreeArrowDot",
   "program": "rhino",
@@ -2127,6 +2243,8 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0564",
+  "base_name": "Arrowhead Tick",
+  "base_what": "dimension arrowhead style",
   "split_id": "D8-RHINO-SPLITB-9759",
   "test": "extra::FamCensusFortyThreeArrowTick",
   "program": "rhino",
@@ -2160,6 +2278,8 @@
  },
  {
   "id": "D8-RHINO-CENSUS-0565",
+  "base_name": "Arrowhead Short triangle",
+  "base_what": "dimension arrowhead style",
   "split_id": "D8-RHINO-SPLITB-9760",
   "test": "extra::FamCensusFortyThreeArrowShortTriangle",
   "program": "rhino",

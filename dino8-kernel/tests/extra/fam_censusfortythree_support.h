@@ -58,6 +58,9 @@ inline void CheckSpec(const char* row, const std::vector<KeyCase>& keys, std::si
   Ck(kc != nullptr, row, key, "the oracle has the key");
   if (kc == nullptr) return;
   Ck(k::kSpecCount == table_size, row, key, "the settings table has the expected number of entries");
+  Ck(k::Settings::IndexOf("no.such.entry") == -1 && k::Settings::IndexOf("") == -1 && k::Settings::IndexOf(std::string(key) + "x") == -1 &&
+         k::Settings::IndexOf(std::string(key).substr(1)) == -1,
+     row, key, "IndexOf gives exactly -1 for a text that is no entry");
   const int idx = k::Settings::IndexOf(key);
   Ck(idx >= 0, row, key, "the key exists in the model");
   if (idx < 0) return;

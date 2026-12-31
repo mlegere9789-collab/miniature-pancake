@@ -245,6 +245,9 @@ def samples(key):
                 add_valid(g15(v), c)
         pos = [v for v in (mid, lo + (hi - lo) * 0.9, hi - step(hi)) if v > 0][0]
         add_valid("+" + g15(pos), real_ok(g15(pos), sp))
+        for fr in (0.1234, 0.7777):
+            lt, lc = long_text(sp, fr)
+            add_valid(lt, lc)
         add_valid("%.6e" % mid, real_ok("%.6e" % mid, sp))
         if lo <= 0 <= hi and not (lo_x and lo == 0) and not (hi_x and hi == 0):
             add_valid("-0", "0")
@@ -281,10 +284,14 @@ def samples(key):
         for t in ["4,2", "1,2,3,4", "0.5,0.25", "1000000,1", "1e-6,1e-6", ",".join(["1"] * 16), "007,2", "10,1,0.5,2.5"]:
             parts = t.split(",")
             add_valid(t, ",".join(real_ok(p, sp) for p in parts))
+        lts = [long_text(sp, fr) for fr in (0.1234, 0.5678, 0.9012, 0.3456)]
+        add_valid(",".join(t for t, _ in lts), ",".join(c for _, c in lts))
         invalid += ["4", "1,2,3", "", ",".join(["1"] * 18), "0,1", "1,0", "-1,2", "1000001,1", "1,x", "1,2,", ",1", " 1,2", "1,2,3,4,5"]
     elif kind == POINT3:
         for t in ["0,0,0", "1.5,-2,3", "1000000000,-1000000000,0", "-0,0,0", "1e9,-1e9,0.5", "3,4,0", "-1,2,-3"]:
             add_valid(t, ",".join(real_ok(p, sp) for p in t.split(",")))
+        lts = [long_text(sp, fr) for fr in (0.1234, 0.5678, 0.9012)]
+        add_valid(",".join(t for t, _ in lts), ",".join(c for _, c in lts))
         invalid += ["1001000000,0,0", "0,-1001000000,0", "1,2", "1,2,3,4", "a,0,0", "1,2,nan", "1,2,", "", ",,", "1,2,inf"]
     # the first two valid samples differ from each other and from the default
     first = []
@@ -301,6 +308,23 @@ def samples(key):
     rest = [x for x in valid if x not in first]
     # drop refused texts that the independent validator would in fact accept
     return first + rest, invalid
+
+
+def long_text(sp, frac):
+    """a text of 17 significant digits inside the range of a real entry whose canonical 15-digit text differs from the 12, 13, 14 and 16 digit
+    texts of the same number (so a canonical form of any other digit count is told apart); the canonical text comes from the independent validator"""
+    kind, lo, hi, lo_x, hi_x = sp[:5]
+    for k in range(40):
+        f = frac + k * 0.6180339887498949 + 0.1234567890123456 * math.sqrt(2)
+        v = lo + (hi - lo) * (f - math.floor(f))
+        t = "%.17g" % v
+        canon = real_ok(t, sp)
+        if canon is None or "e" in t:
+            continue
+        x = float(t)
+        if all("%%.%dg" % n % x != canon for n in (12, 13, 14, 16, 17)) and len(canon.replace("-", "").replace(".", "").lstrip("0")) == 15:
+            return t, canon
+    raise AssertionError(("no long-digit sample", lo, hi, frac))
 
 
 def near_misses(key, word):
@@ -420,18 +444,35 @@ def camera_cases():
 
 # ------------------------------------------------------------------------------------------------------------------ statements
 def load_register():
+    """the register rows; CENSUS43_BASE_REGISTER names a copy of the register file before apply_register_censusfortythree.py rewrote it"""
     rows = {}
-    for line in open(os.path.join(ROOT, "parity", "register", "rhino", "CENSUS.jsonl"), encoding="utf-8"):
+    path = os.environ.get("CENSUS43_BASE_REGISTER") or os.path.join(ROOT, "parity", "register", "rhino", "CENSUS.jsonl")
+    for line in open(path, encoding="utf-8"):
         if line.strip():
             r = json.loads(line)
             rows[r["id"]] = r
     return rows
 
 
-def name_what(stmt):
+BASE_NAMES = None
+
+
+def name_what(stmt, rid):
+    """name and description of the original statement; once the register holds the rewritten statement they come from base_name/base_what
+    of censusfortythree_rows.json (written by an earlier run against the base register), so --check works at the tip"""
+    global BASE_NAMES
     m = re.match(r"Dino 8 provides the (.*?) (?:setting|command option|option) that does the following: (.*)\.$", stmt)
-    assert m, stmt
-    return m.group(1), m.group(2)
+    if m:
+        return m.group(1), m.group(2)
+    if BASE_NAMES is None:
+        BASE_NAMES = {}
+        path = os.path.join(ROOT, "tools", "xo", "family_harness", "censusfortythree_rows.json")
+        if os.path.exists(path):
+            for r in json.load(open(path, encoding="utf-8")):
+                if "base_name" in r:
+                    BASE_NAMES[r["id"]] = (r["base_name"], r["base_what"])
+    assert rid in BASE_NAMES, "statement of %s is rewritten and the rows json has no base_name: set CENSUS43_BASE_REGISTER" % rid
+    return BASE_NAMES[rid]
 
 
 def range_text(key):
@@ -498,7 +539,7 @@ def build():
     split_no = 9701
     for rid, tname, keys, effects in SETTING_ROWS:
         full = "D8-RHINO-CENSUS-" + rid
-        name, what = name_what(reg[full]["statement"])
+        name, what = name_what(reg[full]["statement"], full)
         main = keys[0]
         kind = SPEC[main][0]
         stmt = ("Dino 8 keeps the %s setting (%s) as the entry %s of its settings model: %s, default %s; it accepts exactly the declared values "
@@ -522,7 +563,7 @@ def build():
         split_no += 1
     for rid, tname, key, word, effect in VALUE_ROWS:
         full = "D8-RHINO-CENSUS-" + rid
-        name, what = name_what(reg[full]["statement"])
+        name, what = name_what(reg[full]["statement"], full)
         stmt = ("Dino 8 keeps the word %s as a declared value of its %s entry (%s): the word is accepted from another start value and stored as given, "
                 "the saved settings text holds the line %s=%s and reloads to it, undo restores the start word and redo returns the word, and its near "
                 "misses (other letter case, a space before or after, a shortened or extended spelling) are refused with a message that names the entry "
@@ -669,7 +710,7 @@ def emit_rows(rows, keycases):
         notes = ("P2 census43 2026-12-30: test extra::FamCensusFortyThree%s in dino8-kernel/tests/extra/fam_censusfortythree_tests.cpp, tables from tools/xo/family_harness/gen_censusfortythree.py "
                  "(an independent Python oracle: its own spec table, Decimal and Fraction arithmetic, math); the claim is the settings model of option_settings_census43.h only, "
                  "equality with the reference application is the open remainder row %s." % (r["tname"], r["split_id"]))
-        out.append({"id": r["id"], "split_id": r["split_id"], "test": "extra::FamCensusFortyThree" + r["tname"], "program": "rhino", "op": r["op"],
+        out.append({"id": r["id"], "base_name": r["name"], "base_what": r["what"], "split_id": r["split_id"], "test": "extra::FamCensusFortyThree" + r["tname"], "program": "rhino", "op": r["op"],
                     "statement": r["statement"], "corpus": corpus, "tolerance": tol,
                     "clauses": [{"id": c, "text": t} for c, t in r["clauses"]], "rest": r["rest"], "notes": notes})
     return json.dumps(out, indent=1, ensure_ascii=False) + "\n"
