@@ -1,0 +1,2732 @@
+{
+ "batch_id": "p2-census74",
+ "branch": "w0-p2-census74",
+ "scope_note": "These credits cover Blender census rows of physics and system-performance settings whose feature the kernel has as a typed settings table; each row is rewritten into a measurable clause set (declared kind and default, accepted and refused texts, save and reload, load counting, undo and redo) and pinned by tables from an independent Python model; none claims equality with the reference application.",
+ "claim_map": {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "note": "Claimed code: (1) the typed settings store header sim_perf_settings_census74.h, lines 1-170: BuildRegistry, Registry, FindSpec and the whole Store class (Has, Get, Number, Set, Undo, Redo, UndoDepth, RedoDepth, Save, Load, Reset); (2) the shared typed table header model_settings_table.h that the store relies on, lines 34-354 (TrimBlanks, Lower, the Mk builders, RealText, AllDigits, Canonical for all kinds; the Registry and Model of that header are not used and not executed, so the tool makes no mutants there). Every mutant the tool generates, nothing sampled out (--max-per-line 100, --max 3000), at the branch tip, seed 3318. The Mk builder calls in BuildRegistry (keys, defaults, bounds, words, limits) are call arguments the tool does not mutate; they are covered by 276 hand-made mutants (tools/xo/family_harness/own_mutants_censusseventyfour.py, key renamed, default changed, each word removed and renamed, bounds raised and lowered, limit and flag flips) of which all are killed.",
+  "tests_run": "all 60 tests of the family (filter FamCensusSeventyFour)",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census74_gate/store.json",
+    "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+    "lines": "1-170",
+    "what": "the physics and performance settings store",
+    "excluded": "nothing",
+    "rows": [
+     "D8-BLENDER-CENSUS-0295",
+     "D8-BLENDER-CENSUS-0298",
+     "D8-BLENDER-CENSUS-0301",
+     "D8-BLENDER-CENSUS-0302",
+     "D8-BLENDER-CENSUS-0303",
+     "D8-BLENDER-CENSUS-0304",
+     "D8-BLENDER-CENSUS-0307",
+     "D8-BLENDER-CENSUS-0311",
+     "D8-BLENDER-CENSUS-0312",
+     "D8-BLENDER-CENSUS-0315",
+     "D8-BLENDER-CENSUS-0318",
+     "D8-BLENDER-CENSUS-0320",
+     "D8-BLENDER-CENSUS-0321",
+     "D8-BLENDER-CENSUS-0323",
+     "D8-BLENDER-CENSUS-0324",
+     "D8-BLENDER-CENSUS-0326",
+     "D8-BLENDER-CENSUS-0327",
+     "D8-BLENDER-CENSUS-0329",
+     "D8-BLENDER-CENSUS-0330",
+     "D8-BLENDER-CENSUS-0331",
+     "D8-BLENDER-CENSUS-0337",
+     "D8-BLENDER-CENSUS-0345",
+     "D8-BLENDER-CENSUS-0346",
+     "D8-BLENDER-CENSUS-0347",
+     "D8-BLENDER-CENSUS-0349",
+     "D8-BLENDER-CENSUS-0350",
+     "D8-BLENDER-CENSUS-0351",
+     "D8-BLENDER-CENSUS-0352",
+     "D8-BLENDER-CENSUS-0354",
+     "D8-BLENDER-CENSUS-0355",
+     "D8-BLENDER-CENSUS-0356",
+     "D8-BLENDER-CENSUS-0357",
+     "D8-BLENDER-CENSUS-0359",
+     "D8-BLENDER-CENSUS-0360",
+     "D8-BLENDER-CENSUS-0362",
+     "D8-BLENDER-CENSUS-0363",
+     "D8-BLENDER-CENSUS-0365",
+     "D8-BLENDER-CENSUS-0366",
+     "D8-BLENDER-CENSUS-0367",
+     "D8-BLENDER-CENSUS-0369",
+     "D8-BLENDER-CENSUS-0370",
+     "D8-BLENDER-CENSUS-0371",
+     "D8-BLENDER-CENSUS-0372",
+     "D8-BLENDER-CENSUS-0373",
+     "D8-BLENDER-CENSUS-0375",
+     "D8-BLENDER-CENSUS-0376",
+     "D8-BLENDER-CENSUS-0377",
+     "D8-BLENDER-CENSUS-0378",
+     "D8-BLENDER-CENSUS-0380",
+     "D8-BLENDER-CENSUS-0381",
+     "D8-BLENDER-CENSUS-1166",
+     "D8-BLENDER-CENSUS-1167",
+     "D8-BLENDER-CENSUS-1168",
+     "D8-BLENDER-CENSUS-1169",
+     "D8-BLENDER-CENSUS-1170",
+     "D8-BLENDER-CENSUS-1171",
+     "D8-BLENDER-CENSUS-1177",
+     "D8-BLENDER-CENSUS-1179",
+     "D8-BLENDER-CENSUS-1184",
+     "D8-BLENDER-CENSUS-1185"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census74_gate/shared.json",
+    "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+    "lines": "34-354",
+    "what": "the shared typed table: text rules of every kind",
+    "excluded": "nothing (the unused Registry and Model of that header have no executed lines)",
+    "rows": [
+     "D8-BLENDER-CENSUS-0295",
+     "D8-BLENDER-CENSUS-0298",
+     "D8-BLENDER-CENSUS-0301",
+     "D8-BLENDER-CENSUS-0302",
+     "D8-BLENDER-CENSUS-0303",
+     "D8-BLENDER-CENSUS-0304",
+     "D8-BLENDER-CENSUS-0307",
+     "D8-BLENDER-CENSUS-0311",
+     "D8-BLENDER-CENSUS-0312",
+     "D8-BLENDER-CENSUS-0315",
+     "D8-BLENDER-CENSUS-0318",
+     "D8-BLENDER-CENSUS-0320",
+     "D8-BLENDER-CENSUS-0321",
+     "D8-BLENDER-CENSUS-0323",
+     "D8-BLENDER-CENSUS-0324",
+     "D8-BLENDER-CENSUS-0326",
+     "D8-BLENDER-CENSUS-0327",
+     "D8-BLENDER-CENSUS-0329",
+     "D8-BLENDER-CENSUS-0330",
+     "D8-BLENDER-CENSUS-0331",
+     "D8-BLENDER-CENSUS-0337",
+     "D8-BLENDER-CENSUS-0345",
+     "D8-BLENDER-CENSUS-0346",
+     "D8-BLENDER-CENSUS-0347",
+     "D8-BLENDER-CENSUS-0349",
+     "D8-BLENDER-CENSUS-0350",
+     "D8-BLENDER-CENSUS-0351",
+     "D8-BLENDER-CENSUS-0352",
+     "D8-BLENDER-CENSUS-0354",
+     "D8-BLENDER-CENSUS-0355",
+     "D8-BLENDER-CENSUS-0356",
+     "D8-BLENDER-CENSUS-0357",
+     "D8-BLENDER-CENSUS-0359",
+     "D8-BLENDER-CENSUS-0360",
+     "D8-BLENDER-CENSUS-0362",
+     "D8-BLENDER-CENSUS-0363",
+     "D8-BLENDER-CENSUS-0365",
+     "D8-BLENDER-CENSUS-0366",
+     "D8-BLENDER-CENSUS-0367",
+     "D8-BLENDER-CENSUS-0369",
+     "D8-BLENDER-CENSUS-0370",
+     "D8-BLENDER-CENSUS-0371",
+     "D8-BLENDER-CENSUS-0372",
+     "D8-BLENDER-CENSUS-0373",
+     "D8-BLENDER-CENSUS-0375",
+     "D8-BLENDER-CENSUS-0376",
+     "D8-BLENDER-CENSUS-0377",
+     "D8-BLENDER-CENSUS-0378",
+     "D8-BLENDER-CENSUS-0380",
+     "D8-BLENDER-CENSUS-0381",
+     "D8-BLENDER-CENSUS-1166",
+     "D8-BLENDER-CENSUS-1167",
+     "D8-BLENDER-CENSUS-1168",
+     "D8-BLENDER-CENSUS-1169",
+     "D8-BLENDER-CENSUS-1170",
+     "D8-BLENDER-CENSUS-1171",
+     "D8-BLENDER-CENSUS-1177",
+     "D8-BLENDER-CENSUS-1179",
+     "D8-BLENDER-CENSUS-1184",
+     "D8-BLENDER-CENSUS-1185"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-BLENDER-CENSUS-0295",
+   "tests": [
+    "extra::FamCensusSeventyFourPhysicsForceFieldStrength"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 8,
+   "own_killed": 8,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0201"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0298",
+   "tests": [
+    "extra::FamCensusSeventyFourPhysicsForceFieldTypeMagnetic"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the word magnetic is one of the declared words: it is accepted, stored and written to the saved text under this key"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 18,
+   "own_killed": 18,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0202"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0301",
+   "tests": [
+    "extra::FamCensusSeventyFourPhysicsForceFieldTypeLennardJones"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the word lennard_jones is one of the declared words: it is accepted, stored and written to the saved text under this key"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 18,
+   "own_killed": 18,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0203"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0302",
+   "tests": [
+    "extra::FamCensusSeventyFourPhysicsForceFieldTypeTexture"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the word texture is one of the declared words: it is accepted, stored and written to the saved text under this key"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 18,
+   "own_killed": 18,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0204"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0303",
+   "tests": [
+    "extra::FamCensusSeventyFourPhysicsForceFieldTypeCurveGuide"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the word curve_guide is one of the declared words: it is accepted, stored and written to the saved text under this key"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 18,
+   "own_killed": 18,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0205"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0304",
+   "tests": [
+    "extra::FamCensusSeventyFourPhysicsForceFieldTypeBoid"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the word boid is one of the declared words: it is accepted, stored and written to the saved text under this key"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 18,
+   "own_killed": 18,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0206"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0307",
+   "tests": [
+    "extra::FamCensusSeventyFourPhysicsForceFieldTypeFluidFlow"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the word fluid_flow is one of the declared words: it is accepted, stored and written to the saved text under this key"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 18,
+   "own_killed": 18,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0207"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0311",
+   "tests": [
+    "extra::FamCensusSeventyFourPhysicsClothSewing"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0208"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0312",
+   "tests": [
+    "extra::FamCensusSeventyFourPhysicsClothInternalSprings"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0209"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0315",
+   "tests": [
+    "extra::FamCensusSeventyFourPhysicsClothDynamicMesh"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0210"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0318",
+   "tests": [
+    "extra::FamCensusSeventyFourPhysicsSoftBodySelfCollision"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0211"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0320",
+   "tests": [
+    "extra::FamCensusSeventyFourPhysicsFluidFlowRole"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 8,
+   "own_killed": 8,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0212"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0321",
+   "tests": [
+    "extra::FamCensusSeventyFourPhysicsFluidEffector"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0213"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0323",
+   "tests": [
+    "extra::FamCensusSeventyFourPhysicsFluidDomainTypeLiquid"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the word liquid is one of the declared words: it is accepted, stored and written to the saved text under this key"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0214"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0324",
+   "tests": [
+    "extra::FamCensusSeventyFourPhysicsFluidAdaptiveDomain"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0215"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0326",
+   "tests": [
+    "extra::FamCensusSeventyFourPhysicsFluidDiffusion"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 8,
+   "own_killed": 8,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0216"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0327",
+   "tests": [
+    "extra::FamCensusSeventyFourPhysicsFluidGuides"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0217"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0329",
+   "tests": [
+    "extra::FamCensusSeventyFourPhysicsFluidSurfaceMesh"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0218"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0330",
+   "tests": [
+    "extra::FamCensusSeventyFourPhysicsFluidSecondaryParticles"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 10,
+   "own_killed": 10,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0219"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0331",
+   "tests": [
+    "extra::FamCensusSeventyFourPhysicsFluidCacheMode"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 8,
+   "own_killed": 8,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0220"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0337",
+   "tests": [
+    "extra::FamCensusSeventyFourPhysicsRigidBodyTypePassive"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the word passive is one of the declared words: it is accepted, stored and written to the saved text under this key"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0221"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0345",
+   "tests": [
+    "extra::FamCensusSeventyFourPhysicsRigidBodyConstraint"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0222"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0346",
+   "tests": [
+    "extra::FamCensusSeventyFourPhysicsRigidBodyConstraintTypeFixed"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the word fixed is one of the declared words: it is accepted, stored and written to the saved text under this key"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 16,
+   "own_killed": 16,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0223"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0347",
+   "tests": [
+    "extra::FamCensusSeventyFourPhysicsRigidBodyConstraintTypePoint"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the word point is one of the declared words: it is accepted, stored and written to the saved text under this key"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 16,
+   "own_killed": 16,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0224"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0349",
+   "tests": [
+    "extra::FamCensusSeventyFourPhysicsRigidBodyConstraintTypeSlider"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the word slider is one of the declared words: it is accepted, stored and written to the saved text under this key"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 16,
+   "own_killed": 16,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0225"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0350",
+   "tests": [
+    "extra::FamCensusSeventyFourPhysicsRigidBodyConstraintTypePiston"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the word piston is one of the declared words: it is accepted, stored and written to the saved text under this key"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 16,
+   "own_killed": 16,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0226"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0351",
+   "tests": [
+    "extra::FamCensusSeventyFourPhysicsRigidBodyConstraintTypeGeneric"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the word generic is one of the declared words: it is accepted, stored and written to the saved text under this key"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 16,
+   "own_killed": 16,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0227"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0352",
+   "tests": [
+    "extra::FamCensusSeventyFourPhysicsRigidBodyConstraintTypeGenericSpring"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the word generic_spring is one of the declared words: it is accepted, stored and written to the saved text under this key"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 16,
+   "own_killed": 16,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0228"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0354",
+   "tests": [
+    "extra::FamCensusSeventyFourPhysicsPaintCanvas"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0229"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0355",
+   "tests": [
+    "extra::FamCensusSeventyFourPhysicsPaintBrush"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0230"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0356",
+   "tests": [
+    "extra::FamCensusSeventyFourPhysicsPaintSurfaceFormat"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0231"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0357",
+   "tests": [
+    "extra::FamCensusSeventyFourPhysicsPaintEffect"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 10,
+   "own_killed": 10,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0232"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0359",
+   "tests": [
+    "extra::FamCensusSeventyFourPhysicsParticlesTypeHair"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the word hair is one of the declared words: it is accepted, stored and written to the saved text under this key"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0233"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0360",
+   "tests": [
+    "extra::FamCensusSeventyFourPhysicsParticlesCount"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 7,
+   "own_killed": 7,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0234"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0362",
+   "tests": [
+    "extra::FamCensusSeventyFourPhysicsParticlesInitialRotation"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 7,
+   "own_killed": 7,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0235"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0363",
+   "tests": [
+    "extra::FamCensusSeventyFourPhysicsParticlesPhysicsNone"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the word none is one of the declared words: it is accepted, stored and written to the saved text under this key"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 12,
+   "own_killed": 12,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0236"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0365",
+   "tests": [
+    "extra::FamCensusSeventyFourPhysicsParticlesPhysicsKeyed"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the word keyed is one of the declared words: it is accepted, stored and written to the saved text under this key"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 12,
+   "own_killed": 12,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0237"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0366",
+   "tests": [
+    "extra::FamCensusSeventyFourPhysicsParticlesPhysicsBoids"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the word boids is one of the declared words: it is accepted, stored and written to the saved text under this key"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 12,
+   "own_killed": 12,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0238"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0367",
+   "tests": [
+    "extra::FamCensusSeventyFourPhysicsParticlesPhysicsFluid"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the word fluid is one of the declared words: it is accepted, stored and written to the saved text under this key"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 12,
+   "own_killed": 12,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0239"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0369",
+   "tests": [
+    "extra::FamCensusSeventyFourPhysicsParticlesRenderAsLine"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the word line is one of the declared words: it is accepted, stored and written to the saved text under this key"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 16,
+   "own_killed": 16,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0240"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0370",
+   "tests": [
+    "extra::FamCensusSeventyFourPhysicsParticlesRenderAsPath"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the word path is one of the declared words: it is accepted, stored and written to the saved text under this key"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 16,
+   "own_killed": 16,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0241"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0371",
+   "tests": [
+    "extra::FamCensusSeventyFourPhysicsParticlesRenderAsObject"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the word object is one of the declared words: it is accepted, stored and written to the saved text under this key"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 16,
+   "own_killed": 16,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0242"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0372",
+   "tests": [
+    "extra::FamCensusSeventyFourPhysicsParticlesRenderAsCollection"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the word collection is one of the declared words: it is accepted, stored and written to the saved text under this key"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 16,
+   "own_killed": 16,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0243"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0373",
+   "tests": [
+    "extra::FamCensusSeventyFourPhysicsParticlesRenderAsBillboard"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the word billboard is one of the declared words: it is accepted, stored and written to the saved text under this key"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 16,
+   "own_killed": 16,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0244"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0375",
+   "tests": [
+    "extra::FamCensusSeventyFourPhysicsParticlesChildrenInterpolated"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the word interpolated is one of the declared words: it is accepted, stored and written to the saved text under this key"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 8,
+   "own_killed": 8,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0245"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0376",
+   "tests": [
+    "extra::FamCensusSeventyFourPhysicsParticlesGravityWeight"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 8,
+   "own_killed": 8,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0246"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0377",
+   "tests": [
+    "extra::FamCensusSeventyFourPhysicsParticlesHairDynamics"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0247"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0378",
+   "tests": [
+    "extra::FamCensusSeventyFourPhysicsParticlesDensityGroup"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0248"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0380",
+   "tests": [
+    "extra::FamCensusSeventyFourPhysicsBoidsRule"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 18,
+   "own_killed": 18,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0249"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0379",
+   "tests": [
+    "extra::FamCensusSeventyFourPhysicsParticlesTextureSlot"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0250"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1166",
+   "tests": [
+    "extra::FamCensusSeventyFourPrefsSystemComputeDevice"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 14,
+   "own_killed": 14,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0251"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1167",
+   "tests": [
+    "extra::FamCensusSeventyFourPrefsSystemComputeDeviceCuda"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the word cuda is one of the declared words: it is accepted, stored and written to the saved text under this key"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 14,
+   "own_killed": 14,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0252"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1168",
+   "tests": [
+    "extra::FamCensusSeventyFourPrefsSystemComputeDeviceOptix"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the word optix is one of the declared words: it is accepted, stored and written to the saved text under this key"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 14,
+   "own_killed": 14,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0253"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1169",
+   "tests": [
+    "extra::FamCensusSeventyFourPrefsSystemComputeDeviceHip"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the word hip is one of the declared words: it is accepted, stored and written to the saved text under this key"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 14,
+   "own_killed": 14,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0254"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1170",
+   "tests": [
+    "extra::FamCensusSeventyFourPrefsSystemComputeDeviceOneapi"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the word oneapi is one of the declared words: it is accepted, stored and written to the saved text under this key"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 14,
+   "own_killed": 14,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0255"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1171",
+   "tests": [
+    "extra::FamCensusSeventyFourPrefsSystemComputeDeviceMetal"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the word metal is one of the declared words: it is accepted, stored and written to the saved text under this key"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 14,
+   "own_killed": 14,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0256"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1177",
+   "tests": [
+    "extra::FamCensusSeventyFourPrefsSystemAudioBackend"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 16,
+   "own_killed": 16,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0257"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1179",
+   "tests": [
+    "extra::FamCensusSeventyFourPrefsSystemAudioSampleFormat"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 14,
+   "own_killed": 14,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0258"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1184",
+   "tests": [
+    "extra::FamCensusSeventyFourPrefsSystemTextureMipmaps"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0259"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1185",
+   "tests": [
+    "extra::FamCensusSeventyFourPrefsSystemTextSmoothing"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census74_gate/store.json",
+    "parity/qc/w0_p2_census74_gate/shared.json"
+   ],
+   "own_mutants": 10,
+   "own_killed": 10,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-0260"
+   ]
+  }
+ ]
+}

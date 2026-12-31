@@ -1,0 +1,82 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 44,
+  "original": "MkChoice(\"physics.fluid.secondary_particles\", {\"none\", \"spray\", \"foam\", \"bubbles\"}, \"none\"),",
+  "mutated": "MkChoice(\"physics.fluid.secondary_particlesx\", {\"none\", \"spray\", \"foam\", \"bubbles\"}, \"none\"),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 44,
+  "original": "MkChoice(\"physics.fluid.secondary_particles\", {\"none\", \"spray\", \"foam\", \"bubbles\"}, \"none\"),",
+  "mutated": "MkChoice(\"physics.fluid.secondary_particles\", {\"spray\", \"foam\", \"bubbles\"}, \"spray\"),",
+  "status": "killed",
+  "round": "word none removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 44,
+  "original": "MkChoice(\"physics.fluid.secondary_particles\", {\"none\", \"spray\", \"foam\", \"bubbles\"}, \"none\"),",
+  "mutated": "MkChoice(\"physics.fluid.secondary_particles\", {\"nonex\", \"spray\", \"foam\", \"bubbles\"}, \"nonex\"),",
+  "status": "killed",
+  "round": "word none renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 44,
+  "original": "MkChoice(\"physics.fluid.secondary_particles\", {\"none\", \"spray\", \"foam\", \"bubbles\"}, \"none\"),",
+  "mutated": "MkChoice(\"physics.fluid.secondary_particles\", {\"none\", \"foam\", \"bubbles\"}, \"none\"),",
+  "status": "killed",
+  "round": "word spray removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 44,
+  "original": "MkChoice(\"physics.fluid.secondary_particles\", {\"none\", \"spray\", \"foam\", \"bubbles\"}, \"none\"),",
+  "mutated": "MkChoice(\"physics.fluid.secondary_particles\", {\"none\", \"sprayx\", \"foam\", \"bubbles\"}, \"none\"),",
+  "status": "killed",
+  "round": "word spray renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 44,
+  "original": "MkChoice(\"physics.fluid.secondary_particles\", {\"none\", \"spray\", \"foam\", \"bubbles\"}, \"none\"),",
+  "mutated": "MkChoice(\"physics.fluid.secondary_particles\", {\"none\", \"spray\", \"bubbles\"}, \"none\"),",
+  "status": "killed",
+  "round": "word foam removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 44,
+  "original": "MkChoice(\"physics.fluid.secondary_particles\", {\"none\", \"spray\", \"foam\", \"bubbles\"}, \"none\"),",
+  "mutated": "MkChoice(\"physics.fluid.secondary_particles\", {\"none\", \"spray\", \"foamx\", \"bubbles\"}, \"none\"),",
+  "status": "killed",
+  "round": "word foam renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 44,
+  "original": "MkChoice(\"physics.fluid.secondary_particles\", {\"none\", \"spray\", \"foam\", \"bubbles\"}, \"none\"),",
+  "mutated": "MkChoice(\"physics.fluid.secondary_particles\", {\"none\", \"spray\", \"foam\"}, \"none\"),",
+  "status": "killed",
+  "round": "word bubbles removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 44,
+  "original": "MkChoice(\"physics.fluid.secondary_particles\", {\"none\", \"spray\", \"foam\", \"bubbles\"}, \"none\"),",
+  "mutated": "MkChoice(\"physics.fluid.secondary_particles\", {\"none\", \"spray\", \"foam\", \"bubblesx\"}, \"none\"),",
+  "status": "killed",
+  "round": "word bubbles renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 44,
+  "original": "MkChoice(\"physics.fluid.secondary_particles\", {\"none\", \"spray\", \"foam\", \"bubbles\"}, \"none\"),",
+  "mutated": "MkChoice(\"physics.fluid.secondary_particles\", {\"none\", \"spray\", \"foam\", \"bubbles\"}, \"spray\"),",
+  "status": "killed",
+  "round": "default changed"
+ }
+]

@@ -1,0 +1,66 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 41,
+  "original": "MkReal(\"physics.fluid.diffusion\", 1, 0, 100, true),",
+  "mutated": "MkReal(\"physics.fluid.diffusionx\", 1, 0, 100, true),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 41,
+  "original": "MkReal(\"physics.fluid.diffusion\", 1, 0, 100, true),",
+  "mutated": "MkReal(\"physics.fluid.diffusion\", 1.5, 0, 100, true),",
+  "status": "killed",
+  "round": "default raised"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 41,
+  "original": "MkReal(\"physics.fluid.diffusion\", 1, 0, 100, true),",
+  "mutated": "MkReal(\"physics.fluid.diffusion\", 0.5, 0, 100, true),",
+  "status": "killed",
+  "round": "default lowered"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 41,
+  "original": "MkReal(\"physics.fluid.diffusion\", 1, 0, 100, true),",
+  "mutated": "MkReal(\"physics.fluid.diffusion\", 1, 0.5, 100, true),",
+  "status": "killed",
+  "round": "lower bound raised"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 41,
+  "original": "MkReal(\"physics.fluid.diffusion\", 1, 0, 100, true),",
+  "mutated": "MkReal(\"physics.fluid.diffusion\", 1, -0.5, 100, true),",
+  "status": "killed",
+  "round": "lower bound lowered"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 41,
+  "original": "MkReal(\"physics.fluid.diffusion\", 1, 0, 100, true),",
+  "mutated": "MkReal(\"physics.fluid.diffusion\", 1, 0, 100.5, true),",
+  "status": "killed",
+  "round": "upper bound raised"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 41,
+  "original": "MkReal(\"physics.fluid.diffusion\", 1, 0, 100, true),",
+  "mutated": "MkReal(\"physics.fluid.diffusion\", 1, 0, 99.5, true),",
+  "status": "killed",
+  "round": "upper bound lowered"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 41,
+  "original": "MkReal(\"physics.fluid.diffusion\", 1, 0, 100, true),",
+  "mutated": "MkReal(\"physics.fluid.diffusion\", 1, 0, 100, false),",
+  "status": "killed",
+  "round": "lower bound exclusion flipped"
+ }
+]

@@ -1,0 +1,114 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 66,
+  "original": "MkChoice(\"prefs.system.audio_sample_format\", {\"u8\", \"s16\", \"s24\", \"s32\", \"float32\", \"float64\"}, \"s16\"),",
+  "mutated": "MkChoice(\"prefs.system.audio_sample_formatx\", {\"u8\", \"s16\", \"s24\", \"s32\", \"float32\", \"float64\"}, \"s16\"),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 66,
+  "original": "MkChoice(\"prefs.system.audio_sample_format\", {\"u8\", \"s16\", \"s24\", \"s32\", \"float32\", \"float64\"}, \"s16\"),",
+  "mutated": "MkChoice(\"prefs.system.audio_sample_format\", {\"s16\", \"s24\", \"s32\", \"float32\", \"float64\"}, \"s16\"),",
+  "status": "killed",
+  "round": "word u8 removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 66,
+  "original": "MkChoice(\"prefs.system.audio_sample_format\", {\"u8\", \"s16\", \"s24\", \"s32\", \"float32\", \"float64\"}, \"s16\"),",
+  "mutated": "MkChoice(\"prefs.system.audio_sample_format\", {\"u8x\", \"s16\", \"s24\", \"s32\", \"float32\", \"float64\"}, \"s16\"),",
+  "status": "killed",
+  "round": "word u8 renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 66,
+  "original": "MkChoice(\"prefs.system.audio_sample_format\", {\"u8\", \"s16\", \"s24\", \"s32\", \"float32\", \"float64\"}, \"s16\"),",
+  "mutated": "MkChoice(\"prefs.system.audio_sample_format\", {\"u8\", \"s24\", \"s32\", \"float32\", \"float64\"}, \"u8\"),",
+  "status": "killed",
+  "round": "word s16 removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 66,
+  "original": "MkChoice(\"prefs.system.audio_sample_format\", {\"u8\", \"s16\", \"s24\", \"s32\", \"float32\", \"float64\"}, \"s16\"),",
+  "mutated": "MkChoice(\"prefs.system.audio_sample_format\", {\"u8\", \"s16x\", \"s24\", \"s32\", \"float32\", \"float64\"}, \"s16x\"),",
+  "status": "killed",
+  "round": "word s16 renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 66,
+  "original": "MkChoice(\"prefs.system.audio_sample_format\", {\"u8\", \"s16\", \"s24\", \"s32\", \"float32\", \"float64\"}, \"s16\"),",
+  "mutated": "MkChoice(\"prefs.system.audio_sample_format\", {\"u8\", \"s16\", \"s32\", \"float32\", \"float64\"}, \"s16\"),",
+  "status": "killed",
+  "round": "word s24 removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 66,
+  "original": "MkChoice(\"prefs.system.audio_sample_format\", {\"u8\", \"s16\", \"s24\", \"s32\", \"float32\", \"float64\"}, \"s16\"),",
+  "mutated": "MkChoice(\"prefs.system.audio_sample_format\", {\"u8\", \"s16\", \"s24x\", \"s32\", \"float32\", \"float64\"}, \"s16\"),",
+  "status": "killed",
+  "round": "word s24 renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 66,
+  "original": "MkChoice(\"prefs.system.audio_sample_format\", {\"u8\", \"s16\", \"s24\", \"s32\", \"float32\", \"float64\"}, \"s16\"),",
+  "mutated": "MkChoice(\"prefs.system.audio_sample_format\", {\"u8\", \"s16\", \"s24\", \"float32\", \"float64\"}, \"s16\"),",
+  "status": "killed",
+  "round": "word s32 removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 66,
+  "original": "MkChoice(\"prefs.system.audio_sample_format\", {\"u8\", \"s16\", \"s24\", \"s32\", \"float32\", \"float64\"}, \"s16\"),",
+  "mutated": "MkChoice(\"prefs.system.audio_sample_format\", {\"u8\", \"s16\", \"s24\", \"s32x\", \"float32\", \"float64\"}, \"s16\"),",
+  "status": "killed",
+  "round": "word s32 renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 66,
+  "original": "MkChoice(\"prefs.system.audio_sample_format\", {\"u8\", \"s16\", \"s24\", \"s32\", \"float32\", \"float64\"}, \"s16\"),",
+  "mutated": "MkChoice(\"prefs.system.audio_sample_format\", {\"u8\", \"s16\", \"s24\", \"s32\", \"float64\"}, \"s16\"),",
+  "status": "killed",
+  "round": "word float32 removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 66,
+  "original": "MkChoice(\"prefs.system.audio_sample_format\", {\"u8\", \"s16\", \"s24\", \"s32\", \"float32\", \"float64\"}, \"s16\"),",
+  "mutated": "MkChoice(\"prefs.system.audio_sample_format\", {\"u8\", \"s16\", \"s24\", \"s32\", \"float32x\", \"float64\"}, \"s16\"),",
+  "status": "killed",
+  "round": "word float32 renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 66,
+  "original": "MkChoice(\"prefs.system.audio_sample_format\", {\"u8\", \"s16\", \"s24\", \"s32\", \"float32\", \"float64\"}, \"s16\"),",
+  "mutated": "MkChoice(\"prefs.system.audio_sample_format\", {\"u8\", \"s16\", \"s24\", \"s32\", \"float32\"}, \"s16\"),",
+  "status": "killed",
+  "round": "word float64 removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 66,
+  "original": "MkChoice(\"prefs.system.audio_sample_format\", {\"u8\", \"s16\", \"s24\", \"s32\", \"float32\", \"float64\"}, \"s16\"),",
+  "mutated": "MkChoice(\"prefs.system.audio_sample_format\", {\"u8\", \"s16\", \"s24\", \"s32\", \"float32\", \"float64x\"}, \"s16\"),",
+  "status": "killed",
+  "round": "word float64 renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 66,
+  "original": "MkChoice(\"prefs.system.audio_sample_format\", {\"u8\", \"s16\", \"s24\", \"s32\", \"float32\", \"float64\"}, \"s16\"),",
+  "mutated": "MkChoice(\"prefs.system.audio_sample_format\", {\"u8\", \"s16\", \"s24\", \"s32\", \"float32\", \"float64\"}, \"u8\"),",
+  "status": "killed",
+  "round": "default changed"
+ }
+]

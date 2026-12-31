@@ -1,0 +1,18 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 60,
+  "original": "MkSwitch(\"physics.particles.hair_dynamics\", false),",
+  "mutated": "MkSwitch(\"physics.particles.hair_dynamicsx\", false),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 60,
+  "original": "MkSwitch(\"physics.particles.hair_dynamics\", false),",
+  "mutated": "MkSwitch(\"physics.particles.hair_dynamics\", true),",
+  "status": "killed",
+  "round": "default flipped"
+ }
+]

@@ -1,0 +1,58 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 54,
+  "original": "MkWhole(\"physics.particles.count\", 1000, 1, 10000000),",
+  "mutated": "MkWhole(\"physics.particles.countx\", 1000, 1, 10000000),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 54,
+  "original": "MkWhole(\"physics.particles.count\", 1000, 1, 10000000),",
+  "mutated": "MkWhole(\"physics.particles.count\", 1001, 1, 10000000),",
+  "status": "killed",
+  "round": "default raised"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 54,
+  "original": "MkWhole(\"physics.particles.count\", 1000, 1, 10000000),",
+  "mutated": "MkWhole(\"physics.particles.count\", 999, 1, 10000000),",
+  "status": "killed",
+  "round": "default lowered"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 54,
+  "original": "MkWhole(\"physics.particles.count\", 1000, 1, 10000000),",
+  "mutated": "MkWhole(\"physics.particles.count\", 1000, 2, 10000000),",
+  "status": "killed",
+  "round": "lower bound raised"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 54,
+  "original": "MkWhole(\"physics.particles.count\", 1000, 1, 10000000),",
+  "mutated": "MkWhole(\"physics.particles.count\", 1000, 0, 10000000),",
+  "status": "killed",
+  "round": "lower bound lowered"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 54,
+  "original": "MkWhole(\"physics.particles.count\", 1000, 1, 10000000),",
+  "mutated": "MkWhole(\"physics.particles.count\", 1000, 1, 10000001),",
+  "status": "killed",
+  "round": "upper bound raised"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 54,
+  "original": "MkWhole(\"physics.particles.count\", 1000, 1, 10000000),",
+  "mutated": "MkWhole(\"physics.particles.count\", 1000, 1, 9999999),",
+  "status": "killed",
+  "round": "upper bound lowered"
+ }
+]

@@ -1,0 +1,82 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 68,
+  "original": "MkChoice(\"prefs.system.text_smoothing\", {\"none\", \"slight\", \"full\", \"auto\"}, \"slight\"),",
+  "mutated": "MkChoice(\"prefs.system.text_smoothingx\", {\"none\", \"slight\", \"full\", \"auto\"}, \"slight\"),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 68,
+  "original": "MkChoice(\"prefs.system.text_smoothing\", {\"none\", \"slight\", \"full\", \"auto\"}, \"slight\"),",
+  "mutated": "MkChoice(\"prefs.system.text_smoothing\", {\"slight\", \"full\", \"auto\"}, \"slight\"),",
+  "status": "killed",
+  "round": "word none removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 68,
+  "original": "MkChoice(\"prefs.system.text_smoothing\", {\"none\", \"slight\", \"full\", \"auto\"}, \"slight\"),",
+  "mutated": "MkChoice(\"prefs.system.text_smoothing\", {\"nonex\", \"slight\", \"full\", \"auto\"}, \"slight\"),",
+  "status": "killed",
+  "round": "word none renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 68,
+  "original": "MkChoice(\"prefs.system.text_smoothing\", {\"none\", \"slight\", \"full\", \"auto\"}, \"slight\"),",
+  "mutated": "MkChoice(\"prefs.system.text_smoothing\", {\"none\", \"full\", \"auto\"}, \"none\"),",
+  "status": "killed",
+  "round": "word slight removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 68,
+  "original": "MkChoice(\"prefs.system.text_smoothing\", {\"none\", \"slight\", \"full\", \"auto\"}, \"slight\"),",
+  "mutated": "MkChoice(\"prefs.system.text_smoothing\", {\"none\", \"slightx\", \"full\", \"auto\"}, \"slightx\"),",
+  "status": "killed",
+  "round": "word slight renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 68,
+  "original": "MkChoice(\"prefs.system.text_smoothing\", {\"none\", \"slight\", \"full\", \"auto\"}, \"slight\"),",
+  "mutated": "MkChoice(\"prefs.system.text_smoothing\", {\"none\", \"slight\", \"auto\"}, \"slight\"),",
+  "status": "killed",
+  "round": "word full removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 68,
+  "original": "MkChoice(\"prefs.system.text_smoothing\", {\"none\", \"slight\", \"full\", \"auto\"}, \"slight\"),",
+  "mutated": "MkChoice(\"prefs.system.text_smoothing\", {\"none\", \"slight\", \"fullx\", \"auto\"}, \"slight\"),",
+  "status": "killed",
+  "round": "word full renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 68,
+  "original": "MkChoice(\"prefs.system.text_smoothing\", {\"none\", \"slight\", \"full\", \"auto\"}, \"slight\"),",
+  "mutated": "MkChoice(\"prefs.system.text_smoothing\", {\"none\", \"slight\", \"full\"}, \"slight\"),",
+  "status": "killed",
+  "round": "word auto removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 68,
+  "original": "MkChoice(\"prefs.system.text_smoothing\", {\"none\", \"slight\", \"full\", \"auto\"}, \"slight\"),",
+  "mutated": "MkChoice(\"prefs.system.text_smoothing\", {\"none\", \"slight\", \"full\", \"autox\"}, \"slight\"),",
+  "status": "killed",
+  "round": "word auto renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 68,
+  "original": "MkChoice(\"prefs.system.text_smoothing\", {\"none\", \"slight\", \"full\", \"auto\"}, \"slight\"),",
+  "mutated": "MkChoice(\"prefs.system.text_smoothing\", {\"none\", \"slight\", \"full\", \"auto\"}, \"none\"),",
+  "status": "killed",
+  "round": "default changed"
+ }
+]

@@ -1,0 +1,66 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 37,
+  "original": "MkChoice(\"physics.fluid.flow_role\", {\"inflow\", \"outflow\", \"geometry\"}, \"inflow\"),",
+  "mutated": "MkChoice(\"physics.fluid.flow_rolex\", {\"inflow\", \"outflow\", \"geometry\"}, \"inflow\"),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 37,
+  "original": "MkChoice(\"physics.fluid.flow_role\", {\"inflow\", \"outflow\", \"geometry\"}, \"inflow\"),",
+  "mutated": "MkChoice(\"physics.fluid.flow_role\", {\"outflow\", \"geometry\"}, \"outflow\"),",
+  "status": "killed",
+  "round": "word inflow removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 37,
+  "original": "MkChoice(\"physics.fluid.flow_role\", {\"inflow\", \"outflow\", \"geometry\"}, \"inflow\"),",
+  "mutated": "MkChoice(\"physics.fluid.flow_role\", {\"inflowx\", \"outflow\", \"geometry\"}, \"inflowx\"),",
+  "status": "killed",
+  "round": "word inflow renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 37,
+  "original": "MkChoice(\"physics.fluid.flow_role\", {\"inflow\", \"outflow\", \"geometry\"}, \"inflow\"),",
+  "mutated": "MkChoice(\"physics.fluid.flow_role\", {\"inflow\", \"geometry\"}, \"inflow\"),",
+  "status": "killed",
+  "round": "word outflow removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 37,
+  "original": "MkChoice(\"physics.fluid.flow_role\", {\"inflow\", \"outflow\", \"geometry\"}, \"inflow\"),",
+  "mutated": "MkChoice(\"physics.fluid.flow_role\", {\"inflow\", \"outflowx\", \"geometry\"}, \"inflow\"),",
+  "status": "killed",
+  "round": "word outflow renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 37,
+  "original": "MkChoice(\"physics.fluid.flow_role\", {\"inflow\", \"outflow\", \"geometry\"}, \"inflow\"),",
+  "mutated": "MkChoice(\"physics.fluid.flow_role\", {\"inflow\", \"outflow\"}, \"inflow\"),",
+  "status": "killed",
+  "round": "word geometry removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 37,
+  "original": "MkChoice(\"physics.fluid.flow_role\", {\"inflow\", \"outflow\", \"geometry\"}, \"inflow\"),",
+  "mutated": "MkChoice(\"physics.fluid.flow_role\", {\"inflow\", \"outflow\", \"geometryx\"}, \"inflow\"),",
+  "status": "killed",
+  "round": "word geometry renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 37,
+  "original": "MkChoice(\"physics.fluid.flow_role\", {\"inflow\", \"outflow\", \"geometry\"}, \"inflow\"),",
+  "mutated": "MkChoice(\"physics.fluid.flow_role\", {\"inflow\", \"outflow\", \"geometry\"}, \"outflow\"),",
+  "status": "killed",
+  "round": "default changed"
+ }
+]

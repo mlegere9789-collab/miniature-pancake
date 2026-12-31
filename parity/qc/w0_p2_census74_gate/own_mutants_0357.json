@@ -1,0 +1,82 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 52,
+  "original": "MkChoice(\"physics.paint.effect\", {\"none\", \"spread\", \"drip\", \"shrink\"}, \"none\"),",
+  "mutated": "MkChoice(\"physics.paint.effectx\", {\"none\", \"spread\", \"drip\", \"shrink\"}, \"none\"),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 52,
+  "original": "MkChoice(\"physics.paint.effect\", {\"none\", \"spread\", \"drip\", \"shrink\"}, \"none\"),",
+  "mutated": "MkChoice(\"physics.paint.effect\", {\"spread\", \"drip\", \"shrink\"}, \"spread\"),",
+  "status": "killed",
+  "round": "word none removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 52,
+  "original": "MkChoice(\"physics.paint.effect\", {\"none\", \"spread\", \"drip\", \"shrink\"}, \"none\"),",
+  "mutated": "MkChoice(\"physics.paint.effect\", {\"nonex\", \"spread\", \"drip\", \"shrink\"}, \"nonex\"),",
+  "status": "killed",
+  "round": "word none renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 52,
+  "original": "MkChoice(\"physics.paint.effect\", {\"none\", \"spread\", \"drip\", \"shrink\"}, \"none\"),",
+  "mutated": "MkChoice(\"physics.paint.effect\", {\"none\", \"drip\", \"shrink\"}, \"none\"),",
+  "status": "killed",
+  "round": "word spread removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 52,
+  "original": "MkChoice(\"physics.paint.effect\", {\"none\", \"spread\", \"drip\", \"shrink\"}, \"none\"),",
+  "mutated": "MkChoice(\"physics.paint.effect\", {\"none\", \"spreadx\", \"drip\", \"shrink\"}, \"none\"),",
+  "status": "killed",
+  "round": "word spread renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 52,
+  "original": "MkChoice(\"physics.paint.effect\", {\"none\", \"spread\", \"drip\", \"shrink\"}, \"none\"),",
+  "mutated": "MkChoice(\"physics.paint.effect\", {\"none\", \"spread\", \"shrink\"}, \"none\"),",
+  "status": "killed",
+  "round": "word drip removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 52,
+  "original": "MkChoice(\"physics.paint.effect\", {\"none\", \"spread\", \"drip\", \"shrink\"}, \"none\"),",
+  "mutated": "MkChoice(\"physics.paint.effect\", {\"none\", \"spread\", \"dripx\", \"shrink\"}, \"none\"),",
+  "status": "killed",
+  "round": "word drip renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 52,
+  "original": "MkChoice(\"physics.paint.effect\", {\"none\", \"spread\", \"drip\", \"shrink\"}, \"none\"),",
+  "mutated": "MkChoice(\"physics.paint.effect\", {\"none\", \"spread\", \"drip\"}, \"none\"),",
+  "status": "killed",
+  "round": "word shrink removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 52,
+  "original": "MkChoice(\"physics.paint.effect\", {\"none\", \"spread\", \"drip\", \"shrink\"}, \"none\"),",
+  "mutated": "MkChoice(\"physics.paint.effect\", {\"none\", \"spread\", \"drip\", \"shrinkx\"}, \"none\"),",
+  "status": "killed",
+  "round": "word shrink renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 52,
+  "original": "MkChoice(\"physics.paint.effect\", {\"none\", \"spread\", \"drip\", \"shrink\"}, \"none\"),",
+  "mutated": "MkChoice(\"physics.paint.effect\", {\"none\", \"spread\", \"drip\", \"shrink\"}, \"spread\"),",
+  "status": "killed",
+  "round": "default changed"
+ }
+]

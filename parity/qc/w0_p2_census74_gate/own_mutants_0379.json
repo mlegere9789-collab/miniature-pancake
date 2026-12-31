@@ -1,0 +1,42 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 63,
+  "original": "MkText(\"physics.particles.texture_slot\", \"\", 64, true),",
+  "mutated": "MkText(\"physics.particles.texture_slotx\", \"\", 64, true),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 63,
+  "original": "MkText(\"physics.particles.texture_slot\", \"\", 64, true),",
+  "mutated": "MkText(\"physics.particles.texture_slot\", \"x\", 64, true),",
+  "status": "killed",
+  "round": "default changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 63,
+  "original": "MkText(\"physics.particles.texture_slot\", \"\", 64, true),",
+  "mutated": "MkText(\"physics.particles.texture_slot\", \"\", 65, true),",
+  "status": "killed",
+  "round": "limit raised"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 63,
+  "original": "MkText(\"physics.particles.texture_slot\", \"\", 64, true),",
+  "mutated": "MkText(\"physics.particles.texture_slot\", \"\", 63, true),",
+  "status": "killed",
+  "round": "limit lowered"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 63,
+  "original": "MkText(\"physics.particles.texture_slot\", \"\", 64, true),",
+  "mutated": "MkText(\"physics.particles.texture_slot\", \"\", 64, false),",
+  "status": "killed",
+  "round": "empty flipped"
+ }
+]

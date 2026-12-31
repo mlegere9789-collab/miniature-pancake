@@ -1,0 +1,50 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 39,
+  "original": "MkChoice(\"physics.fluid.domain_type\", {\"gas\", \"liquid\"}, \"gas\"),",
+  "mutated": "MkChoice(\"physics.fluid.domain_typex\", {\"gas\", \"liquid\"}, \"gas\"),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 39,
+  "original": "MkChoice(\"physics.fluid.domain_type\", {\"gas\", \"liquid\"}, \"gas\"),",
+  "mutated": "MkChoice(\"physics.fluid.domain_type\", {\"liquid\"}, \"liquid\"),",
+  "status": "killed",
+  "round": "word gas removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 39,
+  "original": "MkChoice(\"physics.fluid.domain_type\", {\"gas\", \"liquid\"}, \"gas\"),",
+  "mutated": "MkChoice(\"physics.fluid.domain_type\", {\"gasx\", \"liquid\"}, \"gasx\"),",
+  "status": "killed",
+  "round": "word gas renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 39,
+  "original": "MkChoice(\"physics.fluid.domain_type\", {\"gas\", \"liquid\"}, \"gas\"),",
+  "mutated": "MkChoice(\"physics.fluid.domain_type\", {\"gas\"}, \"gas\"),",
+  "status": "killed",
+  "round": "word liquid removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 39,
+  "original": "MkChoice(\"physics.fluid.domain_type\", {\"gas\", \"liquid\"}, \"gas\"),",
+  "mutated": "MkChoice(\"physics.fluid.domain_type\", {\"gas\", \"liquidx\"}, \"gas\"),",
+  "status": "killed",
+  "round": "word liquid renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 39,
+  "original": "MkChoice(\"physics.fluid.domain_type\", {\"gas\", \"liquid\"}, \"gas\"),",
+  "mutated": "MkChoice(\"physics.fluid.domain_type\", {\"gas\", \"liquid\"}, \"liquid\"),",
+  "status": "killed",
+  "round": "default changed"
+ }
+]

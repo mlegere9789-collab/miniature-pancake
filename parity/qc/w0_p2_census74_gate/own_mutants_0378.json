@@ -1,0 +1,42 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 61,
+  "original": "MkText(\"physics.particles.density_group\", \"Density\", 64, false),",
+  "mutated": "MkText(\"physics.particles.density_groupx\", \"Density\", 64, false),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 61,
+  "original": "MkText(\"physics.particles.density_group\", \"Density\", 64, false),",
+  "mutated": "MkText(\"physics.particles.density_group\", \"Densityx\", 64, false),",
+  "status": "killed",
+  "round": "default changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 61,
+  "original": "MkText(\"physics.particles.density_group\", \"Density\", 64, false),",
+  "mutated": "MkText(\"physics.particles.density_group\", \"Density\", 65, false),",
+  "status": "killed",
+  "round": "limit raised"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 61,
+  "original": "MkText(\"physics.particles.density_group\", \"Density\", 64, false),",
+  "mutated": "MkText(\"physics.particles.density_group\", \"Density\", 63, false),",
+  "status": "killed",
+  "round": "limit lowered"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 61,
+  "original": "MkText(\"physics.particles.density_group\", \"Density\", 64, false),",
+  "mutated": "MkText(\"physics.particles.density_group\", \"Density\", 64, true),",
+  "status": "killed",
+  "round": "empty flipped"
+ }
+]

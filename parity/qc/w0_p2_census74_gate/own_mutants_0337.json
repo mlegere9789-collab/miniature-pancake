@@ -1,0 +1,50 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 46,
+  "original": "MkChoice(\"physics.rigid_body.type\", {\"active\", \"passive\"}, \"active\"),",
+  "mutated": "MkChoice(\"physics.rigid_body.typex\", {\"active\", \"passive\"}, \"active\"),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 46,
+  "original": "MkChoice(\"physics.rigid_body.type\", {\"active\", \"passive\"}, \"active\"),",
+  "mutated": "MkChoice(\"physics.rigid_body.type\", {\"passive\"}, \"passive\"),",
+  "status": "killed",
+  "round": "word active removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 46,
+  "original": "MkChoice(\"physics.rigid_body.type\", {\"active\", \"passive\"}, \"active\"),",
+  "mutated": "MkChoice(\"physics.rigid_body.type\", {\"activex\", \"passive\"}, \"activex\"),",
+  "status": "killed",
+  "round": "word active renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 46,
+  "original": "MkChoice(\"physics.rigid_body.type\", {\"active\", \"passive\"}, \"active\"),",
+  "mutated": "MkChoice(\"physics.rigid_body.type\", {\"active\"}, \"active\"),",
+  "status": "killed",
+  "round": "word passive removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 46,
+  "original": "MkChoice(\"physics.rigid_body.type\", {\"active\", \"passive\"}, \"active\"),",
+  "mutated": "MkChoice(\"physics.rigid_body.type\", {\"active\", \"passivex\"}, \"active\"),",
+  "status": "killed",
+  "round": "word passive renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 46,
+  "original": "MkChoice(\"physics.rigid_body.type\", {\"active\", \"passive\"}, \"active\"),",
+  "mutated": "MkChoice(\"physics.rigid_body.type\", {\"active\", \"passive\"}, \"passive\"),",
+  "status": "killed",
+  "round": "default changed"
+ }
+]

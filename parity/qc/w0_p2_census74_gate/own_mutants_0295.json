@@ -1,0 +1,66 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 31,
+  "original": "MkReal(\"physics.force_field.strength\", 1, -1000000, 1000000, false),",
+  "mutated": "MkReal(\"physics.force_field.strengthx\", 1, -1000000, 1000000, false),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 31,
+  "original": "MkReal(\"physics.force_field.strength\", 1, -1000000, 1000000, false),",
+  "mutated": "MkReal(\"physics.force_field.strength\", 1.5, -1000000, 1000000, false),",
+  "status": "killed",
+  "round": "default raised"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 31,
+  "original": "MkReal(\"physics.force_field.strength\", 1, -1000000, 1000000, false),",
+  "mutated": "MkReal(\"physics.force_field.strength\", 0.5, -1000000, 1000000, false),",
+  "status": "killed",
+  "round": "default lowered"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 31,
+  "original": "MkReal(\"physics.force_field.strength\", 1, -1000000, 1000000, false),",
+  "mutated": "MkReal(\"physics.force_field.strength\", 1, -999999.5, 1000000, false),",
+  "status": "killed",
+  "round": "lower bound raised"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 31,
+  "original": "MkReal(\"physics.force_field.strength\", 1, -1000000, 1000000, false),",
+  "mutated": "MkReal(\"physics.force_field.strength\", 1, -1000000.5, 1000000, false),",
+  "status": "killed",
+  "round": "lower bound lowered"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 31,
+  "original": "MkReal(\"physics.force_field.strength\", 1, -1000000, 1000000, false),",
+  "mutated": "MkReal(\"physics.force_field.strength\", 1, -1000000, 1000000.5, false),",
+  "status": "killed",
+  "round": "upper bound raised"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 31,
+  "original": "MkReal(\"physics.force_field.strength\", 1, -1000000, 1000000, false),",
+  "mutated": "MkReal(\"physics.force_field.strength\", 1, -1000000, 999999.5, false),",
+  "status": "killed",
+  "round": "upper bound lowered"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 31,
+  "original": "MkReal(\"physics.force_field.strength\", 1, -1000000, 1000000, false),",
+  "mutated": "MkReal(\"physics.force_field.strength\", 1, -1000000, 1000000, true),",
+  "status": "killed",
+  "round": "lower bound exclusion flipped"
+ }
+]

@@ -1,0 +1,18 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 40,
+  "original": "MkSwitch(\"physics.fluid.adaptive_domain\", false),",
+  "mutated": "MkSwitch(\"physics.fluid.adaptive_domainx\", false),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 40,
+  "original": "MkSwitch(\"physics.fluid.adaptive_domain\", false),",
+  "mutated": "MkSwitch(\"physics.fluid.adaptive_domain\", true),",
+  "status": "killed",
+  "round": "default flipped"
+ }
+]

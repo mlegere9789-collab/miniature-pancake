@@ -1,0 +1,130 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 65,
+  "original": "MkChoice(\"prefs.system.audio_backend\", {\"none\", \"sdl\", \"openal\", \"jack\", \"pulse\", \"wasapi\", \"coreaudio\"}, \"none\"),",
+  "mutated": "MkChoice(\"prefs.system.audio_backendx\", {\"none\", \"sdl\", \"openal\", \"jack\", \"pulse\", \"wasapi\", \"coreaudio\"}, \"none\"),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 65,
+  "original": "MkChoice(\"prefs.system.audio_backend\", {\"none\", \"sdl\", \"openal\", \"jack\", \"pulse\", \"wasapi\", \"coreaudio\"}, \"none\"),",
+  "mutated": "MkChoice(\"prefs.system.audio_backend\", {\"sdl\", \"openal\", \"jack\", \"pulse\", \"wasapi\", \"coreaudio\"}, \"sdl\"),",
+  "status": "killed",
+  "round": "word none removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 65,
+  "original": "MkChoice(\"prefs.system.audio_backend\", {\"none\", \"sdl\", \"openal\", \"jack\", \"pulse\", \"wasapi\", \"coreaudio\"}, \"none\"),",
+  "mutated": "MkChoice(\"prefs.system.audio_backend\", {\"nonex\", \"sdl\", \"openal\", \"jack\", \"pulse\", \"wasapi\", \"coreaudio\"}, \"nonex\"),",
+  "status": "killed",
+  "round": "word none renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 65,
+  "original": "MkChoice(\"prefs.system.audio_backend\", {\"none\", \"sdl\", \"openal\", \"jack\", \"pulse\", \"wasapi\", \"coreaudio\"}, \"none\"),",
+  "mutated": "MkChoice(\"prefs.system.audio_backend\", {\"none\", \"openal\", \"jack\", \"pulse\", \"wasapi\", \"coreaudio\"}, \"none\"),",
+  "status": "killed",
+  "round": "word sdl removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 65,
+  "original": "MkChoice(\"prefs.system.audio_backend\", {\"none\", \"sdl\", \"openal\", \"jack\", \"pulse\", \"wasapi\", \"coreaudio\"}, \"none\"),",
+  "mutated": "MkChoice(\"prefs.system.audio_backend\", {\"none\", \"sdlx\", \"openal\", \"jack\", \"pulse\", \"wasapi\", \"coreaudio\"}, \"none\"),",
+  "status": "killed",
+  "round": "word sdl renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 65,
+  "original": "MkChoice(\"prefs.system.audio_backend\", {\"none\", \"sdl\", \"openal\", \"jack\", \"pulse\", \"wasapi\", \"coreaudio\"}, \"none\"),",
+  "mutated": "MkChoice(\"prefs.system.audio_backend\", {\"none\", \"sdl\", \"jack\", \"pulse\", \"wasapi\", \"coreaudio\"}, \"none\"),",
+  "status": "killed",
+  "round": "word openal removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 65,
+  "original": "MkChoice(\"prefs.system.audio_backend\", {\"none\", \"sdl\", \"openal\", \"jack\", \"pulse\", \"wasapi\", \"coreaudio\"}, \"none\"),",
+  "mutated": "MkChoice(\"prefs.system.audio_backend\", {\"none\", \"sdl\", \"openalx\", \"jack\", \"pulse\", \"wasapi\", \"coreaudio\"}, \"none\"),",
+  "status": "killed",
+  "round": "word openal renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 65,
+  "original": "MkChoice(\"prefs.system.audio_backend\", {\"none\", \"sdl\", \"openal\", \"jack\", \"pulse\", \"wasapi\", \"coreaudio\"}, \"none\"),",
+  "mutated": "MkChoice(\"prefs.system.audio_backend\", {\"none\", \"sdl\", \"openal\", \"pulse\", \"wasapi\", \"coreaudio\"}, \"none\"),",
+  "status": "killed",
+  "round": "word jack removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 65,
+  "original": "MkChoice(\"prefs.system.audio_backend\", {\"none\", \"sdl\", \"openal\", \"jack\", \"pulse\", \"wasapi\", \"coreaudio\"}, \"none\"),",
+  "mutated": "MkChoice(\"prefs.system.audio_backend\", {\"none\", \"sdl\", \"openal\", \"jackx\", \"pulse\", \"wasapi\", \"coreaudio\"}, \"none\"),",
+  "status": "killed",
+  "round": "word jack renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 65,
+  "original": "MkChoice(\"prefs.system.audio_backend\", {\"none\", \"sdl\", \"openal\", \"jack\", \"pulse\", \"wasapi\", \"coreaudio\"}, \"none\"),",
+  "mutated": "MkChoice(\"prefs.system.audio_backend\", {\"none\", \"sdl\", \"openal\", \"jack\", \"wasapi\", \"coreaudio\"}, \"none\"),",
+  "status": "killed",
+  "round": "word pulse removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 65,
+  "original": "MkChoice(\"prefs.system.audio_backend\", {\"none\", \"sdl\", \"openal\", \"jack\", \"pulse\", \"wasapi\", \"coreaudio\"}, \"none\"),",
+  "mutated": "MkChoice(\"prefs.system.audio_backend\", {\"none\", \"sdl\", \"openal\", \"jack\", \"pulsex\", \"wasapi\", \"coreaudio\"}, \"none\"),",
+  "status": "killed",
+  "round": "word pulse renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 65,
+  "original": "MkChoice(\"prefs.system.audio_backend\", {\"none\", \"sdl\", \"openal\", \"jack\", \"pulse\", \"wasapi\", \"coreaudio\"}, \"none\"),",
+  "mutated": "MkChoice(\"prefs.system.audio_backend\", {\"none\", \"sdl\", \"openal\", \"jack\", \"pulse\", \"coreaudio\"}, \"none\"),",
+  "status": "killed",
+  "round": "word wasapi removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 65,
+  "original": "MkChoice(\"prefs.system.audio_backend\", {\"none\", \"sdl\", \"openal\", \"jack\", \"pulse\", \"wasapi\", \"coreaudio\"}, \"none\"),",
+  "mutated": "MkChoice(\"prefs.system.audio_backend\", {\"none\", \"sdl\", \"openal\", \"jack\", \"pulse\", \"wasapix\", \"coreaudio\"}, \"none\"),",
+  "status": "killed",
+  "round": "word wasapi renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 65,
+  "original": "MkChoice(\"prefs.system.audio_backend\", {\"none\", \"sdl\", \"openal\", \"jack\", \"pulse\", \"wasapi\", \"coreaudio\"}, \"none\"),",
+  "mutated": "MkChoice(\"prefs.system.audio_backend\", {\"none\", \"sdl\", \"openal\", \"jack\", \"pulse\", \"wasapi\"}, \"none\"),",
+  "status": "killed",
+  "round": "word coreaudio removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 65,
+  "original": "MkChoice(\"prefs.system.audio_backend\", {\"none\", \"sdl\", \"openal\", \"jack\", \"pulse\", \"wasapi\", \"coreaudio\"}, \"none\"),",
+  "mutated": "MkChoice(\"prefs.system.audio_backend\", {\"none\", \"sdl\", \"openal\", \"jack\", \"pulse\", \"wasapi\", \"coreaudiox\"}, \"none\"),",
+  "status": "killed",
+  "round": "word coreaudio renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 65,
+  "original": "MkChoice(\"prefs.system.audio_backend\", {\"none\", \"sdl\", \"openal\", \"jack\", \"pulse\", \"wasapi\", \"coreaudio\"}, \"none\"),",
+  "mutated": "MkChoice(\"prefs.system.audio_backend\", {\"none\", \"sdl\", \"openal\", \"jack\", \"pulse\", \"wasapi\", \"coreaudio\"}, \"sdl\"),",
+  "status": "killed",
+  "round": "default changed"
+ }
+]

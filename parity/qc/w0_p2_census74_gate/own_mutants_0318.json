@@ -1,0 +1,18 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 36,
+  "original": "MkSwitch(\"physics.soft_body.self_collision\", false),",
+  "mutated": "MkSwitch(\"physics.soft_body.self_collisionx\", false),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 36,
+  "original": "MkSwitch(\"physics.soft_body.self_collision\", false),",
+  "mutated": "MkSwitch(\"physics.soft_body.self_collision\", true),",
+  "status": "killed",
+  "round": "default flipped"
+ }
+]

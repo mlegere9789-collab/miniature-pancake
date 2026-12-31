@@ -1,0 +1,146 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 62,
+  "original": "MkChoice(\"physics.boids.rule\", {\"goal\", \"avoid\", \"avoid_collision\", \"separate\", \"flock\", \"follow_leader\", \"average_speed\", \"fight\"}, \"separate\"),",
+  "mutated": "MkChoice(\"physics.boids.rulex\", {\"goal\", \"avoid\", \"avoid_collision\", \"separate\", \"flock\", \"follow_leader\", \"average_speed\", \"fight\"}, \"separate\"),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 62,
+  "original": "MkChoice(\"physics.boids.rule\", {\"goal\", \"avoid\", \"avoid_collision\", \"separate\", \"flock\", \"follow_leader\", \"average_speed\", \"fight\"}, \"separate\"),",
+  "mutated": "MkChoice(\"physics.boids.rule\", {\"avoid\", \"avoid_collision\", \"separate\", \"flock\", \"follow_leader\", \"average_speed\", \"fight\"}, \"separate\"),",
+  "status": "killed",
+  "round": "word goal removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 62,
+  "original": "MkChoice(\"physics.boids.rule\", {\"goal\", \"avoid\", \"avoid_collision\", \"separate\", \"flock\", \"follow_leader\", \"average_speed\", \"fight\"}, \"separate\"),",
+  "mutated": "MkChoice(\"physics.boids.rule\", {\"goalx\", \"avoid\", \"avoid_collision\", \"separate\", \"flock\", \"follow_leader\", \"average_speed\", \"fight\"}, \"separate\"),",
+  "status": "killed",
+  "round": "word goal renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 62,
+  "original": "MkChoice(\"physics.boids.rule\", {\"goal\", \"avoid\", \"avoid_collision\", \"separate\", \"flock\", \"follow_leader\", \"average_speed\", \"fight\"}, \"separate\"),",
+  "mutated": "MkChoice(\"physics.boids.rule\", {\"goal\", \"avoid_collision\", \"separate\", \"flock\", \"follow_leader\", \"average_speed\", \"fight\"}, \"separate\"),",
+  "status": "killed",
+  "round": "word avoid removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 62,
+  "original": "MkChoice(\"physics.boids.rule\", {\"goal\", \"avoid\", \"avoid_collision\", \"separate\", \"flock\", \"follow_leader\", \"average_speed\", \"fight\"}, \"separate\"),",
+  "mutated": "MkChoice(\"physics.boids.rule\", {\"goal\", \"avoidx\", \"avoid_collision\", \"separate\", \"flock\", \"follow_leader\", \"average_speed\", \"fight\"}, \"separate\"),",
+  "status": "killed",
+  "round": "word avoid renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 62,
+  "original": "MkChoice(\"physics.boids.rule\", {\"goal\", \"avoid\", \"avoid_collision\", \"separate\", \"flock\", \"follow_leader\", \"average_speed\", \"fight\"}, \"separate\"),",
+  "mutated": "MkChoice(\"physics.boids.rule\", {\"goal\", \"avoid\", \"separate\", \"flock\", \"follow_leader\", \"average_speed\", \"fight\"}, \"separate\"),",
+  "status": "killed",
+  "round": "word avoid_collision removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 62,
+  "original": "MkChoice(\"physics.boids.rule\", {\"goal\", \"avoid\", \"avoid_collision\", \"separate\", \"flock\", \"follow_leader\", \"average_speed\", \"fight\"}, \"separate\"),",
+  "mutated": "MkChoice(\"physics.boids.rule\", {\"goal\", \"avoid\", \"avoid_collisionx\", \"separate\", \"flock\", \"follow_leader\", \"average_speed\", \"fight\"}, \"separate\"),",
+  "status": "killed",
+  "round": "word avoid_collision renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 62,
+  "original": "MkChoice(\"physics.boids.rule\", {\"goal\", \"avoid\", \"avoid_collision\", \"separate\", \"flock\", \"follow_leader\", \"average_speed\", \"fight\"}, \"separate\"),",
+  "mutated": "MkChoice(\"physics.boids.rule\", {\"goal\", \"avoid\", \"avoid_collision\", \"flock\", \"follow_leader\", \"average_speed\", \"fight\"}, \"goal\"),",
+  "status": "killed",
+  "round": "word separate removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 62,
+  "original": "MkChoice(\"physics.boids.rule\", {\"goal\", \"avoid\", \"avoid_collision\", \"separate\", \"flock\", \"follow_leader\", \"average_speed\", \"fight\"}, \"separate\"),",
+  "mutated": "MkChoice(\"physics.boids.rule\", {\"goal\", \"avoid\", \"avoid_collision\", \"separatex\", \"flock\", \"follow_leader\", \"average_speed\", \"fight\"}, \"separatex\"),",
+  "status": "killed",
+  "round": "word separate renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 62,
+  "original": "MkChoice(\"physics.boids.rule\", {\"goal\", \"avoid\", \"avoid_collision\", \"separate\", \"flock\", \"follow_leader\", \"average_speed\", \"fight\"}, \"separate\"),",
+  "mutated": "MkChoice(\"physics.boids.rule\", {\"goal\", \"avoid\", \"avoid_collision\", \"separate\", \"follow_leader\", \"average_speed\", \"fight\"}, \"separate\"),",
+  "status": "killed",
+  "round": "word flock removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 62,
+  "original": "MkChoice(\"physics.boids.rule\", {\"goal\", \"avoid\", \"avoid_collision\", \"separate\", \"flock\", \"follow_leader\", \"average_speed\", \"fight\"}, \"separate\"),",
+  "mutated": "MkChoice(\"physics.boids.rule\", {\"goal\", \"avoid\", \"avoid_collision\", \"separate\", \"flockx\", \"follow_leader\", \"average_speed\", \"fight\"}, \"separate\"),",
+  "status": "killed",
+  "round": "word flock renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 62,
+  "original": "MkChoice(\"physics.boids.rule\", {\"goal\", \"avoid\", \"avoid_collision\", \"separate\", \"flock\", \"follow_leader\", \"average_speed\", \"fight\"}, \"separate\"),",
+  "mutated": "MkChoice(\"physics.boids.rule\", {\"goal\", \"avoid\", \"avoid_collision\", \"separate\", \"flock\", \"average_speed\", \"fight\"}, \"separate\"),",
+  "status": "killed",
+  "round": "word follow_leader removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 62,
+  "original": "MkChoice(\"physics.boids.rule\", {\"goal\", \"avoid\", \"avoid_collision\", \"separate\", \"flock\", \"follow_leader\", \"average_speed\", \"fight\"}, \"separate\"),",
+  "mutated": "MkChoice(\"physics.boids.rule\", {\"goal\", \"avoid\", \"avoid_collision\", \"separate\", \"flock\", \"follow_leaderx\", \"average_speed\", \"fight\"}, \"separate\"),",
+  "status": "killed",
+  "round": "word follow_leader renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 62,
+  "original": "MkChoice(\"physics.boids.rule\", {\"goal\", \"avoid\", \"avoid_collision\", \"separate\", \"flock\", \"follow_leader\", \"average_speed\", \"fight\"}, \"separate\"),",
+  "mutated": "MkChoice(\"physics.boids.rule\", {\"goal\", \"avoid\", \"avoid_collision\", \"separate\", \"flock\", \"follow_leader\", \"fight\"}, \"separate\"),",
+  "status": "killed",
+  "round": "word average_speed removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 62,
+  "original": "MkChoice(\"physics.boids.rule\", {\"goal\", \"avoid\", \"avoid_collision\", \"separate\", \"flock\", \"follow_leader\", \"average_speed\", \"fight\"}, \"separate\"),",
+  "mutated": "MkChoice(\"physics.boids.rule\", {\"goal\", \"avoid\", \"avoid_collision\", \"separate\", \"flock\", \"follow_leader\", \"average_speedx\", \"fight\"}, \"separate\"),",
+  "status": "killed",
+  "round": "word average_speed renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 62,
+  "original": "MkChoice(\"physics.boids.rule\", {\"goal\", \"avoid\", \"avoid_collision\", \"separate\", \"flock\", \"follow_leader\", \"average_speed\", \"fight\"}, \"separate\"),",
+  "mutated": "MkChoice(\"physics.boids.rule\", {\"goal\", \"avoid\", \"avoid_collision\", \"separate\", \"flock\", \"follow_leader\", \"average_speed\"}, \"separate\"),",
+  "status": "killed",
+  "round": "word fight removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 62,
+  "original": "MkChoice(\"physics.boids.rule\", {\"goal\", \"avoid\", \"avoid_collision\", \"separate\", \"flock\", \"follow_leader\", \"average_speed\", \"fight\"}, \"separate\"),",
+  "mutated": "MkChoice(\"physics.boids.rule\", {\"goal\", \"avoid\", \"avoid_collision\", \"separate\", \"flock\", \"follow_leader\", \"average_speed\", \"fightx\"}, \"separate\"),",
+  "status": "killed",
+  "round": "word fight renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 62,
+  "original": "MkChoice(\"physics.boids.rule\", {\"goal\", \"avoid\", \"avoid_collision\", \"separate\", \"flock\", \"follow_leader\", \"average_speed\", \"fight\"}, \"separate\"),",
+  "mutated": "MkChoice(\"physics.boids.rule\", {\"goal\", \"avoid\", \"avoid_collision\", \"separate\", \"flock\", \"follow_leader\", \"average_speed\", \"fight\"}, \"goal\"),",
+  "status": "killed",
+  "round": "default changed"
+ }
+]

@@ -1,0 +1,66 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 59,
+  "original": "MkReal(\"physics.particles.gravity_weight\", 1, -200, 200, false),",
+  "mutated": "MkReal(\"physics.particles.gravity_weightx\", 1, -200, 200, false),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 59,
+  "original": "MkReal(\"physics.particles.gravity_weight\", 1, -200, 200, false),",
+  "mutated": "MkReal(\"physics.particles.gravity_weight\", 1.5, -200, 200, false),",
+  "status": "killed",
+  "round": "default raised"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 59,
+  "original": "MkReal(\"physics.particles.gravity_weight\", 1, -200, 200, false),",
+  "mutated": "MkReal(\"physics.particles.gravity_weight\", 0.5, -200, 200, false),",
+  "status": "killed",
+  "round": "default lowered"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 59,
+  "original": "MkReal(\"physics.particles.gravity_weight\", 1, -200, 200, false),",
+  "mutated": "MkReal(\"physics.particles.gravity_weight\", 1, -199.5, 200, false),",
+  "status": "killed",
+  "round": "lower bound raised"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 59,
+  "original": "MkReal(\"physics.particles.gravity_weight\", 1, -200, 200, false),",
+  "mutated": "MkReal(\"physics.particles.gravity_weight\", 1, -200.5, 200, false),",
+  "status": "killed",
+  "round": "lower bound lowered"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 59,
+  "original": "MkReal(\"physics.particles.gravity_weight\", 1, -200, 200, false),",
+  "mutated": "MkReal(\"physics.particles.gravity_weight\", 1, -200, 200.5, false),",
+  "status": "killed",
+  "round": "upper bound raised"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 59,
+  "original": "MkReal(\"physics.particles.gravity_weight\", 1, -200, 200, false),",
+  "mutated": "MkReal(\"physics.particles.gravity_weight\", 1, -200, 199.5, false),",
+  "status": "killed",
+  "round": "upper bound lowered"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 59,
+  "original": "MkReal(\"physics.particles.gravity_weight\", 1, -200, 200, false),",
+  "mutated": "MkReal(\"physics.particles.gravity_weight\", 1, -200, 200, true),",
+  "status": "killed",
+  "round": "lower bound exclusion flipped"
+ }
+]

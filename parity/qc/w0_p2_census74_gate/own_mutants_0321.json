@@ -1,0 +1,18 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 38,
+  "original": "MkSwitch(\"physics.fluid.effector\", false),",
+  "mutated": "MkSwitch(\"physics.fluid.effectorx\", false),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 38,
+  "original": "MkSwitch(\"physics.fluid.effector\", false),",
+  "mutated": "MkSwitch(\"physics.fluid.effector\", true),",
+  "status": "killed",
+  "round": "default flipped"
+ }
+]

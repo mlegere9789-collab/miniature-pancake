@@ -1,0 +1,98 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 56,
+  "original": "MkChoice(\"physics.particles.physics\", {\"none\", \"newtonian\", \"keyed\", \"boids\", \"fluid\"}, \"newtonian\"),",
+  "mutated": "MkChoice(\"physics.particles.physicsx\", {\"none\", \"newtonian\", \"keyed\", \"boids\", \"fluid\"}, \"newtonian\"),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 56,
+  "original": "MkChoice(\"physics.particles.physics\", {\"none\", \"newtonian\", \"keyed\", \"boids\", \"fluid\"}, \"newtonian\"),",
+  "mutated": "MkChoice(\"physics.particles.physics\", {\"newtonian\", \"keyed\", \"boids\", \"fluid\"}, \"newtonian\"),",
+  "status": "killed",
+  "round": "word none removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 56,
+  "original": "MkChoice(\"physics.particles.physics\", {\"none\", \"newtonian\", \"keyed\", \"boids\", \"fluid\"}, \"newtonian\"),",
+  "mutated": "MkChoice(\"physics.particles.physics\", {\"nonex\", \"newtonian\", \"keyed\", \"boids\", \"fluid\"}, \"newtonian\"),",
+  "status": "killed",
+  "round": "word none renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 56,
+  "original": "MkChoice(\"physics.particles.physics\", {\"none\", \"newtonian\", \"keyed\", \"boids\", \"fluid\"}, \"newtonian\"),",
+  "mutated": "MkChoice(\"physics.particles.physics\", {\"none\", \"keyed\", \"boids\", \"fluid\"}, \"none\"),",
+  "status": "killed",
+  "round": "word newtonian removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 56,
+  "original": "MkChoice(\"physics.particles.physics\", {\"none\", \"newtonian\", \"keyed\", \"boids\", \"fluid\"}, \"newtonian\"),",
+  "mutated": "MkChoice(\"physics.particles.physics\", {\"none\", \"newtonianx\", \"keyed\", \"boids\", \"fluid\"}, \"newtonianx\"),",
+  "status": "killed",
+  "round": "word newtonian renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 56,
+  "original": "MkChoice(\"physics.particles.physics\", {\"none\", \"newtonian\", \"keyed\", \"boids\", \"fluid\"}, \"newtonian\"),",
+  "mutated": "MkChoice(\"physics.particles.physics\", {\"none\", \"newtonian\", \"boids\", \"fluid\"}, \"newtonian\"),",
+  "status": "killed",
+  "round": "word keyed removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 56,
+  "original": "MkChoice(\"physics.particles.physics\", {\"none\", \"newtonian\", \"keyed\", \"boids\", \"fluid\"}, \"newtonian\"),",
+  "mutated": "MkChoice(\"physics.particles.physics\", {\"none\", \"newtonian\", \"keyedx\", \"boids\", \"fluid\"}, \"newtonian\"),",
+  "status": "killed",
+  "round": "word keyed renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 56,
+  "original": "MkChoice(\"physics.particles.physics\", {\"none\", \"newtonian\", \"keyed\", \"boids\", \"fluid\"}, \"newtonian\"),",
+  "mutated": "MkChoice(\"physics.particles.physics\", {\"none\", \"newtonian\", \"keyed\", \"fluid\"}, \"newtonian\"),",
+  "status": "killed",
+  "round": "word boids removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 56,
+  "original": "MkChoice(\"physics.particles.physics\", {\"none\", \"newtonian\", \"keyed\", \"boids\", \"fluid\"}, \"newtonian\"),",
+  "mutated": "MkChoice(\"physics.particles.physics\", {\"none\", \"newtonian\", \"keyed\", \"boidsx\", \"fluid\"}, \"newtonian\"),",
+  "status": "killed",
+  "round": "word boids renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 56,
+  "original": "MkChoice(\"physics.particles.physics\", {\"none\", \"newtonian\", \"keyed\", \"boids\", \"fluid\"}, \"newtonian\"),",
+  "mutated": "MkChoice(\"physics.particles.physics\", {\"none\", \"newtonian\", \"keyed\", \"boids\"}, \"newtonian\"),",
+  "status": "killed",
+  "round": "word fluid removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 56,
+  "original": "MkChoice(\"physics.particles.physics\", {\"none\", \"newtonian\", \"keyed\", \"boids\", \"fluid\"}, \"newtonian\"),",
+  "mutated": "MkChoice(\"physics.particles.physics\", {\"none\", \"newtonian\", \"keyed\", \"boids\", \"fluidx\"}, \"newtonian\"),",
+  "status": "killed",
+  "round": "word fluid renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 56,
+  "original": "MkChoice(\"physics.particles.physics\", {\"none\", \"newtonian\", \"keyed\", \"boids\", \"fluid\"}, \"newtonian\"),",
+  "mutated": "MkChoice(\"physics.particles.physics\", {\"none\", \"newtonian\", \"keyed\", \"boids\", \"fluid\"}, \"none\"),",
+  "status": "killed",
+  "round": "default changed"
+ }
+]

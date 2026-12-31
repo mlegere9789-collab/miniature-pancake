@@ -1,0 +1,58 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 55,
+  "original": "MkWhole(\"physics.particles.initial_rotation\", 0, -180, 180),",
+  "mutated": "MkWhole(\"physics.particles.initial_rotationx\", 0, -180, 180),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 55,
+  "original": "MkWhole(\"physics.particles.initial_rotation\", 0, -180, 180),",
+  "mutated": "MkWhole(\"physics.particles.initial_rotation\", 1, -180, 180),",
+  "status": "killed",
+  "round": "default raised"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 55,
+  "original": "MkWhole(\"physics.particles.initial_rotation\", 0, -180, 180),",
+  "mutated": "MkWhole(\"physics.particles.initial_rotation\", -1, -180, 180),",
+  "status": "killed",
+  "round": "default lowered"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 55,
+  "original": "MkWhole(\"physics.particles.initial_rotation\", 0, -180, 180),",
+  "mutated": "MkWhole(\"physics.particles.initial_rotation\", 0, -179, 180),",
+  "status": "killed",
+  "round": "lower bound raised"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 55,
+  "original": "MkWhole(\"physics.particles.initial_rotation\", 0, -180, 180),",
+  "mutated": "MkWhole(\"physics.particles.initial_rotation\", 0, -181, 180),",
+  "status": "killed",
+  "round": "lower bound lowered"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 55,
+  "original": "MkWhole(\"physics.particles.initial_rotation\", 0, -180, 180),",
+  "mutated": "MkWhole(\"physics.particles.initial_rotation\", 0, -180, 181),",
+  "status": "killed",
+  "round": "upper bound raised"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 55,
+  "original": "MkWhole(\"physics.particles.initial_rotation\", 0, -180, 180),",
+  "mutated": "MkWhole(\"physics.particles.initial_rotation\", 0, -180, 179),",
+  "status": "killed",
+  "round": "upper bound lowered"
+ }
+]

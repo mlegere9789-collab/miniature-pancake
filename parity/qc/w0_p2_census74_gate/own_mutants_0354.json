@@ -1,0 +1,18 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 49,
+  "original": "MkSwitch(\"physics.paint.canvas\", false),",
+  "mutated": "MkSwitch(\"physics.paint.canvasx\", false),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 49,
+  "original": "MkSwitch(\"physics.paint.canvas\", false),",
+  "mutated": "MkSwitch(\"physics.paint.canvas\", true),",
+  "status": "killed",
+  "round": "default flipped"
+ }
+]

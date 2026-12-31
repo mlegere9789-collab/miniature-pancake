@@ -1,0 +1,114 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 64,
+  "original": "MkChoice(\"prefs.system.compute_device\", {\"none\", \"cuda\", \"optix\", \"hip\", \"oneapi\", \"metal\"}, \"none\"),",
+  "mutated": "MkChoice(\"prefs.system.compute_devicex\", {\"none\", \"cuda\", \"optix\", \"hip\", \"oneapi\", \"metal\"}, \"none\"),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 64,
+  "original": "MkChoice(\"prefs.system.compute_device\", {\"none\", \"cuda\", \"optix\", \"hip\", \"oneapi\", \"metal\"}, \"none\"),",
+  "mutated": "MkChoice(\"prefs.system.compute_device\", {\"cuda\", \"optix\", \"hip\", \"oneapi\", \"metal\"}, \"cuda\"),",
+  "status": "killed",
+  "round": "word none removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 64,
+  "original": "MkChoice(\"prefs.system.compute_device\", {\"none\", \"cuda\", \"optix\", \"hip\", \"oneapi\", \"metal\"}, \"none\"),",
+  "mutated": "MkChoice(\"prefs.system.compute_device\", {\"nonex\", \"cuda\", \"optix\", \"hip\", \"oneapi\", \"metal\"}, \"nonex\"),",
+  "status": "killed",
+  "round": "word none renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 64,
+  "original": "MkChoice(\"prefs.system.compute_device\", {\"none\", \"cuda\", \"optix\", \"hip\", \"oneapi\", \"metal\"}, \"none\"),",
+  "mutated": "MkChoice(\"prefs.system.compute_device\", {\"none\", \"optix\", \"hip\", \"oneapi\", \"metal\"}, \"none\"),",
+  "status": "killed",
+  "round": "word cuda removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 64,
+  "original": "MkChoice(\"prefs.system.compute_device\", {\"none\", \"cuda\", \"optix\", \"hip\", \"oneapi\", \"metal\"}, \"none\"),",
+  "mutated": "MkChoice(\"prefs.system.compute_device\", {\"none\", \"cudax\", \"optix\", \"hip\", \"oneapi\", \"metal\"}, \"none\"),",
+  "status": "killed",
+  "round": "word cuda renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 64,
+  "original": "MkChoice(\"prefs.system.compute_device\", {\"none\", \"cuda\", \"optix\", \"hip\", \"oneapi\", \"metal\"}, \"none\"),",
+  "mutated": "MkChoice(\"prefs.system.compute_device\", {\"none\", \"cuda\", \"hip\", \"oneapi\", \"metal\"}, \"none\"),",
+  "status": "killed",
+  "round": "word optix removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 64,
+  "original": "MkChoice(\"prefs.system.compute_device\", {\"none\", \"cuda\", \"optix\", \"hip\", \"oneapi\", \"metal\"}, \"none\"),",
+  "mutated": "MkChoice(\"prefs.system.compute_device\", {\"none\", \"cuda\", \"optixx\", \"hip\", \"oneapi\", \"metal\"}, \"none\"),",
+  "status": "killed",
+  "round": "word optix renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 64,
+  "original": "MkChoice(\"prefs.system.compute_device\", {\"none\", \"cuda\", \"optix\", \"hip\", \"oneapi\", \"metal\"}, \"none\"),",
+  "mutated": "MkChoice(\"prefs.system.compute_device\", {\"none\", \"cuda\", \"optix\", \"oneapi\", \"metal\"}, \"none\"),",
+  "status": "killed",
+  "round": "word hip removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 64,
+  "original": "MkChoice(\"prefs.system.compute_device\", {\"none\", \"cuda\", \"optix\", \"hip\", \"oneapi\", \"metal\"}, \"none\"),",
+  "mutated": "MkChoice(\"prefs.system.compute_device\", {\"none\", \"cuda\", \"optix\", \"hipx\", \"oneapi\", \"metal\"}, \"none\"),",
+  "status": "killed",
+  "round": "word hip renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 64,
+  "original": "MkChoice(\"prefs.system.compute_device\", {\"none\", \"cuda\", \"optix\", \"hip\", \"oneapi\", \"metal\"}, \"none\"),",
+  "mutated": "MkChoice(\"prefs.system.compute_device\", {\"none\", \"cuda\", \"optix\", \"hip\", \"metal\"}, \"none\"),",
+  "status": "killed",
+  "round": "word oneapi removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 64,
+  "original": "MkChoice(\"prefs.system.compute_device\", {\"none\", \"cuda\", \"optix\", \"hip\", \"oneapi\", \"metal\"}, \"none\"),",
+  "mutated": "MkChoice(\"prefs.system.compute_device\", {\"none\", \"cuda\", \"optix\", \"hip\", \"oneapix\", \"metal\"}, \"none\"),",
+  "status": "killed",
+  "round": "word oneapi renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 64,
+  "original": "MkChoice(\"prefs.system.compute_device\", {\"none\", \"cuda\", \"optix\", \"hip\", \"oneapi\", \"metal\"}, \"none\"),",
+  "mutated": "MkChoice(\"prefs.system.compute_device\", {\"none\", \"cuda\", \"optix\", \"hip\", \"oneapi\"}, \"none\"),",
+  "status": "killed",
+  "round": "word metal removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 64,
+  "original": "MkChoice(\"prefs.system.compute_device\", {\"none\", \"cuda\", \"optix\", \"hip\", \"oneapi\", \"metal\"}, \"none\"),",
+  "mutated": "MkChoice(\"prefs.system.compute_device\", {\"none\", \"cuda\", \"optix\", \"hip\", \"oneapi\", \"metalx\"}, \"none\"),",
+  "status": "killed",
+  "round": "word metal renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 64,
+  "original": "MkChoice(\"prefs.system.compute_device\", {\"none\", \"cuda\", \"optix\", \"hip\", \"oneapi\", \"metal\"}, \"none\"),",
+  "mutated": "MkChoice(\"prefs.system.compute_device\", {\"none\", \"cuda\", \"optix\", \"hip\", \"oneapi\", \"metal\"}, \"cuda\"),",
+  "status": "killed",
+  "round": "default changed"
+ }
+]

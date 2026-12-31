@@ -1,0 +1,18 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 42,
+  "original": "MkSwitch(\"physics.fluid.guides\", false),",
+  "mutated": "MkSwitch(\"physics.fluid.guidesx\", false),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 42,
+  "original": "MkSwitch(\"physics.fluid.guides\", false),",
+  "mutated": "MkSwitch(\"physics.fluid.guides\", true),",
+  "status": "killed",
+  "round": "default flipped"
+ }
+]

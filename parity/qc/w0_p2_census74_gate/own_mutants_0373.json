@@ -1,0 +1,130 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 57,
+  "original": "MkChoice(\"physics.particles.render_as\", {\"none\", \"halo\", \"line\", \"path\", \"object\", \"collection\", \"billboard\"}, \"halo\"),",
+  "mutated": "MkChoice(\"physics.particles.render_asx\", {\"none\", \"halo\", \"line\", \"path\", \"object\", \"collection\", \"billboard\"}, \"halo\"),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 57,
+  "original": "MkChoice(\"physics.particles.render_as\", {\"none\", \"halo\", \"line\", \"path\", \"object\", \"collection\", \"billboard\"}, \"halo\"),",
+  "mutated": "MkChoice(\"physics.particles.render_as\", {\"halo\", \"line\", \"path\", \"object\", \"collection\", \"billboard\"}, \"halo\"),",
+  "status": "killed",
+  "round": "word none removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 57,
+  "original": "MkChoice(\"physics.particles.render_as\", {\"none\", \"halo\", \"line\", \"path\", \"object\", \"collection\", \"billboard\"}, \"halo\"),",
+  "mutated": "MkChoice(\"physics.particles.render_as\", {\"nonex\", \"halo\", \"line\", \"path\", \"object\", \"collection\", \"billboard\"}, \"halo\"),",
+  "status": "killed",
+  "round": "word none renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 57,
+  "original": "MkChoice(\"physics.particles.render_as\", {\"none\", \"halo\", \"line\", \"path\", \"object\", \"collection\", \"billboard\"}, \"halo\"),",
+  "mutated": "MkChoice(\"physics.particles.render_as\", {\"none\", \"line\", \"path\", \"object\", \"collection\", \"billboard\"}, \"none\"),",
+  "status": "killed",
+  "round": "word halo removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 57,
+  "original": "MkChoice(\"physics.particles.render_as\", {\"none\", \"halo\", \"line\", \"path\", \"object\", \"collection\", \"billboard\"}, \"halo\"),",
+  "mutated": "MkChoice(\"physics.particles.render_as\", {\"none\", \"halox\", \"line\", \"path\", \"object\", \"collection\", \"billboard\"}, \"halox\"),",
+  "status": "killed",
+  "round": "word halo renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 57,
+  "original": "MkChoice(\"physics.particles.render_as\", {\"none\", \"halo\", \"line\", \"path\", \"object\", \"collection\", \"billboard\"}, \"halo\"),",
+  "mutated": "MkChoice(\"physics.particles.render_as\", {\"none\", \"halo\", \"path\", \"object\", \"collection\", \"billboard\"}, \"halo\"),",
+  "status": "killed",
+  "round": "word line removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 57,
+  "original": "MkChoice(\"physics.particles.render_as\", {\"none\", \"halo\", \"line\", \"path\", \"object\", \"collection\", \"billboard\"}, \"halo\"),",
+  "mutated": "MkChoice(\"physics.particles.render_as\", {\"none\", \"halo\", \"linex\", \"path\", \"object\", \"collection\", \"billboard\"}, \"halo\"),",
+  "status": "killed",
+  "round": "word line renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 57,
+  "original": "MkChoice(\"physics.particles.render_as\", {\"none\", \"halo\", \"line\", \"path\", \"object\", \"collection\", \"billboard\"}, \"halo\"),",
+  "mutated": "MkChoice(\"physics.particles.render_as\", {\"none\", \"halo\", \"line\", \"object\", \"collection\", \"billboard\"}, \"halo\"),",
+  "status": "killed",
+  "round": "word path removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 57,
+  "original": "MkChoice(\"physics.particles.render_as\", {\"none\", \"halo\", \"line\", \"path\", \"object\", \"collection\", \"billboard\"}, \"halo\"),",
+  "mutated": "MkChoice(\"physics.particles.render_as\", {\"none\", \"halo\", \"line\", \"pathx\", \"object\", \"collection\", \"billboard\"}, \"halo\"),",
+  "status": "killed",
+  "round": "word path renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 57,
+  "original": "MkChoice(\"physics.particles.render_as\", {\"none\", \"halo\", \"line\", \"path\", \"object\", \"collection\", \"billboard\"}, \"halo\"),",
+  "mutated": "MkChoice(\"physics.particles.render_as\", {\"none\", \"halo\", \"line\", \"path\", \"collection\", \"billboard\"}, \"halo\"),",
+  "status": "killed",
+  "round": "word object removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 57,
+  "original": "MkChoice(\"physics.particles.render_as\", {\"none\", \"halo\", \"line\", \"path\", \"object\", \"collection\", \"billboard\"}, \"halo\"),",
+  "mutated": "MkChoice(\"physics.particles.render_as\", {\"none\", \"halo\", \"line\", \"path\", \"objectx\", \"collection\", \"billboard\"}, \"halo\"),",
+  "status": "killed",
+  "round": "word object renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 57,
+  "original": "MkChoice(\"physics.particles.render_as\", {\"none\", \"halo\", \"line\", \"path\", \"object\", \"collection\", \"billboard\"}, \"halo\"),",
+  "mutated": "MkChoice(\"physics.particles.render_as\", {\"none\", \"halo\", \"line\", \"path\", \"object\", \"billboard\"}, \"halo\"),",
+  "status": "killed",
+  "round": "word collection removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 57,
+  "original": "MkChoice(\"physics.particles.render_as\", {\"none\", \"halo\", \"line\", \"path\", \"object\", \"collection\", \"billboard\"}, \"halo\"),",
+  "mutated": "MkChoice(\"physics.particles.render_as\", {\"none\", \"halo\", \"line\", \"path\", \"object\", \"collectionx\", \"billboard\"}, \"halo\"),",
+  "status": "killed",
+  "round": "word collection renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 57,
+  "original": "MkChoice(\"physics.particles.render_as\", {\"none\", \"halo\", \"line\", \"path\", \"object\", \"collection\", \"billboard\"}, \"halo\"),",
+  "mutated": "MkChoice(\"physics.particles.render_as\", {\"none\", \"halo\", \"line\", \"path\", \"object\", \"collection\"}, \"halo\"),",
+  "status": "killed",
+  "round": "word billboard removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 57,
+  "original": "MkChoice(\"physics.particles.render_as\", {\"none\", \"halo\", \"line\", \"path\", \"object\", \"collection\", \"billboard\"}, \"halo\"),",
+  "mutated": "MkChoice(\"physics.particles.render_as\", {\"none\", \"halo\", \"line\", \"path\", \"object\", \"collection\", \"billboardx\"}, \"halo\"),",
+  "status": "killed",
+  "round": "word billboard renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 57,
+  "original": "MkChoice(\"physics.particles.render_as\", {\"none\", \"halo\", \"line\", \"path\", \"object\", \"collection\", \"billboard\"}, \"halo\"),",
+  "mutated": "MkChoice(\"physics.particles.render_as\", {\"none\", \"halo\", \"line\", \"path\", \"object\", \"collection\", \"billboard\"}, \"none\"),",
+  "status": "killed",
+  "round": "default changed"
+ }
+]

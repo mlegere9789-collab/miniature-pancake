@@ -1,0 +1,18 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 67,
+  "original": "MkSwitch(\"prefs.system.texture_mipmaps\", true),",
+  "mutated": "MkSwitch(\"prefs.system.texture_mipmapsx\", true),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 67,
+  "original": "MkSwitch(\"prefs.system.texture_mipmaps\", true),",
+  "mutated": "MkSwitch(\"prefs.system.texture_mipmaps\", false),",
+  "status": "killed",
+  "round": "default flipped"
+ }
+]
