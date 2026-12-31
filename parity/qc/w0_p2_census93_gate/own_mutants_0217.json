@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 86,
+"original": "ms::MkWhole(\"flexduct.max_length_mm\", 1800, 100, 20000),",
+"mutated": "ms::MkWhole(\"flexduct.max_length_mm\", 1801, 100, 20000),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 86,
+"original": "ms::MkWhole(\"flexduct.max_length_mm\", 1800, 100, 20000),",
+"mutated": "ms::MkWhole(\"flexduct.max_length_mmx\", 1800, 100, 20000),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 86,
+"original": "ms::MkWhole(\"flexduct.max_length_mm\", 1800, 100, 20000),",
+"mutated": "ms::MkWhole(\"flexduct.max_length_mm\", 1800, 101, 20000),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 86,
+"original": "ms::MkWhole(\"flexduct.max_length_mm\", 1800, 100, 20000),",
+"mutated": "ms::MkWhole(\"flexduct.max_length_mm\", 1800, 99, 20000),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 86,
+"original": "ms::MkWhole(\"flexduct.max_length_mm\", 1800, 100, 20000),",
+"mutated": "ms::MkWhole(\"flexduct.max_length_mm\", 1800, 100, 20001),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 86,
+"original": "ms::MkWhole(\"flexduct.max_length_mm\", 1800, 100, 20000),",
+"mutated": "ms::MkWhole(\"flexduct.max_length_mm\", 1800, 100, 19999),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]
