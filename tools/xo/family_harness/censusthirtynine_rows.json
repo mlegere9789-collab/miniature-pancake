@@ -1,0 +1,826 @@
+[
+ {
+  "id": "D8-RHINO-CENSUS-0501",
+  "test": "extra::FamCensusThirtyNineProceduralAdd",
+  "op": "AddColours",
+  "statement": "Add procedural texture (kernel AddColours): the colour of the texture is the sum of its two input colours channel by channel, optionally limited to at most 1 per channel; a sum below 1, including a negative one, is never changed by the limit.",
+  "rest": "the texture editor panel, the preview, texture inputs that are images or other textures, and gamma handling of the inputs",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the plain sum of two colours (0.1 0.2 0.3 and 0.4 0.5 0.6), of a colour with black and with a negative colour"
+   },
+   {
+    "id": "c2",
+    "text": "the limit: sums above 1 become 1 per channel, a sum of exactly 1 stays, a sum just below 1 and a negative sum are unchanged"
+   }
+  ],
+  "cases": 9,
+  "corpus": "tables of 9 cases in tools/xo/family_harness/gen_censusthirtynine.py (independent Python oracle), grouped into 2 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS per case as listed in the table (1e-10 for closed forms, 1e-12 for noise sums, 1e-14 for hashed values; exact for flags, texels and refusals)"
+  },
+  "split_id": "D8-RHINO-SPLITB-9301",
+  "notes": "P2 census39 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtynine_tests.cpp, data from tools/xo/family_harness/gen_censusthirtynine.py) of the kernel function(s) AddColours; statement narrowed to what the table pins; the part not pinned lives in D8-RHINO-SPLITB-9301; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0504",
+  "test": "extra::FamCensusThirtyNineProceduralExposure",
+  "op": "ExposeColour",
+  "statement": "Exposure procedural texture (kernel ExposeColour): the colour of the input texture is multiplied per channel by 2 to the power of the exposure in stops, so +1 stop doubles and -1 stop halves it; stops that are not a number count as 0.",
+  "rest": "the texture editor panel, the preview, the range of the exposure control, tone mapping and what the exposure does to texture alpha",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "stops 0, 1, -1, 2, -3 and 0.5 on the colour 0.2 0.4 0.8"
+   },
+   {
+    "id": "c2",
+    "text": "black stays black, a colour above 1 is not clipped, and stops that are not a number leave the colour as it is"
+   }
+  ],
+  "cases": 10,
+  "corpus": "tables of 10 cases in tools/xo/family_harness/gen_censusthirtynine.py (independent Python oracle), grouped into 2 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS per case as listed in the table (1e-10 for closed forms, 1e-12 for noise sums, 1e-14 for hashed values; exact for flags, texels and refusals)"
+  },
+  "split_id": "D8-RHINO-SPLITB-9302",
+  "notes": "P2 census39 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtynine_tests.cpp, data from tools/xo/family_harness/gen_censusthirtynine.py) of the kernel function(s) ExposeColour; statement narrowed to what the table pins; the part not pinned lives in D8-RHINO-SPLITB-9302; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0512",
+  "test": "extra::FamCensusThirtyNineProceduralNoise",
+  "op": "CellNoise, NoiseTexture",
+  "statement": "Noise procedural texture (kernel CellNoise, NoiseTexture): white noise that is constant on each cell of the grid floor(scale p) and takes one value in 0 up to (not including) 1 per cell, given by chaining the public MurmurHash3 finaliser over the seed and the three cell numbers (taken modulo 2^32); the same cell and seed always give the same value; a cell number beyond plus or minus 2^62 (a very large point or scale) saturates at that limit and a point or product that is not finite is cell 0.",
+  "rest": "the texture editor panel, colour output and ramps, filtering and anti-aliasing of the noise, three dimensional versus surface mapping and the resemblance to the reference application's pattern",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the value of fixed cells (0 0 0, 1 0 0, 0 1 0, 0 0 1, 5 -7 12, a large cell 123456789) with seeds 0, 1 and 4000000000, equal to the hash chain"
+   },
+   {
+    "id": "c2",
+    "text": "negative cell numbers are taken modulo 2^32: cell -1 gives the same value as cell 4294967295, and cell 2^32 + 3 the value of cell 3"
+   },
+   {
+    "id": "c3",
+    "text": "the texture is constant over a cell and changes between cells: points inside cell 2 1 0 at scale 4, the cell border and the cell next to it"
+   }
+  ],
+  "cases": 27,
+  "corpus": "tables of 27 cases in tools/xo/family_harness/gen_censusthirtynine.py (independent Python oracle), grouped into 3 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS per case as listed in the table (1e-10 for closed forms, 1e-12 for noise sums, 1e-14 for hashed values; exact for flags, texels and refusals)"
+  },
+  "split_id": "D8-RHINO-SPLITB-9303",
+  "notes": "P2 census39 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtynine_tests.cpp, data from tools/xo/family_harness/gen_censusthirtynine.py) of the kernel function(s) CellNoise, NoiseTexture; statement narrowed to what the table pins; the part not pinned lives in D8-RHINO-SPLITB-9303; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0506",
+  "test": "extra::FamCensusThirtyNineProceduralGranite",
+  "op": "GraniteColour",
+  "statement": "Granite procedural texture (kernel GraniteColour): speckles by cell noise: a point takes the speck colour where the noise of its cell floor(scale p) is below the density and the base colour elsewhere, so a density of 0 gives no speck and a density of 1 every cell.",
+  "rest": "the texture editor panel, speck size distribution, colour variation inside a speck, the resemblance to real granite and the reference application's pattern",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a scatter of 24 points at scale 3 with density 0.5 and seed 11, where the speck cells and the base cells both occur"
+   },
+   {
+    "id": "c2",
+    "text": "density 0 gives the base colour and density 1 and above the speck colour everywhere on 6 points; density just above and just below the value of one cell"
+   }
+  ],
+  "cases": 39,
+  "corpus": "tables of 39 cases in tools/xo/family_harness/gen_censusthirtynine.py (independent Python oracle), grouped into 2 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS per case as listed in the table (1e-10 for closed forms, 1e-12 for noise sums, 1e-14 for hashed values; exact for flags, texels and refusals)"
+  },
+  "split_id": "D8-RHINO-SPLITB-9304",
+  "notes": "P2 census39 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtynine_tests.cpp, data from tools/xo/family_harness/gen_censusthirtynine.py) of the kernel function(s) GraniteColour; statement narrowed to what the table pins; the part not pinned lives in D8-RHINO-SPLITB-9304; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0505",
+  "test": "extra::FamCensusThirtyNineProceduralFbm",
+  "op": "FbmValue",
+  "statement": "Fbm procedural texture (kernel FbmValue): fractal noise as the sum over k = 0 .. n - 1 of gain^k times the improved Perlin noise (SIGGRAPH 2002) at lacunarity^k times the point, with the octave count n limited to 1 .. 16 (a count below 1 counts as 1, above 16 as 16).",
+  "rest": "the texture editor panel, colour output, anti-aliasing and filtering, the exact appearance of the reference application's fbm and its parameter ranges",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "one octave equals the improved noise: 12 scattered points with 1 octave"
+   },
+   {
+    "id": "c2",
+    "text": "four octaves with lacunarity 2 and gain 0.5, three octaves with lacunarity 3 and gain 0.7, over 12 scattered points"
+   },
+   {
+    "id": "c3",
+    "text": "the octave limit: 0 and -3 octaves count as 1, 16 and 40 octaves give the 16-octave sum, 15 gives a smaller sum"
+   }
+  ],
+  "cases": 33,
+  "corpus": "tables of 33 cases in tools/xo/family_harness/gen_censusthirtynine.py (independent Python oracle), grouped into 3 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS per case as listed in the table (1e-10 for closed forms, 1e-12 for noise sums, 1e-14 for hashed values; exact for flags, texels and refusals)"
+  },
+  "split_id": "D8-RHINO-SPLITB-9305",
+  "notes": "P2 census39 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtynine_tests.cpp, data from tools/xo/family_harness/gen_censusthirtynine.py) of the kernel function(s) FbmValue; statement narrowed to what the table pins; the part not pinned lives in D8-RHINO-SPLITB-9305; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0519",
+  "test": "extra::FamCensusThirtyNineProceduralTurbulence",
+  "op": "TurbulenceValue",
+  "statement": "Turbulence procedural texture (kernel TurbulenceValue): the sum over k = 0 .. n - 1 of the absolute improved Perlin noise at 2^k times the point, divided by 2^k, with the octave count limited to 1 .. 16; the value is never negative.",
+  "rest": "the texture editor panel, colour output, filtering and the exact appearance and parameter ranges of the reference application's turbulence",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "one, two, four and eight octaves over 6 scattered points each"
+   },
+   {
+    "id": "c2",
+    "text": "the octave limit: 0 and -2 count as 1, 16 and 30 give the 16-octave sum"
+   }
+  ],
+  "cases": 30,
+  "corpus": "tables of 30 cases in tools/xo/family_harness/gen_censusthirtynine.py (independent Python oracle), grouped into 2 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS per case as listed in the table (1e-10 for closed forms, 1e-12 for noise sums, 1e-14 for hashed values; exact for flags, texels and refusals)"
+  },
+  "split_id": "D8-RHINO-SPLITB-9306",
+  "notes": "P2 census39 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtynine_tests.cpp, data from tools/xo/family_harness/gen_censusthirtynine.py) of the kernel function(s) TurbulenceValue; statement narrowed to what the table pins; the part not pinned lives in D8-RHINO-SPLITB-9306; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0513",
+  "test": "extra::FamCensusThirtyNineProceduralPerlinMarble",
+  "op": "PerlinMarbleValue",
+  "statement": "Perlin Marble procedural texture (kernel PerlinMarbleValue): the value 1/2 + 1/2 sin(2 pi (frequency x + strength F)) with F the fractal improved noise at the point (lacunarity 2, gain 1/2, the given octave count limited to 1 .. 16); with strength 0 the veins are straight bands across x and the value lies in 0 .. 1.",
+  "rest": "the texture editor panel, vein and stone colours, anti-aliasing and the exact appearance of the reference application's marble",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "strength 0 gives straight bands: x = 0 gives 1/2, x = 0.25/f gives 1, x = 0.75/f gives 0 for frequency 2, whatever y and z are"
+   },
+   {
+    "id": "c2",
+    "text": "strength 0.5 and 2 over 10 scattered points with 4 octaves, and strength 1 with 1 and 8 octaves"
+   }
+  ],
+  "cases": 17,
+  "corpus": "tables of 17 cases in tools/xo/family_harness/gen_censusthirtynine.py (independent Python oracle), grouped into 2 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS per case as listed in the table (1e-10 for closed forms, 1e-12 for noise sums, 1e-14 for hashed values; exact for flags, texels and refusals)"
+  },
+  "split_id": "D8-RHINO-SPLITB-9307",
+  "notes": "P2 census39 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtynine_tests.cpp, data from tools/xo/family_harness/gen_censusthirtynine.py) of the kernel function(s) PerlinMarbleValue; statement narrowed to what the table pins; the part not pinned lives in D8-RHINO-SPLITB-9307; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0520",
+  "test": "extra::FamCensusThirtyNineProceduralWaves",
+  "op": "WavesValue",
+  "statement": "Waves procedural texture (kernel WavesValue): ripples around a centre (cu, cv): the value is 1/2 + 1/2 sin(2 pi frequency d + phase) with d the distance of the point from the centre, so it is 1/2 plus a sine of the distance and lies in 0 .. 1.",
+  "rest": "the texture editor panel, wave types other than circular ripples, colour output, the size of the preview and the appearance of the reference application's waves",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "at the centre the value is 1/2 sin of the phase only: phase 0, 0.5 pi and 1 at centre (0.5, 0.5)"
+   },
+   {
+    "id": "c2",
+    "text": "points at distance 0.1, 0.25, 0.3 and 0.45 from the centre in different directions with frequency 2.5 and 4 and phases 0 and 0.7"
+   }
+  ],
+  "cases": 13,
+  "corpus": "tables of 13 cases in tools/xo/family_harness/gen_censusthirtynine.py (independent Python oracle), grouped into 2 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS per case as listed in the table (1e-10 for closed forms, 1e-12 for noise sums, 1e-14 for hashed values; exact for flags, texels and refusals)"
+  },
+  "split_id": "D8-RHINO-SPLITB-9308",
+  "notes": "P2 census39 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtynine_tests.cpp, data from tools/xo/family_harness/gen_censusthirtynine.py) of the kernel function(s) WavesValue; statement narrowed to what the table pins; the part not pinned lives in D8-RHINO-SPLITB-9308; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0521",
+  "test": "extra::FamCensusThirtyNineProceduralWaveWarper",
+  "op": "WaveWarp",
+  "statement": "Wave Warper procedural texture (kernel WaveWarp): a texture point is moved sideways by a sine of its other coordinate: u' = u + amplitude sin(2 pi frequency v + phase), v' = v + amplitude sin(2 pi frequency u + phase); amplitude 0 leaves the point as it is.",
+  "rest": "the texture editor panel, warping of a connected texture's pixels, filtering at the borders and the appearance of the reference application's warper",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "amplitude 0 returns the point; amplitude 0.05 with frequency 3 and phases 0, 0.5 and 2 on four points"
+   },
+   {
+    "id": "c2",
+    "text": "negative amplitude and frequency, and u and v that differ so that the two coordinates must use each other"
+   }
+  ],
+  "cases": 17,
+  "corpus": "tables of 17 cases in tools/xo/family_harness/gen_censusthirtynine.py (independent Python oracle), grouped into 2 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS per case as listed in the table (1e-10 for closed forms, 1e-12 for noise sums, 1e-14 for hashed values; exact for flags, texels and refusals)"
+  },
+  "split_id": "D8-RHINO-SPLITB-9309",
+  "notes": "P2 census39 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtynine_tests.cpp, data from tools/xo/family_harness/gen_censusthirtynine.py) of the kernel function(s) WaveWarp; statement narrowed to what the table pins; the part not pinned lives in D8-RHINO-SPLITB-9309; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0522",
+  "test": "extra::FamCensusThirtyNineProceduralWood",
+  "op": "WoodValue",
+  "statement": "Wood procedural texture (kernel WoodValue): growth rings around the y axis: r = ring scale times the distance of (x, z) from the axis plus strength times the improved noise at the point, and the value is the fractional part r - floor(r), 0 up to (not including) 1; with strength 0 the rings are cylinders, the value is the same along y and a ring step of 1/ring scale in distance repeats the value.",
+  "rest": "the texture editor panel, ring and grain colours, ring irregularity controls other than strength and the appearance of the reference application's wood",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "strength 0: the value depends only on the distance from the axis, at (0.3, any, 0.4) with ring scale 2 and at five other points"
+   },
+   {
+    "id": "c2",
+    "text": "strength 0.4 and 1.5 over 8 scattered points with ring scale 3.7"
+   }
+  ],
+  "cases": 15,
+  "corpus": "tables of 15 cases in tools/xo/family_harness/gen_censusthirtynine.py (independent Python oracle), grouped into 2 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS per case as listed in the table (1e-10 for closed forms, 1e-12 for noise sums, 1e-14 for hashed values; exact for flags, texels and refusals)"
+  },
+  "split_id": "D8-RHINO-SPLITB-9310",
+  "notes": "P2 census39 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtynine_tests.cpp, data from tools/xo/family_harness/gen_censusthirtynine.py) of the kernel function(s) WoodValue; statement narrowed to what the table pins; the part not pinned lives in D8-RHINO-SPLITB-9310; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0507",
+  "test": "extra::FamCensusThirtyNineProceduralGradient",
+  "op": "GradientColour, ParseGradientMode",
+  "statement": "Gradient procedural texture (kernel GradientColour, GradientPosition, ParseGradientMode): a colour ramp between two colours whose position t is u (mode u), v (mode v), (u + v) / 2 (mode diagonal) or twice the distance from (1/2, 1/2) (mode radial), limited to 0 .. 1, the colour being a + (b - a) t per channel; the mode is read from its name and exactly the four names u, v, diagonal and radial are accepted, any other text being refused with a message that names it.",
+  "rest": "the texture editor panel, ramps with more than two colour stops, interpolation in other colour spaces, the appearance of the reference application's gradient and undo of mode changes",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the four modes at three points between red-brown (0.8 0.2 0.1) and blue (0.1 0.3 0.9), including a point outside the unit square that is limited"
+   },
+   {
+    "id": "c2",
+    "text": "the ends of the ramp: radial at the centre gives the first colour, at the corner (0 0) distance 0.7071 gives the second colour (limited), diagonal at (1 1) the second, u at 0 the first"
+   },
+   {
+    "id": "c3",
+    "text": "the four mode names are accepted and the mode that was read has the name that was typed; near misses are refused (capital letter, trailing space, abbreviation, empty, longer text)"
+   }
+  ],
+  "cases": 29,
+  "corpus": "tables of 29 cases in tools/xo/family_harness/gen_censusthirtynine.py (independent Python oracle), grouped into 3 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS per case as listed in the table (1e-10 for closed forms, 1e-12 for noise sums, 1e-14 for hashed values; exact for flags, texels and refusals)"
+  },
+  "split_id": "D8-RHINO-SPLITB-9311",
+  "notes": "P2 census39 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtynine_tests.cpp, data from tools/xo/family_harness/gen_censusthirtynine.py) of the kernel function(s) GradientColour, ParseGradientMode; statement narrowed to what the table pins; the part not pinned lives in D8-RHINO-SPLITB-9311; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0508",
+  "test": "extra::FamCensusThirtyNineProceduralGrid",
+  "op": "GridValue",
+  "statement": "Grid procedural texture (kernel GridValue): a line grid of cells_u by cells_v cells over the unit square (a count below 1 counts as 1), lines centred on the cell borders with the width given as a fraction of a cell limited to 0 .. 1; the value is 1 on a line (a point exactly half a width from a border is on the line) and 0 elsewhere, repeating with period 1 also for negative coordinates.",
+  "rest": "the texture editor panel, line and background colours, line widths that differ per direction, anti-aliased lines and the appearance of the reference application's grid",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "4 by 4 cells with line width 0.5: on a border (u = 0.5), half a width after a border (exactly on the line, u = 0.5625) and just beyond (not on the line, u = 0.56251), likewise half a width before the next border"
+   },
+   {
+    "id": "c2",
+    "text": "different counts per direction (2 by 5 cells), a count below 1 counted as 1, negative coordinates and a period of 1"
+   },
+   {
+    "id": "c3",
+    "text": "line width 0 leaves only the points exactly on a border, width 1 and above makes the whole square a line, a negative width counts as 0"
+   }
+  ],
+  "cases": 27,
+  "corpus": "tables of 27 cases in tools/xo/family_harness/gen_censusthirtynine.py (independent Python oracle), grouped into 3 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS per case as listed in the table (1e-10 for closed forms, 1e-12 for noise sums, 1e-14 for hashed values; exact for flags, texels and refusals)"
+  },
+  "split_id": "D8-RHINO-SPLITB-9312",
+  "notes": "P2 census39 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtynine_tests.cpp, data from tools/xo/family_harness/gen_censusthirtynine.py) of the kernel function(s) GridValue; statement narrowed to what the table pins; the part not pinned lives in D8-RHINO-SPLITB-9312; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0510",
+  "test": "extra::FamCensusThirtyNineProceduralMask",
+  "op": "MaskColour",
+  "statement": "Mask procedural texture (kernel MaskColour): the input texture colour is kept where the mask value is at or above the threshold (with the invert option, where it is below) and black elsewhere; a mask value that is not a number is never at or above the threshold.",
+  "rest": "the texture editor panel, soft mask edges, image masks and alpha channels, and the appearance of the reference application's mask",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "mask above, equal to and below the threshold 0.5, without invert"
+   },
+   {
+    "id": "c2",
+    "text": "the invert option swaps the two cases, including the equal case and a mask that is not a number"
+   }
+  ],
+  "cases": 10,
+  "corpus": "tables of 10 cases in tools/xo/family_harness/gen_censusthirtynine.py (independent Python oracle), grouped into 2 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS per case as listed in the table (1e-10 for closed forms, 1e-12 for noise sums, 1e-14 for hashed values; exact for flags, texels and refusals)"
+  },
+  "split_id": "D8-RHINO-SPLITB-9313",
+  "notes": "P2 census39 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtynine_tests.cpp, data from tools/xo/family_harness/gen_censusthirtynine.py) of the kernel function(s) MaskColour; statement narrowed to what the table pins; the part not pinned lives in D8-RHINO-SPLITB-9313; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0514",
+  "test": "extra::FamCensusThirtyNineProceduralPerturbing",
+  "op": "PerturbUv",
+  "statement": "Perturbing procedural texture (kernel PerturbUv): a texture point is moved by improved Perlin noise, u' = u + amplitude N(f u, f v, 0.37) and v' = v + amplitude N(f u, f v, 0.81) with f the frequency; amplitude 0 leaves the point as it is.",
+  "rest": "the texture editor panel, perturbing a connected texture's pixels, filtering at the borders and the appearance of the reference application's perturbing texture",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "amplitude 0 returns the point; amplitudes 0.1 and -0.2 with frequency 3.3 over 8 scattered points"
+   },
+   {
+    "id": "c2",
+    "text": "the two coordinates use different noise slices; frequency 0 reads the noise at the origin of each slice, and frequency 7.9"
+   }
+  ],
+  "cases": 12,
+  "corpus": "tables of 12 cases in tools/xo/family_harness/gen_censusthirtynine.py (independent Python oracle), grouped into 2 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS per case as listed in the table (1e-10 for closed forms, 1e-12 for noise sums, 1e-14 for hashed values; exact for flags, texels and refusals)"
+  },
+  "split_id": "D8-RHINO-SPLITB-9314",
+  "notes": "P2 census39 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtynine_tests.cpp, data from tools/xo/family_harness/gen_censusthirtynine.py) of the kernel function(s) PerturbUv; statement narrowed to what the table pins; the part not pinned lives in D8-RHINO-SPLITB-9314; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0515",
+  "test": "extra::FamCensusThirtyNineProceduralProjectionChanger",
+  "op": "ProjectPoint, ParseProjection",
+  "statement": "Projection Changer procedural texture (kernel ProjectPoint, ParseProjection): the texture coordinates of a 3D point under a chosen mapping: planar xy gives (x, y), planar xz (x, z), planar yz (y, z), cylindrical (atan2(y, x) / 2 pi + 1/2, z) and spherical (atan2(y, x) / 2 pi + 1/2, 1/2 + asin(z / r) / pi) with (1/2, 1/2) at the origin; the mapping is read from its name and exactly the five names are accepted, any other text being refused with a message that names it.",
+  "rest": "the texture editor panel, box and other projection types, the orientation of the mapping frame, seam handling and the appearance of the reference application's projection changer",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the three planar projections of the point (0.3, -0.7, 1.9) and of (-2, 5, 0.25)"
+   },
+   {
+    "id": "c2",
+    "text": "cylindrical at the four axis directions and at two further points, with a negative z"
+   },
+   {
+    "id": "c3",
+    "text": "spherical at the poles, the equator and three further points, and the origin gives the centre of the unit square"
+   },
+   {
+    "id": "c4",
+    "text": "the five mapping names are accepted and the mapping that was read has the name that was typed; near misses are refused (capital, wrong separator, missing axis, empty, a longer name)"
+   }
+  ],
+  "cases": 32,
+  "corpus": "tables of 32 cases in tools/xo/family_harness/gen_censusthirtynine.py (independent Python oracle), grouped into 4 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS per case as listed in the table (1e-10 for closed forms, 1e-12 for noise sums, 1e-14 for hashed values; exact for flags, texels and refusals)"
+  },
+  "split_id": "D8-RHINO-SPLITB-9315",
+  "notes": "P2 census39 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtynine_tests.cpp, data from tools/xo/family_harness/gen_censusthirtynine.py) of the kernel function(s) ProjectPoint, ParseProjection; statement narrowed to what the table pins; the part not pinned lives in D8-RHINO-SPLITB-9315; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0516",
+  "test": "extra::FamCensusThirtyNineProceduralResample",
+  "op": "ResampleUv",
+  "statement": "Resample procedural texture (kernel ResampleUv): texture coordinates are rescaled, u' = scale_u u + offset_u and v' = scale_v v + offset_v, then either wrapped to 0 up to (not including) 1 by dropping the whole part (also below zero) or limited to 0 .. 1.",
+  "rest": "the texture editor panel, filtering of the resampled image, the choice of the resample resolution and the appearance of the reference application's resample texture",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "scales 2 and 0.5 with offsets 0.1 and -0.2 in wrap mode over 6 scattered points, and a scale of 1 with no offset on points inside the unit square"
+   },
+   {
+    "id": "c2",
+    "text": "wrap at the integers: a result of exactly 1 becomes 0, of exactly -1 becomes 0, of -0.25 becomes 0.75, of 2.75 becomes 0.75"
+   },
+   {
+    "id": "c3",
+    "text": "limit mode: values below 0 become 0, above 1 become 1, inside stay, and exactly 0 and 1 stay"
+   }
+  ],
+  "cases": 16,
+  "corpus": "tables of 16 cases in tools/xo/family_harness/gen_censusthirtynine.py (independent Python oracle), grouped into 3 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS per case as listed in the table (1e-10 for closed forms, 1e-12 for noise sums, 1e-14 for hashed values; exact for flags, texels and refusals)"
+  },
+  "split_id": "D8-RHINO-SPLITB-9316",
+  "notes": "P2 census39 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtynine_tests.cpp, data from tools/xo/family_harness/gen_censusthirtynine.py) of the kernel function(s) ResampleUv; statement narrowed to what the table pins; the part not pinned lives in D8-RHINO-SPLITB-9316; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0517",
+  "test": "extra::FamCensusThirtyNineProceduralSimpleBitmap",
+  "op": "SampleBitmap",
+  "statement": "Simple Bitmap procedural texture (kernel SampleBitmap): a bitmap of width by height texels (row 0 at v = 0, column 0 at u = 0) is read at (u, v) with the nearest texel, column floor(u width) and row floor(v height), either wrapped modulo the size (also below zero) or limited to the first and last texel; an empty bitmap, or one whose texel count differs from width times height, reads black; a coordinate that is not finite reads index 0 and a very large one saturates its index at plus or minus 2^62 before the wrapping or limiting.",
+  "rest": "decoding image files, mip-mapped or bilinear filtering, colour management of the bitmap, flipping conventions of image files and the appearance of the reference application's bitmap texture",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the centres of the six texels of a 3 by 2 bitmap, and the lower edges of texels (u = 1/3 starts column 1, v = 1/2 starts row 1)"
+   },
+   {
+    "id": "c2",
+    "text": "limit mode takes the first texel below 0 and the last above 1, wrap mode repeats with period 1 also for negative coordinates and takes u = 1 as column 0"
+   },
+   {
+    "id": "c3",
+    "text": "an empty bitmap, one with five texels instead of six, and ones with a width or a height of 0 read black"
+   },
+   {
+    "id": "c4",
+    "text": "a bitmap of one texel is valid and is read everywhere, wrapped or limited"
+   }
+  ],
+  "cases": 32,
+  "corpus": "tables of 32 cases in tools/xo/family_harness/gen_censusthirtynine.py (independent Python oracle), grouped into 4 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS per case as listed in the table (1e-10 for closed forms, 1e-12 for noise sums, 1e-14 for hashed values; exact for flags, texels and refusals)"
+  },
+  "split_id": "D8-RHINO-SPLITB-9317",
+  "notes": "P2 census39 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtynine_tests.cpp, data from tools/xo/family_harness/gen_censusthirtynine.py) of the kernel function(s) SampleBitmap; statement narrowed to what the table pins; the part not pinned lives in D8-RHINO-SPLITB-9317; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-GH-CENSUS-0243",
+  "test": "extra::FamCensusThirtyNineGraphMapperBezier",
+  "op": "EvalMapper (Bezier)",
+  "statement": "Graph Mapper type Bezier (kernel EvalMapper, ParseMapperKind): y at x is read from the cubic Bezier curve from (0, 0) through the control points (x1, y1) and (x2, y2) to (1, 1) with x limited to 0 .. 1, the curve parameter found by 60 halvings (precision about 1e-17, pinned here to 1e-10 on y); control points whose x lies outside 0 .. 1 and a wrong count of numbers are refused with a message; the type name is read exactly (case and spaces count).",
+  "rest": "the interactive control point dragging on the canvas, domain mapping of the graph input and output ranges, snapping, saving of the graph and the appearance of the reference application's mapper",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the straight curve (control points on the diagonal 1/3, 1/3 and 2/3, 2/3) gives y = x, and an S-curve and an ease-in curve at six x values each"
+   },
+   {
+    "id": "c2",
+    "text": "x outside 0 .. 1 is limited, the curve may leave 0 .. 1 in y, control x of exactly 0 and 1 are accepted"
+   },
+   {
+    "id": "c3",
+    "text": "refusals: a control x below 0 or above 1, and 3 or 5 numbers instead of 4 (with a message)"
+   },
+   {
+    "id": "cP",
+    "text": "the eleven type names are accepted and the type that was read has the name that was typed; near misses (lower case, joined words, trailing space, empty, other names) are refused with a message that names the text"
+   }
+  ],
+  "cases": 51,
+  "corpus": "tables of 51 cases in tools/xo/family_harness/gen_censusthirtynine.py (independent Python oracle), grouped into 4 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS per case as listed in the table (1e-10 for closed forms, 1e-12 for noise sums, 1e-14 for hashed values; exact for flags, texels and refusals)"
+  },
+  "split_id": "D8-GH-SPLITB-9301",
+  "notes": "P2 census39 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtynine_tests.cpp, data from tools/xo/family_harness/gen_censusthirtynine.py) of the kernel function(s) EvalMapper (Bezier); statement narrowed to what the table pins; the part not pinned lives in D8-GH-SPLITB-9301; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-GH-CENSUS-0244",
+  "test": "extra::FamCensusThirtyNineGraphMapperConic",
+  "op": "EvalMapper (Conic)",
+  "statement": "Graph Mapper type Conic (kernel EvalMapper, ParseMapperKind): y at x is read from the rational quadratic (conic section) curve from (0, 0) with the control point (cx, cy) and weight w to (1, 1), x limited to 0 .. 1, solved in closed form by the oracle and by 60 halvings of the parameter in the kernel (precision about 1e-17, pinned here to 1e-10 on y); a control x outside 0 .. 1, a weight that is not above 0 and a wrong count of numbers are refused with a message.",
+  "rest": "the interactive control dragging on the canvas, domain mapping of the graph ranges, saving of the graph and the appearance of the reference application's mapper",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "weight 1 (a parabola arc), 3 (flatter towards the control point) and 0.4 with the control point (0.3, 0.8) at six x values each"
+   },
+   {
+    "id": "c2",
+    "text": "a control point on the diagonal with weight 1 gives y = x; x outside 0 .. 1 is limited; control x of exactly 0 and 1 are accepted; the control point of a line (0.5, 0.5) at weight 2"
+   },
+   {
+    "id": "c3",
+    "text": "refusals: control x below 0 and above 1, weight 0 and negative, two and four numbers"
+   },
+   {
+    "id": "cP",
+    "text": "the eleven type names are accepted and the type that was read has the name that was typed; near misses (lower case, joined words, trailing space, empty, other names) are refused with a message that names the text"
+   }
+  ],
+  "cases": 50,
+  "corpus": "tables of 50 cases in tools/xo/family_harness/gen_censusthirtynine.py (independent Python oracle), grouped into 4 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS per case as listed in the table (1e-10 for closed forms, 1e-12 for noise sums, 1e-14 for hashed values; exact for flags, texels and refusals)"
+  },
+  "split_id": "D8-GH-SPLITB-9302",
+  "notes": "P2 census39 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtynine_tests.cpp, data from tools/xo/family_harness/gen_censusthirtynine.py) of the kernel function(s) EvalMapper (Conic); statement narrowed to what the table pins; the part not pinned lives in D8-GH-SPLITB-9302; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-GH-CENSUS-0245",
+  "test": "extra::FamCensusThirtyNineGraphMapperGaussian",
+  "op": "EvalMapper (Gaussian)",
+  "statement": "Graph Mapper type Gaussian (kernel EvalMapper, ParseMapperKind): y = height exp(-(x - centre)^2 / (2 sigma^2)); a sigma that is not above 0 and a wrong count of numbers are refused with a message.",
+  "rest": "the interactive control on the canvas, domain mapping of the graph ranges, saving of the graph and the appearance of the reference application's mapper",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "height 1 at centre 0.5 with sigma 0.2 at six x values, height 2.5 at centre 0.3 with sigma 0.1 and 0.7, and height -1"
+   },
+   {
+    "id": "c2",
+    "text": "the peak at the centre equals the height, and the value one sigma away is height times exp(-1/2)"
+   },
+   {
+    "id": "c3",
+    "text": "refusals: sigma 0 and negative, two and four numbers"
+   },
+   {
+    "id": "cP",
+    "text": "the eleven type names are accepted and the type that was read has the name that was typed; near misses (lower case, joined words, trailing space, empty, other names) are refused with a message that names the text"
+   }
+  ],
+  "cases": 39,
+  "corpus": "tables of 39 cases in tools/xo/family_harness/gen_censusthirtynine.py (independent Python oracle), grouped into 4 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS per case as listed in the table (1e-10 for closed forms, 1e-12 for noise sums, 1e-14 for hashed values; exact for flags, texels and refusals)"
+  },
+  "split_id": "D8-GH-SPLITB-9303",
+  "notes": "P2 census39 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtynine_tests.cpp, data from tools/xo/family_harness/gen_censusthirtynine.py) of the kernel function(s) EvalMapper (Gaussian); statement narrowed to what the table pins; the part not pinned lives in D8-GH-SPLITB-9303; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-GH-CENSUS-0246",
+  "test": "extra::FamCensusThirtyNineGraphMapperLinear",
+  "op": "EvalMapper (Linear)",
+  "statement": "Graph Mapper type Linear (kernel EvalMapper, ParseMapperKind): y = slope x + offset with no limit of the range; a wrong count of numbers is refused with a message.",
+  "rest": "the interactive control on the canvas, domain mapping of the graph ranges, saving of the graph and the appearance of the reference application's mapper",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "slope 1 offset 0 gives y = x; slopes 2, -0.5 and 0 with offsets 0.25, 1 and 0.7 at six x values"
+   },
+   {
+    "id": "c2",
+    "text": "x outside 0 .. 1 is not limited: -2 and 4.5"
+   },
+   {
+    "id": "c3",
+    "text": "refusals: one and three numbers"
+   },
+   {
+    "id": "cP",
+    "text": "the eleven type names are accepted and the type that was read has the name that was typed; near misses (lower case, joined words, trailing space, empty, other names) are refused with a message that names the text"
+   }
+  ],
+  "cases": 42,
+  "corpus": "tables of 42 cases in tools/xo/family_harness/gen_censusthirtynine.py (independent Python oracle), grouped into 4 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS per case as listed in the table (1e-10 for closed forms, 1e-12 for noise sums, 1e-14 for hashed values; exact for flags, texels and refusals)"
+  },
+  "split_id": "D8-GH-SPLITB-9304",
+  "notes": "P2 census39 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtynine_tests.cpp, data from tools/xo/family_harness/gen_censusthirtynine.py) of the kernel function(s) EvalMapper (Linear); statement narrowed to what the table pins; the part not pinned lives in D8-GH-SPLITB-9304; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-GH-CENSUS-0247",
+  "test": "extra::FamCensusThirtyNineGraphMapperParabola",
+  "op": "EvalMapper (Parabola)",
+  "statement": "Graph Mapper type Parabola (kernel EvalMapper, ParseMapperKind): y = a (x - centre)^2 + d with no limit of the range; a wrong count of numbers is refused with a message.",
+  "rest": "the interactive control on the canvas, domain mapping of the graph ranges, saving of the graph and the appearance of the reference application's mapper",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a = 1, centre 0, d 0 gives x squared; a = -4, centre 0.5, d 1 (an arch) and a = 2, centre 0.3, d -0.5 at six x values"
+   },
+   {
+    "id": "c2",
+    "text": "a = 0 gives the constant d; x outside 0 .. 1 is not limited"
+   },
+   {
+    "id": "c3",
+    "text": "refusals: two and four numbers"
+   },
+   {
+    "id": "cP",
+    "text": "the eleven type names are accepted and the type that was read has the name that was typed; near misses (lower case, joined words, trailing space, empty, other names) are refused with a message that names the text"
+   }
+  ],
+  "cases": 39,
+  "corpus": "tables of 39 cases in tools/xo/family_harness/gen_censusthirtynine.py (independent Python oracle), grouped into 4 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS per case as listed in the table (1e-10 for closed forms, 1e-12 for noise sums, 1e-14 for hashed values; exact for flags, texels and refusals)"
+  },
+  "split_id": "D8-GH-SPLITB-9305",
+  "notes": "P2 census39 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtynine_tests.cpp, data from tools/xo/family_harness/gen_censusthirtynine.py) of the kernel function(s) EvalMapper (Parabola); statement narrowed to what the table pins; the part not pinned lives in D8-GH-SPLITB-9305; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-GH-CENSUS-0248",
+  "test": "extra::FamCensusThirtyNineGraphMapperPerlin",
+  "op": "EvalMapper (Perlin)",
+  "statement": "Graph Mapper type Perlin (kernel EvalMapper, ParseMapperKind): y = 1/2 + 1/2 N(frequency x + shift, 1/2, 1/2) with N the improved Perlin noise (SIGGRAPH 2002), so y lies in 0 .. 1; a wrong count of numbers is refused with a message.",
+  "rest": "the interactive control on the canvas, seeds of the reference application's own noise, domain mapping of the graph ranges and the appearance of the reference application's mapper",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "frequency 3 shift 0, frequency 7.3 shift 1.9 and frequency 1 shift 0.4 over 12 x values from -2 to 4"
+   },
+   {
+    "id": "c2",
+    "text": "frequency 0 gives the constant noise at the shift, and an integer argument gives exactly 1/2 (the noise is 0 at lattice points)"
+   },
+   {
+    "id": "c3",
+    "text": "refusals: one and three numbers"
+   },
+   {
+    "id": "cP",
+    "text": "the eleven type names are accepted and the type that was read has the name that was typed; near misses (lower case, joined words, trailing space, empty, other names) are refused with a message that names the text"
+   }
+  ],
+  "cases": 37,
+  "corpus": "tables of 37 cases in tools/xo/family_harness/gen_censusthirtynine.py (independent Python oracle), grouped into 4 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS per case as listed in the table (1e-10 for closed forms, 1e-12 for noise sums, 1e-14 for hashed values; exact for flags, texels and refusals)"
+  },
+  "split_id": "D8-GH-SPLITB-9306",
+  "notes": "P2 census39 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtynine_tests.cpp, data from tools/xo/family_harness/gen_censusthirtynine.py) of the kernel function(s) EvalMapper (Perlin); statement narrowed to what the table pins; the part not pinned lives in D8-GH-SPLITB-9306; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-GH-CENSUS-0249",
+  "test": "extra::FamCensusThirtyNineGraphMapperPower",
+  "op": "EvalMapper (Power)",
+  "statement": "Graph Mapper type Power (kernel EvalMapper, ParseMapperKind): y = max(x, 0) raised to the exponent, so a negative x is read as 0; a wrong count of numbers is refused with a message.",
+  "rest": "the interactive control on the canvas, domain mapping of the graph ranges, saving of the graph and the appearance of the reference application's mapper",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "exponents 2, 0.5, 3.3 and 1 at six x values"
+   },
+   {
+    "id": "c2",
+    "text": "a negative x reads as 0 (0 for a positive exponent, 1 for exponent 0), exponent 0 gives 1, a negative exponent, and x above 1"
+   },
+   {
+    "id": "c3",
+    "text": "refusals: no numbers and two numbers"
+   },
+   {
+    "id": "cP",
+    "text": "the eleven type names are accepted and the type that was read has the name that was typed; near misses (lower case, joined words, trailing space, empty, other names) are refused with a message that names the text"
+   }
+  ],
+  "cases": 50,
+  "corpus": "tables of 50 cases in tools/xo/family_harness/gen_censusthirtynine.py (independent Python oracle), grouped into 4 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS per case as listed in the table (1e-10 for closed forms, 1e-12 for noise sums, 1e-14 for hashed values; exact for flags, texels and refusals)"
+  },
+  "split_id": "D8-GH-SPLITB-9307",
+  "notes": "P2 census39 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtynine_tests.cpp, data from tools/xo/family_harness/gen_censusthirtynine.py) of the kernel function(s) EvalMapper (Power); statement narrowed to what the table pins; the part not pinned lives in D8-GH-SPLITB-9307; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-GH-CENSUS-0250",
+  "test": "extra::FamCensusThirtyNineGraphMapperSinc",
+  "op": "EvalMapper (Sinc)",
+  "statement": "Graph Mapper type Sinc (kernel EvalMapper, ParseMapperKind): y = amplitude sin(u) / u with u = pi frequency (x - centre), equal to the amplitude at u = 0; a wrong count of numbers is refused with a message.",
+  "rest": "the interactive control on the canvas, domain mapping of the graph ranges, saving of the graph and the appearance of the reference application's mapper",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "amplitude 1, frequency 4, centre 0.5 at six x values; amplitude 2.5, frequency 1.7, centre 0.2 at four x values"
+   },
+   {
+    "id": "c2",
+    "text": "at the centre the value is the amplitude; zeros of the sine at u = pi: x = centre + 1/frequency give 0; frequency 0 gives the amplitude everywhere; a negative amplitude"
+   },
+   {
+    "id": "c3",
+    "text": "refusals: two and four numbers"
+   },
+   {
+    "id": "cP",
+    "text": "the eleven type names are accepted and the type that was read has the name that was typed; near misses (lower case, joined words, trailing space, empty, other names) are refused with a message that names the text"
+   }
+  ],
+  "cases": 36,
+  "corpus": "tables of 36 cases in tools/xo/family_harness/gen_censusthirtynine.py (independent Python oracle), grouped into 4 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS per case as listed in the table (1e-10 for closed forms, 1e-12 for noise sums, 1e-14 for hashed values; exact for flags, texels and refusals)"
+  },
+  "split_id": "D8-GH-SPLITB-9308",
+  "notes": "P2 census39 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtynine_tests.cpp, data from tools/xo/family_harness/gen_censusthirtynine.py) of the kernel function(s) EvalMapper (Sinc); statement narrowed to what the table pins; the part not pinned lives in D8-GH-SPLITB-9308; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-GH-CENSUS-0251",
+  "test": "extra::FamCensusThirtyNineGraphMapperSine",
+  "op": "EvalMapper (Sine)",
+  "statement": "Graph Mapper type Sine (kernel EvalMapper, ParseMapperKind): y = offset + amplitude sin(2 pi frequency x + phase); a wrong count of numbers is refused with a message.",
+  "rest": "the interactive control on the canvas, domain mapping of the graph ranges, saving of the graph and the appearance of the reference application's mapper",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "amplitude 0.5, frequency 1, phase 0, offset 0.5 at six x values; amplitude 2, frequency 3.5, phase 0.8, offset -0.3 at six x values"
+   },
+   {
+    "id": "c2",
+    "text": "each of the four numbers matters: change of phase, of offset, of amplitude sign and of frequency at one x"
+   },
+   {
+    "id": "c3",
+    "text": "refusals: three and five numbers"
+   },
+   {
+    "id": "cP",
+    "text": "the eleven type names are accepted and the type that was read has the name that was typed; near misses (lower case, joined words, trailing space, empty, other names) are refused with a message that names the text"
+   }
+  ],
+  "cases": 38,
+  "corpus": "tables of 38 cases in tools/xo/family_harness/gen_censusthirtynine.py (independent Python oracle), grouped into 4 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS per case as listed in the table (1e-10 for closed forms, 1e-12 for noise sums, 1e-14 for hashed values; exact for flags, texels and refusals)"
+  },
+  "split_id": "D8-GH-SPLITB-9309",
+  "notes": "P2 census39 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtynine_tests.cpp, data from tools/xo/family_harness/gen_censusthirtynine.py) of the kernel function(s) EvalMapper (Sine); statement narrowed to what the table pins; the part not pinned lives in D8-GH-SPLITB-9309; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-GH-CENSUS-0252",
+  "test": "extra::FamCensusThirtyNineGraphMapperSineSummation",
+  "op": "EvalMapper (Sine Summation)",
+  "statement": "Graph Mapper type Sine Summation (kernel EvalMapper, ParseMapperKind): y is the sum over the waves of amplitude sin(2 pi frequency x + phase), each wave given by three numbers; a count of numbers that is not a positive multiple of 3 is refused with a message.",
+  "rest": "the interactive control on the canvas, domain mapping of the graph ranges, saving of the graph and the appearance of the reference application's mapper",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "one wave equals the plain sine without offset; two waves (1, 1, 0 and 0.5, 3, 0.4) and three waves (1, 1, 0, 0.5, 3, 0.4 and -0.8, 5.5, 1.2) at six x values"
+   },
+   {
+    "id": "c2",
+    "text": "the order of the three numbers per wave is amplitude, frequency, phase: a wave with amplitude 2, frequency 1 and phase 0.25 differs from the same numbers in another order"
+   },
+   {
+    "id": "c3",
+    "text": "refusals: no numbers, one, two, four and five numbers"
+   },
+   {
+    "id": "cP",
+    "text": "the eleven type names are accepted and the type that was read has the name that was typed; near misses (lower case, joined words, trailing space, empty, other names) are refused with a message that names the text"
+   }
+  ],
+  "cases": 42,
+  "corpus": "tables of 42 cases in tools/xo/family_harness/gen_censusthirtynine.py (independent Python oracle), grouped into 4 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS per case as listed in the table (1e-10 for closed forms, 1e-12 for noise sums, 1e-14 for hashed values; exact for flags, texels and refusals)"
+  },
+  "split_id": "D8-GH-SPLITB-9310",
+  "notes": "P2 census39 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtynine_tests.cpp, data from tools/xo/family_harness/gen_censusthirtynine.py) of the kernel function(s) EvalMapper (Sine Summation); statement narrowed to what the table pins; the part not pinned lives in D8-GH-SPLITB-9310; comparison with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-GH-CENSUS-0253",
+  "test": "extra::FamCensusThirtyNineGraphMapperSquareRoot",
+  "op": "EvalMapper (Square Root)",
+  "statement": "Graph Mapper type Square Root (kernel EvalMapper, ParseMapperKind): y = sqrt(max(x, 0)), so a negative x is read as 0; any given number is refused with a message (the type takes none).",
+  "rest": "the interactive control on the canvas, domain mapping of the graph ranges, saving of the graph and the appearance of the reference application's mapper",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "six x values from 0 to 1, x above 1 and a larger x"
+   },
+   {
+    "id": "c2",
+    "text": "negative x reads as 0"
+   },
+   {
+    "id": "c3",
+    "text": "refusals: one number given, two numbers given"
+   },
+   {
+    "id": "cP",
+    "text": "the eleven type names are accepted and the type that was read has the name that was typed; near misses (lower case, joined words, trailing space, empty, other names) are refused with a message that names the text"
+   }
+  ],
+  "cases": 31,
+  "corpus": "tables of 31 cases in tools/xo/family_harness/gen_censusthirtynine.py (independent Python oracle), grouped into 4 clauses",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "ABS per case as listed in the table (1e-10 for closed forms, 1e-12 for noise sums, 1e-14 for hashed values; exact for flags, texels and refusals)"
+  },
+  "split_id": "D8-GH-SPLITB-9311",
+  "notes": "P2 census39 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtynine_tests.cpp, data from tools/xo/family_harness/gen_censusthirtynine.py) of the kernel function(s) EvalMapper (Square Root); statement narrowed to what the table pins; the part not pinned lives in D8-GH-SPLITB-9311; comparison with the reference application's own results is not claimed."
+ }
+]
