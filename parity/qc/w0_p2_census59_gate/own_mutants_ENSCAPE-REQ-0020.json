@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 37,
+"original": "ms::MkSwitch(\"viewer.allow_scene_save\", false),",
+"mutated": "ms::MkSwitch(\"viewer.allow_scene_save\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 37,
+"original": "ms::MkSwitch(\"viewer.allow_scene_save\", false),",
+"mutated": "ms::MkSwitch(\"viewer.allow_scene_savex\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

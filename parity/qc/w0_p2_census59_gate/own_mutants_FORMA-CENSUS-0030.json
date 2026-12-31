@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 59,
+"original": "ms::MkChoice(\"issue.status\", {\"open\", \"in_progress\", \"resolved\", \"closed\"}, \"open\"),",
+"mutated": "ms::MkChoice(\"issue.status\", {\"open\", \"in_progress\", \"resolved\", \"closed\"}, \"in_progress\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 59,
+"original": "ms::MkChoice(\"issue.status\", {\"open\", \"in_progress\", \"resolved\", \"closed\"}, \"open\"),",
+"mutated": "ms::MkChoice(\"issue.statusx\", {\"open\", \"in_progress\", \"resolved\", \"closed\"}, \"open\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 59,
+"original": "ms::MkChoice(\"issue.status\", {\"open\", \"in_progress\", \"resolved\", \"closed\"}, \"open\"),",
+"mutated": "ms::MkChoice(\"issue.status\", {\"openz\", \"in_progress\", \"resolved\", \"closed\"}, \"open\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 59,
+"original": "ms::MkChoice(\"issue.status\", {\"open\", \"in_progress\", \"resolved\", \"closed\"}, \"open\"),",
+"mutated": "ms::MkChoice(\"issue.status\", {\"open\", \"in_progress\", \"resolved\"}, \"open\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

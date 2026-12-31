@@ -1,0 +1,26 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 81,
+"original": "key.substr(0, key.find('.'))",
+"mutated": "key.substr(0, key.rfind('.'))",
+"status": "killed",
+"round": "group name: split at last dot"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 167,
+"original": "if (!seen) out.push_back(g);",
+"mutated": "out.push_back(g);",
+"status": "killed",
+"round": "group list: duplicates kept"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 169,
+"original": "return out;",
+"mutated": "std::sort(out.begin(), out.end());",
+"status": "killed",
+"round": "group list: sorted instead of declaration order"
+}
+]

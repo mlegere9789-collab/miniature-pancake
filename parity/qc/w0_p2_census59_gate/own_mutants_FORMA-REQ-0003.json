@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 46,
+"original": "ms::MkWhole(\"sun.study_first_day\", 172, 1, 366),",
+"mutated": "ms::MkWhole(\"sun.study_first_day\", 173, 1, 366),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 46,
+"original": "ms::MkWhole(\"sun.study_first_day\", 172, 1, 366),",
+"mutated": "ms::MkWhole(\"sun.study_first_dayx\", 172, 1, 366),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 46,
+"original": "ms::MkWhole(\"sun.study_first_day\", 172, 1, 366),",
+"mutated": "ms::MkWhole(\"sun.study_first_day\", 172, 2, 366),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 46,
+"original": "ms::MkWhole(\"sun.study_first_day\", 172, 1, 366),",
+"mutated": "ms::MkWhole(\"sun.study_first_day\", 172, 0, 366),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 46,
+"original": "ms::MkWhole(\"sun.study_first_day\", 172, 1, 366),",
+"mutated": "ms::MkWhole(\"sun.study_first_day\", 172, 1, 367),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_collab_settings.h",
+"line": 46,
+"original": "ms::MkWhole(\"sun.study_first_day\", 172, 1, 366),",
+"mutated": "ms::MkWhole(\"sun.study_first_day\", 172, 1, 365),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]
