@@ -455,8 +455,8 @@
   "split_id": "D8-BLENDER-SPLITB-5731",
   "test": "extra::FamCensusEightyOneFcurveUnselectedOpacity",
   "program": "blender",
-  "op": "the model setting fcurve.unselected_opacity as a decimal number from 0 up to 1, default 0.25",
-  "statement": "Dino 8 keeps the Pref Edit F-Curve Visibility setting (opacity of unselected curves) as the model setting fcurve.unselected_opacity, a decimal number from 0 up to 1, default 0.25: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "op": "the model setting fcurve.unselected_opacity as a decimal number from 0.1 up to 1, default 0.25",
+  "statement": "Dino 8 keeps the Pref Edit F-Curve Visibility setting (opacity of unselected curves) as the model setting fcurve.unselected_opacity, a decimal number from 0.1 up to 1, default 0.25: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
   "corpus": "fam_censuseightyone_tests.cpp: fcurve.unselected_opacity offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -489,7 +489,7 @@
    }
   ],
   "rest": "what the setting does in the application (opacity of unselected curves), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census81 2026-12-31: test extra::FamCensusEightyOneFcurveUnselectedOpacity in dino8-kernel/tests/extra/fam_censuseightyone_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting fcurve.unselected_opacity as a decimal number from 0 up to 1, default 0.25, remainder in open row D8-BLENDER-SPLITB-5731"
+  "notes": "P2 census81 2026-12-31: test extra::FamCensusEightyOneFcurveUnselectedOpacity in dino8-kernel/tests/extra/fam_censuseightyone_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting fcurve.unselected_opacity as a decimal number from 0.1 up to 1, default 0.25, remainder in open row D8-BLENDER-SPLITB-5731"
  },
  {
   "id": "D8-BLENDER-CENSUS-1111",
@@ -1521,8 +1521,8 @@
   "split_id": "D8-BLENDER-SPLITB-5757",
   "test": "extra::FamCensusEightyOnePathsRenderOutput",
   "program": "blender",
-  "op": "the model setting paths.render_output as text of at most 120 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\"",
-  "statement": "Dino 8 keeps the Pref Paths Render Output setting (folder for render output) as the model setting paths.render_output, text of at most 120 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "op": "the model setting paths.render_output as text of at most 120 bytes with blanks around it removed, no control characters, an empty text is refused, default \"render\"",
+  "statement": "Dino 8 keeps the Pref Paths Render Output setting (folder for render output) as the model setting paths.render_output, text of at most 120 bytes with blanks around it removed, no control characters, an empty text is refused, default \"render\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
   "corpus": "fam_censuseightyone_tests.cpp: paths.render_output offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -1555,7 +1555,7 @@
    }
   ],
   "rest": "what the setting does in the application (folder for render output), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census81 2026-12-31: test extra::FamCensusEightyOnePathsRenderOutput in dino8-kernel/tests/extra/fam_censuseightyone_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting paths.render_output as text of at most 120 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\", remainder in open row D8-BLENDER-SPLITB-5757"
+  "notes": "P2 census81 2026-12-31: test extra::FamCensusEightyOnePathsRenderOutput in dino8-kernel/tests/extra/fam_censuseightyone_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting paths.render_output as text of at most 120 bytes with blanks around it removed, no control characters, an empty text is refused, default \"render\", remainder in open row D8-BLENDER-SPLITB-5757"
  },
  {
   "id": "D8-BLENDER-CENSUS-1200",
@@ -1644,8 +1644,8 @@
   "split_id": "D8-BLENDER-SPLITB-5760",
   "test": "extra::FamCensusEightyOnePathsTemporaryFiles",
   "program": "blender",
-  "op": "the model setting paths.temporary_files as text of at most 120 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\"",
-  "statement": "Dino 8 keeps the Pref Paths Temporary Files setting (folder for temp files) as the model setting paths.temporary_files, text of at most 120 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "op": "the model setting paths.temporary_files as text of at most 120 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"temp\"",
+  "statement": "Dino 8 keeps the Pref Paths Temporary Files setting (folder for temp files) as the model setting paths.temporary_files, text of at most 120 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"temp\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
   "corpus": "fam_censuseightyone_tests.cpp: paths.temporary_files offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -1678,7 +1678,7 @@
    }
   ],
   "rest": "what the setting does in the application (folder for temp files), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census81 2026-12-31: test extra::FamCensusEightyOnePathsTemporaryFiles in dino8-kernel/tests/extra/fam_censuseightyone_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting paths.temporary_files as text of at most 120 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\", remainder in open row D8-BLENDER-SPLITB-5760"
+  "notes": "P2 census81 2026-12-31: test extra::FamCensusEightyOnePathsTemporaryFiles in dino8-kernel/tests/extra/fam_censuseightyone_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting paths.temporary_files as text of at most 120 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"temp\", remainder in open row D8-BLENDER-SPLITB-5760"
  },
  {
   "id": "D8-BLENDER-CENSUS-1204",
@@ -2259,8 +2259,8 @@
   "split_id": "D8-BLENDER-SPLITB-5775",
   "test": "extra::FamCensusEightyOneMaterialViewportRoughness",
   "program": "blender",
-  "op": "the model setting material.viewport_roughness as a decimal number from 0 up to 1, default 0.4",
-  "statement": "Dino 8 keeps the Material Viewport Display Roughness setting (roughness in solid view) as the model setting material.viewport_roughness, a decimal number from 0 up to 1, default 0.4: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "op": "the model setting material.viewport_roughness as a decimal number above 0 up to 1, default 0.4",
+  "statement": "Dino 8 keeps the Material Viewport Display Roughness setting (roughness in solid view) as the model setting material.viewport_roughness, a decimal number above 0 up to 1, default 0.4: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
   "corpus": "fam_censuseightyone_tests.cpp: material.viewport_roughness offered the oracle's accepted and refused texts, saved and reloaded, loaded from 19 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -2293,7 +2293,7 @@
    }
   ],
   "rest": "what the setting does in the application (roughness in solid view), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census81 2026-12-31: test extra::FamCensusEightyOneMaterialViewportRoughness in dino8-kernel/tests/extra/fam_censuseightyone_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting material.viewport_roughness as a decimal number from 0 up to 1, default 0.4, remainder in open row D8-BLENDER-SPLITB-5775"
+  "notes": "P2 census81 2026-12-31: test extra::FamCensusEightyOneMaterialViewportRoughness in dino8-kernel/tests/extra/fam_censuseightyone_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting material.viewport_roughness as a decimal number above 0 up to 1, default 0.4, remainder in open row D8-BLENDER-SPLITB-5775"
  },
  {
   "id": "D8-BLENDER-CENSUS-1047",

@@ -36,7 +36,7 @@ SPEC = [
     (R + "1106", "keyframes.only_insert_needed", "b", False, None, "Pref Edit Keyframes Only Insert Needed", "only key changed values"),
     (R + "1107", "keyframes.visual_keying", "b", False, None, "Pref Edit Keyframes Visual Keying", "key the visual transform"),
     (R + "1108", "keyframes.auto_keying", "b", False, None, "Pref Edit Keyframes Auto Keying", "key on change"),
-    (R + "1110", "fcurve.unselected_opacity", "r", 0.25, (0.0, 1.0, False), "Pref Edit F-Curve Visibility", "opacity of unselected curves"),
+    (R + "1110", "fcurve.unselected_opacity", "r", 0.25, (0.1, 1.0, False), "Pref Edit F-Curve Visibility", "opacity of unselected curves"),
     (R + "1111", "duplicate.armature", "b", False, None, "Pref Edit Duplicate Data Armature", "duplicate armatures on copy"),
     (R + "1112", "duplicate.curve", "b", False, None, "Pref Edit Duplicate Data Curve", "duplicate curves on copy"),
     (R + "1113", "duplicate.lattice", "b", False, None, "Pref Edit Duplicate Data Lattice", "duplicate lattices on copy"),
@@ -62,10 +62,10 @@ SPEC = [
     (R + "1194", "save.default_relative_paths", "b", True, None, "Pref Save Default Relative Paths", "use relative paths"),
     (R + "1195", "save.auto_execution", "b", False, None, "Pref Save Auto Execution", "run Python scripts on load"),
     (R + "1196", "save.file_preview", "c", 'auto', ['none', 'screenshot', 'auto'], "Pref Save File Preview Type", "choose file previews"),
-    (R + "1199", "paths.render_output", "t", '', (120, True), "Pref Paths Render Output", "folder for render output"),
+    (R + "1199", "paths.render_output", "t", 'render', (120, False), "Pref Paths Render Output", "folder for render output"),
     (R + "1200", "paths.scripts", "t", '', (120, True), "Pref Paths Scripts", "folder for scripts"),
     (R + "1201", "paths.sounds", "t", '', (120, True), "Pref Paths Sounds", "folder for sounds"),
-    (R + "1202", "paths.temporary_files", "t", '', (120, True), "Pref Paths Temporary Files", "folder for temp files"),
+    (R + "1202", "paths.temporary_files", "t", 'temp', (120, True), "Pref Paths Temporary Files", "folder for temp files"),
     (R + "1204", "paths.i18n_branches", "t", '', (120, True), "Pref Paths I18n Branches", "folder for translation branches"),
     (R + "1205", "paths.image_editor", "t", '', (120, True), "Pref Paths Image Editor", "path of external image editor"),
     (R + "1206", "paths.animation_player", "t", '', (120, True), "Pref Paths Animation Player", "path of external player"),
@@ -80,7 +80,7 @@ SPEC = [
     (R + "1084", "theme.viewport_3d_background", "k", '#3D3D3D', None, "Pref Theme 3D Viewport", "colours for the 3D viewport"),
     (R + "1088", "theme.node_editor_background", "k", '#303030', None, "Pref Theme Node Editor", "colours for node editors"),
     (R + "1044", "material.viewport_metallic", "r", 0.0, (0.0, 1.0, False), "Material Viewport Display Metallic", "metallic in solid view"),
-    (R + "1045", "material.viewport_roughness", "r", 0.4, (0.0, 1.0, False), "Material Viewport Display Roughness", "roughness in solid view"),
+    (R + "1045", "material.viewport_roughness", "r", 0.4, (0.0, 1.0, True), "Material Viewport Display Roughness", "roughness in solid view"),
     (R + "1047", "material.link", "c", 'data', ['data', 'object'], "Material Link", "choose data or object linking"),
     (R + "0719", "render.simplify_grease_pencil", "b", True, None, "Simplify Grease Pencil", "options to disable grease pencil features"),
     (R + "0769", "render.fast_gi", "b", False, None, "EEVEE Fast GI", "approximate global illumination quickly"),
@@ -225,7 +225,7 @@ def offers(spec):
             for sgn in ("", "-"):
                 for m10 in ("1.2345678907", "1.2345678901234", "1.234567890149", "9.876543210987654", "1.00000000004"):
                     cands.append("%s%se%d" % (sgn, m10, e))
-        cands += ["12.345678901234", "0.12345678901", "0.123456789012345", "-12.345678901234", "-0.12345678901", "0.99999999994", "0.99999999996"]
+        cands += [g12(mid) + ".5", g12(lo + 0.3 * (hi - lo)) + "." + "5.5", "12.345678901234", "0.12345678901", "0.123456789012345", "-12.345678901234", "-0.12345678901", "0.99999999994", "0.99999999996"]
         cands += ["%.3e" % mid,"+" + repr(mid), " " + repr(mid) + " ", "." + "5", "5.", "0", "-0", "-0.0", str(int(hi)), str(int(hi) + 1), "1e999", "-1e999", "nan", "inf", "-inf", "", "abc", "1.2.3",
                   "0x1p3", "1,5", "1 2", "e5", ".", "+", "1e", "1e+", "--1", "1d2", "1f", "٣", g12(mid) + "e0", g12(mid) + "E+0", g12(mid) + "e-0", g12(mid) + "e00", g12(mid / 10.0) + "e1", g12(mid * 10.0) + "e-1", "\t" + g12(mid), g12(mid) + "\t"]
     elif kind == "k":
