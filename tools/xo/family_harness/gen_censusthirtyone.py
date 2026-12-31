@@ -599,7 +599,7 @@ def case_list(kind, coll, p, rng):
         if p["names"]:
             vals = list(p["names"]) + ["poly", "", "CATMULL|POLY", "2", " POLY"]
         elif f in ("a", "b"):
-            vals = ["0", "1", "0.5", "0.25", "1.5", "-0.25", "1.0000001", "-0.0000001", "nan", "inf", "x", "", "2", "1_0", "0.123456789012", "0.12345678905678", "-0.1234567890123"]
+            vals = ["0", "1", "0.5", "0.25", "1.5", "-0.25", "1.0000001", "-0.0000001", "nan", "inf", "x", "", "2", "1_0", "0.123456789012", "0.12345678905678", "-0.1234567890123", "1234567890.1", "12345678901", "123456789012", "1234567890123", "-1.234567890123e+15", "1.2345678901e-9", "4.56789012345e-5"]
         else:
             vals = ["0", "9", "5", "10", "-1", "x", "2.5", "", "1e1", "05"]
         for v in vals:
@@ -624,13 +624,16 @@ def case_list(kind, coll, p, rng):
         add("start with more than ten digits", {}, [item(1, "G1", a=0.123456789012, b=0.5, sel=1), item(2, "G2", a=3, b=4, sel=1)], exact=True)
         add("end with more than ten digits", {}, [item(1, "G1", a=100000.12345678, b=0.00123456789012, sel=1), item(2, "G2", a=3.5, b=4, sel=1)], exact=True)
         add("start and end with fourteen digits", {}, [item(1, "G1", a=0.12345678905678, b=1.00000000123456, sel=1)], exact=True)
+        add("start with eleven digits, end with twelve", {}, [item(1, "G1", a=12345678901, b=0.123456789012, sel=1)], exact=True)
+        add("start with thirteen digits, end in exponent form", {}, [item(1, "G1", a=1234567890123, b=1.234567890123e-9, sel=1)], exact=True)
+        add("start in large exponent form, end with eleven digits", {}, [item(1, "G1", a=-1.2345678901e+15, b=0.12345678901, sel=1)], exact=True)
         add("nothing selected", {}, [item(1, "G1", a=7, b=3)])
         add("empty collection", {}, [])
     elif kind == "snap":
         base = lambda: noisy(rng, 4, "P", [0, 1, 1, 0])
         for v in ("12", "0", "-3.5", "0.125", "1e3", "+5", ".5", "5."):
             add("to %s" % v, {"to": v}, base())
-        for v in ("0.12345678905678", "-123456789.0123456", "1.23456789012345e-7"):
+        for v in ("0.12345678905678", "-123456789.0123456", "1.23456789012345e-7", "12345678901", "-123456789012", "1234567890123", "1.234567890123e+20", "-9.87654321012e-12", "0.00001234567890123"):
             add("to %s, more than ten significant digits, the saved text rounds to ten" % v, {"to": v}, base())
         add("long numbers in the saved document, rounded to ten digits when saved", {"to": "7"}, base(), exact=True)
         for bad in ("", "x", "nan", "inf", "-inf", " 5", "5 ", "1_0", "5_", "1e", "--5", "+-5", "1 2"):

@@ -26848,13 +26848,67 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      nullptr},
+    {"value '1.2345678901e-9'", "strokes.set_opacity", {{"value", "1.2345678901e-9"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strokes active=0 next=6
+item id=1 name=X1 sel=1 hid=1 lock=0 mute=1 group=1 kind=0 tag=8 x=-3 y=1 a=12 b=5
+item id=2 name=X2 sel=0 hid=0 lock=1 mute=0 group=0 kind=2 tag=3 x=1 y=2 a=15 b=4
+item id=3 name=X3 sel=1 hid=1 lock=0 mute=1 group=3 kind=0 tag=8 x=2 y=-3 a=10 b=7
+item id=4 name=X4 sel=0 hid=1 lock=1 mute=0 group=3 kind=1 tag=8 x=3 y=3 a=16 b=4
+item id=5 name=X5 sel=0 hid=0 lock=0 mute=1 group=2 kind=2 tag=2 x=4 y=-1 a=12 b=2
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strokes active=0 next=6
+item id=1 name=X1 sel=1 hid=1 lock=0 mute=1 group=1 kind=0 tag=8 x=-3 y=1 a=1.23456789e-09 b=5
+item id=2 name=X2 sel=0 hid=0 lock=1 mute=0 group=0 kind=2 tag=3 x=1 y=2 a=15 b=4
+item id=3 name=X3 sel=1 hid=1 lock=0 mute=1 group=3 kind=0 tag=8 x=2 y=-3 a=1.23456789e-09 b=7
+item id=4 name=X4 sel=0 hid=1 lock=1 mute=0 group=3 kind=1 tag=8 x=3 y=3 a=16 b=4
+item id=5 name=X5 sel=0 hid=0 lock=0 mute=1 group=2 kind=2 tag=2 x=4 y=-1 a=12 b=2
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     nullptr},
+    {"value '4.56789012345e-5'", "strokes.set_opacity", {{"value", "4.56789012345e-5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strokes active=0 next=6
+item id=1 name=X1 sel=1 hid=1 lock=0 mute=0 group=1 kind=1 tag=0 x=-1 y=5 a=13 b=6
+item id=2 name=X2 sel=0 hid=1 lock=1 mute=1 group=1 kind=1 tag=4 x=2 y=1 a=18 b=3
+item id=3 name=X3 sel=1 hid=1 lock=0 mute=0 group=3 kind=4 tag=7 x=-2 y=2 a=14 b=3
+item id=4 name=X4 sel=0 hid=0 lock=1 mute=1 group=3 kind=2 tag=3 x=5 y=-2 a=10 b=1
+item id=5 name=X5 sel=0 hid=1 lock=0 mute=0 group=2 kind=1 tag=6 x=-1 y=0 a=6 b=6
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strokes active=0 next=6
+item id=1 name=X1 sel=1 hid=1 lock=0 mute=0 group=1 kind=1 tag=0 x=-1 y=5 a=4.567890123e-05 b=6
+item id=2 name=X2 sel=0 hid=1 lock=1 mute=1 group=1 kind=1 tag=4 x=2 y=1 a=18 b=3
+item id=3 name=X3 sel=1 hid=1 lock=0 mute=0 group=3 kind=4 tag=7 x=-2 y=2 a=4.567890123e-05 b=3
+item id=4 name=X4 sel=0 hid=0 lock=1 mute=1 group=3 kind=2 tag=3 x=5 y=-2 a=10 b=1
+item id=5 name=X5 sel=0 hid=1 lock=0 mute=0 group=2 kind=1 tag=6 x=-1 y=0 a=6 b=6
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     nullptr},
     {"all selected", "strokes.set_opacity", {{"value", "1"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strokes active=0 next=4
-item id=1 name=X1 sel=1 hid=0 lock=0 mute=1 group=0 kind=1 tag=7 x=2 y=0 a=8 b=9
-item id=2 name=X2 sel=1 hid=0 lock=0 mute=1 group=0 kind=1 tag=5 x=-1 y=0 a=10 b=3
-item id=3 name=X3 sel=1 hid=1 lock=0 mute=0 group=0 kind=3 tag=6 x=3 y=-3 a=5 b=1
+item id=1 name=X1 sel=1 hid=1 lock=0 mute=0 group=2 kind=4 tag=0 x=6 y=0 a=11 b=3
+item id=2 name=X2 sel=1 hid=1 lock=0 mute=0 group=0 kind=4 tag=1 x=3 y=1 a=11 b=7
+item id=3 name=X3 sel=1 hid=1 lock=1 mute=0 group=0 kind=0 tag=4 x=-2 y=2 a=13 b=7
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
@@ -26862,9 +26916,9 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strokes active=0 next=4
-item id=1 name=X1 sel=1 hid=0 lock=0 mute=1 group=0 kind=1 tag=7 x=2 y=0 a=1 b=9
-item id=2 name=X2 sel=1 hid=0 lock=0 mute=1 group=0 kind=1 tag=5 x=-1 y=0 a=1 b=3
-item id=3 name=X3 sel=1 hid=1 lock=0 mute=0 group=0 kind=3 tag=6 x=3 y=-3 a=1 b=1
+item id=1 name=X1 sel=1 hid=1 lock=0 mute=0 group=2 kind=4 tag=0 x=6 y=0 a=1 b=3
+item id=2 name=X2 sel=1 hid=1 lock=0 mute=0 group=0 kind=4 tag=1 x=3 y=1 a=1 b=7
+item id=3 name=X3 sel=1 hid=1 lock=1 mute=0 group=0 kind=0 tag=4 x=-2 y=2 a=1 b=7
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
@@ -26875,11 +26929,11 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strokes active=0 next=6
-item id=1 name=X1 sel=1 hid=1 lock=0 mute=1 group=0 kind=4 tag=9 x=6 y=-1 a=6 b=9
-item id=2 name=X2 sel=0 hid=0 lock=1 mute=1 group=2 kind=1 tag=8 x=-3 y=6 a=5 b=9
-item id=3 name=X3 sel=1 hid=0 lock=1 mute=0 group=3 kind=3 tag=6 x=0 y=1 a=15 b=9
-item id=4 name=X4 sel=0 hid=1 lock=1 mute=0 group=1 kind=3 tag=1 x=3 y=-2 a=12 b=6
-item id=5 name=X5 sel=0 hid=0 lock=1 mute=1 group=2 kind=0 tag=0 x=4 y=5 a=14 b=5
+item id=1 name=X1 sel=1 hid=1 lock=0 mute=1 group=1 kind=4 tag=7 x=5 y=6 a=6 b=6
+item id=2 name=X2 sel=0 hid=1 lock=1 mute=0 group=3 kind=1 tag=4 x=4 y=4 a=13 b=8
+item id=3 name=X3 sel=1 hid=1 lock=1 mute=0 group=2 kind=3 tag=7 x=2 y=-2 a=16 b=9
+item id=4 name=X4 sel=0 hid=1 lock=1 mute=0 group=2 kind=2 tag=4 x=3 y=-1 a=0 b=4
+item id=5 name=X5 sel=0 hid=1 lock=0 mute=1 group=3 kind=0 tag=1 x=2 y=-3 a=20 b=8
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
@@ -26887,11 +26941,11 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strokes active=0 next=6
-item id=1 name=X1 sel=1 hid=1 lock=0 mute=1 group=0 kind=4 tag=9 x=6 y=-1 a=0.5 b=9
-item id=2 name=X2 sel=0 hid=0 lock=1 mute=1 group=2 kind=1 tag=8 x=-3 y=6 a=5 b=9
-item id=3 name=X3 sel=1 hid=0 lock=1 mute=0 group=3 kind=3 tag=6 x=0 y=1 a=0.5 b=9
-item id=4 name=X4 sel=0 hid=1 lock=1 mute=0 group=1 kind=3 tag=1 x=3 y=-2 a=12 b=6
-item id=5 name=X5 sel=0 hid=0 lock=1 mute=1 group=2 kind=0 tag=0 x=4 y=5 a=14 b=5
+item id=1 name=X1 sel=1 hid=1 lock=0 mute=1 group=1 kind=4 tag=7 x=5 y=6 a=0.5 b=6
+item id=2 name=X2 sel=0 hid=1 lock=1 mute=0 group=3 kind=1 tag=4 x=4 y=4 a=13 b=8
+item id=3 name=X3 sel=1 hid=1 lock=1 mute=0 group=2 kind=3 tag=7 x=2 y=-2 a=0.5 b=9
+item id=4 name=X4 sel=0 hid=1 lock=1 mute=0 group=2 kind=2 tag=4 x=3 y=-1 a=0 b=4
+item id=5 name=X5 sel=0 hid=1 lock=0 mute=1 group=3 kind=0 tag=1 x=2 y=-3 a=20 b=8
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
@@ -26900,11 +26954,11 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strokes active=0 next=6
-item id=1 name=X1 sel=1 hid=1 lock=0 mute=1 group=0 kind=4 tag=9 x=6 y=-1 a=6 b=9
-item id=2 name=X2 sel=0 hid=0 lock=1 mute=1 group=2 kind=1 tag=8 x=-3 y=6 a=5 b=9
-item id=3 name=X3 sel=1 hid=0 lock=1 mute=0 group=3 kind=3 tag=6 x=0 y=1 a=15 b=9
-item id=4 name=X4 sel=0 hid=1 lock=1 mute=0 group=1 kind=3 tag=1 x=3 y=-2 a=12 b=6
-item id=5 name=X5 sel=0 hid=0 lock=1 mute=1 group=2 kind=0 tag=0 x=4 y=5 a=14 b=5
+item id=1 name=X1 sel=1 hid=1 lock=0 mute=1 group=1 kind=4 tag=7 x=5 y=6 a=6 b=6
+item id=2 name=X2 sel=0 hid=1 lock=1 mute=0 group=3 kind=1 tag=4 x=4 y=4 a=13 b=8
+item id=3 name=X3 sel=1 hid=1 lock=1 mute=0 group=2 kind=3 tag=7 x=2 y=-2 a=16 b=9
+item id=4 name=X4 sel=0 hid=1 lock=1 mute=0 group=2 kind=2 tag=4 x=3 y=-1 a=0 b=4
+item id=5 name=X5 sel=0 hid=1 lock=0 mute=1 group=3 kind=0 tag=1 x=2 y=-3 a=20 b=8
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.123456789051 b=1.2345678956e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.8912345 a=0 b=0
@@ -27088,7 +27142,7 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      "",
      "value must be a number from 0 to 1",
      nullptr},
-    {"value missing", "strokes.set_opacity", {},
+    {"value '1234567890.1'", "strokes.set_opacity", {{"value", "1234567890.1"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strokes active=0 next=6
@@ -27102,15 +27156,95 @@ item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
 )DOC",
      "",
+     "value must be a number from 0 to 1",
+     nullptr},
+    {"value '12345678901'", "strokes.set_opacity", {{"value", "12345678901"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strokes active=0 next=6
+item id=1 name=X1 sel=1 hid=0 lock=0 mute=1 group=0 kind=4 tag=5 x=-3 y=-3 a=8 b=9
+item id=2 name=X2 sel=0 hid=1 lock=0 mute=0 group=1 kind=4 tag=9 x=2 y=2 a=9 b=8
+item id=3 name=X3 sel=1 hid=1 lock=0 mute=1 group=0 kind=4 tag=0 x=5 y=5 a=12 b=4
+item id=4 name=X4 sel=0 hid=0 lock=0 mute=1 group=0 kind=1 tag=7 x=2 y=0 a=8 b=9
+item id=5 name=X5 sel=0 hid=0 lock=0 mute=1 group=0 kind=1 tag=5 x=-1 y=0 a=10 b=3
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "value must be a number from 0 to 1",
+     nullptr},
+    {"value '123456789012'", "strokes.set_opacity", {{"value", "123456789012"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strokes active=0 next=6
+item id=1 name=X1 sel=1 hid=1 lock=0 mute=0 group=0 kind=3 tag=6 x=3 y=-3 a=5 b=1
+item id=2 name=X2 sel=0 hid=1 lock=0 mute=1 group=0 kind=4 tag=9 x=6 y=-1 a=6 b=9
+item id=3 name=X3 sel=1 hid=0 lock=1 mute=1 group=2 kind=1 tag=8 x=-3 y=6 a=5 b=9
+item id=4 name=X4 sel=0 hid=0 lock=1 mute=0 group=3 kind=3 tag=6 x=0 y=1 a=15 b=9
+item id=5 name=X5 sel=0 hid=1 lock=1 mute=0 group=1 kind=3 tag=1 x=3 y=-2 a=12 b=6
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "value must be a number from 0 to 1",
+     nullptr},
+    {"value '1234567890123'", "strokes.set_opacity", {{"value", "1234567890123"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strokes active=0 next=6
+item id=1 name=X1 sel=1 hid=0 lock=1 mute=1 group=2 kind=0 tag=0 x=4 y=5 a=14 b=5
+item id=2 name=X2 sel=0 hid=0 lock=1 mute=0 group=0 kind=3 tag=7 x=1 y=-2 a=7 b=1
+item id=3 name=X3 sel=1 hid=0 lock=1 mute=1 group=1 kind=3 tag=1 x=-2 y=4 a=14 b=2
+item id=4 name=X4 sel=0 hid=1 lock=1 mute=0 group=1 kind=1 tag=5 x=-1 y=-2 a=13 b=1
+item id=5 name=X5 sel=0 hid=1 lock=0 mute=1 group=0 kind=4 tag=9 x=5 y=-1 a=0 b=8
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "value must be a number from 0 to 1",
+     nullptr},
+    {"value '-1.234567890123e+15'", "strokes.set_opacity", {{"value", "-1.234567890123e+15"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strokes active=0 next=6
+item id=1 name=X1 sel=1 hid=1 lock=1 mute=0 group=1 kind=0 tag=5 x=1 y=2 a=20 b=4
+item id=2 name=X2 sel=0 hid=1 lock=1 mute=1 group=2 kind=0 tag=2 x=-1 y=1 a=3 b=8
+item id=3 name=X3 sel=1 hid=1 lock=1 mute=0 group=1 kind=1 tag=3 x=6 y=1 a=8 b=9
+item id=4 name=X4 sel=0 hid=0 lock=1 mute=1 group=0 kind=1 tag=5 x=-2 y=5 a=20 b=7
+item id=5 name=X5 sel=0 hid=1 lock=1 mute=0 group=0 kind=1 tag=3 x=0 y=-3 a=13 b=1
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "value must be a number from 0 to 1",
+     nullptr},
+    {"value missing", "strokes.set_opacity", {},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strokes active=0 next=6
+item id=1 name=X1 sel=1 hid=0 lock=1 mute=1 group=3 kind=0 tag=4 x=5 y=-3 a=5 b=6
+item id=2 name=X2 sel=0 hid=1 lock=0 mute=1 group=3 kind=1 tag=0 x=5 y=-1 a=0 b=1
+item id=3 name=X3 sel=1 hid=1 lock=0 mute=0 group=1 kind=4 tag=7 x=1 y=-3 a=9 b=7
+item id=4 name=X4 sel=0 hid=0 lock=0 mute=0 group=3 kind=3 tag=5 x=1 y=4 a=5 b=3
+item id=5 name=X5 sel=0 hid=0 lock=1 mute=0 group=3 kind=3 tag=3 x=4 y=-1 a=4 b=6
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
      "argument value is missing",
      nullptr},
     {"nothing selected", "strokes.set_opacity", {{"value", "0"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strokes active=0 next=4
-item id=1 name=X1 sel=0 hid=0 lock=0 mute=1 group=0 kind=4 tag=5 x=-3 y=-3 a=8 b=9
-item id=2 name=X2 sel=0 hid=1 lock=0 mute=0 group=1 kind=4 tag=9 x=2 y=2 a=9 b=8
-item id=3 name=X3 sel=0 hid=1 lock=0 mute=1 group=0 kind=4 tag=0 x=5 y=5 a=12 b=4
+item id=1 name=X1 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=7 x=2 y=3 a=6 b=1
+item id=2 name=X2 sel=0 hid=0 lock=0 mute=1 group=0 kind=4 tag=5 x=3 y=-1 a=4 b=1
+item id=3 name=X3 sel=0 hid=0 lock=1 mute=1 group=2 kind=3 tag=5 x=0 y=6 a=9 b=7
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
@@ -27576,6 +27710,90 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 setting keep=7
 collection strips active=0 next=2
 item id=1 name=G1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=0.12345678905678 b=1.00000000123456
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.123456789051 b=1.2345678956e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.8912345 a=0 b=0
+)DOC"},
+    {"start with eleven digits, end with twelve", "strips.set_range_to_strips", {},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=2
+item id=1 name=G1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=1.23456789e+10 b=0.123456789
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     R"DOC(dino8-editor-document 1
+setting keep=7
+setting range_end=1.23456789e+10
+setting range_start=1.23456789e+10
+collection strips active=0 next=2
+item id=1 name=G1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=1.23456789e+10 b=0.123456789
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=2
+item id=1 name=G1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=12345678901 b=0.123456789012
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.123456789051 b=1.2345678956e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.8912345 a=0 b=0
+)DOC"},
+    {"start with thirteen digits, end in exponent form", "strips.set_range_to_strips", {},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=2
+item id=1 name=G1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=1.23456789e+12 b=1.23456789e-09
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     R"DOC(dino8-editor-document 1
+setting keep=7
+setting range_end=1.23456789e+12
+setting range_start=1.23456789e+12
+collection strips active=0 next=2
+item id=1 name=G1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=1.23456789e+12 b=1.23456789e-09
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=2
+item id=1 name=G1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=1234567890123 b=1.234567890123e-09
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.123456789051 b=1.2345678956e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.8912345 a=0 b=0
+)DOC"},
+    {"start in large exponent form, end with eleven digits", "strips.set_range_to_strips", {},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=2
+item id=1 name=G1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=-1.23456789e+15 b=0.123456789
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     R"DOC(dino8-editor-document 1
+setting keep=7
+setting range_end=-1.23456789e+15
+setting range_start=-1.23456789e+15
+collection strips active=0 next=2
+item id=1 name=G1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=-1.23456789e+15 b=0.123456789
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=2
+item id=1 name=G1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=-1234567890100000.0 b=0.12345678901
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.123456789051 b=1.2345678956e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.8912345 a=0 b=0
@@ -28058,7 +28276,7 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      nullptr},
-    {"long numbers in the saved document, rounded to ten digits when saved", "strips.snap", {{"to", "7"}},
+    {"to 12345678901, more than ten significant digits, the saved text rounds to ten", "strips.snap", {{"to", "12345678901"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=5
@@ -28074,29 +28292,16 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 setting keep=7
 collection strips active=0 next=5
 item id=1 name=P1 sel=0 hid=1 lock=0 mute=0 group=1 kind=3 tag=3 x=5 y=6 a=8 b=8
-item id=2 name=P2 sel=1 hid=0 lock=0 mute=0 group=3 kind=4 tag=4 x=3 y=1 a=7 b=1
-item id=3 name=P3 sel=1 hid=1 lock=1 mute=0 group=1 kind=1 tag=1 x=4 y=0 a=7 b=2
+item id=2 name=P2 sel=1 hid=0 lock=0 mute=0 group=3 kind=4 tag=4 x=3 y=1 a=1.23456789e+10 b=1
+item id=3 name=P3 sel=1 hid=1 lock=1 mute=0 group=1 kind=1 tag=1 x=4 y=0 a=1.23456789e+10 b=2
 item id=4 name=P4 sel=0 hid=1 lock=0 mute=0 group=0 kind=3 tag=8 x=-2 y=3 a=1 b=4
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
 )DOC",
      "",
-     R"DOC(dino8-editor-document 1
-setting keep=7
-collection strips active=0 next=5
-item id=1 name=P1 sel=0 hid=1 lock=0 mute=0 group=1 kind=3 tag=3 x=5 y=6 a=8 b=8
-item id=2 name=P2 sel=1 hid=0 lock=0 mute=0 group=3 kind=4 tag=4 x=3 y=1 a=7 b=1
-item id=3 name=P3 sel=1 hid=1 lock=1 mute=0 group=1 kind=1 tag=1 x=4 y=0 a=20 b=2
-item id=4 name=P4 sel=0 hid=1 lock=0 mute=0 group=0 kind=3 tag=8 x=-2 y=3 a=1 b=4
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.123456789051 b=1.2345678956e-07
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.8912345 a=0 b=0
-)DOC"},
-};
-
-inline const std::vector<Case> k_seq0076_c3 = {
-    {"bad value ''", "strips.snap", {{"to", ""}},
+     nullptr},
+    {"to -123456789012, more than ten significant digits, the saved text rounds to ten", "strips.snap", {{"to", "-123456789012"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=5
@@ -28108,10 +28313,20 @@ collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
 )DOC",
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=5
+item id=1 name=P1 sel=0 hid=0 lock=0 mute=0 group=1 kind=4 tag=8 x=6 y=-1 a=7 b=5
+item id=2 name=P2 sel=1 hid=0 lock=1 mute=1 group=1 kind=4 tag=1 x=1 y=0 a=-1.23456789e+11 b=7
+item id=3 name=P3 sel=1 hid=0 lock=0 mute=0 group=1 kind=3 tag=6 x=1 y=-2 a=-1.23456789e+11 b=1
+item id=4 name=P4 sel=0 hid=0 lock=0 mute=1 group=2 kind=2 tag=6 x=6 y=-3 a=17 b=9
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
      "",
-     "argument to must be a finite number",
      nullptr},
-    {"bad value 'x'", "strips.snap", {{"to", "x"}},
+    {"to 1234567890123, more than ten significant digits, the saved text rounds to ten", "strips.snap", {{"to", "1234567890123"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=5
@@ -28123,10 +28338,20 @@ collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
 )DOC",
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=5
+item id=1 name=P1 sel=0 hid=0 lock=1 mute=0 group=0 kind=3 tag=4 x=2 y=6 a=9 b=1
+item id=2 name=P2 sel=1 hid=0 lock=1 mute=1 group=1 kind=4 tag=8 x=3 y=-1 a=1.23456789e+12 b=6
+item id=3 name=P3 sel=1 hid=0 lock=0 mute=0 group=0 kind=2 tag=4 x=2 y=-3 a=1.23456789e+12 b=8
+item id=4 name=P4 sel=0 hid=0 lock=1 mute=0 group=1 kind=3 tag=3 x=4 y=5 a=5 b=4
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
      "",
-     "argument to must be a finite number",
      nullptr},
-    {"bad value 'nan'", "strips.snap", {{"to", "nan"}},
+    {"to 1.234567890123e+20, more than ten significant digits, the saved text rounds to ten", "strips.snap", {{"to", "1.234567890123e+20"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=5
@@ -28138,10 +28363,20 @@ collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
 )DOC",
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=5
+item id=1 name=P1 sel=0 hid=1 lock=1 mute=0 group=0 kind=3 tag=4 x=4 y=-2 a=5 b=8
+item id=2 name=P2 sel=1 hid=1 lock=1 mute=0 group=0 kind=3 tag=6 x=6 y=5 a=1.23456789e+20 b=6
+item id=3 name=P3 sel=1 hid=0 lock=0 mute=0 group=3 kind=2 tag=1 x=4 y=5 a=1.23456789e+20 b=9
+item id=4 name=P4 sel=0 hid=1 lock=1 mute=1 group=0 kind=3 tag=5 x=5 y=2 a=3 b=9
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
      "",
-     "argument to must be a finite number",
      nullptr},
-    {"bad value 'inf'", "strips.snap", {{"to", "inf"}},
+    {"to -9.87654321012e-12, more than ten significant digits, the saved text rounds to ten", "strips.snap", {{"to", "-9.87654321012e-12"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=5
@@ -28153,10 +28388,20 @@ collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
 )DOC",
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=5
+item id=1 name=P1 sel=0 hid=0 lock=1 mute=0 group=1 kind=4 tag=8 x=0 y=4 a=16 b=4
+item id=2 name=P2 sel=1 hid=1 lock=0 mute=0 group=0 kind=0 tag=2 x=6 y=2 a=-9.87654321e-12 b=3
+item id=3 name=P3 sel=1 hid=0 lock=1 mute=0 group=1 kind=4 tag=3 x=2 y=-2 a=-9.87654321e-12 b=7
+item id=4 name=P4 sel=0 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=6 y=1 a=1 b=2
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
      "",
-     "argument to must be a finite number",
      nullptr},
-    {"bad value '-inf'", "strips.snap", {{"to", "-inf"}},
+    {"to 0.00001234567890123, more than ten significant digits, the saved text rounds to ten", "strips.snap", {{"to", "0.00001234567890123"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=5
@@ -28168,10 +28413,20 @@ collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
 )DOC",
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=5
+item id=1 name=P1 sel=0 hid=1 lock=1 mute=0 group=3 kind=1 tag=1 x=3 y=-3 a=4 b=6
+item id=2 name=P2 sel=1 hid=1 lock=1 mute=0 group=1 kind=4 tag=2 x=4 y=3 a=1.23456789e-05 b=3
+item id=3 name=P3 sel=1 hid=1 lock=1 mute=1 group=0 kind=1 tag=7 x=3 y=-3 a=1.23456789e-05 b=3
+item id=4 name=P4 sel=0 hid=1 lock=0 mute=0 group=0 kind=0 tag=1 x=-3 y=6 a=17 b=3
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
      "",
-     "argument to must be a finite number",
      nullptr},
-    {"bad value ' 5'", "strips.snap", {{"to", " 5"}},
+    {"long numbers in the saved document, rounded to ten digits when saved", "strips.snap", {{"to", "7"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=5
@@ -28183,10 +28438,33 @@ collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
 )DOC",
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=5
+item id=1 name=P1 sel=0 hid=1 lock=1 mute=1 group=0 kind=0 tag=3 x=0 y=4 a=15 b=6
+item id=2 name=P2 sel=1 hid=1 lock=1 mute=1 group=3 kind=0 tag=9 x=0 y=-3 a=7 b=4
+item id=3 name=P3 sel=1 hid=0 lock=1 mute=0 group=3 kind=0 tag=9 x=2 y=6 a=7 b=8
+item id=4 name=P4 sel=0 hid=1 lock=1 mute=0 group=1 kind=4 tag=9 x=5 y=5 a=2 b=5
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
      "",
-     "argument to must be a finite number",
-     nullptr},
-    {"bad value '5 '", "strips.snap", {{"to", "5 "}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=5
+item id=1 name=P1 sel=0 hid=1 lock=1 mute=1 group=0 kind=0 tag=3 x=0 y=4 a=15 b=6
+item id=2 name=P2 sel=1 hid=1 lock=1 mute=1 group=3 kind=0 tag=9 x=0 y=-3 a=1 b=4
+item id=3 name=P3 sel=1 hid=0 lock=1 mute=0 group=3 kind=0 tag=9 x=2 y=6 a=18 b=8
+item id=4 name=P4 sel=0 hid=1 lock=1 mute=0 group=1 kind=4 tag=9 x=5 y=5 a=2 b=5
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.123456789051 b=1.2345678956e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.8912345 a=0 b=0
+)DOC"},
+};
+
+inline const std::vector<Case> k_seq0076_c3 = {
+    {"bad value ''", "strips.snap", {{"to", ""}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=5
@@ -28201,7 +28479,7 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      "",
      "argument to must be a finite number",
      nullptr},
-    {"bad value '1_0'", "strips.snap", {{"to", "1_0"}},
+    {"bad value 'x'", "strips.snap", {{"to", "x"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=5
@@ -28216,7 +28494,7 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      "",
      "argument to must be a finite number",
      nullptr},
-    {"bad value '5_'", "strips.snap", {{"to", "5_"}},
+    {"bad value 'nan'", "strips.snap", {{"to", "nan"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=5
@@ -28231,7 +28509,7 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      "",
      "argument to must be a finite number",
      nullptr},
-    {"bad value '1e'", "strips.snap", {{"to", "1e"}},
+    {"bad value 'inf'", "strips.snap", {{"to", "inf"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=5
@@ -28246,7 +28524,7 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      "",
      "argument to must be a finite number",
      nullptr},
-    {"bad value '--5'", "strips.snap", {{"to", "--5"}},
+    {"bad value '-inf'", "strips.snap", {{"to", "-inf"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=5
@@ -28261,7 +28539,7 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      "",
      "argument to must be a finite number",
      nullptr},
-    {"bad value '+-5'", "strips.snap", {{"to", "+-5"}},
+    {"bad value ' 5'", "strips.snap", {{"to", " 5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=5
@@ -28276,7 +28554,7 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      "",
      "argument to must be a finite number",
      nullptr},
-    {"bad value '1 2'", "strips.snap", {{"to", "1 2"}},
+    {"bad value '5 '", "strips.snap", {{"to", "5 "}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=5
@@ -28291,7 +28569,7 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      "",
      "argument to must be a finite number",
      nullptr},
-    {"to missing", "strips.snap", {},
+    {"bad value '1_0'", "strips.snap", {{"to", "1_0"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=5
@@ -28306,12 +28584,102 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      "",
      "argument to must be a finite number",
      nullptr},
+    {"bad value '5_'", "strips.snap", {{"to", "5_"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=5
+item id=1 name=P1 sel=0 hid=1 lock=1 mute=1 group=3 kind=1 tag=0 x=6 y=2 a=9 b=1
+item id=2 name=P2 sel=1 hid=0 lock=1 mute=0 group=3 kind=1 tag=5 x=1 y=2 a=2 b=6
+item id=3 name=P3 sel=1 hid=1 lock=0 mute=1 group=2 kind=4 tag=5 x=0 y=2 a=1 b=7
+item id=4 name=P4 sel=0 hid=1 lock=0 mute=0 group=2 kind=3 tag=3 x=3 y=-3 a=9 b=3
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "argument to must be a finite number",
+     nullptr},
+    {"bad value '1e'", "strips.snap", {{"to", "1e"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=5
+item id=1 name=P1 sel=0 hid=0 lock=1 mute=0 group=3 kind=3 tag=3 x=2 y=-3 a=2 b=4
+item id=2 name=P2 sel=1 hid=0 lock=1 mute=1 group=2 kind=2 tag=2 x=-1 y=2 a=9 b=5
+item id=3 name=P3 sel=1 hid=0 lock=0 mute=0 group=2 kind=1 tag=8 x=2 y=2 a=17 b=9
+item id=4 name=P4 sel=0 hid=0 lock=0 mute=0 group=2 kind=4 tag=0 x=3 y=-3 a=3 b=6
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "argument to must be a finite number",
+     nullptr},
+    {"bad value '--5'", "strips.snap", {{"to", "--5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=5
+item id=1 name=P1 sel=0 hid=1 lock=1 mute=0 group=3 kind=1 tag=4 x=-2 y=3 a=1 b=1
+item id=2 name=P2 sel=1 hid=0 lock=1 mute=0 group=0 kind=2 tag=1 x=1 y=0 a=7 b=9
+item id=3 name=P3 sel=1 hid=0 lock=0 mute=0 group=3 kind=1 tag=2 x=4 y=0 a=13 b=7
+item id=4 name=P4 sel=0 hid=1 lock=1 mute=0 group=2 kind=0 tag=3 x=-1 y=-2 a=17 b=9
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "argument to must be a finite number",
+     nullptr},
+    {"bad value '+-5'", "strips.snap", {{"to", "+-5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=5
+item id=1 name=P1 sel=0 hid=1 lock=0 mute=0 group=3 kind=2 tag=6 x=4 y=4 a=13 b=6
+item id=2 name=P2 sel=1 hid=0 lock=0 mute=1 group=1 kind=1 tag=0 x=0 y=-3 a=2 b=4
+item id=3 name=P3 sel=1 hid=0 lock=0 mute=1 group=0 kind=0 tag=2 x=3 y=-2 a=5 b=7
+item id=4 name=P4 sel=0 hid=0 lock=1 mute=0 group=2 kind=4 tag=0 x=4 y=5 a=5 b=2
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "argument to must be a finite number",
+     nullptr},
+    {"bad value '1 2'", "strips.snap", {{"to", "1 2"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=5
+item id=1 name=P1 sel=0 hid=0 lock=1 mute=0 group=1 kind=0 tag=0 x=3 y=5 a=17 b=1
+item id=2 name=P2 sel=1 hid=1 lock=1 mute=0 group=1 kind=0 tag=2 x=-1 y=-2 a=15 b=2
+item id=3 name=P3 sel=1 hid=1 lock=1 mute=1 group=1 kind=2 tag=8 x=4 y=0 a=2 b=7
+item id=4 name=P4 sel=0 hid=1 lock=0 mute=0 group=3 kind=3 tag=1 x=6 y=3 a=1 b=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "argument to must be a finite number",
+     nullptr},
+    {"to missing", "strips.snap", {},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=5
+item id=1 name=P1 sel=0 hid=0 lock=0 mute=0 group=3 kind=4 tag=4 x=2 y=3 a=9 b=3
+item id=2 name=P2 sel=1 hid=1 lock=0 mute=0 group=0 kind=3 tag=6 x=4 y=4 a=3 b=1
+item id=3 name=P3 sel=1 hid=1 lock=0 mute=1 group=3 kind=4 tag=2 x=1 y=-2 a=0 b=3
+item id=4 name=P4 sel=0 hid=1 lock=1 mute=0 group=1 kind=0 tag=2 x=-2 y=1 a=18 b=1
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "argument to must be a finite number",
+     nullptr},
     {"nothing selected", "strips.snap", {{"to", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=3
-item id=1 name=P1 sel=0 hid=1 lock=1 mute=1 group=3 kind=1 tag=0 x=6 y=2 a=9 b=1
-item id=2 name=P2 sel=0 hid=0 lock=1 mute=0 group=3 kind=1 tag=5 x=1 y=2 a=2 b=6
+item id=1 name=P1 sel=0 hid=1 lock=0 mute=0 group=3 kind=1 tag=3 x=1 y=-2 a=3 b=5
+item id=2 name=P2 sel=0 hid=1 lock=1 mute=0 group=0 kind=2 tag=5 x=5 y=4 a=4 b=8
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
