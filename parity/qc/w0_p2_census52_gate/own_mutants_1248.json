@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 59,
+"original": "ms::MkSwitch(\"family.cut_with_voids\", false),",
+"mutated": "ms::MkSwitch(\"family.cut_with_voids\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 59,
+"original": "ms::MkSwitch(\"family.cut_with_voids\", false),",
+"mutated": "ms::MkSwitch(\"family.cut_with_voidsx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]
