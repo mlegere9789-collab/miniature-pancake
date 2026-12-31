@@ -218,12 +218,14 @@ inline bool PlaceFrame(double px, double py, double pz, double nx, double ny, do
   frame[0] = px;
   frame[1] = py;
   frame[2] = pz;
-  if (1.0 + nz < 1e-12) {  // pointing straight down: a half turn about the x axis
+  const double s2 = nx * nx + ny * ny;
+  if (s2 == 0.0) {  // exactly along the world up axis (identity) or against it (a half turn about the x axis)
+    const double same[9] = {1, 0, 0, 0, 1, 0, 0, 0, 1};
     const double flip[9] = {1, 0, 0, 0, -1, 0, 0, 0, -1};
-    for (int i = 0; i < 9; ++i) frame[3 + i] = flip[i];
+    for (int i = 0; i < 9; ++i) frame[3 + i] = nz > 0.0 ? same[i] : flip[i];
     return true;
   }
-  const double k = 1.0 / (1.0 + nz);
+  const double k = (1.0 - nz) / s2;  // 1 / (1 + nz) for a unit normal, stable for normals close to straight down
   frame[3] = 1.0 - k * nx * nx;
   frame[4] = -k * nx * ny;
   frame[5] = -nx;

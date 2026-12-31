@@ -89,9 +89,14 @@ def main():
     inc = os.path.join(wt, "dino8-kernel", "include")
     main_cpp = os.path.join(scratch, "own_main.cpp")
     open(main_cpp, "w").write('#include "test_registry.h"\nint main() { d8test::RunExtras(); return d8test::Failures() ? 1 : 0; }\n')
+    # the test registry and the main function do not depend on the mutated header: compile them once
+    reg_obj, main_obj = os.path.join(scratch, "reg.o"), os.path.join(scratch, "main.o")
+    for srcf, obj in ((os.path.join(T, "test_registry.cpp"), reg_obj), (main_cpp, main_obj)):
+        c = run(["g++"] + flags + ["-c", "-I" + inc, "-I" + T, "-I" + os.path.join(T, "extra"), srcf, "-o", obj])
+        assert c.returncode == 0, c.stdout[-1500:]
     src = open(os.path.join(wt, HDR)).read().split("\n")
     rows = json.load(open(os.path.join(wt, "tools", "xo", "family_harness", "censuseightyfive_rows.json")))
-    key_of = {r["id"]: re.search(r"site setting (\S+) as", r["op"]).group(1) for r in rows}
+    key_of = {r["id"]: re.search(r"option (\S+) as", r["op"]).group(1) for r in rows}
     jobs = []
     for r in rows:
         k = key_of[r["id"]]
@@ -122,7 +127,7 @@ def main():
         lines[line - 1] = mut
         open(os.path.join(dst, os.path.basename(f)), "w").write("\n".join(lines))
         exe = os.path.join(d, "t.bin")
-        c = run(["g++"] + flags + ["-I" + d, "-I" + inc, "-I" + T, "-I" + os.path.join(T, "extra"), main_cpp, os.path.join(T, "test_registry.cpp"), os.path.join(T, "extra", "fam_censuseightyfive_tests.cpp"), "-o", exe, "-lpthread"])
+        c = run(["g++"] + flags + ["-I" + d, "-I" + inc, "-I" + T, "-I" + os.path.join(T, "extra"), main_obj, reg_obj, os.path.join(T, "extra", "fam_censuseightyfive_tests.cpp"), "-o", exe, "-lpthread"])
         if c.returncode:
             status = "compile_failed"
         else:
@@ -137,7 +142,7 @@ def main():
     for r in res:
         rid = r.pop("_row")
         if rid == "EXTRA":
-            for t in ("D8-REVIT-CENSUS-0525",):
+            for t in ("D8-ENSCAPE-ASSETS-0006",):
                 by.setdefault(t, []).append(dict(r))
         else:
             by.setdefault(rid, []).append(r)

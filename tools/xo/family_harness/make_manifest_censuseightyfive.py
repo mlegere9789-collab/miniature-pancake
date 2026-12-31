@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes the presubmit manifest and the QC mutants record of the censuseightyfive family (AutoCAD rows) from censuseightyfive_rows.json and the mutation-gate JSONs.
+"""Writes the presubmit manifest and the QC mutants record of the censuseightyfive family from censuseightyfive_rows.json and the mutation-gate JSONs.
 
     python3 tools/xo/family_harness/make_manifest_censuseightyfive.py --gate normals=S/g/normals.json --gate rings=S/g/rings.json ...
         [--claims claims.json] [--justify TEXT ...] [--scope TEXT]
@@ -45,7 +45,7 @@ own = {}
 for spec in a.own_mutants:
     rid, path = spec.split("=", 1)
     recs = json.load(open(path, encoding="utf-8"))
-    dest = "parity/qc/w0_p2_census85_gate/own_mutants_%s.json" % rid.split("-")[-1]
+    dest = "parity/qc/w0_p2_census85_gate/own_mutants_%s.json" % rid[3:]
     shutil.copyfile(path, os.path.join(ROOT, dest))
     own[rid] = (len(recs), sum(1 for r in recs if r["status"].startswith("killed")))
 gate_data = {}
@@ -60,7 +60,7 @@ def row_gates(rid):
 
 
 manifest = {"batch_id": a.batch_id, "branch": a.branch,
-            "scope_note": "These credits cover 28 sun, shadow, wind, sky, light and site option rows (Revit, Enscape, Blender, AutoCAD and SketchUp) whose feature the kernel has as a typed settings table; each row is rewritten into a measurable clause set (declared kind and default, accepted and refused texts, save and reload, load counting, undo and redo) and pinned by tables from an independent Python model; none claims equality with the reference application.",
+            "scope_note": "These credits cover 44 Enscape rows (assets, materials, cameras, saved views, lens, video and image output) whose feature the kernel has as a typed option settings table and, for 15 of them, a small closed-form helper; each row is rewritten into a measurable clause set (declared kind and default, accepted and refused texts, save and reload, load counting, undo and redo, and the helper formula where one exists) and pinned by tables from an independent Python model and independently written formulas; none claims equality with the reference application, and every remainder is an open SPLITB row.",
             "claim_map": claims, "rows": []}
 lines = []
 for r in rows:
