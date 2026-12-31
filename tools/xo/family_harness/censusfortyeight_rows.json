@@ -6,10 +6,10 @@
   "program": "sketchup",
   "op": "the model setting prefs.show_start_window as a switch (true, false, 1, 0, on or off in any letter case), default true",
   "statement": "Dino 8 keeps the Always show on startup setting (toggle the start window at launch) as the model setting prefs.show_start_window, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: prefs.show_start_window offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: prefs.show_start_window offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -47,10 +47,10 @@
   "program": "sketchup",
   "op": "the model setting toolbar.large_icons as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the Large icons option setting (switch toolbar icons to the large size) as the model setting toolbar.large_icons, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: toolbar.large_icons offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: toolbar.large_icons offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -88,10 +88,10 @@
   "program": "sketchup",
   "op": "the model setting model.fade_similar_percent as a whole number from 0 to 100, default 70",
   "statement": "Dino 8 keeps the Fade similar components setting (dim sibling instances while editing) as the model setting model.fade_similar_percent, a whole number from 0 to 100, default 70: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: model.fade_similar_percent offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: model.fade_similar_percent offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -129,10 +129,10 @@
   "program": "sketchup",
   "op": "the model setting model.fade_rest_percent as a whole number from 0 to 100, default 30",
   "statement": "Dino 8 keeps the Fade rest of model setting (dim everything outside the current context) as the model setting model.fade_rest_percent, a whole number from 0 to 100, default 30: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: model.fade_rest_percent offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: model.fade_rest_percent offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -170,10 +170,10 @@
   "program": "sketchup",
   "op": "the model setting model.credit_author as text of at most 128 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\"",
   "statement": "Dino 8 keeps the Claim Credit setting (record model authorship) as the model setting model.credit_author, text of at most 128 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: model.credit_author offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: model.credit_author offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -211,10 +211,10 @@
   "program": "sketchup",
   "op": "the model setting model.manual_location as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the Set Manual Location setting (type latitude and longitude by hand) as the model setting model.manual_location, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: model.manual_location offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: model.manual_location offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -252,10 +252,10 @@
   "program": "sketchup",
   "op": "the model setting prefs.image_editor_path as text of at most 260 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\"",
   "statement": "Dino 8 keeps the Default Image Editor setting (choose the application for Edit Texture Image) as the model setting prefs.image_editor_path, text of at most 260 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: prefs.image_editor_path offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: prefs.image_editor_path offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -293,10 +293,10 @@
   "program": "sketchup",
   "op": "the model setting prefs.draw_click_mode as one of the words auto, click_drag, click_move_click (any letter case), default auto",
   "statement": "Dino 8 keeps the Auto detect setting (choose click mode automatically while drawing) as the model setting prefs.draw_click_mode, one of the words auto, click_drag, click_move_click (any letter case), default auto: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: prefs.draw_click_mode offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: prefs.draw_click_mode offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -338,10 +338,10 @@
   "program": "sketchup",
   "op": "the model setting prefs.draw_click_mode as one of the words auto, click_drag, click_move_click (any letter case), default auto",
   "statement": "Dino 8 keeps the Click-move-click setting (draw by clicking, moving then clicking) as the model setting prefs.draw_click_mode, one of the words auto, click_drag, click_move_click (any letter case), default auto: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: prefs.draw_click_mode offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: prefs.draw_click_mode offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -383,10 +383,10 @@
   "program": "sketchup",
   "op": "the model setting prefs.models_folder as text of at most 260 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\"",
   "statement": "Dino 8 keeps the Models file location setting (default folder for models) as the model setting prefs.models_folder, text of at most 260 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: prefs.models_folder offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: prefs.models_folder offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -424,10 +424,10 @@
   "program": "sketchup",
   "op": "the model setting prefs.default_template as text of at most 128 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Simple\"",
   "statement": "Dino 8 keeps the Default template setting (which template new models use) as the model setting prefs.default_template, text of at most 128 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Simple\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: prefs.default_template offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: prefs.default_template offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -465,10 +465,10 @@
   "program": "sketchup",
   "op": "the model setting material.use_texture_image as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the Use texture image setting (toggle a material between colour and image) as the model setting material.use_texture_image, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: material.use_texture_image offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: material.use_texture_image offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -506,10 +506,10 @@
   "program": "sketchup",
   "op": "the model setting material.texture_file as text of at most 260 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\"",
   "statement": "Dino 8 keeps the Browse for Material Image File setting (pick the texture file) as the model setting material.texture_file, text of at most 260 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: material.texture_file offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: material.texture_file offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -547,10 +547,10 @@
   "program": "sketchup",
   "op": "the model setting material.colorize as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the Material Colorize setting (tint a texture with a colour) as the model setting material.colorize, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: material.colorize offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: material.colorize offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -588,10 +588,10 @@
   "program": "sketchup",
   "op": "the model setting material.opacity_percent as a whole number from 0 to 100, default 100",
   "statement": "Dino 8 keeps the Material Opacity setting (transparency percentage of a material) as the model setting material.opacity_percent, a whole number from 0 to 100, default 100: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: material.opacity_percent offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: material.opacity_percent offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -629,10 +629,10 @@
   "program": "sketchup",
   "op": "the model setting material.lock_aspect as a switch (true, false, 1, 0, on or off in any letter case), default true",
   "statement": "Dino 8 keeps the Lock aspect ratio setting (link texture width and height) as the model setting material.lock_aspect, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: material.lock_aspect offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: material.lock_aspect offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -670,10 +670,10 @@
   "program": "sketchup",
   "op": "the model setting component.glue_to as one of the words none, any, horizontal, vertical, sloped (any letter case), default none",
   "statement": "Dino 8 keeps the Glue to (None, Any, Horizontal, Vertical, Sloped) setting (component glue plane) as the model setting component.glue_to, one of the words none, any, horizontal, vertical, sloped (any letter case), default none: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: component.glue_to offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: component.glue_to offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -711,10 +711,10 @@
   "program": "sketchup",
   "op": "the model setting component.shadows_face_sun as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the Shadows face sun setting (billboard shading option for face-me components) as the model setting component.shadows_face_sun, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: component.shadows_face_sun offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: component.shadows_face_sun offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -752,10 +752,10 @@
   "program": "sketchup",
   "op": "the model setting component.replace_selection as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the Replace selection with component setting (swap the selected geometry for the new component instance) as the model setting component.replace_selection, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: component.replace_selection offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: component.replace_selection offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -793,10 +793,10 @@
   "program": "sketchup",
   "op": "the model setting style.watermark_stretch_to_fit as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the Watermark Stretch to fit screen setting (fill the viewport) as the model setting style.watermark_stretch_to_fit, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: style.watermark_stretch_to_fit offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: style.watermark_stretch_to_fit offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -834,10 +834,10 @@
   "program": "sketchup",
   "op": "the model setting style.watermark_position as one of the words center, top_left, top_right, bottom_left, bottom_right (any letter case), default center",
   "statement": "Dino 8 keeps the Watermark Position in screen setting (place in the viewport) as the model setting style.watermark_position, one of the words center, top_left, top_right, bottom_left, bottom_right (any letter case), default center: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: style.watermark_position offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: style.watermark_position offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -875,10 +875,10 @@
   "program": "sketchup",
   "op": "the model setting scene.name as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Scene\"",
   "statement": "Dino 8 keeps the Scene Name setting (scene name field) as the model setting scene.name, text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Scene\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: scene.name offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: scene.name offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -916,10 +916,10 @@
   "program": "sketchup",
   "op": "the model setting scene.description as text of at most 1024 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\"",
   "statement": "Dino 8 keeps the Scene Description setting (scene description field) as the model setting scene.description, text of at most 1024 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: scene.description offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: scene.description offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -957,10 +957,10 @@
   "program": "sketchup",
   "op": "the model setting scene.include_in_animation as a switch (true, false, 1, 0, on or off in any letter case), default true",
   "statement": "Dino 8 keeps the Include in animation setting (play the scene in animation) as the model setting scene.include_in_animation, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: scene.include_in_animation offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: scene.include_in_animation offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -998,10 +998,10 @@
   "program": "sketchup",
   "op": "the model setting scene.keep_axes_location as a switch (true, false, 1, 0, on or off in any letter case), default true",
   "statement": "Dino 8 keeps the Axes Location (scene property) setting (saves axes position) as the model setting scene.keep_axes_location, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: scene.keep_axes_location offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: scene.keep_axes_location offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -1039,10 +1039,10 @@
   "program": "sketchup",
   "op": "the model setting shadow.display as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the Show/Hide Shadows setting (toggle shadow display) as the model setting shadow.display, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: shadow.display offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: shadow.display offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -1080,10 +1080,10 @@
   "program": "sketchup",
   "op": "the model setting shadow.utc_offset_hours as a decimal number from -12 up to 14, default 0",
   "statement": "Dino 8 keeps the Time Zone setting (UTC offset for sun position) as the model setting shadow.utc_offset_hours, a decimal number from -12 up to 14, default 0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: shadow.utc_offset_hours offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: shadow.utc_offset_hours offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -1121,10 +1121,10 @@
   "program": "sketchup",
   "op": "the model setting fog.display as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the Display Fog setting (toggle fog) as the model setting fog.display, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: fog.display offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: fog.display offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -1162,10 +1162,10 @@
   "program": "sketchup",
   "op": "the model setting fog.near_distance as a decimal number from 0 up to 1000000, default 0",
   "statement": "Dino 8 keeps the Fog Distance sliders setting (near and far fog distances) as the model setting fog.near_distance, a decimal number from 0 up to 1000000, default 0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: fog.near_distance offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: fog.near_distance offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -1203,10 +1203,10 @@
   "program": "sketchup",
   "op": "the model setting fog.color as a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #C0C0C0",
   "statement": "Dino 8 keeps the Fog Color setting (colour of the fog) as the model setting fog.color, a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #C0C0C0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: fog.color offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: fog.color offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -1244,10 +1244,10 @@
   "program": "sketchup",
   "op": "the model setting fog.use_background_color as a switch (true, false, 1, 0, on or off in any letter case), default true",
   "statement": "Dino 8 keeps the Use background color (fog) setting (fog uses the background colour) as the model setting fog.use_background_color, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: fog.use_background_color offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: fog.use_background_color offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -1285,10 +1285,10 @@
   "program": "sketchup",
   "op": "the model setting soften.coplanar_only as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the Soften coplanar setting (soften edges between coplanar faces) as the model setting soften.coplanar_only, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: soften.coplanar_only offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: soften.coplanar_only offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -1326,10 +1326,10 @@
   "program": "sketchup",
   "op": "the model setting tag.visible as a switch (true, false, 1, 0, on or off in any letter case), default true",
   "statement": "Dino 8 keeps the Tag Visibility toggle setting (eye icon for each tag) as the model setting tag.visible, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: tag.visible offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: tag.visible offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -1367,10 +1367,10 @@
   "program": "sketchup",
   "op": "the model setting tag.color as a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #808080",
   "statement": "Dino 8 keeps the Tag Color swatch setting (display colour for a tag) as the model setting tag.color, a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #808080: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: tag.color offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: tag.color offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -1408,10 +1408,10 @@
   "program": "sketchup",
   "op": "the model setting tag.untagged_name as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Untagged\"",
   "statement": "Dino 8 keeps the Untagged setting (default tag for geometry without a tag) as the model setting tag.untagged_name, text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Untagged\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: tag.untagged_name offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: tag.untagged_name offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -1449,10 +1449,10 @@
   "program": "sketchup",
   "op": "the model setting dynamic.x as a decimal number from -1000000 up to 1000000, default 0",
   "statement": "Dino 8 keeps the X setting (position of the instance along x) as the model setting dynamic.x, a decimal number from -1000000 up to 1000000, default 0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: dynamic.x offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: dynamic.x offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -1490,10 +1490,10 @@
   "program": "sketchup",
   "op": "the model setting dynamic.y as a decimal number from -1000000 up to 1000000, default 0",
   "statement": "Dino 8 keeps the Y setting (position along y) as the model setting dynamic.y, a decimal number from -1000000 up to 1000000, default 0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: dynamic.y offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: dynamic.y offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -1531,10 +1531,10 @@
   "program": "sketchup",
   "op": "the model setting dynamic.z as a decimal number from -1000000 up to 1000000, default 0",
   "statement": "Dino 8 keeps the Z setting (position along z) as the model setting dynamic.z, a decimal number from -1000000 up to 1000000, default 0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: dynamic.z offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: dynamic.z offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -1572,10 +1572,10 @@
   "program": "sketchup",
   "op": "the model setting dynamic.size_y as a decimal number above 0 up to 1000000, default 1",
   "statement": "Dino 8 keeps the LenY setting (size along y) as the model setting dynamic.size_y, a decimal number above 0 up to 1000000, default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: dynamic.size_y offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: dynamic.size_y offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -1613,10 +1613,10 @@
   "program": "sketchup",
   "op": "the model setting dynamic.size_z as a decimal number above 0 up to 1000000, default 1",
   "statement": "Dino 8 keeps the LenZ setting (size along z) as the model setting dynamic.size_z, a decimal number above 0 up to 1000000, default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: dynamic.size_z offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: dynamic.size_z offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -1654,10 +1654,10 @@
   "program": "sketchup",
   "op": "the model setting dynamic.rotate_y as a decimal number from -360 up to 360, default 0",
   "statement": "Dino 8 keeps the RotY setting (rotation about y) as the model setting dynamic.rotate_y, a decimal number from -360 up to 360, default 0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: dynamic.rotate_y offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: dynamic.rotate_y offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -1695,10 +1695,10 @@
   "program": "sketchup",
   "op": "the model setting dynamic.rotate_z as a decimal number from -360 up to 360, default 0",
   "statement": "Dino 8 keeps the RotZ setting (rotation about z) as the model setting dynamic.rotate_z, a decimal number from -360 up to 360, default 0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: dynamic.rotate_z offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: dynamic.rotate_z offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -1736,10 +1736,10 @@
   "program": "sketchup",
   "op": "the model setting export.use_view_size as a switch (true, false, 1, 0, on or off in any letter case), default true",
   "statement": "Dino 8 keeps the Use view size setting (export an image at the window size) as the model setting export.use_view_size, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: export.use_view_size offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: export.use_view_size offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -1777,10 +1777,10 @@
   "program": "sketchup",
   "op": "the model setting export.jpeg_quality as a whole number from 0 to 100, default 85",
   "statement": "Dino 8 keeps the JPEG Compression setting (quality slider for jpeg export) as the model setting export.jpeg_quality, a whole number from 0 to 100, default 85: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: export.jpeg_quality offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: export.jpeg_quality offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -1818,10 +1818,10 @@
   "program": "sketchup",
   "op": "the model setting export.transparent_background as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the Transparent Background setting (png export without a background fill) as the model setting export.transparent_background, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: export.transparent_background offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: export.transparent_background offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -1859,10 +1859,10 @@
   "program": "sketchup",
   "op": "the model setting export.two_sided_faces as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the Two-sided faces (export) setting (3D export writes both face sides) as the model setting export.two_sided_faces, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: export.two_sided_faces offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: export.two_sided_faces offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -1900,10 +1900,10 @@
   "program": "sketchup",
   "op": "the model setting export.triangulate as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the Triangulate all faces (export) setting (3D export splits faces into triangles) as the model setting export.triangulate, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: export.triangulate offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: export.triangulate offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -1941,10 +1941,10 @@
   "program": "sketchup",
   "op": "the model setting export.selection_only as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the Use selection only (export) setting (export just the selected entities) as the model setting export.selection_only, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: export.selection_only offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: export.selection_only offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -1982,10 +1982,10 @@
   "program": "sketchup",
   "op": "the model setting import.merge_coplanar as a switch (true, false, 1, 0, on or off in any letter case), default true",
   "statement": "Dino 8 keeps the Merge coplanar faces (import) setting (CAD import option) as the model setting import.merge_coplanar, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: import.merge_coplanar offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: import.merge_coplanar offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -2023,10 +2023,10 @@
   "program": "sketchup",
   "op": "the model setting import.orient_faces as a switch (true, false, 1, 0, on or off in any letter case), default true",
   "statement": "Dino 8 keeps the Orient faces consistently (import) setting (CAD import option) as the model setting import.orient_faces, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: import.orient_faces offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: import.orient_faces offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -2064,10 +2064,10 @@
   "program": "sketchup",
   "op": "the model setting import.preserve_origin as a switch (true, false, 1, 0, on or off in any letter case), default false",
   "statement": "Dino 8 keeps the Preserve drawing origin (import) setting (CAD import option) as the model setting import.preserve_origin, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: import.preserve_origin offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: import.preserve_origin offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -2105,10 +2105,10 @@
   "program": "sketchup",
   "op": "the model setting export.cad_version as one of the words v2000, v2007, v2013, v2018 (any letter case), default v2018",
   "statement": "Dino 8 keeps the AutoCAD version (export) setting (choose DWG or DXF release for export) as the model setting export.cad_version, one of the words v2000, v2007, v2013, v2018 (any letter case), default v2018: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: export.cad_version offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: export.cad_version offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -2146,10 +2146,10 @@
   "program": "sketchup",
   "op": "the model setting layout.page_orientation as one of the words portrait, landscape (any letter case), default landscape",
   "statement": "Dino 8 keeps the Orientation setting (portrait or landscape sheet) as the model setting layout.page_orientation, one of the words portrait, landscape (any letter case), default landscape: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: layout.page_orientation offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: layout.page_orientation offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -2187,10 +2187,10 @@
   "program": "sketchup",
   "op": "the model setting layout.show_margins as a switch (true, false, 1, 0, on or off in any letter case), default true",
   "statement": "Dino 8 keeps the Show margins (Document Setup) setting (toggle margin outline) as the model setting layout.show_margins, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: layout.show_margins offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: layout.show_margins offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -2228,10 +2228,10 @@
   "program": "sketchup",
   "op": "the model setting layout.page_color as a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #FFFFFF",
   "statement": "Dino 8 keeps the Paper colour setting (colour of the page background) as the model setting layout.page_color, a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #FFFFFF: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: layout.page_color offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: layout.page_color offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -2269,10 +2269,10 @@
   "program": "sketchup",
   "op": "the model setting layout.major_grid_spacing as a decimal number above 0 up to 10000, default 1",
   "statement": "Dino 8 keeps the Major grid spacing setting (distance between major lines) as the model setting layout.major_grid_spacing, a decimal number above 0 up to 10000, default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: layout.major_grid_spacing offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: layout.major_grid_spacing offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -2310,10 +2310,10 @@
   "program": "sketchup",
   "op": "the model setting layout.grid_divisions as a whole number from 1 to 100, default 4",
   "statement": "Dino 8 keeps the Minor grid divisions setting (subdivisions between major lines) as the model setting layout.grid_divisions, a whole number from 1 to 100, default 4: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: layout.grid_divisions offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: layout.grid_divisions offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -2351,10 +2351,10 @@
   "program": "sketchup",
   "op": "the model setting layout.units_precision as a whole number from 0 to 8, default 2",
   "statement": "Dino 8 keeps the Units precision setting (display precision) as the model setting layout.units_precision, a whole number from 0 to 8, default 2: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: layout.units_precision offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: layout.units_precision offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -2392,10 +2392,10 @@
   "program": "sketchup",
   "op": "the model setting layout.export_format as one of the words png, jpg, tif (any letter case), default png",
   "statement": "Dino 8 keeps the Image Export Format setting (PNG, JPG or TIF choice) as the model setting layout.export_format, one of the words png, jpg, tif (any letter case), default png: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: layout.export_format offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: layout.export_format offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {
@@ -2433,10 +2433,10 @@
   "program": "sketchup",
   "op": "the model setting layout.export_dpi as a whole number from 1 to 2400, default 300",
   "statement": "Dino 8 keeps the Image Export Resolution setting (DPI of exported images) as the model setting layout.export_dpi, a whole number from 1 to 2400, default 300: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfortyeight_tests.cpp: layout.export_dpi offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "corpus": "fam_censusfortyeight_tests.cpp: layout.export_dpi offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+   "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"
   },
   "clauses": [
    {

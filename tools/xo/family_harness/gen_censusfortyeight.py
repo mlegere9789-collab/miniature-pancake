@@ -402,13 +402,13 @@ def build_rows(reg):
             "op": op, "name": name, "does": does, "clauses": cl, "split": "D8-SKETCHUP-SPLITB-%d" % (SPLIT0 + idx),
             "statement": "Dino 8 keeps the %s setting (%s) as the model setting %s, %s: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change." % (name, does, key, type_text(spec)),
             "rest": "what the setting does in the application (%s), the reference application's own panel, values, ranges and defaults, and its own file format" % does,
-            "corpus": "fam_censusfortyeight_tests.cpp: %s offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script" % key,
+            "corpus": "fam_censusfortyeight_tests.cpp: %s offered the oracle's accepted and refused texts, saved and reloaded, loaded from a script of settings texts, and walked through an undo and redo script" % key,
         })
     return rows
 
 
 def tolerance():
-    return {"class": "EXACT", "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"}
+    return {"class": "EXACT", "threshold": "canonical text and refusal of every offer compared exactly; where the kind has one: a real setting's canonical text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); where the kind has a bound (whole and real range, text length) both sides of it are offered"}
 
 
 def emit(reg):
