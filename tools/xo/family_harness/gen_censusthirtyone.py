@@ -13,6 +13,7 @@ import copy
 import json
 import os
 import random
+import re
 import sys
 import zlib
 from fractions import Fraction as F
@@ -107,7 +108,14 @@ def collection(items, active=0, nxt=None):
     return {"active": active, "next": nxt if nxt else mx + 1, "items": items}
 
 
-def save(doc):
+def exactnum(v):
+    """full precision text (shortest text that reads back as the same double); used for table inputs that carry more than 10 significant digits"""
+    return repr(v) if isinstance(v, float) else str(v)
+
+
+def save(doc, exact=False):
+    """the saved text of a document; numbers print with 10 significant digits, or, with exact, in full precision (a document text to be loaded, not a saved one)"""
+    nf = exactnum if exact else fmt
     out = [HEADER]
     for k in sorted(doc["settings"]):
         out.append("setting %s=%s" % (k, doc["settings"][k]))
@@ -116,7 +124,7 @@ def save(doc):
         out.append("collection %s active=%d next=%d" % (cname, c["active"], c["next"]))
         for it in c["items"]:
             out.append("item id=%d name=%s sel=%d hid=%d lock=%d mute=%d group=%d kind=%d tag=%d x=%s y=%s a=%s b=%s" % (
-                it["id"], it["name"], it["sel"], it["hid"], it["lock"], it["mute"], it["group"], it["kind"], it["tag"], fmt(it["x"]), fmt(it["y"]), fmt(it["a"]), fmt(it["b"])))
+                it["id"], it["name"], it["sel"], it["hid"], it["lock"], it["mute"], it["group"], it["kind"], it["tag"], nf(it["x"]), nf(it["y"]), nf(it["a"]), nf(it["b"])))
     return "\n".join(out) + "\n"
 
 
@@ -152,24 +160,24 @@ def unique(items, base):
     return "%s.%03d" % (base, n)
 
 
+# a whole decimal text: an optional sign and decimal digits only (no spaces, no digit separators, no other bases)
+INT_RE = re.compile(r"[+-]?[0-9]+\Z")
+# a decimal number text: optional sign, digits with an optional point (at least one digit), optional decimal exponent
+NUM_RE = re.compile(r"[+-]?([0-9]+\.?[0-9]*|\.[0-9]+)([eE][+-]?[0-9]+)?\Z")
+
+
 def is_int(s):
-    try:
-        if not s or s.strip() != s:
-            return None
-        v = int(s, 10)
-        return v if -1000000 <= v <= 1000000 else None
-    except ValueError:
+    if not s or not INT_RE.match(s):
         return None
+    v = int(s, 10)
+    return v if -1000000 <= v <= 1000000 else None
 
 
 def is_num(s):
-    try:
-        if s is None or s.strip() != s or not s:
-            return None
-        v = float(s)
-        return v if v == v and abs(v) != float("inf") else None
-    except ValueError:
+    if not s or not NUM_RE.match(s):
         return None
+    v = float(s)
+    return v if abs(v) != float("inf") else None
 
 
 def pnpoly(pts, x, y):
@@ -383,8 +391,8 @@ def case_list(kind, coll, p, rng):
     """list of (label, args, document) for one operator"""
     out = []
 
-    def add(label, args, items, active=0, nxt=None, settings=None):
-        out.append((label, args, mkdoc(coll, items, active, nxt, settings)))
+    def add(label, args, items, active=0, nxt=None, settings=None, exact=False):
+        out.append((label, args, mkdoc(coll, items, active, nxt, settings), exact))
 
     if kind == "flag":
         add("mixed selection and mixed flags", {}, noisy(rng, 5, "F", [1, 0, 1, 0, 0]))
@@ -439,9 +447,9 @@ def case_list(kind, coll, p, rng):
         base = noisy(rng, 6, "K", [1, 0, 0, 1, 0, 0])
         for i, kd in enumerate((0, 1, 2, 2, 5, 1)):
             base[i]["kind"] = kd
-        for k in ("0", "1", "2", "5", "9"):
+        for k in ("0", "1", "2", "5", "9", "+2"):
             add("kind %s" % k, {"kind": k}, copy.deepcopy(base))
-        for bad in ("-1", "x", "2.5", "", "1e1", " 1"):
+        for bad in ("-1", "x", "2.5", "", "1e1", " 1", "1_0", "0x1"):
             add("bad kind %r" % bad, {"kind": bad}, copy.deepcopy(base))
         add("kind missing", {}, copy.deepcopy(base))
         add("empty collection", {"kind": "1"}, [])
@@ -466,6 +474,8 @@ def case_list(kind, coll, p, rng):
             del a[key]
             add("missing %s" % key, a, mk(s0))
         add("not a number", {"x0": "a", "y0": "2", "x1": "4", "y1": "5"}, mk(s0))
+        add("a number with a digit separator", {"x0": "1_0", "y0": "2", "x1": "4", "y1": "5"}, mk(s0))
+        add("a number with a plus sign", {"x0": "+1", "y0": "2", "x1": "+4.0", "y1": "5"}, mk(s0))
         add("a number with a leading space", {"x0": " 1", "y0": "2", "x1": "4", "y1": "5"}, mk(s0))
         add("a number with a trailing space", {"x0": "1 ", "y0": "2", "x1": "4", "y1": "5"}, mk(s0))
         add("infinite corner", {"x0": "1", "y0": "2", "x1": "inf", "y1": "5"}, mk(s0))
@@ -473,10 +483,11 @@ def case_list(kind, coll, p, rng):
         add("unknown mode", {"x0": "1", "y0": "2", "x1": "4", "y1": "5", "mode": "ADD"}, mk(s0))
     elif kind == "circle":
         pos = [(4, 6), (4, 6.5), (1, 7), (1, 7.5), (-4, 2), (-4.5, 2), (1, 2), (6, 3), (3, 4),
-               (4.003, 6.004), (6.005, 2), (-4.005, 2), (1, 7.005), (1, -3.005), (3.997, 5.996), (5.995, 2), (-3.995, 2), (1, 6.995), (1, -2.995)]
+               (4.003, 6.004), (6.005, 2), (-4.005, 2), (1, 7.005), (1, -3.005), (3.997, 5.996), (5.995, 2), (-3.995, 2), (1, 6.995), (1, -2.995),
+               (6.002, 2), (-4.002, 2), (1, 7.002), (1, -3.002)]  # the last four lie 0.04 percent of the radius outside the circle of radius 5
         mk = lambda sl: [item(i + 1, "C%d" % (i + 1), sel=sl[i], x=pos[i][0], y=pos[i][1]) for i in range(len(pos))]
         s0 = [0] * len(pos)
-        s1 = [1, 0, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0]
+        s1 = [1, 0, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0]
         base = {"cx": "1", "cy": "2", "r": "5"}
         add("boundary points in and out, mode default", base, mk(s0))
         for m in ("SET", "EXTEND", "SUBTRACT"):
@@ -487,7 +498,7 @@ def case_list(kind, coll, p, rng):
         add("tiny positive radius", {"cx": "1", "cy": "2", "r": "1e-12"}, mk(s1))
         add("tiny positive radius, only the centre item and a near neighbour", {"cx": "1", "cy": "2", "r": "1e-12"}, [item(1, "C1", x=1, y=2), item(2, "C2", x=1.000000001, y=2), item(3, "C3", x=1, y=2.000000001, sel=1)])
         add("empty collection", base, [])
-        for r in ("0", "-1", "-0.5", "nan", "inf", "x"):
+        for r in ("0", "-1", "-0.5", "nan", "inf", "x", "1_0", "5_"):
             add("radius %s" % r, {"cx": "1", "cy": "2", "r": r}, mk(s0))
         for key in ("cx", "cy", "r"):
             a = dict(base)
@@ -588,7 +599,7 @@ def case_list(kind, coll, p, rng):
         if p["names"]:
             vals = list(p["names"]) + ["poly", "", "CATMULL|POLY", "2", " POLY"]
         elif f in ("a", "b"):
-            vals = ["0", "1", "0.5", "0.25", "1.5", "-0.25", "1.0000001", "-0.0000001", "nan", "inf", "x", "", "2"]
+            vals = ["0", "1", "0.5", "0.25", "1.5", "-0.25", "1.0000001", "-0.0000001", "nan", "inf", "x", "", "2", "1_0", "0.123456789012", "0.12345678905678", "-0.1234567890123"]
         else:
             vals = ["0", "9", "5", "10", "-1", "x", "2.5", "", "1e1", "05"]
         for v in vals:
@@ -597,6 +608,11 @@ def case_list(kind, coll, p, rng):
         add("nothing selected", {"value": vals[0]}, noisy(rng, 3, "X", [0, 0, 0]))
         add("empty collection", {"value": vals[0]}, [])
         add("all selected", {"value": vals[1]}, noisy(rng, 3, "X", [1, 1, 1]))
+        if not p["names"] and f in ("a", "b"):
+            add("long numbers in the saved document, rounded to ten digits when saved", {"value": "0.5"}, base(), exact=True)
+        if not p["names"] and f not in ("a", "b"):
+            for v in ("+5", "1_0"):
+                add("value %r" % v, {"value": v}, base())
     elif kind == "range":
         add("two selected", {}, [item(1, "G1", a=10, b=5, sel=1), item(2, "G2", a=3, b=4), item(3, "G3", a=20, b=2, sel=1)])
         add("a later strip starts earlier and another ends later", {}, [item(1, "G1", a=10, b=5, sel=1), item(2, "G2", a=3, b=4, sel=1), item(3, "G3", a=2, b=40), item(4, "G4", a=6, b=30, sel=1)])
@@ -605,13 +621,19 @@ def case_list(kind, coll, p, rng):
         add("one selected, old settings replaced", {}, [item(1, "G1", a=7, b=3, sel=1)], settings={"range_start": "1", "range_end": "2", "extra": "z"})
         add("later strip ends earlier", {}, [item(1, "G1", a=1, b=100, sel=1), item(2, "G2", a=50, b=10, sel=1)])
         add("equal starts", {}, [item(1, "G1", a=4, b=2, sel=1), item(2, "G2", a=4, b=8, sel=1), item(3, "G3", a=4, b=1, sel=1)])
+        add("start with more than ten digits", {}, [item(1, "G1", a=0.123456789012, b=0.5, sel=1), item(2, "G2", a=3, b=4, sel=1)], exact=True)
+        add("end with more than ten digits", {}, [item(1, "G1", a=100000.12345678, b=0.00123456789012, sel=1), item(2, "G2", a=3.5, b=4, sel=1)], exact=True)
+        add("start and end with fourteen digits", {}, [item(1, "G1", a=0.12345678905678, b=1.00000000123456, sel=1)], exact=True)
         add("nothing selected", {}, [item(1, "G1", a=7, b=3)])
         add("empty collection", {}, [])
     elif kind == "snap":
         base = lambda: noisy(rng, 4, "P", [0, 1, 1, 0])
-        for v in ("12", "0", "-3.5", "0.125", "1e3"):
+        for v in ("12", "0", "-3.5", "0.125", "1e3", "+5", ".5", "5."):
             add("to %s" % v, {"to": v}, base())
-        for bad in ("", "x", "nan", "inf", "-inf", " 5", "5 "):
+        for v in ("0.12345678905678", "-123456789.0123456", "1.23456789012345e-7"):
+            add("to %s, more than ten significant digits, the saved text rounds to ten" % v, {"to": v}, base())
+        add("long numbers in the saved document, rounded to ten digits when saved", {"to": "7"}, base(), exact=True)
+        for bad in ("", "x", "nan", "inf", "-inf", " 5", "5 ", "1_0", "5_", "1e", "--5", "+-5", "1 2"):
             add("bad value %r" % bad, {"to": bad}, base())
         add("to missing", {}, base())
         add("nothing selected", {"to": "5"}, noisy(rng, 2, "P", [0, 0]))
@@ -704,7 +726,7 @@ REST_TEXT = {
 
 def edits(text):
     """(mode, label, find, repl, message): textual edits of a saved document that holds at least one item.  Mode r: Load refuses the edited text with the message;
-    e: Load accepts it and Save gives the edited text back; o: Load accepts it and Save gives the original text.  An empty find appends repl."""
+    e: Load accepts it and Save gives the edited text back; o: Load accepts it and Save gives the original text; w: Load accepts it and Save gives the text with the found text replaced by the message.  An empty find appends repl."""
     lines = text.split("\n")
     li = next(i for i, ln in enumerate(lines) if ln.startswith("item "))
     L = lines[li]
@@ -751,9 +773,14 @@ def edits(text):
     for key in ("id", "name", "sel", "hid", "lock", "mute", "group", "kind", "tag", "x", "y", "a", "b"):
         r("item field %s renamed" % key, " %s=" % key, " z%s=" % key, "bad item field")
     for key, bad in (("id", "0"), ("id", "-3"), ("id", "1000001"), ("id", "abc"), ("group", "x"), ("group", "1000001"), ("group", "-1000001"), ("kind", "2.5"), ("kind", "1000001"), ("tag", "x"), ("tag", "-1000001"),
-                     ("x", "abc"), ("x", "inf"), ("x", "nan"), ("x", "1e999"), ("x", "5x"), ("y", "abc"), ("y", "inf"), ("a", "abc"), ("a", "nan"), ("b", "abc"), ("b", "1e999"), ("name", "")):
+                     ("x", "abc"), ("x", "inf"), ("x", "nan"), ("x", "1e999"), ("x", "5x"), ("y", "abc"), ("y", "inf"), ("a", "abc"), ("a", "nan"), ("b", "abc"), ("b", "1e999"), ("name", ""), ("x", "1_0"), ("b", "5_"), ("group", "1_0"), ("kind", "0x10")):
         r("item %s = %r" % (key, bad), " %s=%s" % (key, tok[key]), " %s=%s" % (key, bad), "bad item value")
     r("item name with an equals sign", " name=%s " % tok["name"], " name=a=b ", "bad item value")
+    # an accepted number with more than ten significant digits is saved back rounded to ten (mode w: the expected text replaces the found text)
+    for key, long_ in (("x", "0.12345678905678"), ("y", "-123456789.0123456"), ("a", "1.23456789012345e-7"), ("b", "12345.678901234"), ("x", "1234567.8912345"), ("a", "0.100000000049")):
+        end = "\n" if key == "b" else " "
+        out.append(("w", "item %s = %s, saved with ten significant digits" % (key, long_), " %s=%s%s" % (key, tok[key], end), " %s=%s%s" % (key, long_, end), " %s=%s%s" % (key, fmt(float(long_)), end)))
+    out.append(("w", "item tag = +5, a plus sign is accepted and not saved back", " tag=%s " % tok["tag"], " tag=+5 ", " tag=5 "))
     for key, good in (("group", "1000000"), ("group", "-1000000"), ("kind", "1000000"), ("tag", "-1000000")):
         out.append(("e", "item %s = %s" % (key, good), " %s=%s" % (key, tok[key]), " %s=%s" % (key, good), ""))
     r("collection line repeated", H + "\n", H + "\n" + H + "\n", "bad collection name")
@@ -784,10 +811,23 @@ def build():
         r.id, r.op, r.kind, r.coll, r.p = rid, op, kind, coll, p
         r.short = op.replace(".", "_")
         eff, ref = [], []
-        for label, args, doc in case_list(kind, coll, p, rng):
+        cl = case_list(kind, coll, p, rng)
+        for label, args, doc, exact in cl:
             msg, new = run(kind, coll, p, doc, args)
-            case = (label, op, args, save(doc), save(new), msg or "")
+            case = (label, op, args, save(doc), save(new), msg or "", save(doc, True) if exact else "")
             (ref if msg else eff).append(case)
+            assert not exact or case[3] != case[6], (op, label)
+        # refused calls on a document that has no such collection: the refusal must not leave an empty collection behind
+        gone, seen = 0, set()
+        for label, args, doc, exact in cl:
+            nodoc = mkdoc(coll, [])
+            del nodoc["cols"][coll]
+            msg, new = run(kind, coll, p, nodoc, args)
+            if msg and (msg not in seen or gone == 0) and gone < 2:
+                seen.add(msg)
+                gone += 1
+                ref.append(("absent collection: " + label, op, args, save(nodoc), save(new), msg, ""))
+            assert new is nodoc or not msg
         assert eff, op
         r.eff, r.ref = eff, ref
         changing = [e for e in eff if e[3] != e[4]]
@@ -805,8 +845,8 @@ def lit_args(args):
 
 def lit_cases(name, cases):
     out = ["inline const std::vector<Case> %s = {" % name]
-    for label, op, args, indoc, want, msg in cases:
-        out.append("    {%s, %s, %s,\n     %s,\n     %s,\n     %s}," % (esc(label), esc(op), lit_args(args), raw(indoc), raw(want) if not msg else '""', esc(msg)))
+    for label, op, args, indoc, want, msg, rawin in cases:
+        out.append("    {%s, %s, %s,\n     %s,\n     %s,\n     %s%s}," % (esc(label), esc(op), lit_args(args), raw(indoc), raw(want) if not msg else '""', esc(msg), (",\n     " + raw(rawin)) if rawin else ""))
     out.append("};")
     out.append("")
     return out

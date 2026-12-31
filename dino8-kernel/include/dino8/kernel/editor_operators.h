@@ -64,7 +64,7 @@ struct Status {
 };
 inline Status Fail(const std::string& m) { return {false, m}; }
 
-// A whole decimal text (no leading space, nothing after the number) that is a finite number; whole numbers are limited to +-1000000.
+// A whole text (no leading space, nothing after the number) that strtod reads as a finite number; only decimal forms are pinned by the tests (hexadecimal and word forms are not).
 inline std::optional<double> ParseDouble(const std::string& s) {
   if (s.empty() || std::isspace(static_cast<unsigned char>(s[0]))) return std::nullopt;
   char* end = nullptr;
@@ -72,7 +72,7 @@ inline std::optional<double> ParseDouble(const std::string& s) {
   if (end != s.c_str() + s.size() || !std::isfinite(v)) return std::nullopt;
   return v;
 }
-inline std::optional<int> ParseInt(const std::string& s) {
+inline std::optional<int> ParseInt(const std::string& s) {  // a whole decimal text (optional sign), limited to +-1000000
   if (s.empty() || std::isspace(static_cast<unsigned char>(s[0]))) return std::nullopt;
   char* end = nullptr;
   const long v = std::strtol(s.c_str(), &end, 10);

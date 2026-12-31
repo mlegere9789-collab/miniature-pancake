@@ -26,9 +26,10 @@ struct Case {
   const char* in;    // document before, in the saved text format
   const char* want;  // document after; empty when the call must be refused
   const char* msg;   // refusal message; empty when the call must succeed
+  const char* raw;   // when set, the text that is loaded instead of `in` (numbers with more than ten digits); saving the loaded document must give `in`
 };
 struct Edit {
-  char mode;  // 'r' refused with msg, 'e' accepted and saved back as the edited text, 'o' accepted and saved back as the original text
+  char mode;  // 'r' refused with msg, 'e' accepted and saved back as the edited text, 'o' accepted and saved back as the original text, 'w' accepted and saved back as the text with `find` replaced by msg
   const char* label;
   const char* find;  // first occurrence is replaced; empty: repl is appended
   const char* repl;
@@ -39,6 +40,8 @@ struct RoundTrip {
   const char* good;
   std::vector<Edit> edits;
 };
+
+inline const char* Src(const Case& c) { return c.raw ? c.raw : c.in; }
 
 inline eo::Call CallOf(const Case& c) {
   eo::Call call;
@@ -72,7 +75,7 @@ inline void RunRegistered(const char* row, const char* clause, const char* op, c
 // c2: every table case succeeds and gives exactly the expected document.
 inline void RunEffect(const char* row, const char* clause, const std::vector<Case>& cases) {
   for (const Case& c : cases) {
-    eo::Session s(Parse(row, c.label, c.in));
+    eo::Session s(Parse(row, c.label, Src(c)));
     const eo::Status st = s.Run(CallOf(c));
     d8test::Check(st.ok, famh::Where(row, c.label, (std::string(clause) + " the call succeeds: " + st.message).c_str()).c_str());
     famh::CheckBytes(row, c.label, (std::string(clause) + " resulting document").c_str(), eo::Save(s.Doc()), c.want);
@@ -83,7 +86,7 @@ inline void RunEffect(const char* row, const char* clause, const std::vector<Cas
 // c3: every refused case gives the exact message, leaves the document as it was and records no undo step.
 inline void RunRefused(const char* row, const char* clause, const std::vector<Case>& cases) {
   for (const Case& c : cases) {
-    eo::Session s(Parse(row, c.label, c.in));
+    eo::Session s(Parse(row, c.label, Src(c)));
     const eo::Status st = s.Run(CallOf(c));
     d8test::Check(!st.ok, famh::Where(row, c.label, (std::string(clause) + " the call is refused").c_str()).c_str());
     famh::CheckBytes(row, c.label, (std::string(clause) + " refusal message").c_str(), st.message, c.msg);
@@ -96,7 +99,7 @@ inline void RunRefused(const char* row, const char* clause, const std::vector<Ca
 // c4: undo restores the document, a second undo is refused, redo re-applies, and a new call after an undo clears the redo step.
 inline void RunUndoRedo(const char* row, const char* clause, const std::vector<Case>& cases) {
   for (const Case& c : cases) {
-    eo::Session s(Parse(row, c.label, c.in));
+    eo::Session s(Parse(row, c.label, Src(c)));
     d8test::Check(!s.Redo(), famh::Where(row, c.label, (std::string(clause) + " nothing to redo at the start").c_str()).c_str());
     d8test::Check(s.Run(CallOf(c)).ok, famh::Where(row, c.label, (std::string(clause) + " the call succeeds").c_str()).c_str());
     d8test::Check(s.Undo(), famh::Where(row, c.label, (std::string(clause) + " undo is available").c_str()).c_str());
@@ -138,7 +141,10 @@ inline void RunRoundTrip(const char* row, const char* clause, const RoundTrip& r
       d8test::Check(target.settings == untouched.settings && target.collections.empty(), famh::Where(row, e.label, (std::string(clause) + " a refused load leaves the target alone").c_str()).c_str());
     } else {
       d8test::Check(st.ok, famh::Where(row, e.label, (std::string(clause) + " the edited text is accepted: " + st.message).c_str()).c_str());
-      famh::CheckBytes(row, e.label, (std::string(clause) + " saved back").c_str(), eo::Save(target), e.mode == 'e' ? text : std::string(r.good));
+      std::string back = r.good;
+      if (e.mode == 'e') back = text;
+      if (e.mode == 'w') back.replace(back.find(find), find.size(), e.msg);
+      famh::CheckBytes(row, e.label, (std::string(clause) + " saved back").c_str(), eo::Save(target), back);
     }
   }
 }

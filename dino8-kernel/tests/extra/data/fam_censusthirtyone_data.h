@@ -166,6 +166,15 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      "no item in scope"},
+    {"absent collection: mixed selection and mixed flags", "strips.lock", {},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "no item in scope"},
 };
 
 inline const std::vector<Case> k_seq0026_c4 = {
@@ -299,7 +308,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=4", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=4", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=F1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=6", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=4", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=1", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=2", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=F1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=6 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=2 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=6 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=4\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=6 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=6 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=8 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=1", " group=1000000", ""},
      {'e', "item group = -1000000", " group=1", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=2", " kind=1000000", ""},
@@ -477,6 +497,15 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      "no item in scope"},
+    {"absent collection: mixed selection and mixed flags", "strips.unlock", {},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "no item in scope"},
 };
 
 inline const std::vector<Case> k_seq0109_c4 = {
@@ -610,7 +639,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=1", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=1", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=F1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=2", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=1", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=2", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=0", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=F1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=2 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=5 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=0 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=1\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=2 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=0 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=7 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=2", " group=1000000", ""},
      {'e', "item group = -1000000", " group=2", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=0", " kind=1000000", ""},
@@ -788,6 +828,15 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      "no item in scope"},
+    {"absent collection: mixed selection and mixed flags", "strips.mute", {},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "no item in scope"},
 };
 
 inline const std::vector<Case> k_seq0033_c4 = {
@@ -923,7 +972,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=4", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=4", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=F1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=6", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=4", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=1", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=1", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=F1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=6 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=3 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=8 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=4\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=6 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=8 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=9 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=1", " group=1000000", ""},
      {'e', "item group = -1000000", " group=1", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=1", " kind=1000000", ""},
@@ -1101,6 +1161,15 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      "no item in scope"},
+    {"absent collection: mixed selection and mixed flags", "layers.hide", {},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "no item in scope"},
 };
 
 inline const std::vector<Case> k_gre0034_c4 = {
@@ -1236,7 +1305,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=1", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=1", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=F1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=4", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=1", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=2", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=3", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=F1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=4 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=-3 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=17 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=1\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=4 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=17 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=3 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=2", " group=1000000", ""},
      {'e', "item group = -1000000", " group=2", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=3", " kind=1000000", ""},
@@ -1432,6 +1512,15 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      "no item in scope"},
+    {"absent collection: mixed selection and mixed flags", "layers.reveal", {},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "no item in scope"},
 };
 
 inline const std::vector<Case> k_gre0043_c4 = {
@@ -1567,7 +1656,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=6", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=6", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=F1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=-3", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=6", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=1", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=0", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=F1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=-3 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=-2 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=4 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=6\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=-3 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=4 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=9 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=1", " group=1000000", ""},
      {'e', "item group = -1000000", " group=1", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=0", " kind=1000000", ""},
@@ -1763,6 +1863,15 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      "no item in scope"},
+    {"absent collection: mixed selection and mixed flags", "layers.lock_all", {},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "no item in scope"},
 };
 
 inline const std::vector<Case> k_gre0036_c4 = {
@@ -1898,7 +2007,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=7", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=7", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=F1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=-3", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=7", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=3", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=3", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=F1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=-3 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=-2 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=20 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=7\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=-3 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=20 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=1 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=3", " group=1000000", ""},
      {'e', "item group = -1000000", " group=3", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=3", " kind=1000000", ""},
@@ -2077,6 +2197,15 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      "no item in scope"},
+    {"absent collection: mixed selection and mixed flags", "layers.isolate", {},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "no item in scope"},
 };
 
 inline const std::vector<Case> k_gre0035_c4 = {
@@ -2210,7 +2339,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=2", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=2", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=F1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=-2", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=2", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=1", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=3", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=F1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=-2 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=6 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=9 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=2\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=-2 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=9 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=3 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=1", " group=1000000", ""},
      {'e', "item group = -1000000", " group=1", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=3", " kind=1000000", ""},
@@ -2388,6 +2528,15 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      "no item in scope"},
+    {"absent collection: mixed selection and mixed flags", "materials.hide", {},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "no item in scope"},
 };
 
 inline const std::vector<Case> k_gre0045_c4 = {
@@ -2519,7 +2668,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=1", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=1", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=F1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=-2", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=1", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=3", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=3", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=F1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=-2 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=2 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=1 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=1\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=-2 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=1 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=7 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=3", " group=1000000", ""},
      {'e', "item group = -1000000", " group=3", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=3", " kind=1000000", ""},
@@ -2715,6 +2875,15 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      "no item in scope"},
+    {"absent collection: mixed selection and mixed flags", "materials.reveal", {},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "no item in scope"},
 };
 
 inline const std::vector<Case> k_gre0050_c4 = {
@@ -2850,7 +3019,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=5", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=5", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=F1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=3", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=5", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=3", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=1", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=F1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=3 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=-1 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=11 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=5\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=3 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=11 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=7 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=3", " group=1000000", ""},
      {'e', "item group = -1000000", " group=3", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=1", " kind=1000000", ""},
@@ -3029,6 +3209,15 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      "no item in scope"},
+    {"absent collection: mixed selection and mixed flags", "materials.lock_unselected", {},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "no item in scope"},
 };
 
 inline const std::vector<Case> k_gre0048_c4 = {
@@ -3164,7 +3353,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=6", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=6", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=F1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=4", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=6", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=0", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=0", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=F1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=4 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=1 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=15 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=6\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=4 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=15 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=2 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=0", " group=1000000", ""},
      {'e', "item group = -1000000", " group=0", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=0", " kind=1000000", ""},
@@ -3342,6 +3542,15 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      "no item in scope"},
+    {"absent collection: mixed selection and mixed flags", "tracks.hide", {},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "no item in scope"},
 };
 
 inline const std::vector<Case> k_cli0034_c4 = {
@@ -3449,7 +3658,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=9", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=9", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=F1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=4", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=9", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=3", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=2", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=F1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=4 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=-1 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=9 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=9\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=4 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=9 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=7 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=3", " group=1000000", ""},
      {'e', "item group = -1000000", " group=3", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=2", " kind=1000000", ""},
@@ -3627,6 +3847,15 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      "no item in scope"},
+    {"absent collection: mixed selection and mixed flags", "splines.hide", {},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "no item in scope"},
 };
 
 inline const std::vector<Case> k_mas0013_c4 = {
@@ -3762,7 +3991,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=8", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=8", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=F1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=-3", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=8", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=3", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=2", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=F1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=-3 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=1 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=20 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=8\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=-3 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=20 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=2 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=3", " group=1000000", ""},
      {'e', "item group = -1000000", " group=3", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=2", " kind=1000000", ""},
@@ -3958,6 +4198,15 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      "no item in scope"},
+    {"absent collection: mixed selection and mixed flags", "splines.reveal", {},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "no item in scope"},
 };
 
 inline const std::vector<Case> k_mas0012_c4 = {
@@ -4093,7 +4342,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=7", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=7", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=F1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=5", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=7", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=2", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=2", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=F1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=5 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=-1 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=8 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=7\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=5 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=8 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=8 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=2", " group=1000000", ""},
      {'e', "item group = -1000000", " group=2", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=2", " kind=1000000", ""},
@@ -4417,6 +4677,15 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      "unknown action"},
+    {"absent collection: lower case action", "strips.select_all", {{"action", "select"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "unknown action"},
 };
 
 inline const std::vector<Case> k_seq0060_c4 = {
@@ -4549,7 +4818,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=7", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=7", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=S1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=2", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=7", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=1", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=2", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=S1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=2 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=4 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=7 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=7\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=2 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=7 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=1 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=1", " group=1000000", ""},
      {'e', "item group = -1000000", " group=1", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=2", " kind=1000000", ""},
@@ -4873,6 +5153,15 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      "unknown action"},
+    {"absent collection: lower case action", "strokes.select_all", {{"action", "select"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "unknown action"},
 };
 
 inline const std::vector<Case> k_gre0071_c4 = {
@@ -5005,7 +5294,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=6", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=6", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=S1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=0", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=6", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=2", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=1", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=S1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=0 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=4 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=17 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=6\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=0 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=17 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=3 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=2", " group=1000000", ""},
      {'e', "item group = -1000000", " group=2", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=1", " kind=1000000", ""},
@@ -5329,6 +5629,15 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      "unknown action"},
+    {"absent collection: lower case action", "tracks.select_all", {{"action", "select"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "unknown action"},
 };
 
 inline const std::vector<Case> k_cli0050_c4 = {
@@ -5461,7 +5770,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=4", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=4", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=S1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=0", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=4", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=2", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=1", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=S1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=0 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=-3 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=3 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=4\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=0 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=3 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=1 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=2", " group=1000000", ""},
      {'e', "item group = -1000000", " group=2", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=1", " kind=1000000", ""},
@@ -5785,6 +6105,15 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      "unknown action"},
+    {"absent collection: lower case action", "points.select_all", {{"action", "select"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "unknown action"},
 };
 
 inline const std::vector<Case> k_mas0026_c4 = {
@@ -5917,7 +6246,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=5", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=5", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=S1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=-3", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=5", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=0", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=4", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=S1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=-3 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=-2 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=15 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=5\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=-3 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=15 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=8 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=0", " group=1000000", ""},
      {'e', "item group = -1000000", " group=0", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=4", " kind=1000000", ""},
@@ -6336,7 +6676,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=6", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=6", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=M1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=2", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=6", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=2", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=3", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=M1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=2 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=2 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=13 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=6\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=2 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=13 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=0 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=2", " group=1000000", ""},
      {'e', "item group = -1000000", " group=2", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=3", " kind=1000000", ""},
@@ -6755,7 +7106,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=6", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=6", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=M1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=-2", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=6", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=1", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=4", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=M1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=-2 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=3 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=14 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=6\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=-2 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=14 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=5 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=1", " group=1000000", ""},
      {'e', "item group = -1000000", " group=1", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=4", " kind=1000000", ""},
@@ -7174,7 +7536,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=7", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=7", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=M1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=-3", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=7", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=3", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=1", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=M1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=-3 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=0 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=18 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=7\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=-3 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=18 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=2 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=3", " group=1000000", ""},
      {'e', "item group = -1000000", " group=3", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=1", " kind=1000000", ""},
@@ -7593,7 +7966,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=1", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=1", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=M1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=-1", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=1", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=2", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=4", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=M1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=-1 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=-2 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=12 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=1\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=-1 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=12 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=2 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=2", " group=1000000", ""},
      {'e', "item group = -1000000", " group=2", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=4", " kind=1000000", ""},
@@ -8012,7 +8396,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=2", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=2", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=M1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=4", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=2", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=3", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=4", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=M1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=4 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=5 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=8 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=2\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=4 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=8 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=0 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=3", " group=1000000", ""},
      {'e', "item group = -1000000", " group=3", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=4", " kind=1000000", ""},
@@ -8431,7 +8826,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=8", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=8", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=M1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=4", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=8", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=3", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=1", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=M1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=4 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=6 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=9 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=8\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=4 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=9 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=0 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=3", " group=1000000", ""},
      {'e', "item group = -1000000", " group=3", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=1", " kind=1000000", ""},
@@ -8591,6 +8997,15 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      "nothing selected"},
+    {"absent collection: one selected", "strips.select_linked", {},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "nothing selected"},
 };
 
 inline const std::vector<Case> k_seq0069_c4 = {
@@ -8732,7 +9147,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=0", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=0", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=H1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=0", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=0", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=1", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=7", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=H1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=0 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=0 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=0 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=0\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=0 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=0 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=0 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=1", " group=1000000", ""},
      {'e', "item group = -1000000", " group=1", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=7", " kind=1000000", ""},
@@ -8910,6 +9336,15 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      "no active item"},
+    {"absent collection: active item 1", "strips.select_grouped", {},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "no active item"},
 };
 
 inline const std::vector<Case> k_seq0064_c4 = {
@@ -9051,7 +9486,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=0", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=0", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=H1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=0", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=0", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=1", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=7", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=H1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=0 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=0 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=0 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=0\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=0 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=0 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=0 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=1", " group=1000000", ""},
      {'e', "item group = -1000000", " group=1", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=7", " kind=1000000", ""},
@@ -9229,6 +9675,15 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      "no active item"},
+    {"absent collection: active item 1", "tracks.select_grouped", {},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "no active item"},
 };
 
 inline const std::vector<Case> k_cli0053_c4 = {
@@ -9370,7 +9825,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=0", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=0", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=H1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=0", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=0", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=1", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=7", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=H1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=0 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=0 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=0 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=0\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=0 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=0 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=0 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=1", " group=1000000", ""},
      {'e', "item group = -1000000", " group=1", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=7", " kind=1000000", ""},
@@ -9529,6 +9995,34 @@ item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
 )DOC",
      ""},
+    {"kind +2", "strips.select_by_type", {{"kind", "+2"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=7
+item id=1 name=K1 sel=1 hid=0 lock=1 mute=1 group=3 kind=0 tag=6 x=0 y=-1 a=8 b=3
+item id=2 name=K2 sel=0 hid=0 lock=1 mute=1 group=3 kind=1 tag=3 x=5 y=1 a=13 b=4
+item id=3 name=K3 sel=0 hid=0 lock=0 mute=1 group=3 kind=2 tag=9 x=2 y=4 a=16 b=5
+item id=4 name=K4 sel=1 hid=1 lock=0 mute=0 group=0 kind=2 tag=8 x=3 y=5 a=8 b=4
+item id=5 name=K5 sel=0 hid=1 lock=0 mute=1 group=3 kind=5 tag=0 x=-1 y=4 a=5 b=6
+item id=6 name=K6 sel=0 hid=0 lock=0 mute=0 group=0 kind=1 tag=4 x=1 y=-2 a=2 b=4
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=7
+item id=1 name=K1 sel=0 hid=0 lock=1 mute=1 group=3 kind=0 tag=6 x=0 y=-1 a=8 b=3
+item id=2 name=K2 sel=0 hid=0 lock=1 mute=1 group=3 kind=1 tag=3 x=5 y=1 a=13 b=4
+item id=3 name=K3 sel=1 hid=0 lock=0 mute=1 group=3 kind=2 tag=9 x=2 y=4 a=16 b=5
+item id=4 name=K4 sel=1 hid=1 lock=0 mute=0 group=0 kind=2 tag=8 x=3 y=5 a=8 b=4
+item id=5 name=K5 sel=0 hid=1 lock=0 mute=1 group=3 kind=5 tag=0 x=-1 y=4 a=5 b=6
+item id=6 name=K6 sel=0 hid=0 lock=0 mute=0 group=0 kind=1 tag=4 x=1 y=-2 a=2 b=4
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     ""},
     {"empty collection", "strips.select_by_type", {{"kind", "1"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
@@ -9644,6 +10138,38 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      "argument kind must be a whole number from 0"},
+    {"bad kind '1_0'", "strips.select_by_type", {{"kind", "1_0"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=7
+item id=1 name=K1 sel=1 hid=0 lock=1 mute=1 group=3 kind=0 tag=6 x=0 y=-1 a=8 b=3
+item id=2 name=K2 sel=0 hid=0 lock=1 mute=1 group=3 kind=1 tag=3 x=5 y=1 a=13 b=4
+item id=3 name=K3 sel=0 hid=0 lock=0 mute=1 group=3 kind=2 tag=9 x=2 y=4 a=16 b=5
+item id=4 name=K4 sel=1 hid=1 lock=0 mute=0 group=0 kind=2 tag=8 x=3 y=5 a=8 b=4
+item id=5 name=K5 sel=0 hid=1 lock=0 mute=1 group=3 kind=5 tag=0 x=-1 y=4 a=5 b=6
+item id=6 name=K6 sel=0 hid=0 lock=0 mute=0 group=0 kind=1 tag=4 x=1 y=-2 a=2 b=4
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "argument kind must be a whole number from 0"},
+    {"bad kind '0x1'", "strips.select_by_type", {{"kind", "0x1"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=7
+item id=1 name=K1 sel=1 hid=0 lock=1 mute=1 group=3 kind=0 tag=6 x=0 y=-1 a=8 b=3
+item id=2 name=K2 sel=0 hid=0 lock=1 mute=1 group=3 kind=1 tag=3 x=5 y=1 a=13 b=4
+item id=3 name=K3 sel=0 hid=0 lock=0 mute=1 group=3 kind=2 tag=9 x=2 y=4 a=16 b=5
+item id=4 name=K4 sel=1 hid=1 lock=0 mute=0 group=0 kind=2 tag=8 x=3 y=5 a=8 b=4
+item id=5 name=K5 sel=0 hid=1 lock=0 mute=1 group=3 kind=5 tag=0 x=-1 y=4 a=5 b=6
+item id=6 name=K6 sel=0 hid=0 lock=0 mute=0 group=0 kind=1 tag=4 x=1 y=-2 a=2 b=4
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "argument kind must be a whole number from 0"},
     {"kind missing", "strips.select_by_type", {},
      R"DOC(dino8-editor-document 1
 setting keep=7
@@ -9654,6 +10180,15 @@ item id=3 name=K3 sel=0 hid=0 lock=0 mute=1 group=3 kind=2 tag=9 x=2 y=4 a=16 b=
 item id=4 name=K4 sel=1 hid=1 lock=0 mute=0 group=0 kind=2 tag=8 x=3 y=5 a=8 b=4
 item id=5 name=K5 sel=0 hid=1 lock=0 mute=1 group=3 kind=5 tag=0 x=-1 y=4 a=5 b=6
 item id=6 name=K6 sel=0 hid=0 lock=0 mute=0 group=0 kind=1 tag=4 x=1 y=-2 a=2 b=4
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "argument kind must be a whole number from 0"},
+    {"absent collection: bad kind '-1'", "strips.select_by_type", {{"kind", "-1"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
@@ -9801,7 +10336,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=3", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=3", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=K1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=0", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=3", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=3", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=0", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=K1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=0 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=-1 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=8 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=3\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=0 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=8 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=6 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=3", " group=1000000", ""},
      {'e', "item group = -1000000", " group=3", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=0", " kind=1000000", ""},
@@ -9960,6 +10506,34 @@ item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
 )DOC",
      ""},
+    {"kind +2", "strokes.select_by_type", {{"kind", "+2"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strokes active=0 next=7
+item id=1 name=K1 sel=1 hid=0 lock=1 mute=1 group=2 kind=0 tag=5 x=1 y=-3 a=7 b=6
+item id=2 name=K2 sel=0 hid=1 lock=0 mute=1 group=0 kind=1 tag=7 x=2 y=0 a=13 b=5
+item id=3 name=K3 sel=0 hid=1 lock=1 mute=1 group=0 kind=2 tag=6 x=0 y=0 a=2 b=6
+item id=4 name=K4 sel=1 hid=0 lock=0 mute=1 group=3 kind=2 tag=6 x=5 y=3 a=4 b=7
+item id=5 name=K5 sel=0 hid=1 lock=1 mute=1 group=2 kind=5 tag=8 x=2 y=0 a=17 b=8
+item id=6 name=K6 sel=0 hid=0 lock=0 mute=0 group=1 kind=1 tag=8 x=0 y=6 a=7 b=3
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strokes active=0 next=7
+item id=1 name=K1 sel=0 hid=0 lock=1 mute=1 group=2 kind=0 tag=5 x=1 y=-3 a=7 b=6
+item id=2 name=K2 sel=0 hid=1 lock=0 mute=1 group=0 kind=1 tag=7 x=2 y=0 a=13 b=5
+item id=3 name=K3 sel=1 hid=1 lock=1 mute=1 group=0 kind=2 tag=6 x=0 y=0 a=2 b=6
+item id=4 name=K4 sel=1 hid=0 lock=0 mute=1 group=3 kind=2 tag=6 x=5 y=3 a=4 b=7
+item id=5 name=K5 sel=0 hid=1 lock=1 mute=1 group=2 kind=5 tag=8 x=2 y=0 a=17 b=8
+item id=6 name=K6 sel=0 hid=0 lock=0 mute=0 group=1 kind=1 tag=8 x=0 y=6 a=7 b=3
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     ""},
     {"empty collection", "strokes.select_by_type", {{"kind", "1"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
@@ -10075,6 +10649,38 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      "argument kind must be a whole number from 0"},
+    {"bad kind '1_0'", "strokes.select_by_type", {{"kind", "1_0"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strokes active=0 next=7
+item id=1 name=K1 sel=1 hid=0 lock=1 mute=1 group=2 kind=0 tag=5 x=1 y=-3 a=7 b=6
+item id=2 name=K2 sel=0 hid=1 lock=0 mute=1 group=0 kind=1 tag=7 x=2 y=0 a=13 b=5
+item id=3 name=K3 sel=0 hid=1 lock=1 mute=1 group=0 kind=2 tag=6 x=0 y=0 a=2 b=6
+item id=4 name=K4 sel=1 hid=0 lock=0 mute=1 group=3 kind=2 tag=6 x=5 y=3 a=4 b=7
+item id=5 name=K5 sel=0 hid=1 lock=1 mute=1 group=2 kind=5 tag=8 x=2 y=0 a=17 b=8
+item id=6 name=K6 sel=0 hid=0 lock=0 mute=0 group=1 kind=1 tag=8 x=0 y=6 a=7 b=3
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "argument kind must be a whole number from 0"},
+    {"bad kind '0x1'", "strokes.select_by_type", {{"kind", "0x1"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strokes active=0 next=7
+item id=1 name=K1 sel=1 hid=0 lock=1 mute=1 group=2 kind=0 tag=5 x=1 y=-3 a=7 b=6
+item id=2 name=K2 sel=0 hid=1 lock=0 mute=1 group=0 kind=1 tag=7 x=2 y=0 a=13 b=5
+item id=3 name=K3 sel=0 hid=1 lock=1 mute=1 group=0 kind=2 tag=6 x=0 y=0 a=2 b=6
+item id=4 name=K4 sel=1 hid=0 lock=0 mute=1 group=3 kind=2 tag=6 x=5 y=3 a=4 b=7
+item id=5 name=K5 sel=0 hid=1 lock=1 mute=1 group=2 kind=5 tag=8 x=2 y=0 a=17 b=8
+item id=6 name=K6 sel=0 hid=0 lock=0 mute=0 group=1 kind=1 tag=8 x=0 y=6 a=7 b=3
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "argument kind must be a whole number from 0"},
     {"kind missing", "strokes.select_by_type", {},
      R"DOC(dino8-editor-document 1
 setting keep=7
@@ -10085,6 +10691,15 @@ item id=3 name=K3 sel=0 hid=1 lock=1 mute=1 group=0 kind=2 tag=6 x=0 y=0 a=2 b=6
 item id=4 name=K4 sel=1 hid=0 lock=0 mute=1 group=3 kind=2 tag=6 x=5 y=3 a=4 b=7
 item id=5 name=K5 sel=0 hid=1 lock=1 mute=1 group=2 kind=5 tag=8 x=2 y=0 a=17 b=8
 item id=6 name=K6 sel=0 hid=0 lock=0 mute=0 group=1 kind=1 tag=8 x=0 y=6 a=7 b=3
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "argument kind must be a whole number from 0"},
+    {"absent collection: bad kind '-1'", "strokes.select_by_type", {{"kind", "-1"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
@@ -10232,7 +10847,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=6", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=6", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=K1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=1", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=6", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=2", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=0", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=K1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=1 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=-3 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=7 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=6\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=1 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=7 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=5 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=2", " group=1000000", ""},
      {'e', "item group = -1000000", " group=2", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=0", " kind=1000000", ""},
@@ -10392,6 +11018,15 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      "nothing selected"},
+    {"absent collection: one selected", "strokes.select_similar", {},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "nothing selected"},
 };
 
 inline const std::vector<Case> k_gre0080_c4 = {
@@ -10533,7 +11168,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=0", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=0", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=H1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=0", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=0", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=7", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=1", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=H1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=0 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=0 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=0 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=0\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=0 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=0 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=0 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=7", " group=1000000", ""},
      {'e', "item group = -1000000", " group=7", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=1", " kind=1000000", ""},
@@ -10705,6 +11351,15 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      "no items"},
+    {"absent collection: pattern 01011", "strokes.select_ends", {},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "no items"},
 };
 
 inline const std::vector<Case> k_gre0074_c4 = {
@@ -10839,7 +11494,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=5", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=5", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=E1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=-2", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=5", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=3", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=4", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=E1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=-2 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=6 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=12 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=5\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=-2 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=12 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=2 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=3", " group=1000000", ""},
      {'e', "item group = -1000000", " group=3", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=4", " kind=1000000", ""},
@@ -11012,6 +11678,15 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      "nothing selected"},
+    {"absent collection: pattern 11111", "strokes.select_alternate", {},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "nothing selected"},
 };
 
 inline const std::vector<Case> k_gre0072_c4 = {
@@ -11157,7 +11832,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=6", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=6", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=A1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=3", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=6", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=2", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=4", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=A1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=3 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=2 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=14 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=6\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=3 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=14 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=4 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=2", " group=1000000", ""},
      {'e', "item group = -1000000", " group=2", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=4", " kind=1000000", ""},
@@ -11636,6 +12322,56 @@ item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
 )DOC",
      ""},
+    {"a number with a plus sign", "strips.select_box", {{"x0", "+1"}, {"x1", "+4.0"}, {"y0", "2"}, {"y1", "5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=18
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
+item id=10 name=B10 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.0001 y=3 a=0 b=0
+item id=11 name=B11 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.9999 y=3 a=0 b=0
+item id=12 name=B12 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.0001 a=0 b=0
+item id=13 name=B13 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.9999 a=0 b=0
+item id=14 name=B14 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3.9999 y=3 a=0 b=0
+item id=15 name=B15 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1.0001 y=3 a=0 b=0
+item id=16 name=B16 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.9999 a=0 b=0
+item id=17 name=B17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2.0001 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=18
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
+item id=10 name=B10 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.0001 y=3 a=0 b=0
+item id=11 name=B11 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.9999 y=3 a=0 b=0
+item id=12 name=B12 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.0001 a=0 b=0
+item id=13 name=B13 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.9999 a=0 b=0
+item id=14 name=B14 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3.9999 y=3 a=0 b=0
+item id=15 name=B15 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1.0001 y=3 a=0 b=0
+item id=16 name=B16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.9999 a=0 b=0
+item id=17 name=B17 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2.0001 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     ""},
 };
 
 inline const std::vector<Case> k_seq0061_c3 = {
@@ -11748,6 +12484,33 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      "",
      "argument y1 must be a finite number"},
     {"not a number", "strips.select_box", {{"x0", "a"}, {"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=18
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
+item id=10 name=B10 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.0001 y=3 a=0 b=0
+item id=11 name=B11 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.9999 y=3 a=0 b=0
+item id=12 name=B12 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.0001 a=0 b=0
+item id=13 name=B13 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.9999 a=0 b=0
+item id=14 name=B14 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3.9999 y=3 a=0 b=0
+item id=15 name=B15 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1.0001 y=3 a=0 b=0
+item id=16 name=B16 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.9999 a=0 b=0
+item id=17 name=B17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2.0001 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "argument x0 must be a finite number"},
+    {"a number with a digit separator", "strips.select_box", {{"x0", "1_0"}, {"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=18
@@ -11909,6 +12672,24 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      "unknown mode"},
+    {"absent collection: missing x0", "strips.select_box", {{"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "argument x0 must be a finite number"},
+    {"absent collection: missing y0", "strips.select_box", {{"x0", "1"}, {"x1", "4"}, {"y1", "5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "argument y0 must be a finite number"},
 };
 
 inline const std::vector<Case> k_seq0061_c4 = {
@@ -12105,7 +12886,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=0", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=0", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=B1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=1", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=0", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=0", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=0", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=B1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=1 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=3 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=0 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=0\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=1 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=0 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=0 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=0", " group=1000000", ""},
      {'e', "item group = -1000000", " group=0", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=0", " kind=1000000", ""},
@@ -12584,6 +13376,56 @@ item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
 )DOC",
      ""},
+    {"a number with a plus sign", "tracks.select_box", {{"x0", "+1"}, {"x1", "+4.0"}, {"y0", "2"}, {"y1", "5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection tracks active=0 next=18
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
+item id=10 name=B10 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.0001 y=3 a=0 b=0
+item id=11 name=B11 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.9999 y=3 a=0 b=0
+item id=12 name=B12 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.0001 a=0 b=0
+item id=13 name=B13 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.9999 a=0 b=0
+item id=14 name=B14 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3.9999 y=3 a=0 b=0
+item id=15 name=B15 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1.0001 y=3 a=0 b=0
+item id=16 name=B16 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.9999 a=0 b=0
+item id=17 name=B17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2.0001 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection tracks active=0 next=18
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
+item id=10 name=B10 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.0001 y=3 a=0 b=0
+item id=11 name=B11 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.9999 y=3 a=0 b=0
+item id=12 name=B12 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.0001 a=0 b=0
+item id=13 name=B13 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.9999 a=0 b=0
+item id=14 name=B14 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3.9999 y=3 a=0 b=0
+item id=15 name=B15 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1.0001 y=3 a=0 b=0
+item id=16 name=B16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.9999 a=0 b=0
+item id=17 name=B17 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2.0001 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     ""},
 };
 
 inline const std::vector<Case> k_cli0051_c3 = {
@@ -12696,6 +13538,33 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      "",
      "argument y1 must be a finite number"},
     {"not a number", "tracks.select_box", {{"x0", "a"}, {"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection tracks active=0 next=18
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
+item id=10 name=B10 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.0001 y=3 a=0 b=0
+item id=11 name=B11 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.9999 y=3 a=0 b=0
+item id=12 name=B12 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.0001 a=0 b=0
+item id=13 name=B13 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.9999 a=0 b=0
+item id=14 name=B14 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3.9999 y=3 a=0 b=0
+item id=15 name=B15 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1.0001 y=3 a=0 b=0
+item id=16 name=B16 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.9999 a=0 b=0
+item id=17 name=B17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2.0001 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "argument x0 must be a finite number"},
+    {"a number with a digit separator", "tracks.select_box", {{"x0", "1_0"}, {"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=18
@@ -12857,6 +13726,24 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      "unknown mode"},
+    {"absent collection: missing x0", "tracks.select_box", {{"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "argument x0 must be a finite number"},
+    {"absent collection: missing y0", "tracks.select_box", {{"x0", "1"}, {"x1", "4"}, {"y1", "5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "argument y0 must be a finite number"},
 };
 
 inline const std::vector<Case> k_cli0051_c4 = {
@@ -13053,7 +13940,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=0", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=0", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=B1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=1", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=0", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=0", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=0", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=B1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=1 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=3 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=0 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=0\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=1 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=0 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=0 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=0", " group=1000000", ""},
      {'e', "item group = -1000000", " group=0", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=0", " kind=1000000", ""},
@@ -13532,6 +14430,56 @@ item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
 )DOC",
      ""},
+    {"a number with a plus sign", "points.select_box", {{"x0", "+1"}, {"x1", "+4.0"}, {"y0", "2"}, {"y1", "5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection points active=0 next=18
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
+item id=10 name=B10 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.0001 y=3 a=0 b=0
+item id=11 name=B11 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.9999 y=3 a=0 b=0
+item id=12 name=B12 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.0001 a=0 b=0
+item id=13 name=B13 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.9999 a=0 b=0
+item id=14 name=B14 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3.9999 y=3 a=0 b=0
+item id=15 name=B15 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1.0001 y=3 a=0 b=0
+item id=16 name=B16 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.9999 a=0 b=0
+item id=17 name=B17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2.0001 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection points active=0 next=18
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
+item id=10 name=B10 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.0001 y=3 a=0 b=0
+item id=11 name=B11 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.9999 y=3 a=0 b=0
+item id=12 name=B12 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.0001 a=0 b=0
+item id=13 name=B13 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.9999 a=0 b=0
+item id=14 name=B14 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3.9999 y=3 a=0 b=0
+item id=15 name=B15 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1.0001 y=3 a=0 b=0
+item id=16 name=B16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.9999 a=0 b=0
+item id=17 name=B17 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2.0001 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     ""},
 };
 
 inline const std::vector<Case> k_mas0027_c3 = {
@@ -13644,6 +14592,33 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      "",
      "argument y1 must be a finite number"},
     {"not a number", "points.select_box", {{"x0", "a"}, {"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection points active=0 next=18
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
+item id=10 name=B10 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.0001 y=3 a=0 b=0
+item id=11 name=B11 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.9999 y=3 a=0 b=0
+item id=12 name=B12 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.0001 a=0 b=0
+item id=13 name=B13 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.9999 a=0 b=0
+item id=14 name=B14 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3.9999 y=3 a=0 b=0
+item id=15 name=B15 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1.0001 y=3 a=0 b=0
+item id=16 name=B16 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.9999 a=0 b=0
+item id=17 name=B17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2.0001 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "argument x0 must be a finite number"},
+    {"a number with a digit separator", "points.select_box", {{"x0", "1_0"}, {"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=18
@@ -13805,6 +14780,24 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      "unknown mode"},
+    {"absent collection: missing x0", "points.select_box", {{"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "argument x0 must be a finite number"},
+    {"absent collection: missing y0", "points.select_box", {{"x0", "1"}, {"x1", "4"}, {"y1", "5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "argument y0 must be a finite number"},
 };
 
 inline const std::vector<Case> k_mas0027_c4 = {
@@ -14001,7 +14994,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=0", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=0", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=B1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=1", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=0", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=0", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=0", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=B1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=1 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=3 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=0 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=0\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=1 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=0 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=0 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=0", " group=1000000", ""},
      {'e', "item group = -1000000", " group=0", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=0", " kind=1000000", ""},
@@ -14023,7 +15027,7 @@ inline const std::vector<Case> k_cli0052_c2 = {
     {"boundary points in and out, mode default", "tracks.select_circle", {{"cx", "1"}, {"cy", "2"}, {"r", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection tracks active=0 next=20
+collection tracks active=0 next=24
 item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -14043,13 +15047,17 @@ item id=16 name=C16 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
 )DOC",
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection tracks active=0 next=20
+collection tracks active=0 next=24
 item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -14069,6 +15077,10 @@ item id=16 name=C16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
@@ -14077,7 +15089,7 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
     {"mode SET over a mixed selection", "tracks.select_circle", {{"cx", "1"}, {"cy", "2"}, {"mode", "SET"}, {"r", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection tracks active=0 next=20
+collection tracks active=0 next=24
 item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -14097,13 +15109,17 @@ item id=16 name=C16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
 )DOC",
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection tracks active=0 next=20
+collection tracks active=0 next=24
 item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -14123,6 +15139,10 @@ item id=16 name=C16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
@@ -14131,7 +15151,7 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
     {"mode EXTEND over a mixed selection", "tracks.select_circle", {{"cx", "1"}, {"cy", "2"}, {"mode", "EXTEND"}, {"r", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection tracks active=0 next=20
+collection tracks active=0 next=24
 item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -14151,13 +15171,17 @@ item id=16 name=C16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
 )DOC",
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection tracks active=0 next=20
+collection tracks active=0 next=24
 item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -14177,6 +15201,10 @@ item id=16 name=C16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
@@ -14185,7 +15213,7 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
     {"mode SUBTRACT over a mixed selection", "tracks.select_circle", {{"cx", "1"}, {"cy", "2"}, {"mode", "SUBTRACT"}, {"r", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection tracks active=0 next=20
+collection tracks active=0 next=24
 item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -14205,13 +15233,17 @@ item id=16 name=C16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
 )DOC",
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection tracks active=0 next=20
+collection tracks active=0 next=24
 item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -14231,6 +15263,10 @@ item id=16 name=C16 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
@@ -14239,7 +15275,7 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
     {"small radius", "tracks.select_circle", {{"cx", "1"}, {"cy", "2"}, {"r", "0.5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection tracks active=0 next=20
+collection tracks active=0 next=24
 item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -14259,13 +15295,17 @@ item id=16 name=C16 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
 )DOC",
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection tracks active=0 next=20
+collection tracks active=0 next=24
 item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -14285,6 +15325,10 @@ item id=16 name=C16 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
@@ -14293,7 +15337,7 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
     {"tiny positive radius", "tracks.select_circle", {{"cx", "1"}, {"cy", "2"}, {"r", "1e-12"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection tracks active=0 next=20
+collection tracks active=0 next=24
 item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -14313,13 +15357,17 @@ item id=16 name=C16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
 )DOC",
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection tracks active=0 next=20
+collection tracks active=0 next=24
 item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -14339,6 +15387,10 @@ item id=16 name=C16 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
@@ -14388,7 +15440,7 @@ inline const std::vector<Case> k_cli0052_c3 = {
     {"radius 0", "tracks.select_circle", {{"cx", "1"}, {"cy", "2"}, {"r", "0"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection tracks active=0 next=20
+collection tracks active=0 next=24
 item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -14408,6 +15460,10 @@ item id=16 name=C16 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
@@ -14417,7 +15473,7 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
     {"radius -1", "tracks.select_circle", {{"cx", "1"}, {"cy", "2"}, {"r", "-1"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection tracks active=0 next=20
+collection tracks active=0 next=24
 item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -14437,6 +15493,10 @@ item id=16 name=C16 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
@@ -14446,7 +15506,7 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
     {"radius -0.5", "tracks.select_circle", {{"cx", "1"}, {"cy", "2"}, {"r", "-0.5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection tracks active=0 next=20
+collection tracks active=0 next=24
 item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -14466,6 +15526,10 @@ item id=16 name=C16 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
@@ -14475,7 +15539,7 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
     {"radius nan", "tracks.select_circle", {{"cx", "1"}, {"cy", "2"}, {"r", "nan"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection tracks active=0 next=20
+collection tracks active=0 next=24
 item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -14495,6 +15559,10 @@ item id=16 name=C16 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
@@ -14504,7 +15572,7 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
     {"radius inf", "tracks.select_circle", {{"cx", "1"}, {"cy", "2"}, {"r", "inf"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection tracks active=0 next=20
+collection tracks active=0 next=24
 item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -14524,6 +15592,10 @@ item id=16 name=C16 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
@@ -14533,7 +15605,7 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
     {"radius x", "tracks.select_circle", {{"cx", "1"}, {"cy", "2"}, {"r", "x"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection tracks active=0 next=20
+collection tracks active=0 next=24
 item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -14553,6 +15625,76 @@ item id=16 name=C16 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "argument r must be a finite number"},
+    {"radius 1_0", "tracks.select_circle", {{"cx", "1"}, {"cy", "2"}, {"r", "1_0"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection tracks active=0 next=24
+item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
+item id=10 name=C10 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.003 y=6.004 a=0 b=0
+item id=11 name=C11 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.005 y=2 a=0 b=0
+item id=12 name=C12 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.005 y=2 a=0 b=0
+item id=13 name=C13 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.005 a=0 b=0
+item id=14 name=C14 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.005 a=0 b=0
+item id=15 name=C15 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3.997 y=5.996 a=0 b=0
+item id=16 name=C16 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a=0 b=0
+item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
+item id=18 name=C18 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
+item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "argument r must be a finite number"},
+    {"radius 5_", "tracks.select_circle", {{"cx", "1"}, {"cy", "2"}, {"r", "5_"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection tracks active=0 next=24
+item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
+item id=10 name=C10 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.003 y=6.004 a=0 b=0
+item id=11 name=C11 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.005 y=2 a=0 b=0
+item id=12 name=C12 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.005 y=2 a=0 b=0
+item id=13 name=C13 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.005 a=0 b=0
+item id=14 name=C14 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.005 a=0 b=0
+item id=15 name=C15 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3.997 y=5.996 a=0 b=0
+item id=16 name=C16 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a=0 b=0
+item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
+item id=18 name=C18 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
+item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
@@ -14562,7 +15704,7 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
     {"missing cx", "tracks.select_circle", {{"cy", "2"}, {"r", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection tracks active=0 next=20
+collection tracks active=0 next=24
 item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -14582,6 +15724,10 @@ item id=16 name=C16 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
@@ -14591,7 +15737,7 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
     {"missing cy", "tracks.select_circle", {{"cx", "1"}, {"r", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection tracks active=0 next=20
+collection tracks active=0 next=24
 item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -14611,6 +15757,10 @@ item id=16 name=C16 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
@@ -14620,7 +15770,7 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
     {"missing r", "tracks.select_circle", {{"cx", "1"}, {"cy", "2"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection tracks active=0 next=20
+collection tracks active=0 next=24
 item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -14640,6 +15790,10 @@ item id=16 name=C16 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
@@ -14649,7 +15803,7 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
     {"unknown mode", "tracks.select_circle", {{"cx", "1"}, {"cy", "2"}, {"mode", "ADD"}, {"r", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection tracks active=0 next=20
+collection tracks active=0 next=24
 item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -14669,19 +15823,41 @@ item id=16 name=C16 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
 )DOC",
      "",
      "unknown mode"},
+    {"absent collection: radius 0", "tracks.select_circle", {{"cx", "1"}, {"cy", "2"}, {"r", "0"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "radius must be above zero"},
+    {"absent collection: radius nan", "tracks.select_circle", {{"cx", "1"}, {"cy", "2"}, {"r", "nan"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "argument r must be a finite number"},
 };
 
 inline const std::vector<Case> k_cli0052_c4 = {
     {"boundary points in and out, mode default", "tracks.select_circle", {{"cx", "1"}, {"cy", "2"}, {"r", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection tracks active=0 next=20
+collection tracks active=0 next=24
 item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -14701,13 +15877,17 @@ item id=16 name=C16 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
 )DOC",
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection tracks active=0 next=20
+collection tracks active=0 next=24
 item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -14727,6 +15907,10 @@ item id=16 name=C16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
@@ -14735,7 +15919,7 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
     {"mode SET over a mixed selection", "tracks.select_circle", {{"cx", "1"}, {"cy", "2"}, {"mode", "SET"}, {"r", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection tracks active=0 next=20
+collection tracks active=0 next=24
 item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -14755,13 +15939,17 @@ item id=16 name=C16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
 )DOC",
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection tracks active=0 next=20
+collection tracks active=0 next=24
 item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -14781,6 +15969,10 @@ item id=16 name=C16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
@@ -14791,7 +15983,7 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 inline const RoundTrip k_cli0052_c5 = {"saved document",
     R"DOC(dino8-editor-document 1
 setting keep=7
-collection tracks active=0 next=20
+collection tracks active=0 next=24
 item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -14811,6 +16003,10 @@ item id=16 name=C16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
@@ -14818,8 +16014,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
     {
      {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
      {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
-     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection tracks active=0 next=20\nitem id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0\nitem id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0\nitem id=3 name=C3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0\nitem id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0\nitem id=5 name=C5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0\nitem id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0\nitem id=7 name=C7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0\nitem id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0\nitem id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0\nitem id=10 name=C10 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.003 y=6.004 a=0 b=0\nitem id=11 name=C11 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.005 y=2 a=0 b=0\nitem id=12 name=C12 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.005 y=2 a=0 b=0\nitem id=13 name=C13 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.005 a=0 b=0\nitem id=14 name=C14 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.005 a=0 b=0\nitem id=15 name=C15 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3.997 y=5.996 a=0 b=0\nitem id=16 name=C16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a=0 b=0\nitem id=17 name=C17 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0\nitem id=18 name=C18 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0\nitem id=19 name=C19 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0\n", "", "not an editor document"},
-     {'r', "collection line removed", "collection tracks active=0 next=20\n", "", "item before any collection"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection tracks active=0 next=24\nitem id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0\nitem id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0\nitem id=3 name=C3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0\nitem id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0\nitem id=5 name=C5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0\nitem id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0\nitem id=7 name=C7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0\nitem id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0\nitem id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0\nitem id=10 name=C10 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.003 y=6.004 a=0 b=0\nitem id=11 name=C11 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.005 y=2 a=0 b=0\nitem id=12 name=C12 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.005 y=2 a=0 b=0\nitem id=13 name=C13 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.005 a=0 b=0\nitem id=14 name=C14 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.005 a=0 b=0\nitem id=15 name=C15 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3.997 y=5.996 a=0 b=0\nitem id=16 name=C16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a=0 b=0\nitem id=17 name=C17 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0\nitem id=18 name=C18 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0\nitem id=19 name=C19 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0\nitem id=20 name=C20 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0\nitem id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0\nitem id=22 name=C22 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0\nitem id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection tracks active=0 next=24\n", "", "item before any collection"},
      {'r', "item line repeated", "item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0\n", "item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0\nitem id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0\n", "repeated item id"},
      {'r', "flag sel is 2", " sel=1 ", " sel=2 ", "bad item flag"},
      {'r', "flag sel is empty", " sel=1 ", " sel= ", "bad item flag"},
@@ -14831,15 +16027,15 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "flag mute is empty", " mute=0 ", " mute= ", "bad item flag"},
      {'r', "flag sel has two digits", " sel=1 ", " sel=10 ", "bad item flag"},
      {'r', "active names no item", "active=0", "active=99", "active id names no item"},
-     {'r', "next equals the largest id", "next=20", "next=19", "next id is not above every id"},
-     {'r', "next is 0", "next=20", "next=0", "bad collection header"},
-     {'r', "next is empty", "next=20", "next=", "bad collection header"},
-     {'r', "next is above the whole number limit", "next=20", "next=1000001", "bad collection header"},
+     {'r', "next equals the largest id", "next=24", "next=23", "next id is not above every id"},
+     {'r', "next is 0", "next=24", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=24", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=24", "next=1000001", "bad collection header"},
      {'r', "active is -1", "active=0", "active=-1", "bad collection header"},
      {'r', "active is not a number", "active=0", "active=x", "bad collection header"},
      {'r', "active is empty", "active=0", "active=", "bad collection header"},
      {'r', "active is above the whole number limit", "active=0", "active=1000001", "bad collection header"},
-     {'e', "next at the whole number limit", "next=20", "next=1000000", ""},
+     {'e', "next at the whole number limit", "next=24", "next=1000000", ""},
      {'r', "unknown line appended", "", "bogus\n", "unknown line"},
      {'r', "a blank line appended", "", "\n", "unknown line"},
      {'r', "item with the last field missing", " b=0", "", "unknown line"},
@@ -14881,14 +16077,25 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=0", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=0", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=C1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=4", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=0", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=0", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=0", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=C1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=4 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=6 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=0 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=0\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=4 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=0 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=0 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=0", " group=1000000", ""},
      {'e', "item group = -1000000", " group=0", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=0", " kind=1000000", ""},
      {'e', "item tag = -1000000", " tag=0", " tag=-1000000", ""},
-     {'r', "collection line repeated", "collection tracks active=0 next=20\n", "collection tracks active=0 next=20\ncollection tracks active=0 next=20\n", "bad collection name"},
-     {'r', "collection line with an extra word", "collection tracks active=0 next=20", "collection tracks active=0 next=20 extra", "unknown line"},
-     {'r', "collection words swapped", " active=0 next=20", " next=20 active=0", "unknown line"},
+     {'r', "collection line repeated", "collection tracks active=0 next=24\n", "collection tracks active=0 next=24\ncollection tracks active=0 next=24\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection tracks active=0 next=24", "collection tracks active=0 next=24 extra", "unknown line"},
+     {'r', "collection words swapped", " active=0 next=24", " next=24 active=0", "unknown line"},
      {'r', "collection line with a double space", "collection tracks", "collection  tracks", "unknown line"},
      {'r', "collection name with an equals sign", "collection tracks", "collection a=b", "bad collection name"},
      {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
@@ -14903,7 +16110,7 @@ inline const std::vector<Case> k_mas0028_c2 = {
     {"boundary points in and out, mode default", "points.select_circle", {{"cx", "1"}, {"cy", "2"}, {"r", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection points active=0 next=20
+collection points active=0 next=24
 item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -14923,13 +16130,17 @@ item id=16 name=C16 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
 )DOC",
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection points active=0 next=20
+collection points active=0 next=24
 item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -14949,6 +16160,10 @@ item id=16 name=C16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
@@ -14957,7 +16172,7 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
     {"mode SET over a mixed selection", "points.select_circle", {{"cx", "1"}, {"cy", "2"}, {"mode", "SET"}, {"r", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection points active=0 next=20
+collection points active=0 next=24
 item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -14977,13 +16192,17 @@ item id=16 name=C16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
 )DOC",
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection points active=0 next=20
+collection points active=0 next=24
 item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -15003,6 +16222,10 @@ item id=16 name=C16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
@@ -15011,7 +16234,7 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
     {"mode EXTEND over a mixed selection", "points.select_circle", {{"cx", "1"}, {"cy", "2"}, {"mode", "EXTEND"}, {"r", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection points active=0 next=20
+collection points active=0 next=24
 item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -15031,13 +16254,17 @@ item id=16 name=C16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
 )DOC",
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection points active=0 next=20
+collection points active=0 next=24
 item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -15057,6 +16284,10 @@ item id=16 name=C16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
@@ -15065,7 +16296,7 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
     {"mode SUBTRACT over a mixed selection", "points.select_circle", {{"cx", "1"}, {"cy", "2"}, {"mode", "SUBTRACT"}, {"r", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection points active=0 next=20
+collection points active=0 next=24
 item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -15085,13 +16316,17 @@ item id=16 name=C16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
 )DOC",
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection points active=0 next=20
+collection points active=0 next=24
 item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -15111,6 +16346,10 @@ item id=16 name=C16 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
@@ -15119,7 +16358,7 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
     {"small radius", "points.select_circle", {{"cx", "1"}, {"cy", "2"}, {"r", "0.5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection points active=0 next=20
+collection points active=0 next=24
 item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -15139,13 +16378,17 @@ item id=16 name=C16 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
 )DOC",
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection points active=0 next=20
+collection points active=0 next=24
 item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -15165,6 +16408,10 @@ item id=16 name=C16 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
@@ -15173,7 +16420,7 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
     {"tiny positive radius", "points.select_circle", {{"cx", "1"}, {"cy", "2"}, {"r", "1e-12"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection points active=0 next=20
+collection points active=0 next=24
 item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -15193,13 +16440,17 @@ item id=16 name=C16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
 )DOC",
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection points active=0 next=20
+collection points active=0 next=24
 item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -15219,6 +16470,10 @@ item id=16 name=C16 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
@@ -15268,7 +16523,7 @@ inline const std::vector<Case> k_mas0028_c3 = {
     {"radius 0", "points.select_circle", {{"cx", "1"}, {"cy", "2"}, {"r", "0"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection points active=0 next=20
+collection points active=0 next=24
 item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -15288,6 +16543,10 @@ item id=16 name=C16 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
@@ -15297,7 +16556,7 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
     {"radius -1", "points.select_circle", {{"cx", "1"}, {"cy", "2"}, {"r", "-1"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection points active=0 next=20
+collection points active=0 next=24
 item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -15317,6 +16576,10 @@ item id=16 name=C16 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
@@ -15326,7 +16589,7 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
     {"radius -0.5", "points.select_circle", {{"cx", "1"}, {"cy", "2"}, {"r", "-0.5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection points active=0 next=20
+collection points active=0 next=24
 item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -15346,6 +16609,10 @@ item id=16 name=C16 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
@@ -15355,7 +16622,7 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
     {"radius nan", "points.select_circle", {{"cx", "1"}, {"cy", "2"}, {"r", "nan"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection points active=0 next=20
+collection points active=0 next=24
 item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -15375,6 +16642,10 @@ item id=16 name=C16 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
@@ -15384,7 +16655,7 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
     {"radius inf", "points.select_circle", {{"cx", "1"}, {"cy", "2"}, {"r", "inf"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection points active=0 next=20
+collection points active=0 next=24
 item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -15404,6 +16675,10 @@ item id=16 name=C16 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
@@ -15413,7 +16688,7 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
     {"radius x", "points.select_circle", {{"cx", "1"}, {"cy", "2"}, {"r", "x"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection points active=0 next=20
+collection points active=0 next=24
 item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -15433,6 +16708,76 @@ item id=16 name=C16 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "argument r must be a finite number"},
+    {"radius 1_0", "points.select_circle", {{"cx", "1"}, {"cy", "2"}, {"r", "1_0"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection points active=0 next=24
+item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
+item id=10 name=C10 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.003 y=6.004 a=0 b=0
+item id=11 name=C11 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.005 y=2 a=0 b=0
+item id=12 name=C12 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.005 y=2 a=0 b=0
+item id=13 name=C13 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.005 a=0 b=0
+item id=14 name=C14 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.005 a=0 b=0
+item id=15 name=C15 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3.997 y=5.996 a=0 b=0
+item id=16 name=C16 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a=0 b=0
+item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
+item id=18 name=C18 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
+item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "argument r must be a finite number"},
+    {"radius 5_", "points.select_circle", {{"cx", "1"}, {"cy", "2"}, {"r", "5_"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection points active=0 next=24
+item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
+item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
+item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
+item id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0
+item id=5 name=C5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0
+item id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0
+item id=7 name=C7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
+item id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0
+item id=9 name=C9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0
+item id=10 name=C10 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.003 y=6.004 a=0 b=0
+item id=11 name=C11 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.005 y=2 a=0 b=0
+item id=12 name=C12 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.005 y=2 a=0 b=0
+item id=13 name=C13 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.005 a=0 b=0
+item id=14 name=C14 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.005 a=0 b=0
+item id=15 name=C15 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3.997 y=5.996 a=0 b=0
+item id=16 name=C16 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a=0 b=0
+item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
+item id=18 name=C18 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
+item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
@@ -15442,7 +16787,7 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
     {"missing cx", "points.select_circle", {{"cy", "2"}, {"r", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection points active=0 next=20
+collection points active=0 next=24
 item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -15462,6 +16807,10 @@ item id=16 name=C16 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
@@ -15471,7 +16820,7 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
     {"missing cy", "points.select_circle", {{"cx", "1"}, {"r", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection points active=0 next=20
+collection points active=0 next=24
 item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -15491,6 +16840,10 @@ item id=16 name=C16 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
@@ -15500,7 +16853,7 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
     {"missing r", "points.select_circle", {{"cx", "1"}, {"cy", "2"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection points active=0 next=20
+collection points active=0 next=24
 item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -15520,6 +16873,10 @@ item id=16 name=C16 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
@@ -15529,7 +16886,7 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
     {"unknown mode", "points.select_circle", {{"cx", "1"}, {"cy", "2"}, {"mode", "ADD"}, {"r", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection points active=0 next=20
+collection points active=0 next=24
 item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -15549,19 +16906,41 @@ item id=16 name=C16 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
 )DOC",
      "",
      "unknown mode"},
+    {"absent collection: radius 0", "points.select_circle", {{"cx", "1"}, {"cy", "2"}, {"r", "0"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "radius must be above zero"},
+    {"absent collection: radius nan", "points.select_circle", {{"cx", "1"}, {"cy", "2"}, {"r", "nan"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "argument r must be a finite number"},
 };
 
 inline const std::vector<Case> k_mas0028_c4 = {
     {"boundary points in and out, mode default", "points.select_circle", {{"cx", "1"}, {"cy", "2"}, {"r", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection points active=0 next=20
+collection points active=0 next=24
 item id=1 name=C1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -15581,13 +16960,17 @@ item id=16 name=C16 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
 )DOC",
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection points active=0 next=20
+collection points active=0 next=24
 item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -15607,6 +16990,10 @@ item id=16 name=C16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
@@ -15615,7 +17002,7 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
     {"mode SET over a mixed selection", "points.select_circle", {{"cx", "1"}, {"cy", "2"}, {"mode", "SET"}, {"r", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection points active=0 next=20
+collection points active=0 next=24
 item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -15635,13 +17022,17 @@ item id=16 name=C16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
 )DOC",
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection points active=0 next=20
+collection points active=0 next=24
 item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -15661,6 +17052,10 @@ item id=16 name=C16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
@@ -15671,7 +17066,7 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 inline const RoundTrip k_mas0028_c5 = {"saved document",
     R"DOC(dino8-editor-document 1
 setting keep=7
-collection points active=0 next=20
+collection points active=0 next=24
 item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0
 item id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0
 item id=3 name=C3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0
@@ -15691,6 +17086,10 @@ item id=16 name=C16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a
 item id=17 name=C17 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0
 item id=18 name=C18 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0
 item id=19 name=C19 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0
+item id=20 name=C20 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0
+item id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0
+item id=22 name=C22 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0
+item id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
@@ -15698,8 +17097,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
     {
      {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
      {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
-     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection points active=0 next=20\nitem id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0\nitem id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0\nitem id=3 name=C3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0\nitem id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0\nitem id=5 name=C5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0\nitem id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0\nitem id=7 name=C7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0\nitem id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0\nitem id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0\nitem id=10 name=C10 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.003 y=6.004 a=0 b=0\nitem id=11 name=C11 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.005 y=2 a=0 b=0\nitem id=12 name=C12 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.005 y=2 a=0 b=0\nitem id=13 name=C13 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.005 a=0 b=0\nitem id=14 name=C14 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.005 a=0 b=0\nitem id=15 name=C15 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3.997 y=5.996 a=0 b=0\nitem id=16 name=C16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a=0 b=0\nitem id=17 name=C17 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0\nitem id=18 name=C18 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0\nitem id=19 name=C19 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0\n", "", "not an editor document"},
-     {'r', "collection line removed", "collection points active=0 next=20\n", "", "item before any collection"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection points active=0 next=24\nitem id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0\nitem id=2 name=C2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6.5 a=0 b=0\nitem id=3 name=C3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7 a=0 b=0\nitem id=4 name=C4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.5 a=0 b=0\nitem id=5 name=C5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4 y=2 a=0 b=0\nitem id=6 name=C6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.5 y=2 a=0 b=0\nitem id=7 name=C7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0\nitem id=8 name=C8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6 y=3 a=0 b=0\nitem id=9 name=C9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3 y=4 a=0 b=0\nitem id=10 name=C10 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.003 y=6.004 a=0 b=0\nitem id=11 name=C11 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.005 y=2 a=0 b=0\nitem id=12 name=C12 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.005 y=2 a=0 b=0\nitem id=13 name=C13 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.005 a=0 b=0\nitem id=14 name=C14 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.005 a=0 b=0\nitem id=15 name=C15 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=3.997 y=5.996 a=0 b=0\nitem id=16 name=C16 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=5.995 y=2 a=0 b=0\nitem id=17 name=C17 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-3.995 y=2 a=0 b=0\nitem id=18 name=C18 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=6.995 a=0 b=0\nitem id=19 name=C19 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-2.995 a=0 b=0\nitem id=20 name=C20 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=6.002 y=2 a=0 b=0\nitem id=21 name=C21 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=-4.002 y=2 a=0 b=0\nitem id=22 name=C22 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=7.002 a=0 b=0\nitem id=23 name=C23 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=-3.002 a=0 b=0\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0\n", "", "not an editor document"},
+     {'r', "collection line removed", "collection points active=0 next=24\n", "", "item before any collection"},
      {'r', "item line repeated", "item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0\n", "item id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0\nitem id=1 name=C1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=6 a=0 b=0\n", "repeated item id"},
      {'r', "flag sel is 2", " sel=1 ", " sel=2 ", "bad item flag"},
      {'r', "flag sel is empty", " sel=1 ", " sel= ", "bad item flag"},
@@ -15711,15 +17110,15 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "flag mute is empty", " mute=0 ", " mute= ", "bad item flag"},
      {'r', "flag sel has two digits", " sel=1 ", " sel=10 ", "bad item flag"},
      {'r', "active names no item", "active=0", "active=99", "active id names no item"},
-     {'r', "next equals the largest id", "next=20", "next=19", "next id is not above every id"},
-     {'r', "next is 0", "next=20", "next=0", "bad collection header"},
-     {'r', "next is empty", "next=20", "next=", "bad collection header"},
-     {'r', "next is above the whole number limit", "next=20", "next=1000001", "bad collection header"},
+     {'r', "next equals the largest id", "next=24", "next=23", "next id is not above every id"},
+     {'r', "next is 0", "next=24", "next=0", "bad collection header"},
+     {'r', "next is empty", "next=24", "next=", "bad collection header"},
+     {'r', "next is above the whole number limit", "next=24", "next=1000001", "bad collection header"},
      {'r', "active is -1", "active=0", "active=-1", "bad collection header"},
      {'r', "active is not a number", "active=0", "active=x", "bad collection header"},
      {'r', "active is empty", "active=0", "active=", "bad collection header"},
      {'r', "active is above the whole number limit", "active=0", "active=1000001", "bad collection header"},
-     {'e', "next at the whole number limit", "next=20", "next=1000000", ""},
+     {'e', "next at the whole number limit", "next=24", "next=1000000", ""},
      {'r', "unknown line appended", "", "bogus\n", "unknown line"},
      {'r', "a blank line appended", "", "\n", "unknown line"},
      {'r', "item with the last field missing", " b=0", "", "unknown line"},
@@ -15761,14 +17160,25 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=0", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=0", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=C1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=4", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=0", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=0", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=0", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=C1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=4 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=6 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=0 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=0\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=4 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=0 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=0 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=0", " group=1000000", ""},
      {'e', "item group = -1000000", " group=0", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=0", " kind=1000000", ""},
      {'e', "item tag = -1000000", " tag=0", " tag=-1000000", ""},
-     {'r', "collection line repeated", "collection points active=0 next=20\n", "collection points active=0 next=20\ncollection points active=0 next=20\n", "bad collection name"},
-     {'r', "collection line with an extra word", "collection points active=0 next=20", "collection points active=0 next=20 extra", "unknown line"},
-     {'r', "collection words swapped", " active=0 next=20", " next=20 active=0", "unknown line"},
+     {'r', "collection line repeated", "collection points active=0 next=24\n", "collection points active=0 next=24\ncollection points active=0 next=24\n", "bad collection name"},
+     {'r', "collection line with an extra word", "collection points active=0 next=24", "collection points active=0 next=24 extra", "unknown line"},
+     {'r', "collection words swapped", " active=0 next=24", " next=24 active=0", "unknown line"},
      {'r', "collection line with a double space", "collection points", "collection  points", "unknown line"},
      {'r', "collection name with an equals sign", "collection points", "collection a=b", "bad collection name"},
      {'r', "setting with no name", "dino8-editor-document 1\n", "dino8-editor-document 1\nsetting =x\n", "bad setting line"},
@@ -16294,6 +17704,24 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      "unknown mode"},
+    {"absent collection: refused: two points", "tracks.select_lasso", {{"points", "0,0;4,0"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "a lasso needs at least three points"},
+    {"absent collection: refused: a point with one number", "tracks.select_lasso", {{"points", "0,0;4,0;4"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "a lasso point must be x,y"},
 };
 
 inline const std::vector<Case> k_cli0054_c4 = {
@@ -16460,7 +17888,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=0", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=0", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=L1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=2", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=0", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=0", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=0", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=L1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=2 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=2 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=0 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=0\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=2 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=0 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=0 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=0", " group=1000000", ""},
      {'e', "item group = -1000000", " group=0", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=0", " kind=1000000", ""},
@@ -16993,6 +18432,24 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      "unknown mode"},
+    {"absent collection: refused: two points", "points.select_lasso", {{"points", "0,0;4,0"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "a lasso needs at least three points"},
+    {"absent collection: refused: a point with one number", "points.select_lasso", {{"points", "0,0;4,0;4"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "a lasso point must be x,y"},
 };
 
 inline const std::vector<Case> k_mas0029_c4 = {
@@ -17159,7 +18616,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=0", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=0", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=L1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=2", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=0", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=0", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=0", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=L1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=2 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=2 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=0 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=0\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=2 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=0 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=0 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=0", " group=1000000", ""},
      {'e', "item group = -1000000", " group=0", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=0", " kind=1000000", ""},
@@ -17320,6 +18788,15 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      "no item in scope"},
+    {"absent collection: one of five selected, the active item kept", "strips.delete", {},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "no item in scope"},
 };
 
 inline const std::vector<Case> k_seq0012_c4 = {
@@ -17452,7 +18929,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=6", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=6", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=R1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=5", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=6", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=1", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=2", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=R1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=5 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=3 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=13 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=6\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=5 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=13 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=5 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=1", " group=1000000", ""},
      {'e', "item group = -1000000", " group=1", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=2", " kind=1000000", ""},
@@ -17576,6 +19064,15 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection layers active=0 next=1
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "no item in scope"},
+    {"absent collection: the active item in the middle", "layers.remove_active", {},
+     R"DOC(dino8-editor-document 1
+setting keep=7
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
@@ -17711,7 +19208,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=3", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=3", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=R1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=0", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=3", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=3", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=1", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=R1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=0 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=0 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=18 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=3\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=0 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=18 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=7 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=3", " group=1000000", ""},
      {'e', "item group = -1000000", " group=3", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=1", " kind=1000000", ""},
@@ -17872,6 +19380,15 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      "no item in scope"},
+    {"absent collection: one of five selected, the active item kept", "tracks.delete", {},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "no item in scope"},
 };
 
 inline const std::vector<Case> k_cli0019_c4 = {
@@ -18004,7 +19521,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=4", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=4", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=R1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=-2", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=4", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=2", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=1", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=R1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=-2 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=3 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=11 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=4\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=-2 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=11 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=5 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=2", " group=1000000", ""},
      {'e', "item group = -1000000", " group=2", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=1", " kind=1000000", ""},
@@ -18165,6 +19693,15 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      "no item in scope"},
+    {"absent collection: one of five selected, the active item kept", "markers.delete", {},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "no item in scope"},
 };
 
 inline const std::vector<Case> k_cli0017_c4 = {
@@ -18297,7 +19834,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=2", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=2", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=R1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=-3", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=2", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=2", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=4", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=R1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=-3 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=-2 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=10 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=2\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=-3 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=10 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=5 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=2", " group=1000000", ""},
      {'e', "item group = -1000000", " group=2", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=4", " kind=1000000", ""},
@@ -18458,6 +20006,15 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      "no item in scope"},
+    {"absent collection: one of five selected, the active item kept", "points.delete", {},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "no item in scope"},
 };
 
 inline const std::vector<Case> k_mas0007_c4 = {
@@ -18590,7 +20147,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=5", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=5", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=R1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=3", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=5", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=1", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=3", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=R1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=3 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=-2 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=1 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=5\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=3 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=1 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=1 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=1", " group=1000000", ""},
      {'e', "item group = -1000000", " group=1", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=3", " kind=1000000", ""},
@@ -18955,6 +20523,24 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      "a name must not be empty or hold a space or an equals sign"},
+    {"absent collection: bad kind '16'", "strips.add_scene", {{"kind", "16"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "kind must be a whole number from 0 to 15"},
+    {"absent collection: bad name ''", "strips.add_scene", {{"name", ""}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "a name must not be empty or hold a space or an equals sign"},
 };
 
 inline const std::vector<Case> k_seq0057_c4 = {
@@ -19078,7 +20664,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=1", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=1", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=Q1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=6", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=1", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=0", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=3", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=Q1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=6 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=0 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=6 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=1\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=6 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=6 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=8 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=0", " group=1000000", ""},
      {'e', "item group = -1000000", " group=0", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=3", " kind=1000000", ""},
@@ -19443,6 +21040,24 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      "a name must not be empty or hold a space or an equals sign"},
+    {"absent collection: bad kind '16'", "strips.add_movie", {{"kind", "16"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "kind must be a whole number from 0 to 15"},
+    {"absent collection: bad name ''", "strips.add_movie", {{"name", ""}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "a name must not be empty or hold a space or an equals sign"},
 };
 
 inline const std::vector<Case> k_seq0031_c4 = {
@@ -19566,7 +21181,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=7", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=7", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=Q1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=5", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=7", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=0", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=3", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=Q1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=5 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=3 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=12 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=7\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=5 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=12 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=9 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=0", " group=1000000", ""},
      {'e', "item group = -1000000", " group=0", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=3", " kind=1000000", ""},
@@ -19931,6 +21557,24 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      "a name must not be empty or hold a space or an equals sign"},
+    {"absent collection: bad kind '16'", "layers.add", {{"kind", "16"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "kind must be a whole number from 0 to 15"},
+    {"absent collection: bad name ''", "layers.add", {{"name", ""}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "a name must not be empty or hold a space or an equals sign"},
 };
 
 inline const std::vector<Case> k_gre0028_c4 = {
@@ -20054,7 +21698,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=3", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=3", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=Q1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=-2", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=3", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=2", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=1", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=Q1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=-2 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=5 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=10 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=3\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=-2 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=10 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=1 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=2", " group=1000000", ""},
      {'e', "item group = -1000000", " group=2", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=1", " kind=1000000", ""},
@@ -20419,6 +22074,24 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      "a name must not be empty or hold a space or an equals sign"},
+    {"absent collection: bad kind '16'", "mask_layers.add", {{"kind", "16"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "kind must be a whole number from 0 to 15"},
+    {"absent collection: bad name ''", "mask_layers.add", {{"name", ""}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "a name must not be empty or hold a space or an equals sign"},
 };
 
 inline const std::vector<Case> k_mas0015_c4 = {
@@ -20542,7 +22215,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=1", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=1", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=Q1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=0", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=1", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=1", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=1", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=Q1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=0 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=4 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=19 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=1\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=0 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=19 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=2 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=1", " group=1000000", ""},
      {'e', "item group = -1000000", " group=1", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=1", " kind=1000000", ""},
@@ -20907,6 +22591,24 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      "a name must not be empty or hold a space or an equals sign"},
+    {"absent collection: bad kind '16'", "annotations.add", {{"kind", "16"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "kind must be a whole number from 0 to 15"},
+    {"absent collection: bad name ''", "annotations.add", {{"name", ""}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "a name must not be empty or hold a space or an equals sign"},
 };
 
 inline const std::vector<Case> k_gpe0003_c4 = {
@@ -21030,7 +22732,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=7", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=7", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=Q1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=-3", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=7", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=2", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=1", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=Q1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=-3 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=-3 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=2 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=7\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=-3 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=2 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=3 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=2", " group=1000000", ""},
      {'e', "item group = -1000000", " group=2", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=1", " kind=1000000", ""},
@@ -21197,6 +22910,15 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      "nothing selected"},
+    {"absent collection: one selected", "strips.duplicate", {},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "nothing selected"},
 };
 
 inline const std::vector<Case> k_seq0014_c4 = {
@@ -21333,7 +23055,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=8", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=8", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=D1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=-1", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=8", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=2", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=1", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=D1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=-1 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=2 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=6 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=8\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=-1 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=6 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=7 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=2", " group=1000000", ""},
      {'e', "item group = -1000000", " group=2", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=1", " kind=1000000", ""},
@@ -21500,6 +23233,15 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      "nothing selected"},
+    {"absent collection: one selected", "splines.duplicate", {},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "nothing selected"},
 };
 
 inline const std::vector<Case> k_mas0008_c4 = {
@@ -21636,7 +23378,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=5", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=5", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=D1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=2", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=5", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=2", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=4", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=D1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=2 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=1 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=11 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=5\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=2 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=11 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=4 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=2", " group=1000000", ""},
      {'e', "item group = -1000000", " group=2", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=4", " kind=1000000", ""},
@@ -21803,6 +23556,15 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      "nothing selected"},
+    {"absent collection: one selected", "layers.duplicate", {},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "nothing selected"},
 };
 
 inline const std::vector<Case> k_gre0029_c4 = {
@@ -21939,7 +23701,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=7", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=7", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=D1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=-1", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=7", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=1", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=4", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=D1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=-1 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=2 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=18 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=7\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=-1 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=18 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=0 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=1", " group=1000000", ""},
      {'e', "item group = -1000000", " group=1", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=4", " kind=1000000", ""},
@@ -22206,6 +23979,24 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      "no active item"},
+    {"absent collection: active in the middle, direction default", "layers.move", {},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "no active item"},
+    {"absent collection: bad direction 'up'", "layers.move", {{"direction", "up"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "direction must be UP or DOWN"},
 };
 
 inline const std::vector<Case> k_gre0041_c4 = {
@@ -22337,7 +24128,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=5", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=5", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=V2", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=-3", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=5", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=2", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=0", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=V2 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=-3 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=6 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=6 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=5\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=-3 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=6 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=2 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=2", " group=1000000", ""},
      {'e', "item group = -1000000", " group=2", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=0", " kind=1000000", ""},
@@ -22604,6 +24406,24 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      "no active item"},
+    {"absent collection: active in the middle, direction default", "mask_layers.move", {},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "no active item"},
+    {"absent collection: bad direction 'up'", "mask_layers.move", {{"direction", "up"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "direction must be UP or DOWN"},
 };
 
 inline const std::vector<Case> k_mas0014_c4 = {
@@ -22735,7 +24555,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=1", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=1", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=V2", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=-1", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=1", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=2", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=4", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=V2 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=-1 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=3 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=7 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=1\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=-1 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=7 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=9 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=2", " group=1000000", ""},
      {'e', "item group = -1000000", " group=2", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=4", " kind=1000000", ""},
@@ -22923,6 +24754,15 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      "select at least two items"},
+    {"absent collection: two adjacent selected", "splines.switch_direction", {},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "select at least two items"},
 };
 
 inline const std::vector<Case> k_mas0040_c4 = {
@@ -23063,7 +24903,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=3", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=3", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=W4", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=-3", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=3", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=1", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=0", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=W4 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=-3 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=-2 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=17 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=3\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=-3 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=17 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=4 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=1", " group=1000000", ""},
      {'e', "item group = -1000000", " group=1", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=0", " kind=1000000", ""},
@@ -23208,6 +25059,32 @@ item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
 )DOC",
      ""},
+    {"value '+5'", "strips.set_color_tag", {{"value", "+5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=6
+item id=1 name=X1 sel=1 hid=1 lock=1 mute=0 group=1 kind=1 tag=2 x=1 y=5 a=0 b=3
+item id=2 name=X2 sel=0 hid=0 lock=0 mute=1 group=3 kind=3 tag=9 x=6 y=0 a=11 b=3
+item id=3 name=X3 sel=1 hid=1 lock=1 mute=1 group=2 kind=4 tag=7 x=4 y=-2 a=14 b=4
+item id=4 name=X4 sel=0 hid=1 lock=0 mute=0 group=0 kind=2 tag=3 x=4 y=3 a=13 b=6
+item id=5 name=X5 sel=0 hid=1 lock=0 mute=0 group=3 kind=4 tag=6 x=6 y=2 a=7 b=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=6
+item id=1 name=X1 sel=1 hid=1 lock=1 mute=0 group=1 kind=1 tag=5 x=1 y=5 a=0 b=3
+item id=2 name=X2 sel=0 hid=0 lock=0 mute=1 group=3 kind=3 tag=9 x=6 y=0 a=11 b=3
+item id=3 name=X3 sel=1 hid=1 lock=1 mute=1 group=2 kind=4 tag=5 x=4 y=-2 a=14 b=4
+item id=4 name=X4 sel=0 hid=1 lock=0 mute=0 group=0 kind=2 tag=3 x=4 y=3 a=13 b=6
+item id=5 name=X5 sel=0 hid=1 lock=0 mute=0 group=3 kind=4 tag=6 x=6 y=2 a=7 b=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     ""},
 };
 
 inline const std::vector<Case> k_seq0080_c3 = {
@@ -23339,6 +25216,39 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      "nothing selected"},
+    {"value '1_0'", "strips.set_color_tag", {{"value", "1_0"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=6
+item id=1 name=X1 sel=1 hid=1 lock=1 mute=1 group=1 kind=2 tag=0 x=6 y=2 a=7 b=3
+item id=2 name=X2 sel=0 hid=1 lock=1 mute=0 group=3 kind=3 tag=0 x=4 y=5 a=16 b=9
+item id=3 name=X3 sel=1 hid=0 lock=0 mute=1 group=0 kind=1 tag=8 x=1 y=0 a=5 b=9
+item id=4 name=X4 sel=0 hid=1 lock=1 mute=0 group=3 kind=1 tag=5 x=6 y=-2 a=1 b=4
+item id=5 name=X5 sel=0 hid=0 lock=1 mute=0 group=3 kind=3 tag=3 x=6 y=0 a=9 b=2
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "value must be a whole number from 0 to 9"},
+    {"absent collection: value '0'", "strips.set_color_tag", {{"value", "0"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "nothing selected"},
+    {"absent collection: value '10'", "strips.set_color_tag", {{"value", "10"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "value must be a whole number from 0 to 9"},
 };
 
 inline const std::vector<Case> k_seq0080_c4 = {
@@ -23475,7 +25385,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=1", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=1", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=X1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=0", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=1", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=1", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=1", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=X1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=0 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=-1 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=18 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=1\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=0 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=18 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=0 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=1", " group=1000000", ""},
      {'e', "item group = -1000000", " group=1", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=1", " kind=1000000", ""},
@@ -23736,6 +25657,24 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      "nothing selected"},
+    {"absent collection: value 'CATMULL'", "strokes.set_curve_type", {{"value", "CATMULL"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "nothing selected"},
+    {"absent collection: value 'poly'", "strokes.set_curve_type", {{"value", "poly"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "value is not one of CATMULL|POLY|BEZIER|NURBS"},
 };
 
 inline const std::vector<Case> k_gre0086_c4 = {
@@ -23872,7 +25811,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=6", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=6", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=X1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=0", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=6", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=3", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=0", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=X1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=0 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=4 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=15 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=6\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=0 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=15 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=7 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=3", " group=1000000", ""},
      {'e', "item group = -1000000", " group=3", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=0", " kind=1000000", ""},
@@ -23995,28 +25945,118 @@ item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
 )DOC",
      ""},
-    {"all selected", "strokes.set_opacity", {{"value", "1"}},
+    {"value '0.123456789012'", "strokes.set_opacity", {{"value", "0.123456789012"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection strokes active=0 next=4
-item id=1 name=X1 sel=1 hid=1 lock=0 mute=1 group=0 kind=3 tag=6 x=-3 y=1 a=11 b=9
-item id=2 name=X2 sel=1 hid=1 lock=1 mute=0 group=0 kind=2 tag=7 x=3 y=1 a=5 b=1
-item id=3 name=X3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=3 x=-3 y=3 a=8 b=6
+collection strokes active=0 next=6
+item id=1 name=X1 sel=1 hid=1 lock=1 mute=0 group=3 kind=2 tag=4 x=2 y=4 a=2 b=6
+item id=2 name=X2 sel=0 hid=0 lock=1 mute=1 group=0 kind=4 tag=5 x=2 y=1 a=9 b=9
+item id=3 name=X3 sel=1 hid=1 lock=0 mute=1 group=3 kind=0 tag=2 x=3 y=1 a=3 b=6
+item id=4 name=X4 sel=0 hid=1 lock=0 mute=1 group=0 kind=3 tag=6 x=-3 y=1 a=11 b=9
+item id=5 name=X5 sel=0 hid=1 lock=1 mute=0 group=0 kind=2 tag=7 x=3 y=1 a=5 b=1
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
 )DOC",
      R"DOC(dino8-editor-document 1
 setting keep=7
-collection strokes active=0 next=4
-item id=1 name=X1 sel=1 hid=1 lock=0 mute=1 group=0 kind=3 tag=6 x=-3 y=1 a=1 b=9
-item id=2 name=X2 sel=1 hid=1 lock=1 mute=0 group=0 kind=2 tag=7 x=3 y=1 a=1 b=1
-item id=3 name=X3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=3 x=-3 y=3 a=1 b=6
+collection strokes active=0 next=6
+item id=1 name=X1 sel=1 hid=1 lock=1 mute=0 group=3 kind=2 tag=4 x=2 y=4 a=0.123456789 b=6
+item id=2 name=X2 sel=0 hid=0 lock=1 mute=1 group=0 kind=4 tag=5 x=2 y=1 a=9 b=9
+item id=3 name=X3 sel=1 hid=1 lock=0 mute=1 group=3 kind=0 tag=2 x=3 y=1 a=0.123456789 b=6
+item id=4 name=X4 sel=0 hid=1 lock=0 mute=1 group=0 kind=3 tag=6 x=-3 y=1 a=11 b=9
+item id=5 name=X5 sel=0 hid=1 lock=1 mute=0 group=0 kind=2 tag=7 x=3 y=1 a=5 b=1
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
 )DOC",
      ""},
+    {"value '0.12345678905678'", "strokes.set_opacity", {{"value", "0.12345678905678"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strokes active=0 next=6
+item id=1 name=X1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=3 x=-3 y=3 a=8 b=6
+item id=2 name=X2 sel=0 hid=1 lock=0 mute=0 group=1 kind=4 tag=9 x=-2 y=-1 a=0 b=1
+item id=3 name=X3 sel=1 hid=0 lock=1 mute=0 group=2 kind=1 tag=0 x=-2 y=6 a=0 b=5
+item id=4 name=X4 sel=0 hid=1 lock=1 mute=0 group=2 kind=4 tag=4 x=6 y=1 a=2 b=3
+item id=5 name=X5 sel=0 hid=1 lock=0 mute=0 group=1 kind=2 tag=2 x=2 y=4 a=10 b=6
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strokes active=0 next=6
+item id=1 name=X1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=3 x=-3 y=3 a=0.1234567891 b=6
+item id=2 name=X2 sel=0 hid=1 lock=0 mute=0 group=1 kind=4 tag=9 x=-2 y=-1 a=0 b=1
+item id=3 name=X3 sel=1 hid=0 lock=1 mute=0 group=2 kind=1 tag=0 x=-2 y=6 a=0.1234567891 b=5
+item id=4 name=X4 sel=0 hid=1 lock=1 mute=0 group=2 kind=4 tag=4 x=6 y=1 a=2 b=3
+item id=5 name=X5 sel=0 hid=1 lock=0 mute=0 group=1 kind=2 tag=2 x=2 y=4 a=10 b=6
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     ""},
+    {"all selected", "strokes.set_opacity", {{"value", "1"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strokes active=0 next=4
+item id=1 name=X1 sel=1 hid=0 lock=0 mute=1 group=0 kind=1 tag=7 x=2 y=0 a=8 b=9
+item id=2 name=X2 sel=1 hid=0 lock=0 mute=1 group=0 kind=1 tag=5 x=-1 y=0 a=10 b=3
+item id=3 name=X3 sel=1 hid=1 lock=0 mute=0 group=0 kind=3 tag=6 x=3 y=-3 a=5 b=1
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strokes active=0 next=4
+item id=1 name=X1 sel=1 hid=0 lock=0 mute=1 group=0 kind=1 tag=7 x=2 y=0 a=1 b=9
+item id=2 name=X2 sel=1 hid=0 lock=0 mute=1 group=0 kind=1 tag=5 x=-1 y=0 a=1 b=3
+item id=3 name=X3 sel=1 hid=1 lock=0 mute=0 group=0 kind=3 tag=6 x=3 y=-3 a=1 b=1
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     ""},
+    {"long numbers in the saved document, rounded to ten digits when saved", "strokes.set_opacity", {{"value", "0.5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strokes active=0 next=6
+item id=1 name=X1 sel=1 hid=1 lock=0 mute=1 group=0 kind=4 tag=9 x=6 y=-1 a=6 b=9
+item id=2 name=X2 sel=0 hid=0 lock=1 mute=1 group=2 kind=1 tag=8 x=-3 y=6 a=5 b=9
+item id=3 name=X3 sel=1 hid=0 lock=1 mute=0 group=3 kind=3 tag=6 x=0 y=1 a=15 b=9
+item id=4 name=X4 sel=0 hid=1 lock=1 mute=0 group=1 kind=3 tag=1 x=3 y=-2 a=12 b=6
+item id=5 name=X5 sel=0 hid=0 lock=1 mute=1 group=2 kind=0 tag=0 x=4 y=5 a=14 b=5
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strokes active=0 next=6
+item id=1 name=X1 sel=1 hid=1 lock=0 mute=1 group=0 kind=4 tag=9 x=6 y=-1 a=0.5 b=9
+item id=2 name=X2 sel=0 hid=0 lock=1 mute=1 group=2 kind=1 tag=8 x=-3 y=6 a=5 b=9
+item id=3 name=X3 sel=1 hid=0 lock=1 mute=0 group=3 kind=3 tag=6 x=0 y=1 a=0.5 b=9
+item id=4 name=X4 sel=0 hid=1 lock=1 mute=0 group=1 kind=3 tag=1 x=3 y=-2 a=12 b=6
+item id=5 name=X5 sel=0 hid=0 lock=1 mute=1 group=2 kind=0 tag=0 x=4 y=5 a=14 b=5
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strokes active=0 next=6
+item id=1 name=X1 sel=1 hid=1 lock=0 mute=1 group=0 kind=4 tag=9 x=6 y=-1 a=6 b=9
+item id=2 name=X2 sel=0 hid=0 lock=1 mute=1 group=2 kind=1 tag=8 x=-3 y=6 a=5 b=9
+item id=3 name=X3 sel=1 hid=0 lock=1 mute=0 group=3 kind=3 tag=6 x=0 y=1 a=15 b=9
+item id=4 name=X4 sel=0 hid=1 lock=1 mute=0 group=1 kind=3 tag=1 x=3 y=-2 a=12 b=6
+item id=5 name=X5 sel=0 hid=0 lock=1 mute=1 group=2 kind=0 tag=0 x=4 y=5 a=14 b=5
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.123456789051 b=1.2345678956e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.8912345 a=0 b=0
+)DOC"},
 };
 
 inline const std::vector<Case> k_gre0092_c3 = {
@@ -24155,7 +26195,7 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      "value must be a number from 0 to 1"},
-    {"value missing", "strokes.set_opacity", {},
+    {"value '1_0'", "strokes.set_opacity", {{"value", "1_0"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strokes active=0 next=6
@@ -24169,14 +26209,44 @@ item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
 )DOC",
      "",
+     "value must be a number from 0 to 1"},
+    {"value '-0.1234567890123'", "strokes.set_opacity", {{"value", "-0.1234567890123"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strokes active=0 next=6
+item id=1 name=X1 sel=1 hid=1 lock=1 mute=0 group=0 kind=4 tag=7 x=6 y=-3 a=12 b=7
+item id=2 name=X2 sel=0 hid=0 lock=1 mute=0 group=1 kind=1 tag=8 x=2 y=5 a=3 b=8
+item id=3 name=X3 sel=1 hid=0 lock=1 mute=1 group=0 kind=1 tag=8 x=-1 y=4 a=16 b=9
+item id=4 name=X4 sel=0 hid=0 lock=1 mute=1 group=3 kind=3 tag=7 x=-1 y=1 a=4 b=7
+item id=5 name=X5 sel=0 hid=1 lock=1 mute=1 group=1 kind=2 tag=0 x=0 y=-2 a=2 b=8
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "value must be a number from 0 to 1"},
+    {"value missing", "strokes.set_opacity", {},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strokes active=0 next=6
+item id=1 name=X1 sel=1 hid=1 lock=1 mute=1 group=1 kind=3 tag=6 x=2 y=4 a=1 b=5
+item id=2 name=X2 sel=0 hid=0 lock=1 mute=0 group=2 kind=1 tag=5 x=0 y=1 a=12 b=3
+item id=3 name=X3 sel=1 hid=1 lock=0 mute=0 group=0 kind=1 tag=9 x=0 y=-3 a=18 b=7
+item id=4 name=X4 sel=0 hid=0 lock=1 mute=1 group=3 kind=4 tag=6 x=-1 y=3 a=8 b=3
+item id=5 name=X5 sel=0 hid=0 lock=1 mute=0 group=2 kind=3 tag=9 x=5 y=-2 a=4 b=4
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
      "argument value is missing"},
     {"nothing selected", "strokes.set_opacity", {{"value", "0"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strokes active=0 next=4
-item id=1 name=X1 sel=0 hid=1 lock=1 mute=0 group=3 kind=2 tag=4 x=2 y=4 a=2 b=6
-item id=2 name=X2 sel=0 hid=0 lock=1 mute=1 group=0 kind=4 tag=5 x=2 y=1 a=9 b=9
-item id=3 name=X3 sel=0 hid=1 lock=0 mute=1 group=3 kind=0 tag=2 x=3 y=1 a=3 b=6
+item id=1 name=X1 sel=0 hid=0 lock=0 mute=1 group=0 kind=4 tag=5 x=-3 y=-3 a=8 b=9
+item id=2 name=X2 sel=0 hid=1 lock=0 mute=0 group=1 kind=4 tag=9 x=2 y=2 a=9 b=8
+item id=3 name=X3 sel=0 hid=1 lock=0 mute=1 group=0 kind=4 tag=0 x=5 y=5 a=12 b=4
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
@@ -24193,6 +26263,24 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      "nothing selected"},
+    {"absent collection: value '0'", "strokes.set_opacity", {{"value", "0"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "nothing selected"},
+    {"absent collection: value '1.5'", "strokes.set_opacity", {{"value", "1.5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "value must be a number from 0 to 1"},
 };
 
 inline const std::vector<Case> k_gre0092_c4 = {
@@ -24329,7 +26417,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=6", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=6", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=X1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=-1", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=6", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=3", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=3", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=X1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=-1 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=4 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=0 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=6\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=-1 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=0 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=7 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=3", " group=1000000", ""},
      {'e', "item group = -1000000", " group=3", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=3", " kind=1000000", ""},
@@ -24514,6 +26613,96 @@ item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
 )DOC",
      ""},
+    {"start with more than ten digits", "strips.set_range_to_strips", {},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=3
+item id=1 name=G1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=0.123456789 b=0.5
+item id=2 name=G2 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=3 b=4
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     R"DOC(dino8-editor-document 1
+setting keep=7
+setting range_end=7
+setting range_start=0.123456789
+collection strips active=0 next=3
+item id=1 name=G1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=0.123456789 b=0.5
+item id=2 name=G2 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=3 b=4
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=3
+item id=1 name=G1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=0.123456789012 b=0.5
+item id=2 name=G2 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=3 b=4
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.123456789051 b=1.2345678956e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.8912345 a=0 b=0
+)DOC"},
+    {"end with more than ten digits", "strips.set_range_to_strips", {},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=3
+item id=1 name=G1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=100000.1235 b=0.00123456789
+item id=2 name=G2 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=3.5 b=4
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     R"DOC(dino8-editor-document 1
+setting keep=7
+setting range_end=100000.1247
+setting range_start=3.5
+collection strips active=0 next=3
+item id=1 name=G1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=100000.1235 b=0.00123456789
+item id=2 name=G2 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=3.5 b=4
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=3
+item id=1 name=G1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=100000.12345678 b=0.00123456789012
+item id=2 name=G2 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=3.5 b=4
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.123456789051 b=1.2345678956e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.8912345 a=0 b=0
+)DOC"},
+    {"start and end with fourteen digits", "strips.set_range_to_strips", {},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=2
+item id=1 name=G1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=0.1234567891 b=1.000000001
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     R"DOC(dino8-editor-document 1
+setting keep=7
+setting range_end=1.12345679
+setting range_start=0.1234567891
+collection strips active=0 next=2
+item id=1 name=G1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=0.1234567891 b=1.000000001
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=2
+item id=1 name=G1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0 y=0 a=0.12345678905678 b=1.00000000123456
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.123456789051 b=1.2345678956e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.8912345 a=0 b=0
+)DOC"},
 };
 
 inline const std::vector<Case> k_seq0074_c3 = {
@@ -24532,6 +26721,15 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=1
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "nothing selected"},
+    {"absent collection: two selected", "strips.set_range_to_strips", {},
+     R"DOC(dino8-editor-document 1
+setting keep=7
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
@@ -24673,7 +26871,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=5", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=5", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=G1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=0", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=5", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=0", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=0", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=G1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=0 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=0 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=10 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=5\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=0 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=10 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=0 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=0", " group=1000000", ""},
      {'e', "item group = -1000000", " group=0", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=0", " kind=1000000", ""},
@@ -24812,10 +27021,7 @@ item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
 )DOC",
      ""},
-};
-
-inline const std::vector<Case> k_seq0076_c3 = {
-    {"bad value ''", "strips.snap", {{"to", ""}},
+    {"to +5", "strips.snap", {{"to", "+5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=5
@@ -24827,9 +27033,19 @@ collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
 )DOC",
-     "",
-     "argument to must be a finite number"},
-    {"bad value 'x'", "strips.snap", {{"to", "x"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=5
+item id=1 name=P1 sel=0 hid=0 lock=0 mute=0 group=1 kind=0 tag=1 x=-2 y=6 a=1 b=5
+item id=2 name=P2 sel=1 hid=1 lock=0 mute=0 group=3 kind=1 tag=7 x=-3 y=2 a=5 b=2
+item id=3 name=P3 sel=1 hid=0 lock=0 mute=1 group=0 kind=4 tag=8 x=-1 y=2 a=5 b=1
+item id=4 name=P4 sel=0 hid=1 lock=0 mute=1 group=3 kind=2 tag=5 x=-2 y=2 a=10 b=2
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     ""},
+    {"to .5", "strips.snap", {{"to", ".5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=5
@@ -24841,9 +27057,19 @@ collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
 )DOC",
-     "",
-     "argument to must be a finite number"},
-    {"bad value 'nan'", "strips.snap", {{"to", "nan"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=5
+item id=1 name=P1 sel=0 hid=0 lock=1 mute=1 group=0 kind=2 tag=2 x=3 y=-1 a=10 b=1
+item id=2 name=P2 sel=1 hid=0 lock=0 mute=0 group=3 kind=1 tag=6 x=5 y=-2 a=0.5 b=5
+item id=3 name=P3 sel=1 hid=0 lock=0 mute=1 group=3 kind=3 tag=5 x=2 y=6 a=0.5 b=7
+item id=4 name=P4 sel=0 hid=0 lock=1 mute=1 group=3 kind=2 tag=5 x=-1 y=-2 a=17 b=1
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     ""},
+    {"to 5.", "strips.snap", {{"to", "5."}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=5
@@ -24855,9 +27081,19 @@ collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
 )DOC",
-     "",
-     "argument to must be a finite number"},
-    {"bad value 'inf'", "strips.snap", {{"to", "inf"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=5
+item id=1 name=P1 sel=0 hid=1 lock=0 mute=1 group=1 kind=1 tag=9 x=5 y=-1 a=5 b=7
+item id=2 name=P2 sel=1 hid=1 lock=1 mute=1 group=0 kind=1 tag=1 x=0 y=3 a=5 b=8
+item id=3 name=P3 sel=1 hid=1 lock=1 mute=1 group=1 kind=4 tag=7 x=0 y=-3 a=5 b=3
+item id=4 name=P4 sel=0 hid=1 lock=1 mute=1 group=1 kind=3 tag=5 x=3 y=5 a=0 b=1
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     ""},
+    {"to 0.12345678905678, more than ten significant digits, the saved text rounds to ten", "strips.snap", {{"to", "0.12345678905678"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=5
@@ -24869,9 +27105,19 @@ collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
 )DOC",
-     "",
-     "argument to must be a finite number"},
-    {"bad value '-inf'", "strips.snap", {{"to", "-inf"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=5
+item id=1 name=P1 sel=0 hid=1 lock=0 mute=1 group=1 kind=1 tag=2 x=6 y=-1 a=15 b=7
+item id=2 name=P2 sel=1 hid=0 lock=1 mute=0 group=0 kind=1 tag=8 x=-3 y=1 a=0.1234567891 b=2
+item id=3 name=P3 sel=1 hid=1 lock=1 mute=0 group=3 kind=0 tag=4 x=6 y=-2 a=0.1234567891 b=2
+item id=4 name=P4 sel=0 hid=1 lock=1 mute=0 group=2 kind=4 tag=3 x=-1 y=-3 a=14 b=4
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     ""},
+    {"to -123456789.0123456, more than ten significant digits, the saved text rounds to ten", "strips.snap", {{"to", "-123456789.0123456"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=5
@@ -24883,9 +27129,19 @@ collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
 )DOC",
-     "",
-     "argument to must be a finite number"},
-    {"bad value ' 5'", "strips.snap", {{"to", " 5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=5
+item id=1 name=P1 sel=0 hid=0 lock=0 mute=1 group=3 kind=3 tag=4 x=3 y=-1 a=7 b=9
+item id=2 name=P2 sel=1 hid=0 lock=1 mute=1 group=0 kind=3 tag=6 x=0 y=6 a=-123456789 b=1
+item id=3 name=P3 sel=1 hid=1 lock=1 mute=1 group=3 kind=3 tag=6 x=-1 y=4 a=-123456789 b=2
+item id=4 name=P4 sel=0 hid=0 lock=0 mute=0 group=2 kind=2 tag=7 x=5 y=5 a=15 b=9
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     ""},
+    {"to 1.23456789012345e-7, more than ten significant digits, the saved text rounds to ten", "strips.snap", {{"to", "1.23456789012345e-7"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=5
@@ -24897,9 +27153,19 @@ collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
 )DOC",
-     "",
-     "argument to must be a finite number"},
-    {"bad value '5 '", "strips.snap", {{"to", "5 "}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=5
+item id=1 name=P1 sel=0 hid=1 lock=0 mute=1 group=1 kind=1 tag=4 x=1 y=-3 a=11 b=5
+item id=2 name=P2 sel=1 hid=1 lock=1 mute=1 group=3 kind=2 tag=0 x=1 y=6 a=1.23456789e-07 b=3
+item id=3 name=P3 sel=1 hid=1 lock=0 mute=0 group=3 kind=4 tag=5 x=-3 y=5 a=1.23456789e-07 b=5
+item id=4 name=P4 sel=0 hid=1 lock=1 mute=1 group=2 kind=4 tag=5 x=6 y=5 a=0 b=5
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     ""},
+    {"long numbers in the saved document, rounded to ten digits when saved", "strips.snap", {{"to", "7"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=5
@@ -24911,9 +27177,33 @@ collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
 )DOC",
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=5
+item id=1 name=P1 sel=0 hid=1 lock=0 mute=0 group=1 kind=3 tag=3 x=5 y=6 a=8 b=8
+item id=2 name=P2 sel=1 hid=0 lock=0 mute=0 group=3 kind=4 tag=4 x=3 y=1 a=7 b=1
+item id=3 name=P3 sel=1 hid=1 lock=1 mute=0 group=1 kind=1 tag=1 x=4 y=0 a=7 b=2
+item id=4 name=P4 sel=0 hid=1 lock=0 mute=0 group=0 kind=3 tag=8 x=-2 y=3 a=1 b=4
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
      "",
-     "argument to must be a finite number"},
-    {"to missing", "strips.snap", {},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=5
+item id=1 name=P1 sel=0 hid=1 lock=0 mute=0 group=1 kind=3 tag=3 x=5 y=6 a=8 b=8
+item id=2 name=P2 sel=1 hid=0 lock=0 mute=0 group=3 kind=4 tag=4 x=3 y=1 a=7 b=1
+item id=3 name=P3 sel=1 hid=1 lock=1 mute=0 group=1 kind=1 tag=1 x=4 y=0 a=20 b=2
+item id=4 name=P4 sel=0 hid=1 lock=0 mute=0 group=0 kind=3 tag=8 x=-2 y=3 a=1 b=4
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.123456789051 b=1.2345678956e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.8912345 a=0 b=0
+)DOC"},
+};
+
+inline const std::vector<Case> k_seq0076_c3 = {
+    {"bad value ''", "strips.snap", {{"to", ""}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=5
@@ -24927,12 +27217,194 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      "argument to must be a finite number"},
+    {"bad value 'x'", "strips.snap", {{"to", "x"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=5
+item id=1 name=P1 sel=0 hid=0 lock=1 mute=0 group=0 kind=3 tag=4 x=2 y=6 a=9 b=1
+item id=2 name=P2 sel=1 hid=0 lock=1 mute=1 group=1 kind=4 tag=8 x=3 y=-1 a=16 b=6
+item id=3 name=P3 sel=1 hid=0 lock=0 mute=0 group=0 kind=2 tag=4 x=2 y=-3 a=5 b=8
+item id=4 name=P4 sel=0 hid=0 lock=1 mute=0 group=1 kind=3 tag=3 x=4 y=5 a=5 b=4
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "argument to must be a finite number"},
+    {"bad value 'nan'", "strips.snap", {{"to", "nan"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=5
+item id=1 name=P1 sel=0 hid=1 lock=1 mute=0 group=0 kind=3 tag=4 x=4 y=-2 a=5 b=8
+item id=2 name=P2 sel=1 hid=1 lock=1 mute=0 group=0 kind=3 tag=6 x=6 y=5 a=5 b=6
+item id=3 name=P3 sel=1 hid=0 lock=0 mute=0 group=3 kind=2 tag=1 x=4 y=5 a=2 b=9
+item id=4 name=P4 sel=0 hid=1 lock=1 mute=1 group=0 kind=3 tag=5 x=5 y=2 a=3 b=9
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "argument to must be a finite number"},
+    {"bad value 'inf'", "strips.snap", {{"to", "inf"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=5
+item id=1 name=P1 sel=0 hid=0 lock=1 mute=0 group=1 kind=4 tag=8 x=0 y=4 a=16 b=4
+item id=2 name=P2 sel=1 hid=1 lock=0 mute=0 group=0 kind=0 tag=2 x=6 y=2 a=3 b=3
+item id=3 name=P3 sel=1 hid=0 lock=1 mute=0 group=1 kind=4 tag=3 x=2 y=-2 a=9 b=7
+item id=4 name=P4 sel=0 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=6 y=1 a=1 b=2
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "argument to must be a finite number"},
+    {"bad value '-inf'", "strips.snap", {{"to", "-inf"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=5
+item id=1 name=P1 sel=0 hid=1 lock=1 mute=0 group=3 kind=1 tag=1 x=3 y=-3 a=4 b=6
+item id=2 name=P2 sel=1 hid=1 lock=1 mute=0 group=1 kind=4 tag=2 x=4 y=3 a=9 b=3
+item id=3 name=P3 sel=1 hid=1 lock=1 mute=1 group=0 kind=1 tag=7 x=3 y=-3 a=0 b=3
+item id=4 name=P4 sel=0 hid=1 lock=0 mute=0 group=0 kind=0 tag=1 x=-3 y=6 a=17 b=3
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "argument to must be a finite number"},
+    {"bad value ' 5'", "strips.snap", {{"to", " 5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=5
+item id=1 name=P1 sel=0 hid=1 lock=1 mute=1 group=0 kind=0 tag=3 x=0 y=4 a=15 b=6
+item id=2 name=P2 sel=1 hid=1 lock=1 mute=1 group=3 kind=0 tag=9 x=0 y=-3 a=1 b=4
+item id=3 name=P3 sel=1 hid=0 lock=1 mute=0 group=3 kind=0 tag=9 x=2 y=6 a=18 b=8
+item id=4 name=P4 sel=0 hid=1 lock=1 mute=0 group=1 kind=4 tag=9 x=5 y=5 a=2 b=5
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "argument to must be a finite number"},
+    {"bad value '5 '", "strips.snap", {{"to", "5 "}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=5
+item id=1 name=P1 sel=0 hid=1 lock=1 mute=1 group=2 kind=2 tag=5 x=1 y=6 a=16 b=7
+item id=2 name=P2 sel=1 hid=0 lock=1 mute=1 group=1 kind=4 tag=3 x=2 y=-2 a=1 b=8
+item id=3 name=P3 sel=1 hid=0 lock=0 mute=1 group=2 kind=2 tag=4 x=0 y=-3 a=6 b=5
+item id=4 name=P4 sel=0 hid=0 lock=0 mute=0 group=3 kind=1 tag=7 x=4 y=-1 a=17 b=3
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "argument to must be a finite number"},
+    {"bad value '1_0'", "strips.snap", {{"to", "1_0"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=5
+item id=1 name=P1 sel=0 hid=0 lock=0 mute=0 group=1 kind=4 tag=2 x=6 y=-3 a=7 b=2
+item id=2 name=P2 sel=1 hid=0 lock=1 mute=1 group=0 kind=1 tag=5 x=0 y=5 a=8 b=2
+item id=3 name=P3 sel=1 hid=0 lock=0 mute=0 group=1 kind=4 tag=8 x=-2 y=6 a=7 b=3
+item id=4 name=P4 sel=0 hid=0 lock=0 mute=0 group=2 kind=1 tag=9 x=-2 y=-2 a=9 b=9
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "argument to must be a finite number"},
+    {"bad value '5_'", "strips.snap", {{"to", "5_"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=5
+item id=1 name=P1 sel=0 hid=1 lock=0 mute=1 group=3 kind=4 tag=2 x=2 y=-1 a=11 b=9
+item id=2 name=P2 sel=1 hid=0 lock=1 mute=0 group=1 kind=4 tag=2 x=-3 y=5 a=14 b=9
+item id=3 name=P3 sel=1 hid=1 lock=1 mute=1 group=3 kind=2 tag=4 x=6 y=-2 a=13 b=5
+item id=4 name=P4 sel=0 hid=1 lock=1 mute=0 group=2 kind=1 tag=8 x=3 y=1 a=20 b=3
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "argument to must be a finite number"},
+    {"bad value '1e'", "strips.snap", {{"to", "1e"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=5
+item id=1 name=P1 sel=0 hid=1 lock=0 mute=0 group=1 kind=1 tag=1 x=5 y=0 a=6 b=4
+item id=2 name=P2 sel=1 hid=1 lock=1 mute=0 group=1 kind=3 tag=8 x=-2 y=-1 a=7 b=5
+item id=3 name=P3 sel=1 hid=0 lock=0 mute=1 group=3 kind=1 tag=1 x=-3 y=0 a=19 b=3
+item id=4 name=P4 sel=0 hid=1 lock=0 mute=1 group=1 kind=4 tag=2 x=2 y=-2 a=2 b=9
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "argument to must be a finite number"},
+    {"bad value '--5'", "strips.snap", {{"to", "--5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=5
+item id=1 name=P1 sel=0 hid=0 lock=0 mute=0 group=0 kind=3 tag=8 x=3 y=3 a=9 b=6
+item id=2 name=P2 sel=1 hid=1 lock=0 mute=0 group=0 kind=3 tag=3 x=5 y=3 a=14 b=5
+item id=3 name=P3 sel=1 hid=0 lock=0 mute=0 group=1 kind=0 tag=5 x=5 y=-3 a=11 b=1
+item id=4 name=P4 sel=0 hid=0 lock=1 mute=1 group=0 kind=2 tag=0 x=1 y=5 a=5 b=9
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "argument to must be a finite number"},
+    {"bad value '+-5'", "strips.snap", {{"to", "+-5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=5
+item id=1 name=P1 sel=0 hid=0 lock=1 mute=1 group=2 kind=1 tag=3 x=1 y=1 a=0 b=5
+item id=2 name=P2 sel=1 hid=1 lock=0 mute=0 group=3 kind=0 tag=0 x=4 y=1 a=19 b=6
+item id=3 name=P3 sel=1 hid=0 lock=1 mute=1 group=1 kind=3 tag=8 x=-2 y=3 a=0 b=6
+item id=4 name=P4 sel=0 hid=0 lock=1 mute=1 group=2 kind=2 tag=6 x=2 y=-2 a=19 b=9
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "argument to must be a finite number"},
+    {"bad value '1 2'", "strips.snap", {{"to", "1 2"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=5
+item id=1 name=P1 sel=0 hid=1 lock=1 mute=1 group=0 kind=0 tag=2 x=-3 y=1 a=14 b=9
+item id=2 name=P2 sel=1 hid=1 lock=1 mute=1 group=1 kind=2 tag=2 x=4 y=-3 a=4 b=7
+item id=3 name=P3 sel=1 hid=0 lock=0 mute=0 group=2 kind=1 tag=9 x=5 y=-3 a=5 b=8
+item id=4 name=P4 sel=0 hid=1 lock=0 mute=1 group=3 kind=1 tag=2 x=3 y=-1 a=4 b=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "argument to must be a finite number"},
+    {"to missing", "strips.snap", {},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=5
+item id=1 name=P1 sel=0 hid=1 lock=1 mute=0 group=1 kind=3 tag=4 x=0 y=0 a=5 b=3
+item id=2 name=P2 sel=1 hid=1 lock=1 mute=1 group=1 kind=4 tag=1 x=-3 y=2 a=18 b=6
+item id=3 name=P3 sel=1 hid=1 lock=0 mute=1 group=3 kind=4 tag=5 x=6 y=-3 a=7 b=3
+item id=4 name=P4 sel=0 hid=1 lock=0 mute=1 group=3 kind=2 tag=5 x=4 y=5 a=12 b=6
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "argument to must be a finite number"},
     {"nothing selected", "strips.snap", {{"to", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=3
-item id=1 name=P1 sel=0 hid=0 lock=1 mute=0 group=0 kind=3 tag=4 x=2 y=6 a=9 b=1
-item id=2 name=P2 sel=0 hid=0 lock=1 mute=1 group=1 kind=4 tag=8 x=3 y=-1 a=16 b=6
+item id=1 name=P1 sel=0 hid=1 lock=1 mute=1 group=3 kind=1 tag=0 x=6 y=2 a=9 b=1
+item id=2 name=P2 sel=0 hid=0 lock=1 mute=0 group=3 kind=1 tag=5 x=1 y=2 a=2 b=6
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
@@ -24949,6 +27421,24 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      "nothing selected"},
+    {"absent collection: to 12", "strips.snap", {{"to", "12"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "nothing selected"},
+    {"absent collection: bad value ''", "strips.snap", {{"to", ""}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "argument to must be a finite number"},
 };
 
 inline const std::vector<Case> k_seq0076_c4 = {
@@ -25080,7 +27570,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=7", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=7", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=P1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=0", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=7", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=0", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=3", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=P1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=0 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=3 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=4 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=7\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=0 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=4 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=2 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=0", " group=1000000", ""},
      {'e', "item group = -1000000", " group=0", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=3", " kind=1000000", ""},
@@ -25217,6 +27718,15 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
 )DOC",
      "",
      "select exactly two items"},
+    {"absent collection: two selected", "strips.swap", {},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=0.1234567891 b=1.234567896e-07
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=1234567.891 a=0 b=0
+)DOC",
+     "",
+     "select exactly two items"},
 };
 
 inline const std::vector<Case> k_seq0093_c4 = {
@@ -25346,7 +27856,18 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=12345
      {'r', "item b = 'abc'", " b=4", " b=abc", "bad item value"},
      {'r', "item b = '1e999'", " b=4", " b=1e999", "bad item value"},
      {'r', "item name = ''", " name=Z1", " name=", "bad item value"},
+     {'r', "item x = '1_0'", " x=0", " x=1_0", "bad item value"},
+     {'r', "item b = '5_'", " b=4", " b=5_", "bad item value"},
+     {'r', "item group = '1_0'", " group=1", " group=1_0", "bad item value"},
+     {'r', "item kind = '0x10'", " kind=3", " kind=0x10", "bad item value"},
      {'r', "item name with an equals sign", " name=Z1 ", " name=a=b ", "bad item value"},
+     {'w', "item x = 0.12345678905678, saved with ten significant digits", " x=0 ", " x=0.12345678905678 ", " x=0.1234567891 "},
+     {'w', "item y = -123456789.0123456, saved with ten significant digits", " y=1 ", " y=-123456789.0123456 ", " y=-123456789 "},
+     {'w', "item a = 1.23456789012345e-7, saved with ten significant digits", " a=7 ", " a=1.23456789012345e-7 ", " a=1.23456789e-07 "},
+     {'w', "item b = 12345.678901234, saved with ten significant digits", " b=4\n", " b=12345.678901234\n", " b=12345.6789\n"},
+     {'w', "item x = 1234567.8912345, saved with ten significant digits", " x=0 ", " x=1234567.8912345 ", " x=1234567.891 "},
+     {'w', "item a = 0.100000000049, saved with ten significant digits", " a=7 ", " a=0.100000000049 ", " a=0.1 "},
+     {'w', "item tag = +5, a plus sign is accepted and not saved back", " tag=3 ", " tag=+5 ", " tag=5 "},
      {'e', "item group = 1000000", " group=1", " group=1000000", ""},
      {'e', "item group = -1000000", " group=1", " group=-1000000", ""},
      {'e', "item kind = 1000000", " kind=3", " kind=1000000", ""},
