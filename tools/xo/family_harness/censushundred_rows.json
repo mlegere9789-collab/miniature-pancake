@@ -1515,8 +1515,8 @@
   "split_id": "D8-REVIT-SPLITB-8266",
   "test": "extra::FamCensusHundredPathsProjectTemplate",
   "program": "revit",
-  "op": "the model setting paths.project_template as text of at most 260 bytes with blanks around it removed, no control characters, an empty text is refused, default \"template\"",
-  "statement": "Dino 8 keeps the Default Project Template setting (template used for new projects) as the model setting paths.project_template, text of at most 260 bytes with blanks around it removed, no control characters, an empty text is refused, default \"template\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "op": "the model setting paths.project_template as text of at most 260 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\"",
+  "statement": "Dino 8 keeps the Default Project Template setting (template used for new projects) as the model setting paths.project_template, text of at most 260 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
   "corpus": "fam_censushundred_tests.cpp: paths.project_template offered the oracle's accepted and refused texts, saved and reloaded, loaded from 22 settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -1549,7 +1549,7 @@
    }
   ],
   "rest": "what the setting does in the application (template used for new projects), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census100 2026-12-31: test extra::FamCensusHundredPathsProjectTemplate in dino8-kernel/tests/extra/fam_censushundred_tests.cpp, tables from tools/xo/family_harness/gen_censushundred.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting paths.project_template as text of at most 260 bytes with blanks around it removed, no control characters, an empty text is refused, default \"template\", remainder in open row D8-REVIT-SPLITB-8266"
+  "notes": "P2 census100 2026-12-31: test extra::FamCensusHundredPathsProjectTemplate in dino8-kernel/tests/extra/fam_censushundred_tests.cpp, tables from tools/xo/family_harness/gen_censushundred.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting paths.project_template as text of at most 260 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\", remainder in open row D8-REVIT-SPLITB-8266"
  },
  {
   "id": "D8-REVIT-CENSUS-1139",

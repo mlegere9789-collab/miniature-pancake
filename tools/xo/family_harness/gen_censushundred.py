@@ -65,7 +65,7 @@ SPEC = [
     ("1124", "view.default_discipline", "c", "architectural", ["architectural", "structural", "mechanical", "electrical", "plumbing", "coordination"]),
     ("1125", "paths.user_files", "t", "files", (260, False)),
     ("1126", "paths.family_templates", "t", "templates", (260, False)),
-    ("1130", "paths.project_template", "t", "template", (260, False)),
+    ("1130", "paths.project_template", "t", "", (260, True)),
     ("1139", "ui.tab_display_behavior", "c", "show_full_ribbon", ["show_full_ribbon", "show_tabs_and_panel_titles", "show_tabs_only"]),
     ("1140", "ui.show_contextual_tab_on_selection", "b", True, None),
     ("1141", "ui.recent_files_page_at_startup", "b", True, None),

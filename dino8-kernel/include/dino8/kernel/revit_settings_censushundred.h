@@ -48,7 +48,7 @@ inline std::vector<Spec> BuildRegistry() {
       ms::MkChoice("view.default_discipline", {"architectural", "structural", "mechanical", "electrical", "plumbing", "coordination"}, "architectural"),
       ms::MkText("paths.user_files", "files", 260, false),
       ms::MkText("paths.family_templates", "templates", 260, false),
-      ms::MkText("paths.project_template", "template", 260, false),
+      ms::MkText("paths.project_template", "", 260, true),
       ms::MkChoice("ui.tab_display_behavior", {"show_full_ribbon", "show_tabs_and_panel_titles", "show_tabs_only"}, "show_full_ribbon"),
       ms::MkSwitch("ui.show_contextual_tab_on_selection", true),
       ms::MkSwitch("ui.recent_files_page_at_startup", true),
