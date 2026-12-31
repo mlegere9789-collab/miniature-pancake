@@ -1,0 +1,44 @@
+[
+ {
+  "round": "dim_up",
+  "line": 56,
+  "original": "{\"beam\", \"P:a P:b\", 1},",
+  "mutated": "{\"beam\", \"P:a P:b\", 2},",
+  "status": "killed"
+ },
+ {
+  "round": "dim_down",
+  "line": 56,
+  "original": "{\"beam\", \"P:a P:b\", 1},",
+  "mutated": "{\"beam\", \"P:a P:b\", 0},",
+  "status": "killed"
+ },
+ {
+  "round": "kind_renamed",
+  "line": 56,
+  "original": "{\"beam\", \"P:a P:b\", 1},",
+  "mutated": "{\"beamx\", \"P:a P:b\", 1},",
+  "status": "killed"
+ },
+ {
+  "round": "first_point_to_real",
+  "line": 56,
+  "original": "{\"beam\", \"P:a P:b\", 1},",
+  "mutated": "{\"beam\", \"R:a P:b\", 1},",
+  "status": "killed"
+ },
+ {
+  "round": "arg_names_changed",
+  "line": 56,
+  "original": "{\"beam\", \"P:a P:b\", 1},",
+  "mutated": "{\"beam\", \"P:ax P:bx\", 1},",
+  "status": "killed"
+ },
+ {
+  "round": "first_arg_dropped",
+  "line": 56,
+  "original": "{\"beam\", \"P:a P:b\", 1},",
+  "mutated": "{\"beam\", \"P:b\", 1},",
+  "status": "killed"
+ }
+]

@@ -1,0 +1,50 @@
+[
+ {
+  "file": "own_mutants_1544.json",
+  "round": "dim_up",
+  "line": 70,
+  "original": "{\"point\", \"P:at\", 0},",
+  "mutated": "{\"point\", \"P:at\", 1},",
+  "status": "survived"
+ },
+ {
+  "file": "own_mutants_1666.json",
+  "round": "dim_up",
+  "line": 71,
+  "original": "{\"vector_xyz\", \"R:x R:y R:z\", 0},",
+  "mutated": "{\"vector_xyz\", \"R:x R:y R:z\", 1},",
+  "status": "survived"
+ },
+ {
+  "file": "own_mutants_1699.json",
+  "round": "dim_up",
+  "line": 74,
+  "original": "{\"uv\", \"R:u R:v\", 0},",
+  "mutated": "{\"uv\", \"R:u R:v\", 1},",
+  "status": "survived"
+ },
+ {
+  "file": "own_mutants_1723.json",
+  "round": "dim_up",
+  "line": 75,
+  "original": "{\"color_argb\", \"N:a:0:255 N:r:0:255 N:g:0:255 N:b:0:255\", 0},",
+  "mutated": "{\"color_argb\", \"N:a:0:255 N:r:0:255 N:g:0:255 N:b:0:255\", 1},",
+  "status": "survived"
+ },
+ {
+  "file": "own_mutants_1789.json",
+  "round": "dim_up",
+  "line": 48,
+  "original": "{\"level\", \"R:elevation\", 0},",
+  "mutated": "{\"level\", \"R:elevation\", 1},",
+  "status": "survived"
+ },
+ {
+  "file": "own_mutants_1790.json",
+  "round": "dim_up",
+  "line": 49,
+  "original": "{\"level_named\", \"R:elevation T:name\", 0},",
+  "mutated": "{\"level_named\", \"R:elevation T:name\", 1},",
+  "status": "survived"
+ }
+]

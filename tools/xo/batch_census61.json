@@ -1,0 +1,2002 @@
+{
+ "batch_id": "p2-census61",
+ "branch": "w0-p2-census61",
+ "scope_note": "These credits cover 55 Revit census rows whose feature the kernel has as an element document with edit commands (28 element kinds created from typed arguments with closed-form measures; move, copy, multiple copy, array, constrain, rotate, mirror, scale, frame change, align, offset, delete, pin, unpin, group, clipboard, displace and project placement); each row is rewritten into a measurable clause set (declared arguments and rules, closed-form effect on points and measures, refusal with a message and no change, undo and redo, save and reload) and pinned by tables from an independent Python model; none claims equality with the reference application.",
+ "claim_map": {
+  "file": "dino8-kernel/include/dino8/kernel/element_edit_census61.h",
+  "note": "Claimed code: the whole element document header from the vector helpers (Add) to the end of Doc: the vector helpers and tolerance constants (kMaxCoord, kTiny, kPi), the kind table, the number, whole number and point parsers, Dump, Create, Pick, every edit command (Move, Copy, Rotate, Mirror, Scale, ScaleByPicks, ChangeFrame, Align, Offset, OffsetPicked, Array, Delete, SetPinned, Group, Displace, clipboard copy and both pastes, the project commands), Undo, Redo, Load and the private helpers (Commit, Duplicate, ScaleLengths, Transform, OffsetBy, PasteMoved, Frame, Check, ReadElement): lines 29-937, every mutant the tool generates (--max-per-line 100, --max 2400, above the candidate count, nothing sampled out), at the branch tip, seed 6105. The Kinds() table strings and numbers are covered by 177 hand-made mutants (own_mutants_*.json, fifteen kinds of change applied to every kind line at once); the 6 of them that change the measure dimension of a kind whose measure is never scaled (a point has measure 0, kinds without a position cannot be scaled) are equivalent and are listed in survivors.json.",
+  "tests_run": "all 55 tests of the family",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census61_gate/elementdoc.json",
+    "file": "dino8-kernel/include/dino8/kernel/element_edit_census61.h",
+    "lines": "29-937",
+    "what": "the whole element document header",
+    "excluded": "nothing",
+    "rows": [
+     "D8-REVIT-CENSUS-0015",
+     "D8-REVIT-CENSUS-0520",
+     "D8-REVIT-CENSUS-0521",
+     "D8-REVIT-CENSUS-0529",
+     "D8-REVIT-CENSUS-0533",
+     "D8-REVIT-CENSUS-0803",
+     "D8-REVIT-CENSUS-0855",
+     "D8-REVIT-CENSUS-0860",
+     "D8-REVIT-CENSUS-0861",
+     "D8-REVIT-CENSUS-0863",
+     "D8-REVIT-CENSUS-0864",
+     "D8-REVIT-CENSUS-0866",
+     "D8-REVIT-CENSUS-0867",
+     "D8-REVIT-CENSUS-0872",
+     "D8-REVIT-CENSUS-0875",
+     "D8-REVIT-CENSUS-0884",
+     "D8-REVIT-CENSUS-0889",
+     "D8-REVIT-CENSUS-0891",
+     "D8-REVIT-CENSUS-0893",
+     "D8-REVIT-CENSUS-0894",
+     "D8-REVIT-CENSUS-0895",
+     "D8-REVIT-CENSUS-1544",
+     "D8-REVIT-CENSUS-1554",
+     "D8-REVIT-CENSUS-1561",
+     "D8-REVIT-CENSUS-1564",
+     "D8-REVIT-CENSUS-1566",
+     "D8-REVIT-CENSUS-1575",
+     "D8-REVIT-CENSUS-1580",
+     "D8-REVIT-CENSUS-1582",
+     "D8-REVIT-CENSUS-1642",
+     "D8-REVIT-CENSUS-1643",
+     "D8-REVIT-CENSUS-1644",
+     "D8-REVIT-CENSUS-1648",
+     "D8-REVIT-CENSUS-1649",
+     "D8-REVIT-CENSUS-1650",
+     "D8-REVIT-CENSUS-1651",
+     "D8-REVIT-CENSUS-1652",
+     "D8-REVIT-CENSUS-1653",
+     "D8-REVIT-CENSUS-1666",
+     "D8-REVIT-CENSUS-1667",
+     "D8-REVIT-CENSUS-1695",
+     "D8-REVIT-CENSUS-1699",
+     "D8-REVIT-CENSUS-1723",
+     "D8-REVIT-CENSUS-1786",
+     "D8-REVIT-CENSUS-1787",
+     "D8-REVIT-CENSUS-1788",
+     "D8-REVIT-CENSUS-1789",
+     "D8-REVIT-CENSUS-1790",
+     "D8-REVIT-CENSUS-1791",
+     "D8-REVIT-CENSUS-1792",
+     "D8-REVIT-CENSUS-1793",
+     "D8-REVIT-CENSUS-1804",
+     "D8-REVIT-CENSUS-1805",
+     "D8-REVIT-CENSUS-1806",
+     "D8-REVIT-CENSUS-2065"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-REVIT-CENSUS-0015",
+   "tests": [
+    "extra::FamCensusSixtyOneCreateGroup"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "grouping two or more elements gives every member the new group id and the group the typed name, ids counting up from 1"
+    },
+    {
+     "id": "c2",
+     "text": "a name that is empty, over 40 characters, holds a control character or is already used by another group, a selection of one element, a member of another group, an unknown id or an empty selection is refused with a message and nothing changes"
+    },
+    {
+     "id": "c3",
+     "text": "undo removes the group and its ids, redo restores them, and a name of exactly 40 characters is accepted"
+    },
+    {
+     "id": "c4",
+     "text": "after every member of a group is deleted the group is gone and its name can be used again"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6830"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0520",
+   "tests": [
+    "extra::FamCensusSixtyOneRotateTrueNorth"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the true north angle adds up over turns and wraps into (-180, 180]: turns of 30, 170, -20, 200, -360 and 180 give the closed-form angles, with exactly 180 kept as 180 and -180 mapped to 180"
+    },
+    {
+     "id": "c2",
+     "text": "elements, base point and project north angle are unchanged by the turn"
+    },
+    {
+     "id": "c3",
+     "text": "angles 360 and -360 are accepted and 360.5 and -361 refused with a message naming the angle; a turn of 0 adds no undo step"
+    },
+    {
+     "id": "c4",
+     "text": "undo restores the earlier angle and redo applies the turn again"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6831"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0521",
+   "tests": [
+    "extra::FamCensusSixtyOneRotateProjectNorth"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "all points turn about the base point (the origin and an off-origin base point) by several angles, pinned elements too, with z, measures and ids unchanged"
+    },
+    {
+     "id": "c2",
+     "text": "the project north angle adds up and wraps into (-180, 180] like the true north angle, and the true north angle is unchanged"
+    },
+    {
+     "id": "c3",
+     "text": "angles 360 and -360 are accepted and 360.5 and -361 refused with a message; a result outside the model limit refuses and changes nothing"
+    },
+    {
+     "id": "c4",
+     "text": "undo restores points and angle and redo turns again"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6832"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0529",
+   "tests": [
+    "extra::FamCensusSixtyOneRelocateProject"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "all points of all elements (pinned ones too) and the base point move by the vector, ids and measures stay, and relocating on an empty document moves the base point only"
+    },
+    {
+     "id": "c2",
+     "text": "a pinned base point refuses the relocation with a message naming the pin and nothing moves, and unpinning allows it again"
+    },
+    {
+     "id": "c3",
+     "text": "a vector or a result outside the model limit refuses with a message and changes nothing; a result of exactly 1e9 in size is accepted"
+    },
+    {
+     "id": "c4",
+     "text": "undo restores the points and the base point and redo relocates again; a zero vector adds no undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6833"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0533",
+   "tests": [
+    "extra::FamCensusSixtyOnePinProjectBasePoint"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "with the base point pinned, setting the base point and relocating the project are refused with a message naming the pin and nothing changes"
+    },
+    {
+     "id": "c2",
+     "text": "after unpinning, both work again, and a base point outside the model limit is refused with a message either way"
+    },
+    {
+     "id": "c3",
+     "text": "pinning an already pinned base point or unpinning a free one adds no undo step, and undo and redo restore the pin state"
+    },
+    {
+     "id": "c4",
+     "text": "pinning leaves every element, the angles and the base point as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6834"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0803",
+   "tests": [
+    "extra::FamCensusSixtyOneDisplaceElements"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "after displacing, the shown points equal model point + vector for each point of the selected elements, other elements show no displacement, and the model points and measures are unchanged"
+    },
+    {
+     "id": "c2",
+     "text": "a second displacement replaces the first (it does not add to it), and a zero vector clears it"
+    },
+    {
+     "id": "c3",
+     "text": "pinned elements can be displaced; refusals for no position, unknown id, empty selection and a vector outside the model limit give a message and change nothing"
+    },
+    {
+     "id": "c4",
+     "text": "undo restores the earlier displacement, redo applies it again, and moving the model points afterwards keeps the displacement"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6835"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0855",
+   "tests": [
+    "extra::FamCensusSixtyOneCopyToClipboard"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "after copying ids named out of order, a paste makes the elements in ascending id order with the original values"
+    },
+    {
+     "id": "c2",
+     "text": "a second clipboard copy replaces the first one: only its elements are pasted"
+    },
+    {
+     "id": "c3",
+     "text": "a refused clipboard copy (unknown id, no position, empty selection) leaves the earlier clipboard in place and the document unchanged, and a pasted copy of a clipboard taken from a pinned element is not pinned"
+    },
+    {
+     "id": "c4",
+     "text": "clipboard copy adds no undo step and changes nothing in the document before a paste"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6836"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0860",
+   "tests": [
+    "extra::FamCensusSixtyOnePasteAlignedSamePlace"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "pasting after a clipboard copy makes one new element per clipboard element at the identical points with new ids in order, and pasting twice makes two sets"
+    },
+    {
+     "id": "c2",
+     "text": "the pasted elements are not pinned and not grouped although the originals are, the references to levels are kept, and the measures are the same"
+    },
+    {
+     "id": "c3",
+     "text": "an empty clipboard refuses with a message naming the clipboard, and a clipboard element that uses a level deleted since refuses the whole paste"
+    },
+    {
+     "id": "c4",
+     "text": "undo removes the pasted set in one step and redo brings it back"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6837"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0861",
+   "tests": [
+    "extra::FamCensusSixtyOnePasteAlignedSamePickedPlace"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the pasted points equal the clipboard points shifted by (picked point - lowest corner of all clipboard points) in each axis, for one and for several elements"
+    },
+    {
+     "id": "c2",
+     "text": "the relative layout of several pasted elements and their measures are unchanged"
+    },
+    {
+     "id": "c3",
+     "text": "an empty clipboard, a picked point or a shifted result outside the model limit refuses with a message and changes nothing"
+    },
+    {
+     "id": "c4",
+     "text": "undo removes the pasted set in one step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6838"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0863",
+   "tests": [
+    "extra::FamCensusSixtyOneAlign"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "for each axis the element's lowest point coordinate on the axis ends at the reference and the other coordinates are unchanged, for elements with one point and with several points (below and above the reference)"
+    },
+    {
+     "id": "c2",
+     "text": "refusals: pinned, unknown id, no position, axis -1 and 3, a reference or result outside the model limit (the message names the cause) and nothing changes"
+    },
+    {
+     "id": "c3",
+     "text": "undo restores the point coordinates and redo aligns again, and aligning an element already on the reference adds no undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6839"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0864",
+   "tests": [
+    "extra::FamCensusSixtyOneAlignMultiple"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "several elements end with their own lowest coordinate on the axis at the reference while every other coordinate keeps its value"
+    },
+    {
+     "id": "c2",
+     "text": "one pinned, unknown or position-less element among the selected refuses the whole command and no element moves"
+    },
+    {
+     "id": "c3",
+     "text": "all alignments of one command are one undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6840"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0866",
+   "tests": [
+    "extra::FamCensusSixtyOneOffset"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "move mode shifts both points by the distance along the left unit normal in the plan, for lines along and across the axes, slanted lines and both signs, heights and measures unchanged"
+    },
+    {
+     "id": "c2",
+     "text": "copy mode keeps the original and adds a new unpinned element with the shifted points and the same measure, also when the original is pinned"
+    },
+    {
+     "id": "c3",
+     "text": "refusals: zero distance, a vertical line, a point, a polyline, an unknown id, a pinned element in move mode, a distance or result outside the model limit, all with a message and no change"
+    },
+    {
+     "id": "c4",
+     "text": "undo removes the copy or restores the points"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6841"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0867",
+   "tests": [
+    "extra::FamCensusSixtyOneOffsetGraphical"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the element moves (or is copied) so that it passes through the picked point in the plan, for picks left and right of the line and picks beyond its ends, heights and measures unchanged"
+    },
+    {
+     "id": "c2",
+     "text": "refusals: a pick on the line, a vertical line, a point, a polyline, an unknown id, a pinned element in move mode (not in copy mode) and a pick outside the model limit"
+    },
+    {
+     "id": "c3",
+     "text": "undo restores the point coordinates or removes the copy"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6842"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0872",
+   "tests": [
+    "extra::FamCensusSixtyOneMove"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every point of the selected elements moves by the typed vector (several elements, fractional and negative components, duplicate ids counted once), points of other elements and the measures stay as they were"
+    },
+    {
+     "id": "c2",
+     "text": "a pinned element, an unknown id, an element with no position or an empty selection refuses the whole move with a message naming the cause and nothing moves"
+    },
+    {
+     "id": "c3",
+     "text": "a result coordinate of exactly 1e9 in size is accepted and one just beyond it refuses with a message about the model limit, on both signs"
+    },
+    {
+     "id": "c4",
+     "text": "undo restores the points before the move and redo moves them again, and a zero vector adds no undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6843"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0875",
+   "tests": [
+    "extra::FamCensusSixtyOneCopy"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "each selected element gets one copy at the vector with the next free id (in id order), the same kind, numbers, name and measure, and the original unchanged"
+    },
+    {
+     "id": "c2",
+     "text": "a copy of a pinned and of a grouped element is neither pinned nor grouped while the original stays pinned and grouped, and a pinned element can be copied"
+    },
+    {
+     "id": "c3",
+     "text": "an unknown id, an element with no position, an empty selection or a result outside the model limit refuses the whole copy with a message and changes nothing"
+    },
+    {
+     "id": "c4",
+     "text": "undo removes the copies in one step, redo brings them back with the same ids, and the next copy after an undo reuses the ids"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6844"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0884",
+   "tests": [
+    "extra::FamCensusSixtyOneArrayGroupAndAssociate"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "with the option on, the originals and the members (count-1 copies at k times the vector) all hold one new group id and the group is named array- and its id"
+    },
+    {
+     "id": "c2",
+     "text": "with the option off the members are plain copies with no group and the group counter does not advance"
+    },
+    {
+     "id": "c3",
+     "text": "an element that is already in a group refuses the array with a message and nothing changes, also when other selected elements are free"
+    },
+    {
+     "id": "c4",
+     "text": "counts 2 and 1000 are accepted, 1 and 1001 refused with a message naming the count"
+    },
+    {
+     "id": "c5",
+     "text": "undo removes members and group together, and deleting every member frees the group (it is gone from the document)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6845"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0889",
+   "tests": [
+    "extra::FamCensusSixtyOneArrayConstrain"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "with constrain on, member k sits at k times the dominant-axis component for each axis dominant, negative dominant and ties"
+    },
+    {
+     "id": "c2",
+     "text": "with constrain off the members sit at k times the whole vector"
+    },
+    {
+     "id": "c3",
+     "text": "with constrain on the group option and the count rules still apply (grouped members, counts 2 and 1000 accepted, 1 refused)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6846"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0891",
+   "tests": [
+    "extra::FamCensusSixtyOneScaleGraphical"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the factor is |target - origin| / |reference - origin| for picks on and off the axes, and every point of every selected element goes to origin + factor x (point - origin)"
+    },
+    {
+     "id": "c2",
+     "text": "lengths of the kinds (radius, height, thickness) and the measure scale with the factor to the power of the measure dimension (point 0, lengths 1, areas 2, volumes 3)"
+    },
+    {
+     "id": "c3",
+     "text": "refusals: reference or target equal to the origin, pinned element, no position, unknown id, result outside the model limit; message names the cause and nothing changes"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6847"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0893",
+   "tests": [
+    "extra::FamCensusSixtyOnePin"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "after pin, each of move, rotate, mirror, scale, align, offset-move and delete refuses with a message saying the element is pinned and changes nothing, also when other selected elements are free"
+    },
+    {
+     "id": "c2",
+     "text": "a pinned element can still be copied (the copy is free), arrayed, copied to the clipboard and given a display displacement"
+    },
+    {
+     "id": "c3",
+     "text": "pinning an element that is already pinned adds no undo step, pinning an unknown id refuses, and undo of a pin makes the element movable again"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6848"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0894",
+   "tests": [
+    "extra::FamCensusSixtyOneUnpin"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "after unpin each of move, rotate, mirror, scale, align, offset-move and delete works on the formerly pinned element"
+    },
+    {
+     "id": "c2",
+     "text": "unpinning an element that is not pinned adds no undo step, an unknown id and an empty selection are refused with a message, and only the named elements are released"
+    },
+    {
+     "id": "c3",
+     "text": "undo of an unpin pins the element again and redo releases it"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6849"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0895",
+   "tests": [
+    "extra::FamCensusSixtyOneDelete"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the selected elements are removed (duplicate ids counted once), the others stay, and the next created id continues after the highest id ever used"
+    },
+    {
+     "id": "c2",
+     "text": "an unknown id, a pinned element or an empty selection refuses the whole delete with a message and nothing is removed"
+    },
+    {
+     "id": "c3",
+     "text": "a level used by a wall refuses while the wall stays, and deleting wall and level together succeeds"
+    },
+    {
+     "id": "c4",
+     "text": "undo restores the removed elements with their ids and values, redo removes them again, and a group left without members disappears from the document"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6850"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1544",
+   "tests": [
+    "extra::FamCensusSixtyOnePointByCartesianCoordinates"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (zero (no measure)), takes the next free id and adds one undo step"
+    },
+    {
+     "id": "c2",
+     "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+    },
+    {
+     "id": "c4",
+     "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+    },
+    {
+     "id": "c5",
+     "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+    },
+    {
+     "id": "c6",
+     "text": "scaling the element about a point by a factor above 0 moves its points to origin + factor x (point - origin) and multiplies its length arguments by the factor and its measure by the factor to the power 0 (no scaling of the measure), and undo and redo walk the scale steps"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6851"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1554",
+   "tests": [
+    "extra::FamCensusSixtyOneLineByStartPointEndPoint"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (the length), takes the next free id and adds one undo step"
+    },
+    {
+     "id": "c2",
+     "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+    },
+    {
+     "id": "c4",
+     "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+    },
+    {
+     "id": "c5",
+     "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+    },
+    {
+     "id": "c6",
+     "text": "scaling the element about a point by a factor above 0 moves its points to origin + factor x (point - origin) and multiplies its length arguments by the factor and its measure by the factor to the power 1 (a length), and undo and redo walk the scale steps"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6852"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1561",
+   "tests": [
+    "extra::FamCensusSixtyOneArcByCenterPointRadiusAngle"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (the arc length r x |sweep| in radians), takes the next free id and adds one undo step"
+    },
+    {
+     "id": "c2",
+     "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+    },
+    {
+     "id": "c4",
+     "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+    },
+    {
+     "id": "c5",
+     "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+    },
+    {
+     "id": "c6",
+     "text": "scaling the element about a point by a factor above 0 moves its points to origin + factor x (point - origin) and multiplies its length arguments by the factor and its measure by the factor to the power 1 (a length), and undo and redo walk the scale steps"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 8,
+   "own_killed": 8,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6853"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1564",
+   "tests": [
+    "extra::FamCensusSixtyOneCircleByCenterPointRadius"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (the circumference 2 pi r), takes the next free id and adds one undo step"
+    },
+    {
+     "id": "c2",
+     "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+    },
+    {
+     "id": "c4",
+     "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+    },
+    {
+     "id": "c5",
+     "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+    },
+    {
+     "id": "c6",
+     "text": "scaling the element about a point by a factor above 0 moves its points to origin + factor x (point - origin) and multiplies its length arguments by the factor and its measure by the factor to the power 1 (a length), and undo and redo walk the scale steps"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 7,
+   "own_killed": 7,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6854"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1566",
+   "tests": [
+    "extra::FamCensusSixtyOneCircleByThreePoints"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (the circumradius (sine rule)), takes the next free id and adds one undo step"
+    },
+    {
+     "id": "c2",
+     "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+    },
+    {
+     "id": "c4",
+     "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+    },
+    {
+     "id": "c5",
+     "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+    },
+    {
+     "id": "c6",
+     "text": "scaling the element about a point by a factor above 0 moves its points to origin + factor x (point - origin) and multiplies its length arguments by the factor and its measure by the factor to the power 1 (a length), and undo and redo walk the scale steps"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6855"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1575",
+   "tests": [
+    "extra::FamCensusSixtyOnePolyCurveByPoints"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (the summed segment lengths), takes the next free id and adds one undo step"
+    },
+    {
+     "id": "c2",
+     "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+    },
+    {
+     "id": "c4",
+     "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+    },
+    {
+     "id": "c5",
+     "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+    },
+    {
+     "id": "c6",
+     "text": "scaling the element about a point by a factor above 0 moves its points to origin + factor x (point - origin) and multiplies its length arguments by the factor and its measure by the factor to the power 1 (a length), and undo and redo walk the scale steps"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6856"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1580",
+   "tests": [
+    "extra::FamCensusSixtyOnePolygonRegularPolygon"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (the area from the corner points), takes the next free id and adds one undo step"
+    },
+    {
+     "id": "c2",
+     "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+    },
+    {
+     "id": "c4",
+     "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+    },
+    {
+     "id": "c5",
+     "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+    },
+    {
+     "id": "c6",
+     "text": "scaling the element about a point by a factor above 0 moves its points to origin + factor x (point - origin) and multiplies its length arguments by the factor and its measure by the factor to the power 2 (an area), and undo and redo walk the scale steps"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 11,
+   "own_killed": 11,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6857"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1582",
+   "tests": [
+    "extra::FamCensusSixtyOneRectangleByCornerPoints"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (the area), takes the next free id and adds one undo step"
+    },
+    {
+     "id": "c2",
+     "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+    },
+    {
+     "id": "c4",
+     "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+    },
+    {
+     "id": "c5",
+     "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+    },
+    {
+     "id": "c6",
+     "text": "scaling the element about a point by a factor above 0 moves its points to origin + factor x (point - origin) and multiplies its length arguments by the factor and its measure by the factor to the power 2 (an area), and undo and redo walk the scale steps"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6858"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1642",
+   "tests": [
+    "extra::FamCensusSixtyOneCuboidByLengths"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (lx x ly x lz), takes the next free id and adds one undo step"
+    },
+    {
+     "id": "c2",
+     "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+    },
+    {
+     "id": "c4",
+     "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+    },
+    {
+     "id": "c5",
+     "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+    },
+    {
+     "id": "c6",
+     "text": "scaling the element about a point by a factor above 0 moves its points to origin + factor x (point - origin) and multiplies its length arguments by the factor and its measure by the factor to the power 3 (a volume), and undo and redo walk the scale steps"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 7,
+   "own_killed": 7,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6859"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1643",
+   "tests": [
+    "extra::FamCensusSixtyOneCuboidByCorners"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (the product of the three corner differences), takes the next free id and adds one undo step"
+    },
+    {
+     "id": "c2",
+     "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+    },
+    {
+     "id": "c4",
+     "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+    },
+    {
+     "id": "c5",
+     "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+    },
+    {
+     "id": "c6",
+     "text": "scaling the element about a point by a factor above 0 moves its points to origin + factor x (point - origin) and multiplies its length arguments by the factor and its measure by the factor to the power 3 (a volume), and undo and redo walk the scale steps"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6860"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1644",
+   "tests": [
+    "extra::FamCensusSixtyOneCylinderByRadiusHeight"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (pi r^2 h), takes the next free id and adds one undo step"
+    },
+    {
+     "id": "c2",
+     "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+    },
+    {
+     "id": "c4",
+     "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+    },
+    {
+     "id": "c5",
+     "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+    },
+    {
+     "id": "c6",
+     "text": "scaling the element about a point by a factor above 0 moves its points to origin + factor x (point - origin) and multiplies its length arguments by the factor and its measure by the factor to the power 3 (a volume), and undo and redo walk the scale steps"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 7,
+   "own_killed": 7,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6861"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1648",
+   "tests": [
+    "extra::FamCensusSixtyOneSphereByCenterPointRadius"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (4/3 pi r^3), takes the next free id and adds one undo step"
+    },
+    {
+     "id": "c2",
+     "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+    },
+    {
+     "id": "c4",
+     "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+    },
+    {
+     "id": "c5",
+     "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+    },
+    {
+     "id": "c6",
+     "text": "scaling the element about a point by a factor above 0 moves its points to origin + factor x (point - origin) and multiplies its length arguments by the factor and its measure by the factor to the power 3 (a volume), and undo and redo walk the scale steps"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 7,
+   "own_killed": 7,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6862"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1649",
+   "tests": [
+    "extra::FamCensusSixtyOneGeometryTranslate"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every point of points, lines, solids, rectangles and polylines moves by a general three-dimensional vector (fractional, negative and large components) and the measures stay"
+    },
+    {
+     "id": "c2",
+     "text": "refusals: pinned, no position, unknown id, empty selection, vector or result outside the model limit"
+    },
+    {
+     "id": "c3",
+     "text": "undo restores and redo repeats the translation"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6863"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1650",
+   "tests": [
+    "extra::FamCensusSixtyOneGeometryRotate"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "points turn about the z axis, a tilted axis and an off-origin axis by several angles (quarter turns, odd angles, negative angles, full turns) and agree with the quaternion rotation; measures stay"
+    },
+    {
+     "id": "c2",
+     "text": "copy mode keeps the originals and adds rotated copies with the next ids, unpinned, also for pinned originals"
+    },
+    {
+     "id": "c3",
+     "text": "angles of 360 and -360 are accepted and 360.5 and -361 refused with a message naming the angle; a zero axis is refused; the axis length does not matter"
+    },
+    {
+     "id": "c4",
+     "text": "refusals: pinned in place mode, no position, unknown id, result outside the model limit; undo restores"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6864"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1651",
+   "tests": [
+    "extra::FamCensusSixtyOneGeometryScale"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "points and lengths scale about several origins for factors below and above 1 and the measure follows the dimension power, for points, lines, areas and volumes together"
+    },
+    {
+     "id": "c2",
+     "text": "factors 1e6 (accepted when the result fits) and 0, -1 and 1000001 (refused with a message naming the factor)"
+    },
+    {
+     "id": "c3",
+     "text": "refusals: pinned, no position, unknown id, empty selection, result outside the model limit"
+    },
+    {
+     "id": "c4",
+     "text": "undo restores the points, lengths and measure and redo scales again"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6865"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1652",
+   "tests": [
+    "extra::FamCensusSixtyOneGeometryMirror"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "points mirror across the axis planes, an off-origin plane and a tilted plane, and agree with the reflection matrix; points on the plane stay; the normal's length and sign do not matter"
+    },
+    {
+     "id": "c2",
+     "text": "copy mode keeps the originals and adds mirrored copies with the next ids, unpinned, also for pinned originals"
+    },
+    {
+     "id": "c3",
+     "text": "a zero normal is refused with a message; refusals: pinned in place mode, no position, unknown id, result outside the model limit; undo restores"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6866"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1653",
+   "tests": [
+    "extra::FamCensusSixtyOneGeometryTransform"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "points map from a source frame to a target frame (identity frames, a translation, a quarter turn, tilted frames with axes of different lengths) and agree with the matrix product; measures stay"
+    },
+    {
+     "id": "c2",
+     "text": "equal source and target frames leave the points as they were and add no undo step"
+    },
+    {
+     "id": "c3",
+     "text": "a zero axis, axes that are not perpendicular, a frame origin outside the limit, a pinned or position-less or unknown element and a result outside the model limit refuse with a message; undo restores"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6867"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1666",
+   "tests": [
+    "extra::FamCensusSixtyOneVectorByCoordinates"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (the length of the vector), takes the next free id and adds one undo step"
+    },
+    {
+     "id": "c2",
+     "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+    },
+    {
+     "id": "c4",
+     "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+    },
+    {
+     "id": "c5",
+     "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6868"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1667",
+   "tests": [
+    "extra::FamCensusSixtyOneVectorByTwoPoints"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (the length of the vector), takes the next free id and adds one undo step"
+    },
+    {
+     "id": "c2",
+     "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+    },
+    {
+     "id": "c4",
+     "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+    },
+    {
+     "id": "c5",
+     "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+    },
+    {
+     "id": "c6",
+     "text": "scaling the element about a point by a factor above 0 moves its points to origin + factor x (point - origin) and multiplies its length arguments by the factor and its measure by the factor to the power 1 (a length), and undo and redo walk the scale steps"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6869"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1695",
+   "tests": [
+    "extra::FamCensusSixtyOneBoundingBoxByCorners"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (the volume of the box between the lowest and highest corner (the corners are stored in that order)), takes the next free id and adds one undo step"
+    },
+    {
+     "id": "c2",
+     "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+    },
+    {
+     "id": "c4",
+     "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+    },
+    {
+     "id": "c5",
+     "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+    },
+    {
+     "id": "c6",
+     "text": "scaling the element about a point by a factor above 0 moves its points to origin + factor x (point - origin) and multiplies its length arguments by the factor and its measure by the factor to the power 3 (a volume), and undo and redo walk the scale steps"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6870"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1699",
+   "tests": [
+    "extra::FamCensusSixtyOneUVByCoordinates"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (the length of the pair), takes the next free id and adds one undo step"
+    },
+    {
+     "id": "c2",
+     "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+    },
+    {
+     "id": "c4",
+     "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+    },
+    {
+     "id": "c5",
+     "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6871"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1723",
+   "tests": [
+    "extra::FamCensusSixtyOneColorByARGB"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (the packed number a x 2^24 + r x 2^16 + g x 2^8 + b), takes the next free id and adds one undo step"
+    },
+    {
+     "id": "c2",
+     "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+    },
+    {
+     "id": "c4",
+     "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+    },
+    {
+     "id": "c5",
+     "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 7,
+   "own_killed": 7,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6872"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1786",
+   "tests": [
+    "extra::FamCensusSixtyOneWallByCurveAndHeight"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (the wall face area length x height), takes the next free id and adds one undo step"
+    },
+    {
+     "id": "c2",
+     "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+    },
+    {
+     "id": "c4",
+     "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+    },
+    {
+     "id": "c5",
+     "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+    },
+    {
+     "id": "c6",
+     "text": "scaling the element about a point by a factor above 0 moves its points to origin + factor x (point - origin) and multiplies its length arguments by the factor and its measure by the factor to the power 2 (an area), and undo and redo walk the scale steps"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 7,
+   "own_killed": 7,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6873"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1787",
+   "tests": [
+    "extra::FamCensusSixtyOneWallByCurveAndLevels"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (the wall face area length x (top elevation - base elevation)), takes the next free id and adds one undo step"
+    },
+    {
+     "id": "c2",
+     "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+    },
+    {
+     "id": "c4",
+     "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+    },
+    {
+     "id": "c5",
+     "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+    },
+    {
+     "id": "c6",
+     "text": "scaling the element about a point by a factor above 0 moves its points to origin + factor x (point - origin) and multiplies its length arguments by the factor and its measure by the factor to the power 2 (an area), and undo and redo walk the scale steps"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6874"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1788",
+   "tests": [
+    "extra::FamCensusSixtyOneFloorByOutlineTypeAndLevel"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (the area of the outline (shoelace sum)), takes the next free id and adds one undo step"
+    },
+    {
+     "id": "c2",
+     "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+    },
+    {
+     "id": "c4",
+     "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+    },
+    {
+     "id": "c5",
+     "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+    },
+    {
+     "id": "c6",
+     "text": "scaling the element about a point by a factor above 0 moves its points to origin + factor x (point - origin) and multiplies its length arguments by the factor and its measure by the factor to the power 2 (an area), and undo and redo walk the scale steps"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 8,
+   "own_killed": 8,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6875"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1789",
+   "tests": [
+    "extra::FamCensusSixtyOneLevelByElevation"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (the elevation), takes the next free id and adds one undo step"
+    },
+    {
+     "id": "c2",
+     "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+    },
+    {
+     "id": "c4",
+     "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+    },
+    {
+     "id": "c5",
+     "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6876"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1790",
+   "tests": [
+    "extra::FamCensusSixtyOneLevelByElevationAndName"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (the elevation), takes the next free id and adds one undo step"
+    },
+    {
+     "id": "c2",
+     "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+    },
+    {
+     "id": "c4",
+     "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+    },
+    {
+     "id": "c5",
+     "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6877"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1791",
+   "tests": [
+    "extra::FamCensusSixtyOneGridByLine"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (the length), takes the next free id and adds one undo step"
+    },
+    {
+     "id": "c2",
+     "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+    },
+    {
+     "id": "c4",
+     "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+    },
+    {
+     "id": "c5",
+     "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+    },
+    {
+     "id": "c6",
+     "text": "scaling the element about a point by a factor above 0 moves its points to origin + factor x (point - origin) and multiplies its length arguments by the factor and its measure by the factor to the power 1 (a length), and undo and redo walk the scale steps"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6878"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1792",
+   "tests": [
+    "extra::FamCensusSixtyOneGridByStartPointEndPoint"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (the length), takes the next free id and adds one undo step"
+    },
+    {
+     "id": "c2",
+     "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+    },
+    {
+     "id": "c4",
+     "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+    },
+    {
+     "id": "c5",
+     "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+    },
+    {
+     "id": "c6",
+     "text": "scaling the element about a point by a factor above 0 moves its points to origin + factor x (point - origin) and multiplies its length arguments by the factor and its measure by the factor to the power 1 (a length), and undo and redo walk the scale steps"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6879"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1793",
+   "tests": [
+    "extra::FamCensusSixtyOneModelCurveByCurve"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (the length), takes the next free id and adds one undo step"
+    },
+    {
+     "id": "c2",
+     "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+    },
+    {
+     "id": "c4",
+     "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+    },
+    {
+     "id": "c5",
+     "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+    },
+    {
+     "id": "c6",
+     "text": "scaling the element about a point by a factor above 0 moves its points to origin + factor x (point - origin) and multiplies its length arguments by the factor and its measure by the factor to the power 1 (a length), and undo and redo walk the scale steps"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6880"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1804",
+   "tests": [
+    "extra::FamCensusSixtyOneStructuralFramingBeamByCurve"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (the length), takes the next free id and adds one undo step"
+    },
+    {
+     "id": "c2",
+     "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+    },
+    {
+     "id": "c4",
+     "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+    },
+    {
+     "id": "c5",
+     "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+    },
+    {
+     "id": "c6",
+     "text": "scaling the element about a point by a factor above 0 moves its points to origin + factor x (point - origin) and multiplies its length arguments by the factor and its measure by the factor to the power 1 (a length), and undo and redo walk the scale steps"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6881"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1805",
+   "tests": [
+    "extra::FamCensusSixtyOneStructuralFramingBraceByCurve"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (the length), takes the next free id and adds one undo step"
+    },
+    {
+     "id": "c2",
+     "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+    },
+    {
+     "id": "c4",
+     "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+    },
+    {
+     "id": "c5",
+     "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+    },
+    {
+     "id": "c6",
+     "text": "scaling the element about a point by a factor above 0 moves its points to origin + factor x (point - origin) and multiplies its length arguments by the factor and its measure by the factor to the power 1 (a length), and undo and redo walk the scale steps"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6882"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1806",
+   "tests": [
+    "extra::FamCensusSixtyOneStructuralFramingColumnByCurve"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "creating the kind with arguments inside its declared domains (both ends of every range included) adds one element holding the given points and numbers and the closed-form measure (the length), takes the next free id and adds one undo step"
+    },
+    {
+     "id": "c2",
+     "text": "every argument outside its domain (wrong form, out of range, a rule between arguments broken) is refused with a message naming the kind rule or the argument, and the document, the ids and the undo list stay as they were"
+    },
+    {
+     "id": "c3",
+     "text": "undo removes the new element and the next create reuses its id, redo brings it back with the same id, and redo reports false at the end of the list"
+    },
+    {
+     "id": "c4",
+     "text": "saved as text and loaded back, the document holds the same element and measure, with an empty undo and redo list"
+    },
+    {
+     "id": "c5",
+     "text": "text loaded back with a fault (wrong header, missing counter or project line, element id not below the counter, repeated id, unknown kind, bad flag, a group or reference that does not exist, a wrong count, an unknown line) is refused with a message and the document and its undo list stay as they were, while blank lines in good text are ignored"
+    },
+    {
+     "id": "c6",
+     "text": "scaling the element about a point by a factor above 0 moves its points to origin + factor x (point - origin) and multiplies its length arguments by the factor and its measure by the factor to the power 1 (a length), and undo and redo walk the scale steps"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6883"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2065",
+   "tests": [
+    "extra::FamCensusSixtyOneElementTransformUtils"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "move and copy by a vector, rotate in place and in copy mode and mirror in place and in copy mode, applied in turn to the same selection, give the points of the closed-form transforms and the next ids for the copies"
+    },
+    {
+     "id": "c2",
+     "text": "each of the four forms refuses an unknown id, an empty selection and an element with no position, with a message and no change"
+    },
+    {
+     "id": "c3",
+     "text": "each form is one undo step: undo and redo walk the five commands back and forth, and a pinned element refuses move, rotate and mirror in place but not their copy forms"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census61_gate/elementdoc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-6884"
+   ]
+  }
+ ]
+}

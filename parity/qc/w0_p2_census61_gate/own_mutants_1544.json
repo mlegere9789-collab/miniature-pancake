@@ -1,0 +1,23 @@
+[
+ {
+  "round": "kind_renamed",
+  "line": 70,
+  "original": "{\"point\", \"P:at\", 0},",
+  "mutated": "{\"pointx\", \"P:at\", 0},",
+  "status": "killed"
+ },
+ {
+  "round": "first_point_to_real",
+  "line": 70,
+  "original": "{\"point\", \"P:at\", 0},",
+  "mutated": "{\"point\", \"R:at\", 0},",
+  "status": "killed"
+ },
+ {
+  "round": "arg_names_changed",
+  "line": 70,
+  "original": "{\"point\", \"P:at\", 0},",
+  "mutated": "{\"point\", \"P:atx\", 0},",
+  "status": "killed"
+ }
+]

@@ -1,0 +1,116 @@
+[
+ {
+  "file": "element_edit_census61.h",
+  "line": 83,
+  "kind": "equivalent",
+  "reason": "FindKind returns a const KindSpec*; 'return {}' of a pointer type is the null pointer, the same value as 'return nullptr'"
+ },
+ {
+  "file": "element_edit_census61.h",
+  "line": 142,
+  "kind": "equivalent",
+  "reason": "ParsePoint: the mutant looks for the second comma from a+2 instead of a+1; the two searches differ only when the character at a+1 is a comma, i.e. the second field is empty; the original then hands the empty field to ParseReal, which refuses empty text, and the mutant hands a field that holds a comma, which ParseReal refuses because a comma is not in its character set, so both refuse every such text"
+ },
+ {
+  "file": "element_edit_census61.h",
+  "line": 144,
+  "kind": "equivalent",
+  "reason": "ParsePoint: the mutant skips one position of the search for a third comma; it differs only when the comma is directly after the second one, and then the last field is the text ',...' which ParseReal refuses (a comma is not in its character set), as the original does by finding the comma"
+ },
+ {
+  "file": "element_edit_census61.h",
+  "line": 271,
+  "kind": "equivalent",
+  "reason": "the initial value of the local whole number w in Create (role N) is overwritten by ParseWhole whenever ParseWhole reports success and never read otherwise, so changing it changes nothing"
+ },
+ {
+  "file": "element_edit_census61.h",
+  "line": 282,
+  "kind": "equivalent",
+  "reason": "the initial value of the local whole number w in Create (role E) is overwritten by ParseWhole on success and not read when ParseWhole fails (r then stays null), so changing it changes nothing"
+ },
+ {
+  "file": "element_edit_census61.h",
+  "line": 289,
+  "kind": "equivalent",
+  "reason": "Create returns int; 'return {}' of an int is 0, the same value as 'return 0'"
+ },
+ {
+  "file": "element_edit_census61.h",
+  "line": 320,
+  "kind": "outside_claim",
+  "reason": "the copy count range check 1 to 100 of Copy (the Multiple option): no row of this batch claims it (the Multiple row was withdrawn because another branch, census70, owns it); the Copy row claims single-count copies only and its test passes counts 1 and 2; the unclaimed count rule stays visible in the open remainder row of the Copy row"
+ },
+ {
+  "file": "element_edit_census61.h",
+  "line": 339,
+  "kind": "equivalent",
+  "reason": "Rotate: the unary minus lands on the divisor of the cosine argument; cosine is an even function, cos(-x) == cos(x) exactly in floating point, so c is unchanged (the sine, whose sign matters, is a separate mutant and is killed)"
+ },
+ {
+  "file": "element_edit_census61.h",
+  "line": 350,
+  "kind": "equivalent",
+  "reason": "Mirror: the unit normal is negated; the reflection p - 2 ((p - o) . u) u contains u twice, so the sign of u cancels exactly (the product of the two signs is +1 in floating point)"
+ },
+ {
+  "file": "element_edit_census61.h",
+  "line": 527,
+  "kind": "equivalent",
+  "reason": "RotateProjectNorth: the unary minus lands on the divisor of the cosine argument; cosine is even, so c is unchanged (the sine is a separate mutant, killed)"
+ },
+ {
+  "file": "element_edit_census61.h",
+  "line": 636,
+  "kind": "equivalent",
+  "reason": "Fail returns int; 'return {}' of an int is 0, the same value as 'return 0'"
+ },
+ {
+  "file": "element_edit_census61.h",
+  "line": 764,
+  "kind": "equivalent",
+  "reason": "Frame: the extent of the array parameter 'V3 out[3]' is changed; a function parameter of array type is adjusted to a pointer, so the written extent has no effect on the program (both mutants compile and behave as the original)"
+ },
+ {
+  "file": "element_edit_census61.h",
+  "line": 775,
+  "kind": "equivalent",
+  "reason": "Frame: the first axis of one frame is negated; ChangeFrame normalises the source and the target frame with the same function, so the negated x axis appears in both: the coordinate c0 = v . a0 changes sign and is multiplied by b0, which changes sign too, the z axis (x cross y) changes sign in both frames as well, so every image point is the same value (the signs cancel exactly)"
+ },
+ {
+  "file": "element_edit_census61.h",
+  "line": 776,
+  "kind": "equivalent",
+  "reason": "Frame: as the line above for the second axis: it is negated in both frames, the signs cancel in every coordinate-times-axis product and in the cross product, and the images are unchanged"
+ },
+ {
+  "file": "element_edit_census61.h",
+  "line": 825,
+  "kind": "equivalent",
+  "reason": "floor_outline: 'a += t' becomes 'a -= t'; the sum a is only used as std::fabs(a) / 2 (a < kTiny test and the measure), so the sign of the sum does not matter and the absolute value is identical for the negated sum (negation is exact in floating point)"
+ },
+ {
+  "file": "element_edit_census61.h",
+  "line": 843,
+  "kind": "equivalent",
+  "reason": "circle_three: the mutant takes the cross product of (b - a) and (c - b) instead of (b - a) and (c - a); since c - a = (c - b) + (b - a) and u x u = 0 the two cross products are equal in exact arithmetic but are NOT bit-identical in floating point (they differ by rounding of the order 1e-16 relative); this label rests on the tests being away from the boundary, not on identity: the tests at the 1e-9 threshold (cross length 1e-9 refused, 2e-9 accepted, coordinates of size 1 to 5) sit well away from floating point rounding differences of the order 1e-16, so the verdicts are the same"
+ },
+ {
+  "file": "element_edit_census61.h",
+  "line": 892,
+  "kind": "equivalent",
+  "reason": "ReadElement: the initial value of w is overwritten by ParseWhole on success and not read when it fails, so changing it changes nothing"
+ },
+ {
+  "file": "element_edit_census61.h",
+  "line": 904,
+  "kind": "equivalent",
+  "reason": "ReadElement: the initial value of the count n is overwritten by ParseWhole before it is read (the && chain stops at a failing ParseWhole, and n is not used then), so changing it changes nothing"
+ },
+ {
+  "file": "element_edit_census61.h",
+  "line": 931,
+  "kind": "equivalent",
+  "reason": "ReadElement: 'qmin > 0' becomes 'qmin > 1'; the only list kinds (Q) have minimum counts 2 and 3, so qmin is 0, 2 or 3 and the two conditions give the same answer for every kind"
+ }
+]
