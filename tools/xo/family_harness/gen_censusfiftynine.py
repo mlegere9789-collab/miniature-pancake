@@ -503,7 +503,7 @@ class PyStore:
 PRESET_SCRIPT = [
     ("U",), ("R",),
     ("s", ""), ("s", "   "), ("s", "a=b"), ("s", "x" * 33), ("s", "ctl\001"), ("s", "tab\tin"), ("s", "caf\u00e9" * 8), ("s", "\u00e9" * 17),
-    ("s", "x" * 32), ("d", "x" * 32),
+    ("s", "x" * 32), ("d", "x" * 32), ("s", "a b"), ("s", "a b"), ("l", "a b"), ("d", "a b"),
     ("s", "Base"),
     ("S", "camera.focus_distance", "12.5"), ("S", "weather.mode", "rain"), ("S", "proposal.name", "Alpha"), ("S", "share.upload_limit_mb", "7"),
     ("s", "  Mine  "), ("s", "Mine"), ("s", "mine"), ("l", "Mine "),

@@ -1728,7 +1728,7 @@
   "program": "enscape",
   "op": "named presets of the typed render and collaboration settings",
   "statement": "Dino 8 keeps named presets of its typed render and collaboration settings: a preset is saved from the current values under a name of 1 to 32 bytes without control characters or an equals sign (blanks around it removed, an existing name refused), loaded as one undoable step, renamed to an unused valid name and deleted, and a missing name is refused with a message naming it.",
-  "corpus": "fam_censusfiftynine_tests.cpp: a 55 step script of saving, loading, renaming and deleting presets with invalid names, repeated names and undo and redo, checked against a dictionary model",
+  "corpus": "fam_censusfiftynine_tests.cpp: a 59 step script of saving, loading, renaming and deleting presets with invalid names, repeated names and undo and redo, checked against a dictionary model",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
