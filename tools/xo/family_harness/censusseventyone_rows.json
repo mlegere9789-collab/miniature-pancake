@@ -1,0 +1,1929 @@
+[
+ {
+  "id": "D8-ARCHICAD-CENSUS-0013",
+  "split_id": "D8-ARCHICAD-SPLITB-0101",
+  "test": "extra::FamCensusSeventyOneCadTranslatorSetupName",
+  "program": "archicad",
+  "op": "the model setting cad.translator_setup_name as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Default\"",
+  "statement": "Dino 8 models the exchange feature described as \"DXF-DWG Translators (File > Interoperability) that lists and edits import/export conversion setups for CAD files\" by one typed option, the model setting cad.translator_setup_name, text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Default\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusseventyone_tests.cpp: cad.translator_setup_name offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (DXF-DWG Translators (File > Interoperability) that lists and edits import/export conversion setups for CAD files), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneCadTranslatorSetupName in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting cad.translator_setup_name as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Default\", remainder in open row D8-ARCHICAD-SPLITB-0101"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0014",
+  "split_id": "D8-ARCHICAD-SPLITB-0102",
+  "test": "extra::FamCensusSeventyOneIfcSchemeName",
+  "program": "archicad",
+  "op": "the model setting ifc.scheme_name as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Default scheme\"",
+  "statement": "Dino 8 models the exchange feature described as \"IFC Scheme Setup (File > Interoperability > IFC) that edits IFC type and property mapping tables\" by one typed option, the model setting ifc.scheme_name, text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Default scheme\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusseventyone_tests.cpp: ifc.scheme_name offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (IFC Scheme Setup (File > Interoperability > IFC) that edits IFC type and property mapping tables), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneIfcSchemeName in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting ifc.scheme_name as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Default scheme\", remainder in open row D8-ARCHICAD-SPLITB-0102"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0278",
+  "split_id": "D8-ARCHICAD-SPLITB-0103",
+  "test": "extra::FamCensusSeventyOneIfcReferenceImportMode",
+  "program": "archicad",
+  "op": "the model setting ifc.reference_import_mode as one of the words reference, editable (any letter case), default reference",
+  "statement": "Dino 8 models the exchange feature described as \"IFC Import Reference Model (IFC Translator) that opens an IFC model as a reference geometry source\" by one typed option, the model setting ifc.reference_import_mode, one of the words reference, editable (any letter case), default reference: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusseventyone_tests.cpp: ifc.reference_import_mode offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (IFC Import Reference Model (IFC Translator) that opens an IFC model as a reference geometry source), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneIfcReferenceImportMode in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting ifc.reference_import_mode as one of the words reference, editable (any letter case), default reference, remainder in open row D8-ARCHICAD-SPLITB-0103"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0280",
+  "split_id": "D8-ARCHICAD-SPLITB-0104",
+  "test": "extra::FamCensusSeventyOneIfcPropertyMappingMode",
+  "program": "archicad",
+  "op": "the model setting ifc.property_mapping_mode as one of the words none, by_name, custom_table (any letter case), default by_name",
+  "statement": "Dino 8 models the exchange feature described as \"IFC Property Mapping Table (IFC Scheme Setup) that maps Archicad properties to IFC property sets\" by one typed option, the model setting ifc.property_mapping_mode, one of the words none, by_name, custom_table (any letter case), default by_name: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusseventyone_tests.cpp: ifc.property_mapping_mode offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (IFC Property Mapping Table (IFC Scheme Setup) that maps Archicad properties to IFC property sets), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneIfcPropertyMappingMode in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting ifc.property_mapping_mode as one of the words none, by_name, custom_table (any letter case), default by_name, remainder in open row D8-ARCHICAD-SPLITB-0104"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0281",
+  "split_id": "D8-ARCHICAD-SPLITB-0105",
+  "test": "extra::FamCensusSeventyOneIfcTypeMappingMode",
+  "program": "archicad",
+  "op": "the model setting ifc.type_mapping_mode as one of the words automatic, custom_table (any letter case), default automatic",
+  "statement": "Dino 8 models the exchange feature described as \"IFC Type Product Mapping (IFC Scheme Setup) that maps element types to IFC type products\" by one typed option, the model setting ifc.type_mapping_mode, one of the words automatic, custom_table (any letter case), default automatic: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusseventyone_tests.cpp: ifc.type_mapping_mode offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (IFC Type Product Mapping (IFC Scheme Setup) that maps element types to IFC type products), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneIfcTypeMappingMode in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting ifc.type_mapping_mode as one of the words automatic, custom_table (any letter case), default automatic, remainder in open row D8-ARCHICAD-SPLITB-0105"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0283",
+  "split_id": "D8-ARCHICAD-SPLITB-0106",
+  "test": "extra::FamCensusSeventyOneIfcCustomPropertySetName",
+  "program": "archicad",
+  "op": "the model setting ifc.custom_property_set_name as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\"",
+  "statement": "Dino 8 models the exchange feature described as \"IFC Property Set Editor (IFC Scheme Setup) that edits custom IFC property set templates\" by one typed option, the model setting ifc.custom_property_set_name, text of at most 64 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusseventyone_tests.cpp: ifc.custom_property_set_name offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (IFC Property Set Editor (IFC Scheme Setup) that edits custom IFC property set templates), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneIfcCustomPropertySetName in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting ifc.custom_property_set_name as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\", remainder in open row D8-ARCHICAD-SPLITB-0106"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0290",
+  "split_id": "D8-ARCHICAD-SPLITB-0107",
+  "test": "extra::FamCensusSeventyOneDwgTranslatorLayerTableName",
+  "program": "archicad",
+  "op": "the model setting dwg.translator_layer_table_name as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Layers\"",
+  "statement": "Dino 8 models the exchange feature described as \"DWG Translator Setup (Interoperability > DXF-DWG) that edits layer, pen, line and fill conversion tables\" by one typed option, the model setting dwg.translator_layer_table_name, text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Layers\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusseventyone_tests.cpp: dwg.translator_layer_table_name offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (DWG Translator Setup (Interoperability > DXF-DWG) that edits layer, pen, line and fill conversion tables), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneDwgTranslatorLayerTableName in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting dwg.translator_layer_table_name as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Layers\", remainder in open row D8-ARCHICAD-SPLITB-0107"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0293",
+  "split_id": "D8-ARCHICAD-SPLITB-0108",
+  "test": "extra::FamCensusSeventyOneDwgLinetypeScale",
+  "program": "archicad",
+  "op": "the model setting dwg.linetype_scale as a decimal number above 0 up to 1000, default 1",
+  "statement": "Dino 8 models the exchange feature described as \"DWG Line Type Conversion (DWG Translator Setup) that maps CAD line types to Archicad line types\" by one typed option, the model setting dwg.linetype_scale, a decimal number above 0 up to 1000, default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusseventyone_tests.cpp: dwg.linetype_scale offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (DWG Line Type Conversion (DWG Translator Setup) that maps CAD line types to Archicad line types), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneDwgLinetypeScale in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting dwg.linetype_scale as a decimal number above 0 up to 1000, default 1, remainder in open row D8-ARCHICAD-SPLITB-0108"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0294",
+  "split_id": "D8-ARCHICAD-SPLITB-0109",
+  "test": "extra::FamCensusSeventyOneDwgFallbackFont",
+  "program": "archicad",
+  "op": "the model setting dwg.fallback_font as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Sans\"",
+  "statement": "Dino 8 models the exchange feature described as \"DWG Font Conversion (DWG Translator Setup) that maps CAD fonts to Archicad fonts\" by one typed option, the model setting dwg.fallback_font, text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Sans\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusseventyone_tests.cpp: dwg.fallback_font offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (DWG Font Conversion (DWG Translator Setup) that maps CAD fonts to Archicad fonts), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneDwgFallbackFont in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting dwg.fallback_font as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Sans\", remainder in open row D8-ARCHICAD-SPLITB-0109"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0295",
+  "split_id": "D8-ARCHICAD-SPLITB-0110",
+  "test": "extra::FamCensusSeventyOneDwgBlockImportMode",
+  "program": "archicad",
+  "op": "the model setting dwg.block_import_mode as one of the words group, component, explode (any letter case), default component",
+  "statement": "Dino 8 models the exchange feature described as \"DWG Block Conversion (DWG Translator Setup) that controls how CAD blocks become library parts or groups\" by one typed option, the model setting dwg.block_import_mode, one of the words group, component, explode (any letter case), default component: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusseventyone_tests.cpp: dwg.block_import_mode offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (DWG Block Conversion (DWG Translator Setup) that controls how CAD blocks become library parts or groups), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneDwgBlockImportMode in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting dwg.block_import_mode as one of the words group, component, explode (any letter case), default component, remainder in open row D8-ARCHICAD-SPLITB-0110"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0298",
+  "split_id": "D8-ARCHICAD-SPLITB-0111",
+  "test": "extra::FamCensusSeventyOneDwgExport3dMode",
+  "program": "archicad",
+  "op": "the model setting dwg.export_3d_mode as one of the words none, mesh, solid (any letter case), default mesh",
+  "statement": "Dino 8 models the exchange feature described as \"DWG 3D Conversion (DWG Translator Setup) that controls export of 3D geometry to CAD\" by one typed option, the model setting dwg.export_3d_mode, one of the words none, mesh, solid (any letter case), default mesh: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusseventyone_tests.cpp: dwg.export_3d_mode offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (DWG 3D Conversion (DWG Translator Setup) that controls export of 3D geometry to CAD), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneDwgExport3dMode in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting dwg.export_3d_mode as one of the words none, mesh, solid (any letter case), default mesh, remainder in open row D8-ARCHICAD-SPLITB-0111"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0300",
+  "split_id": "D8-ARCHICAD-SPLITB-0112",
+  "test": "extra::FamCensusSeventyOneDxfLayerNameCase",
+  "program": "archicad",
+  "op": "the model setting dxf.layer_name_case as one of the words keep, upper, lower (any letter case), default keep",
+  "statement": "Dino 8 models the exchange feature described as \"DXF-DWG Layer Translation under Interoperability > DXF-DWG: layer name mapping on exchange\" by one typed option, the model setting dxf.layer_name_case, one of the words keep, upper, lower (any letter case), default keep: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusseventyone_tests.cpp: dxf.layer_name_case offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (DXF-DWG Layer Translation under Interoperability > DXF-DWG: layer name mapping on exchange), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneDxfLayerNameCase in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting dxf.layer_name_case as one of the words keep, upper, lower (any letter case), default keep, remainder in open row D8-ARCHICAD-SPLITB-0112"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0301",
+  "split_id": "D8-ARCHICAD-SPLITB-0113",
+  "test": "extra::FamCensusSeventyOneCadXrefMode",
+  "program": "archicad",
+  "op": "the model setting cad.xref_mode as one of the words ignore, link, bind (any letter case), default link",
+  "statement": "Dino 8 models the exchange feature described as \"DXF-DWG XREF Handling under Interoperability > DXF-DWG: how external references are treated on exchange\" by one typed option, the model setting cad.xref_mode, one of the words ignore, link, bind (any letter case), default link: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusseventyone_tests.cpp: cad.xref_mode offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (DXF-DWG XREF Handling under Interoperability > DXF-DWG: how external references are treated on exchange), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneCadXrefMode in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting cad.xref_mode as one of the words ignore, link, bind (any letter case), default link, remainder in open row D8-ARCHICAD-SPLITB-0113"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0305",
+  "split_id": "D8-ARCHICAD-SPLITB-0114",
+  "test": "extra::FamCensusSeventyOneObjExportPrecision",
+  "program": "archicad",
+  "op": "the model setting obj.export_precision as a whole number from 1 to 12, default 6",
+  "statement": "Dino 8 models the exchange feature described as \"Save as OBJ (Interoperability > Model 3D Formats) that exports model as Wavefront OBJ\" by one typed option, the model setting obj.export_precision, a whole number from 1 to 12, default 6: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusseventyone_tests.cpp: obj.export_precision offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (Save as OBJ (Interoperability > Model 3D Formats) that exports model as Wavefront OBJ), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneObjExportPrecision in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting obj.export_precision as a whole number from 1 to 12, default 6, remainder in open row D8-ARCHICAD-SPLITB-0114"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0307",
+  "split_id": "D8-ARCHICAD-SPLITB-0115",
+  "test": "extra::FamCensusSeventyOneStlExportEncoding",
+  "program": "archicad",
+  "op": "the model setting stl.export_encoding as one of the words binary, ascii (any letter case), default binary",
+  "statement": "Dino 8 models the exchange feature described as \"Save as STL (Interoperability > Model 3D Formats) that exports model as STL mesh\" by one typed option, the model setting stl.export_encoding, one of the words binary, ascii (any letter case), default binary: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusseventyone_tests.cpp: stl.export_encoding offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (Save as STL (Interoperability > Model 3D Formats) that exports model as STL mesh), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneStlExportEncoding in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting stl.export_encoding as one of the words binary, ascii (any letter case), default binary, remainder in open row D8-ARCHICAD-SPLITB-0115"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0320",
+  "split_id": "D8-ARCHICAD-SPLITB-0116",
+  "test": "extra::FamCensusSeventyOneObjImportAsPart",
+  "program": "archicad",
+  "op": "the model setting obj.import_as_part as a switch (true, false, 1, 0, on or off in any letter case), default true",
+  "statement": "Dino 8 models the exchange feature described as \"Import OBJ as Library Part (Interoperability) that converts an OBJ file into a GDL object\" by one typed option, the model setting obj.import_as_part, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusseventyone_tests.cpp: obj.import_as_part offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (Import OBJ as Library Part (Interoperability) that converts an OBJ file into a GDL object), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneObjImportAsPart in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting obj.import_as_part as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-ARCHICAD-SPLITB-0116"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0338",
+  "split_id": "D8-ARCHICAD-SPLITB-0117",
+  "test": "extra::FamCensusSeventyOneIfcLinkReadOnly",
+  "program": "archicad",
+  "op": "the model setting ifc.link_read_only as a switch (true, false, 1, 0, on or off in any letter case), default true",
+  "statement": "Dino 8 models the exchange feature described as \"Hotlinked IFC under Hotlink Manager: IFC file linked as read-only content\" by one typed option, the model setting ifc.link_read_only, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusseventyone_tests.cpp: ifc.link_read_only offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (Hotlinked IFC under Hotlink Manager: IFC file linked as read-only content), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneIfcLinkReadOnly in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting ifc.link_read_only as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-ARCHICAD-SPLITB-0117"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0339",
+  "split_id": "D8-ARCHICAD-SPLITB-0118",
+  "test": "extra::FamCensusSeventyOneDwgLinkReferenceMode",
+  "program": "archicad",
+  "op": "the model setting dwg.link_reference_mode as one of the words overlay, attach (any letter case), default overlay",
+  "statement": "Dino 8 models the exchange feature described as \"Hotlinked DWG XREF under Hotlink Manager: CAD drawing linked as reference\" by one typed option, the model setting dwg.link_reference_mode, one of the words overlay, attach (any letter case), default overlay: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusseventyone_tests.cpp: dwg.link_reference_mode offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (Hotlinked DWG XREF under Hotlink Manager: CAD drawing linked as reference), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneDwgLinkReferenceMode in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting dwg.link_reference_mode as one of the words overlay, attach (any letter case), default overlay, remainder in open row D8-ARCHICAD-SPLITB-0118"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0161",
+  "split_id": "D8-AUTOCAD-SPLITB-0119",
+  "test": "extra::FamCensusSeventyOneDxfImportEncoding",
+  "program": "autocad",
+  "op": "the model setting dxf.import_encoding as one of the words auto, utf8, ansi1252 (any letter case), default auto",
+  "statement": "Dino 8 models the exchange feature described as \"the DXFIN command: loads a DXF file\" by one typed option, the model setting dxf.import_encoding, one of the words auto, utf8, ansi1252 (any letter case), default auto: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusseventyone_tests.cpp: dxf.import_encoding offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (the DXFIN command: loads a DXF file), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneDxfImportEncoding in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting dxf.import_encoding as one of the words auto, utf8, ansi1252 (any letter case), default auto, remainder in open row D8-AUTOCAD-SPLITB-0119"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-0162",
+  "split_id": "D8-AUTOCAD-SPLITB-0120",
+  "test": "extra::FamCensusSeventyOneDxfExportVersion",
+  "program": "autocad",
+  "op": "the model setting dxf.export_version as one of the words r12, 2000, 2004, 2007, 2010, 2013, 2018 (any letter case), default 2018",
+  "statement": "Dino 8 models the exchange feature described as \"the DXFOUT command: saves a DXF file\" by one typed option, the model setting dxf.export_version, one of the words r12, 2000, 2004, 2007, 2010, 2013, 2018 (any letter case), default 2018: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusseventyone_tests.cpp: dxf.export_version offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (the DXFOUT command: saves a DXF file), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneDxfExportVersion in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting dxf.export_version as one of the words r12, 2000, 2004, 2007, 2010, 2013, 2018 (any letter case), default 2018, remainder in open row D8-AUTOCAD-SPLITB-0120"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-1420",
+  "split_id": "D8-AUTOCAD-SPLITB-0121",
+  "test": "extra::FamCensusSeventyOneIfcImportUnitSource",
+  "program": "autocad",
+  "op": "the model setting ifc.import_unit_source as one of the words file, model (any letter case), default file",
+  "statement": "Dino 8 models the exchange feature described as \"the IFC import capability: imports IFC building models\" by one typed option, the model setting ifc.import_unit_source, one of the words file, model (any letter case), default file: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusseventyone_tests.cpp: ifc.import_unit_source offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (the IFC import capability: imports IFC building models), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneIfcImportUnitSource in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting ifc.import_unit_source as one of the words file, model (any letter case), default file, remainder in open row D8-AUTOCAD-SPLITB-0121"
+ },
+ {
+  "id": "D8-AUTOCAD-CENSUS-1421",
+  "split_id": "D8-AUTOCAD-SPLITB-0122",
+  "test": "extra::FamCensusSeventyOneIfcExportSchema",
+  "program": "autocad",
+  "op": "the model setting ifc.export_schema as one of the words ifc2x3, ifc4, ifc4x3 (any letter case), default ifc4",
+  "statement": "Dino 8 models the exchange feature described as \"the IFC export capability: exports building models to IFC\" by one typed option, the model setting ifc.export_schema, one of the words ifc2x3, ifc4, ifc4x3 (any letter case), default ifc4: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusseventyone_tests.cpp: ifc.export_schema offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (the IFC export capability: exports building models to IFC), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneIfcExportSchema in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting ifc.export_schema as one of the words ifc2x3, ifc4, ifc4x3 (any letter case), default ifc4, remainder in open row D8-AUTOCAD-SPLITB-0122"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2301",
+  "split_id": "D8-BLENDER-SPLITB-0123",
+  "test": "extra::FamCensusSeventyOneStlImportUnit",
+  "program": "blender",
+  "op": "the model setting stl.import_unit as one of the words mm, cm, m, inch (any letter case), default mm",
+  "statement": "Dino 8 models the exchange feature described as \"the feature \"STL (.stl)\" (File Formats) that lets a user do the following: mesh exchange for printing\" by one typed option, the model setting stl.import_unit, one of the words mm, cm, m, inch (any letter case), default mm: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusseventyone_tests.cpp: stl.import_unit offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (the feature \"STL (.stl)\" (File Formats) that lets a user do the following: mesh exchange for printing), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneStlImportUnit in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting stl.import_unit as one of the words mm, cm, m, inch (any letter case), default mm, remainder in open row D8-BLENDER-SPLITB-0123"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-0334",
+  "split_id": "D8-REVIT-SPLITB-0124",
+  "test": "extra::FamCensusSeventyOneCadLinkPositioning",
+  "program": "revit",
+  "op": "the model setting cad.link_positioning as one of the words origin_to_origin, center_to_center, shared_coordinates (any letter case), default origin_to_origin",
+  "statement": "Dino 8 models the exchange feature described as \"Link CAD, which links a DWG, DXF, DGN or similar drawing\" by one typed option, the model setting cad.link_positioning, one of the words origin_to_origin, center_to_center, shared_coordinates (any letter case), default origin_to_origin: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusseventyone_tests.cpp: cad.link_positioning offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (Link CAD, which links a DWG, DXF, DGN or similar drawing), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneCadLinkPositioning in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting cad.link_positioning as one of the words origin_to_origin, center_to_center, shared_coordinates (any letter case), default origin_to_origin, remainder in open row D8-REVIT-SPLITB-0124"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1055",
+  "split_id": "D8-REVIT-SPLITB-0125",
+  "test": "extra::FamCensusSeventyOneIfcOpenMappingFile",
+  "program": "revit",
+  "op": "the model setting ifc.open_mapping_file as text of at most 260 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\"",
+  "statement": "Dino 8 models the exchange feature described as \"Open IFC Options, which sets mapping options for IFC open\" by one typed option, the model setting ifc.open_mapping_file, text of at most 260 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusseventyone_tests.cpp: ifc.open_mapping_file offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (Open IFC Options, which sets mapping options for IFC open), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneIfcOpenMappingFile in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting ifc.open_mapping_file as text of at most 260 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\", remainder in open row D8-REVIT-SPLITB-0125"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2125",
+  "split_id": "D8-REVIT-SPLITB-0126",
+  "test": "extra::FamCensusSeventyOneDwgImportUnit",
+  "program": "revit",
+  "op": "the model setting dwg.import_unit as one of the words auto, mm, cm, m, inch, foot (any letter case), default auto",
+  "statement": "Dino 8 models the exchange feature described as \"DWGImportOptions (Revit: Revit API: elements and geometry), i.e. options for importing DWG\" by one typed option, the model setting dwg.import_unit, one of the words auto, mm, cm, m, inch, foot (any letter case), default auto: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusseventyone_tests.cpp: dwg.import_unit offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (DWGImportOptions (Revit: Revit API: elements and geometry), i.e. options for importing DWG), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneDwgImportUnit in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting dwg.import_unit as one of the words auto, mm, cm, m, inch, foot (any letter case), default auto, remainder in open row D8-REVIT-SPLITB-0126"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2126",
+  "split_id": "D8-REVIT-SPLITB-0127",
+  "test": "extra::FamCensusSeventyOneDwgExportFileVersion",
+  "program": "revit",
+  "op": "the model setting dwg.export_file_version as one of the words 2000, 2004, 2007, 2010, 2013, 2018 (any letter case), default 2018",
+  "statement": "Dino 8 models the exchange feature described as \"DWGExportOptions (Revit: Revit API: elements and geometry), i.e. options for exporting DWG\" by one typed option, the model setting dwg.export_file_version, one of the words 2000, 2004, 2007, 2010, 2013, 2018 (any letter case), default 2018: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusseventyone_tests.cpp: dwg.export_file_version offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (DWGExportOptions (Revit: Revit API: elements and geometry), i.e. options for exporting DWG), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneDwgExportFileVersion in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting dwg.export_file_version as one of the words 2000, 2004, 2007, 2010, 2013, 2018 (any letter case), default 2018, remainder in open row D8-REVIT-SPLITB-0127"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2128",
+  "split_id": "D8-REVIT-SPLITB-0128",
+  "test": "extra::FamCensusSeventyOneIfcExportFileFormat",
+  "program": "revit",
+  "op": "the model setting ifc.export_file_format as one of the words ifc, ifcxml, ifczip (any letter case), default ifc",
+  "statement": "Dino 8 models the exchange feature described as \"IFCExportOptions (Revit: Revit API: elements and geometry), i.e. options for exporting IFC\" by one typed option, the model setting ifc.export_file_format, one of the words ifc, ifcxml, ifczip (any letter case), default ifc: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusseventyone_tests.cpp: ifc.export_file_format offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (IFCExportOptions (Revit: Revit API: elements and geometry), i.e. options for exporting IFC), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneIfcExportFileFormat in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting ifc.export_file_format as one of the words ifc, ifcxml, ifczip (any letter case), default ifc, remainder in open row D8-REVIT-SPLITB-0128"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2129",
+  "split_id": "D8-REVIT-SPLITB-0129",
+  "test": "extra::FamCensusSeventyOneIfcImportKeepProperties",
+  "program": "revit",
+  "op": "the model setting ifc.import_keep_properties as a switch (true, false, 1, 0, on or off in any letter case), default true",
+  "statement": "Dino 8 models the exchange feature described as \"IFCImportOptions (Revit: Revit API: elements and geometry), i.e. options for importing IFC\" by one typed option, the model setting ifc.import_keep_properties, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusseventyone_tests.cpp: ifc.import_keep_properties offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (IFCImportOptions (Revit: Revit API: elements and geometry), i.e. options for importing IFC), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneIfcImportKeepProperties in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting ifc.import_keep_properties as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-REVIT-SPLITB-0129"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2135",
+  "split_id": "D8-REVIT-SPLITB-0130",
+  "test": "extra::FamCensusSeventyOneDwgExportSetupName",
+  "program": "revit",
+  "op": "the model setting dwg.export_setup_name as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Default\"",
+  "statement": "Dino 8 models the exchange feature described as \"ExportDWGSettings (Revit: Revit API: elements and geometry), i.e. stored DWG export setup\" by one typed option, the model setting dwg.export_setup_name, text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Default\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusseventyone_tests.cpp: dwg.export_setup_name offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (ExportDWGSettings (Revit: Revit API: elements and geometry), i.e. stored DWG export setup), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneDwgExportSetupName in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting dwg.export_setup_name as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"Default\", remainder in open row D8-REVIT-SPLITB-0130"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2136",
+  "split_id": "D8-REVIT-SPLITB-0131",
+  "test": "extra::FamCensusSeventyOneIfcExportBasePoint",
+  "program": "revit",
+  "op": "the model setting ifc.export_base_point as one of the words project_base, survey_point, shared_site (any letter case), default project_base",
+  "statement": "Dino 8 models the exchange feature described as \"ExporterIFC (Revit: Revit API: elements and geometry), i.e. IFC exporter context\" by one typed option, the model setting ifc.export_base_point, one of the words project_base, survey_point, shared_site (any letter case), default project_base: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusseventyone_tests.cpp: ifc.export_base_point offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (ExporterIFC (Revit: Revit API: elements and geometry), i.e. IFC exporter context), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneIfcExportBasePoint in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting ifc.export_base_point as one of the words project_base, survey_point, shared_site (any letter case), default project_base, remainder in open row D8-REVIT-SPLITB-0131"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2421",
+  "split_id": "D8-REVIT-SPLITB-0132",
+  "test": "extra::FamCensusSeventyOneDwgExportLayerMapping",
+  "program": "revit",
+  "op": "the model setting dwg.export_layer_mapping as one of the words keep, by_category, custom_table (any letter case), default keep",
+  "statement": "Dino 8 models the exchange feature described as \"DWG Export: Layers, i.e. tab for layer mapping\" by one typed option, the model setting dwg.export_layer_mapping, one of the words keep, by_category, custom_table (any letter case), default keep: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusseventyone_tests.cpp: dwg.export_layer_mapping offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (DWG Export: Layers, i.e. tab for layer mapping), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneDwgExportLayerMapping in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting dwg.export_layer_mapping as one of the words keep, by_category, custom_table (any letter case), default keep, remainder in open row D8-REVIT-SPLITB-0132"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2422",
+  "split_id": "D8-REVIT-SPLITB-0133",
+  "test": "extra::FamCensusSeventyOneDwgExportLineScale",
+  "program": "revit",
+  "op": "the model setting dwg.export_line_scale as a decimal number above 0 up to 1000, default 1",
+  "statement": "Dino 8 models the exchange feature described as \"DWG Export: Lines, i.e. tab for line scaling and patterns\" by one typed option, the model setting dwg.export_line_scale, a decimal number above 0 up to 1000, default 1: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusseventyone_tests.cpp: dwg.export_line_scale offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (DWG Export: Lines, i.e. tab for line scaling and patterns), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneDwgExportLineScale in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting dwg.export_line_scale as a decimal number above 0 up to 1000, default 1, remainder in open row D8-REVIT-SPLITB-0133"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2423",
+  "split_id": "D8-REVIT-SPLITB-0134",
+  "test": "extra::FamCensusSeventyOneDwgExportHatchMode",
+  "program": "revit",
+  "op": "the model setting dwg.export_hatch_mode as one of the words native, lines, none (any letter case), default native",
+  "statement": "Dino 8 models the exchange feature described as \"DWG Export: Patterns, i.e. tab for hatch pattern mapping\" by one typed option, the model setting dwg.export_hatch_mode, one of the words native, lines, none (any letter case), default native: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusseventyone_tests.cpp: dwg.export_hatch_mode offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (DWG Export: Patterns, i.e. tab for hatch pattern mapping), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneDwgExportHatchMode in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting dwg.export_hatch_mode as one of the words native, lines, none (any letter case), default native, remainder in open row D8-REVIT-SPLITB-0134"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2424",
+  "split_id": "D8-REVIT-SPLITB-0135",
+  "test": "extra::FamCensusSeventyOneDwgExportTextMode",
+  "program": "revit",
+  "op": "the model setting dwg.export_text_mode as one of the words single_line, multiline (any letter case), default multiline",
+  "statement": "Dino 8 models the exchange feature described as \"DWG Export: Text & Fonts, i.e. tab for text and font mapping\" by one typed option, the model setting dwg.export_text_mode, one of the words single_line, multiline (any letter case), default multiline: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusseventyone_tests.cpp: dwg.export_text_mode offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (DWG Export: Text & Fonts, i.e. tab for text and font mapping), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneDwgExportTextMode in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting dwg.export_text_mode as one of the words single_line, multiline (any letter case), default multiline, remainder in open row D8-REVIT-SPLITB-0135"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2425",
+  "split_id": "D8-REVIT-SPLITB-0136",
+  "test": "extra::FamCensusSeventyOneDwgExportDefaultColour",
+  "program": "revit",
+  "op": "the model setting dwg.export_default_colour as a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #FFFFFF",
+  "statement": "Dino 8 models the exchange feature described as \"DWG Export: Colors, i.e. tab for colour mapping\" by one typed option, the model setting dwg.export_default_colour, a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #FFFFFF: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusseventyone_tests.cpp: dwg.export_default_colour offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (DWG Export: Colors, i.e. tab for colour mapping), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneDwgExportDefaultColour in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting dwg.export_default_colour as a colour of six hexadecimal digits with or without a leading #, kept as #RRGGBB in capitals, default #FFFFFF, remainder in open row D8-REVIT-SPLITB-0136"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2426",
+  "split_id": "D8-REVIT-SPLITB-0137",
+  "test": "extra::FamCensusSeventyOneDwgExportSolidMode",
+  "program": "revit",
+  "op": "the model setting dwg.export_solid_mode as one of the words polymesh, acis (any letter case), default polymesh",
+  "statement": "Dino 8 models the exchange feature described as \"DWG Export: Solids, i.e. tab for solid export mode\" by one typed option, the model setting dwg.export_solid_mode, one of the words polymesh, acis (any letter case), default polymesh: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusseventyone_tests.cpp: dwg.export_solid_mode offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (DWG Export: Solids, i.e. tab for solid export mode), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneDwgExportSolidMode in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting dwg.export_solid_mode as one of the words polymesh, acis (any letter case), default polymesh, remainder in open row D8-REVIT-SPLITB-0137"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2428",
+  "split_id": "D8-REVIT-SPLITB-0138",
+  "test": "extra::FamCensusSeventyOneDwgExportCoordinateSystem",
+  "program": "revit",
+  "op": "the model setting dwg.export_coordinate_system as one of the words model, shared (any letter case), default model",
+  "statement": "Dino 8 models the exchange feature described as \"DWG Export: General, i.e. tab for general export options\" by one typed option, the model setting dwg.export_coordinate_system, one of the words model, shared (any letter case), default model: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusseventyone_tests.cpp: dwg.export_coordinate_system offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (DWG Export: General, i.e. tab for general export options), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneDwgExportCoordinateSystem in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting dwg.export_coordinate_system as one of the words model, shared (any letter case), default model, remainder in open row D8-REVIT-SPLITB-0138"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2432",
+  "split_id": "D8-REVIT-SPLITB-0139",
+  "test": "extra::FamCensusSeventyOneDwgExportLayerStandardFile",
+  "program": "revit",
+  "op": "the model setting dwg.export_layer_standard_file as text of at most 260 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\"",
+  "statement": "Dino 8 models the exchange feature described as \"DWG Export: Load Layers From Standard, which loads layers from standard files\" by one typed option, the model setting dwg.export_layer_standard_file, text of at most 260 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusseventyone_tests.cpp: dwg.export_layer_standard_file offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (DWG Export: Load Layers From Standard, which loads layers from standard files), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneDwgExportLayerStandardFile in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting dwg.export_layer_standard_file as text of at most 260 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\", remainder in open row D8-REVIT-SPLITB-0139"
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0332",
+  "split_id": "D8-RHINO-SPLITB-0140",
+  "test": "extra::FamCensusSeventyOneDwgReadRecoverErrors",
+  "program": "rhino",
+  "op": "the model setting dwg.read_recover_errors as a switch (true, false, 1, 0, on or off in any letter case), default false",
+  "statement": "Dino 8 models the exchange feature described as \"support for the DWG file format that does the following: AutoCAD drawing format\" by one typed option, the model setting dwg.read_recover_errors, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusseventyone_tests.cpp: dwg.read_recover_errors offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (support for the DWG file format that does the following: AutoCAD drawing format), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneDwgReadRecoverErrors in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting dwg.read_recover_errors as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-RHINO-SPLITB-0140"
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0355",
+  "split_id": "D8-RHINO-SPLITB-0141",
+  "test": "extra::FamCensusSeventyOneStlExportHeaderText",
+  "program": "rhino",
+  "op": "the model setting stl.export_header_text as text of at most 79 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\"",
+  "statement": "Dino 8 models the exchange feature described as \"support for the STL file format that does the following: stereolithography mesh format\" by one typed option, the model setting stl.export_header_text, text of at most 79 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusseventyone_tests.cpp: stl.export_header_text offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (support for the STL file format that does the following: stereolithography mesh format), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneStlExportHeaderText in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting stl.export_header_text as text of at most 79 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\", remainder in open row D8-RHINO-SPLITB-0141"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0463",
+  "split_id": "D8-SKETCHUP-SPLITB-0142",
+  "test": "extra::FamCensusSeventyOneDwgImportMergeCoplanar",
+  "program": "sketchup",
+  "op": "the model setting dwg.import_merge_coplanar as a switch (true, false, 1, 0, on or off in any letter case), default true",
+  "statement": "Dino 8 models the exchange feature described as \"DWG import (feature, SketchUp > Import and Export) that does this: read AutoCAD drawings\" by one typed option, the model setting dwg.import_merge_coplanar, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusseventyone_tests.cpp: dwg.import_merge_coplanar offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (DWG import (feature, SketchUp > Import and Export) that does this: read AutoCAD drawings), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneDwgImportMergeCoplanar in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting dwg.import_merge_coplanar as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-SKETCHUP-SPLITB-0142"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0464",
+  "split_id": "D8-SKETCHUP-SPLITB-0143",
+  "test": "extra::FamCensusSeventyOneDwgExportGeometryKind",
+  "program": "sketchup",
+  "op": "the model setting dwg.export_geometry_kind as one of the words faces, edges, both (any letter case), default both",
+  "statement": "Dino 8 models the exchange feature described as \"DWG export (feature, SketchUp > Import and Export) that does this: write AutoCAD drawings\" by one typed option, the model setting dwg.export_geometry_kind, one of the words faces, edges, both (any letter case), default both: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusseventyone_tests.cpp: dwg.export_geometry_kind offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (DWG export (feature, SketchUp > Import and Export) that does this: write AutoCAD drawings), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneDwgExportGeometryKind in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting dwg.export_geometry_kind as one of the words faces, edges, both (any letter case), default both, remainder in open row D8-SKETCHUP-SPLITB-0143"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0465",
+  "split_id": "D8-SKETCHUP-SPLITB-0144",
+  "test": "extra::FamCensusSeventyOneDxfExportGeometryKind",
+  "program": "sketchup",
+  "op": "the model setting dxf.export_geometry_kind as one of the words faces, edges, both (any letter case), default both",
+  "statement": "Dino 8 models the exchange feature described as \"DXF export (feature, SketchUp > Import and Export) that does this: write DXF drawings\" by one typed option, the model setting dxf.export_geometry_kind, one of the words faces, edges, both (any letter case), default both: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusseventyone_tests.cpp: dxf.export_geometry_kind offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (DXF export (feature, SketchUp > Import and Export) that does this: write DXF drawings), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneDxfExportGeometryKind in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting dxf.export_geometry_kind as one of the words faces, edges, both (any letter case), default both, remainder in open row D8-SKETCHUP-SPLITB-0144"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0468",
+  "split_id": "D8-SKETCHUP-SPLITB-0145",
+  "test": "extra::FamCensusSeventyOneStlExportWeldTolerance",
+  "program": "sketchup",
+  "op": "the model setting stl.export_weld_tolerance as a decimal number from 0 up to 10, default 0.0001",
+  "statement": "Dino 8 models the exchange feature described as \"STL export (feature, SketchUp > Import and Export) that does this: write stereolithography meshes\" by one typed option, the model setting stl.export_weld_tolerance, a decimal number from 0 up to 10, default 0.0001: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusseventyone_tests.cpp: stl.export_weld_tolerance offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (STL export (feature, SketchUp > Import and Export) that does this: write stereolithography meshes), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneStlExportWeldTolerance in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting stl.export_weld_tolerance as a decimal number from 0 up to 10, default 0.0001, remainder in open row D8-SKETCHUP-SPLITB-0145"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0469",
+  "split_id": "D8-SKETCHUP-SPLITB-0146",
+  "test": "extra::FamCensusSeventyOneObjExportWriteNormals",
+  "program": "sketchup",
+  "op": "the model setting obj.export_write_normals as a switch (true, false, 1, 0, on or off in any letter case), default true",
+  "statement": "Dino 8 models the exchange feature described as \"OBJ export (feature, SketchUp > Import and Export) that does this: write wavefront meshes\" by one typed option, the model setting obj.export_write_normals, a switch (true, false, 1, 0, on or off in any letter case), default true: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusseventyone_tests.cpp: obj.export_write_normals offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (OBJ export (feature, SketchUp > Import and Export) that does this: write wavefront meshes), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneObjExportWriteNormals in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting obj.export_write_normals as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-SKETCHUP-SPLITB-0146"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0607",
+  "split_id": "D8-SKETCHUP-SPLITB-0147",
+  "test": "extra::FamCensusSeventyOneCadInsertLayerHandling",
+  "program": "sketchup",
+  "op": "the model setting cad.insert_layer_handling as one of the words keep, merge_to_current (any letter case), default keep",
+  "statement": "Dino 8 models the exchange feature described as \"Insert DWG or DXF (feature, LayOut > Import) that does this: import CAD drawing as entities\" by one typed option, the model setting cad.insert_layer_handling, one of the words keep, merge_to_current (any letter case), default keep: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusseventyone_tests.cpp: cad.insert_layer_handling offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+   },
+   {
+    "id": "c2",
+    "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+   },
+   {
+    "id": "c3",
+    "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+   },
+   {
+    "id": "c4",
+    "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+   },
+   {
+    "id": "c5",
+    "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+   },
+   {
+    "id": "c6",
+    "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+   }
+  ],
+  "rest": "what the setting does in the application (Insert DWG or DXF (feature, LayOut > Import) that does this: import CAD drawing as entities), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census71 2026-12-31: test extra::FamCensusSeventyOneCadInsertLayerHandling in dino8-kernel/tests/extra/fam_censusseventyone_tests.cpp, tables from tools/xo/family_harness/gen_censusseventyone.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting cad.insert_layer_handling as one of the words keep, merge_to_current (any letter case), default keep, remainder in open row D8-SKETCHUP-SPLITB-0147"
+ }
+]
