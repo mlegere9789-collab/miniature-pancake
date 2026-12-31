@@ -1,0 +1,92 @@
+[
+ {
+  "file": "vantage_option_settings.h",
+  "line": 85,
+  "kind": "equivalent",
+  "reason": "FindSpec returns a pointer; 'return {}' of a pointer type is the null pointer, the same value as 'return nullptr'"
+ },
+ {
+  "file": "vantage_option_settings.h",
+  "line": 149,
+  "kind": "equivalent",
+  "reason": "Load reader loop: the alternative bound only adds one pass at pos == size, which reads the empty line substr(size, 0); an empty line is skipped before anything is counted or stored, so the result and the bad-line count are the same"
+ },
+ {
+  "file": "vantage_option_settings.h",
+  "line": 191,
+  "kind": "equivalent",
+  "reason": "FocalMm: 'return {}' of a double is the value-initialised double 0.0, the same value as 'return 0.0'"
+ },
+ {
+  "file": "vantage_option_settings.h",
+  "line": 256,
+  "kind": "equivalent",
+  "reason": "LodBlend clamp: with 't <= 0.0' the extra case is t == 0.0, where the statement assigns 0.0 to a variable that already holds 0.0, so nothing changes"
+ },
+ {
+  "file": "vantage_option_settings.h",
+  "line": 223,
+  "kind": "equivalent",
+  "reason": "PlaceFrame straight up or down: the branch is taken only when the normalised x and y components are exactly zero, so the normalised z component is exactly +1 or -1 (the length is its absolute value) and never 0; 'nz >= 0.0' and 'nz > 0.0' therefore agree"
+ },
+ {
+  "file": "vantage_option_settings.h",
+  "line": 257,
+  "kind": "equivalent",
+  "reason": "LodBlend clamp: with 't >= 1.0' the extra case is t == 1.0, where the statement assigns 1.0 to a variable that already holds 1.0, so nothing changes"
+ },
+ {
+  "file": "vantage_option_settings.h",
+  "line": 265,
+  "kind": "equivalent",
+  "reason": "MeshFormatOf: 'return {}' of a std::string is the empty string, the same value as 'return std::string()'"
+ },
+ {
+  "file": "vantage_option_settings.h",
+  "line": 270,
+  "kind": "equivalent",
+  "reason": "MeshFormatOf: 'return {}' of a std::string is the empty string, the same value as 'return std::string()'"
+ },
+ {
+  "file": "vantage_option_settings.h",
+  "line": 316,
+  "kind": "equivalent",
+  "reason": "LoopPhase: 'return {}' of a double is the value-initialised double 0.0, the same value as 'return 0.0'"
+ },
+ {
+  "file": "model_settings_table.h",
+  "line": 38,
+  "kind": "equivalent",
+  "reason": "TrimBlanks leading-blank loop: with 'a <= b' the extra step is at a == b, where s[a] is the terminating NUL of the string (always valid for a std::string, not a blank), so the loop stops as before; with 'a + 1 < b' the loop stops one blank early only when the single remaining position is a blank that is also the last character, and the trailing-blank loop that follows removes it, so the returned text is the same"
+ },
+ {
+  "file": "model_settings_table.h",
+  "line": 51,
+  "kind": "equivalent",
+  "reason": "MkSwitch sets kind = Switch, which is also the default member initialiser of Spec::kind, so deleting the assignment changes nothing"
+ },
+ {
+  "file": "model_settings_table.h",
+  "line": 226,
+  "kind": "equivalent",
+  "reason": "Real grammar: with 'i <= size' the extra position reads t[size()], the terminating NUL of a std::string (a valid read, neither a sign nor a digit nor a dot nor an exponent mark), so every condition is false there as before"
+ },
+ {
+  "file": "model_settings_table.h",
+  "line": 228,
+  "kind": "equivalent",
+  "reason": "Real grammar digit loop: at i == size the read t[size()] is the terminating NUL, not a digit or dot, so the loop stops as before"
+ },
+ {
+  "file": "model_settings_table.h",
+  "line": 233,
+  "kind": "equivalent",
+  "reason": "Real grammar exponent mark: at i == size the read t[size()] is the terminating NUL, not an e or E, so the branch is not taken as before"
+ },
+ {
+  "file": "model_settings_table.h",
+  "line": 235,
+  "kind": "equivalent",
+  "reason": "Real grammar exponent sign: at i == size the read t[size()] is the terminating NUL, not a sign, so nothing is skipped as before"
+ }
+]
