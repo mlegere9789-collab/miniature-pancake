@@ -209,6 +209,15 @@ inline const std::vector<BakeCase> k_bake_cases = {
     {3, 4, " 4 ", 1},
 };
 
+// direct calls of the bake count with a step the setting can never hold (below 1): the oracle says no keys
+inline const std::vector<BakeDirect> k_bake_direct = {
+    {1, 10, 0, 0},
+    {1, 10, -1, 0},
+    {1, 10, -3, 0},
+    {5, 4, 0, 0},
+    {0, 0, 0, 0},
+};
+
 inline const std::vector<RowCase> k_rows = {
     {"D8-BLENDER-CENSUS-1965", "anim.driver.type", 'c', "average", "", {"average", "sum", "scripted", "minimum", "maximum"},
      {{"average", "average"}, {"AVERAGE", "average"}, {"  Average ", "average"}, {"sum", "sum"}, {"SUM", "sum"}, {"  Sum ", "sum"}, {"scripted", "scripted"}, {"SCRIPTED", "scripted"}, {"  Scripted ", "scripted"}, {"minimum", "minimum"}, {"MINIMUM", "minimum"}, {"  Minimum ", "minimum"}, {"maximum", "maximum"}, {"MAXIMUM", "maximum"}, {"  Maximum ", "maximum"}, {" \taverage\t ", "average"}},

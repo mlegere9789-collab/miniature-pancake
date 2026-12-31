@@ -241,6 +241,11 @@ inline void CheckBakeKeys(const char* row) {
     const int got = rq::BakedKeyCount(t.first, t.last, static_cast<int>(m.Number(c.key)));
     Ck(got == t.keys, row, label.c_str(), "keys " + std::to_string(t.keys) + ", got " + std::to_string(got));
   }
+  for (const BakeDirect& t : k_bake_direct) {
+    const std::string label = "direct step " + std::to_string(t.step);
+    const int got = rq::BakedKeyCount(t.first, t.last, t.step);
+    Ck(got == t.keys, row, label.c_str(), "a step below 1 gives " + std::to_string(t.keys) + " keys, got " + std::to_string(got));
+  }
 }
 
 }  // namespace fam_censusninetyfive

@@ -479,6 +479,12 @@ def emit(reg):
         D.append("    {%d, %d, %s, %d}," % (f, l, q(st), n))
     D.append("};")
     D.append("")
+    D.append("// direct calls of the bake count with a step the setting can never hold (below 1): the oracle says no keys")
+    D.append("inline const std::vector<BakeDirect> k_bake_direct = {")
+    for f, l, st in [(1, 10, 0), (1, 10, -1), (1, 10, -3), (5, 4, 0), (0, 0, 0)]:
+        D.append("    {%d, %d, %d, 0}," % (f, l, st))
+    D.append("};")
+    D.append("")
     D.append("inline const std::vector<RowCase> k_rows = {")
     for r in rows:
         spec = r["spec"]
@@ -562,7 +568,7 @@ def bake_cases():
 def rows_json(rows):
     out = []
     for r in rows:
-        notes = "P2 census95 2026-12-31: test extra::%s in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses %s all asserted; narrowed to %s, remainder in open row %s" % (
+        notes = "P2 census95 2026-12-31: test extra::%s in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses %s all asserted; narrowed to %s, remainder in open row %s" % (
             r["test"], ", ".join(sorted(r["clauses"])), r["op"], r["split"])
         out.append({"id": r["id"], "split_id": r["split"], "test": "extra::" + r["test"], "program": "blender", "op": r["op"], "statement": r["statement"],
                     "corpus": r["corpus"], "tolerance": tolerance(r["spec"]), "clauses": [{"id": c, "text": r["clauses"][c]} for c in sorted(r["clauses"])],

@@ -38,7 +38,7 @@
    }
   ],
   "rest": "what the setting does to an animated, rigged or simulated result (choose averaged, sum, scripted, min or max), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
-  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimDriverType in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting anim.driver.type as one of the words average, sum, scripted, minimum, maximum (any letter case), default average, remainder in open row D8-BLENDER-SPLITB-1609"
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimDriverType in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting anim.driver.type as one of the words average, sum, scripted, minimum, maximum (any letter case), default average, remainder in open row D8-BLENDER-SPLITB-1609"
  },
  {
   "id": "D8-BLENDER-CENSUS-1966",
@@ -83,7 +83,7 @@
    }
   ],
   "rest": "what the setting does to an animated, rigged or simulated result (variable from a property), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
-  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimDriverTargetKindProperty in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the animation and physics setting anim.driver.target_kind as one of the words property, transform_channel, rotation_difference, distance, context_property, shape_key (any letter case), default property, remainder in open row D8-BLENDER-SPLITB-1610"
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimDriverTargetKindProperty in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the animation and physics setting anim.driver.target_kind as one of the words property, transform_channel, rotation_difference, distance, context_property, shape_key (any letter case), default property, remainder in open row D8-BLENDER-SPLITB-1610"
  },
  {
   "id": "D8-BLENDER-CENSUS-1967",
@@ -128,7 +128,7 @@
    }
   ],
   "rest": "what the setting does to an animated, rigged or simulated result (variable from a transform), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
-  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimDriverTargetKindTransformChannel in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the animation and physics setting anim.driver.target_kind as one of the words property, transform_channel, rotation_difference, distance, context_property, shape_key (any letter case), default property, remainder in open row D8-BLENDER-SPLITB-1611"
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimDriverTargetKindTransformChannel in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the animation and physics setting anim.driver.target_kind as one of the words property, transform_channel, rotation_difference, distance, context_property, shape_key (any letter case), default property, remainder in open row D8-BLENDER-SPLITB-1611"
  },
  {
   "id": "D8-BLENDER-CENSUS-1968",
@@ -173,7 +173,7 @@
    }
   ],
   "rest": "what the setting does to an animated, rigged or simulated result (variable from rotation difference), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
-  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimDriverTargetKindRotationDifference in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the animation and physics setting anim.driver.target_kind as one of the words property, transform_channel, rotation_difference, distance, context_property, shape_key (any letter case), default property, remainder in open row D8-BLENDER-SPLITB-1612"
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimDriverTargetKindRotationDifference in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the animation and physics setting anim.driver.target_kind as one of the words property, transform_channel, rotation_difference, distance, context_property, shape_key (any letter case), default property, remainder in open row D8-BLENDER-SPLITB-1612"
  },
  {
   "id": "D8-BLENDER-CENSUS-1969",
@@ -218,7 +218,7 @@
    }
   ],
   "rest": "what the setting does to an animated, rigged or simulated result (variable from the distance between objects), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
-  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimDriverTargetKindDistance in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the animation and physics setting anim.driver.target_kind as one of the words property, transform_channel, rotation_difference, distance, context_property, shape_key (any letter case), default property, remainder in open row D8-BLENDER-SPLITB-1613"
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimDriverTargetKindDistance in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the animation and physics setting anim.driver.target_kind as one of the words property, transform_channel, rotation_difference, distance, context_property, shape_key (any letter case), default property, remainder in open row D8-BLENDER-SPLITB-1613"
  },
  {
   "id": "D8-BLENDER-CENSUS-1970",
@@ -263,7 +263,7 @@
    }
   ],
   "rest": "what the setting does to an animated, rigged or simulated result (variable from a context property), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
-  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimDriverTargetKindContextProperty in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the animation and physics setting anim.driver.target_kind as one of the words property, transform_channel, rotation_difference, distance, context_property, shape_key (any letter case), default property, remainder in open row D8-BLENDER-SPLITB-1614"
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimDriverTargetKindContextProperty in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the animation and physics setting anim.driver.target_kind as one of the words property, transform_channel, rotation_difference, distance, context_property, shape_key (any letter case), default property, remainder in open row D8-BLENDER-SPLITB-1614"
  },
  {
   "id": "D8-BLENDER-CENSUS-1971",
@@ -308,7 +308,7 @@
    }
   ],
   "rest": "what the setting does to an animated, rigged or simulated result (variable from a shape key), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
-  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimDriverTargetKindShapeKey in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the animation and physics setting anim.driver.target_kind as one of the words property, transform_channel, rotation_difference, distance, context_property, shape_key (any letter case), default property, remainder in open row D8-BLENDER-SPLITB-1615"
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimDriverTargetKindShapeKey in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the animation and physics setting anim.driver.target_kind as one of the words property, transform_channel, rotation_difference, distance, context_property, shape_key (any letter case), default property, remainder in open row D8-BLENDER-SPLITB-1615"
  },
  {
   "id": "D8-BLENDER-CENSUS-1973",
@@ -349,7 +349,7 @@
    }
   ],
   "rest": "what the setting does to an animated, rigged or simulated result (choose how Bezier handles behave), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
-  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimKeyHandleType in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting anim.key.handle_type as one of the words free, aligned, vector, automatic, clamped (any letter case), default automatic, remainder in open row D8-BLENDER-SPLITB-1616"
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimKeyHandleType in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting anim.key.handle_type as one of the words free, aligned, vector, automatic, clamped (any letter case), default automatic, remainder in open row D8-BLENDER-SPLITB-1616"
  },
  {
   "id": "D8-BLENDER-CENSUS-1974",
@@ -390,7 +390,7 @@
    }
   ],
   "rest": "what the setting does to an animated, rigged or simulated result (keyframe, breakdown, moving hold, extreme, jitter, generated), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
-  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimKeyType in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting anim.key.type as one of the words keyframe, breakdown, moving_hold, extreme, jitter, generated (any letter case), default keyframe, remainder in open row D8-BLENDER-SPLITB-1617"
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimKeyType in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting anim.key.type as one of the words keyframe, breakdown, moving_hold, extreme, jitter, generated (any letter case), default keyframe, remainder in open row D8-BLENDER-SPLITB-1617"
  },
  {
   "id": "D8-BLENDER-CENSUS-1976",
@@ -431,7 +431,7 @@
    }
   ],
   "rest": "what the setting does to an animated, rigged or simulated result (only key animated properties), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
-  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimAutokeyOnlyAvailable in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting anim.autokey.only_available as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-BLENDER-SPLITB-1618"
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimAutokeyOnlyAvailable in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting anim.autokey.only_available as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-BLENDER-SPLITB-1618"
  },
  {
   "id": "D8-BLENDER-CENSUS-1978",
@@ -472,7 +472,7 @@
    }
   ],
   "rest": "what the setting does to an animated, rigged or simulated result (show ghost frames of animation), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
-  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimOnionSkinEnabled in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting anim.onion_skin.enabled as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-BLENDER-SPLITB-1619"
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimOnionSkinEnabled in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting anim.onion_skin.enabled as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-BLENDER-SPLITB-1619"
  },
  {
   "id": "D8-BLENDER-CENSUS-1979",
@@ -513,7 +513,7 @@
    }
   ],
   "rest": "what the setting does to an animated, rigged or simulated result (show object or bone trajectories), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
-  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimMotionPathsVisible in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting anim.motion_paths.visible as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-BLENDER-SPLITB-1620"
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimMotionPathsVisible in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting anim.motion_paths.visible as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-BLENDER-SPLITB-1620"
  },
  {
   "id": "D8-BLENDER-CENSUS-1980",
@@ -554,7 +554,7 @@
    }
   ],
   "rest": "what the setting does to an animated, rigged or simulated result (choose play every frame, frame dropping or sync to audio), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
-  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimPlaybackSync in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting anim.playback.sync as one of the words play_every_frame, frame_dropping, sync_to_audio (any letter case), default frame_dropping, remainder in open row D8-BLENDER-SPLITB-1621"
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimPlaybackSync in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting anim.playback.sync as one of the words play_every_frame, frame_dropping, sync_to_audio (any letter case), default frame_dropping, remainder in open row D8-BLENDER-SPLITB-1621"
  },
  {
   "id": "D8-BLENDER-CENSUS-1981",
@@ -595,7 +595,7 @@
    }
   ],
   "rest": "what the setting does to an animated, rigged or simulated result (loop a custom frame range), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
-  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimPreviewRangeEnabled in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting anim.preview_range.enabled as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-BLENDER-SPLITB-1622"
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimPreviewRangeEnabled in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting anim.preview_range.enabled as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-BLENDER-SPLITB-1622"
  },
  {
   "id": "D8-BLENDER-CENSUS-1983",
@@ -636,7 +636,7 @@
    }
   ],
   "rest": "what the setting does to an animated, rigged or simulated result (markers stored on actions), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
-  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimPoseMarkersVisible in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting anim.pose_markers.visible as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-BLENDER-SPLITB-1623"
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimPoseMarkersVisible in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting anim.pose_markers.visible as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-BLENDER-SPLITB-1623"
  },
  {
   "id": "D8-BLENDER-CENSUS-1985",
@@ -677,7 +677,7 @@
    }
   ],
   "rest": "what the setting does to an animated, rigged or simulated result (choose replace, combine, add or subtract), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
-  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimNlaBlendMode in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting anim.nla.blend_mode as one of the words replace, combine, add, subtract (any letter case), default replace, remainder in open row D8-BLENDER-SPLITB-1624"
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimNlaBlendMode in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting anim.nla.blend_mode as one of the words replace, combine, add, subtract (any letter case), default replace, remainder in open row D8-BLENDER-SPLITB-1624"
  },
  {
   "id": "D8-BLENDER-CENSUS-1986",
@@ -718,7 +718,7 @@
    }
   ],
   "rest": "what the setting does to an animated, rigged or simulated result (choose hold, hold forward or nothing), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
-  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimNlaExtrapolation in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting anim.nla.extrapolation as one of the words hold, hold_forward, nothing (any letter case), default hold, remainder in open row D8-BLENDER-SPLITB-1625"
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimNlaExtrapolation in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting anim.nla.extrapolation as one of the words hold, hold_forward, nothing (any letter case), default hold, remainder in open row D8-BLENDER-SPLITB-1625"
  },
  {
   "id": "D8-BLENDER-CENSUS-1987",
@@ -763,7 +763,7 @@
    }
   ],
   "rest": "what the setting does to an animated, rigged or simulated result (blend factor of a strip), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
-  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimNlaInfluence in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c8 all asserted; narrowed to the animation and physics setting anim.nla.influence as a decimal number from 0 up to 1, default 1, remainder in open row D8-BLENDER-SPLITB-1626"
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimNlaInfluence in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6, c8 all asserted; narrowed to the animation and physics setting anim.nla.influence as a decimal number from 0 up to 1, default 1, remainder in open row D8-BLENDER-SPLITB-1626"
  },
  {
   "id": "D8-BLENDER-CENSUS-1988",
@@ -808,7 +808,7 @@
    }
   ],
   "rest": "what the setting does to an animated, rigged or simulated result (repeat count and speed of a strip), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
-  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimNlaRepeat in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c8 all asserted; narrowed to the animation and physics setting anim.nla.repeat as a decimal number from 0.1 up to 1000, default 1, remainder in open row D8-BLENDER-SPLITB-1627"
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimNlaRepeat in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6, c8 all asserted; narrowed to the animation and physics setting anim.nla.repeat as a decimal number from 0.1 up to 1000, default 1, remainder in open row D8-BLENDER-SPLITB-1627"
  },
  {
   "id": "D8-BLENDER-CENSUS-1989",
@@ -849,7 +849,7 @@
    }
   ],
   "rest": "what the setting does to an animated, rigged or simulated result (match strip to action length), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
-  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimNlaSyncLength in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting anim.nla.sync_length as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-BLENDER-SPLITB-1628"
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimNlaSyncLength in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting anim.nla.sync_length as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-BLENDER-SPLITB-1628"
  },
  {
   "id": "D8-BLENDER-CENSUS-1990",
@@ -890,7 +890,7 @@
    }
   ],
   "rest": "what the setting does to an animated, rigged or simulated result (play only one track), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
-  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimNlaSolo in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting anim.nla.solo as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-BLENDER-SPLITB-1629"
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimNlaSolo in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting anim.nla.solo as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-BLENDER-SPLITB-1629"
  },
  {
   "id": "D8-BLENDER-CENSUS-1991",
@@ -931,7 +931,7 @@
    }
   ],
   "rest": "what the setting does to an animated, rigged or simulated result (edit the action under a strip), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
-  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimNlaTweakMode in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting anim.nla.tweak_mode as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-BLENDER-SPLITB-1630"
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimNlaTweakMode in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting anim.nla.tweak_mode as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-BLENDER-SPLITB-1630"
  },
  {
   "id": "D8-BLENDER-CENSUS-1997",
@@ -976,7 +976,7 @@
    }
   ],
   "rest": "what the setting does to an animated, rigged or simulated result (bake animation of selected objects or bones), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
-  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimBakeStep in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c8 all asserted; narrowed to the animation and physics setting anim.bake.step as a whole number from 1 to 100, default 1, remainder in open row D8-BLENDER-SPLITB-1631"
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveAnimBakeStep in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6, c8 all asserted; narrowed to the animation and physics setting anim.bake.step as a whole number from 1 to 100, default 1, remainder in open row D8-BLENDER-SPLITB-1631"
  },
  {
   "id": "D8-BLENDER-CENSUS-1999",
@@ -1021,7 +1021,7 @@
    }
   ],
   "rest": "what the setting does to an animated, rigged or simulated result (bones as octahedrons), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
-  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveArmatureDisplayTypeOctahedral in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the animation and physics setting armature.display_type as one of the words octahedral, stick, bbone, envelope, wire (any letter case), default octahedral, remainder in open row D8-BLENDER-SPLITB-1632"
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveArmatureDisplayTypeOctahedral in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the animation and physics setting armature.display_type as one of the words octahedral, stick, bbone, envelope, wire (any letter case), default octahedral, remainder in open row D8-BLENDER-SPLITB-1632"
  },
  {
   "id": "D8-BLENDER-CENSUS-2000",
@@ -1066,7 +1066,7 @@
    }
   ],
   "rest": "what the setting does to an animated, rigged or simulated result (bones as sticks), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
-  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveArmatureDisplayTypeStick in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the animation and physics setting armature.display_type as one of the words octahedral, stick, bbone, envelope, wire (any letter case), default octahedral, remainder in open row D8-BLENDER-SPLITB-1633"
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveArmatureDisplayTypeStick in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the animation and physics setting armature.display_type as one of the words octahedral, stick, bbone, envelope, wire (any letter case), default octahedral, remainder in open row D8-BLENDER-SPLITB-1633"
  },
  {
   "id": "D8-BLENDER-CENSUS-2001",
@@ -1111,7 +1111,7 @@
    }
   ],
   "rest": "what the setting does to an animated, rigged or simulated result (bones as bendy bones), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
-  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveArmatureDisplayTypeBbone in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the animation and physics setting armature.display_type as one of the words octahedral, stick, bbone, envelope, wire (any letter case), default octahedral, remainder in open row D8-BLENDER-SPLITB-1634"
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveArmatureDisplayTypeBbone in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the animation and physics setting armature.display_type as one of the words octahedral, stick, bbone, envelope, wire (any letter case), default octahedral, remainder in open row D8-BLENDER-SPLITB-1634"
  },
  {
   "id": "D8-BLENDER-CENSUS-2002",
@@ -1156,7 +1156,7 @@
    }
   ],
   "rest": "what the setting does to an animated, rigged or simulated result (bones as envelopes), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
-  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveArmatureDisplayTypeEnvelope in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the animation and physics setting armature.display_type as one of the words octahedral, stick, bbone, envelope, wire (any letter case), default octahedral, remainder in open row D8-BLENDER-SPLITB-1635"
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveArmatureDisplayTypeEnvelope in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the animation and physics setting armature.display_type as one of the words octahedral, stick, bbone, envelope, wire (any letter case), default octahedral, remainder in open row D8-BLENDER-SPLITB-1635"
  },
  {
   "id": "D8-BLENDER-CENSUS-2003",
@@ -1201,7 +1201,7 @@
    }
   ],
   "rest": "what the setting does to an animated, rigged or simulated result (bones as wires), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
-  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveArmatureDisplayTypeWire in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the animation and physics setting armature.display_type as one of the words octahedral, stick, bbone, envelope, wire (any letter case), default octahedral, remainder in open row D8-BLENDER-SPLITB-1636"
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveArmatureDisplayTypeWire in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the animation and physics setting armature.display_type as one of the words octahedral, stick, bbone, envelope, wire (any letter case), default octahedral, remainder in open row D8-BLENDER-SPLITB-1636"
  },
  {
   "id": "D8-BLENDER-CENSUS-2015",
@@ -1242,7 +1242,7 @@
    }
   ],
   "rest": "what the setting does to an animated, rigged or simulated result (transform in parent space), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
-  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveArmatureBoneLocalLocation in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting armature.bone.local_location as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-BLENDER-SPLITB-1637"
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveArmatureBoneLocalLocation in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting armature.bone.local_location as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-BLENDER-SPLITB-1637"
  },
  {
   "id": "D8-BLENDER-CENSUS-2017",
@@ -1283,7 +1283,7 @@
    }
   ],
   "rest": "what the setting does to an animated, rigged or simulated result (pose symmetrically), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
-  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveArmaturePoseMirror in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting armature.pose.mirror as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-BLENDER-SPLITB-1638"
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveArmaturePoseMirror in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting armature.pose.mirror as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-BLENDER-SPLITB-1638"
  },
  {
   "id": "D8-BLENDER-CENSUS-2019",
@@ -1324,7 +1324,7 @@
    }
   ],
   "rest": "what the setting does to an animated, rigged or simulated result (IK by dragging bones), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
-  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveArmaturePoseAutoIk in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting armature.pose.auto_ik as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-BLENDER-SPLITB-1639"
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveArmaturePoseAutoIk in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting armature.pose.auto_ik as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-BLENDER-SPLITB-1639"
  },
  {
   "id": "D8-BLENDER-CENSUS-2023",
@@ -1365,7 +1365,7 @@
    }
   ],
   "rest": "what the setting does to an animated, rigged or simulated result (rotation of a bone around its axis), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
-  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveArmatureBoneRollDegrees in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting armature.bone.roll_degrees as a decimal number from -360 up to 360, default 0, remainder in open row D8-BLENDER-SPLITB-1640"
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveArmatureBoneRollDegrees in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting armature.bone.roll_degrees as a decimal number from -360 up to 360, default 0, remainder in open row D8-BLENDER-SPLITB-1640"
  },
  {
   "id": "D8-BLENDER-CENSUS-2024",
@@ -1410,7 +1410,7 @@
    }
   ],
   "rest": "what the setting does to an animated, rigged or simulated result (create weights while parenting), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
-  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveArmatureParentWeightsAutomatic in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the animation and physics setting armature.parent.weights as one of the words automatic, envelope, empty (any letter case), default automatic, remainder in open row D8-BLENDER-SPLITB-1641"
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveArmatureParentWeightsAutomatic in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the animation and physics setting armature.parent.weights as one of the words automatic, envelope, empty (any letter case), default automatic, remainder in open row D8-BLENDER-SPLITB-1641"
  },
  {
   "id": "D8-BLENDER-CENSUS-2025",
@@ -1455,7 +1455,7 @@
    }
   ],
   "rest": "what the setting does to an animated, rigged or simulated result (create weights from bone envelopes), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
-  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveArmatureParentWeightsEnvelope in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the animation and physics setting armature.parent.weights as one of the words automatic, envelope, empty (any letter case), default automatic, remainder in open row D8-BLENDER-SPLITB-1642"
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveArmatureParentWeightsEnvelope in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the animation and physics setting armature.parent.weights as one of the words automatic, envelope, empty (any letter case), default automatic, remainder in open row D8-BLENDER-SPLITB-1642"
  },
  {
   "id": "D8-BLENDER-CENSUS-2026",
@@ -1500,7 +1500,7 @@
    }
   ],
   "rest": "what the setting does to an animated, rigged or simulated result (create empty vertex groups while parenting), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
-  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveArmatureParentWeightsEmpty in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the animation and physics setting armature.parent.weights as one of the words automatic, envelope, empty (any letter case), default automatic, remainder in open row D8-BLENDER-SPLITB-1643"
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveArmatureParentWeightsEmpty in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the animation and physics setting armature.parent.weights as one of the words automatic, envelope, empty (any letter case), default automatic, remainder in open row D8-BLENDER-SPLITB-1643"
  },
  {
   "id": "D8-BLENDER-CENSUS-2027",
@@ -1545,7 +1545,7 @@
    }
   ],
   "rest": "what the setting does to an animated, rigged or simulated result (follow a bone with relative offset), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
-  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveObjectParentBoneFollowRelative in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the animation and physics setting object.parent.bone_follow as one of the words absolute, relative (any letter case), default absolute, remainder in open row D8-BLENDER-SPLITB-1644"
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveObjectParentBoneFollowRelative in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the animation and physics setting object.parent.bone_follow as one of the words absolute, relative (any letter case), default absolute, remainder in open row D8-BLENDER-SPLITB-1644"
  },
  {
   "id": "D8-BLENDER-CENSUS-1920",
@@ -1586,7 +1586,7 @@
    }
   ],
   "rest": "what the setting does to an animated, rigged or simulated result (choose local, global or dynamic), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
-  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveSculptClothArea in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting sculpt.cloth.area as one of the words local, global, dynamic (any letter case), default local, remainder in open row D8-BLENDER-SPLITB-1645"
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveSculptClothArea in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting sculpt.cloth.area as one of the words local, global, dynamic (any letter case), default local, remainder in open row D8-BLENDER-SPLITB-1645"
  },
  {
   "id": "D8-BLENDER-CENSUS-1921",
@@ -1627,7 +1627,7 @@
    }
   ],
   "rest": "what the setting does to an animated, rigged or simulated result (mass of simulated cloth), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
-  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveSculptClothMass in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting sculpt.cloth.mass as a decimal number above 0 up to 1000, default 1, remainder in open row D8-BLENDER-SPLITB-1646"
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveSculptClothMass in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting sculpt.cloth.mass as a decimal number above 0 up to 1000, default 1, remainder in open row D8-BLENDER-SPLITB-1646"
  },
  {
   "id": "D8-BLENDER-CENSUS-1922",
@@ -1668,7 +1668,7 @@
    }
   ],
   "rest": "what the setting does to an animated, rigged or simulated result (damping of simulated cloth), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
-  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveSculptClothDamping in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting sculpt.cloth.damping as a decimal number from 0 up to 1, default 0.01, remainder in open row D8-BLENDER-SPLITB-1647"
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveSculptClothDamping in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting sculpt.cloth.damping as a decimal number from 0 up to 1, default 0.01, remainder in open row D8-BLENDER-SPLITB-1647"
  },
  {
   "id": "D8-BLENDER-CENSUS-1923",
@@ -1709,7 +1709,7 @@
    }
   ],
   "rest": "what the setting does to an animated, rigged or simulated result (softbody influence of simulated cloth), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
-  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveSculptClothSoftbodyInfluence in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting sculpt.cloth.softbody_influence as a decimal number from 0 up to 1, default 0, remainder in open row D8-BLENDER-SPLITB-1648"
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveSculptClothSoftbodyInfluence in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting sculpt.cloth.softbody_influence as a decimal number from 0 up to 1, default 0, remainder in open row D8-BLENDER-SPLITB-1648"
  },
  {
   "id": "D8-BLENDER-CENSUS-1924",
@@ -1750,7 +1750,7 @@
    }
   ],
   "rest": "what the setting does to an animated, rigged or simulated result (choose where the pose origin is), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
-  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveSculptPoseOrigin in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting sculpt.pose.origin as one of the words topology, face_sets, active_vertex (any letter case), default topology, remainder in open row D8-BLENDER-SPLITB-1649"
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveSculptPoseOrigin in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting sculpt.pose.origin as one of the words topology, face_sets, active_vertex (any letter case), default topology, remainder in open row D8-BLENDER-SPLITB-1649"
  },
  {
   "id": "D8-BLENDER-CENSUS-1925",
@@ -1791,7 +1791,7 @@
    }
   ],
   "rest": "what the setting does to an animated, rigged or simulated result (smoothing of pose weights), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
-  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveSculptPoseSmoothIterations in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting sculpt.pose.smooth_iterations as a whole number from 0 to 100, default 4, remainder in open row D8-BLENDER-SPLITB-1650"
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveSculptPoseSmoothIterations in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting sculpt.pose.smooth_iterations as a whole number from 0 to 100, default 4, remainder in open row D8-BLENDER-SPLITB-1650"
  },
  {
   "id": "D8-BLENDER-CENSUS-1926",
@@ -1832,7 +1832,7 @@
    }
   ],
   "rest": "what the setting does to an animated, rigged or simulated result (number of chain segments), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
-  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveSculptPoseSegments in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting sculpt.pose.segments as a whole number from 1 to 64, default 2, remainder in open row D8-BLENDER-SPLITB-1651"
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveSculptPoseSegments in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting sculpt.pose.segments as a whole number from 1 to 64, default 2, remainder in open row D8-BLENDER-SPLITB-1651"
  },
  {
   "id": "D8-BLENDER-CENSUS-1927",
@@ -1873,7 +1873,7 @@
    }
   ],
   "rest": "what the setting does to an animated, rigged or simulated result (choose IK or rotate behaviour), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
-  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveSculptPoseIkMode in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting sculpt.pose.ik_mode as one of the words ik, rotate (any letter case), default ik, remainder in open row D8-BLENDER-SPLITB-1652"
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveSculptPoseIkMode in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting sculpt.pose.ik_mode as one of the words ik, rotate (any letter case), default ik, remainder in open row D8-BLENDER-SPLITB-1652"
  },
  {
   "id": "D8-BLENDER-CENSUS-1777",
@@ -1914,7 +1914,7 @@
    }
   ],
   "rest": "what the setting does to an animated, rigged or simulated result (force field gizmo), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
-  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveOverlayGizmoForceField in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting overlay.gizmo.force_field as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-BLENDER-SPLITB-1653"
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveOverlayGizmoForceField in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting overlay.gizmo.force_field as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-BLENDER-SPLITB-1653"
  },
  {
   "id": "D8-BLENDER-CENSUS-1719",
@@ -1955,7 +1955,7 @@
    }
   ],
   "rest": "what the setting does to an animated, rigged or simulated result (show parent and constraint lines), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
-  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveOverlayRelationshipLines in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting overlay.relationship_lines as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-BLENDER-SPLITB-1654"
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveOverlayRelationshipLines in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting overlay.relationship_lines as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-BLENDER-SPLITB-1654"
  },
  {
   "id": "D8-BLENDER-CENSUS-1721",
@@ -1996,7 +1996,7 @@
    }
   ],
   "rest": "what the setting does to an animated, rigged or simulated result (show armature bones), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
-  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveOverlayBones in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting overlay.bones as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-BLENDER-SPLITB-1655"
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveOverlayBones in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting overlay.bones as a switch (true, false, 1, 0, on or off in any letter case), default true, remainder in open row D8-BLENDER-SPLITB-1655"
  },
  {
   "id": "D8-BLENDER-CENSUS-1753",
@@ -2037,7 +2037,7 @@
    }
   ],
   "rest": "what the setting does to an animated, rigged or simulated result (show hair curve cages), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
-  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveOverlaySculptCurveCages in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting overlay.sculpt_curve_cages as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-BLENDER-SPLITB-1656"
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveOverlaySculptCurveCages in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting overlay.sculpt_curve_cages as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-BLENDER-SPLITB-1656"
  },
  {
   "id": "D8-BLENDER-CENSUS-1848",
@@ -2078,7 +2078,7 @@
    }
   ],
   "rest": "what the setting does to an animated, rigged or simulated result (constraint by middle-mouse drag), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
-  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveTransformAutoConstraint in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting transform.auto_constraint as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-BLENDER-SPLITB-1657"
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveTransformAutoConstraint in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting transform.auto_constraint as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-BLENDER-SPLITB-1657"
  },
  {
   "id": "D8-BLENDER-CENSUS-1118",
@@ -2119,7 +2119,7 @@
    }
   ],
   "rest": "what the setting does to an animated, rigged or simulated result (duplicate particle settings on copy), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
-  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFivePrefsEditDuplicateParticle in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting prefs.edit.duplicate_particle as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-BLENDER-SPLITB-1658"
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFivePrefsEditDuplicateParticle in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting prefs.edit.duplicate_particle as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-BLENDER-SPLITB-1658"
  },
  {
   "id": "D8-BLENDER-CENSUS-2223",
@@ -2160,6 +2160,6 @@
    }
   ],
   "rest": "what the setting does to an animated, rigged or simulated result (offset animation of strokes), the reference application's own panel, values, ranges, defaults and file format, and equality of any evaluated result with it",
-  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveGreaseTimeOffset in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting grease.time_offset as a whole number from -1000 to 1000, default 0, remainder in open row D8-BLENDER-SPLITB-1659"
+  "notes": "P2 census95 2026-12-31: test extra::FamCensusNinetyFiveGreaseTimeOffset in dino8-kernel/tests/extra/fam_censusninetyfive_tests.cpp, tables from tools/xo/family_harness/gen_censusninetyfive.py (oracle: a Python model of the setting kinds: word, whole number and decimal grammar, bounds, the canonical spelling, key=value lines and an undo journal, and exact rational arithmetic for the three effects); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the animation and physics setting grease.time_offset as a whole number from -1000 to 1000, default 0, remainder in open row D8-BLENDER-SPLITB-1659"
  }
 ]

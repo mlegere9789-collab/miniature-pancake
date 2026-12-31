@@ -55,6 +55,14 @@ struct BakeCase {
   int keys;
 };
 
+// A direct call of the bake count with a whole number step: first and last frame, the step, and the number of keys wanted.
+struct BakeDirect {
+  int first;
+  int last;
+  int step;
+  int keys;
+};
+
 struct RowCase {
   const char* row;
   const char* key;
