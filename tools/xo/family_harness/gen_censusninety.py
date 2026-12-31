@@ -200,6 +200,10 @@ def offers(spec):
             cands += [str(v)]
         cands += ["+%d" % hi, " %d " % mid, "00%d" % hi, str(lo - 1), str(hi + 1), str(hi * 10 + 3), "-" + str(hi + 1), "1.5", str(mid) + ".0", "", "abc", "1e2", "0x10", "--1", "1 2", "99999999999999999999",
                   "+", "-", " ", "5-", "٣", "0" * 12 + str(mid), "+" + "0" * 12 + str(hi), "9" * 9, "1" + "0" * 9, "0" * 9 + str(lo if lo > 0 else hi), "-" + "0" * 9 + "1", "\t" + str(mid), str(mid) + "\t"]
+        # a stray last character after digits (its value as a digit would land the sum inside a small range if the digit check skipped it)
+        for p in (1, 2, 3, 4, 5, 6, 9):
+            for ch in (".", "-", "+", "/", ",", ":"):
+                cands.append("%d%s" % (p, ch))
         if lo >= 1:
             cands.append("0")
         if lo <= 0:
