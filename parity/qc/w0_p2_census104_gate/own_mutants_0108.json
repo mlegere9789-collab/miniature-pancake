@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census104_alias.h",
+"line": 41,
+"original": "\"SO,   *SOLID\\n\"",
+"mutated": "\"SO,   *SOLIDX\\n\"",
+"status": "killed",
+"round": "command changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census104_alias.h",
+"line": 41,
+"original": "\"SO,   *SOLID\\n\"",
+"mutated": "\"SO9,   *SOLID\\n\"",
+"status": "killed",
+"round": "alias changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census104_alias.h",
+"line": 41,
+"original": "\"SO,   *SOLID\\n\"",
+"mutated": "\"\"",
+"status": "killed",
+"round": "line deleted"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census104_alias.h",
+"line": 41,
+"original": "\"SO,   *SOLID\\n\"",
+"mutated": "\";SO,   *SOLID\\n\"",
+"status": "killed",
+"round": "line commented out"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census104_alias.h",
+"line": 41,
+"original": "\"SO,   *SOLID\\n\"",
+"mutated": "\"SO,   *SPELL\\n\"",
+"status": "killed",
+"round": "command taken from the next row"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census104_alias.h",
+"line": 41,
+"original": "\"SO,   *SOLID\\n\"",
+"mutated": "\"SO,   *SOLID\\n\"\n         \"SO, *OTHER\\n\"",
+"status": "killed",
+"round": "second definition wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census104_alias.h",
+"line": 50,
+"original": "\"XC,   *XCLIP\\n\";",
+"mutated": "an extra line ZQ, *ZQCMD",
+"status": "killed",
+"round": "extra alias line"
+}
+]

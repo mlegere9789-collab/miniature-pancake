@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census104_alias.h",
+"line": 50,
+"original": "\"XC,   *XCLIP\\n\";",
+"mutated": "an extra line ZQ, *ZQCMD",
+"status": "killed",
+"round": "extra alias line"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_text.h",
+"line": 111,
+"original": "\"L,   *LINE\\n\"",
+"mutated": "\"L,   *LINEX\\n\"",
+"status": "killed",
+"round": "core alias L command changed"
+}
+]

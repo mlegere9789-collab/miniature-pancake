@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census104_alias.h",
+"line": 42,
+"original": "\"SP,   *SPELL\\n\"",
+"mutated": "\"SP,   *SPELLX\\n\"",
+"status": "killed",
+"round": "command changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census104_alias.h",
+"line": 42,
+"original": "\"SP,   *SPELL\\n\"",
+"mutated": "\"SP9,   *SPELL\\n\"",
+"status": "killed",
+"round": "alias changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census104_alias.h",
+"line": 42,
+"original": "\"SP,   *SPELL\\n\"",
+"mutated": "\"\"",
+"status": "killed",
+"round": "line deleted"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census104_alias.h",
+"line": 42,
+"original": "\"SP,   *SPELL\\n\"",
+"mutated": "\";SP,   *SPELL\\n\"",
+"status": "killed",
+"round": "line commented out"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census104_alias.h",
+"line": 42,
+"original": "\"SP,   *SPELL\\n\"",
+"mutated": "\"SP,   *SPLINEDIT\\n\"",
+"status": "killed",
+"round": "command taken from the next row"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census104_alias.h",
+"line": 42,
+"original": "\"SP,   *SPELL\\n\"",
+"mutated": "\"SP,   *SPELL\\n\"\n         \"SP, *OTHER\\n\"",
+"status": "killed",
+"round": "second definition wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census104_alias.h",
+"line": 50,
+"original": "\"XC,   *XCLIP\\n\";",
+"mutated": "an extra line ZQ, *ZQCMD",
+"status": "killed",
+"round": "extra alias line"
+}
+]

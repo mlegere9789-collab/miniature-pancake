@@ -1,0 +1,58 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census104_alias.h",
+"line": 48,
+"original": "\"VP,   *DDVPOINT\\n\"",
+"mutated": "\"VP,   *DDVPOINTX\\n\"",
+"status": "killed",
+"round": "command changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census104_alias.h",
+"line": 48,
+"original": "\"VP,   *DDVPOINT\\n\"",
+"mutated": "\"VP9,   *DDVPOINT\\n\"",
+"status": "killed",
+"round": "alias changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census104_alias.h",
+"line": 48,
+"original": "\"VP,   *DDVPOINT\\n\"",
+"mutated": "\"\"",
+"status": "killed",
+"round": "line deleted"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census104_alias.h",
+"line": 48,
+"original": "\"VP,   *DDVPOINT\\n\"",
+"mutated": "\";VP,   *DDVPOINT\\n\"",
+"status": "killed",
+"round": "line commented out"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census104_alias.h",
+"line": 48,
+"original": "\"VP,   *DDVPOINT\\n\"",
+"mutated": "\"VP,   *XATTACH\\n\"",
+"status": "killed",
+"round": "command taken from the next row"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census104_alias.h",
+"line": 48,
+"original": "\"VP,   *DDVPOINT\\n\"",
+"mutated": "\"VP,   *DDVPOINT\\n\"\n         \"VP, *OTHER\\n\"",
+"status": "killed",
+"round": "second definition wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/cad2d_census104_alias.h",
+"line": 50,
+"original": "\"XC,   *XCLIP\\n\";",
+"mutated": "an extra line ZQ, *ZQCMD",
+"status": "killed",
+"round": "extra alias line"
+}
+]
