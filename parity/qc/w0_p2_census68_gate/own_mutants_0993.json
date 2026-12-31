@@ -1,6 +1,6 @@
 [
 {
-"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
 "line": 26,
 "original": "mst::MkChoice(\"light.type\", {\"point\", \"sun\", \"spot\", \"area\"}, \"point\"),",
 "mutated": "mst::MkChoice(\"light.type\", {\"point\", \"sun\", \"spot\", \"area\"}, \"sun\"),",
@@ -8,7 +8,7 @@
 "round": "default changed"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
 "line": 26,
 "original": "mst::MkChoice(\"light.type\", {\"point\", \"sun\", \"spot\", \"area\"}, \"point\"),",
 "mutated": "mst::MkChoice(\"light.typex\", {\"point\", \"sun\", \"spot\", \"area\"}, \"point\"),",
@@ -16,7 +16,7 @@
 "round": "key renamed"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
 "line": 26,
 "original": "mst::MkChoice(\"light.type\", {\"point\", \"sun\", \"spot\", \"area\"}, \"point\"),",
 "mutated": "mst::MkChoice(\"light.type\", {\"pointz\", \"sun\", \"spot\", \"area\"}, \"point\"),",
@@ -24,7 +24,7 @@
 "round": "first word changed"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
 "line": 26,
 "original": "mst::MkChoice(\"light.type\", {\"point\", \"sun\", \"spot\", \"area\"}, \"point\"),",
 "mutated": "mst::MkChoice(\"light.type\", {\"point\", \"sun\", \"spot\"}, \"point\"),",

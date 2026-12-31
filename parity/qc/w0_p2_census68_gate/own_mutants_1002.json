@@ -1,6 +1,6 @@
 [
 {
-"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
 "line": 31,
 "original": "mst::MkReal(\"light.spot_size\", 45, 0, 180, true),",
 "mutated": "mst::MkReal(\"light.spot_size\", 45.5, 0, 180, true),",
@@ -8,7 +8,7 @@
 "round": "default changed"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
 "line": 31,
 "original": "mst::MkReal(\"light.spot_size\", 45, 0, 180, true),",
 "mutated": "mst::MkReal(\"light.spot_sizex\", 45, 0, 180, true),",
@@ -16,7 +16,7 @@
 "round": "key renamed"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
 "line": 31,
 "original": "mst::MkReal(\"light.spot_size\", 45, 0, 180, true),",
 "mutated": "mst::MkReal(\"light.spot_size\", 45, 0.001, 180, true),",
@@ -24,7 +24,7 @@
 "round": "lower bound raised"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
 "line": 31,
 "original": "mst::MkReal(\"light.spot_size\", 45, 0, 180, true),",
 "mutated": "mst::MkReal(\"light.spot_size\", 45, -0.001, 180, true),",
@@ -32,7 +32,7 @@
 "round": "lower bound lowered"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
 "line": 31,
 "original": "mst::MkReal(\"light.spot_size\", 45, 0, 180, true),",
 "mutated": "mst::MkReal(\"light.spot_size\", 45, 0, 180.18, true),",
@@ -40,7 +40,7 @@
 "round": "upper bound raised"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
 "line": 31,
 "original": "mst::MkReal(\"light.spot_size\", 45, 0, 180, true),",
 "mutated": "mst::MkReal(\"light.spot_size\", 45, 0, 179.82, true),",
@@ -48,7 +48,7 @@
 "round": "upper bound lowered"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
 "line": 31,
 "original": "mst::MkReal(\"light.spot_size\", 45, 0, 180, true),",
 "mutated": "mst::MkReal(\"light.spot_size\", 45, 0, 180, false),",

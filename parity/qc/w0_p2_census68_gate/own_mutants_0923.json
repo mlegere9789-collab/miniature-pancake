@@ -1,6 +1,6 @@
 [
 {
-"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
 "line": 70,
 "original": "mst::MkText(\"scene.camera\", \"Camera\", 64, false),",
 "mutated": "mst::MkText(\"scene.camera\", \"CameraX\", 64, false),",
@@ -8,7 +8,7 @@
 "round": "default changed"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
 "line": 70,
 "original": "mst::MkText(\"scene.camera\", \"Camera\", 64, false),",
 "mutated": "mst::MkText(\"scene.camerax\", \"Camera\", 64, false),",
@@ -16,7 +16,7 @@
 "round": "key renamed"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
 "line": 70,
 "original": "mst::MkText(\"scene.camera\", \"Camera\", 64, false),",
 "mutated": "mst::MkText(\"scene.camera\", \"Camera\", 65, false),",
@@ -24,7 +24,7 @@
 "round": "text length limit raised"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
 "line": 70,
 "original": "mst::MkText(\"scene.camera\", \"Camera\", 64, false),",
 "mutated": "mst::MkText(\"scene.camera\", \"Camera\", 63, false),",
@@ -32,7 +32,7 @@
 "round": "text length limit lowered"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
 "line": 70,
 "original": "mst::MkText(\"scene.camera\", \"Camera\", 64, false),",
 "mutated": "mst::MkText(\"scene.camera\", \"Camera\", 64, true),",

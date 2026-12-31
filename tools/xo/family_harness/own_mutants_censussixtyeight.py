@@ -11,7 +11,7 @@ import shutil
 import subprocess
 import sys
 
-H = "dino8-kernel/include/dino8/kernel/scene_settings_table.h"
+H = "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h"
 H2 = "dino8-kernel/include/dino8/kernel/model_settings_table.h"
 
 

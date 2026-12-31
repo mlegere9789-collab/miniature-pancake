@@ -1,6 +1,6 @@
 [
 {
-"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
 "line": 57,
 "original": "mst::MkSwitch(\"world.use_surface_shader\", true),",
 "mutated": "mst::MkSwitch(\"world.use_surface_shader\", false),",
@@ -8,7 +8,7 @@
 "round": "default changed"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
 "line": 57,
 "original": "mst::MkSwitch(\"world.use_surface_shader\", true),",
 "mutated": "mst::MkSwitch(\"world.use_surface_shaderx\", true),",

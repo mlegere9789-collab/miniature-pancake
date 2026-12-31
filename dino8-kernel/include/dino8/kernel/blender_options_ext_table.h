@@ -1,5 +1,5 @@
 #pragma once
-// Typed scene settings table (header only, namespace dino8::kernel::scenesettings): the light, camera, world, scene and output
+// Typed scene settings table (header only, namespace dino8::kernel::blenderoptionsext): the light, camera, world, scene and output
 // (animation) settings that Dino 8 declares for a scene document. It reuses the setting kinds and the text checker of
 // model_settings_table.h (Spec, Canonical, the Mk builders): a setting has a key, a kind, a default and the values it accepts.
 // SceneModel::Set takes the text a person types, checks it against the declared rules, stores the canonical spelling and refuses
@@ -16,7 +16,7 @@
 
 #include "dino8/kernel/model_settings_table.h"
 
-namespace dino8::kernel::scenesettings {
+namespace dino8::kernel::blenderoptionsext {
 
 namespace mst = dino8::kernel::modelsettings;
 
@@ -195,4 +195,4 @@ class SceneModel {
   size_t cursor_ = 0;
 };
 
-}  // namespace dino8::kernel::scenesettings
+}  // namespace dino8::kernel::blenderoptionsext

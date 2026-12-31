@@ -1,6 +1,6 @@
 [
 {
-"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
 "line": 64,
 "original": "mst::MkChoice(\"world.probe_resolution\", {\"128\", \"256\", \"512\", \"1024\", \"2048\"}, \"1024\"),",
 "mutated": "mst::MkChoice(\"world.probe_resolution\", {\"128\", \"256\", \"512\", \"1024\", \"2048\"}, \"128\"),",
@@ -8,7 +8,7 @@
 "round": "default changed"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
 "line": 64,
 "original": "mst::MkChoice(\"world.probe_resolution\", {\"128\", \"256\", \"512\", \"1024\", \"2048\"}, \"1024\"),",
 "mutated": "mst::MkChoice(\"world.probe_resolutionx\", {\"128\", \"256\", \"512\", \"1024\", \"2048\"}, \"1024\"),",
@@ -16,7 +16,7 @@
 "round": "key renamed"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
 "line": 64,
 "original": "mst::MkChoice(\"world.probe_resolution\", {\"128\", \"256\", \"512\", \"1024\", \"2048\"}, \"1024\"),",
 "mutated": "mst::MkChoice(\"world.probe_resolution\", {\"128z\", \"256\", \"512\", \"1024\", \"2048\"}, \"1024\"),",
@@ -24,7 +24,7 @@
 "round": "first word changed"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
 "line": 64,
 "original": "mst::MkChoice(\"world.probe_resolution\", {\"128\", \"256\", \"512\", \"1024\", \"2048\"}, \"1024\"),",
 "mutated": "mst::MkChoice(\"world.probe_resolution\", {\"128\", \"256\", \"512\", \"1024\"}, \"1024\"),",

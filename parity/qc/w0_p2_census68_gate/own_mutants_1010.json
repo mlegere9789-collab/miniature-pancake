@@ -1,6 +1,6 @@
 [
 {
-"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
 "line": 38,
 "original": "mst::MkSwitch(\"light.is_portal\", false),",
 "mutated": "mst::MkSwitch(\"light.is_portal\", true),",
@@ -8,7 +8,7 @@
 "round": "default changed"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
 "line": 38,
 "original": "mst::MkSwitch(\"light.is_portal\", false),",
 "mutated": "mst::MkSwitch(\"light.is_portalx\", false),",

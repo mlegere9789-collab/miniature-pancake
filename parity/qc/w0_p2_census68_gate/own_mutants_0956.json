@@ -1,6 +1,6 @@
 [
 {
-"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
 "line": 65,
 "original": "mst::MkChoice(\"world.importance_sampling\", {\"off\", \"automatic\", \"on\"}, \"automatic\"),",
 "mutated": "mst::MkChoice(\"world.importance_sampling\", {\"off\", \"automatic\", \"on\"}, \"off\"),",
@@ -8,7 +8,7 @@
 "round": "default changed"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
 "line": 65,
 "original": "mst::MkChoice(\"world.importance_sampling\", {\"off\", \"automatic\", \"on\"}, \"automatic\"),",
 "mutated": "mst::MkChoice(\"world.importance_samplingx\", {\"off\", \"automatic\", \"on\"}, \"automatic\"),",
@@ -16,7 +16,7 @@
 "round": "key renamed"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
 "line": 65,
 "original": "mst::MkChoice(\"world.importance_sampling\", {\"off\", \"automatic\", \"on\"}, \"automatic\"),",
 "mutated": "mst::MkChoice(\"world.importance_sampling\", {\"offz\", \"automatic\", \"on\"}, \"automatic\"),",
@@ -24,7 +24,7 @@
 "round": "first word changed"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
 "line": 65,
 "original": "mst::MkChoice(\"world.importance_sampling\", {\"off\", \"automatic\", \"on\"}, \"automatic\"),",
 "mutated": "mst::MkChoice(\"world.importance_sampling\", {\"off\", \"automatic\"}, \"automatic\"),",

@@ -3,13 +3,13 @@
  "branch": "w0-p2-census68",
  "scope_note": "These credits cover 60 Blender census settings rows (light, camera, world, scene and output settings) whose feature the kernel has as a typed scene settings table; each row is rewritten into a measurable clause set (declared kind and default, accepted and refused texts, save and reload, load counting, undo and redo, and for the focal length row the field of view) and pinned by tables from an independent Python model; none claims equality with the reference application. The reused text checker of the model settings table (census38 header) is gated again here.",
  "claim_map": {
-  "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+  "file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
   "note": "Claimed code: the whole typed scene settings header (BuildSceneRegistry with its Mk builder calls, SceneRegistry, FindSceneSpec, FieldOfViewDegrees, SceneModel Has/Get/Number/CameraFieldOfView/Set/Undo/Redo/UndoDepth/RedoDepth/Save/Load/Reset), lines 23-196, and the text checker it relies on in model_settings_table.h (TrimBlanks, Lower, RealText, the Mk builders, AllDigits, Canonical for all six kinds; lines 36-109 and 184-267), every mutant the tool generates (--max-per-line 100, --max 3000, above the candidate count, nothing sampled out), at commit 96612ef28 (seed 9127); the commit that adds these records changes no file outside parity/qc/w0_p2_census68_gate, the manifest and the gate map, so the gate stands for the branch tip. The Mk builder calls of BuildSceneRegistry (defaults, bounds, words, limits, keys) are additionally covered by hand-made mutants (own_mutants_*.json).",
   "tests_run": "all 60 tests of the family",
   "groups": [
    {
     "gate": "parity/qc/w0_p2_census68_gate/scene.json",
-    "file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+    "file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
     "lines": "23-196",
     "what": "the scene settings header",
     "excluded": "nothing",

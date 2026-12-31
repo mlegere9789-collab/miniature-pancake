@@ -1,6 +1,6 @@
 [
 {
-"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
 "line": 66,
 "original": "mst::MkWhole(\"world.map_resolution\", 1024, 64, 4096),",
 "mutated": "mst::MkWhole(\"world.map_resolution\", 1025, 64, 4096),",
@@ -8,7 +8,7 @@
 "round": "default changed"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
 "line": 66,
 "original": "mst::MkWhole(\"world.map_resolution\", 1024, 64, 4096),",
 "mutated": "mst::MkWhole(\"world.map_resolutionx\", 1024, 64, 4096),",
@@ -16,7 +16,7 @@
 "round": "key renamed"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
 "line": 66,
 "original": "mst::MkWhole(\"world.map_resolution\", 1024, 64, 4096),",
 "mutated": "mst::MkWhole(\"world.map_resolution\", 1024, 65, 4096),",
@@ -24,7 +24,7 @@
 "round": "lower bound raised"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
 "line": 66,
 "original": "mst::MkWhole(\"world.map_resolution\", 1024, 64, 4096),",
 "mutated": "mst::MkWhole(\"world.map_resolution\", 1024, 63, 4096),",
@@ -32,7 +32,7 @@
 "round": "lower bound lowered"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
 "line": 66,
 "original": "mst::MkWhole(\"world.map_resolution\", 1024, 64, 4096),",
 "mutated": "mst::MkWhole(\"world.map_resolution\", 1024, 64, 4097),",
@@ -40,7 +40,7 @@
 "round": "upper bound raised"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
 "line": 66,
 "original": "mst::MkWhole(\"world.map_resolution\", 1024, 64, 4096),",
 "mutated": "mst::MkWhole(\"world.map_resolution\", 1024, 64, 4095),",

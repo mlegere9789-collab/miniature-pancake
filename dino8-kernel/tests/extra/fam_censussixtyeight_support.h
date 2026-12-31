@@ -7,7 +7,7 @@
 #include <string>
 #include <vector>
 
-#include "dino8/kernel/scene_settings_table.h"
+#include "dino8/kernel/blender_options_ext_table.h"
 #include "data/fam_censussixtyeight_data.h"
 #include "fam_censussixtyeight_types.h"
 #include "fam_harness.h"
@@ -16,7 +16,7 @@
 namespace fam_censussixtyeight {
 
 namespace ms = dino8::kernel::modelsettings;
-namespace ss = dino8::kernel::scenesettings;
+namespace ss = dino8::kernel::blenderoptionsext;
 
 inline void Ck(bool ok, const char* row, const char* label, const std::string& what) { d8test::Check(ok, famh::Where(row, label, what.c_str()).c_str()); }
 

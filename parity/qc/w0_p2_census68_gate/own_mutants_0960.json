@@ -1,6 +1,6 @@
 [
 {
-"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
 "line": 68,
 "original": "mst::MkWhole(\"world.ray_visibility\", 31, 0, 31),",
 "mutated": "mst::MkWhole(\"world.ray_visibility\", 32, 0, 31),",
@@ -8,7 +8,7 @@
 "round": "default changed"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
 "line": 68,
 "original": "mst::MkWhole(\"world.ray_visibility\", 31, 0, 31),",
 "mutated": "mst::MkWhole(\"world.ray_visibilityx\", 31, 0, 31),",
@@ -16,7 +16,7 @@
 "round": "key renamed"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
 "line": 68,
 "original": "mst::MkWhole(\"world.ray_visibility\", 31, 0, 31),",
 "mutated": "mst::MkWhole(\"world.ray_visibility\", 31, 1, 31),",
@@ -24,7 +24,7 @@
 "round": "lower bound raised"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
 "line": 68,
 "original": "mst::MkWhole(\"world.ray_visibility\", 31, 0, 31),",
 "mutated": "mst::MkWhole(\"world.ray_visibility\", 31, -1, 31),",
@@ -32,7 +32,7 @@
 "round": "lower bound lowered"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
 "line": 68,
 "original": "mst::MkWhole(\"world.ray_visibility\", 31, 0, 31),",
 "mutated": "mst::MkWhole(\"world.ray_visibility\", 31, 0, 32),",
@@ -40,7 +40,7 @@
 "round": "upper bound raised"
 },
 {
-"file": "dino8-kernel/include/dino8/kernel/scene_settings_table.h",
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
 "line": 68,
 "original": "mst::MkWhole(\"world.ray_visibility\", 31, 0, 31),",
 "mutated": "mst::MkWhole(\"world.ray_visibility\", 31, 0, 30),",
