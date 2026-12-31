@@ -86,8 +86,8 @@
   "split_id": "D8-REVIT-SPLITB-6343",
   "test": "extra::FamCensusEightyFourShadowIntensity",
   "program": "revit",
-  "op": "the sun and site setting shadow.intensity as a whole number from 0 to 100, default 50",
-  "statement": "Dino 8 keeps the shadow intensity setting (how dark the shadows are drawn, in per cent) as the sun and site setting shadow.intensity, a whole number from 0 to 100, default 50: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "op": "the sun and site setting shadow.intensity as a whole number from 1 to 100, default 50",
+  "statement": "Dino 8 keeps the shadow intensity setting (how dark the shadows are drawn, in per cent) as the sun and site setting shadow.intensity, a whole number from 1 to 100, default 50: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
   "corpus": "fam_censuseightyfour_tests.cpp: shadow.intensity offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -120,7 +120,7 @@
    }
   ],
   "rest": "what the setting does in the application (how dark the shadows are drawn, in per cent), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census84 2026-12-31: test extra::FamCensusEightyFourShadowIntensity in dino8-kernel/tests/extra/fam_censuseightyfour_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the sun and site setting shadow.intensity as a whole number from 0 to 100, default 50, remainder in open row D8-REVIT-SPLITB-6343"
+  "notes": "P2 census84 2026-12-31: test extra::FamCensusEightyFourShadowIntensity in dino8-kernel/tests/extra/fam_censuseightyfour_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the sun and site setting shadow.intensity as a whole number from 1 to 100, default 50, remainder in open row D8-REVIT-SPLITB-6343"
  },
  {
   "id": "D8-REVIT-CENSUS-0514",
@@ -250,8 +250,8 @@
   "split_id": "D8-REVIT-SPLITB-6347",
   "test": "extra::FamCensusEightyFourSiteWeatherStation",
   "program": "revit",
-  "op": "the sun and site setting site.weather_station as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\"",
-  "statement": "Dino 8 keeps the weather station setting (the name of the weather data station set with the location) as the sun and site setting site.weather_station, text of at most 64 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "op": "the sun and site setting site.weather_station as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"unset\"",
+  "statement": "Dino 8 keeps the weather station setting (the name of the weather data station set with the location) as the sun and site setting site.weather_station, text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"unset\": it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
   "corpus": "fam_censuseightyfour_tests.cpp: site.weather_station offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
@@ -284,7 +284,7 @@
    }
   ],
   "rest": "what the setting does in the application (the name of the weather data station set with the location), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census84 2026-12-31: test extra::FamCensusEightyFourSiteWeatherStation in dino8-kernel/tests/extra/fam_censuseightyfour_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the sun and site setting site.weather_station as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is accepted, default \"\", remainder in open row D8-REVIT-SPLITB-6347"
+  "notes": "P2 census84 2026-12-31: test extra::FamCensusEightyFourSiteWeatherStation in dino8-kernel/tests/extra/fam_censuseightyfour_tests.cpp, tables from tools/xo/family_harness/gen_censuseightyfour.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the sun and site setting site.weather_station as text of at most 64 bytes with blanks around it removed, no control characters, an empty text is refused, default \"unset\", remainder in open row D8-REVIT-SPLITB-6347"
  },
  {
   "id": "D8-REVIT-CENSUS-0530",

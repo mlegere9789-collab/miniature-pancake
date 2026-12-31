@@ -66,7 +66,8 @@ def mutants(line):
         nums = re.search(r', (\d+), (true|false)\),$', line)
         out.append(("max length changed", line.replace(", %s, %s)," % nums.groups(), ", %d, %s)," % (int(nums.group(1)) - 1, nums.group(2)))))
         out.append(("empty rule flipped", line.replace(", %s)," % nums.group(2), ", %s)," % ("false" if nums.group(2) == "true" else "true"))))
-        out.append(("default changed", line.replace('", "", ', '", "a", ', 1) if '", "", ' in line else line))
+        dm = re.match(r'(\s*ms::MkText\("[^"]+", ")([^"]*)(".*)$', line)
+        out.append(("default changed", dm.group(1) + dm.group(2) + "x" + dm.group(3)))
     return out
 
 

@@ -26,11 +26,11 @@ BASE_REF = "origin/claude/pdf-audit-i2bvwm"
 SPEC = [
     ("D8-REVIT-CENSUS-0486", "sun.study_type", "c", "still", ["still", "single_day", "multi_day"], "sun study type", "which kind of solar study a view is set up for", "revit"),
     ("D8-REVIT-CENSUS-0669", "sun.view_azimuth", "r", 180.0, (0.0, 360.0, False), "sun azimuth of a view", "the compass direction of the sun in degrees", "revit"),
-    ("D8-REVIT-CENSUS-0674", "shadow.intensity", "i", 50, (0, 100), "shadow intensity", "how dark the shadows are drawn, in per cent", "revit"),
+    ("D8-REVIT-CENSUS-0674", "shadow.intensity", "i", 50, (1, 100), "shadow intensity", "how dark the shadows are drawn, in per cent", "revit"),
     ("D8-REVIT-CENSUS-0514", "site.contour_interval", "r", 1.0, (0.0, 1000.0, True), "contour interval", "the height step between drawn terrain contour lines", "revit"),
     ("D8-REVIT-CENSUS-0523", "site.latitude", "r", 0.0, (-90.0, 90.0, False), "site latitude", "the latitude of the project in degrees", "revit"),
     ("D8-REVIT-CENSUS-0524", "site.longitude", "r", 0.0, (-180.0, 180.0, False), "site longitude", "the longitude of the project in degrees", "revit"),
-    ("D8-REVIT-CENSUS-0525", "site.weather_station", "t", "", (64, True), "weather station", "the name of the weather data station set with the location", "revit"),
+    ("D8-REVIT-CENSUS-0525", "site.weather_station", "t", "unset", (64, False), "weather station", "the name of the weather data station set with the location", "revit"),
     ("D8-REVIT-CENSUS-0530", "site.position_mode", "c", "origin", ["origin", "project_base", "survey_point"], "project position mode", "which reference point places the project in shared coordinates", "revit"),
     ("D8-REVIT-CENSUS-0494", "mass.visible", "b", False, None, "mass visibility", "whether mass elements are shown in a view", "revit"),
     ("D8-REVIT-CENSUS-2116", "sun.shadows_visible", "b", False, None, "shadows switch of a view", "whether shadows are shown in a view", "revit"),
