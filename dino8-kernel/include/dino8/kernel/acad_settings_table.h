@@ -82,7 +82,7 @@ inline std::vector<Spec> BuildRegistry() {
       MkWhole("acad.selectionpreviewlimit", 2000, 0, 100000),
       MkWhole("acad.selectionareaopacity", 25, 0, 100),
       MkWhole("acad.tooltipsize", 0, -3, 3),
-      MkReal("acad.loftmag1", 0, 0, 10000, false),
+      MkReal("acad.loftmag1", 0, -100, 100, false),
       MkReal("acad.tracewid", 0.05, 0, 1000000, true),
       MkReal("acad.psvpscale", 1, 0, 1000000, true),
       MkColour("acad.selectioneffectcolor", "#1F6FD6"),

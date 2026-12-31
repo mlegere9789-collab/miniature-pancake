@@ -76,7 +76,7 @@ SPEC = [
     ("0523", "acad.selectionpreviewlimit", "i", 2000, (0, 100000)),
     ("0520", "acad.selectionareaopacity", "i", 25, (0, 100)),
     ("0567", "acad.tooltipsize", "i", 0, (-3, 3)),
-    ("0426", "acad.loftmag1", "r", 0.0, (0.0, 10000.0, False)),
+    ("0426", "acad.loftmag1", "r", 0.0, (-100.0, 100.0, False)),
     ("0570", "acad.tracewid", "r", 0.05, (0.0, 1000000.0, True)),
     ("0495", "acad.psvpscale", "r", 1.0, (0.0, 1000000.0, True)),
     ("0522", "acad.selectioneffectcolor", "k", "#1F6FD6", None),
