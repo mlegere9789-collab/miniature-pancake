@@ -7,7 +7,7 @@
 //   SIN COS TAN  (angle)          sine, cosine, tangent; TAN is refused where the angle is an odd multiple of 90 degrees
 //   ASIN ACOS    (x)              inverse sine and cosine in degrees, x from -1 to 1 inclusive
 //   ATAN         (x)              inverse tangent in degrees, strictly between -90 and 90
-//   ATAN2        (y, x)           angle of the point (x, y) in degrees from -180 (excluded) to 180; (0, 0) is refused
+//   ATAN2        (y, x)           angle of the point (x, y) in degrees from -180 to 180 inclusive (-180 is reached for a negative x and a negative y that is too small to keep); (0, 0) is refused
 //   DEGREES RADIANS (x)           radian to degree and degree to radian
 //   LOG          (x)              natural logarithm, x above 0
 //   MAX MIN      (x1 ... xn)      largest and smallest of one or more numbers

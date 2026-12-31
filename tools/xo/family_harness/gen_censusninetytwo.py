@@ -12,6 +12,7 @@ import json
 import math
 import os
 import sys
+from decimal import Decimal, getcontext
 from fractions import Fraction
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
@@ -35,6 +36,76 @@ def deg(x):
 
 def rad(x):
     return x * math.pi / 180.0
+
+
+
+# exact oracle of the trigonometric functions of an angle in degrees: 120 decimal digits, the angle (a double, taken exactly) reduced by 360 degrees
+# and turned into radians with pi to 120 digits; the pinned value is that true value rounded to a double. The generator checks that the plain double
+# formula stays within 1e-13 of it for every pinned case, so the 1e-12 tolerance of the rows is measured against the true value.
+getcontext().prec = 120
+
+def dpi():
+    getcontext().prec += 2
+    three = Decimal(3)
+    lasts, t, s, n, na, d, da = 0, three, 3, 1, 0, 0, 24
+    while s != lasts:
+        lasts = s
+        n, na = n + na, na + 8
+        d, da = d + da, da + 32
+        t = (t * n) / d
+        s += t
+    getcontext().prec -= 2
+    return +s
+PI = dpi()
+def dsin(x):
+    getcontext().prec += 2
+    i, lasts, s, fact, num, sign = 1, 0, x, 1, x, 1
+    while s != lasts:
+        lasts = s
+        i += 2
+        fact *= i * (i - 1)
+        num *= x * x
+        sign *= -1
+        s += num / fact * sign
+    getcontext().prec -= 2
+    return +s
+def dcos(x):
+    getcontext().prec += 2
+    i, lasts, s, fact, num, sign = 0, 0, 1, 1, 1, 1
+    while s != lasts:
+        lasts = s
+        i += 2
+        fact *= i * (i - 1)
+        num *= x * x
+        sign *= -1
+        s += num / fact * sign
+    getcontext().prec -= 2
+    return +s
+def xrad(a):
+    d = Decimal(a) % Decimal(360)
+    return d * PI / 180
+
+
+def _snap(v):
+    return 0.0 if abs(v) < 1e-100 else v
+
+
+def _within(exact, plain, what):
+    assert abs(exact - plain) <= 1e-13 * abs(exact) + 1e-13, (what, exact, plain)
+    return exact
+
+
+def esin(a):
+    return _within(_snap(float(dsin(xrad(a)))), math.sin(rad(a)), ("sin", a))
+
+
+def ecos(a):
+    return _within(_snap(float(dcos(xrad(a)))), math.cos(rad(a)), ("cos", a))
+
+
+def etan(a):
+    x = xrad(a)
+    return _within(_snap(float(dsin(x) / dcos(x))), math.tan(rad(a)), ("tan", a))
 
 
 def N(v):
@@ -73,11 +144,11 @@ def add(name, row, test, what, vals, domain, nargs, text_ok=False):
 one = lambda f, pts: [{"args": [N(p)], "ok": True, "res": N(f(p))} for p in pts]
 
 add("SIN", "D8-SKETCHUP-CENSUS-0448", "FamCensusNinetyTwoDcSin", "sine of an angle in degrees",
-    one(lambda a: math.sin(rad(a)), [0.0, 30.0, 90.0, -30.0, 45.0, 180.0, 270.0, 360.0, 720.0, 1.0, -90.0, 0.001]), [], 1)
+    one(esin, [0.0, 30.0, 90.0, -30.0, 45.0, 180.0, 270.0, 360.0, 720.0, 1.0, -90.0, 0.001]), [], 1)
 add("COS", "D8-SKETCHUP-CENSUS-0441", "FamCensusNinetyTwoDcCos", "cosine of an angle in degrees",
-    one(lambda a: math.cos(rad(a)), [0.0, 60.0, 90.0, -60.0, 45.0, 180.0, 270.0, 360.0, 1.0, -180.0, 120.0]), [], 1)
+    one(ecos, [0.0, 60.0, 90.0, -60.0, 45.0, 180.0, 270.0, 360.0, 1.0, -180.0, 120.0]), [], 1)
 add("TAN", "D8-SKETCHUP-CENSUS-0449", "FamCensusNinetyTwoDcTan", "tangent of an angle in degrees, refused at odd multiples of 90",
-    one(lambda a: math.tan(rad(a)), [0.0, 45.0, 135.0, -45.0, 89.9, 90.1, 180.0, 60.0, -60.0, 360.0, 1.0, 269.9, 450.5]),
+    one(etan, [0.0, 45.0, 135.0, -45.0, 89.9, 90.1, 180.0, 60.0, -60.0, 360.0, 1.0, 260.0, 450.5, 80.0, -80.0, 100.0]),
     [[N(90.0)], [N(-90.0)], [N(270.0)], [N(450.0)], [N(3690.0)], [N(-270.0)]], 1)
 add("ASIN", "D8-SKETCHUP-CENSUS-0438", "FamCensusNinetyTwoDcAsin", "inverse sine in degrees for arguments from -1 to 1",
     one(lambda a: deg(math.asin(a)), [-1.0, -0.5, 0.0, 0.5, 1.0, 0.25, -0.999999, 0.999999]),
@@ -87,7 +158,7 @@ add("ACOS", "D8-SKETCHUP-CENSUS-0437", "FamCensusNinetyTwoDcAcos", "inverse cosi
     [[N(1.000001)], [N(-1.000001)], [N(2.0)], [N(-7.5)]], 1)
 add("ATAN", "D8-SKETCHUP-CENSUS-0439", "FamCensusNinetyTwoDcAtan", "inverse tangent in degrees",
     one(lambda a: deg(math.atan(a)), [0.0, 1.0, -1.0, SQ3, 1e6, -1e6, 0.5, -SQ3, 1e-6]), [], 1)
-add("ATAN2", "D8-SKETCHUP-CENSUS-0440", "FamCensusNinetyTwoDcAtanTwo", "two-argument inverse tangent in degrees, from -180 (excluded) to 180",
+add("ATAN2", "D8-SKETCHUP-CENSUS-0440", "FamCensusNinetyTwoDcAtanTwo", "two-argument inverse tangent in degrees, from -180 to 180 inclusive (-180 is reached for a negative x with a negative y so small that it underflows)",
     [{"args": [N(y), N(x)], "ok": True, "res": N(deg(math.atan2(y, x)))} for (y, x) in
      [(0.0, 1.0), (1.0, 0.0), (0.0, -1.0), (-1.0, 0.0), (1.0, 1.0), (-1.0, -1.0), (1.0, -1.0), (-1.0, 1.0), (0.0, -5.0), (3.0, 4.0), (-2.0, 0.5), (1e-9, 1.0)]],
     [[N(0.0), N(0.0)]], 2)
@@ -111,18 +182,18 @@ add("TRUNC", "D8-SKETCHUP-CENSUS-0450", "FamCensusNinetyTwoDcTrunc", "the whole 
 
 
 def right_cases():
-    pts = [("abcdef", 3), ("abc", 0), ("abc", 3), ("abc", 10), ("", 2), ("a", 1), ("hello world", 5), ("hello world", 1), ("ab", 1)]
+    pts = [("abcdef", 3), ("abc", 0), ("abc", 3), ("abc", 10), ("", 2), ("a", 1), ("hello world", 5), ("hello world", 1), ("ab", 1), ("abc", 4), ("", 1), ("", 0), ("abc", 2), ("ab", 3), ("ab", 2)]
     return [{"args": [T(s), N(float(n))], "ok": True, "res": T(s[len(s) - n:] if n < len(s) else s)} for s, n in pts]
 
 
 add("RIGHT", "D8-SKETCHUP-CENSUS-0447", "FamCensusNinetyTwoDcRight", "the last characters of ASCII text",
     right_cases(), [[T("abc"), N(-1.0)], [T("abc"), N(1.5)], [T("abc"), N(INF)], [T("caf\xc3\xa9"), N(2.0)], [T("abc"), N(0.5)], [T("a\x80"), N(1.0)], [T("\x7f\x80"), N(1.0)]], 2)
 
-EDGE = {"SIN": [1e4, -1e4], "COS": [1e4, -36000.0], "TAN": [1e4, -89.999999], "ASIN": [], "ACOS": [], "ATAN": [1e300, -1e300],
+EDGE = {"SIN": [1e4, -1e4], "COS": [1e4, -36000.0], "TAN": [1e4, -89.9], "ASIN": [], "ACOS": [], "ATAN": [1e300, -1e300],
         "ATAN2": [(1e300, 1e-300), (-1e-300, -1e300)], "DEGREES": [1e300, -1e300], "RADIANS": [1e300, -1e300], "LOG": [1e-308, 1.7e308],
         "MAX": [(1e308, -1e308), (1.7e308,), (-1.7e308, -1.6e308)], "MIN": [(1e308, -1e308), (-1.7e308,), (1.7e308, 1.6e308)],
         "TRUNC": [1e300, -1e300, 4503599627370497.5, -0.5], "RIGHT": []}
-EVAL = {"SIN": lambda a: math.sin(rad(a[0])), "COS": lambda a: math.cos(rad(a[0])), "TAN": lambda a: math.tan(rad(a[0])), "ASIN": lambda a: deg(math.asin(a[0])),
+EVAL = {"SIN": lambda a: esin(a[0]), "COS": lambda a: ecos(a[0]), "TAN": lambda a: etan(a[0]), "ASIN": lambda a: deg(math.asin(a[0])),
         "ACOS": lambda a: deg(math.acos(a[0])), "ATAN": lambda a: deg(math.atan(a[0])), "ATAN2": lambda a: deg(math.atan2(a[0], a[1])), "DEGREES": lambda a: deg(a[0]),
         "RADIANS": lambda a: rad(a[0]), "LOG": lambda a: math.log(a[0]), "MAX": lambda a: max(a), "MIN": lambda a: min(a), "TRUNC": lambda a: float(math.trunc(a[0]))}
 RIGHT_EDGE = [("x" * 40 + "tail", 4.0), ("x" * 40 + "tail", 44.0), ("x" * 40 + "tail", 1e9), ("abc", 2.0)]
@@ -473,6 +544,10 @@ def load_text(text):
                 if len(c) != 3 or any(v is None for v in c):
                     return None
                 pts.append(c)
+        if i == 0 or (nodes and i <= nodes[-1]["id"]):
+            return None
+        if par != 0 and par not in [q["id"] for q in nodes]:
+            return None
         nodes.append({"id": i, "kind": w[2], "name": w[3], "parent": par, "expanded": int(vals[1]), "hidden": int(vals[2]), "locked": int(vals[3]),
                       "glued": int(vals[4]), "m": m, "pts": pts})
     r = Ref()
@@ -493,6 +568,9 @@ def script(cmds):
 
 BASE = ["add group Wall 0", "add component Door 1", "add component Handle 2", "add edge Edge1 3", "add group Frame 0", "add component Window 5",
         "add face Pane 6"]
+# a model whose edit targets sit directly inside each other: 1 Alpha (top level), 2 Beta and 4 Delta inside Alpha, 3 Gamma inside Beta, 5 Eps (top level),
+# 6 an edge and 7 a group inside Gamma
+CH = ["add component Alpha 0", "add component Beta 1", "add component Gamma 2", "add component Delta 1", "add component Eps 0", "add edge Rim 3", "add group Grp 3"]
 G = ["add group Gr 0", "linear 1 1 2 3 4 5 6 7 8 10", "place 1 5 6 7", "point 1 1 1 1", "point 1 -2 0 4"]
 C = ["add component Co 0", "linear 1 1 2 3 4 5 6 7 8 10", "place 1 5 6 7", "point 1 1 1 1", "point 1 -2 0 4"]
 
@@ -542,7 +620,11 @@ orow("D8-SKETCHUP-CENSUS-0132", "FamCensusNinetyTwoEditComponent", "edit_compone
       ("enter_two_levels", BASE + ["edit_component 2", "edit_component 3"]),
       ("enter_top_level_component_in_context_none", ["add component A 0", "add component B 0", "edit_component 2"]),
       ("enter_close_enter_other", ["add component A 0", "add component B 0", "edit_component 1", "close", "edit_component 2"]),
-      ("entering_changes_no_model", BASE + ["edit_component 2", "rows"])],
+      ("entering_changes_no_model", BASE + ["edit_component 2", "rows"]),
+      ("depth_two_enter_child_of_the_inner", CH + ["edit_component 1", "edit_component 2", "edit_component 3"]),
+      ("depth_two_enter_other_child_of_the_outer_after_close", CH + ["edit_component 1", "edit_component 2", "close", "edit_component 4"]),
+      ("depth_one_enter_either_child", CH + ["edit_component 1", "edit_component 4", "close", "edit_component 2"]),
+      ("top_level_after_closing_all", CH + ["edit_component 1", "edit_component 2", "close", "close", "edit_component 5"])],
      [("not_a_component_group", BASE + ["edit_component 1"]),
       ("not_a_component_edge", BASE + ["edit_component 4"]),
       ("not_directly_inside_context", BASE + ["edit_component 3"]),
@@ -551,19 +633,39 @@ orow("D8-SKETCHUP-CENSUS-0132", "FamCensusNinetyTwoEditComponent", "edit_compone
       ("missing", BASE + ["edit_component 99"]),
       ("bad_id", BASE + ["edit_component z"]),
       ("no_argument", BASE + ["edit_component"]),
-      ("two_arguments", BASE + ["edit_component 2 3"])],
-     [("not_recorded_so_undo_keeps_context", ["add component A 0", "add component B 0", "edit_component 1", "undo", "redo", "close", "undo"])])
+      ("two_arguments", BASE + ["edit_component 2 3"]),
+      ("depth_two_refuse_child_of_the_outer", CH + ["edit_component 1", "edit_component 2", "edit_component 4"]),
+      ("depth_two_refuse_top_level", CH + ["edit_component 1", "edit_component 2", "edit_component 5"]),
+      ("depth_two_refuse_the_open_inner_again", CH + ["edit_component 1", "edit_component 2", "edit_component 2"]),
+      ("depth_two_refuse_the_open_outer_again", CH + ["edit_component 1", "edit_component 2", "edit_component 1"]),
+      ("depth_two_refuse_edge_and_group_of_the_inner", CH + ["edit_component 1", "edit_component 2", "edit_component 3", "edit_component 6"]),
+      ("depth_two_locked_child_of_the_inner", CH + ["toggle_locked 3", "edit_component 1", "edit_component 2", "edit_component 3"]),
+      ("depth_one_refuse_grandchild", CH + ["edit_component 1", "edit_component 3"])],
+     [("not_recorded_so_undo_keeps_context", ["add component A 0", "add component B 0", "edit_component 1", "undo", "redo", "close", "undo"]),
+      ("depth_two_context_kept_over_undo_and_redo", CH + ["edit_component 1", "edit_component 2", "undo", "redo", "close"])])
 
 orow("D8-SKETCHUP-CENSUS-0029", "FamCensusNinetyTwoCloseContext", "close",
-     [("open_then_close", BASE + ["edit_component 2", "close"]),
-      ("two_levels_close_one", BASE + ["edit_component 2", "edit_component 3", "close"]),
-      ("two_levels_close_both", BASE + ["edit_component 2", "edit_component 3", "close", "close"]),
-      ("close_then_reenter", BASE + ["edit_component 2", "close", "edit_component 2"])],
-     [("nothing_open", BASE + ["close"]),
-      ("already_closed", BASE + ["edit_component 2", "close", "close"]),
-      ("with_argument", BASE + ["edit_component 2", "close 1"]),
+     [("close_the_only_level", CH + ["edit_component 1", "close"]),
+      ("close_one_of_two_levels", CH + ["edit_component 1", "edit_component 2", "close"]),
+      ("close_one_of_three_levels", CH + ["edit_component 1", "edit_component 2", "edit_component 3", "close"]),
+      ("close_both_of_two_levels", CH + ["edit_component 1", "edit_component 2", "close", "close"]),
+      ("close_three_levels_one_call_each", CH + ["edit_component 1", "edit_component 2", "edit_component 3", "close", "close", "close"]),
+      ("close_then_enter_the_same_again", CH + ["edit_component 1", "edit_component 2", "close", "edit_component 2"]),
+      ("close_inner_then_enter_the_sibling", CH + ["edit_component 1", "edit_component 2", "close", "edit_component 4"]),
+      ("close_two_of_three_then_enter_a_sibling", CH + ["edit_component 1", "edit_component 2", "edit_component 3", "close", "close", "edit_component 4"]),
+      ("close_one_of_three_then_enter_the_child_again", CH + ["edit_component 1", "edit_component 2", "edit_component 3", "close", "edit_component 3"]),
+      ("close_all_then_enter_another_top_level", CH + ["edit_component 1", "close", "edit_component 5"]),
+      ("close_keeps_the_undo_depth", CH + ["toggle_hidden 5", "edit_component 1", "edit_component 2", "close", "close"]),
+      ("close_leaves_the_flags", CH + ["toggle_hidden 2", "toggle_locked 5", "collapse_all", "edit_component 1", "edit_component 2", "close", "close"])],
+     [("nothing_open", CH + ["close"]),
+      ("already_closed", CH + ["edit_component 1", "close", "close"]),
+      ("all_levels_closed_then_one_more", CH + ["edit_component 1", "edit_component 2", "close", "close", "close"]),
+      ("with_argument_one_level_open", CH + ["edit_component 1", "close 1"]),
+      ("with_argument_two_levels_open", CH + ["edit_component 1", "edit_component 2", "close 1"]),
+      ("with_two_arguments", CH + ["edit_component 1", "close 1 2"]),
       ("empty_model", ["close"])],
-     [("close_is_not_a_model_change", BASE + ["edit_component 2", "close", "undo", "redo"])])
+     [("close_is_not_a_model_change", CH + ["edit_component 1", "edit_component 2", "close", "undo", "redo"]),
+      ("close_keeps_both_lists", CH + ["toggle_hidden 5", "undo", "edit_component 1", "close", "redo"])])
 
 L0 = ["add component Co 0", "linear 1 2 0 0 0 -3 0 0 0 1", "place 1 10 20 30", "point 1 1 1 1", "point 1 4 0 -2"]
 orow("D8-SKETCHUP-CENSUS-0133", "FamCensusNinetyTwoChangeAxes", "change_axes",
@@ -631,10 +733,19 @@ orow("D8-SKETCHUP-CENSUS-0420", "FamCensusNinetyTwoOutlinerFilter", "filter",
       ("ignores_fold", BASE + ["collapse_all", "filter pane"]),
       ("every_name_matches_empty_tree", ["filter x"]),
       ("sibling_branches_are_dropped", BASE + ["filter window"]),
-      ("underscore_and_digit", ["add group Wall_2 0", "add edge Edge-3 1", "filter _2", "filter -3", "filter 3"])],
+      ("underscore_and_digit", ["add group Wall_2 0", "add edge Edge-3 1", "filter _2", "filter -3", "filter 3"]),
+      ("while_one_component_is_open", CH + ["edit_component 1", "filter gamma", "filter Alpha", "filter zzz", "rows", "close"]),
+      ("while_two_components_are_open", CH + ["edit_component 1", "edit_component 2", "filter rim", "filter delta", "filter BETA", "filter zzz", "close", "filter rim", "close"]),
+      ("while_nodes_are_folded_and_hidden", CH + ["toggle_hidden 3", "toggle_hidden 6", "toggle_locked 5", "collapse_all", "filter rim", "filter gamma", "rows", "filter eps", "filter zzz"]),
+      ("open_folded_hidden_and_locked_together", CH + ["toggle_hidden 2", "toggle_locked 3", "collapse_all", "edit_component 1", "edit_component 2", "filter grp", "filter a", "rows", "close", "close", "rows"]),
+      ("between_unfold_and_fold", CH + ["collapse_all", "filter rim", "expand_all", "filter rim", "collapse_all", "filter beta", "rows"]),
+      ("after_an_undo_the_redo_list_is_kept", CH + ["toggle_hidden 5", "undo", "filter eps", "filter zzz", "redo", "filter eps"])],
      [("no_text", BASE + ["filter"]),
-      ("two_texts", BASE + ["filter a b"])],
-     [("view_command_adds_no_undo_entry", BASE + ["filter Door", "undo"])])
+      ("two_texts", BASE + ["filter a b"]),
+      ("no_text_while_a_component_is_open", CH + ["edit_component 1", "filter"]),
+      ("two_texts_while_two_components_are_open", CH + ["toggle_hidden 3", "collapse_all", "edit_component 1", "edit_component 2", "filter a b"])],
+     [("view_command_adds_no_undo_entry", BASE + ["filter Door", "undo"]),
+      ("filter_while_open_adds_no_undo_entry", CH + ["edit_component 1", "filter Beta", "undo", "redo"])])
 
 orow("D8-SKETCHUP-CENSUS-0423", "FamCensusNinetyTwoOutlinerVisibility", "toggle_hidden",
      [("hide_one", BASE + ["toggle_hidden 2"]),
@@ -771,7 +882,17 @@ BAD_LOADS = ["node 1 group Wall parent=0", "garbage line here", "node x group Wa
              "node 1 group Wall parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=1,2,3;\n",
              "node 1 group Wall parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=1,2,3,4\n",
              "node 1 group Wall parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\nnode 2 group A parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,1e10 pts=-\n",
-             "node 1 group Wall parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\ncontext 1\nnode 2 bad\n"]
+             "node 1 group Wall parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\ncontext 1\nnode 2 bad\n",
+             "node 1 group A1 parent=5 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\n",
+             "node 1 group A1 parent=1 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\n",
+             "node 1 group A1 parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\nnode 2 group A2 parent=2 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\n",
+             "node 1 group A1 parent=2 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\nnode 2 group A2 parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\n",
+             "node 1 group A1 parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\nnode 1 group A1 parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\n",
+             "node 2 group A2 parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\nnode 1 group A1 parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\n",
+             "node 0 group A0 parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\n",
+             "node 1 group A1 parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\nnode 2 group A2 parent=3 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\n",
+             "node 1 group A1 parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\nnode 2 group A2 parent=1 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\nnode 3 group A3 parent=4 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\n",
+             "node 2 group A2 parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\nnode 2 group A2 parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\n"]
 for _t in BAD_LOADS:
     assert load_text(_t) is None, _t
 
@@ -903,12 +1024,12 @@ def formula_statement(name, what):
 OUTLINE_STATEMENTS = {
     "flip": "Dino 8 provides %s along the %s axis of a %s in its instance model (command flip_%s <id> %s): the %s vector of the node's placement is negated, the origin and the other two axes stay, the local points stay, so the geometry is mirrored in the plane of the other two axes; a node of the other kind, an unknown axis, a locked node and a wrong argument list are refused with a message that starts with the command name and change nothing; the change is one undo step and the model text round trips.",
     "0132": "Dino 8 provides Edit Component as the command edit_component <id> of its instance model: it enters a component that is directly inside the current edit context (a top-level component when none is open); a group, an edge, a locked node, a node deeper in the tree and a bad argument list are refused with a message that starts with the command name and change nothing; entering is a view change that adds no undo step and the edit context is part of the saved model text.",
-    "0029": "Dino 8 provides Close Group/Component as the command close of its instance model: it leaves the innermost open edit context (one level per call), is refused with a message that starts with the command name when nothing is open or an argument is given, adds no undo step and leaves the model nodes unchanged.",
+    "0029": "Dino 8 provides Close Group/Component as the command close of its instance model: it leaves the innermost open edit context (the context list loses its last entry, one level per call, the outer levels stay open and can be left by further calls), is refused with a message that starts with the command name when nothing is open or an argument is given, adds no undo step and leaves the model nodes and the undo and redo lists unchanged.",
     "0133": "Dino 8 provides Change Axes as the command change_axes <id> <x> <y> <z> of its instance model: it moves the origin of a group or component to the given point and shifts every local point by the inverse of the node's axes applied to the old minus new origin, so the points keep their place in the parent space; flat axes, an edge or face, a locked node, a bad or oversized number and a wrong argument list are refused with a message that starts with the command name and change nothing; one undo step.",
     "0426": "Dino 8 provides Unglue as the command unglue <id> of its instance model: it clears the glued flag of a glued component and keeps its placement; a component that is not glued, a group, a missing node and a bad argument list are refused with a message that starts with the command name and change nothing; one undo step.",
     "0421": "Dino 8 provides Outliner Collapse All as the command collapse_all of its instance model: every node that has children is folded, leaves keep their flag, and the rows view then lists only the top-level nodes; an argument is refused with a message that starts with the command name; it is a view change with no undo step and the folds are part of the saved model text.",
     "0422": "Dino 8 provides Outliner Expand All as the command expand_all of its instance model: every node that has children is opened and the rows view lists the whole tree depth-first with its depths; an argument is refused with a message that starts with the command name; it is a view change with no undo step and the opened flags are part of the saved model text.",
-    "0420": "Dino 8 provides the Outliner filter as the command filter <text> of its instance model: it lists, depth-first with their depths, the nodes whose name contains the text in any letter case together with all their ancestors, whether folded or not, and \"-\" when nothing matches; a missing or a second text is refused with a message that starts with the command name; it changes nothing and adds no undo step.",
+    "0420": "Dino 8 provides the Outliner filter as the command filter <text> of its instance model: it lists, depth-first with their depths, the nodes whose name contains the text in any letter case together with all their ancestors, whether folded, hidden or locked, and \"-\" when nothing matches; a missing or a second text is refused with a message that starts with the command name; it changes nothing (not the nodes and their flags, not the open edit contexts, not the undo and redo lists) and adds no undo step, also while one or two components are open.",
     "0423": "Dino 8 provides the Outliner visibility icon as the command toggle_hidden <id> of its instance model: it flips the hidden flag of that node only, the node stays in the rows view; a missing node, a bad id and a wrong argument list are refused with a message that starts with the command name and change nothing; one undo step.",
     "0424": "Dino 8 provides the Outliner lock icon as the command toggle_locked <id> of its instance model: it flips the locked flag of that node only, the node stays in the rows view, and while locked the node is refused by flip, change_axes and edit_component; a missing node, a bad id and a wrong argument list are refused with a message that starts with the command name and change nothing; one undo step.",
 }

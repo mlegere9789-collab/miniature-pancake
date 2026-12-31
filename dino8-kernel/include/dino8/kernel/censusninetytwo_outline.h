@@ -165,6 +165,9 @@ class Model {
           if (c.size() != 3 || !ParseReal(c[0], a[0]) || !ParseReal(c[1], a[1]) || !ParseReal(c[2], a[2])) return false;
           n.pts.push_back(a);
         }
+      // ids grow from 1 and a parent is a node that came earlier (or 0), as in every model the commands build; text that says otherwise is refused
+      if (n.id == 0 || (!ns.empty() && n.id <= ns.back().id)) return false;
+      if (n.parent != 0 && !Holds(ns, n.parent)) return false;
       ns.push_back(n);
     }
     nodes_ = ns;
@@ -177,6 +180,11 @@ class Model {
   std::vector<int> context_;
   std::vector<std::vector<Node>> undo_, redo_;
 
+  static bool Holds(const std::vector<Node>& ns, int id) {
+    for (const Node& q : ns)
+      if (q.id == id) return true;
+    return false;
+  }
   static std::vector<std::string> Words(const std::string& s) {
     std::vector<std::string> w;
     std::string cur;
