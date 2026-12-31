@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 53,
+"original": "ms::MkSwitch(\"publish.password_protect\", false),",
+"mutated": "ms::MkSwitch(\"publish.password_protect\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 53,
+"original": "ms::MkSwitch(\"publish.password_protect\", false),",
+"mutated": "ms::MkSwitch(\"publish.password_protectx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

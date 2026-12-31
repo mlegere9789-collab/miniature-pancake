@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 62,
+"original": "ms::MkSwitch(\"pdf.export_combine_files\", false),",
+"mutated": "ms::MkSwitch(\"pdf.export_combine_files\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 62,
+"original": "ms::MkSwitch(\"pdf.export_combine_files\", false),",
+"mutated": "ms::MkSwitch(\"pdf.export_combine_filesx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

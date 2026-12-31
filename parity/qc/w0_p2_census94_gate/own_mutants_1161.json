@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 42,
+"original": "ms::MkText(\"plot.device_name\", \"None\", 128, false),",
+"mutated": "ms::MkText(\"plot.device_name\", \"NoneX\", 128, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 42,
+"original": "ms::MkText(\"plot.device_name\", \"None\", 128, false),",
+"mutated": "ms::MkText(\"plot.device_namex\", \"None\", 128, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 42,
+"original": "ms::MkText(\"plot.device_name\", \"None\", 128, false),",
+"mutated": "ms::MkText(\"plot.device_name\", \"None\", 129, false),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 42,
+"original": "ms::MkText(\"plot.device_name\", \"None\", 128, false),",
+"mutated": "ms::MkText(\"plot.device_name\", \"None\", 127, false),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 42,
+"original": "ms::MkText(\"plot.device_name\", \"None\", 128, false),",
+"mutated": "ms::MkText(\"plot.device_name\", \"None\", 128, true),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

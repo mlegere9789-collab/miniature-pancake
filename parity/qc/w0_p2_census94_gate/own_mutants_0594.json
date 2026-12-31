@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 31,
+"original": "ms::MkChoice(\"layout.layer_override_display\", {\"hidden\", \"shown\", \"highlighted\"}, \"shown\"),",
+"mutated": "ms::MkChoice(\"layout.layer_override_display\", {\"hidden\", \"shown\", \"highlighted\"}, \"hidden\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 31,
+"original": "ms::MkChoice(\"layout.layer_override_display\", {\"hidden\", \"shown\", \"highlighted\"}, \"shown\"),",
+"mutated": "ms::MkChoice(\"layout.layer_override_displayx\", {\"hidden\", \"shown\", \"highlighted\"}, \"shown\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 31,
+"original": "ms::MkChoice(\"layout.layer_override_display\", {\"hidden\", \"shown\", \"highlighted\"}, \"shown\"),",
+"mutated": "ms::MkChoice(\"layout.layer_override_display\", {\"hiddenz\", \"shown\", \"highlighted\"}, \"shown\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 31,
+"original": "ms::MkChoice(\"layout.layer_override_display\", {\"hidden\", \"shown\", \"highlighted\"}, \"shown\"),",
+"mutated": "ms::MkChoice(\"layout.layer_override_display\", {\"hidden\", \"shown\"}, \"shown\"),",
+"status": "killed",
+"round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 31,
+"original": "ms::MkChoice(\"layout.layer_override_display\", {\"hidden\", \"shown\", \"highlighted\"}, \"shown\"),",
+"mutated": "ms::MkChoice(\"layout.layer_override_display\", {\"hidden\", \"shown\", \"highlighted\", \"zz\"}, \"shown\"),",
+"status": "killed",
+"round": "word added"
+}
+]

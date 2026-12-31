@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 44,
+"original": "ms::MkSwitch(\"plot.centered\", true),",
+"mutated": "ms::MkSwitch(\"plot.centered\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 44,
+"original": "ms::MkSwitch(\"plot.centered\", true),",
+"mutated": "ms::MkSwitch(\"plot.centeredx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

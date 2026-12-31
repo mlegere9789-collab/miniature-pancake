@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 55,
+"original": "ms::MkText(\"sheetset.view_category\", \"\", 64, true),",
+"mutated": "ms::MkText(\"sheetset.view_category\", \"X\", 64, true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 55,
+"original": "ms::MkText(\"sheetset.view_category\", \"\", 64, true),",
+"mutated": "ms::MkText(\"sheetset.view_categoryx\", \"\", 64, true),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 55,
+"original": "ms::MkText(\"sheetset.view_category\", \"\", 64, true),",
+"mutated": "ms::MkText(\"sheetset.view_category\", \"\", 65, true),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 55,
+"original": "ms::MkText(\"sheetset.view_category\", \"\", 64, true),",
+"mutated": "ms::MkText(\"sheetset.view_category\", \"\", 63, true),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/publish_print_settings_census94.h",
+"line": 55,
+"original": "ms::MkText(\"sheetset.view_category\", \"\", 64, true),",
+"mutated": "ms::MkText(\"sheetset.view_category\", \"\", 64, false),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]
