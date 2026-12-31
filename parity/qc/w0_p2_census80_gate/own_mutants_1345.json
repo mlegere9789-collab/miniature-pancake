@@ -38,5 +38,21 @@
 "mutated": "MkText(\"schedule.header_group\", \"\", 40, false),",
 "status": "killed",
 "round": "empty text flag flipped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 259,
+"original": "if (static_cast<unsigned char>(c) < 0x20 || c == 0x7f) { msg = sp.key + \": control characters are not allowed\"; return false; }",
+"mutated": "if (static_cast<unsigned char>(c) < 0x1f || c == 0x7f) { msg = sp.key + \": control characters are not allowed\"; return false; }",
+"status": "killed",
+"round": "control character edge lowered to 0x1f"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 261,
+"original": "if (t.size() > sp.max_len) { msg = sp.key + \": too long\"; return false; }",
+"mutated": "if (raw.size() > sp.max_len) { msg = sp.key + \": too long\"; return false; }",
+"status": "killed",
+"round": "length counted before blanks are removed"
 }
 ]
