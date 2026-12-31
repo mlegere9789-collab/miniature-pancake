@@ -181,6 +181,27 @@ def check_spec_defaults():
 
 
 # ------------------------------------------------------------------------------------------------------------------ case lists
+SIBLINGS = {"0678": ["slow", "best", "accurately"], "0723": ["bottom", "left", "global"], "0752": ["world", "local", "tangents"]}
+
+
+def neighbour_words(spec):
+    """words next to the declared list of a choice setting that must be refused: for numeric words the powers of two (and 0 and 3) around the
+    list, past both ends (next doubling, previous halving) and in gaps; for plain words a few sibling words (all computed, none declared)"""
+    par = spec[4]
+    nums = [int(w) for w in par if w.isdigit()]
+    out = []
+    if nums:
+        top = max(nums) * 2
+        chain = {0, 3, top}
+        v = 1
+        while v <= top:
+            chain.add(v)
+            v *= 2
+        out = [str(n) for n in sorted(chain) if str(n) not in par]
+    out += [w for w in SIBLINGS.get(spec[0], []) if w not in par]
+    return out
+
+
 def offers(spec):
     """(accepted [(input, canonical)], refused [input]) from the model"""
     kind, par = spec[2], spec[4]
@@ -191,7 +212,7 @@ def offers(spec):
     elif kind == "c":
         for w in par:
             cands += [w, w.upper(), "  " + w.capitalize() + " ", w + "x", w[:-1] if len(w) > 1 else w + "0", w + " " + w, "x" + w]
-        cands += ["", "other", " ", "-1", "9", "zz"]
+        cands += ["", "other", " ", "-1", "9", "zz"] + neighbour_words(spec)
     elif kind == "i":
         lo, hi = par
         mid = (lo + hi) // 2
@@ -221,7 +242,8 @@ def offers(spec):
         cands = ["#a1B2c3", "a1B2c3", "#000000", "#FFFFFF", " #ff00ff ", "123456", "#abcdef", "ABCDEF", "", "#fff", "#12345", "#1234567", "#GGGGGG", "##112233", "12 456", "#12345g", "rgb(1,2,3)", "#", "0x112233", "#12-456"]
     elif kind == "t":
         mx, empty = par
-        cands = ["x", "  padded  ", "a b", "a" * mx, "a" * (mx + 1), "", "   ", "tab\tinside", "line\nbreak", "ctl\001", "del\177", "\tlead", "trail \t", " ", "\t", "\t\t", "caf\u00e9", "\u00e9" * (mx // 2), "\u00e9" * (mx // 2 + 1), "a" * (mx - 1) + " "]
+        cands = ["x", "  padded  ", "a b", "a" * mx, "a" * (mx + 1), "", "   ", "tab\tinside", "line\nbreak", "ctl\001", "del\177", "\tlead", "trail \t", " ", "\t", "\t\t", "caf\u00e9",
+                "//fonts/a.b", "C:\\x", "~", "a=b", "=", "#lead", "a;b,c", "!\"$%&'()*+-./:<>?@[]^_`{|}", "x\037y", "\037", "a\037", "\037a", "x\036y", "x y", "~~", "a~", "x~", "\u00e9" * (mx // 2), "\u00e9" * (mx // 2 + 1), "a" * (mx - 1) + " "]
     acc, rej, seen = [], [], set()
     for c in cands:
         if c in seen:
@@ -335,6 +357,8 @@ def load_cases(spec, acc, rej):
     texts = ["", "%s=%s\n" % (key, a1), "%s=%s\n%s=%s\n" % (key, a1, key, a2), "nosuch.key=1\n%s=%s\n" % (key, a1), "%s %s\n" % (key, a1), "  %s = %s  \r\n# comment\n\n%s\n" % (key, a1, "   "),
              "%s=%s\nx" % (key, a1), "%s=%s\n\n\n" % (key, a1), "\n%s=%s" % (key, a1), "x", "%s=%s\r\n%s=zz\r\n" % (key, a1, key), "junk\n%s=%s\n" % (key, a1), "%s=%s\njunk\n" % (key, a1),
              "%s\n" % key, "=%s\n" % a1, "%s=%s" % (key, a1), "# %s=%s\n" % (key, a1)]
+    if spec[2] == "t":
+        texts += ["%s=a=b\n" % key, "%s==\n" % key, "%s=#x=y\n" % key]
     if bad_value is not None:
         texts.append("%s=%s\n" % (key, bad_value.replace("\n", "").replace("\r", "")) if "\n" not in bad_value and "\r" not in bad_value else "%s=zz\n" % key)
         texts.append("%s=%s\n%s=%s\n" % (key, a1, key, "zz" if spec[2] != "t" else "a\001"))

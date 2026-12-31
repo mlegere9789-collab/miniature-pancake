@@ -12,6 +12,8 @@ import re
 import shutil
 import subprocess
 import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import gen_censusfifty as gen
 from concurrent.futures import ThreadPoolExecutor
 
 HDR = "dino8-kernel/include/dino8/kernel/scene_settings_table.h"
@@ -40,6 +42,9 @@ def mutants(line):
         ws = [w.strip() for w in words.split(",")]
         out.append(("word dropped", line.replace("{" + words + "}", "{" + ", ".join(ws[:-1]) + "}")))
         out.append(("word added", line.replace("{" + words + "}", "{" + words + ', "zz"}')))
+        spec = [x for x in gen.SPEC if x[1] == key][0]
+        for nb in gen.neighbour_words(spec):
+            out.append(("neighbour word added: " + nb, line.replace("{" + words + "}", "{" + words + ', "%s"}' % nb)))
         out.append(("first word renamed", line.replace(ws[0], '"' + ws[0].strip('"') + 'x"', 1)))
         d = re.search(r'\}, ("[^"]*")\)', rest).group(1)
         other = ws[0] if ws[0] != d else ws[1]
@@ -65,6 +70,15 @@ def mutants(line):
     return out
 
 
+EXTRA = [  # (file, original text, mutated text, round) - single-site edits of claimed lines outside the registry
+    ("dino8-kernel/include/dino8/kernel/model_settings_table.h", "< 0x20 ||", "< 0x1f ||", "control limit 0x20 -> 0x1f"),
+    ("dino8-kernel/include/dino8/kernel/model_settings_table.h", "< 0x20 ||", "< 0x21 ||", "control limit 0x20 -> 0x21"),
+    ("dino8-kernel/include/dino8/kernel/model_settings_table.h", "|| c == 0x7f)", "|| c == 0x7f || c == 0x7e)", "extra refused character ~"),
+    ("dino8-kernel/include/dino8/kernel/model_settings_table.h", "|| c == 0x7f)", "|| c == 0x7e)", "DEL accepted, ~ refused"),
+    ("dino8-kernel/include/dino8/kernel/scene_settings_table.h", "t.find('=')", "t.rfind('=')", "Load splits at the last equals sign"),
+]
+
+
 def main():
     wt, scratch, outd = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2]), os.path.abspath(sys.argv[3])
     os.makedirs(scratch, exist_ok=True)
@@ -87,15 +101,25 @@ def main():
                 continue
             jobs.append((r["id"], idx[0] + 1, rnd, mut, n))
 
+    srcs = {HDR: src}
+    for f, _, _, _ in EXTRA:
+        if f not in srcs:
+            srcs[f] = open(os.path.join(wt, f)).read().split("\n")
+    for n, (f, old, new_, rnd) in enumerate(EXTRA):
+        idx = [i for i, ln in enumerate(srcs[f]) if old in ln]
+        assert len(idx) == 1, (f, old)
+        jobs.append(("EXTRA", idx[0] + 1, rnd, srcs[f][idx[0]].replace(old, new_), 900 + n, f))
+    jobs = [j if len(j) == 6 else j + (HDR,) for j in jobs]
+
     def one(j):
-        rid, line, rnd, mut, n = j
+        rid, line, rnd, mut, n, f = j
         d = os.path.join(scratch, "ovl_%s_%d" % (rid[-4:], n))
         shutil.rmtree(d, ignore_errors=True)
-        dst = os.path.join(d, os.path.dirname(HDR).replace("dino8-kernel/include/", ""))
+        dst = os.path.join(d, os.path.dirname(f).replace("dino8-kernel/include/", ""))
         os.makedirs(dst)
-        lines = list(src)
+        lines = list(srcs[f])
         lines[line - 1] = mut
-        open(os.path.join(dst, os.path.basename(HDR)), "w").write("\n".join(lines))
+        open(os.path.join(dst, os.path.basename(f)), "w").write("\n".join(lines))
         exe = os.path.join(d, "t.bin")
         c = run(["g++"] + flags + ["-I" + d, "-I" + inc, "-I" + T, "-I" + os.path.join(T, "extra"), main_cpp, os.path.join(T, "test_registry.cpp"), os.path.join(T, "extra", "fam_censusfifty_tests.cpp"), "-o", exe, "-lpthread"])
         if c.returncode:
@@ -105,12 +129,17 @@ def main():
             status = "killed" if (r.returncode or "FAILED:" in r.stdout) else "survived"
         shutil.rmtree(d, ignore_errors=True)
         print(status, rid, rnd, flush=True)
-        return {"file": HDR, "line": line, "original": src[line - 1].strip(), "mutated": mut.strip(), "status": status, "round": rnd, "_row": rid}
+        return {"file": f, "line": line, "original": srcs[f][line - 1].strip(), "mutated": mut.strip(), "status": status, "round": rnd, "_row": rid}
     with ThreadPoolExecutor(max_workers=2) as ex:
         res = list(ex.map(one, jobs))
     by = {}
     for r in res:
-        by.setdefault(r.pop("_row"), []).append(r)
+        rid = r.pop("_row")
+        if rid == "EXTRA":
+            for t in ("D8-BLENDER-CENSUS-1197", "D8-BLENDER-CENSUS-1198"):
+                by.setdefault(t, []).append(dict(r))
+        else:
+            by.setdefault(rid, []).append(r)
     for rid, recs in by.items():
         json.dump([x for x in recs if x["status"] != "compile_failed"], open(os.path.join(outd, "own_mutants_%s.json" % rid[-4:]), "w"), indent=1)
     surv = [r for r in res if r["status"] == "survived"]
