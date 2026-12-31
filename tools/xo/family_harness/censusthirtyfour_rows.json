@@ -426,7 +426,7 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "the view parameter exposure is declared in the template model as a number from -5 to 5 with default 0: every declared value is accepted and stored in its canonical text (7 accepted texts), 14 other texts are refused with a message that names exposure and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+    "text": "the view parameter exposure is declared in the template model as a number from -5 to 5 with default 0: every declared value is accepted and stored in its canonical text (13 accepted texts), 14 other texts are refused with a message that names exposure and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
    },
    {
     "id": "c2",
@@ -445,8 +445,8 @@
     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
    }
   ],
-  "cases": 54,
-  "corpus": "tables of 54 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "cases": 60,
+  "corpus": "tables of 60 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "exact text, flag and count equality; no numeric tolerance"
@@ -578,7 +578,7 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "the view parameter view_range_cut_height is declared in the template model as a number from 0 to 10 with default 1.2: every declared value is accepted and stored in its canonical text (8 accepted texts), 14 other texts are refused with a message that names view_range_cut_height and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
+    "text": "the view parameter view_range_cut_height is declared in the template model as a number from 0 to 10 with default 1.2: every declared value is accepted and stored in its canonical text (14 accepted texts), 14 other texts are refused with a message that names view_range_cut_height and what is expected, the refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other parameter"
    },
    {
     "id": "c2",
@@ -597,8 +597,8 @@
     "text": "the template saves to text (one line per flag or value) and loads back to the same state, a load that has a line without an equals sign, an unknown or repeated name or a refused value is refused with the line number and leaves the state as it was, a flag the text does not name takes its default, and a flag change and its load are undone and redone"
    }
   ],
-  "cases": 55,
-  "corpus": "tables of 55 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
+  "cases": 61,
+  "corpus": "tables of 61 cases in tools/xo/family_harness/gen_censusthirtyfour.py (independent Python model of the declared settings table and closed-form schedule layout), grouped into 5 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "exact text, flag and count equality; no numeric tolerance"
