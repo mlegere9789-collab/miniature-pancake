@@ -1,0 +1,11 @@
+[
+ {
+  "gate": "profile",
+  "file": "dino8-kernel/src/interop_profile.cpp",
+  "line": 16,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "label": "equivalent",
+  "reason": "Trim returns the empty string for a text of only blanks; `return \"\"` and `return {}` both construct the same empty std::string, so no observable behaviour differs."
+ }
+]
