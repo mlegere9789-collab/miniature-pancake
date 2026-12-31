@@ -1,0 +1,1562 @@
+[
+ {
+  "id": "D8-REVIT-CENSUS-1185",
+  "test": "extra::FamCensusFortyFiveParameterTypeVolume",
+  "op": "ParameterTypeValues and Table",
+  "statement": "Dino 8 parameter value type volume (kernel declared_values): declared as a number from 0 to 1000000 with default 0; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the value and what is expected and leaves the value as it was; the values save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the parameter dialogs and the families that carry the parameter, units and unit conversion of the quantity, the full value domain of the reference application's type, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the parameter value type volume is declared as a number from 0 to 1000000 with default 0: every declared value is accepted and stored in its canonical text (15 accepted texts), 16 other texts are refused with a message that names volume and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+   },
+   {
+    "id": "c2",
+    "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of volume are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 47,
+  "corpus": "tables of 47 cases in tools/xo/family_harness/gen_censusfortyfive.py (independent Python model of the declared values table; dates checked with the datetime module), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-9901",
+  "group": "paramtype",
+  "notes": "P2 census45 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyfive_tests.cpp, data from tools/xo/family_harness/gen_censusfortyfive.py) of the kernel code ParameterTypeValues and Table in sq45_declared_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-9901; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1186",
+  "test": "extra::FamCensusFortyFiveParameterTypeAngle",
+  "op": "ParameterTypeValues and Table",
+  "statement": "Dino 8 parameter value type angle (kernel declared_values): declared as a number from -360 to 360 with default 0; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the value and what is expected and leaves the value as it was; the values save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the parameter dialogs and the families that carry the parameter, units and unit conversion of the quantity, the full value domain of the reference application's type, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the parameter value type angle is declared as a number from -360 to 360 with default 0: every declared value is accepted and stored in its canonical text (15 accepted texts), 16 other texts are refused with a message that names angle and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+   },
+   {
+    "id": "c2",
+    "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of angle are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 47,
+  "corpus": "tables of 47 cases in tools/xo/family_harness/gen_censusfortyfive.py (independent Python model of the declared values table; dates checked with the datetime module), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-9902",
+  "group": "paramtype",
+  "notes": "P2 census45 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyfive_tests.cpp, data from tools/xo/family_harness/gen_censusfortyfive.py) of the kernel code ParameterTypeValues and Table in sq45_declared_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-9902; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1187",
+  "test": "extra::FamCensusFortyFiveParameterTypeNumber",
+  "op": "ParameterTypeValues and Table",
+  "statement": "Dino 8 parameter value type number (kernel declared_values): declared as a number from -1000000 to 1000000 with default 0; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the value and what is expected and leaves the value as it was; the values save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the parameter dialogs and the families that carry the parameter, units and unit conversion of the quantity, the full value domain of the reference application's type, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the parameter value type number is declared as a number from -1000000 to 1000000 with default 0: every declared value is accepted and stored in its canonical text (15 accepted texts), 16 other texts are refused with a message that names number and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+   },
+   {
+    "id": "c2",
+    "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of number are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 47,
+  "corpus": "tables of 47 cases in tools/xo/family_harness/gen_censusfortyfive.py (independent Python model of the declared values table; dates checked with the datetime module), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-9903",
+  "group": "paramtype",
+  "notes": "P2 census45 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyfive_tests.cpp, data from tools/xo/family_harness/gen_censusfortyfive.py) of the kernel code ParameterTypeValues and Table in sq45_declared_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-9903; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1188",
+  "test": "extra::FamCensusFortyFiveParameterTypeInteger",
+  "op": "ParameterTypeValues and Table",
+  "statement": "Dino 8 parameter value type integer (kernel declared_values): declared as a whole number from -1000000 to 1000000 with default 0; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the value and what is expected and leaves the value as it was; the values save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the parameter dialogs and the families that carry the parameter, units and unit conversion of the quantity, the full value domain of the reference application's type, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the parameter value type integer is declared as a whole number from -1000000 to 1000000 with default 0: every declared value is accepted and stored in its canonical text (8 accepted texts), 14 other texts are refused with a message that names integer and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+   },
+   {
+    "id": "c2",
+    "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of integer are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 38,
+  "corpus": "tables of 38 cases in tools/xo/family_harness/gen_censusfortyfive.py (independent Python model of the declared values table; dates checked with the datetime module), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-9904",
+  "group": "paramtype",
+  "notes": "P2 census45 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyfive_tests.cpp, data from tools/xo/family_harness/gen_censusfortyfive.py) of the kernel code ParameterTypeValues and Table in sq45_declared_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-9904; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1189",
+  "test": "extra::FamCensusFortyFiveParameterTypeYesNo",
+  "op": "ParameterTypeValues and Table",
+  "statement": "Dino 8 parameter value type yes_no (kernel declared_values): declared as one of no, yes with default no; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the value and what is expected and leaves the value as it was; the values save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the parameter dialogs and the families that carry the parameter, units and unit conversion of the quantity, the full value domain of the reference application's type, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the parameter value type yes_no is declared as one of no, yes with default no: every declared value is accepted and stored in its canonical text (2 accepted texts), 7 other texts are refused with a message that names yes_no and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+   },
+   {
+    "id": "c2",
+    "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of yes_no are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 25,
+  "corpus": "tables of 25 cases in tools/xo/family_harness/gen_censusfortyfive.py (independent Python model of the declared values table; dates checked with the datetime module), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-9905",
+  "group": "paramtype",
+  "notes": "P2 census45 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyfive_tests.cpp, data from tools/xo/family_harness/gen_censusfortyfive.py) of the kernel code ParameterTypeValues and Table in sq45_declared_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-9905; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1190",
+  "test": "extra::FamCensusFortyFiveParameterTypeText",
+  "op": "ParameterTypeValues and Table",
+  "statement": "Dino 8 parameter value type text (kernel declared_values): declared as printable ASCII text of 0 to 255 characters with default empty; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the value and what is expected and leaves the value as it was; the values save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the parameter dialogs and the families that carry the parameter, units and unit conversion of the quantity, the full value domain of the reference application's type, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the parameter value type text is declared as printable ASCII text of 0 to 255 characters with default empty: every declared value is accepted and stored in its canonical text (8 accepted texts), 8 other texts are refused with a message that names text and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+   },
+   {
+    "id": "c2",
+    "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of text are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 36,
+  "corpus": "tables of 36 cases in tools/xo/family_harness/gen_censusfortyfive.py (independent Python model of the declared values table; dates checked with the datetime module), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-9906",
+  "group": "paramtype",
+  "notes": "P2 census45 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyfive_tests.cpp, data from tools/xo/family_harness/gen_censusfortyfive.py) of the kernel code ParameterTypeValues and Table in sq45_declared_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-9906; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1191",
+  "test": "extra::FamCensusFortyFiveParameterTypeMaterial",
+  "op": "ParameterTypeValues and Table",
+  "statement": "Dino 8 parameter value type material (kernel declared_values): declared as one of none, concrete, steel, timber, glass, brick, aluminium with default none; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the value and what is expected and leaves the value as it was; the values save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the parameter dialogs and the families that carry the parameter, units and unit conversion of the quantity, the full value domain of the reference application's type, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the parameter value type material is declared as one of none, concrete, steel, timber, glass, brick, aluminium with default none: every declared value is accepted and stored in its canonical text (7 accepted texts), 7 other texts are refused with a message that names material and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+   },
+   {
+    "id": "c2",
+    "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of material are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 30,
+  "corpus": "tables of 30 cases in tools/xo/family_harness/gen_censusfortyfive.py (independent Python model of the declared values table; dates checked with the datetime module), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-9907",
+  "group": "paramtype",
+  "notes": "P2 census45 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyfive_tests.cpp, data from tools/xo/family_harness/gen_censusfortyfive.py) of the kernel code ParameterTypeValues and Table in sq45_declared_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-9907; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1192",
+  "test": "extra::FamCensusFortyFiveParameterTypeUrl",
+  "op": "ParameterTypeValues and Table",
+  "statement": "Dino 8 parameter value type url (kernel declared_values): declared as empty or an http:// or https:// address of at most 255 characters without spaces, default empty; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the value and what is expected and leaves the value as it was; the values save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the parameter dialogs and the families that carry the parameter, units and unit conversion of the quantity, the full value domain of the reference application's type, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the parameter value type url is declared as empty or an http:// or https:// address of at most 255 characters without spaces, default empty: every declared value is accepted and stored in its canonical text (8 accepted texts), 16 other texts are refused with a message that names url and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+   },
+   {
+    "id": "c2",
+    "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of url are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 40,
+  "corpus": "tables of 40 cases in tools/xo/family_harness/gen_censusfortyfive.py (independent Python model of the declared values table; dates checked with the datetime module), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-9908",
+  "group": "paramtype",
+  "notes": "P2 census45 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyfive_tests.cpp, data from tools/xo/family_harness/gen_censusfortyfive.py) of the kernel code ParameterTypeValues and Table in sq45_declared_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-9908; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1193",
+  "test": "extra::FamCensusFortyFiveParameterTypeFamilyType",
+  "op": "ParameterTypeValues and Table",
+  "statement": "Dino 8 parameter value type family_type (kernel declared_values): declared as one of default_type, small, medium, large with default default_type; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the value and what is expected and leaves the value as it was; the values save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the parameter dialogs and the families that carry the parameter, units and unit conversion of the quantity, the full value domain of the reference application's type, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the parameter value type family_type is declared as one of default_type, small, medium, large with default default_type: every declared value is accepted and stored in its canonical text (4 accepted texts), 7 other texts are refused with a message that names family_type and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+   },
+   {
+    "id": "c2",
+    "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of family_type are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 27,
+  "corpus": "tables of 27 cases in tools/xo/family_harness/gen_censusfortyfive.py (independent Python model of the declared values table; dates checked with the datetime module), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-9909",
+  "group": "paramtype",
+  "notes": "P2 census45 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyfive_tests.cpp, data from tools/xo/family_harness/gen_censusfortyfive.py) of the kernel code ParameterTypeValues and Table in sq45_declared_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-9909; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1194",
+  "test": "extra::FamCensusFortyFiveParameterTypeMultilineText",
+  "op": "ParameterTypeValues and Table",
+  "statement": "Dino 8 parameter value type multiline_text (kernel declared_values): declared as printable ASCII text of 0 to 1000 characters (line breaks allowed) with default empty; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the value and what is expected and leaves the value as it was; the values save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the parameter dialogs and the families that carry the parameter, units and unit conversion of the quantity, the full value domain of the reference application's type, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the parameter value type multiline_text is declared as printable ASCII text of 0 to 1000 characters (line breaks allowed) with default empty: every declared value is accepted and stored in its canonical text (13 accepted texts), 8 other texts are refused with a message that names multiline_text and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+   },
+   {
+    "id": "c2",
+    "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of multiline_text are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 42,
+  "corpus": "tables of 42 cases in tools/xo/family_harness/gen_censusfortyfive.py (independent Python model of the declared values table; dates checked with the datetime module), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-9910",
+  "group": "paramtype",
+  "notes": "P2 census45 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyfive_tests.cpp, data from tools/xo/family_harness/gen_censusfortyfive.py) of the kernel code ParameterTypeValues and Table in sq45_declared_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-9910; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1195",
+  "test": "extra::FamCensusFortyFiveParameterTypeCurrency",
+  "op": "ParameterTypeValues and Table",
+  "statement": "Dino 8 parameter value type currency (kernel declared_values): declared as a number from 0 to 100000000 with default 0; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the value and what is expected and leaves the value as it was; the values save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the parameter dialogs and the families that carry the parameter, units and unit conversion of the quantity, the full value domain of the reference application's type, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the parameter value type currency is declared as a number from 0 to 100000000 with default 0: every declared value is accepted and stored in its canonical text (15 accepted texts), 16 other texts are refused with a message that names currency and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+   },
+   {
+    "id": "c2",
+    "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of currency are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 47,
+  "corpus": "tables of 47 cases in tools/xo/family_harness/gen_censusfortyfive.py (independent Python model of the declared values table; dates checked with the datetime module), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-9911",
+  "group": "paramtype",
+  "notes": "P2 census45 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyfive_tests.cpp, data from tools/xo/family_harness/gen_censusfortyfive.py) of the kernel code ParameterTypeValues and Table in sq45_declared_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-9911; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1196",
+  "test": "extra::FamCensusFortyFiveParameterTypeSlope",
+  "op": "ParameterTypeValues and Table",
+  "statement": "Dino 8 parameter value type slope (kernel declared_values): declared as a number from -100 to 100 with default 0; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the value and what is expected and leaves the value as it was; the values save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the parameter dialogs and the families that carry the parameter, units and unit conversion of the quantity, the full value domain of the reference application's type, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the parameter value type slope is declared as a number from -100 to 100 with default 0: every declared value is accepted and stored in its canonical text (15 accepted texts), 16 other texts are refused with a message that names slope and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+   },
+   {
+    "id": "c2",
+    "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of slope are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 47,
+  "corpus": "tables of 47 cases in tools/xo/family_harness/gen_censusfortyfive.py (independent Python model of the declared values table; dates checked with the datetime module), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-9912",
+  "group": "paramtype",
+  "notes": "P2 census45 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyfive_tests.cpp, data from tools/xo/family_harness/gen_censusfortyfive.py) of the kernel code ParameterTypeValues and Table in sq45_declared_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-9912; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1197",
+  "test": "extra::FamCensusFortyFiveParameterTypeElectricalPower",
+  "op": "ParameterTypeValues and Table",
+  "statement": "Dino 8 parameter value type electrical_power (kernel declared_values): declared as a number from 0 to 1000000 with default 0; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the value and what is expected and leaves the value as it was; the values save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the parameter dialogs and the families that carry the parameter, units and unit conversion of the quantity, the full value domain of the reference application's type, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the parameter value type electrical_power is declared as a number from 0 to 1000000 with default 0: every declared value is accepted and stored in its canonical text (15 accepted texts), 16 other texts are refused with a message that names electrical_power and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+   },
+   {
+    "id": "c2",
+    "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of electrical_power are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 47,
+  "corpus": "tables of 47 cases in tools/xo/family_harness/gen_censusfortyfive.py (independent Python model of the declared values table; dates checked with the datetime module), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-9913",
+  "group": "paramtype",
+  "notes": "P2 census45 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyfive_tests.cpp, data from tools/xo/family_harness/gen_censusfortyfive.py) of the kernel code ParameterTypeValues and Table in sq45_declared_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-9913; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1198",
+  "test": "extra::FamCensusFortyFiveParameterTypeHvacAirflow",
+  "op": "ParameterTypeValues and Table",
+  "statement": "Dino 8 parameter value type hvac_airflow (kernel declared_values): declared as a number from 0 to 100000 with default 0; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the value and what is expected and leaves the value as it was; the values save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the parameter dialogs and the families that carry the parameter, units and unit conversion of the quantity, the full value domain of the reference application's type, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the parameter value type hvac_airflow is declared as a number from 0 to 100000 with default 0: every declared value is accepted and stored in its canonical text (15 accepted texts), 16 other texts are refused with a message that names hvac_airflow and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+   },
+   {
+    "id": "c2",
+    "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of hvac_airflow are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 47,
+  "corpus": "tables of 47 cases in tools/xo/family_harness/gen_censusfortyfive.py (independent Python model of the declared values table; dates checked with the datetime module), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-9914",
+  "group": "paramtype",
+  "notes": "P2 census45 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyfive_tests.cpp, data from tools/xo/family_harness/gen_censusfortyfive.py) of the kernel code ParameterTypeValues and Table in sq45_declared_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-9914; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1199",
+  "test": "extra::FamCensusFortyFiveParameterTypePipingFlow",
+  "op": "ParameterTypeValues and Table",
+  "statement": "Dino 8 parameter value type piping_flow (kernel declared_values): declared as a number from 0 to 100000 with default 0; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the value and what is expected and leaves the value as it was; the values save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the parameter dialogs and the families that carry the parameter, units and unit conversion of the quantity, the full value domain of the reference application's type, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the parameter value type piping_flow is declared as a number from 0 to 100000 with default 0: every declared value is accepted and stored in its canonical text (15 accepted texts), 16 other texts are refused with a message that names piping_flow and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+   },
+   {
+    "id": "c2",
+    "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of piping_flow are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 47,
+  "corpus": "tables of 47 cases in tools/xo/family_harness/gen_censusfortyfive.py (independent Python model of the declared values table; dates checked with the datetime module), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-9915",
+  "group": "paramtype",
+  "notes": "P2 census45 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyfive_tests.cpp, data from tools/xo/family_harness/gen_censusfortyfive.py) of the kernel code ParameterTypeValues and Table in sq45_declared_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-9915; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1200",
+  "test": "extra::FamCensusFortyFiveParameterTypeStructuralForce",
+  "op": "ParameterTypeValues and Table",
+  "statement": "Dino 8 parameter value type structural_force (kernel declared_values): declared as a number from -10000000 to 10000000 with default 0; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the value and what is expected and leaves the value as it was; the values save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the parameter dialogs and the families that carry the parameter, units and unit conversion of the quantity, the full value domain of the reference application's type, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the parameter value type structural_force is declared as a number from -10000000 to 10000000 with default 0: every declared value is accepted and stored in its canonical text (15 accepted texts), 16 other texts are refused with a message that names structural_force and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+   },
+   {
+    "id": "c2",
+    "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of structural_force are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 47,
+  "corpus": "tables of 47 cases in tools/xo/family_harness/gen_censusfortyfive.py (independent Python model of the declared values table; dates checked with the datetime module), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-9916",
+  "group": "paramtype",
+  "notes": "P2 census45 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyfive_tests.cpp, data from tools/xo/family_harness/gen_censusfortyfive.py) of the kernel code ParameterTypeValues and Table in sq45_declared_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-9916; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1201",
+  "test": "extra::FamCensusFortyFiveParameterTypeEnergy",
+  "op": "ParameterTypeValues and Table",
+  "statement": "Dino 8 parameter value type energy (kernel declared_values): declared as a number from 0 to 100000000 with default 0; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the value and what is expected and leaves the value as it was; the values save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the parameter dialogs and the families that carry the parameter, units and unit conversion of the quantity, the full value domain of the reference application's type, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the parameter value type energy is declared as a number from 0 to 100000000 with default 0: every declared value is accepted and stored in its canonical text (15 accepted texts), 16 other texts are refused with a message that names energy and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+   },
+   {
+    "id": "c2",
+    "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of energy are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 47,
+  "corpus": "tables of 47 cases in tools/xo/family_harness/gen_censusfortyfive.py (independent Python model of the declared values table; dates checked with the datetime module), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-9917",
+  "group": "paramtype",
+  "notes": "P2 census45 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyfive_tests.cpp, data from tools/xo/family_harness/gen_censusfortyfive.py) of the kernel code ParameterTypeValues and Table in sq45_declared_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-9917; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2340",
+  "test": "extra::FamCensusFortyFiveProjectInformationClientName",
+  "op": "ProjectInformationValues and Table",
+  "statement": "Dino 8 project information field client_name (kernel declared_values): declared as printable ASCII text of 0 to 120 characters with default empty; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the value and what is expected and leaves the value as it was; the values save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the project information dialog and the places the field is printed (titleblocks, schedules), the effect of the value on other parts of the model, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the project information field client_name is declared as printable ASCII text of 0 to 120 characters with default empty: every declared value is accepted and stored in its canonical text (8 accepted texts), 8 other texts are refused with a message that names client_name and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+   },
+   {
+    "id": "c2",
+    "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of client_name are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 36,
+  "corpus": "tables of 36 cases in tools/xo/family_harness/gen_censusfortyfive.py (independent Python model of the declared values table; dates checked with the datetime module), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-9918",
+  "group": "projectinfo",
+  "notes": "P2 census45 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyfive_tests.cpp, data from tools/xo/family_harness/gen_censusfortyfive.py) of the kernel code ProjectInformationValues and Table in sq45_declared_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-9918; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2341",
+  "test": "extra::FamCensusFortyFiveProjectInformationIssueDate",
+  "op": "ProjectInformationValues and Table",
+  "statement": "Dino 8 project information field project_issue_date (kernel declared_values): declared as empty or a Gregorian calendar date written YYYY-MM-DD from 1900 to 2100, default empty; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the value and what is expected and leaves the value as it was; the values save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the project information dialog and the places the field is printed (titleblocks, schedules), the effect of the value on other parts of the model, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the project information field project_issue_date is declared as empty or a Gregorian calendar date written YYYY-MM-DD from 1900 to 2100, default empty: every declared value is accepted and stored in its canonical text (19 accepted texts), 28 other texts are refused with a message that names project_issue_date and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+   },
+   {
+    "id": "c2",
+    "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of project_issue_date are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 63,
+  "corpus": "tables of 63 cases in tools/xo/family_harness/gen_censusfortyfive.py (independent Python model of the declared values table; dates checked with the datetime module), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-9919",
+  "group": "projectinfo",
+  "notes": "P2 census45 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyfive_tests.cpp, data from tools/xo/family_harness/gen_censusfortyfive.py) of the kernel code ProjectInformationValues and Table in sq45_declared_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-9919; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2342",
+  "test": "extra::FamCensusFortyFiveProjectInformationBuildingName",
+  "op": "ProjectInformationValues and Table",
+  "statement": "Dino 8 project information field building_name (kernel declared_values): declared as printable ASCII text of 0 to 120 characters with default empty; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the value and what is expected and leaves the value as it was; the values save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the project information dialog and the places the field is printed (titleblocks, schedules), the effect of the value on other parts of the model, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the project information field building_name is declared as printable ASCII text of 0 to 120 characters with default empty: every declared value is accepted and stored in its canonical text (8 accepted texts), 8 other texts are refused with a message that names building_name and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+   },
+   {
+    "id": "c2",
+    "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of building_name are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 36,
+  "corpus": "tables of 36 cases in tools/xo/family_harness/gen_censusfortyfive.py (independent Python model of the declared values table; dates checked with the datetime module), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-9920",
+  "group": "projectinfo",
+  "notes": "P2 census45 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyfive_tests.cpp, data from tools/xo/family_harness/gen_censusfortyfive.py) of the kernel code ProjectInformationValues and Table in sq45_declared_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-9920; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2343",
+  "test": "extra::FamCensusFortyFiveProjectInformationOrganizationName",
+  "op": "ProjectInformationValues and Table",
+  "statement": "Dino 8 project information field organization_name (kernel declared_values): declared as printable ASCII text of 0 to 120 characters with default empty; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the value and what is expected and leaves the value as it was; the values save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the project information dialog and the places the field is printed (titleblocks, schedules), the effect of the value on other parts of the model, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the project information field organization_name is declared as printable ASCII text of 0 to 120 characters with default empty: every declared value is accepted and stored in its canonical text (8 accepted texts), 8 other texts are refused with a message that names organization_name and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+   },
+   {
+    "id": "c2",
+    "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of organization_name are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 36,
+  "corpus": "tables of 36 cases in tools/xo/family_harness/gen_censusfortyfive.py (independent Python model of the declared values table; dates checked with the datetime module), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-9921",
+  "group": "projectinfo",
+  "notes": "P2 census45 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyfive_tests.cpp, data from tools/xo/family_harness/gen_censusfortyfive.py) of the kernel code ProjectInformationValues and Table in sq45_declared_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-9921; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2344",
+  "test": "extra::FamCensusFortyFiveProjectInformationOrganizationDescription",
+  "op": "ProjectInformationValues and Table",
+  "statement": "Dino 8 project information field organization_description (kernel declared_values): declared as printable ASCII text of 0 to 1000 characters (line breaks allowed) with default empty; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the value and what is expected and leaves the value as it was; the values save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the project information dialog and the places the field is printed (titleblocks, schedules), the effect of the value on other parts of the model, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the project information field organization_description is declared as printable ASCII text of 0 to 1000 characters (line breaks allowed) with default empty: every declared value is accepted and stored in its canonical text (13 accepted texts), 8 other texts are refused with a message that names organization_description and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+   },
+   {
+    "id": "c2",
+    "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of organization_description are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 42,
+  "corpus": "tables of 42 cases in tools/xo/family_harness/gen_censusfortyfive.py (independent Python model of the declared values table; dates checked with the datetime module), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-9922",
+  "group": "projectinfo",
+  "notes": "P2 census45 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyfive_tests.cpp, data from tools/xo/family_harness/gen_censusfortyfive.py) of the kernel code ProjectInformationValues and Table in sq45_declared_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-9922; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2352",
+  "test": "extra::FamCensusFortyFiveLevelStoryAbove",
+  "op": "LevelValues and Table",
+  "statement": "Dino 8 level parameter story_above (kernel declared_values): declared as printable ASCII text of 0 to 60 characters with default empty; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the value and what is expected and leaves the value as it was; the values save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the effect of the value on levels in views, on room volumes and on structure, the interface that edits it, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the level parameter story_above is declared as printable ASCII text of 0 to 60 characters with default empty: every declared value is accepted and stored in its canonical text (8 accepted texts), 8 other texts are refused with a message that names story_above and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+   },
+   {
+    "id": "c2",
+    "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of story_above are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 36,
+  "corpus": "tables of 36 cases in tools/xo/family_harness/gen_censusfortyfive.py (independent Python model of the declared values table; dates checked with the datetime module), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-9923",
+  "group": "level",
+  "notes": "P2 census45 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyfive_tests.cpp, data from tools/xo/family_harness/gen_censusfortyfive.py) of the kernel code LevelValues and Table in sq45_declared_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-9923; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2353",
+  "test": "extra::FamCensusFortyFiveLevelBuildingStory",
+  "op": "LevelValues and Table",
+  "statement": "Dino 8 level parameter building_story (kernel declared_values): declared as an on/off flag with default on; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the value and what is expected and leaves the value as it was; the values save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the effect of the value on levels in views, on room volumes and on structure, the interface that edits it, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the level parameter building_story is declared as an on/off flag with default on: every declared value is accepted and stored in its canonical text (2 accepted texts), 8 other texts are refused with a message that names building_story and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+   },
+   {
+    "id": "c2",
+    "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of building_story are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 26,
+  "corpus": "tables of 26 cases in tools/xo/family_harness/gen_censusfortyfive.py (independent Python model of the declared values table; dates checked with the datetime module), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-9924",
+  "group": "level",
+  "notes": "P2 census45 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyfive_tests.cpp, data from tools/xo/family_harness/gen_censusfortyfive.py) of the kernel code LevelValues and Table in sq45_declared_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-9924; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2354",
+  "test": "extra::FamCensusFortyFiveLevelComputationHeight",
+  "op": "LevelValues and Table",
+  "statement": "Dino 8 level parameter computation_height (kernel declared_values): declared as a number from 0 to 1000 with default 0; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the value and what is expected and leaves the value as it was; the values save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the effect of the value on levels in views, on room volumes and on structure, the interface that edits it, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the level parameter computation_height is declared as a number from 0 to 1000 with default 0: every declared value is accepted and stored in its canonical text (15 accepted texts), 16 other texts are refused with a message that names computation_height and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+   },
+   {
+    "id": "c2",
+    "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of computation_height are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 47,
+  "corpus": "tables of 47 cases in tools/xo/family_harness/gen_censusfortyfive.py (independent Python model of the declared values table; dates checked with the datetime module), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-9925",
+  "group": "level",
+  "notes": "P2 census45 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyfive_tests.cpp, data from tools/xo/family_harness/gen_censusfortyfive.py) of the kernel code LevelValues and Table in sq45_declared_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-9925; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2355",
+  "test": "extra::FamCensusFortyFiveLevelStructural",
+  "op": "LevelValues and Table",
+  "statement": "Dino 8 level parameter structural (kernel declared_values): declared as an on/off flag with default off; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the value and what is expected and leaves the value as it was; the values save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the effect of the value on levels in views, on room volumes and on structure, the interface that edits it, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the level parameter structural is declared as an on/off flag with default off: every declared value is accepted and stored in its canonical text (2 accepted texts), 8 other texts are refused with a message that names structural and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+   },
+   {
+    "id": "c2",
+    "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of structural are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 26,
+  "corpus": "tables of 26 cases in tools/xo/family_harness/gen_censusfortyfive.py (independent Python model of the declared values table; dates checked with the datetime module), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-9926",
+  "group": "level",
+  "notes": "P2 census45 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyfive_tests.cpp, data from tools/xo/family_harness/gen_censusfortyfive.py) of the kernel code LevelValues and Table in sq45_declared_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-9926; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2359",
+  "test": "extra::FamCensusFortyFiveTypeParameterMark",
+  "op": "TypeParameterValues and Table",
+  "statement": "Dino 8 type parameter mark (kernel declared_values): declared as printable ASCII text of 0 to 60 characters with default empty; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the value and what is expected and leaves the value as it was; the values save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the effect of the value in schedules, tags and keynote legends, the library of keynote and assembly code lists, the interface that edits it, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the type parameter mark is declared as printable ASCII text of 0 to 60 characters with default empty: every declared value is accepted and stored in its canonical text (8 accepted texts), 8 other texts are refused with a message that names mark and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+   },
+   {
+    "id": "c2",
+    "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of mark are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 36,
+  "corpus": "tables of 36 cases in tools/xo/family_harness/gen_censusfortyfive.py (independent Python model of the declared values table; dates checked with the datetime module), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-9927",
+  "group": "typeparam",
+  "notes": "P2 census45 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyfive_tests.cpp, data from tools/xo/family_harness/gen_censusfortyfive.py) of the kernel code TypeParameterValues and Table in sq45_declared_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-9927; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2360",
+  "test": "extra::FamCensusFortyFiveTypeParameterComments",
+  "op": "TypeParameterValues and Table",
+  "statement": "Dino 8 type parameter comments (kernel declared_values): declared as printable ASCII text of 0 to 1000 characters (line breaks allowed) with default empty; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the value and what is expected and leaves the value as it was; the values save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the effect of the value in schedules, tags and keynote legends, the library of keynote and assembly code lists, the interface that edits it, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the type parameter comments is declared as printable ASCII text of 0 to 1000 characters (line breaks allowed) with default empty: every declared value is accepted and stored in its canonical text (13 accepted texts), 8 other texts are refused with a message that names comments and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+   },
+   {
+    "id": "c2",
+    "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of comments are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 42,
+  "corpus": "tables of 42 cases in tools/xo/family_harness/gen_censusfortyfive.py (independent Python model of the declared values table; dates checked with the datetime module), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-9928",
+  "group": "typeparam",
+  "notes": "P2 census45 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyfive_tests.cpp, data from tools/xo/family_harness/gen_censusfortyfive.py) of the kernel code TypeParameterValues and Table in sq45_declared_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-9928; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2361",
+  "test": "extra::FamCensusFortyFiveTypeParameterTypeComments",
+  "op": "TypeParameterValues and Table",
+  "statement": "Dino 8 type parameter type_comments (kernel declared_values): declared as printable ASCII text of 0 to 1000 characters (line breaks allowed) with default empty; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the value and what is expected and leaves the value as it was; the values save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the effect of the value in schedules, tags and keynote legends, the library of keynote and assembly code lists, the interface that edits it, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the type parameter type_comments is declared as printable ASCII text of 0 to 1000 characters (line breaks allowed) with default empty: every declared value is accepted and stored in its canonical text (13 accepted texts), 8 other texts are refused with a message that names type_comments and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+   },
+   {
+    "id": "c2",
+    "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of type_comments are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 42,
+  "corpus": "tables of 42 cases in tools/xo/family_harness/gen_censusfortyfive.py (independent Python model of the declared values table; dates checked with the datetime module), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-9929",
+  "group": "typeparam",
+  "notes": "P2 census45 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyfive_tests.cpp, data from tools/xo/family_harness/gen_censusfortyfive.py) of the kernel code TypeParameterValues and Table in sq45_declared_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-9929; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2362",
+  "test": "extra::FamCensusFortyFiveTypeParameterDescription",
+  "op": "TypeParameterValues and Table",
+  "statement": "Dino 8 type parameter description (kernel declared_values): declared as printable ASCII text of 0 to 255 characters with default empty; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the value and what is expected and leaves the value as it was; the values save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the effect of the value in schedules, tags and keynote legends, the library of keynote and assembly code lists, the interface that edits it, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the type parameter description is declared as printable ASCII text of 0 to 255 characters with default empty: every declared value is accepted and stored in its canonical text (8 accepted texts), 8 other texts are refused with a message that names description and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+   },
+   {
+    "id": "c2",
+    "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of description are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 36,
+  "corpus": "tables of 36 cases in tools/xo/family_harness/gen_censusfortyfive.py (independent Python model of the declared values table; dates checked with the datetime module), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-9930",
+  "group": "typeparam",
+  "notes": "P2 census45 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyfive_tests.cpp, data from tools/xo/family_harness/gen_censusfortyfive.py) of the kernel code TypeParameterValues and Table in sq45_declared_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-9930; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2363",
+  "test": "extra::FamCensusFortyFiveTypeParameterManufacturer",
+  "op": "TypeParameterValues and Table",
+  "statement": "Dino 8 type parameter manufacturer (kernel declared_values): declared as printable ASCII text of 0 to 120 characters with default empty; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the value and what is expected and leaves the value as it was; the values save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the effect of the value in schedules, tags and keynote legends, the library of keynote and assembly code lists, the interface that edits it, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the type parameter manufacturer is declared as printable ASCII text of 0 to 120 characters with default empty: every declared value is accepted and stored in its canonical text (8 accepted texts), 8 other texts are refused with a message that names manufacturer and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+   },
+   {
+    "id": "c2",
+    "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of manufacturer are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 36,
+  "corpus": "tables of 36 cases in tools/xo/family_harness/gen_censusfortyfive.py (independent Python model of the declared values table; dates checked with the datetime module), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-9931",
+  "group": "typeparam",
+  "notes": "P2 census45 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyfive_tests.cpp, data from tools/xo/family_harness/gen_censusfortyfive.py) of the kernel code TypeParameterValues and Table in sq45_declared_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-9931; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2364",
+  "test": "extra::FamCensusFortyFiveTypeParameterModel",
+  "op": "TypeParameterValues and Table",
+  "statement": "Dino 8 type parameter model (kernel declared_values): declared as printable ASCII text of 0 to 120 characters with default empty; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the value and what is expected and leaves the value as it was; the values save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the effect of the value in schedules, tags and keynote legends, the library of keynote and assembly code lists, the interface that edits it, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the type parameter model is declared as printable ASCII text of 0 to 120 characters with default empty: every declared value is accepted and stored in its canonical text (8 accepted texts), 8 other texts are refused with a message that names model and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+   },
+   {
+    "id": "c2",
+    "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of model are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 36,
+  "corpus": "tables of 36 cases in tools/xo/family_harness/gen_censusfortyfive.py (independent Python model of the declared values table; dates checked with the datetime module), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-9932",
+  "group": "typeparam",
+  "notes": "P2 census45 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyfive_tests.cpp, data from tools/xo/family_harness/gen_censusfortyfive.py) of the kernel code TypeParameterValues and Table in sq45_declared_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-9932; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2365",
+  "test": "extra::FamCensusFortyFiveTypeParameterCost",
+  "op": "TypeParameterValues and Table",
+  "statement": "Dino 8 type parameter cost (kernel declared_values): declared as a number from 0 to 100000000 with default 0; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the value and what is expected and leaves the value as it was; the values save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the effect of the value in schedules, tags and keynote legends, the library of keynote and assembly code lists, the interface that edits it, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the type parameter cost is declared as a number from 0 to 100000000 with default 0: every declared value is accepted and stored in its canonical text (15 accepted texts), 16 other texts are refused with a message that names cost and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+   },
+   {
+    "id": "c2",
+    "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of cost are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 47,
+  "corpus": "tables of 47 cases in tools/xo/family_harness/gen_censusfortyfive.py (independent Python model of the declared values table; dates checked with the datetime module), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-9933",
+  "group": "typeparam",
+  "notes": "P2 census45 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyfive_tests.cpp, data from tools/xo/family_harness/gen_censusfortyfive.py) of the kernel code TypeParameterValues and Table in sq45_declared_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-9933; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2366",
+  "test": "extra::FamCensusFortyFiveTypeParameterUrl",
+  "op": "TypeParameterValues and Table",
+  "statement": "Dino 8 type parameter url (kernel declared_values): declared as empty or an http:// or https:// address of at most 255 characters without spaces, default empty; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the value and what is expected and leaves the value as it was; the values save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the effect of the value in schedules, tags and keynote legends, the library of keynote and assembly code lists, the interface that edits it, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the type parameter url is declared as empty or an http:// or https:// address of at most 255 characters without spaces, default empty: every declared value is accepted and stored in its canonical text (8 accepted texts), 16 other texts are refused with a message that names url and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+   },
+   {
+    "id": "c2",
+    "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of url are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 40,
+  "corpus": "tables of 40 cases in tools/xo/family_harness/gen_censusfortyfive.py (independent Python model of the declared values table; dates checked with the datetime module), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-9934",
+  "group": "typeparam",
+  "notes": "P2 census45 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyfive_tests.cpp, data from tools/xo/family_harness/gen_censusfortyfive.py) of the kernel code TypeParameterValues and Table in sq45_declared_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-9934; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2367",
+  "test": "extra::FamCensusFortyFiveTypeParameterAssemblyDescription",
+  "op": "TypeParameterValues and Table",
+  "statement": "Dino 8 type parameter assembly_description (kernel declared_values): declared as printable ASCII text of 0 to 255 characters with default empty; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the value and what is expected and leaves the value as it was; the values save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the effect of the value in schedules, tags and keynote legends, the library of keynote and assembly code lists, the interface that edits it, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the type parameter assembly_description is declared as printable ASCII text of 0 to 255 characters with default empty: every declared value is accepted and stored in its canonical text (8 accepted texts), 8 other texts are refused with a message that names assembly_description and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+   },
+   {
+    "id": "c2",
+    "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of assembly_description are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 36,
+  "corpus": "tables of 36 cases in tools/xo/family_harness/gen_censusfortyfive.py (independent Python model of the declared values table; dates checked with the datetime module), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-9935",
+  "group": "typeparam",
+  "notes": "P2 census45 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyfive_tests.cpp, data from tools/xo/family_harness/gen_censusfortyfive.py) of the kernel code TypeParameterValues and Table in sq45_declared_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-9935; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2368",
+  "test": "extra::FamCensusFortyFiveTypeParameterKeynote",
+  "op": "TypeParameterValues and Table",
+  "statement": "Dino 8 type parameter keynote (kernel declared_values): declared as printable ASCII text of 0 to 60 characters with default empty; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the value and what is expected and leaves the value as it was; the values save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the effect of the value in schedules, tags and keynote legends, the library of keynote and assembly code lists, the interface that edits it, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the type parameter keynote is declared as printable ASCII text of 0 to 60 characters with default empty: every declared value is accepted and stored in its canonical text (8 accepted texts), 8 other texts are refused with a message that names keynote and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+   },
+   {
+    "id": "c2",
+    "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of keynote are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 36,
+  "corpus": "tables of 36 cases in tools/xo/family_harness/gen_censusfortyfive.py (independent Python model of the declared values table; dates checked with the datetime module), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-9936",
+  "group": "typeparam",
+  "notes": "P2 census45 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyfive_tests.cpp, data from tools/xo/family_harness/gen_censusfortyfive.py) of the kernel code TypeParameterValues and Table in sq45_declared_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-9936; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2369",
+  "test": "extra::FamCensusFortyFiveTypeParameterFireRating",
+  "op": "TypeParameterValues and Table",
+  "statement": "Dino 8 type parameter fire_rating (kernel declared_values): declared as one of none, minutes_30, minutes_60, minutes_90, minutes_120, minutes_180, minutes_240 with default none; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the value and what is expected and leaves the value as it was; the values save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the effect of the value in schedules, tags and keynote legends, the library of keynote and assembly code lists, the interface that edits it, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the type parameter fire_rating is declared as one of none, minutes_30, minutes_60, minutes_90, minutes_120, minutes_180, minutes_240 with default none: every declared value is accepted and stored in its canonical text (7 accepted texts), 7 other texts are refused with a message that names fire_rating and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+   },
+   {
+    "id": "c2",
+    "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of fire_rating are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 30,
+  "corpus": "tables of 30 cases in tools/xo/family_harness/gen_censusfortyfive.py (independent Python model of the declared values table; dates checked with the datetime module), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-9937",
+  "group": "typeparam",
+  "notes": "P2 census45 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyfive_tests.cpp, data from tools/xo/family_harness/gen_censusfortyfive.py) of the kernel code TypeParameterValues and Table in sq45_declared_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-9937; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2376",
+  "test": "extra::FamCensusFortyFiveRoomDepartment",
+  "op": "RoomValues and Table",
+  "statement": "Dino 8 room parameter department (kernel declared_values): declared as printable ASCII text of 0 to 60 characters with default empty; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the value and what is expected and leaves the value as it was; the values save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the effect of the value on schedules, tags, colour schemes and room finishes drawings, the interface that edits it, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the room parameter department is declared as printable ASCII text of 0 to 60 characters with default empty: every declared value is accepted and stored in its canonical text (8 accepted texts), 8 other texts are refused with a message that names department and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+   },
+   {
+    "id": "c2",
+    "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of department are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 36,
+  "corpus": "tables of 36 cases in tools/xo/family_harness/gen_censusfortyfive.py (independent Python model of the declared values table; dates checked with the datetime module), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-9938",
+  "group": "room",
+  "notes": "P2 census45 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyfive_tests.cpp, data from tools/xo/family_harness/gen_censusfortyfive.py) of the kernel code RoomValues and Table in sq45_declared_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-9938; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2377",
+  "test": "extra::FamCensusFortyFiveRoomOccupant",
+  "op": "RoomValues and Table",
+  "statement": "Dino 8 room parameter occupant (kernel declared_values): declared as printable ASCII text of 0 to 60 characters with default empty; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the value and what is expected and leaves the value as it was; the values save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the effect of the value on schedules, tags, colour schemes and room finishes drawings, the interface that edits it, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the room parameter occupant is declared as printable ASCII text of 0 to 60 characters with default empty: every declared value is accepted and stored in its canonical text (8 accepted texts), 8 other texts are refused with a message that names occupant and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+   },
+   {
+    "id": "c2",
+    "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of occupant are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 36,
+  "corpus": "tables of 36 cases in tools/xo/family_harness/gen_censusfortyfive.py (independent Python model of the declared values table; dates checked with the datetime module), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-9939",
+  "group": "room",
+  "notes": "P2 census45 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyfive_tests.cpp, data from tools/xo/family_harness/gen_censusfortyfive.py) of the kernel code RoomValues and Table in sq45_declared_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-9939; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2378",
+  "test": "extra::FamCensusFortyFiveRoomOccupancy",
+  "op": "RoomValues and Table",
+  "statement": "Dino 8 room parameter occupancy (kernel declared_values): declared as a whole number from 0 to 100000 with default 0; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the value and what is expected and leaves the value as it was; the values save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the effect of the value on schedules, tags, colour schemes and room finishes drawings, the interface that edits it, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the room parameter occupancy is declared as a whole number from 0 to 100000 with default 0: every declared value is accepted and stored in its canonical text (8 accepted texts), 14 other texts are refused with a message that names occupancy and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+   },
+   {
+    "id": "c2",
+    "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of occupancy are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 38,
+  "corpus": "tables of 38 cases in tools/xo/family_harness/gen_censusfortyfive.py (independent Python model of the declared values table; dates checked with the datetime module), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-9940",
+  "group": "room",
+  "notes": "P2 census45 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyfive_tests.cpp, data from tools/xo/family_harness/gen_censusfortyfive.py) of the kernel code RoomValues and Table in sq45_declared_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-9940; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2379",
+  "test": "extra::FamCensusFortyFiveRoomBaseFinish",
+  "op": "RoomValues and Table",
+  "statement": "Dino 8 room parameter base_finish (kernel declared_values): declared as printable ASCII text of 0 to 60 characters with default empty; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the value and what is expected and leaves the value as it was; the values save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the effect of the value on schedules, tags, colour schemes and room finishes drawings, the interface that edits it, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the room parameter base_finish is declared as printable ASCII text of 0 to 60 characters with default empty: every declared value is accepted and stored in its canonical text (8 accepted texts), 8 other texts are refused with a message that names base_finish and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+   },
+   {
+    "id": "c2",
+    "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of base_finish are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 36,
+  "corpus": "tables of 36 cases in tools/xo/family_harness/gen_censusfortyfive.py (independent Python model of the declared values table; dates checked with the datetime module), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-9941",
+  "group": "room",
+  "notes": "P2 census45 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyfive_tests.cpp, data from tools/xo/family_harness/gen_censusfortyfive.py) of the kernel code RoomValues and Table in sq45_declared_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-9941; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2380",
+  "test": "extra::FamCensusFortyFiveRoomCeilingFinish",
+  "op": "RoomValues and Table",
+  "statement": "Dino 8 room parameter ceiling_finish (kernel declared_values): declared as printable ASCII text of 0 to 60 characters with default empty; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the value and what is expected and leaves the value as it was; the values save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the effect of the value on schedules, tags, colour schemes and room finishes drawings, the interface that edits it, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the room parameter ceiling_finish is declared as printable ASCII text of 0 to 60 characters with default empty: every declared value is accepted and stored in its canonical text (8 accepted texts), 8 other texts are refused with a message that names ceiling_finish and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+   },
+   {
+    "id": "c2",
+    "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of ceiling_finish are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 36,
+  "corpus": "tables of 36 cases in tools/xo/family_harness/gen_censusfortyfive.py (independent Python model of the declared values table; dates checked with the datetime module), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-9942",
+  "group": "room",
+  "notes": "P2 census45 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyfive_tests.cpp, data from tools/xo/family_harness/gen_censusfortyfive.py) of the kernel code RoomValues and Table in sq45_declared_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-9942; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2381",
+  "test": "extra::FamCensusFortyFiveRoomWallFinish",
+  "op": "RoomValues and Table",
+  "statement": "Dino 8 room parameter wall_finish (kernel declared_values): declared as printable ASCII text of 0 to 60 characters with default empty; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the value and what is expected and leaves the value as it was; the values save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the effect of the value on schedules, tags, colour schemes and room finishes drawings, the interface that edits it, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the room parameter wall_finish is declared as printable ASCII text of 0 to 60 characters with default empty: every declared value is accepted and stored in its canonical text (8 accepted texts), 8 other texts are refused with a message that names wall_finish and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+   },
+   {
+    "id": "c2",
+    "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of wall_finish are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 36,
+  "corpus": "tables of 36 cases in tools/xo/family_harness/gen_censusfortyfive.py (independent Python model of the declared values table; dates checked with the datetime module), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-9943",
+  "group": "room",
+  "notes": "P2 census45 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyfive_tests.cpp, data from tools/xo/family_harness/gen_censusfortyfive.py) of the kernel code RoomValues and Table in sq45_declared_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-9943; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2382",
+  "test": "extra::FamCensusFortyFiveRoomFloorFinish",
+  "op": "RoomValues and Table",
+  "statement": "Dino 8 room parameter floor_finish (kernel declared_values): declared as printable ASCII text of 0 to 60 characters with default empty; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the value and what is expected and leaves the value as it was; the values save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the effect of the value on schedules, tags, colour schemes and room finishes drawings, the interface that edits it, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the room parameter floor_finish is declared as printable ASCII text of 0 to 60 characters with default empty: every declared value is accepted and stored in its canonical text (8 accepted texts), 8 other texts are refused with a message that names floor_finish and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+   },
+   {
+    "id": "c2",
+    "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of floor_finish are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 36,
+  "corpus": "tables of 36 cases in tools/xo/family_harness/gen_censusfortyfive.py (independent Python model of the declared values table; dates checked with the datetime module), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-9944",
+  "group": "room",
+  "notes": "P2 census45 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyfive_tests.cpp, data from tools/xo/family_harness/gen_censusfortyfive.py) of the kernel code RoomValues and Table in sq45_declared_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-9944; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2384",
+  "test": "extra::FamCensusFortyFiveRoomRoomName",
+  "op": "RoomValues and Table",
+  "statement": "Dino 8 room parameter room_name (kernel declared_values): declared as printable ASCII text of 1 to 60 characters with default 'Room'; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the value and what is expected and leaves the value as it was; the values save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the effect of the value on schedules, tags, colour schemes and room finishes drawings, the interface that edits it, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the room parameter room_name is declared as printable ASCII text of 1 to 60 characters with default 'Room': every declared value is accepted and stored in its canonical text (9 accepted texts), 9 other texts are refused with a message that names room_name and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+   },
+   {
+    "id": "c2",
+    "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of room_name are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 38,
+  "corpus": "tables of 38 cases in tools/xo/family_harness/gen_censusfortyfive.py (independent Python model of the declared values table; dates checked with the datetime module), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-9945",
+  "group": "room",
+  "notes": "P2 census45 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyfive_tests.cpp, data from tools/xo/family_harness/gen_censusfortyfive.py) of the kernel code RoomValues and Table in sq45_declared_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-9945; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-2385",
+  "test": "extra::FamCensusFortyFiveRoomAreaType",
+  "op": "RoomValues and Table",
+  "statement": "Dino 8 room parameter area_type (kernel declared_values): declared as one of gross_building, rentable, circulation, exterior with default gross_building; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the value and what is expected and leaves the value as it was; the values save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the effect of the value on schedules, tags, colour schemes and room finishes drawings, the interface that edits it, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the room parameter area_type is declared as one of gross_building, rentable, circulation, exterior with default gross_building: every declared value is accepted and stored in its canonical text (4 accepted texts), 7 other texts are refused with a message that names area_type and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+   },
+   {
+    "id": "c2",
+    "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of area_type are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 27,
+  "corpus": "tables of 27 cases in tools/xo/family_harness/gen_censusfortyfive.py (independent Python model of the declared values table; dates checked with the datetime module), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-9946",
+  "group": "room",
+  "notes": "P2 census45 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyfive_tests.cpp, data from tools/xo/family_harness/gen_censusfortyfive.py) of the kernel code RoomValues and Table in sq45_declared_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-9946; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1210",
+  "test": "extra::FamCensusFortyFiveReferencePlaneDefinesOrigin",
+  "op": "ReferencePlaneValues and Table",
+  "statement": "Dino 8 reference plane property defines_origin (kernel declared_values): declared as an on/off flag with default off; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the value and what is expected and leaves the value as it was; the values save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the use of a reference plane for snapping, dimensions and the family origin in the drawing and editing tools, the interface that edits it, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the reference plane property defines_origin is declared as an on/off flag with default off: every declared value is accepted and stored in its canonical text (2 accepted texts), 8 other texts are refused with a message that names defines_origin and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value"
+   },
+   {
+    "id": "c2",
+    "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of defines_origin are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 26,
+  "corpus": "tables of 26 cases in tools/xo/family_harness/gen_censusfortyfive.py (independent Python model of the declared values table; dates checked with the datetime module), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-9947",
+  "group": "refplane",
+  "notes": "P2 census45 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyfive_tests.cpp, data from tools/xo/family_harness/gen_censusfortyfive.py) of the kernel code ReferencePlaneValues and Table in sq45_declared_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-9947; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1211",
+  "test": "extra::FamCensusFortyFiveReferencePlaneIsReferenceStrong",
+  "op": "ReferencePlaneValues and Table",
+  "statement": "Dino 8 reference plane property is_reference (kernel declared_values): declared as one of not_a_reference, weak_reference, strong_reference, left, center_left_right, right with default not_a_reference; the choice strong_reference is declared and accepted; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the value and what is expected and leaves the value as it was; the values save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the use of a reference plane for snapping, dimensions and the family origin in the drawing and editing tools, the interface that edits it, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the reference plane property is_reference is declared as one of not_a_reference, weak_reference, strong_reference, left, center_left_right, right with default not_a_reference: every declared value is accepted and stored in its canonical text (6 accepted texts), 7 other texts are refused with a message that names is_reference and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value; the choice strong_reference is declared and accepted"
+   },
+   {
+    "id": "c2",
+    "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of is_reference are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 30,
+  "corpus": "tables of 30 cases in tools/xo/family_harness/gen_censusfortyfive.py (independent Python model of the declared values table; dates checked with the datetime module), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-9948",
+  "group": "refplane",
+  "notes": "P2 census45 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyfive_tests.cpp, data from tools/xo/family_harness/gen_censusfortyfive.py) of the kernel code ReferencePlaneValues and Table in sq45_declared_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-9948; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1212",
+  "test": "extra::FamCensusFortyFiveReferencePlaneIsReferenceWeak",
+  "op": "ReferencePlaneValues and Table",
+  "statement": "Dino 8 reference plane property is_reference (kernel declared_values): declared as one of not_a_reference, weak_reference, strong_reference, left, center_left_right, right with default not_a_reference; the choice weak_reference is declared and accepted; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the value and what is expected and leaves the value as it was; the values save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the use of a reference plane for snapping, dimensions and the family origin in the drawing and editing tools, the interface that edits it, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the reference plane property is_reference is declared as one of not_a_reference, weak_reference, strong_reference, left, center_left_right, right with default not_a_reference: every declared value is accepted and stored in its canonical text (6 accepted texts), 7 other texts are refused with a message that names is_reference and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value; the choice weak_reference is declared and accepted"
+   },
+   {
+    "id": "c2",
+    "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of is_reference are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 30,
+  "corpus": "tables of 30 cases in tools/xo/family_harness/gen_censusfortyfive.py (independent Python model of the declared values table; dates checked with the datetime module), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-9949",
+  "group": "refplane",
+  "notes": "P2 census45 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyfive_tests.cpp, data from tools/xo/family_harness/gen_censusfortyfive.py) of the kernel code ReferencePlaneValues and Table in sq45_declared_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-9949; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1213",
+  "test": "extra::FamCensusFortyFiveReferencePlaneIsReferenceNone",
+  "op": "ReferencePlaneValues and Table",
+  "statement": "Dino 8 reference plane property is_reference (kernel declared_values): declared as one of not_a_reference, weak_reference, strong_reference, left, center_left_right, right with default not_a_reference; the choice not_a_reference is declared and accepted; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the value and what is expected and leaves the value as it was; the values save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the use of a reference plane for snapping, dimensions and the family origin in the drawing and editing tools, the interface that edits it, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the reference plane property is_reference is declared as one of not_a_reference, weak_reference, strong_reference, left, center_left_right, right with default not_a_reference: every declared value is accepted and stored in its canonical text (6 accepted texts), 7 other texts are refused with a message that names is_reference and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value; the choice not_a_reference is declared and accepted"
+   },
+   {
+    "id": "c2",
+    "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of is_reference are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 30,
+  "corpus": "tables of 30 cases in tools/xo/family_harness/gen_censusfortyfive.py (independent Python model of the declared values table; dates checked with the datetime module), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-9950",
+  "group": "refplane",
+  "notes": "P2 census45 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyfive_tests.cpp, data from tools/xo/family_harness/gen_censusfortyfive.py) of the kernel code ReferencePlaneValues and Table in sq45_declared_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-9950; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1214",
+  "test": "extra::FamCensusFortyFiveReferencePlaneIsReferenceLeft",
+  "op": "ReferencePlaneValues and Table",
+  "statement": "Dino 8 reference plane property is_reference (kernel declared_values): declared as one of not_a_reference, weak_reference, strong_reference, left, center_left_right, right with default not_a_reference; the choice left is declared and accepted; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the value and what is expected and leaves the value as it was; the values save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the use of a reference plane for snapping, dimensions and the family origin in the drawing and editing tools, the interface that edits it, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the reference plane property is_reference is declared as one of not_a_reference, weak_reference, strong_reference, left, center_left_right, right with default not_a_reference: every declared value is accepted and stored in its canonical text (6 accepted texts), 7 other texts are refused with a message that names is_reference and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value; the choice left is declared and accepted"
+   },
+   {
+    "id": "c2",
+    "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of is_reference are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 30,
+  "corpus": "tables of 30 cases in tools/xo/family_harness/gen_censusfortyfive.py (independent Python model of the declared values table; dates checked with the datetime module), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-9951",
+  "group": "refplane",
+  "notes": "P2 census45 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyfive_tests.cpp, data from tools/xo/family_harness/gen_censusfortyfive.py) of the kernel code ReferencePlaneValues and Table in sq45_declared_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-9951; equality with the reference application's own results is not claimed."
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1215",
+  "test": "extra::FamCensusFortyFiveReferencePlaneIsReferenceCentre",
+  "op": "ReferencePlaneValues and Table",
+  "statement": "Dino 8 reference plane property is_reference (kernel declared_values): declared as one of not_a_reference, weak_reference, strong_reference, left, center_left_right, right with default not_a_reference; the choice center_left_right is declared and accepted; it accepts only declared values and stores them in one canonical text, refuses any other text with a message that names the value and what is expected and leaves the value as it was; the values save to text and load back to the same state, and every change is one undo step that can be redone.",
+  "rest": "the use of a reference plane for snapping, dimensions and the family origin in the drawing and editing tools, the interface that edits it, and equality of results with the reference application",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the reference plane property is_reference is declared as one of not_a_reference, weak_reference, strong_reference, left, center_left_right, right with default not_a_reference: every declared value is accepted and stored in its canonical text (6 accepted texts), 7 other texts are refused with a message that names is_reference and what is expected, a refusal leaves the stored value as it was, an unknown name is refused, and setting it changes no other value; the choice center_left_right is declared and accepted"
+   },
+   {
+    "id": "c2",
+    "text": "the values save to text (one line per value in declaration order, a line break written as backslash n and a backslash doubled) and load back to the same state, an unnamed value takes its default, and a line without an equals sign, a blank line, an unknown or repeated name, a bad escape or a refused value is refused with the line number and leaves the state as it was; a load is one undo step"
+   },
+   {
+    "id": "c3",
+    "text": "changes of is_reference are undone and redone one by one, a change after an undo clears redo, a repeated value and a refused change add no undo step, a reset is one undo step, and a batch of changes is all or nothing and one undo step"
+   }
+  ],
+  "cases": 30,
+  "corpus": "tables of 30 cases in tools/xo/family_harness/gen_censusfortyfive.py (independent Python model of the declared values table; dates checked with the datetime module), grouped into 3 clauses",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "exact text, flag and count equality; reals compared as their canonical %.9g text; no numeric tolerance"
+  },
+  "split_id": "D8-REVIT-SPLITB-9952",
+  "group": "refplane",
+  "notes": "P2 census45 2026-12-31: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusfortyfive_tests.cpp, data from tools/xo/family_harness/gen_censusfortyfive.py) of the kernel code ReferencePlaneValues and Table in sq45_declared_values.h; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-9952; equality with the reference application's own results is not claimed."
+ }
+]
