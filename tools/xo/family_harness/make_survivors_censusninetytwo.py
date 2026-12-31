@@ -60,7 +60,7 @@ if stale:
     print("labels without a survivor in these gate files:", stale)
     sys.exit(1)
 
-out = {"note": "Survivors of the mutgate2 runs at the branch tip%s. Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files." % ((" (seed %s)" % a.seed) if a.seed else ""),
+out = {"note": "Survivors of the mutgate2 runs at the branch tip%s. Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files. The mutgate2 operators do not generate call-replacement mutants (for example pop_back() replaced by clear(), a member call swapped for another, a call deleted); such mutants are applied by hand in own_mutants_censusninetytwo.py and recorded in the own_mutants_<row>.json files, because that gap once hid a close test that never closed anything." % ((" (seed %s)" % a.seed) if a.seed else ""),
        "gate_groups": groups,
        "sanitizer_runs": [],
        "equivalent": [], "outside_claim": []}

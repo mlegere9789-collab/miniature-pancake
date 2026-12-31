@@ -1,12 +1,12 @@
 {
  "file": "dino8-kernel/include/dino8/kernel/censusninetytwo_formula.h and censusninetytwo_outline.h",
- "note": "Claimed code in two groups, every mutant the tool generates (--max-per-line 100, --max 3000, above the candidate count, nothing sampled out), at the branch tip. Group formula: the whole of censusninetytwo_formula.h from the Value type to the end of Call (lines 26-143), including UpperAscii, Names, Declared, Arity, Refuse and Give. Group outline: the whole of censusninetytwo_outline.h from Reply to the end of Model (lines 25-445), including the parsers ParseReal and ParseId, GoodName, LowerAscii, Num, Dump, Load and every command. Survivors are labelled in survivors.json.",
+ "note": "Claimed code in two groups, every mutant the tool generates (--max-per-line 100, --max 3000, above the candidate count, nothing sampled out), at the branch tip. Group formula: the whole of censusninetytwo_formula.h from the Value type to the end of Call (lines 23-143, so the member defaults of Value at lines 24-26 are gated), including UpperAscii, Names, Declared, Arity, Refuse and Give. Group outline: the whole of censusninetytwo_outline.h from Reply to the end of Model (lines 25-454), including the parsers ParseReal and ParseId, GoodName, LowerAscii, Num, Dump, Load and every command. Survivors are labelled in survivors.json. The mutgate2 operators do not generate call-replacement mutants (pop_back() to clear() or to erase(begin()), a call deleted or swapped for another); that gap hid a weak close test in the first version of this batch, so own_mutants_censusninetytwo.py applies such mutants by hand (8 of them, own_mutants_<row>.json) for the rows 0029, 0132, 0420 and 0447.",
  "tests_run": "all 29 tests of the family",
  "groups": [
   {
    "gate": "parity/qc/w0_p2_census92_gate/formula.json",
    "file": "dino8-kernel/include/dino8/kernel/censusninetytwo_formula.h",
-   "lines": "26-143",
+   "lines": "23-143",
    "what": "the formula function table and Call",
    "excluded": "nothing",
    "rows": [
@@ -29,7 +29,7 @@
   {
    "gate": "parity/qc/w0_p2_census92_gate/outline.json",
    "file": "dino8-kernel/include/dino8/kernel/censusninetytwo_outline.h",
-   "lines": "25-445",
+   "lines": "25-454",
    "what": "the instance tree model with its parsers, commands, undo journal and text save and load",
    "excluded": "nothing",
    "rows": [
