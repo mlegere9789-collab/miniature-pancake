@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 152,
+"original": "MkColour(\"style.front_color\", \"#D2D2D2\"),",
+"mutated": "MkColour(\"style.front_color\", \"#02D2D2\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 152,
+"original": "MkColour(\"style.front_color\", \"#D2D2D2\"),",
+"mutated": "MkColour(\"style.front_colorx\", \"#D2D2D2\"),",
+"status": "killed",
+"round": "key renamed"
+}
+]

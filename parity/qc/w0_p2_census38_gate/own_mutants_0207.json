@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 122,
+"original": "MkSwitch(\"entity.smooth\", false),",
+"mutated": "MkSwitch(\"entity.smooth\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 122,
+"original": "MkSwitch(\"entity.smooth\", false),",
+"mutated": "MkSwitch(\"entity.smoothx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

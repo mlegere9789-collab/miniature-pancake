@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 142,
+"original": "MkSwitch(\"prefs.check_on_open\", true),",
+"mutated": "MkSwitch(\"prefs.check_on_open\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 142,
+"original": "MkSwitch(\"prefs.check_on_open\", true),",
+"mutated": "MkSwitch(\"prefs.check_on_openx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

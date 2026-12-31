@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 158,
+"original": "MkSwitch(\"style.watermark_mask\", false),",
+"mutated": "MkSwitch(\"style.watermark_mask\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 158,
+"original": "MkSwitch(\"style.watermark_mask\", false),",
+"mutated": "MkSwitch(\"style.watermark_maskx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

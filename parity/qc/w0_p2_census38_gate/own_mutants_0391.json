@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 167,
+"original": "MkWhole(\"style.section_line_width\", 2, 1, 10),",
+"mutated": "MkWhole(\"style.section_line_width\", 3, 1, 10),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 167,
+"original": "MkWhole(\"style.section_line_width\", 2, 1, 10),",
+"mutated": "MkWhole(\"style.section_line_widthx\", 2, 1, 10),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 167,
+"original": "MkWhole(\"style.section_line_width\", 2, 1, 10),",
+"mutated": "MkWhole(\"style.section_line_width\", 2, 2, 10),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 167,
+"original": "MkWhole(\"style.section_line_width\", 2, 1, 10),",
+"mutated": "MkWhole(\"style.section_line_width\", 2, 0, 10),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 167,
+"original": "MkWhole(\"style.section_line_width\", 2, 1, 10),",
+"mutated": "MkWhole(\"style.section_line_width\", 2, 1, 11),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 167,
+"original": "MkWhole(\"style.section_line_width\", 2, 1, 10),",
+"mutated": "MkWhole(\"style.section_line_width\", 2, 1, 9),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]
