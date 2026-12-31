@@ -1,5 +1,5 @@
 {
- "note": "Survivors of the mutgate2 runs at the branch tip (seed 7502). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a checked run: the mutated file linked with the family tests under -fsanitize=address,undefined together with -D_GLIBCXX_ASSERTIONS. The plain sanitizers alone do NOT kill the model_settings_table.h line 39 mutant (the out-of-range read happens inside an uninstrumented library call and survived in a run without the flag); it is the standard library assertion on string indexing that aborts. Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
+ "note": "Survivors of the mutgate2 runs at the branch tip (seed 7503). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a checked run: the mutated file linked with the family tests under -fsanitize=address,undefined together with -D_GLIBCXX_ASSERTIONS. The plain sanitizers alone do NOT kill the model_settings_table.h line 39 mutant (the out-of-range read happens inside an uninstrumented library call and survived in a run without the flag); it is the standard library assertion on string indexing that aborts. Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
  "gate_groups": {
   "settings": {
    "tried": 231,
@@ -7,7 +7,7 @@
    "survived": 8,
    "compile_failed": 13,
    "kill_rate": 0.9633,
-   "seed": "7502"
+   "seed": "7503"
   },
   "options": {
    "tried": 81,
@@ -15,7 +15,7 @@
    "survived": 2,
    "compile_failed": 5,
    "kill_rate": 0.9737,
-   "seed": "7502"
+   "seed": "7503"
   }
  },
  "sanitizer_runs": [
