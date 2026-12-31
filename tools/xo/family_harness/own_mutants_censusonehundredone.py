@@ -99,6 +99,20 @@ def main():
             return re.sub(r"(MkReal\(\"[^\"]+\", [-\d.e]+, )(-?[\d.e]+)", lambda x: x.group(1) + repr(float(x.group(2)) - (0.001 if abs(float(x.group(2))) < 2 else 0.5)), l, 1)
         return None
 
+    def lower_nudge_up(l, k):
+        # a small move of the lower bound of a real setting, towards the inside (0.0001 to 0.0005; 0 to 0.0004)
+        m = re.search(r'(MkReal\("[^"]+", [-\d.e]+, )(-?[\d.e]+)(, )', l)
+        if not m:
+            return None
+        return l.replace(m.group(0), m.group(1) + repr(round(float(m.group(2)) + 0.0004, 10)) + m.group(3), 1)
+
+    def lower_nudge_down(l, k):
+        # a small move of the lower bound of a real setting, towards the outside (0 to -0.0004; 0.0001 to -0.0003)
+        m = re.search(r'(MkReal\("[^"]+", [-\d.e]+, )(-?[\d.e]+)(, )', l)
+        if not m:
+            return None
+        return l.replace(m.group(0), m.group(1) + repr(round(float(m.group(2)) - 0.0004, 10)) + m.group(3), 1)
+
     def upper_up(l, k):
         m = re.search(r'MkWhole\("[^"]+", -?\d+, (-?\d+), (-?\d+)\)', l)
         if m:
@@ -179,6 +193,8 @@ def main():
     rnd("key renamed", key_changed)
     rnd("lower bound raised", lower_up)
     rnd("lower bound lowered", lower_down)
+    rnd("lower bound of a real nudged inwards", lower_nudge_up)
+    rnd("lower bound of a real nudged outwards", lower_nudge_down)
     rnd("upper bound raised", upper_up)
     rnd("upper bound lowered", upper_down)
     rnd("exclusive bound flag flipped", excl_flipped)

@@ -224,6 +224,14 @@ def offers(spec):
         span = max(abs(lo), abs(hi), 1.0)
         for v in (lo, hi, mid, lo + 0.001 * span, hi - 0.001 * span, lo - 0.001 * span, hi + 0.001 * span, lo - 1e-9 * span, hi + 1e-9 * span, lo + 1e-9 * span, hi - 1e-9 * span):
             cands += [repr(v)]
+        # fine offers on both sides of each bound (a bound moved by a small amount must change an answer)
+        for b in (lo, hi):
+            if b == 0:
+                fine = [1e-7, -1e-7, 1e-9, -1e-9]
+            else:
+                fine = [b * 1e-4, -b * 1e-4, b * 1e-3, -b * 1e-3]
+            for d in fine:
+                cands.append(repr(b + d) if b else repr(d))
         # more than ten significant digits: canonical real text is a ten digit rounding (kills a wider precision), 11 digits just above the limit
         for e in (-2, -1, 0, 1, 2, 4, 5):
             for sgn in ("", "-"):
@@ -456,6 +464,10 @@ def tolerance(spec):
         return {"class": "EXACT", "threshold": base + "; whole numbers are compared as exact text and both sides of each bound are offered"}
     if kind == "c":
         return {"class": "EXACT", "threshold": base + "; the declared word list is compared word for word and in order, and words outside it are refused"}
+    if kind == "k":
+        return {"class": "EXACT", "threshold": base + "; the six hex digit colour is compared as exact text with an optional leading hash, upper case in the canonical form"}
+    if kind == "t":
+        return {"class": "EXACT", "threshold": base + "; the length bound, control characters and trimming of blanks and tabs are compared exactly"}
     return {"class": "EXACT", "threshold": base + "; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"}
 
 

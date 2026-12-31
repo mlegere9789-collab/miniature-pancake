@@ -91,7 +91,7 @@
   "corpus": "fam_censusonehundredone_tests.cpp: sysvar.drag_visual_style offered the oracle's accepted and refused texts, saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
+   "threshold": "canonical text and refusal of every offer compared exactly; the length bound, control characters and trimming of blanks and tabs are compared exactly"
   },
   "clauses": [
    {
@@ -173,7 +173,7 @@
   "corpus": "fam_censusonehundredone_tests.cpp: sysvar.interfere_object_style offered the oracle's accepted and refused texts, saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
+   "threshold": "canonical text and refusal of every offer compared exactly; the length bound, control characters and trimming of blanks and tabs are compared exactly"
   },
   "clauses": [
    {
@@ -214,7 +214,7 @@
   "corpus": "fam_censusonehundredone_tests.cpp: sysvar.interfere_viewport_style offered the oracle's accepted and refused texts, saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
+   "threshold": "canonical text and refusal of every offer compared exactly; the length bound, control characters and trimming of blanks and tabs are compared exactly"
   },
   "clauses": [
    {
@@ -296,7 +296,7 @@
   "corpus": "fam_censusonehundredone_tests.cpp: sysvar.polar_extra_angles offered the oracle's accepted and refused texts, saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
+   "threshold": "canonical text and refusal of every offer compared exactly; the length bound, control characters and trimming of blanks and tabs are compared exactly"
   },
   "clauses": [
    {
@@ -460,7 +460,7 @@
   "corpus": "fam_censusonehundredone_tests.cpp: sysvar.trusted_domains offered the oracle's accepted and refused texts, saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
+   "threshold": "canonical text and refusal of every offer compared exactly; the length bound, control characters and trimming of blanks and tabs are compared exactly"
   },
   "clauses": [
    {
@@ -501,7 +501,7 @@
   "corpus": "fam_censusonehundredone_tests.cpp: sysvar.ucs_base_name offered the oracle's accepted and refused texts, saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
+   "threshold": "canonical text and refusal of every offer compared exactly; the length bound, control characters and trimming of blanks and tabs are compared exactly"
   },
   "clauses": [
    {
@@ -2100,7 +2100,7 @@
   "corpus": "fam_censusonehundredone_tests.cpp: create3d.visual_style offered the oracle's accepted and refused texts, saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
+   "threshold": "canonical text and refusal of every offer compared exactly; the length bound, control characters and trimming of blanks and tabs are compared exactly"
   },
   "clauses": [
    {
@@ -2346,7 +2346,7 @@
   "corpus": "fam_censusonehundredone_tests.cpp: files.idrop_folder offered the oracle's accepted and refused texts, saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
+   "threshold": "canonical text and refusal of every offer compared exactly; the length bound, control characters and trimming of blanks and tabs are compared exactly"
   },
   "clauses": [
    {
@@ -2387,7 +2387,7 @@
   "corpus": "fam_censusonehundredone_tests.cpp: ui.command_text_font offered the oracle's accepted and refused texts, saved and reloaded, loaded from 24 settings texts (including two lines for the key with distinct values, the later one wanted, a refused later line, and four texts with two to five bad lines of mixed kinds: no equals sign, unknown key, refused value), and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
-   "threshold": "canonical text and refusal of every offer compared exactly; the two switch spellings groups (true, 1, on and false, 0, off) are compared as exact text"
+   "threshold": "canonical text and refusal of every offer compared exactly; the length bound, control characters and trimming of blanks and tabs are compared exactly"
   },
   "clauses": [
    {
