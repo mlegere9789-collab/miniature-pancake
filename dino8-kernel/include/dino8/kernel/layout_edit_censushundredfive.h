@@ -109,8 +109,8 @@ class Board {
       DropGoneContext();
       return {true, cmd + ": done"};
     }
-    int amin = 0, amax = 0;
-    bool rec = true;
+    int amin{}, amax{};
+    bool rec{};
     if (!Lookup(cmd, amin, amax, rec)) return Refuse(cmd, "unknown command");
     const int n = static_cast<int>(w.size()) - 1;
     if (n < amin || (amax >= 0 && n > amax)) {
@@ -187,33 +187,38 @@ class Board {
   static Reply Refuse(const std::string& cmd, const std::string& why) { return {false, cmd + ": " + why}; }
   static Reply Done(const std::string& cmd) { return {true, cmd + ": done"}; }
 
-  static bool Lookup(const std::string& c, int& amin, int& amax, bool& rec) {
-    struct E {
-      const char* name;
-      int lo, hi;
-      bool rec;
-    };
-    static const E table[] = {
-        {"add_rect", 5, 5, true}, {"add_group", 6, 6, true}, {"add_component", 6, 6, true}, {"add_face", 5, 5, true}, {"add_edge", 6, 6, true}, {"add_section", 4, 4, true},
-        {"layer_add", 1, 1, true}, {"layer_delete", 1, 1, true}, {"select", 1, -1, false}, {"select_toggle", 1, -1, false},
-        {"bring_to_front", 0, 0, true}, {"bring_forward", 0, 0, true}, {"send_backward", 0, 0, true}, {"send_to_back", 0, 0, true}, {"flip_h", 0, 0, true}, {"flip_v", 0, 0, true},
-        {"align_left", 0, 0, true}, {"align_right", 0, 0, true}, {"align_top", 0, 0, true}, {"align_bottom", 0, 0, true}, {"align_hcenter", 0, 0, true}, {"align_vcenter", 0, 0, true},
-        {"move_to_layer", 1, 1, true}, {"erase", 0, 0, true},
-        {"flip_group_red", 0, 0, true}, {"flip_group_green", 0, 0, true}, {"flip_group_blue", 0, 0, true},
-        {"flip_component_red", 0, 0, true}, {"flip_component_green", 0, 0, true}, {"flip_component_blue", 0, 0, true},
-        {"copy_toggle", 0, 0, false}, {"uniform_toggle", 0, 0, false}, {"move", 3, 3, true}, {"rotate_z", 3, 3, true}, {"scale_grip", 2, 2, true},
-        {"pushpull", 2, 2, true}, {"pushpull_keep", 2, 2, true}, {"pushpull_repeat", 1, 1, true}, {"offset", 2, 2, true}, {"offset_repeat", 1, 1, true},
-        {"erase_hide", 1, 1, true}, {"erase_soften", 1, 1, true}, {"section_reverse", 1, 1, true}, {"section_side", 4, 4, false},
-        {"axes_move", 3, 3, true}, {"texture_rotate", 2, 2, true}, {"texture_move", 3, 3, true}, {"texture_reset", 1, 1, true},
-        {"edit_open", 1, 1, false}, {"edit_close", 0, 0, false}};
-    for (const E& e : table)
-      if (c == e.name) {
-        amin = e.lo;
-        amax = e.hi;
-        rec = e.rec;
-        return true;
-      }
+  static bool OneOf(const std::string& c, const char* const* names, size_t count) {
+    for (size_t i = 0; i < count; ++i)
+      if (c == names[i]) return true;
     return false;
+  }
+  // Argument counts and whether the command is an undo step: amin..amax arguments (amax -1 = any number), rec true for an undo step.
+  static bool Lookup(const std::string& c, int& amin, int& amax, bool& rec) {
+    static const char* const rec0[] = {"bring_to_front", "bring_forward", "send_backward", "send_to_back", "flip_h", "flip_v", "align_left", "align_right", "align_top", "align_bottom",
+                                       "align_hcenter", "align_vcenter", "erase", "flip_group_red", "flip_group_green", "flip_group_blue", "flip_component_red", "flip_component_green", "flip_component_blue"};
+    static const char* const rec1[] = {"layer_add", "layer_delete", "move_to_layer", "pushpull_repeat", "offset_repeat", "erase_hide", "erase_soften", "section_reverse", "texture_reset"};
+    static const char* const rec2[] = {"pushpull", "pushpull_keep", "offset", "texture_rotate", "scale_grip"};
+    static const char* const rec3[] = {"move", "rotate_z", "axes_move", "texture_move"};
+    static const char* const rec5[] = {"add_rect", "add_face"};
+    static const char* const rec6[] = {"add_group", "add_component", "add_edge"};
+    static const char* const free0[] = {"copy_toggle", "uniform_toggle", "edit_close"};
+    rec = true;
+    if (OneOf(c, rec0, sizeof rec0 / sizeof rec0[0])) amin = amax = 0;
+    else if (OneOf(c, rec1, sizeof rec1 / sizeof rec1[0])) amin = amax = 1;
+    else if (OneOf(c, rec2, sizeof rec2 / sizeof rec2[0])) amin = amax = 2;
+    else if (OneOf(c, rec3, sizeof rec3 / sizeof rec3[0])) amin = amax = 3;
+    else if (c == "add_section") amin = amax = 4;
+    else if (OneOf(c, rec5, sizeof rec5 / sizeof rec5[0])) amin = amax = 5;
+    else if (OneOf(c, rec6, sizeof rec6 / sizeof rec6[0])) amin = amax = 6;
+    else {
+      rec = false;
+      if (OneOf(c, free0, sizeof free0 / sizeof free0[0])) amin = amax = 0;
+      else if (c == "edit_open") amin = amax = 1;
+      else if (c == "section_side") amin = amax = 4;
+      else if (c == "select" || c == "select_toggle") amin = 1, amax = -1;
+      else return false;
+    }
+    return true;
   }
 
   Item* Find(int id) {
@@ -314,7 +319,7 @@ class Board {
 
   Reply Exec(const std::string& cmd, const std::vector<std::string>& w) {
     Reply bad;
-    long long v[6] = {0, 0, 0, 0, 0, 0};
+    long long v[6] = {};
     // ---- creation
     if (cmd == "layer_add") {
       if (!Name(cmd, w, 1, bad)) return bad;

@@ -50,6 +50,20 @@ CLAUSES = [{"id": "c1", "text": C1}, {"id": "c2", "text": C2}, {"id": "c3", "tex
 ROWS = []
 
 
+BAD_RECT = ["add_rect Nope 0 0 1 1", "add_rect Default 1 0 1 1", "add_rect Default 0 1 1 1", "add_rect Default 2 0 1 1", "add_rect Default 0 2 1 1", "add_rect Default 0 0 1", "add_rect Default 0 0 1 x", "add_rect Default 0 0 1 1 1",
+            "add_rect bad! 0 0 1 1", "add_rect Default 0 0 1 999999999", "add_rect Default 0 0 1 1000000000", "add_rect Default -999999999 0 1 1", "add_rect Default -1000000000 0 1 1", "add_rect Default 0 0 1 -", "add_rect Default 0 0 1 --1",
+            "add_rect Default +0 0 1 1", "add_rect Default 0 0 1 1.0", "add_rect Default 0 0 1 -0", "add_rect Default 0 -1 1 0", "add_rect Default 0 0 1 0"]
+BAD_INST = ["add_group 0 0 0 1 1 1", "add_group 1 0 0 1 1 1", "add_group 0 1 0 1 1 1", "add_group 0 0 1 1 1 1", "add_group 2 0 0 1 1 1", "add_group 0 2 0 1 1 1", "add_group 0 0 2 1 1 1", "add_group 0 0 0 1 1", "add_group 0 0 0 1 1 1 1",
+            "add_group 0 0 0 1 1 x", "add_group 0 0 0 1 x 1", "add_group 0 0 0 x 1 1", "add_group 0 0 x 1 1 1", "add_group 0 x 0 1 1 1", "add_group x 0 0 1 1 1", "add_component 1 0 0 1 1 1", "add_component 0 1 0 1 1 1", "add_component 0 0 1 1 1 1",
+            "add_component 0 0 0 1 1 x", "add_component 0 0 0 1 1 1"]
+BAD_FACE = ["add_face 0 0 1 1 0", "add_face 1 0 1 1 0", "add_face 0 1 1 1 0", "add_face 2 0 1 1 0", "add_face 0 2 1 1 0", "add_face 0 0 1 1", "add_face 0 0 1 1 x", "add_face 0 0 1 1 0 0", "add_face 0 0 1 1 1000000000", "add_face 0 0 1 1 -999999999",
+            "add_face 0 0 1 x 0", "add_face 0 0 x 1 0", "add_face 0 x 1 1 0", "add_face x 0 1 1 0"]
+BAD_EDGE = ["add_edge 0 0 0 0 0 1", "add_edge 0 0 0 0 1 0", "add_edge 0 0 0 1 0 0", "add_edge 1 0 0 0 0 0", "add_edge 0 1 0 0 0 0", "add_edge 0 0 1 0 0 0", "add_edge 0 0 0 0 0 0", "add_edge 5 5 5 5 5 5", "add_edge 0 0 0 0 0", "add_edge 0 0 0 0 0 1 1",
+            "add_edge 0 0 0 0 0 x", "add_edge 0 0 0 0 x 0", "add_edge 0 0 0 x 0 0", "add_edge 0 0 x 0 0 0", "add_edge 0 x 0 0 0 0", "add_edge x 0 0 0 0 0"]
+BAD_SEC = ["add_section 0 0 0 1", "add_section 1 0 0 1", "add_section 0 1 0 1", "add_section 0 0 1 1", "add_section 0 0 -1 -5", "add_section 0 0 0 0", "add_section 0 0 0", "add_section 0 0 0 1 1", "add_section 0 0 0 x", "add_section 0 0 x 1", "add_section 0 x 0 1", "add_section x 0 0 1"]
+BAD_SELECT = ["select", "select 0", "select -1", "select 1000000000", "select x", "select 1 9", "select 9 1", "select 1.5", "select 1 x"]
+
+
 def mid(setup, good):
     """a recorded call made with two redo entries pending while the undo cursor is above zero and below the journal length"""
     return S(setup, FILL, "undo", "undo", good)
@@ -67,7 +81,7 @@ def stack_cases(cmd):
     c = [S(R4, "select 1", cmd), S(R4, "select 2 3", cmd), S(R4, "select 4", cmd), S(R4, "select 1 2 3 4", cmd), S(R4, "select 1 4", cmd), S(R4, "select 2", cmd, cmd, cmd),
          S(R4, cmd), S(R4, INST[:1], "select 5", cmd), S(R4, "select 1 5", cmd), S(R4, "select 1", cmd + " 1"), S(R4, "select 2", cmd, "undo", "redo"),
          S(R2L, "select 1", cmd), S(R2L, "select 1 2", cmd), S(R2L, "select 3 5", cmd), S(R2L, "select 2 4", cmd), S(R2L, "select 1 2 3 4 5", cmd), S(R4, "select 9", cmd),
-         S(R4, "select 2", cmd, "select 3", cmd, "select 1", cmd), S(R4, "select 3", cmd, "select 3", cmd)]
+         S(R4, "select 2", cmd, "select 3", cmd, "select 1", cmd), S(R4, "select 3", cmd, "select 3", cmd), S(R4, BAD_RECT)]
     return c
 
 
@@ -77,7 +91,7 @@ def align_cases(cmd):
     SAME = ["add_rect Default 0 0 10 10", "add_rect Default 0 20 10 30", "add_rect Default 0 40 10 50"]
     return [S(A, "select 1 2", cmd), S(A, "select 1 2 3 4", cmd), S(A, "select 3 4", cmd), S(A, "select 1", cmd), S(A, cmd), S(A, "select 1 2 3", cmd, cmd), S(ODD, "select 1 2", cmd),
             S(ODD, "select 1 2 3", cmd), S(ODD, "select 2 3", cmd), S(SAME, "select 1 2 3", cmd), S(A, "select 1 2", cmd, "undo", "redo"), S(A, INST[:1], "select 1 5", cmd),
-            S(A, "select 1 2", cmd + " 1"), S(R2L, "select 1 2 3", cmd), S(A, "select 2 4", cmd, "select 1 3", cmd)]
+            S(A, "select 1 2", cmd + " 1"), S(R2L, "select 1 2 3", cmd), S(A, "select 2 4", cmd, "select 1 3", cmd), S(A, "layer_add Top", "layer_add Top", "layer_add " + "C" * 32, "layer_add " + "C" * 33, "layer_add", "layer_add a b", "layer_add Top2")]
 
 
 def flip2d_cases(cmd):
@@ -96,7 +110,7 @@ def flip3_cases(cmd, kind):
             S(INST, "select %d" % ids[0], cmd, cmd), S(INST, "select %d" % ids[0], "rotate_z 1 0 0", cmd), S(INST, "select %d" % ids[1], "move 3 -4 5", "rotate_z 3 2 1", "scale_grip %s 2" % ax, cmd),
             S(INST, "select %d" % ids[0], cmd, "undo", "redo"), S(INST, "select %d" % ids[0], cmd + " 1"), S(INST, FACES[:1], "select 5", cmd),
             S(INST, "select %d" % ids[1], "uniform_toggle", "scale_grip x 3/2", cmd, "rotate_z 2 5 5", cmd),
-            S("add_%s 0 0 0 999999998 1 1" % kind, "select 1", "scale_grip x 999", "scale_grip x 999", "scale_grip x 999", cmd),
+            S(INST, BAD_INST if kind == "group" else BAD_INST[::-1], "select 1", cmd), S("add_%s 0 0 0 999999998 1 1" % kind, "select 1", "scale_grip x 999", "scale_grip x 999", "scale_grip x 999", cmd),
             S(INST, "select %d" % ids[0], "edit_open %d" % ids[0], cmd, "edit_close")]
 
 
@@ -143,7 +157,7 @@ row("D8-SKETCHUP-CENSUS-0599", "LayoutDeleteLayer", "layer_delete", "Delete Laye
     "the reference program's prompt to move entities to another layer and its handling of shared layers", [S(R2L, "layer_delete Top"), S(R2L, "select 2 4", "layer_delete Top"), S(R2L, "select 1 2", "layer_delete Top"), S(R2L, "layer_delete Default"), S("layer_delete Default"),
                                                                    S(R2L, "layer_delete Nope"), S(R2L, "layer_delete"), S(R2L, "layer_delete Top Top"), S(R2L, "layer_delete Top", "undo", "redo"), S(R2L, INST[:1], "select 6", "layer_delete Top"),
                                                                    S("layer_add L2", "layer_add L3", "add_rect L2 0 0 1 1", "layer_delete L2", "add_rect L3 0 0 1 1", "layer_delete L3")] +
-    [S(R2L, "layer_delete " + b) for b in NAMES_BAD[:12]] + [S("layer_add " + b, "layer_delete " + b) for b in NAMES_OK[:4]], "layer_delete Top")
+    [S(R2L, "layer_delete " + b) for b in NAMES_BAD[:12]] + [S("layer_add " + b, "layer_delete " + b) for b in NAMES_OK[:4]] + [S("layer_add " + b) for b in NAMES_BAD] + [S("layer_add " + b, "layer_add " + b) for b in NAMES_OK], "layer_delete Top")
 row("D8-SKETCHUP-CENSUS-0659", "ContextErase", "erase", "Erase (context menu)",
     "deletes every selected item of any kind, empties the selection, never reuses an item number, and is refused when nothing is selected; one undo step (undo brings the items and the selection back)",
     "the reference program's confirmation, locked-item and dependent-item rules", [S(R4, "select 1", "erase"), S(R4, "select 1 2 3 4", "erase"), S(R4, "select 2 3", "erase", "add_rect Default 0 0 1 1"), S(R4, "erase"), S(R4, INST, "select 2 5 6", "erase"), S(R4, "select 2", "erase", "undo", "redo"),
@@ -181,7 +195,7 @@ row("D8-SKETCHUP-CENSUS-0115", "UniformScaleToggle", "uniform_toggle", "Uniform 
 PP = [S(FACES, "pushpull_keep 1 5"), S(FACES, "pushpull_keep 1 -5"), S(FACES, "pushpull_keep 2 3", "pushpull_keep 3 4"), S(FACES, "pushpull 1 5"), S(FACES, "pushpull 3 -2"), S(FACES, "select 1 2", "pushpull 1 5"), S(FACES, "select 1 2", "pushpull_keep 1 5"),
       S(FACES, "pushpull_keep 1 0"), S(FACES, "pushpull 1 0"), S(FACES, "pushpull_keep 9 5"), S(FACES, "pushpull_keep 0 5"), S(FACES, "pushpull_keep -1 5"), S(FACES, INST[:1], "pushpull_keep 4 5"), S(FACES, "pushpull_keep 1"), S(FACES, "pushpull_keep 1 5 6"),
       S(FACES, "pushpull_keep 1 x"), S(FACES, "pushpull_keep x 5"), S(FACES, "pushpull_keep 1 1.5"), S(FACES, "pushpull_keep 1 999999999"), S(FACES, "pushpull_keep 1 1000000000"), S(FACES, "pushpull_keep 1 5", "undo", "redo"), S(FACES, "pushpull 1 5", "undo", "redo"),
-      S(FACES, "pushpull_keep 1 5", "pushpull_keep 1 7"), S(FACES, "pushpull_keep 1 5", "pushpull 1 7", "pushpull 1 7"), S(FACES, "pushpull 1 -7", "pushpull_keep 2 9"), S(FACES, "select 3", "pushpull_keep 3 4"), S(FACES, "select 3", "pushpull 3 4")]
+      S(FACES, "pushpull_keep 1 5", "pushpull_keep 1 7"), S(FACES, "pushpull_keep 1 5", "pushpull 1 7", "pushpull 1 7"), S(FACES, "pushpull 1 -7", "pushpull_keep 2 9"), S(FACES, "select 3", "pushpull_keep 3 4"), S(FACES, "select 3", "pushpull 3 4"), S(FACES, BAD_FACE)]
 row("D8-SKETCHUP-CENSUS-0116", "PushPullNewFace", "pushpull_keep", "Push/Pull new face (Ctrl)",
     "pushpull_keep extrudes the face with the given non-zero distance into a new box item (base at the face elevation, height the distance, a negative distance goes down, volume = area times distance size) and leaves the original face where it was, whereas plain pushpull consumes the face and takes it out of the selection; the distance is remembered for the repeat command; a missing or non-face item, a zero distance or a malformed argument is refused; one undo step",
     "the interactive preview, the Ctrl key itself, faces that are not axis-aligned rectangles and the merging of coplanar faces in the reference program", PP, "pushpull_keep 1 5")
@@ -214,21 +228,21 @@ row("D8-SKETCHUP-CENSUS-0107", "EraserSoften", "erase_soften", "Soften with Eras
     "the modifier key itself, smoothing of the adjoining faces and the reference program's own soften angle rule",
     [S(R4, EDGES, "erase_soften 5"), S(R4, EDGES, "erase_soften 5", "erase_soften 6"), S(R4, EDGES, "erase_soften 5", "erase_soften 5"), S(R4, EDGES, "erase_soften 1"), S(R4, EDGES, INST[:1], "erase_soften 7"), S(R4, EDGES, FACES[:1], "erase_soften 7"), S(R4, EDGES, "erase_soften 9"),
      S(R4, EDGES, "erase_soften 0"), S(R4, EDGES, "erase_soften -5"), S(R4, EDGES, "erase_soften x"), S(R4, EDGES, "erase_soften"), S(R4, EDGES, "erase_soften 5 6"), S(R4, EDGES, "erase_soften 5.0"), S(R4, EDGES, "erase_hide 5", "erase_soften 5"),
-     S(R4, EDGES, "erase_soften 5", "erase_hide 5"), S(R4, EDGES, "erase_soften 5", "undo", "redo"), S(R4, EDGES, "erase_soften 5", "undo", "erase_soften 5"), S("add_edge 0 0 0 0 0 1", "add_edge 5 5 5 5 5 5", "add_edge 1 2 3 1 2 3", "erase_soften 1")], "erase_soften 5")
+     S(R4, EDGES, "erase_soften 5", "erase_hide 5"), S(R4, EDGES, "erase_soften 5", "undo", "redo"), S(R4, EDGES, "erase_soften 5", "undo", "erase_soften 5"), S("add_edge 0 0 0 0 0 1", "add_edge 5 5 5 5 5 5", "add_edge 1 2 3 1 2 3", "erase_soften 1"), S(BAD_EDGE, "add_edge 0 0 0 1 0 0", "erase_soften 1")], "erase_soften 5")
 SEL3 = ["add_group 0 0 0 1 1 1", "add_component 1 1 1 2 2 2", "add_face 0 0 3 3 0", "add_rect Default 0 0 3 3"]
 row("D8-SKETCHUP-CENSUS-0096", "SelectToggle", "select_toggle", "Toggle selection (Shift)",
     "flips the selection state of every distinct item number listed (a number named twice counts once) and keeps the selection in ascending order, refuses the whole call when a number is missing or malformed or the list is empty, and is not an undo step",
     "the click-based gesture and what the reference program does with items inside open groups", [S(SEL3, "select_toggle 1"), S(SEL3, "select_toggle 3 1 2"), S(SEL3, "select 2 3", "select_toggle 3 4"), S(SEL3, "select 1 2 3 4", "select_toggle 1 2 3 4"), S(SEL3, "select_toggle 2 2"),
      S(SEL3, "select_toggle 2 2 2"), S(SEL3, "select 4", "select_toggle 1", "select_toggle 4"), S(SEL3, "select 2", "select_toggle 9"), S(SEL3, "select 2", "select_toggle 1 9"), S(SEL3, "select_toggle"), S(SEL3, "select_toggle 0"), S(SEL3, "select_toggle -1"),
      S(SEL3, "select_toggle x"), S(SEL3, "select_toggle 1 x"), S(SEL3, "select_toggle 1.5"), S(SEL3, "select_toggle 1", "undo"), S(SEL3, "select_toggle 1", "select_toggle 1"), S(SEL3, "select 2", "select_toggle 4 3 1"), S(SEL3, "select_toggle 1000000000"),
-     S(SEL3, "select 3", "erase", "select_toggle 3"), S(SEL3, "select 3 1", "select_toggle 3", "select_toggle 3", "select_toggle 1"), S(SEL3, "select 1", "select_toggle 2", "undo", "redo")], "select_toggle 1")
+     S(SEL3, "select 3", "erase", "select_toggle 3"), S(SEL3, "select 3 1", "select_toggle 3", "select_toggle 3", "select_toggle 1"), S(SEL3, "select 1", "select_toggle 2", "undo", "redo"), S(SEL3, BAD_SELECT, "select 4 3 3", "select 2")], "select_toggle 1")
 SEC = ["add_section 0 0 1 3", "add_section 1 -2 0 0"]
 row("D8-SKETCHUP-CENSUS-0162", "SectionReverse", "section_reverse", "Reverse (section plane)",
     "flips the cut side of the named section plane (side +1 becomes -1 and back; the plane normal and offset stay), so that the query section_side ID PX PY PZ, which answers cut when side * (normal . point - offset) is positive, kept when negative and on when zero, answers the opposite for every point off the plane and the same for a point on it; refused for a missing item, a malformed number or an item that is not a section plane; one undo step",
     "the interactive cut display, fill and the reference program's own definition of which side is cut", [S(SEC, "section_side 1 0 0 5", "section_reverse 1", "section_side 1 0 0 5"), S(SEC, "section_side 1 0 0 3", "section_reverse 1", "section_side 1 0 0 3"), S(SEC, "section_side 1 9 9 2", "section_reverse 1", "section_side 1 9 9 2"),
      S(SEC, "section_reverse 1", "section_reverse 1", "section_side 1 0 0 5"), S(SEC, "section_reverse 2", "section_side 2 4 1 0", "section_side 2 2 -1 0", "section_side 2 -4 -1 0"), S(SEC, "section_side 2 2 1 7", "section_side 2 2 0 7", "section_side 2 3 0 0"),
      S(SEC, "section_reverse 1", "undo", "section_side 1 0 0 5", "redo", "section_side 1 0 0 5"), S(SEC, R4[:1], "section_reverse 3"), S(SEC, "section_reverse 9"), S(SEC, "section_reverse 0"), S(SEC, "section_reverse x"), S(SEC, "section_reverse"), S(SEC, "section_reverse 1 2"),
-     S(SEC, "section_side 1 0 0"), S(SEC, "section_side 1 0 0 x"), S(SEC, "section_side 9 0 0 0"), S(SEC, R4[:1], "section_side 3 0 0 0"), S(SEC, "section_side 1 0 0 5", "undo"), S("add_section 0 0 0 1"), S("add_section 0 0 -2 4", "section_side 1 1 1 3", "section_side 1 1 1 1", "section_reverse 1", "section_side 1 1 1 3")], "section_reverse 1")
+     S(SEC, "section_side 1 0 0"), S(SEC, "section_side 1 0 0 x"), S(SEC, "section_side 9 0 0 0"), S(SEC, R4[:1], "section_side 3 0 0 0"), S(SEC, "section_side 1 0 0 5", "undo"), S("add_section 0 0 0 1"), S(BAD_SEC, "add_section 0 0 1 3", "section_side 1 0 0 5"), S("add_section 0 0 -2 4", "section_side 1 1 1 3", "section_side 1 1 1 1", "section_reverse 1", "section_side 1 1 1 3")], "section_reverse 1")
 row("D8-SKETCHUP-CENSUS-0654", "AxesMove", "axes_move", "Move (axes)",
     "adds the typed whole-number vector to the position of the model axes, accumulating over calls, and is refused for a zero vector or a malformed vector; one undo step",
     "rotating the axes, the interactive placement and the reference program's own effect of moving axes on component axes",
@@ -341,7 +355,7 @@ def main():
         data.append((r, out_cases, len(cases), nref))
         feat = r["feat"]
         stmt = "Dino 8 keeps the %s feature as the command %s of its layout and modelling edit model: it %s; it takes only the declared arguments and refuses every other call with a message that starts with the command name, leaving the board and the undo list as they were." % (feat, r["cmd"], r["effect"])
-        sid = "D8-SKETCHUP-SPLITB-%d" % (6100 + len(rows_out) + 1)
+        sid = "D8-SKETCHUP-SPLITB-%d" % (6550 + len(rows_out) + 1)
         rows_out.append({"id": r["id"], "test": "extra::" + FAM + r["test"], "program": "sketchup", "op": "the model command %s: %s" % (r["cmd"], r["effect"]),
                          "statement": stmt, "split_id": sid, "rest": r["rest"],
                          "corpus": "fam_censushundredfive_tests.cpp: %d scripted calls in %d cases of the model command %s (%d accepted, %d undo steps, %d with two redo entries pending; refused, undone, redone) replayed against the independent model's texts" % (nref, len(cases), r["cmd"], nacc, nrec, nmid),
