@@ -47,6 +47,13 @@ inline bool Close(const std::vector<double>& got, const std::vector<double>& wan
   return true;
 }
 
+inline bool Same(const std::vector<double>& got, const std::vector<double>& want) {
+  if (got.size() != want.size()) return false;
+  for (size_t i = 0; i < got.size(); ++i)
+    if (!(got[i] == want[i])) return false;
+  return true;
+}
+
 inline bool StartsWith(const std::string& s, const std::string& p) { return s.compare(0, p.size(), p) == 0; }
 
 inline void CheckDeclared(const char* row) {
@@ -79,7 +86,7 @@ inline void CheckResults(const char* row) {
     const std::string label = std::string(c.op) + " in " + Show(k.in);
     Ck(ok, row, label.c_str(), "accepted");
     Ck(msg.empty(), row, label.c_str(), "no message on success, got " + msg);
-    Ck(Close(out, k.out), row, label.c_str(), "wanted " + Show(k.out) + ", got " + Show(out));
+    Ck(k.exact ? Same(out, k.out) : Close(out, k.out), row, label.c_str(), "wanted " + Show(k.out) + ", got " + Show(out));
   }
   Ck(n >= 4, row, c.op, "at least four accepted inputs are offered");
 }
@@ -137,7 +144,7 @@ inline void CheckAgain(const char* row) {
     std::string msg;
     const bool ok = lo::Run(c.op, k.in2, out, msg);
     const std::string label = std::string(c.op) + " again from " + Show(k.in2);
-    Ck(ok && Close(out, k.out2), row, label.c_str(), "wanted " + Show(k.out2) + ", got " + Show(out));
+    Ck(ok && (k.exact ? Same(out, k.out2) : Close(out, k.out2)), row, label.c_str(), "wanted " + Show(k.out2) + ", got " + Show(out));
   }
   if (n == 0) Ck(true, row, c.op, "no second application is defined for this operation");
 }

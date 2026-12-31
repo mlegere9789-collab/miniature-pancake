@@ -14,6 +14,7 @@ struct Case {
   std::vector<double> out;
   std::vector<double> in2;
   std::vector<double> out2;
+  bool exact;  // every number is a small dyadic rational: the result must equal the oracle bit for bit
 };
 
 struct RowCase {

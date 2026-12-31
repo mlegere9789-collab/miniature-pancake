@@ -510,7 +510,7 @@ def cases_for(op):
             ok.append([eighth(-9, 9) for _ in range(4)])
         bad += [[], [1, 2, 3], [1, 2, 3, 4, 5]]
     elif op in ("colour.from_hls", "colour.from_hsb"):
-        hs = [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330, 360, 15, 45, 75, 100, 200, 359, 0.5]
+        hs = [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330, 360, 15, 45, 75, 100, 200, 359, 0.5, 10, 20, 40, 50, 70, 80, 110, 130, 170, 190, 220, 250, 280, 310, 340, 5, 55, 65, 125, 185, 245, 305, 355]
         for h in hs:
             for a, b in ((0.5, 1), (0.25, 0.5), (0.75, 0.75), (1, 1), (0, 0.5), (0.5, 0), (1, 0.25), (0.125, 0.875)):
                 v = [float(h), a, b]
@@ -542,7 +542,7 @@ def cases_for(op):
                [0, 0, 10, 10, 4, 7, 1, 1, 2, 2, 3, 9, 9, 3, 3, 5, 0, 0, 10, 10, 9, 4, 4, 1, 1], [-5, -5, 5, 5, 3, 2, -4, -4, 1, 1, 1, 4, 4, 2, 2, 3, -6, -6, 3, 3],
                [2, 2, 4, 4, 2, 6, 3, 3, 0, 0, 5, 2, 2, 2, 2], [3, 1, 3, 1, 1, 8, 3, 1, 0, 0]]
         ok = [[float(x) for x in c] for c in ok]
-        bad += [[], [0, 0, 1, 1], [0, 0, 1, 1, 1], [0, 0, 1, 1, 0, 5], [0, 0, 1, 1, 1.5], [0, 0, 1, 1, -1], [0, 0, 1, 1, 1, 1.5, 0, 0, 1, 1], [0, 0, 1, 1, 1, 1, 0, 0, -1, 1], [0, 0, 1, 1, 1, 1, 0, 0, 1, -1], [0, 0, 1, 1, 1, 1e9, 0, 0, 1, 1]]
+        bad += [[], [0, 0, 1, 1], [0, 0, 1, 1, 1], [0, 0, 1, 1, 0, 5], [0, 0, 1, 1, 1.5], [0, 0, 1, 1, -1], [0, 0, 1, 1, 1, 1.5, 0, 0, 1, 1], [0, 0, 1, 1, 1, 1, 0, 0, -1, 1], [0, 0, 1, 1, 1, 1, 0, 0, 1, -1], [0, 0, 1, 1, 1, 1e9, 0, 0, 1, 1], [0, 0, 9, 9, 2, 1, 1, 1, 2, 2, 2, 1, 1, -1, 2], [0, 0, 9, 9, 2, 1, 1, 1, 2, 2, 2.5, 1, 1, 2, 2], [0, 0, 9, 9, 2, 1, 1, 1, 2, 2, 3, 1, 1], [0, 0, 9, 9, 1, 1, 1, 1, 2, 2, 7], [0, 0, 9, 9, 3, 1, 1, 1, 2, 2]]
     elif op == "section.reverse":
         ok += [[0.0, 0.0, 1.0, 5.0], [1.0, 0.0, 0.0, 0.0], [0.0, -2.0, 0.0, 3.5], [1.0, 2.0, 3.0, -4.0], [0.0, 0.0, 0.0001, 0.0], [0.0001, 0.0, 0.0, 1.0], [0.0, 0.0001, 0.0, 1.0], [-1.0, -1.0, -1.0, 7.0]]
         bad += [[], [0, 0, 0, 5], [0.0, 0.0, 0.0, 0.0], [1, 2, 3], [1, 2, 3, 4, 5], [-0.0, -0.0, 0.0, 1.0]]
@@ -571,6 +571,42 @@ def tie_in(op, v):
     sector = int(math.floor(hh))
     xx = c * (1 - abs(hh - 2 * (sector // 2) - 1))
     return near_tie([c + m, xx + m, m])
+
+
+EXACT_OPS = {"arrange.align_left", "arrange.align_right", "arrange.align_top", "arrange.align_bottom", "arrange.align_centres_across", "arrange.align_centres_up",
+             "arrange.distribute_across", "arrange.distribute_up", "arrange.flip_left_right", "arrange.flip_top_bottom", "stack.to_front", "stack.forward", "stack.backward",
+             "stack.to_back", "select.add", "select.toggle", "select.remove", "lock.axis_red", "lock.axis_green", "lock.axis_blue", "lock.arrow_key", "snap.half_circle",
+             "draw.rectangle_from_centre", "draw.ellipse_from_centre", "draw.square_from_corner", "colour.pack_rgb", "measure.area_sum", "select.window", "section.reverse",
+             "texture.rotate_quarter", "view.fit_page", "snap.grid"}
+
+
+def dyadic(x):
+    f = Fr(x)
+    d = f.denominator
+    return d & (d - 1) == 0 and d <= 2 ** 12 and abs(f) < 2 ** 20
+
+
+def exact_case(op, v, out):
+    """True when every number involved is a small dyadic rational, so double arithmetic with +, -, * and halving is exact and the result must equal the oracle bit for bit"""
+    if op not in EXACT_OPS or not all(dyadic(x) for x in list(v) + list(out)):
+        return False
+    if op.startswith("arrange.distribute"):
+        rs = rects(v)
+        n = len(rs)
+        if n >= 3:
+            axis = 0 if op.endswith("across") else 1
+            idx = sorted(range(n), key=lambda i: (rs[i][axis], i))
+            span = F(rs[idx[-1]][axis]) + F(rs[idx[-1]][2 + axis]) - F(rs[idx[0]][axis])
+            gap = (span - sum(F(r[2 + axis]) for r in rs)) / (n - 1)
+            if not dyadic(gap):
+                return False
+    if op == "view.fit_page":
+        if not (dyadic(F(v[2]) / F(v[0])) and dyadic(F(v[3]) / F(v[1]))):
+            return False
+    if op == "snap.grid":
+        if not (dyadic(F(v[1]) / F(v[0])) and dyadic(F(v[2]) / F(v[0]))):
+            return False
+    return True
 
 
 def again_for(op, v, out):
@@ -615,10 +651,10 @@ def build_cases(op):
         out2 = oracle(op, v2) if v2 is not None else None
         if v2 is not None:
             assert out2 is not None, (op, v, v2)
-        cs.append((v, True, out, v2 or [], out2 or []))
+        cs.append((v, True, out, v2 or [], out2 or [], exact_case(op, v, out) and (v2 is None or exact_case(op, v2, out2))))
     for v in bad:
         assert oracle(op, v) is None, (op, v)
-        cs.append((v, False, [], [], []))
+        cs.append((v, False, [], [], [], False))
     assert len(ok) >= 4 and len(bad) >= 2
     return cs
 
@@ -701,8 +737,8 @@ def emit(reg):
         cs = build_cases(r["op"])
         counts[r["id"]] = (sum(1 for c in cs if c[1]), sum(1 for c in cs if not c[1]), sum(1 for c in cs if c[3]))
         D.append("    {%s, %s, {" % (q(r["id"]), q(r["op"])))
-        for v, ok, out, v2, out2 in cs:
-            D.append("        {%s, %s, %s, %s, %s}," % (vec(v), "true" if ok else "false", vec(out), vec(v2), vec(out2)))
+        for v, ok, out, v2, out2, ex in cs:
+            D.append("        {%s, %s, %s, %s, %s, %s}," % (vec(v), "true" if ok else "false", vec(out), vec(v2), vec(out2), "true" if ex else "false"))
         D.append("    }},")
     D.append("};")
     D.append("")
@@ -726,10 +762,10 @@ def rows_json(rows):
     out = []
     for r in rows:
         okn, badn, againn = r["counts"]
-        corpus = "fam_censushundredtwo_tests.cpp: %s offered %d inputs with the oracle's exact result, %d refused inputs, %d second applications to its own result, and for every accepted input one copy per position with a non-finite number and copies of the wrong length" % (r["op"], okn, badn, againn)
+        corpus = "fam_censushundredtwo_tests.cpp: %s offered %d inputs with the oracle's exact result, %d refused inputs, %d second applications to its own result (results of exactly representable inputs compared bit for bit), and for every accepted input one copy per position with a non-finite number and copies of the wrong length" % (r["op"], okn, badn, againn)
         notes = "P2 census102 2026-12-31: test extra::%s in dino8-kernel/tests/extra/fam_censushundredtwo_tests.cpp, tables from tools/xo/family_harness/gen_censushundredtwo.py (oracle: exact rational arithmetic, set algebra and list surgery written independently of the C++); clauses c1, c2, c3, c4 all asserted; narrowed to the closed form %s, remainder in open row %s" % (r["test"], r["op"], r["split"])
         out.append({"id": r["id"], "split_id": r["split"], "test": "extra::" + r["test"], "program": "sketchup", "op": r["op"], "statement": r["statement"], "corpus": corpus,
-                    "tolerance": {"class": "TOLERANCE", "threshold": "every result number within 1e-12 relative (absolute 1e-12 below 1) of the exact rational result; whole-number results (identifiers, colour channels, packed colour) and result lengths exactly; a 0.1 percent change of any term of a closed form is far outside this"},
+                    "tolerance": {"class": "TOLERANCE", "threshold": "every result number within 1e-12 relative (absolute 1e-12 below 1) of the exact rational result; whole-number results (identifiers, colour channels, packed colour), result lengths and every result computed from small dyadic rationals exactly; a 0.1 percent change of any term of a closed form is far outside this"},
                     "clauses": [{"id": c, "text": CLAUSES[c]} for c in sorted(CLAUSES)],
                     "rest": "what the operation does in the application beyond this closed form (%s), the reference application's own behaviour, panel, shortcuts and file format, and equality of any displayed or edited result with it" % r["does"],
                     "notes": notes})
