@@ -6,7 +6,7 @@
 
 Every survivor of every gate must be accounted for: either a label (file name and line, kind 'equivalent' with a proof, or
 'outside_claim' with the reason the rows do not claim it) or a sanitizer run that killed it (an out-of-range loop bound is undefined
-behaviour; AddressSanitizer abort = kill). A survivor without either makes the script exit 1 and nothing is written. The number of
+behaviour; a libstdc++ assertion abort under -D_GLIBCXX_ASSERTIONS = kill; plain AddressSanitizer does not abort on the line 39 case). A survivor without either makes the script exit 1 and nothing is written. The number of
 survivors behind each label comes from the gate files, never from the label file.
 """
 import argparse
@@ -60,7 +60,7 @@ if stale:
     print("labels without a survivor in these gate files:", stale)
     sys.exit(1)
 
-out = {"note": "Survivors of the mutgate2 runs at the branch tip%s. Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files." % ((" (seed %s)" % a.seed) if a.seed else ""),
+out = {"note": "Survivors of the mutgate2 runs at the branch tip%s. Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer-flagged run (a libstdc++ assertion abort under -D_GLIBCXX_ASSERTIONS; plain AddressSanitizer does not abort on the line 39 mutant). Nothing is excluded from the gated ranges; counts per label are taken from the gate files." % ((" (seed %s)" % a.seed) if a.seed else ""),
        "gate_groups": groups,
        "sanitizer_runs": [],
        "equivalent": [], "outside_claim": []}
