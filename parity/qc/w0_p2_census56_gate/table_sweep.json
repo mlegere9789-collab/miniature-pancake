@@ -1,0 +1,647 @@
+{
+ "tool": "sweep_census56_table.py",
+ "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
+ "lines": "39-86",
+ "valid": 106,
+ "killed": 106,
+ "survived": 0,
+ "compile_failed": 0,
+ "mutants": [
+  {
+   "line": 40,
+   "mutant": "\"mouse.middle-toolbar\" default swapped",
+   "status": "killed",
+   "failed_checks": 13
+  },
+  {
+   "line": 41,
+   "mutant": "\"smarttrack.ortho\" default swapped",
+   "status": "killed",
+   "failed_checks": 13
+  },
+  {
+   "line": 42,
+   "mutant": "\"smarttrack.cplane-axes\" default swapped",
+   "status": "killed",
+   "failed_checks": 13
+  },
+  {
+   "line": 43,
+   "mutant": "\"texture.mipmaps\" default swapped",
+   "status": "killed",
+   "failed_checks": 13
+  },
+  {
+   "line": 44,
+   "mutant": "\"texture.anisotropy\" low bound +1",
+   "status": "killed",
+   "failed_checks": 19
+  },
+  {
+   "line": 44,
+   "mutant": "\"texture.anisotropy\" high bound -1",
+   "status": "killed",
+   "failed_checks": 6
+  },
+  {
+   "line": 44,
+   "mutant": "\"texture.anisotropy\" low exclusive flipped",
+   "status": "killed",
+   "failed_checks": 1
+  },
+  {
+   "line": 44,
+   "mutant": "\"texture.anisotropy\" high exclusive flipped",
+   "status": "killed",
+   "failed_checks": 1
+  },
+  {
+   "line": 44,
+   "mutant": "\"texture.anisotropy\" default changed",
+   "status": "killed",
+   "failed_checks": 683
+  },
+  {
+   "line": 45,
+   "mutant": "\"display.gpu-tessellation\" default swapped",
+   "status": "killed",
+   "failed_checks": 13
+  },
+  {
+   "line": 46,
+   "mutant": "\"texture.compress\" default swapped",
+   "status": "killed",
+   "failed_checks": 13
+  },
+  {
+   "line": 47,
+   "mutant": "\"file.lock\" default swapped",
+   "status": "killed",
+   "failed_checks": 13
+  },
+  {
+   "line": 48,
+   "mutant": "\"file.reload-links\" default swapped",
+   "status": "killed",
+   "failed_checks": 13
+  },
+  {
+   "line": 49,
+   "mutant": "\"view.world-axes\" default swapped",
+   "status": "killed",
+   "failed_checks": 13
+  },
+  {
+   "line": 50,
+   "mutant": "\"mesh.jagged-seams\" default swapped",
+   "status": "killed",
+   "failed_checks": 13
+  },
+  {
+   "line": 51,
+   "mutant": "\"mesh.simple-planes\" default swapped",
+   "status": "killed",
+   "failed_checks": 13
+  },
+  {
+   "line": 52,
+   "mutant": "\"dim.arrowhead-type\" last word dropped",
+   "status": "killed",
+   "failed_checks": 24
+  },
+  {
+   "line": 52,
+   "mutant": "\"dim.arrowhead-type\" first word dropped",
+   "status": "killed",
+   "failed_checks": 683
+  },
+  {
+   "line": 52,
+   "mutant": "\"dim.arrowhead-type\" first word changed",
+   "status": "killed",
+   "failed_checks": 683
+  },
+  {
+   "line": 52,
+   "mutant": "\"dim.arrowhead-type\" default changed",
+   "status": "killed",
+   "failed_checks": 21
+  },
+  {
+   "line": 53,
+   "mutant": "\"select.filter-others\" default swapped",
+   "status": "killed",
+   "failed_checks": 13
+  },
+  {
+   "line": 54,
+   "mutant": "\"snap.strack\" default swapped",
+   "status": "killed",
+   "failed_checks": 13
+  },
+  {
+   "line": 55,
+   "mutant": "\"snap.tangent-from\" default swapped",
+   "status": "killed",
+   "failed_checks": 13
+  },
+  {
+   "line": 56,
+   "mutant": "\"snap.perp-from\" default swapped",
+   "status": "killed",
+   "failed_checks": 13
+  },
+  {
+   "line": 57,
+   "mutant": "\"display.ambient-occlusion\" default swapped",
+   "status": "killed",
+   "failed_checks": 13
+  },
+  {
+   "line": 58,
+   "mutant": "\"display.silhouettes\" default swapped",
+   "status": "killed",
+   "failed_checks": 13
+  },
+  {
+   "line": 59,
+   "mutant": "\"view.camera-rotation\" low bound +1",
+   "status": "killed",
+   "failed_checks": 685
+  },
+  {
+   "line": 59,
+   "mutant": "\"view.camera-rotation\" high bound -1",
+   "status": "killed",
+   "failed_checks": 6
+  },
+  {
+   "line": 59,
+   "mutant": "\"view.camera-rotation\" low exclusive flipped",
+   "status": "killed",
+   "failed_checks": 677
+  },
+  {
+   "line": 59,
+   "mutant": "\"view.camera-rotation\" high exclusive flipped",
+   "status": "killed",
+   "failed_checks": 6
+  },
+  {
+   "line": 59,
+   "mutant": "\"view.camera-rotation\" default changed",
+   "status": "killed",
+   "failed_checks": 197
+  },
+  {
+   "line": 60,
+   "mutant": "\"loft.align-curves\" default swapped",
+   "status": "killed",
+   "failed_checks": 13
+  },
+  {
+   "line": 61,
+   "mutant": "\"loft.rebuild-points\" low bound +1",
+   "status": "killed",
+   "failed_checks": 19
+  },
+  {
+   "line": 61,
+   "mutant": "\"loft.rebuild-points\" high bound -1",
+   "status": "killed",
+   "failed_checks": 6
+  },
+  {
+   "line": 61,
+   "mutant": "\"loft.rebuild-points\" low exclusive flipped",
+   "status": "killed",
+   "failed_checks": 1
+  },
+  {
+   "line": 61,
+   "mutant": "\"loft.rebuild-points\" high exclusive flipped",
+   "status": "killed",
+   "failed_checks": 1
+  },
+  {
+   "line": 61,
+   "mutant": "\"loft.rebuild-points\" default changed",
+   "status": "killed",
+   "failed_checks": 3
+  },
+  {
+   "line": 62,
+   "mutant": "\"loft.refit-tolerance\" low bound +1",
+   "status": "killed",
+   "failed_checks": 672
+  },
+  {
+   "line": 62,
+   "mutant": "\"loft.refit-tolerance\" high bound -1",
+   "status": "killed",
+   "failed_checks": 11
+  },
+  {
+   "line": 62,
+   "mutant": "\"loft.refit-tolerance\" low exclusive flipped",
+   "status": "killed",
+   "failed_checks": 6
+  },
+  {
+   "line": 62,
+   "mutant": "\"loft.refit-tolerance\" high exclusive flipped",
+   "status": "killed",
+   "failed_checks": 6
+  },
+  {
+   "line": 62,
+   "mutant": "\"loft.refit-tolerance\" default changed",
+   "status": "killed",
+   "failed_checks": 3
+  },
+  {
+   "line": 63,
+   "mutant": "\"loft.simplify\" default swapped",
+   "status": "killed",
+   "failed_checks": 13
+  },
+  {
+   "line": 64,
+   "mutant": "\"sweep2.maintain-height\" default swapped",
+   "status": "killed",
+   "failed_checks": 13
+  },
+  {
+   "line": 65,
+   "mutant": "\"sweep2.preserve-first\" default swapped",
+   "status": "killed",
+   "failed_checks": 13
+  },
+  {
+   "line": 66,
+   "mutant": "\"extrude.both-sides\" default swapped",
+   "status": "killed",
+   "failed_checks": 13
+  },
+  {
+   "line": 67,
+   "mutant": "\"extrude.solid\" default swapped",
+   "status": "killed",
+   "failed_checks": 13
+  },
+  {
+   "line": 68,
+   "mutant": "\"extrude.cap\" default swapped",
+   "status": "killed",
+   "failed_checks": 13
+  },
+  {
+   "line": 69,
+   "mutant": "\"extrude.delete-input\" default swapped",
+   "status": "killed",
+   "failed_checks": 13
+  },
+  {
+   "line": 70,
+   "mutant": "\"extrude.to-boundary\" default swapped",
+   "status": "killed",
+   "failed_checks": 13
+  },
+  {
+   "line": 71,
+   "mutant": "\"extrude.direction\" low bound +1",
+   "status": "killed",
+   "failed_checks": 11
+  },
+  {
+   "line": 71,
+   "mutant": "\"extrude.direction\" high bound -1",
+   "status": "killed",
+   "failed_checks": 11
+  },
+  {
+   "line": 71,
+   "mutant": "\"extrude.direction\" low exclusive flipped",
+   "status": "killed",
+   "failed_checks": 11
+  },
+  {
+   "line": 71,
+   "mutant": "\"extrude.direction\" high exclusive flipped",
+   "status": "killed",
+   "failed_checks": 11
+  },
+  {
+   "line": 71,
+   "mutant": "\"extrude.direction\" default changed",
+   "status": "killed",
+   "failed_checks": 3
+  },
+  {
+   "line": 72,
+   "mutant": "\"material.base-color\" low bound +1",
+   "status": "killed",
+   "failed_checks": 1
+  },
+  {
+   "line": 72,
+   "mutant": "\"material.base-color\" high bound -1",
+   "status": "killed",
+   "failed_checks": 1
+  },
+  {
+   "line": 72,
+   "mutant": "\"material.base-color\" low exclusive flipped",
+   "status": "killed",
+   "failed_checks": 1
+  },
+  {
+   "line": 72,
+   "mutant": "\"material.base-color\" high exclusive flipped",
+   "status": "killed",
+   "failed_checks": 1
+  },
+  {
+   "line": 72,
+   "mutant": "\"material.base-color\" default changed",
+   "status": "killed",
+   "failed_checks": 3
+  },
+  {
+   "line": 73,
+   "mutant": "\"material.metallic\" low bound +1",
+   "status": "killed",
+   "failed_checks": 759
+  },
+  {
+   "line": 73,
+   "mutant": "\"material.metallic\" high bound -1",
+   "status": "killed",
+   "failed_checks": 95
+  },
+  {
+   "line": 73,
+   "mutant": "\"material.metallic\" low exclusive flipped",
+   "status": "killed",
+   "failed_checks": 676
+  },
+  {
+   "line": 73,
+   "mutant": "\"material.metallic\" high exclusive flipped",
+   "status": "killed",
+   "failed_checks": 12
+  },
+  {
+   "line": 73,
+   "mutant": "\"material.metallic\" default changed",
+   "status": "killed",
+   "failed_checks": 196
+  },
+  {
+   "line": 74,
+   "mutant": "\"material.roughness\" low bound +1",
+   "status": "killed",
+   "failed_checks": 741
+  },
+  {
+   "line": 74,
+   "mutant": "\"material.roughness\" high bound -1",
+   "status": "killed",
+   "failed_checks": 729
+  },
+  {
+   "line": 74,
+   "mutant": "\"material.roughness\" low exclusive flipped",
+   "status": "killed",
+   "failed_checks": 18
+  },
+  {
+   "line": 74,
+   "mutant": "\"material.roughness\" high exclusive flipped",
+   "status": "killed",
+   "failed_checks": 8
+  },
+  {
+   "line": 74,
+   "mutant": "\"material.roughness\" default changed",
+   "status": "killed",
+   "failed_checks": 3
+  },
+  {
+   "line": 75,
+   "mutant": "\"material.opacity\" low bound +1",
+   "status": "killed",
+   "failed_checks": 103
+  },
+  {
+   "line": 75,
+   "mutant": "\"material.opacity\" high bound -1",
+   "status": "killed",
+   "failed_checks": 749
+  },
+  {
+   "line": 75,
+   "mutant": "\"material.opacity\" low exclusive flipped",
+   "status": "killed",
+   "failed_checks": 23
+  },
+  {
+   "line": 75,
+   "mutant": "\"material.opacity\" high exclusive flipped",
+   "status": "killed",
+   "failed_checks": 663
+  },
+  {
+   "line": 75,
+   "mutant": "\"material.opacity\" default changed",
+   "status": "killed",
+   "failed_checks": 653
+  },
+  {
+   "line": 76,
+   "mutant": "\"material.ior\" low bound +1",
+   "status": "killed",
+   "failed_checks": 711
+  },
+  {
+   "line": 76,
+   "mutant": "\"material.ior\" high bound -1",
+   "status": "killed",
+   "failed_checks": 28
+  },
+  {
+   "line": 76,
+   "mutant": "\"material.ior\" low exclusive flipped",
+   "status": "killed",
+   "failed_checks": 13
+  },
+  {
+   "line": 76,
+   "mutant": "\"material.ior\" high exclusive flipped",
+   "status": "killed",
+   "failed_checks": 13
+  },
+  {
+   "line": 76,
+   "mutant": "\"material.ior\" default changed",
+   "status": "killed",
+   "failed_checks": 3
+  },
+  {
+   "line": 77,
+   "mutant": "\"material.emission\" low bound +1",
+   "status": "killed",
+   "failed_checks": 681
+  },
+  {
+   "line": 77,
+   "mutant": "\"material.emission\" high bound -1",
+   "status": "killed",
+   "failed_checks": 11
+  },
+  {
+   "line": 77,
+   "mutant": "\"material.emission\" low exclusive flipped",
+   "status": "killed",
+   "failed_checks": 673
+  },
+  {
+   "line": 77,
+   "mutant": "\"material.emission\" high exclusive flipped",
+   "status": "killed",
+   "failed_checks": 6
+  },
+  {
+   "line": 77,
+   "mutant": "\"material.emission\" default changed",
+   "status": "killed",
+   "failed_checks": 196
+  },
+  {
+   "line": 78,
+   "mutant": "\"material.bump-depth\" low bound +1",
+   "status": "killed",
+   "failed_checks": 11
+  },
+  {
+   "line": 78,
+   "mutant": "\"material.bump-depth\" high bound -1",
+   "status": "killed",
+   "failed_checks": 16
+  },
+  {
+   "line": 78,
+   "mutant": "\"material.bump-depth\" low exclusive flipped",
+   "status": "killed",
+   "failed_checks": 6
+  },
+  {
+   "line": 78,
+   "mutant": "\"material.bump-depth\" high exclusive flipped",
+   "status": "killed",
+   "failed_checks": 6
+  },
+  {
+   "line": 78,
+   "mutant": "\"material.bump-depth\" default changed",
+   "status": "killed",
+   "failed_checks": 653
+  },
+  {
+   "line": 79,
+   "mutant": "\"sweep1.style\" last word dropped",
+   "status": "killed",
+   "failed_checks": 17
+  },
+  {
+   "line": 79,
+   "mutant": "\"sweep1.style\" first word dropped",
+   "status": "killed",
+   "failed_checks": 709
+  },
+  {
+   "line": 79,
+   "mutant": "\"sweep1.style\" first word changed",
+   "status": "killed",
+   "failed_checks": 709
+  },
+  {
+   "line": 79,
+   "mutant": "\"sweep1.style\" default changed",
+   "status": "killed",
+   "failed_checks": 6
+  },
+  {
+   "line": 80,
+   "mutant": "\"match.continuity\" last word dropped",
+   "status": "killed",
+   "failed_checks": 17
+  },
+  {
+   "line": 80,
+   "mutant": "\"match.continuity\" first word dropped",
+   "status": "killed",
+   "failed_checks": 709
+  },
+  {
+   "line": 80,
+   "mutant": "\"match.continuity\" first word changed",
+   "status": "killed",
+   "failed_checks": 709
+  },
+  {
+   "line": 80,
+   "mutant": "\"match.continuity\" default changed",
+   "status": "killed",
+   "failed_checks": 6
+  },
+  {
+   "line": 81,
+   "mutant": "\"material.type\" last word dropped",
+   "status": "killed",
+   "failed_checks": 23
+  },
+  {
+   "line": 81,
+   "mutant": "\"material.type\" first word dropped",
+   "status": "killed",
+   "failed_checks": 715
+  },
+  {
+   "line": 81,
+   "mutant": "\"material.type\" first word changed",
+   "status": "killed",
+   "failed_checks": 715
+  },
+  {
+   "line": 81,
+   "mutant": "\"material.type\" default changed",
+   "status": "killed",
+   "failed_checks": 18
+  },
+  {
+   "line": 82,
+   "mutant": "\"light.type\" last word dropped",
+   "status": "killed",
+   "failed_checks": 2
+  },
+  {
+   "line": 82,
+   "mutant": "\"light.type\" first word dropped",
+   "status": "killed",
+   "failed_checks": 702
+  },
+  {
+   "line": 82,
+   "mutant": "\"light.type\" first word changed",
+   "status": "killed",
+   "failed_checks": 702
+  },
+  {
+   "line": 82,
+   "mutant": "\"light.type\" default changed",
+   "status": "killed",
+   "failed_checks": 4
+  }
+ ]
+}
