@@ -59,7 +59,8 @@ def item_script(kind, name, buttons):
         first, last = buttons[0], buttons[-1]
         q32 = "q" * 32
         s += [step(ADD, "zz_new", -1), step(ADD, "zz_new", -1), step(ADD, "", -1), step(ADD, "a,b", -1), step(ADD, "a=b", -1),
-              step(ADD, " pad", -1), step(ADD, "pad ", -1), step(ADD, "q" * 33, -1), step(ADD, q32, 0),
+              step(ADD, " pad", -1), step(ADD, "pad ", -1), step(ADD, "\tpad", -1), step(ADD, "pad\t", -1),
+              step(ADD, "a\nb", -1), step(ADD, "a\rb", -1), step(ADD, "a\r\nb", -1), step(ADD, "\n", -1), step(ADD, "a\n", -1), step(ADD, "\rb", -1), step(ADD, "q" * 33, -1), step(ADD, q32, 0),
               step(ADD, "zz_p", n + 3), step(ADD, "zz_p", -2), step(ADD, "zz_p", n + 2), step(ADD, "zz_p", n + 1),
               step(ADD, "zz_r", 1), step(UNDO), step(UNDO), step(REDO), step(REM, q32), step(UNDO), step(REDO), step(UNDO),
               step(REM, first), step(REM, "absent"), step(REM, first), step(REM, last),
@@ -156,7 +157,12 @@ def cs(s):
     return '"' + "".join(out) + '"'
 
 
+DESCR_OVERRIDE = {"D8-REVIT-CENSUS-2261": "ribbon tab for actions on documents kept in a cloud store"}
+
+
 def descr(rid):
+    if rid in DESCR_OVERRIDE:
+        return DESCR_OVERRIDE[rid]
     s = RAW[rid]
     m = re.search(r"i\.e\. (.*?)\.?$", s) or re.search(r"that does this: (.*?)\.?$", s) or re.search(r": (.*?)\.?$", s)
     return m.group(1) if m else ""
@@ -247,8 +253,9 @@ for rid, which in MIN_ROWS:
                    ("c3", "each change of state is one undo step and one redo step, and the state saves as the line ribbon.minimize and loads back, counting the lines it cannot apply")]
         what = "sets the ribbon minimize state %s from its word" % which
         thing = "ribbon minimize state"
-    statement = ("Dino 8 keeps the minimize function (%s) as the ribbon minimize state of its workspace layout model (workspace_layout_censuseightynine.h): %s; "
-                 "undo and redo walk its changes and it saves and loads as the line ribbon.minimize; the model's own choice pinned by the tests and no statement about any other program." % (descr(rid), what))
+    fdesc = descr(rid)
+    statement = ("Dino 8 keeps the minimize function%s as the ribbon minimize state of its workspace layout model (workspace_layout_censuseightynine.h): %s; "
+                 "undo and redo walk its changes and it saves and loads as the line ribbon.minimize; the model's own choice pinned by the tests and no statement about any other program." % ((" (%s)" % fdesc) if fdesc else "", what))
     tname = "FamCensusEightyNineMinimize%s" % "".join(w.capitalize() for w in which.split("_"))
     rows_out.append({"id": rid, "program": "revit", "test": "extra::" + tname, "item": ["minimize", which], "statement": statement,
                      "clauses": [{"id": c, "text": t} for c, t in clauses], "base": descr(rid),

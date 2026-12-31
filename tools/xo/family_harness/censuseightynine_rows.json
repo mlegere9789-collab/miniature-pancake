@@ -559,7 +559,7 @@
    "tab",
    "Docs"
   ],
-  "statement": "Dino 8 keeps the Docs ribbon tab (ribbon tab for Autodesk Docs actions) as the tab \"Docs\" of its workspace layout model (workspace_layout_censuseightynine.h): it is hidden and shown with a typed switch, and a tab holds panels, not buttons, every change that alters the layout is one undo step, and the layout saves and loads as key=value lines; the layout is this model's own choice pinned by the tests and no statement about any other program.",
+  "statement": "Dino 8 keeps the Docs ribbon tab (ribbon tab for actions on documents kept in a cloud store) as the tab \"Docs\" of its workspace layout model (workspace_layout_censuseightynine.h): it is hidden and shown with a typed switch, and a tab holds panels, not buttons, every change that alters the layout is one undo step, and the layout saves and loads as key=value lines; the layout is this model's own choice pinned by the tests and no statement about any other program.",
   "clauses": [
    {
     "id": "c1",
@@ -586,7 +586,7 @@
     "text": "reset restores the declared layout, including the shown state and button lists, as one undo step"
    }
   ],
-  "base": "ribbon tab for Autodesk Docs actions",
+  "base": "ribbon tab for actions on documents kept in a cloud store",
   "op": "the workspace layout model of workspace_layout_censuseightynine.h",
   "rest": "the reference program's own definition of this ribbon tab, its look and place in the interface, the commands it runs and equality of its content with the reference program's",
   "split_id": "D8-REVIT-SPLITB-1518",
@@ -2583,7 +2583,7 @@
    "minimize",
    "cycle"
   ],
-  "statement": "Dino 8 keeps the minimize function () as the ribbon minimize state of its workspace layout model (workspace_layout_censuseightynine.h): cycles the ribbon among the four minimize states in order; undo and redo walk its changes and it saves and loads as the line ribbon.minimize; the model's own choice pinned by the tests and no statement about any other program.",
+  "statement": "Dino 8 keeps the minimize function as the ribbon minimize state of its workspace layout model (workspace_layout_censuseightynine.h): cycles the ribbon among the four minimize states in order; undo and redo walk its changes and it saves and loads as the line ribbon.minimize; the model's own choice pinned by the tests and no statement about any other program.",
   "clauses": [
    {
     "id": "c1",
