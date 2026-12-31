@@ -30,5 +30,13 @@
 "mutated": "ms::MkChoice(\"import.units\", {\"auto\", \"inches\", \"feet\", \"millimeters\", \"centimeters\"}, \"auto\"),",
 "status": "killed",
 "round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 44,
+"original": "ms::MkChoice(\"import.units\", {\"auto\", \"inches\", \"feet\", \"millimeters\", \"centimeters\", \"meters\"}, \"auto\"),",
+"mutated": "ms::MkChoice(\"import.units\", {\"auto\", \"inches\", \"feet\", \"millimeters\", \"centimeters\", \"meters\", \"zz\"}, \"auto\"),",
+"status": "killed",
+"round": "word added"
 }
 ]

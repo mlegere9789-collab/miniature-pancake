@@ -61,7 +61,7 @@
      "D8-REVIT-CENSUS-1132",
      "D8-REVIT-CENSUS-1147",
      "D8-REVIT-CENSUS-0578",
-     "D8-REVIT-CENSUS-0842",
+     "D8-REVIT-CENSUS-0783",
      "D8-REVIT-CENSUS-0843",
      "D8-REVIT-CENSUS-0846",
      "D8-REVIT-CENSUS-0873",
@@ -130,7 +130,7 @@
      "D8-REVIT-CENSUS-1132",
      "D8-REVIT-CENSUS-1147",
      "D8-REVIT-CENSUS-0578",
-     "D8-REVIT-CENSUS-0842",
+     "D8-REVIT-CENSUS-0783",
      "D8-REVIT-CENSUS-0843",
      "D8-REVIT-CENSUS-0846",
      "D8-REVIT-CENSUS-0873",
@@ -199,7 +199,7 @@
      "D8-REVIT-CENSUS-1132",
      "D8-REVIT-CENSUS-1147",
      "D8-REVIT-CENSUS-0578",
-     "D8-REVIT-CENSUS-0842",
+     "D8-REVIT-CENSUS-0783",
      "D8-REVIT-CENSUS-0843",
      "D8-REVIT-CENSUS-0846",
      "D8-REVIT-CENSUS-0873",
@@ -253,8 +253,8 @@
     "parity/qc/w0_p2_census52_gate/helpers.json",
     "parity/qc/w0_p2_census52_gate/canon.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-REVIT-SPLITB-3001"
    ]
@@ -299,8 +299,8 @@
     "parity/qc/w0_p2_census52_gate/helpers.json",
     "parity/qc/w0_p2_census52_gate/canon.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-REVIT-SPLITB-3002"
    ]
@@ -345,8 +345,8 @@
     "parity/qc/w0_p2_census52_gate/helpers.json",
     "parity/qc/w0_p2_census52_gate/canon.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-REVIT-SPLITB-3003"
    ]
@@ -391,8 +391,8 @@
     "parity/qc/w0_p2_census52_gate/helpers.json",
     "parity/qc/w0_p2_census52_gate/canon.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-REVIT-SPLITB-3004"
    ]
@@ -437,8 +437,8 @@
     "parity/qc/w0_p2_census52_gate/helpers.json",
     "parity/qc/w0_p2_census52_gate/canon.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-REVIT-SPLITB-3005"
    ]
@@ -483,8 +483,8 @@
     "parity/qc/w0_p2_census52_gate/helpers.json",
     "parity/qc/w0_p2_census52_gate/canon.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-REVIT-SPLITB-3006"
    ]
@@ -529,8 +529,8 @@
     "parity/qc/w0_p2_census52_gate/helpers.json",
     "parity/qc/w0_p2_census52_gate/canon.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-REVIT-SPLITB-3007"
    ]
@@ -575,8 +575,8 @@
     "parity/qc/w0_p2_census52_gate/helpers.json",
     "parity/qc/w0_p2_census52_gate/canon.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-REVIT-SPLITB-3008"
    ]
@@ -617,8 +617,8 @@
     "parity/qc/w0_p2_census52_gate/helpers.json",
     "parity/qc/w0_p2_census52_gate/canon.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-REVIT-SPLITB-3009"
    ]
@@ -663,8 +663,8 @@
     "parity/qc/w0_p2_census52_gate/helpers.json",
     "parity/qc/w0_p2_census52_gate/canon.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-REVIT-SPLITB-3010"
    ]
@@ -709,8 +709,8 @@
     "parity/qc/w0_p2_census52_gate/helpers.json",
     "parity/qc/w0_p2_census52_gate/canon.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-REVIT-SPLITB-3011"
    ]
@@ -755,8 +755,8 @@
     "parity/qc/w0_p2_census52_gate/helpers.json",
     "parity/qc/w0_p2_census52_gate/canon.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-REVIT-SPLITB-3012"
    ]
@@ -801,8 +801,8 @@
     "parity/qc/w0_p2_census52_gate/helpers.json",
     "parity/qc/w0_p2_census52_gate/canon.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-REVIT-SPLITB-3013"
    ]
@@ -847,8 +847,8 @@
     "parity/qc/w0_p2_census52_gate/helpers.json",
     "parity/qc/w0_p2_census52_gate/canon.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-REVIT-SPLITB-3014"
    ]
@@ -893,8 +893,8 @@
     "parity/qc/w0_p2_census52_gate/helpers.json",
     "parity/qc/w0_p2_census52_gate/canon.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-REVIT-SPLITB-3015"
    ]
@@ -939,8 +939,8 @@
     "parity/qc/w0_p2_census52_gate/helpers.json",
     "parity/qc/w0_p2_census52_gate/canon.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-REVIT-SPLITB-3016"
    ]
@@ -985,8 +985,8 @@
     "parity/qc/w0_p2_census52_gate/helpers.json",
     "parity/qc/w0_p2_census52_gate/canon.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-REVIT-SPLITB-3017"
    ]
@@ -1027,8 +1027,8 @@
     "parity/qc/w0_p2_census52_gate/helpers.json",
     "parity/qc/w0_p2_census52_gate/canon.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-REVIT-SPLITB-3018"
    ]
@@ -1069,8 +1069,8 @@
     "parity/qc/w0_p2_census52_gate/helpers.json",
     "parity/qc/w0_p2_census52_gate/canon.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-REVIT-SPLITB-3019"
    ]
@@ -1111,8 +1111,8 @@
     "parity/qc/w0_p2_census52_gate/helpers.json",
     "parity/qc/w0_p2_census52_gate/canon.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-REVIT-SPLITB-3020"
    ]
@@ -1153,8 +1153,8 @@
     "parity/qc/w0_p2_census52_gate/helpers.json",
     "parity/qc/w0_p2_census52_gate/canon.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-REVIT-SPLITB-3021"
    ]
@@ -1195,8 +1195,8 @@
     "parity/qc/w0_p2_census52_gate/helpers.json",
     "parity/qc/w0_p2_census52_gate/canon.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-REVIT-SPLITB-3022"
    ]
@@ -1237,8 +1237,8 @@
     "parity/qc/w0_p2_census52_gate/helpers.json",
     "parity/qc/w0_p2_census52_gate/canon.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-REVIT-SPLITB-3023"
    ]
@@ -1279,8 +1279,8 @@
     "parity/qc/w0_p2_census52_gate/helpers.json",
     "parity/qc/w0_p2_census52_gate/canon.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-REVIT-SPLITB-3024"
    ]
@@ -1321,8 +1321,8 @@
     "parity/qc/w0_p2_census52_gate/helpers.json",
     "parity/qc/w0_p2_census52_gate/canon.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-REVIT-SPLITB-3025"
    ]
@@ -1363,8 +1363,8 @@
     "parity/qc/w0_p2_census52_gate/helpers.json",
     "parity/qc/w0_p2_census52_gate/canon.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-REVIT-SPLITB-3026"
    ]
@@ -1405,8 +1405,8 @@
     "parity/qc/w0_p2_census52_gate/helpers.json",
     "parity/qc/w0_p2_census52_gate/canon.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-REVIT-SPLITB-3027"
    ]
@@ -1447,8 +1447,8 @@
     "parity/qc/w0_p2_census52_gate/helpers.json",
     "parity/qc/w0_p2_census52_gate/canon.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-REVIT-SPLITB-3028"
    ]

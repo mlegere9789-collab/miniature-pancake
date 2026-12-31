@@ -30,5 +30,13 @@
 "mutated": "ms::MkChoice(\"link.reference_type\", {\"overlay\"}, \"overlay\"),",
 "status": "killed",
 "round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 35,
+"original": "ms::MkChoice(\"link.reference_type\", {\"overlay\", \"attachment\"}, \"overlay\"),",
+"mutated": "ms::MkChoice(\"link.reference_type\", {\"overlay\", \"attachment\", \"zz\"}, \"overlay\"),",
+"status": "killed",
+"round": "word added"
 }
 ]

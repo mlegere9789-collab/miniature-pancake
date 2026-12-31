@@ -30,5 +30,13 @@
 "mutated": "ms::MkChoice(\"structural_plan.view_direction\", {\"down\"}, \"down\"),",
 "status": "killed",
 "round": "last word dropped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_settings_table.h",
+"line": 39,
+"original": "ms::MkChoice(\"structural_plan.view_direction\", {\"down\", \"up\"}, \"down\"),",
+"mutated": "ms::MkChoice(\"structural_plan.view_direction\", {\"down\", \"up\", \"zz\"}, \"down\"),",
+"status": "killed",
+"round": "word added"
 }
 ]
