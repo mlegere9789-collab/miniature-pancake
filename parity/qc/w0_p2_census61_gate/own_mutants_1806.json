@@ -1,0 +1,44 @@
+[
+ {
+  "round": "dim_up",
+  "line": 58,
+  "original": "{\"column\", \"P:a P:b\", 1},",
+  "mutated": "{\"column\", \"P:a P:b\", 2},",
+  "status": "killed"
+ },
+ {
+  "round": "dim_down",
+  "line": 58,
+  "original": "{\"column\", \"P:a P:b\", 1},",
+  "mutated": "{\"column\", \"P:a P:b\", 0},",
+  "status": "killed"
+ },
+ {
+  "round": "kind_renamed",
+  "line": 58,
+  "original": "{\"column\", \"P:a P:b\", 1},",
+  "mutated": "{\"columnx\", \"P:a P:b\", 1},",
+  "status": "killed"
+ },
+ {
+  "round": "first_point_to_real",
+  "line": 58,
+  "original": "{\"column\", \"P:a P:b\", 1},",
+  "mutated": "{\"column\", \"R:a P:b\", 1},",
+  "status": "killed"
+ },
+ {
+  "round": "arg_names_changed",
+  "line": 58,
+  "original": "{\"column\", \"P:a P:b\", 1},",
+  "mutated": "{\"column\", \"P:ax P:bx\", 1},",
+  "status": "killed"
+ },
+ {
+  "round": "first_arg_dropped",
+  "line": 58,
+  "original": "{\"column\", \"P:a P:b\", 1},",
+  "mutated": "{\"column\", \"P:b\", 1},",
+  "status": "killed"
+ }
+]

@@ -1,0 +1,51 @@
+[
+ {
+  "round": "dim_up",
+  "line": 63,
+  "original": "{\"circle\", \"P:centre L:radius\", 1},",
+  "mutated": "{\"circle\", \"P:centre L:radius\", 2},",
+  "status": "killed"
+ },
+ {
+  "round": "dim_down",
+  "line": 63,
+  "original": "{\"circle\", \"P:centre L:radius\", 1},",
+  "mutated": "{\"circle\", \"P:centre L:radius\", 0},",
+  "status": "killed"
+ },
+ {
+  "round": "kind_renamed",
+  "line": 63,
+  "original": "{\"circle\", \"P:centre L:radius\", 1},",
+  "mutated": "{\"circlex\", \"P:centre L:radius\", 1},",
+  "status": "killed"
+ },
+ {
+  "round": "first_point_to_real",
+  "line": 63,
+  "original": "{\"circle\", \"P:centre L:radius\", 1},",
+  "mutated": "{\"circle\", \"R:centre L:radius\", 1},",
+  "status": "killed"
+ },
+ {
+  "round": "length_to_real",
+  "line": 63,
+  "original": "{\"circle\", \"P:centre L:radius\", 1},",
+  "mutated": "{\"circle\", \"P:centre R:radius\", 1},",
+  "status": "killed"
+ },
+ {
+  "round": "arg_names_changed",
+  "line": 63,
+  "original": "{\"circle\", \"P:centre L:radius\", 1},",
+  "mutated": "{\"circle\", \"P:centrex L:radiusx\", 1},",
+  "status": "killed"
+ },
+ {
+  "round": "first_arg_dropped",
+  "line": 63,
+  "original": "{\"circle\", \"P:centre L:radius\", 1},",
+  "mutated": "{\"circle\", \"L:radius\", 1},",
+  "status": "killed"
+ }
+]
