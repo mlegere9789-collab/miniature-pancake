@@ -1,0 +1,1223 @@
+[
+ {
+  "id": "D8-SKETCHUP-CENSUS-0523",
+  "split_id": "D8-SKETCHUP-SPLITB-5100",
+  "test": "extra::FamCensusHundredTwoArrangeAlignLeft",
+  "program": "sketchup",
+  "op": "arrange.align_left",
+  "statement": "Dino 8 keeps the closed-form core of Align Left (line up left edges) as the editing operation arrange.align_left of its layout editing table: on a list of rectangles x, y, w, h (y points up, w and h not below 0) it moves every rectangle sideways so that its left edge sits at the leftmost left edge of the set (y, width and height stay); it declares the operation by name, refuses malformed input (empty, wrong length, not finite or out of range) with a message that starts with the operation's name and an empty result, and gives the same answer as an exact rational computation for every offered input.",
+  "corpus": "fam_censushundredtwo_tests.cpp: arrange.align_left offered 37 inputs with the oracle's exact result, 8 refused inputs, 37 second applications to its own result, and for every accepted input one copy per position with a non-finite number and copies of the wrong length",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "every result number within 1e-12 relative (absolute 1e-12 below 1) of the exact rational result; whole-number results (identifiers, colour channels, packed colour) and result lengths exactly; a 0.1 percent change of any term of a closed form is far outside this"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+   },
+   {
+    "id": "c2",
+    "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+   },
+   {
+    "id": "c3",
+    "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+   },
+   {
+    "id": "c4",
+    "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+   }
+  ],
+  "rest": "what the operation does in the application beyond this closed form (line up left edges), the reference application's own behaviour, panel, shortcuts and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census102 2026-12-31: test extra::FamCensusHundredTwoArrangeAlignLeft in dino8-kernel/tests/extra/fam_censushundredtwo_tests.cpp, tables from tools/xo/family_harness/gen_censushundredtwo.py (oracle: exact rational arithmetic, set algebra and list surgery written independently of the C++); clauses c1, c2, c3, c4 all asserted; narrowed to the closed form arrange.align_left, remainder in open row D8-SKETCHUP-SPLITB-5100"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0524",
+  "split_id": "D8-SKETCHUP-SPLITB-5101",
+  "test": "extra::FamCensusHundredTwoArrangeAlignRight",
+  "program": "sketchup",
+  "op": "arrange.align_right",
+  "statement": "Dino 8 keeps the closed-form core of Align Right (line up right edges) as the editing operation arrange.align_right of its layout editing table: on a list of rectangles x, y, w, h (y points up, w and h not below 0) it moves every rectangle sideways so that its right edge sits at the rightmost right edge of the set; it declares the operation by name, refuses malformed input (empty, wrong length, not finite or out of range) with a message that starts with the operation's name and an empty result, and gives the same answer as an exact rational computation for every offered input.",
+  "corpus": "fam_censushundredtwo_tests.cpp: arrange.align_right offered 37 inputs with the oracle's exact result, 8 refused inputs, 37 second applications to its own result, and for every accepted input one copy per position with a non-finite number and copies of the wrong length",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "every result number within 1e-12 relative (absolute 1e-12 below 1) of the exact rational result; whole-number results (identifiers, colour channels, packed colour) and result lengths exactly; a 0.1 percent change of any term of a closed form is far outside this"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+   },
+   {
+    "id": "c2",
+    "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+   },
+   {
+    "id": "c3",
+    "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+   },
+   {
+    "id": "c4",
+    "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+   }
+  ],
+  "rest": "what the operation does in the application beyond this closed form (line up right edges), the reference application's own behaviour, panel, shortcuts and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census102 2026-12-31: test extra::FamCensusHundredTwoArrangeAlignRight in dino8-kernel/tests/extra/fam_censushundredtwo_tests.cpp, tables from tools/xo/family_harness/gen_censushundredtwo.py (oracle: exact rational arithmetic, set algebra and list surgery written independently of the C++); clauses c1, c2, c3, c4 all asserted; narrowed to the closed form arrange.align_right, remainder in open row D8-SKETCHUP-SPLITB-5101"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0525",
+  "split_id": "D8-SKETCHUP-SPLITB-5102",
+  "test": "extra::FamCensusHundredTwoArrangeAlignTop",
+  "program": "sketchup",
+  "op": "arrange.align_top",
+  "statement": "Dino 8 keeps the closed-form core of Align Top (line up top edges) as the editing operation arrange.align_top of its layout editing table: on a list of rectangles x, y, w, h (y points up, w and h not below 0) it moves every rectangle up or down so that its top edge sits at the highest top edge of the set (y points up); it declares the operation by name, refuses malformed input (empty, wrong length, not finite or out of range) with a message that starts with the operation's name and an empty result, and gives the same answer as an exact rational computation for every offered input.",
+  "corpus": "fam_censushundredtwo_tests.cpp: arrange.align_top offered 37 inputs with the oracle's exact result, 8 refused inputs, 37 second applications to its own result, and for every accepted input one copy per position with a non-finite number and copies of the wrong length",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "every result number within 1e-12 relative (absolute 1e-12 below 1) of the exact rational result; whole-number results (identifiers, colour channels, packed colour) and result lengths exactly; a 0.1 percent change of any term of a closed form is far outside this"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+   },
+   {
+    "id": "c2",
+    "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+   },
+   {
+    "id": "c3",
+    "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+   },
+   {
+    "id": "c4",
+    "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+   }
+  ],
+  "rest": "what the operation does in the application beyond this closed form (line up top edges), the reference application's own behaviour, panel, shortcuts and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census102 2026-12-31: test extra::FamCensusHundredTwoArrangeAlignTop in dino8-kernel/tests/extra/fam_censushundredtwo_tests.cpp, tables from tools/xo/family_harness/gen_censushundredtwo.py (oracle: exact rational arithmetic, set algebra and list surgery written independently of the C++); clauses c1, c2, c3, c4 all asserted; narrowed to the closed form arrange.align_top, remainder in open row D8-SKETCHUP-SPLITB-5102"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0526",
+  "split_id": "D8-SKETCHUP-SPLITB-5103",
+  "test": "extra::FamCensusHundredTwoArrangeAlignBottom",
+  "program": "sketchup",
+  "op": "arrange.align_bottom",
+  "statement": "Dino 8 keeps the closed-form core of Align Bottom (line up bottom edges) as the editing operation arrange.align_bottom of its layout editing table: on a list of rectangles x, y, w, h (y points up, w and h not below 0) it moves every rectangle up or down so that its bottom edge sits at the lowest bottom edge of the set; it declares the operation by name, refuses malformed input (empty, wrong length, not finite or out of range) with a message that starts with the operation's name and an empty result, and gives the same answer as an exact rational computation for every offered input.",
+  "corpus": "fam_censushundredtwo_tests.cpp: arrange.align_bottom offered 37 inputs with the oracle's exact result, 8 refused inputs, 37 second applications to its own result, and for every accepted input one copy per position with a non-finite number and copies of the wrong length",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "every result number within 1e-12 relative (absolute 1e-12 below 1) of the exact rational result; whole-number results (identifiers, colour channels, packed colour) and result lengths exactly; a 0.1 percent change of any term of a closed form is far outside this"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+   },
+   {
+    "id": "c2",
+    "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+   },
+   {
+    "id": "c3",
+    "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+   },
+   {
+    "id": "c4",
+    "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+   }
+  ],
+  "rest": "what the operation does in the application beyond this closed form (line up bottom edges), the reference application's own behaviour, panel, shortcuts and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census102 2026-12-31: test extra::FamCensusHundredTwoArrangeAlignBottom in dino8-kernel/tests/extra/fam_censushundredtwo_tests.cpp, tables from tools/xo/family_harness/gen_censushundredtwo.py (oracle: exact rational arithmetic, set algebra and list surgery written independently of the C++); clauses c1, c2, c3, c4 all asserted; narrowed to the closed form arrange.align_bottom, remainder in open row D8-SKETCHUP-SPLITB-5103"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0527",
+  "split_id": "D8-SKETCHUP-SPLITB-5104",
+  "test": "extra::FamCensusHundredTwoArrangeAlignCentresAcross",
+  "program": "sketchup",
+  "op": "arrange.align_centres_across",
+  "statement": "Dino 8 keeps the closed-form core of Align Horizontal Centers (centre entities on a vertical line) as the editing operation arrange.align_centres_across of its layout editing table: on a list of rectangles x, y, w, h (y points up, w and h not below 0) it moves every rectangle sideways so that its centre sits on the vertical line through the middle of the set's bounding box; it declares the operation by name, refuses malformed input (empty, wrong length, not finite or out of range) with a message that starts with the operation's name and an empty result, and gives the same answer as an exact rational computation for every offered input.",
+  "corpus": "fam_censushundredtwo_tests.cpp: arrange.align_centres_across offered 37 inputs with the oracle's exact result, 8 refused inputs, 37 second applications to its own result, and for every accepted input one copy per position with a non-finite number and copies of the wrong length",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "every result number within 1e-12 relative (absolute 1e-12 below 1) of the exact rational result; whole-number results (identifiers, colour channels, packed colour) and result lengths exactly; a 0.1 percent change of any term of a closed form is far outside this"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+   },
+   {
+    "id": "c2",
+    "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+   },
+   {
+    "id": "c3",
+    "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+   },
+   {
+    "id": "c4",
+    "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+   }
+  ],
+  "rest": "what the operation does in the application beyond this closed form (centre entities on a vertical line), the reference application's own behaviour, panel, shortcuts and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census102 2026-12-31: test extra::FamCensusHundredTwoArrangeAlignCentresAcross in dino8-kernel/tests/extra/fam_censushundredtwo_tests.cpp, tables from tools/xo/family_harness/gen_censushundredtwo.py (oracle: exact rational arithmetic, set algebra and list surgery written independently of the C++); clauses c1, c2, c3, c4 all asserted; narrowed to the closed form arrange.align_centres_across, remainder in open row D8-SKETCHUP-SPLITB-5104"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0528",
+  "split_id": "D8-SKETCHUP-SPLITB-5105",
+  "test": "extra::FamCensusHundredTwoArrangeAlignCentresUp",
+  "program": "sketchup",
+  "op": "arrange.align_centres_up",
+  "statement": "Dino 8 keeps the closed-form core of Align Vertical Centers (centre entities on a horizontal line) as the editing operation arrange.align_centres_up of its layout editing table: on a list of rectangles x, y, w, h (y points up, w and h not below 0) it moves every rectangle up or down so that its centre sits on the horizontal line through the middle of the set's bounding box; it declares the operation by name, refuses malformed input (empty, wrong length, not finite or out of range) with a message that starts with the operation's name and an empty result, and gives the same answer as an exact rational computation for every offered input.",
+  "corpus": "fam_censushundredtwo_tests.cpp: arrange.align_centres_up offered 37 inputs with the oracle's exact result, 8 refused inputs, 37 second applications to its own result, and for every accepted input one copy per position with a non-finite number and copies of the wrong length",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "every result number within 1e-12 relative (absolute 1e-12 below 1) of the exact rational result; whole-number results (identifiers, colour channels, packed colour) and result lengths exactly; a 0.1 percent change of any term of a closed form is far outside this"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+   },
+   {
+    "id": "c2",
+    "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+   },
+   {
+    "id": "c3",
+    "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+   },
+   {
+    "id": "c4",
+    "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+   }
+  ],
+  "rest": "what the operation does in the application beyond this closed form (centre entities on a horizontal line), the reference application's own behaviour, panel, shortcuts and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census102 2026-12-31: test extra::FamCensusHundredTwoArrangeAlignCentresUp in dino8-kernel/tests/extra/fam_censushundredtwo_tests.cpp, tables from tools/xo/family_harness/gen_censushundredtwo.py (oracle: exact rational arithmetic, set algebra and list surgery written independently of the C++); clauses c1, c2, c3, c4 all asserted; narrowed to the closed form arrange.align_centres_up, remainder in open row D8-SKETCHUP-SPLITB-5105"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0529",
+  "split_id": "D8-SKETCHUP-SPLITB-5106",
+  "test": "extra::FamCensusHundredTwoArrangeDistributeAcross",
+  "program": "sketchup",
+  "op": "arrange.distribute_across",
+  "statement": "Dino 8 keeps the closed-form core of Distribute Horizontally (equalise gaps between entities left to right) as the editing operation arrange.distribute_across of its layout editing table: on a list of rectangles x, y, w, h (y points up, w and h not below 0) it keeps the leftmost and rightmost rectangles where they are and spaces the others, in order of their left edges (ties by list order), so that all gaps between neighbours are equal; fewer than three rectangles stay as they are; it declares the operation by name, refuses malformed input (empty, wrong length, not finite or out of range) with a message that starts with the operation's name and an empty result, and gives the same answer as an exact rational computation for every offered input.",
+  "corpus": "fam_censushundredtwo_tests.cpp: arrange.distribute_across offered 37 inputs with the oracle's exact result, 8 refused inputs, 37 second applications to its own result, and for every accepted input one copy per position with a non-finite number and copies of the wrong length",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "every result number within 1e-12 relative (absolute 1e-12 below 1) of the exact rational result; whole-number results (identifiers, colour channels, packed colour) and result lengths exactly; a 0.1 percent change of any term of a closed form is far outside this"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+   },
+   {
+    "id": "c2",
+    "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+   },
+   {
+    "id": "c3",
+    "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+   },
+   {
+    "id": "c4",
+    "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+   }
+  ],
+  "rest": "what the operation does in the application beyond this closed form (equalise gaps between entities left to right), the reference application's own behaviour, panel, shortcuts and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census102 2026-12-31: test extra::FamCensusHundredTwoArrangeDistributeAcross in dino8-kernel/tests/extra/fam_censushundredtwo_tests.cpp, tables from tools/xo/family_harness/gen_censushundredtwo.py (oracle: exact rational arithmetic, set algebra and list surgery written independently of the C++); clauses c1, c2, c3, c4 all asserted; narrowed to the closed form arrange.distribute_across, remainder in open row D8-SKETCHUP-SPLITB-5106"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0530",
+  "split_id": "D8-SKETCHUP-SPLITB-5107",
+  "test": "extra::FamCensusHundredTwoArrangeDistributeUp",
+  "program": "sketchup",
+  "op": "arrange.distribute_up",
+  "statement": "Dino 8 keeps the closed-form core of Distribute Vertically (equalise gaps between entities top to bottom) as the editing operation arrange.distribute_up of its layout editing table: on a list of rectangles x, y, w, h (y points up, w and h not below 0) it keeps the lowest and highest rectangles where they are and spaces the others, in order of their bottom edges (ties by list order), so that all vertical gaps between neighbours are equal; fewer than three rectangles stay as they are; it declares the operation by name, refuses malformed input (empty, wrong length, not finite or out of range) with a message that starts with the operation's name and an empty result, and gives the same answer as an exact rational computation for every offered input.",
+  "corpus": "fam_censushundredtwo_tests.cpp: arrange.distribute_up offered 37 inputs with the oracle's exact result, 8 refused inputs, 37 second applications to its own result, and for every accepted input one copy per position with a non-finite number and copies of the wrong length",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "every result number within 1e-12 relative (absolute 1e-12 below 1) of the exact rational result; whole-number results (identifiers, colour channels, packed colour) and result lengths exactly; a 0.1 percent change of any term of a closed form is far outside this"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+   },
+   {
+    "id": "c2",
+    "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+   },
+   {
+    "id": "c3",
+    "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+   },
+   {
+    "id": "c4",
+    "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+   }
+  ],
+  "rest": "what the operation does in the application beyond this closed form (equalise gaps between entities top to bottom), the reference application's own behaviour, panel, shortcuts and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census102 2026-12-31: test extra::FamCensusHundredTwoArrangeDistributeUp in dino8-kernel/tests/extra/fam_censushundredtwo_tests.cpp, tables from tools/xo/family_harness/gen_censushundredtwo.py (oracle: exact rational arithmetic, set algebra and list surgery written independently of the C++); clauses c1, c2, c3, c4 all asserted; narrowed to the closed form arrange.distribute_up, remainder in open row D8-SKETCHUP-SPLITB-5107"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0521",
+  "split_id": "D8-SKETCHUP-SPLITB-5108",
+  "test": "extra::FamCensusHundredTwoArrangeFlipLeftRight",
+  "program": "sketchup",
+  "op": "arrange.flip_left_right",
+  "statement": "Dino 8 keeps the closed-form core of Flip Horizontal (mirror entities left to right) as the editing operation arrange.flip_left_right of its layout editing table: on a list of rectangles x, y, w, h (y points up, w and h not below 0) it mirrors every rectangle about the vertical line through the middle of the set's bounding box (the set keeps its bounding box); it declares the operation by name, refuses malformed input (empty, wrong length, not finite or out of range) with a message that starts with the operation's name and an empty result, and gives the same answer as an exact rational computation for every offered input.",
+  "corpus": "fam_censushundredtwo_tests.cpp: arrange.flip_left_right offered 37 inputs with the oracle's exact result, 8 refused inputs, 37 second applications to its own result, and for every accepted input one copy per position with a non-finite number and copies of the wrong length",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "every result number within 1e-12 relative (absolute 1e-12 below 1) of the exact rational result; whole-number results (identifiers, colour channels, packed colour) and result lengths exactly; a 0.1 percent change of any term of a closed form is far outside this"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+   },
+   {
+    "id": "c2",
+    "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+   },
+   {
+    "id": "c3",
+    "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+   },
+   {
+    "id": "c4",
+    "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+   }
+  ],
+  "rest": "what the operation does in the application beyond this closed form (mirror entities left to right), the reference application's own behaviour, panel, shortcuts and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census102 2026-12-31: test extra::FamCensusHundredTwoArrangeFlipLeftRight in dino8-kernel/tests/extra/fam_censushundredtwo_tests.cpp, tables from tools/xo/family_harness/gen_censushundredtwo.py (oracle: exact rational arithmetic, set algebra and list surgery written independently of the C++); clauses c1, c2, c3, c4 all asserted; narrowed to the closed form arrange.flip_left_right, remainder in open row D8-SKETCHUP-SPLITB-5108"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0522",
+  "split_id": "D8-SKETCHUP-SPLITB-5109",
+  "test": "extra::FamCensusHundredTwoArrangeFlipTopBottom",
+  "program": "sketchup",
+  "op": "arrange.flip_top_bottom",
+  "statement": "Dino 8 keeps the closed-form core of Flip Vertical (mirror entities top to bottom) as the editing operation arrange.flip_top_bottom of its layout editing table: on a list of rectangles x, y, w, h (y points up, w and h not below 0) it mirrors every rectangle about the horizontal line through the middle of the set's bounding box; it declares the operation by name, refuses malformed input (empty, wrong length, not finite or out of range) with a message that starts with the operation's name and an empty result, and gives the same answer as an exact rational computation for every offered input.",
+  "corpus": "fam_censushundredtwo_tests.cpp: arrange.flip_top_bottom offered 37 inputs with the oracle's exact result, 8 refused inputs, 37 second applications to its own result, and for every accepted input one copy per position with a non-finite number and copies of the wrong length",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "every result number within 1e-12 relative (absolute 1e-12 below 1) of the exact rational result; whole-number results (identifiers, colour channels, packed colour) and result lengths exactly; a 0.1 percent change of any term of a closed form is far outside this"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+   },
+   {
+    "id": "c2",
+    "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+   },
+   {
+    "id": "c3",
+    "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+   },
+   {
+    "id": "c4",
+    "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+   }
+  ],
+  "rest": "what the operation does in the application beyond this closed form (mirror entities top to bottom), the reference application's own behaviour, panel, shortcuts and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census102 2026-12-31: test extra::FamCensusHundredTwoArrangeFlipTopBottom in dino8-kernel/tests/extra/fam_censushundredtwo_tests.cpp, tables from tools/xo/family_harness/gen_censushundredtwo.py (oracle: exact rational arithmetic, set algebra and list surgery written independently of the C++); clauses c1, c2, c3, c4 all asserted; narrowed to the closed form arrange.flip_top_bottom, remainder in open row D8-SKETCHUP-SPLITB-5109"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0517",
+  "split_id": "D8-SKETCHUP-SPLITB-5110",
+  "test": "extra::FamCensusHundredTwoStackToFront",
+  "program": "sketchup",
+  "op": "stack.to_front",
+  "statement": "Dino 8 keeps the closed-form core of Bring to Front (move entities above all others on the layer) as the editing operation stack.to_front of its layout editing table: on the list length n, n distinct whole identifiers from bottom to top, the count m and m moved identifiers that are in the list it moves the chosen identifiers to the top of the stacking list (the end), keeping their order and the order of the others; it declares the operation by name, refuses malformed input (empty, wrong length, not finite or out of range) with a message that starts with the operation's name and an empty result, and gives the same answer as an exact rational computation for every offered input.",
+  "corpus": "fam_censushundredtwo_tests.cpp: stack.to_front offered 27 inputs with the oracle's exact result, 18 refused inputs, 27 second applications to its own result, and for every accepted input one copy per position with a non-finite number and copies of the wrong length",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "every result number within 1e-12 relative (absolute 1e-12 below 1) of the exact rational result; whole-number results (identifiers, colour channels, packed colour) and result lengths exactly; a 0.1 percent change of any term of a closed form is far outside this"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+   },
+   {
+    "id": "c2",
+    "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+   },
+   {
+    "id": "c3",
+    "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+   },
+   {
+    "id": "c4",
+    "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+   }
+  ],
+  "rest": "what the operation does in the application beyond this closed form (move entities above all others on the layer), the reference application's own behaviour, panel, shortcuts and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census102 2026-12-31: test extra::FamCensusHundredTwoStackToFront in dino8-kernel/tests/extra/fam_censushundredtwo_tests.cpp, tables from tools/xo/family_harness/gen_censushundredtwo.py (oracle: exact rational arithmetic, set algebra and list surgery written independently of the C++); clauses c1, c2, c3, c4 all asserted; narrowed to the closed form stack.to_front, remainder in open row D8-SKETCHUP-SPLITB-5110"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0518",
+  "split_id": "D8-SKETCHUP-SPLITB-5111",
+  "test": "extra::FamCensusHundredTwoStackForward",
+  "program": "sketchup",
+  "op": "stack.forward",
+  "statement": "Dino 8 keeps the closed-form core of Bring Forward (move entities up one in the stack) as the editing operation stack.forward of its layout editing table: on the list length n, n distinct whole identifiers from bottom to top, the count m and m moved identifiers that are in the list it moves each chosen identifier one place towards the top, a chosen identifier directly below another chosen one waits for it, and nothing passes the top; it declares the operation by name, refuses malformed input (empty, wrong length, not finite or out of range) with a message that starts with the operation's name and an empty result, and gives the same answer as an exact rational computation for every offered input.",
+  "corpus": "fam_censushundredtwo_tests.cpp: stack.forward offered 27 inputs with the oracle's exact result, 18 refused inputs, 27 second applications to its own result, and for every accepted input one copy per position with a non-finite number and copies of the wrong length",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "every result number within 1e-12 relative (absolute 1e-12 below 1) of the exact rational result; whole-number results (identifiers, colour channels, packed colour) and result lengths exactly; a 0.1 percent change of any term of a closed form is far outside this"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+   },
+   {
+    "id": "c2",
+    "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+   },
+   {
+    "id": "c3",
+    "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+   },
+   {
+    "id": "c4",
+    "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+   }
+  ],
+  "rest": "what the operation does in the application beyond this closed form (move entities up one in the stack), the reference application's own behaviour, panel, shortcuts and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census102 2026-12-31: test extra::FamCensusHundredTwoStackForward in dino8-kernel/tests/extra/fam_censushundredtwo_tests.cpp, tables from tools/xo/family_harness/gen_censushundredtwo.py (oracle: exact rational arithmetic, set algebra and list surgery written independently of the C++); clauses c1, c2, c3, c4 all asserted; narrowed to the closed form stack.forward, remainder in open row D8-SKETCHUP-SPLITB-5111"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0519",
+  "split_id": "D8-SKETCHUP-SPLITB-5112",
+  "test": "extra::FamCensusHundredTwoStackBackward",
+  "program": "sketchup",
+  "op": "stack.backward",
+  "statement": "Dino 8 keeps the closed-form core of Send Backward (move entities down one in the stack) as the editing operation stack.backward of its layout editing table: on the list length n, n distinct whole identifiers from bottom to top, the count m and m moved identifiers that are in the list it moves each chosen identifier one place towards the bottom, a chosen identifier directly above another chosen one waits for it, and nothing passes the bottom; it declares the operation by name, refuses malformed input (empty, wrong length, not finite or out of range) with a message that starts with the operation's name and an empty result, and gives the same answer as an exact rational computation for every offered input.",
+  "corpus": "fam_censushundredtwo_tests.cpp: stack.backward offered 27 inputs with the oracle's exact result, 18 refused inputs, 27 second applications to its own result, and for every accepted input one copy per position with a non-finite number and copies of the wrong length",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "every result number within 1e-12 relative (absolute 1e-12 below 1) of the exact rational result; whole-number results (identifiers, colour channels, packed colour) and result lengths exactly; a 0.1 percent change of any term of a closed form is far outside this"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+   },
+   {
+    "id": "c2",
+    "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+   },
+   {
+    "id": "c3",
+    "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+   },
+   {
+    "id": "c4",
+    "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+   }
+  ],
+  "rest": "what the operation does in the application beyond this closed form (move entities down one in the stack), the reference application's own behaviour, panel, shortcuts and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census102 2026-12-31: test extra::FamCensusHundredTwoStackBackward in dino8-kernel/tests/extra/fam_censushundredtwo_tests.cpp, tables from tools/xo/family_harness/gen_censushundredtwo.py (oracle: exact rational arithmetic, set algebra and list surgery written independently of the C++); clauses c1, c2, c3, c4 all asserted; narrowed to the closed form stack.backward, remainder in open row D8-SKETCHUP-SPLITB-5112"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0520",
+  "split_id": "D8-SKETCHUP-SPLITB-5113",
+  "test": "extra::FamCensusHundredTwoStackToBack",
+  "program": "sketchup",
+  "op": "stack.to_back",
+  "statement": "Dino 8 keeps the closed-form core of Send to Back (move entities beneath all others on the layer) as the editing operation stack.to_back of its layout editing table: on the list length n, n distinct whole identifiers from bottom to top, the count m and m moved identifiers that are in the list it moves the chosen identifiers to the bottom of the stacking list (the start), keeping their order and the order of the others; it declares the operation by name, refuses malformed input (empty, wrong length, not finite or out of range) with a message that starts with the operation's name and an empty result, and gives the same answer as an exact rational computation for every offered input.",
+  "corpus": "fam_censushundredtwo_tests.cpp: stack.to_back offered 27 inputs with the oracle's exact result, 18 refused inputs, 27 second applications to its own result, and for every accepted input one copy per position with a non-finite number and copies of the wrong length",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "every result number within 1e-12 relative (absolute 1e-12 below 1) of the exact rational result; whole-number results (identifiers, colour channels, packed colour) and result lengths exactly; a 0.1 percent change of any term of a closed form is far outside this"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+   },
+   {
+    "id": "c2",
+    "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+   },
+   {
+    "id": "c3",
+    "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+   },
+   {
+    "id": "c4",
+    "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+   }
+  ],
+  "rest": "what the operation does in the application beyond this closed form (move entities beneath all others on the layer), the reference application's own behaviour, panel, shortcuts and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census102 2026-12-31: test extra::FamCensusHundredTwoStackToBack in dino8-kernel/tests/extra/fam_censushundredtwo_tests.cpp, tables from tools/xo/family_harness/gen_censushundredtwo.py (oracle: exact rational arithmetic, set algebra and list surgery written independently of the C++); clauses c1, c2, c3, c4 all asserted; narrowed to the closed form stack.to_back, remainder in open row D8-SKETCHUP-SPLITB-5113"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0095",
+  "split_id": "D8-SKETCHUP-SPLITB-5114",
+  "test": "extra::FamCensusHundredTwoSelectAdd",
+  "program": "sketchup",
+  "op": "select.add",
+  "statement": "Dino 8 keeps the closed-form core of Add to selection (keep current selection and add the clicked item) as the editing operation select.add of its layout editing table: on numbers that are whole identifiers: the clicked one first, then the current selection it adds the clicked identifier to the current selection (already present stays), the result listed in ascending order without repeats; it declares the operation by name, refuses malformed input (empty, wrong length, not finite or out of range) with a message that starts with the operation's name and an empty result, and gives the same answer as an exact rational computation for every offered input.",
+  "corpus": "fam_censushundredtwo_tests.cpp: select.add offered 16 inputs with the oracle's exact result, 8 refused inputs, 16 second applications to its own result, and for every accepted input one copy per position with a non-finite number and copies of the wrong length",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "every result number within 1e-12 relative (absolute 1e-12 below 1) of the exact rational result; whole-number results (identifiers, colour channels, packed colour) and result lengths exactly; a 0.1 percent change of any term of a closed form is far outside this"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+   },
+   {
+    "id": "c2",
+    "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+   },
+   {
+    "id": "c3",
+    "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+   },
+   {
+    "id": "c4",
+    "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+   }
+  ],
+  "rest": "what the operation does in the application beyond this closed form (keep current selection and add the clicked item), the reference application's own behaviour, panel, shortcuts and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census102 2026-12-31: test extra::FamCensusHundredTwoSelectAdd in dino8-kernel/tests/extra/fam_censushundredtwo_tests.cpp, tables from tools/xo/family_harness/gen_censushundredtwo.py (oracle: exact rational arithmetic, set algebra and list surgery written independently of the C++); clauses c1, c2, c3, c4 all asserted; narrowed to the closed form select.add, remainder in open row D8-SKETCHUP-SPLITB-5114"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0096",
+  "split_id": "D8-SKETCHUP-SPLITB-5115",
+  "test": "extra::FamCensusHundredTwoSelectToggle",
+  "program": "sketchup",
+  "op": "select.toggle",
+  "statement": "Dino 8 keeps the closed-form core of Toggle selection (flip selection state of the clicked item) as the editing operation select.toggle of its layout editing table: on numbers that are whole identifiers: the clicked one first, then the current selection it adds the clicked identifier when it is not in the selection and removes it when it is, the result listed in ascending order without repeats; it declares the operation by name, refuses malformed input (empty, wrong length, not finite or out of range) with a message that starts with the operation's name and an empty result, and gives the same answer as an exact rational computation for every offered input.",
+  "corpus": "fam_censushundredtwo_tests.cpp: select.toggle offered 16 inputs with the oracle's exact result, 8 refused inputs, 16 second applications to its own result, and for every accepted input one copy per position with a non-finite number and copies of the wrong length",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "every result number within 1e-12 relative (absolute 1e-12 below 1) of the exact rational result; whole-number results (identifiers, colour channels, packed colour) and result lengths exactly; a 0.1 percent change of any term of a closed form is far outside this"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+   },
+   {
+    "id": "c2",
+    "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+   },
+   {
+    "id": "c3",
+    "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+   },
+   {
+    "id": "c4",
+    "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+   }
+  ],
+  "rest": "what the operation does in the application beyond this closed form (flip selection state of the clicked item), the reference application's own behaviour, panel, shortcuts and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census102 2026-12-31: test extra::FamCensusHundredTwoSelectToggle in dino8-kernel/tests/extra/fam_censushundredtwo_tests.cpp, tables from tools/xo/family_harness/gen_censushundredtwo.py (oracle: exact rational arithmetic, set algebra and list surgery written independently of the C++); clauses c1, c2, c3, c4 all asserted; narrowed to the closed form select.toggle, remainder in open row D8-SKETCHUP-SPLITB-5115"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0097",
+  "split_id": "D8-SKETCHUP-SPLITB-5116",
+  "test": "extra::FamCensusHundredTwoSelectRemove",
+  "program": "sketchup",
+  "op": "select.remove",
+  "statement": "Dino 8 keeps the closed-form core of Remove from selection (deselect the clicked item) as the editing operation select.remove of its layout editing table: on numbers that are whole identifiers: the clicked one first, then the current selection it removes the clicked identifier from the selection (absent stays absent), the result listed in ascending order without repeats; it declares the operation by name, refuses malformed input (empty, wrong length, not finite or out of range) with a message that starts with the operation's name and an empty result, and gives the same answer as an exact rational computation for every offered input.",
+  "corpus": "fam_censushundredtwo_tests.cpp: select.remove offered 16 inputs with the oracle's exact result, 8 refused inputs, 16 second applications to its own result, and for every accepted input one copy per position with a non-finite number and copies of the wrong length",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "every result number within 1e-12 relative (absolute 1e-12 below 1) of the exact rational result; whole-number results (identifiers, colour channels, packed colour) and result lengths exactly; a 0.1 percent change of any term of a closed form is far outside this"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+   },
+   {
+    "id": "c2",
+    "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+   },
+   {
+    "id": "c3",
+    "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+   },
+   {
+    "id": "c4",
+    "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+   }
+  ],
+  "rest": "what the operation does in the application beyond this closed form (deselect the clicked item), the reference application's own behaviour, panel, shortcuts and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census102 2026-12-31: test extra::FamCensusHundredTwoSelectRemove in dino8-kernel/tests/extra/fam_censushundredtwo_tests.cpp, tables from tools/xo/family_harness/gen_censushundredtwo.py (oracle: exact rational arithmetic, set algebra and list surgery written independently of the C++); clauses c1, c2, c3, c4 all asserted; narrowed to the closed form select.remove, remainder in open row D8-SKETCHUP-SPLITB-5116"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0177",
+  "split_id": "D8-SKETCHUP-SPLITB-5117",
+  "test": "extra::FamCensusHundredTwoLockAxisRed",
+  "program": "sketchup",
+  "op": "lock.axis_red",
+  "statement": "Dino 8 keeps the closed-form core of On Red Axis (constrain to the red axis direction) as the editing operation lock.axis_red of its layout editing table: on its fixed list of numbers it moves a point onto the line through an anchor point along the x axis, so that only its x stays and y, z come from the anchor; it declares the operation by name, refuses malformed input (empty, wrong length, not finite or out of range) with a message that starts with the operation's name and an empty result, and gives the same answer as an exact rational computation for every offered input.",
+  "corpus": "fam_censushundredtwo_tests.cpp: lock.axis_red offered 15 inputs with the oracle's exact result, 3 refused inputs, 15 second applications to its own result, and for every accepted input one copy per position with a non-finite number and copies of the wrong length",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "every result number within 1e-12 relative (absolute 1e-12 below 1) of the exact rational result; whole-number results (identifiers, colour channels, packed colour) and result lengths exactly; a 0.1 percent change of any term of a closed form is far outside this"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+   },
+   {
+    "id": "c2",
+    "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+   },
+   {
+    "id": "c3",
+    "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+   },
+   {
+    "id": "c4",
+    "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+   }
+  ],
+  "rest": "what the operation does in the application beyond this closed form (constrain to the red axis direction), the reference application's own behaviour, panel, shortcuts and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census102 2026-12-31: test extra::FamCensusHundredTwoLockAxisRed in dino8-kernel/tests/extra/fam_censushundredtwo_tests.cpp, tables from tools/xo/family_harness/gen_censushundredtwo.py (oracle: exact rational arithmetic, set algebra and list surgery written independently of the C++); clauses c1, c2, c3, c4 all asserted; narrowed to the closed form lock.axis_red, remainder in open row D8-SKETCHUP-SPLITB-5117"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0178",
+  "split_id": "D8-SKETCHUP-SPLITB-5118",
+  "test": "extra::FamCensusHundredTwoLockAxisGreen",
+  "program": "sketchup",
+  "op": "lock.axis_green",
+  "statement": "Dino 8 keeps the closed-form core of On Green Axis (constrain to the green axis direction) as the editing operation lock.axis_green of its layout editing table: on its fixed list of numbers it moves a point onto the line through an anchor point along the y axis, so that only its y stays and x, z come from the anchor; it declares the operation by name, refuses malformed input (empty, wrong length, not finite or out of range) with a message that starts with the operation's name and an empty result, and gives the same answer as an exact rational computation for every offered input.",
+  "corpus": "fam_censushundredtwo_tests.cpp: lock.axis_green offered 15 inputs with the oracle's exact result, 3 refused inputs, 15 second applications to its own result, and for every accepted input one copy per position with a non-finite number and copies of the wrong length",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "every result number within 1e-12 relative (absolute 1e-12 below 1) of the exact rational result; whole-number results (identifiers, colour channels, packed colour) and result lengths exactly; a 0.1 percent change of any term of a closed form is far outside this"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+   },
+   {
+    "id": "c2",
+    "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+   },
+   {
+    "id": "c3",
+    "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+   },
+   {
+    "id": "c4",
+    "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+   }
+  ],
+  "rest": "what the operation does in the application beyond this closed form (constrain to the green axis direction), the reference application's own behaviour, panel, shortcuts and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census102 2026-12-31: test extra::FamCensusHundredTwoLockAxisGreen in dino8-kernel/tests/extra/fam_censushundredtwo_tests.cpp, tables from tools/xo/family_harness/gen_censushundredtwo.py (oracle: exact rational arithmetic, set algebra and list surgery written independently of the C++); clauses c1, c2, c3, c4 all asserted; narrowed to the closed form lock.axis_green, remainder in open row D8-SKETCHUP-SPLITB-5118"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0179",
+  "split_id": "D8-SKETCHUP-SPLITB-5119",
+  "test": "extra::FamCensusHundredTwoLockAxisBlue",
+  "program": "sketchup",
+  "op": "lock.axis_blue",
+  "statement": "Dino 8 keeps the closed-form core of On Blue Axis (constrain to the blue axis direction) as the editing operation lock.axis_blue of its layout editing table: on its fixed list of numbers it moves a point onto the line through an anchor point along the z axis, so that only its z stays and x, y come from the anchor; it declares the operation by name, refuses malformed input (empty, wrong length, not finite or out of range) with a message that starts with the operation's name and an empty result, and gives the same answer as an exact rational computation for every offered input.",
+  "corpus": "fam_censushundredtwo_tests.cpp: lock.axis_blue offered 15 inputs with the oracle's exact result, 3 refused inputs, 15 second applications to its own result, and for every accepted input one copy per position with a non-finite number and copies of the wrong length",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "every result number within 1e-12 relative (absolute 1e-12 below 1) of the exact rational result; whole-number results (identifiers, colour channels, packed colour) and result lengths exactly; a 0.1 percent change of any term of a closed form is far outside this"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+   },
+   {
+    "id": "c2",
+    "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+   },
+   {
+    "id": "c3",
+    "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+   },
+   {
+    "id": "c4",
+    "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+   }
+  ],
+  "rest": "what the operation does in the application beyond this closed form (constrain to the blue axis direction), the reference application's own behaviour, panel, shortcuts and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census102 2026-12-31: test extra::FamCensusHundredTwoLockAxisBlue in dino8-kernel/tests/extra/fam_censushundredtwo_tests.cpp, tables from tools/xo/family_harness/gen_censushundredtwo.py (oracle: exact rational arithmetic, set algebra and list surgery written independently of the C++); clauses c1, c2, c3, c4 all asserted; narrowed to the closed form lock.axis_blue, remainder in open row D8-SKETCHUP-SPLITB-5119"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0190",
+  "split_id": "D8-SKETCHUP-SPLITB-5120",
+  "test": "extra::FamCensusHundredTwoLockEdge",
+  "program": "sketchup",
+  "op": "lock.edge",
+  "statement": "Dino 8 keeps the closed-form core of Constrained on Edge (inference locked to an edge by Shift) as the editing operation lock.edge of its layout editing table: on its fixed list of numbers it moves a point to the nearest point of the infinite line through the two end points of an edge; it declares the operation by name, refuses malformed input (empty, wrong length, not finite or out of range) with a message that starts with the operation's name and an empty result, and gives the same answer as an exact rational computation for every offered input.",
+  "corpus": "fam_censushundredtwo_tests.cpp: lock.edge offered 18 inputs with the oracle's exact result, 5 refused inputs, 18 second applications to its own result, and for every accepted input one copy per position with a non-finite number and copies of the wrong length",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "every result number within 1e-12 relative (absolute 1e-12 below 1) of the exact rational result; whole-number results (identifiers, colour channels, packed colour) and result lengths exactly; a 0.1 percent change of any term of a closed form is far outside this"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+   },
+   {
+    "id": "c2",
+    "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+   },
+   {
+    "id": "c3",
+    "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+   },
+   {
+    "id": "c4",
+    "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+   }
+  ],
+  "rest": "what the operation does in the application beyond this closed form (inference locked to an edge by Shift), the reference application's own behaviour, panel, shortcuts and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census102 2026-12-31: test extra::FamCensusHundredTwoLockEdge in dino8-kernel/tests/extra/fam_censushundredtwo_tests.cpp, tables from tools/xo/family_harness/gen_censushundredtwo.py (oracle: exact rational arithmetic, set algebra and list surgery written independently of the C++); clauses c1, c2, c3, c4 all asserted; narrowed to the closed form lock.edge, remainder in open row D8-SKETCHUP-SPLITB-5120"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0191",
+  "split_id": "D8-SKETCHUP-SPLITB-5121",
+  "test": "extra::FamCensusHundredTwoLockFace",
+  "program": "sketchup",
+  "op": "lock.face",
+  "statement": "Dino 8 keeps the closed-form core of Constrained on Face (inference locked to a face by Shift) as the editing operation lock.face of its layout editing table: on its fixed list of numbers it moves a point to the nearest point of the plane through three corners of a face; it declares the operation by name, refuses malformed input (empty, wrong length, not finite or out of range) with a message that starts with the operation's name and an empty result, and gives the same answer as an exact rational computation for every offered input.",
+  "corpus": "fam_censushundredtwo_tests.cpp: lock.face offered 17 inputs with the oracle's exact result, 6 refused inputs, 17 second applications to its own result, and for every accepted input one copy per position with a non-finite number and copies of the wrong length",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "every result number within 1e-12 relative (absolute 1e-12 below 1) of the exact rational result; whole-number results (identifiers, colour channels, packed colour) and result lengths exactly; a 0.1 percent change of any term of a closed form is far outside this"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+   },
+   {
+    "id": "c2",
+    "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+   },
+   {
+    "id": "c3",
+    "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+   },
+   {
+    "id": "c4",
+    "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+   }
+  ],
+  "rest": "what the operation does in the application beyond this closed form (inference locked to a face by Shift), the reference application's own behaviour, panel, shortcuts and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census102 2026-12-31: test extra::FamCensusHundredTwoLockFace in dino8-kernel/tests/extra/fam_censushundredtwo_tests.cpp, tables from tools/xo/family_harness/gen_censushundredtwo.py (oracle: exact rational arithmetic, set algebra and list surgery written independently of the C++); clauses c1, c2, c3, c4 all asserted; narrowed to the closed form lock.face, remainder in open row D8-SKETCHUP-SPLITB-5121"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0114",
+  "split_id": "D8-SKETCHUP-SPLITB-5122",
+  "test": "extra::FamCensusHundredTwoLockArrowKeyKey0114",
+  "program": "sketchup",
+  "op": "lock.arrow_key",
+  "statement": "Dino 8 keeps the closed-form core of Arrow key inference lock (lock to red, green, blue or parallel direction) as the editing operation lock.arrow_key of its layout editing table: on its fixed list of numbers it maps the arrow key (0 up, 1 left, 2 right, 3 down) to the locked direction (2 blue, 1 green, 0 red, 3 parallel); it declares the operation by name, refuses malformed input (empty, wrong length, not finite or out of range) with a message that starts with the operation's name and an empty result, and gives the same answer as an exact rational computation for every offered input.",
+  "corpus": "fam_censushundredtwo_tests.cpp: lock.arrow_key offered 4 inputs with the oracle's exact result, 7 refused inputs, 0 second applications to its own result, and for every accepted input one copy per position with a non-finite number and copies of the wrong length",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "every result number within 1e-12 relative (absolute 1e-12 below 1) of the exact rational result; whole-number results (identifiers, colour channels, packed colour) and result lengths exactly; a 0.1 percent change of any term of a closed form is far outside this"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+   },
+   {
+    "id": "c2",
+    "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+   },
+   {
+    "id": "c3",
+    "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+   },
+   {
+    "id": "c4",
+    "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+   }
+  ],
+  "rest": "what the operation does in the application beyond this closed form (lock to red, green, blue or parallel direction), the reference application's own behaviour, panel, shortcuts and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census102 2026-12-31: test extra::FamCensusHundredTwoLockArrowKeyKey0114 in dino8-kernel/tests/extra/fam_censushundredtwo_tests.cpp, tables from tools/xo/family_harness/gen_censushundredtwo.py (oracle: exact rational arithmetic, set algebra and list surgery written independently of the C++); clauses c1, c2, c3, c4 all asserted; narrowed to the closed form lock.arrow_key, remainder in open row D8-SKETCHUP-SPLITB-5122"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0193",
+  "split_id": "D8-SKETCHUP-SPLITB-5123",
+  "test": "extra::FamCensusHundredTwoLockArrowKeyKey0193",
+  "program": "sketchup",
+  "op": "lock.arrow_key",
+  "statement": "Dino 8 keeps the closed-form core of Inference lock arrow keys (up lock blue, left lock green, right lock red, down lock parallel) as the editing operation lock.arrow_key of its layout editing table: on its fixed list of numbers it maps the arrow key (0 up, 1 left, 2 right, 3 down) to the locked direction (2 blue, 1 green, 0 red, 3 parallel); it declares the operation by name, refuses malformed input (empty, wrong length, not finite or out of range) with a message that starts with the operation's name and an empty result, and gives the same answer as an exact rational computation for every offered input.",
+  "corpus": "fam_censushundredtwo_tests.cpp: lock.arrow_key offered 4 inputs with the oracle's exact result, 7 refused inputs, 0 second applications to its own result, and for every accepted input one copy per position with a non-finite number and copies of the wrong length",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "every result number within 1e-12 relative (absolute 1e-12 below 1) of the exact rational result; whole-number results (identifiers, colour channels, packed colour) and result lengths exactly; a 0.1 percent change of any term of a closed form is far outside this"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+   },
+   {
+    "id": "c2",
+    "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+   },
+   {
+    "id": "c3",
+    "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+   },
+   {
+    "id": "c4",
+    "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+   }
+  ],
+  "rest": "what the operation does in the application beyond this closed form (up lock blue, left lock green, right lock red, down lock parallel), the reference application's own behaviour, panel, shortcuts and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census102 2026-12-31: test extra::FamCensusHundredTwoLockArrowKeyKey0193 in dino8-kernel/tests/extra/fam_censushundredtwo_tests.cpp, tables from tools/xo/family_harness/gen_censushundredtwo.py (oracle: exact rational arithmetic, set algebra and list surgery written independently of the C++); clauses c1, c2, c3, c4 all asserted; narrowed to the closed form lock.arrow_key, remainder in open row D8-SKETCHUP-SPLITB-5123"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0180",
+  "split_id": "D8-SKETCHUP-SPLITB-5124",
+  "test": "extra::FamCensusHundredTwoSnapHalfCircle",
+  "program": "sketchup",
+  "op": "snap.half_circle",
+  "statement": "Dino 8 keeps the closed-form core of Half Circle (arc snaps to a half circle) as the editing operation snap.half_circle of its layout editing table: on its fixed list of numbers it gives exactly half a turn (pi radians) for a sweep within 1/64 radian of it (the difference may equal 1/64) and the sweep unchanged for any other; it declares the operation by name, refuses malformed input (empty, wrong length, not finite or out of range) with a message that starts with the operation's name and an empty result, and gives the same answer as an exact rational computation for every offered input.",
+  "corpus": "fam_censushundredtwo_tests.cpp: snap.half_circle offered 21 inputs with the oracle's exact result, 2 refused inputs, 21 second applications to its own result, and for every accepted input one copy per position with a non-finite number and copies of the wrong length",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "every result number within 1e-12 relative (absolute 1e-12 below 1) of the exact rational result; whole-number results (identifiers, colour channels, packed colour) and result lengths exactly; a 0.1 percent change of any term of a closed form is far outside this"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+   },
+   {
+    "id": "c2",
+    "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+   },
+   {
+    "id": "c3",
+    "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+   },
+   {
+    "id": "c4",
+    "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+   }
+  ],
+  "rest": "what the operation does in the application beyond this closed form (arc snaps to a half circle), the reference application's own behaviour, panel, shortcuts and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census102 2026-12-31: test extra::FamCensusHundredTwoSnapHalfCircle in dino8-kernel/tests/extra/fam_censushundredtwo_tests.cpp, tables from tools/xo/family_harness/gen_censushundredtwo.py (oracle: exact rational arithmetic, set algebra and list surgery written independently of the C++); clauses c1, c2, c3, c4 all asserted; narrowed to the closed form snap.half_circle, remainder in open row D8-SKETCHUP-SPLITB-5124"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0109",
+  "split_id": "D8-SKETCHUP-SPLITB-5125",
+  "test": "extra::FamCensusHundredTwoDrawRectangleFromCentre",
+  "program": "sketchup",
+  "op": "draw.rectangle_from_centre",
+  "statement": "Dino 8 keeps the closed-form core of Rectangle from center (draw shapes outward from the first click) as the editing operation draw.rectangle_from_centre of its layout editing table: on its fixed list of numbers it turns the first click (the centre) and the drag point into the rectangle x, y, w, h that extends the same distance on both sides of the centre; it declares the operation by name, refuses malformed input (empty, wrong length, not finite or out of range) with a message that starts with the operation's name and an empty result, and gives the same answer as an exact rational computation for every offered input.",
+  "corpus": "fam_censushundredtwo_tests.cpp: draw.rectangle_from_centre offered 24 inputs with the oracle's exact result, 3 refused inputs, 24 second applications to its own result, and for every accepted input one copy per position with a non-finite number and copies of the wrong length",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "every result number within 1e-12 relative (absolute 1e-12 below 1) of the exact rational result; whole-number results (identifiers, colour channels, packed colour) and result lengths exactly; a 0.1 percent change of any term of a closed form is far outside this"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+   },
+   {
+    "id": "c2",
+    "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+   },
+   {
+    "id": "c3",
+    "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+   },
+   {
+    "id": "c4",
+    "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+   }
+  ],
+  "rest": "what the operation does in the application beyond this closed form (draw shapes outward from the first click), the reference application's own behaviour, panel, shortcuts and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census102 2026-12-31: test extra::FamCensusHundredTwoDrawRectangleFromCentre in dino8-kernel/tests/extra/fam_censushundredtwo_tests.cpp, tables from tools/xo/family_harness/gen_censushundredtwo.py (oracle: exact rational arithmetic, set algebra and list surgery written independently of the C++); clauses c1, c2, c3, c4 all asserted; narrowed to the closed form draw.rectangle_from_centre, remainder in open row D8-SKETCHUP-SPLITB-5125"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0567",
+  "split_id": "D8-SKETCHUP-SPLITB-5126",
+  "test": "extra::FamCensusHundredTwoDrawEllipseFromCentre",
+  "program": "sketchup",
+  "op": "draw.ellipse_from_centre",
+  "statement": "Dino 8 keeps the closed-form core of Draw from center (shapes drawn outward from first click) as the editing operation draw.ellipse_from_centre of its layout editing table: on its fixed list of numbers it turns the first click (the centre) and the drag point into the centre and the two half axes of an axis-parallel ellipse; it declares the operation by name, refuses malformed input (empty, wrong length, not finite or out of range) with a message that starts with the operation's name and an empty result, and gives the same answer as an exact rational computation for every offered input.",
+  "corpus": "fam_censushundredtwo_tests.cpp: draw.ellipse_from_centre offered 24 inputs with the oracle's exact result, 3 refused inputs, 0 second applications to its own result, and for every accepted input one copy per position with a non-finite number and copies of the wrong length",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "every result number within 1e-12 relative (absolute 1e-12 below 1) of the exact rational result; whole-number results (identifiers, colour channels, packed colour) and result lengths exactly; a 0.1 percent change of any term of a closed form is far outside this"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+   },
+   {
+    "id": "c2",
+    "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+   },
+   {
+    "id": "c3",
+    "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+   },
+   {
+    "id": "c4",
+    "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+   }
+  ],
+  "rest": "what the operation does in the application beyond this closed form (shapes drawn outward from first click), the reference application's own behaviour, panel, shortcuts and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census102 2026-12-31: test extra::FamCensusHundredTwoDrawEllipseFromCentre in dino8-kernel/tests/extra/fam_censushundredtwo_tests.cpp, tables from tools/xo/family_harness/gen_censushundredtwo.py (oracle: exact rational arithmetic, set algebra and list surgery written independently of the C++); clauses c1, c2, c3, c4 all asserted; narrowed to the closed form draw.ellipse_from_centre, remainder in open row D8-SKETCHUP-SPLITB-5126"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0568",
+  "split_id": "D8-SKETCHUP-SPLITB-5127",
+  "test": "extra::FamCensusHundredTwoDrawSquareFromCorner",
+  "program": "sketchup",
+  "op": "draw.square_from_corner",
+  "statement": "Dino 8 keeps the closed-form core of Constrain proportions (keep square or circle proportions while drawing) as the editing operation draw.square_from_corner of its layout editing table: on its fixed list of numbers it turns the first corner and the drag point into the second corner of the square whose side is the longer of the two drag distances, keeping the drag direction on each axis (a zero distance counts as the positive direction); it declares the operation by name, refuses malformed input (empty, wrong length, not finite or out of range) with a message that starts with the operation's name and an empty result, and gives the same answer as an exact rational computation for every offered input.",
+  "corpus": "fam_censushundredtwo_tests.cpp: draw.square_from_corner offered 24 inputs with the oracle's exact result, 3 refused inputs, 0 second applications to its own result, and for every accepted input one copy per position with a non-finite number and copies of the wrong length",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "every result number within 1e-12 relative (absolute 1e-12 below 1) of the exact rational result; whole-number results (identifiers, colour channels, packed colour) and result lengths exactly; a 0.1 percent change of any term of a closed form is far outside this"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+   },
+   {
+    "id": "c2",
+    "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+   },
+   {
+    "id": "c3",
+    "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+   },
+   {
+    "id": "c4",
+    "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+   }
+  ],
+  "rest": "what the operation does in the application beyond this closed form (keep square or circle proportions while drawing), the reference application's own behaviour, panel, shortcuts and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census102 2026-12-31: test extra::FamCensusHundredTwoDrawSquareFromCorner in dino8-kernel/tests/extra/fam_censushundredtwo_tests.cpp, tables from tools/xo/family_harness/gen_censushundredtwo.py (oracle: exact rational arithmetic, set algebra and list surgery written independently of the C++); clauses c1, c2, c3, c4 all asserted; narrowed to the closed form draw.square_from_corner, remainder in open row D8-SKETCHUP-SPLITB-5127"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0325",
+  "split_id": "D8-SKETCHUP-SPLITB-5128",
+  "test": "extra::FamCensusHundredTwoColourFromHls",
+  "program": "sketchup",
+  "op": "colour.from_hls",
+  "statement": "Dino 8 keeps the closed-form core of HLS colour picker (hue, lightness and saturation picker) as the editing operation colour.from_hls of its layout editing table: on its fixed list of numbers it turns hue (0 to 360 degrees), lightness and saturation (0 to 1) into red, green, blue whole values from 0 to 255 rounded half up; it declares the operation by name, refuses malformed input (empty, wrong length, not finite or out of range) with a message that starts with the operation's name and an empty result, and gives the same answer as an exact rational computation for every offered input.",
+  "corpus": "fam_censushundredtwo_tests.cpp: colour.from_hls offered 134 inputs with the oracle's exact result, 10 refused inputs, 0 second applications to its own result, and for every accepted input one copy per position with a non-finite number and copies of the wrong length",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "every result number within 1e-12 relative (absolute 1e-12 below 1) of the exact rational result; whole-number results (identifiers, colour channels, packed colour) and result lengths exactly; a 0.1 percent change of any term of a closed form is far outside this"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+   },
+   {
+    "id": "c2",
+    "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+   },
+   {
+    "id": "c3",
+    "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+   },
+   {
+    "id": "c4",
+    "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+   }
+  ],
+  "rest": "what the operation does in the application beyond this closed form (hue, lightness and saturation picker), the reference application's own behaviour, panel, shortcuts and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census102 2026-12-31: test extra::FamCensusHundredTwoColourFromHls in dino8-kernel/tests/extra/fam_censushundredtwo_tests.cpp, tables from tools/xo/family_harness/gen_censushundredtwo.py (oracle: exact rational arithmetic, set algebra and list surgery written independently of the C++); clauses c1, c2, c3, c4 all asserted; narrowed to the closed form colour.from_hls, remainder in open row D8-SKETCHUP-SPLITB-5128"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0326",
+  "split_id": "D8-SKETCHUP-SPLITB-5129",
+  "test": "extra::FamCensusHundredTwoColourFromHsb",
+  "program": "sketchup",
+  "op": "colour.from_hsb",
+  "statement": "Dino 8 keeps the closed-form core of HSB colour picker (hue, saturation and brightness picker) as the editing operation colour.from_hsb of its layout editing table: on its fixed list of numbers it turns hue (0 to 360 degrees), saturation and brightness (0 to 1) into red, green, blue whole values from 0 to 255 rounded half up; it declares the operation by name, refuses malformed input (empty, wrong length, not finite or out of range) with a message that starts with the operation's name and an empty result, and gives the same answer as an exact rational computation for every offered input.",
+  "corpus": "fam_censushundredtwo_tests.cpp: colour.from_hsb offered 93 inputs with the oracle's exact result, 10 refused inputs, 0 second applications to its own result, and for every accepted input one copy per position with a non-finite number and copies of the wrong length",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "every result number within 1e-12 relative (absolute 1e-12 below 1) of the exact rational result; whole-number results (identifiers, colour channels, packed colour) and result lengths exactly; a 0.1 percent change of any term of a closed form is far outside this"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+   },
+   {
+    "id": "c2",
+    "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+   },
+   {
+    "id": "c3",
+    "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+   },
+   {
+    "id": "c4",
+    "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+   }
+  ],
+  "rest": "what the operation does in the application beyond this closed form (hue, saturation and brightness picker), the reference application's own behaviour, panel, shortcuts and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census102 2026-12-31: test extra::FamCensusHundredTwoColourFromHsb in dino8-kernel/tests/extra/fam_censushundredtwo_tests.cpp, tables from tools/xo/family_harness/gen_censushundredtwo.py (oracle: exact rational arithmetic, set algebra and list surgery written independently of the C++); clauses c1, c2, c3, c4 all asserted; narrowed to the closed form colour.from_hsb, remainder in open row D8-SKETCHUP-SPLITB-5129"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0327",
+  "split_id": "D8-SKETCHUP-SPLITB-5130",
+  "test": "extra::FamCensusHundredTwoColourPackRgb",
+  "program": "sketchup",
+  "op": "colour.pack_rgb",
+  "statement": "Dino 8 keeps the closed-form core of RGB colour picker (red, green and blue picker) as the editing operation colour.pack_rgb of its layout editing table: on its fixed list of numbers it turns red, green, blue whole values from 0 to 255 into the one number red*65536 + green*256 + blue; it declares the operation by name, refuses malformed input (empty, wrong length, not finite or out of range) with a message that starts with the operation's name and an empty result, and gives the same answer as an exact rational computation for every offered input.",
+  "corpus": "fam_censushundredtwo_tests.cpp: colour.pack_rgb offered 11 inputs with the oracle's exact result, 12 refused inputs, 0 second applications to its own result, and for every accepted input one copy per position with a non-finite number and copies of the wrong length",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "every result number within 1e-12 relative (absolute 1e-12 below 1) of the exact rational result; whole-number results (identifiers, colour channels, packed colour) and result lengths exactly; a 0.1 percent change of any term of a closed form is far outside this"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+   },
+   {
+    "id": "c2",
+    "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+   },
+   {
+    "id": "c3",
+    "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+   },
+   {
+    "id": "c4",
+    "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+   }
+  ],
+  "rest": "what the operation does in the application beyond this closed form (red, green and blue picker), the reference application's own behaviour, panel, shortcuts and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census102 2026-12-31: test extra::FamCensusHundredTwoColourPackRgb in dino8-kernel/tests/extra/fam_censushundredtwo_tests.cpp, tables from tools/xo/family_harness/gen_censushundredtwo.py (oracle: exact rational arithmetic, set algebra and list surgery written independently of the C++); clauses c1, c2, c3, c4 all asserted; narrowed to the closed form colour.pack_rgb, remainder in open row D8-SKETCHUP-SPLITB-5130"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0601",
+  "split_id": "D8-SKETCHUP-SPLITB-5131",
+  "test": "extra::FamCensusHundredTwoSnapGrid",
+  "program": "sketchup",
+  "op": "snap.grid",
+  "statement": "Dino 8 keeps the closed-form core of Grid snap (snap to grid lines) as the editing operation snap.grid of its layout editing table: on its fixed list of numbers it moves a point to the nearest grid line crossing of a grid with the given spacing above 0, half way going to the larger coordinate; it declares the operation by name, refuses malformed input (empty, wrong length, not finite or out of range) with a message that starts with the operation's name and an empty result, and gives the same answer as an exact rational computation for every offered input.",
+  "corpus": "fam_censushundredtwo_tests.cpp: snap.grid offered 16 inputs with the oracle's exact result, 6 refused inputs, 16 second applications to its own result, and for every accepted input one copy per position with a non-finite number and copies of the wrong length",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "every result number within 1e-12 relative (absolute 1e-12 below 1) of the exact rational result; whole-number results (identifiers, colour channels, packed colour) and result lengths exactly; a 0.1 percent change of any term of a closed form is far outside this"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+   },
+   {
+    "id": "c2",
+    "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+   },
+   {
+    "id": "c3",
+    "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+   },
+   {
+    "id": "c4",
+    "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+   }
+  ],
+  "rest": "what the operation does in the application beyond this closed form (snap to grid lines), the reference application's own behaviour, panel, shortcuts and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census102 2026-12-31: test extra::FamCensusHundredTwoSnapGrid in dino8-kernel/tests/extra/fam_censushundredtwo_tests.cpp, tables from tools/xo/family_harness/gen_censushundredtwo.py (oracle: exact rational arithmetic, set algebra and list surgery written independently of the C++); clauses c1, c2, c3, c4 all asserted; narrowed to the closed form snap.grid, remainder in open row D8-SKETCHUP-SPLITB-5131"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0533",
+  "split_id": "D8-SKETCHUP-SPLITB-5132",
+  "test": "extra::FamCensusHundredTwoViewFitPage",
+  "program": "sketchup",
+  "op": "view.fit_page",
+  "statement": "Dino 8 keeps the closed-form core of Zoom to Fit (fit the page in the window) as the editing operation view.fit_page of its layout editing table: on its fixed list of numbers it gives the zoom (the smaller of window width over page width and window height over page height) and the offsets that centre the scaled page in the window; it declares the operation by name, refuses malformed input (empty, wrong length, not finite or out of range) with a message that starts with the operation's name and an empty result, and gives the same answer as an exact rational computation for every offered input.",
+  "corpus": "fam_censushundredtwo_tests.cpp: view.fit_page offered 10 inputs with the oracle's exact result, 11 refused inputs, 0 second applications to its own result, and for every accepted input one copy per position with a non-finite number and copies of the wrong length",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "every result number within 1e-12 relative (absolute 1e-12 below 1) of the exact rational result; whole-number results (identifiers, colour channels, packed colour) and result lengths exactly; a 0.1 percent change of any term of a closed form is far outside this"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+   },
+   {
+    "id": "c2",
+    "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+   },
+   {
+    "id": "c3",
+    "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+   },
+   {
+    "id": "c4",
+    "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+   }
+  ],
+  "rest": "what the operation does in the application beyond this closed form (fit the page in the window), the reference application's own behaviour, panel, shortcuts and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census102 2026-12-31: test extra::FamCensusHundredTwoViewFitPage in dino8-kernel/tests/extra/fam_censushundredtwo_tests.cpp, tables from tools/xo/family_harness/gen_censushundredtwo.py (oracle: exact rational arithmetic, set algebra and list surgery written independently of the C++); clauses c1, c2, c3, c4 all asserted; narrowed to the closed form view.fit_page, remainder in open row D8-SKETCHUP-SPLITB-5132"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0134",
+  "split_id": "D8-SKETCHUP-SPLITB-5133",
+  "test": "extra::FamCensusHundredTwoMeasureAreaSum",
+  "program": "sketchup",
+  "op": "measure.area_sum",
+  "statement": "Dino 8 keeps the closed-form core of Area (measure total area of selection (submenu: Selection, Layer, Material)) as the editing operation measure.area_sum of its layout editing table: on its fixed list of numbers it adds up the areas of polygons (the absolute value of the shoelace sum halved, each polygon of three or more corners); it declares the operation by name, refuses malformed input (empty, wrong length, not finite or out of range) with a message that starts with the operation's name and an empty result, and gives the same answer as an exact rational computation for every offered input.",
+  "corpus": "fam_censushundredtwo_tests.cpp: measure.area_sum offered 12 inputs with the oracle's exact result, 11 refused inputs, 0 second applications to its own result, and for every accepted input one copy per position with a non-finite number and copies of the wrong length",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "every result number within 1e-12 relative (absolute 1e-12 below 1) of the exact rational result; whole-number results (identifiers, colour channels, packed colour) and result lengths exactly; a 0.1 percent change of any term of a closed form is far outside this"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+   },
+   {
+    "id": "c2",
+    "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+   },
+   {
+    "id": "c3",
+    "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+   },
+   {
+    "id": "c4",
+    "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+   }
+  ],
+  "rest": "what the operation does in the application beyond this closed form (measure total area of selection (submenu: Selection, Layer, Material)), the reference application's own behaviour, panel, shortcuts and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census102 2026-12-31: test extra::FamCensusHundredTwoMeasureAreaSum in dino8-kernel/tests/extra/fam_censushundredtwo_tests.cpp, tables from tools/xo/family_harness/gen_censushundredtwo.py (oracle: exact rational arithmetic, set algebra and list surgery written independently of the C++); clauses c1, c2, c3, c4 all asserted; narrowed to the closed form measure.area_sum, remainder in open row D8-SKETCHUP-SPLITB-5133"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0100",
+  "split_id": "D8-SKETCHUP-SPLITB-5134",
+  "test": "extra::FamCensusHundredTwoSelectWindow",
+  "program": "sketchup",
+  "op": "select.window",
+  "statement": "Dino 8 keeps the closed-form core of Window selection (selects only entities fully inside the box) as the editing operation select.window of its layout editing table: on two box corners x, y, x, y, the entity count and id, x, y, w, h of each entity it lists, in input order, the entities that lie fully inside the box dragged between two corners (touching its edges counts as inside); it declares the operation by name, refuses malformed input (empty, wrong length, not finite or out of range) with a message that starts with the operation's name and an empty result, and gives the same answer as an exact rational computation for every offered input.",
+  "corpus": "fam_censushundredtwo_tests.cpp: select.window offered 17 inputs with the oracle's exact result, 10 refused inputs, 0 second applications to its own result, and for every accepted input one copy per position with a non-finite number and copies of the wrong length",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "every result number within 1e-12 relative (absolute 1e-12 below 1) of the exact rational result; whole-number results (identifiers, colour channels, packed colour) and result lengths exactly; a 0.1 percent change of any term of a closed form is far outside this"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+   },
+   {
+    "id": "c2",
+    "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+   },
+   {
+    "id": "c3",
+    "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+   },
+   {
+    "id": "c4",
+    "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+   }
+  ],
+  "rest": "what the operation does in the application beyond this closed form (selects only entities fully inside the box), the reference application's own behaviour, panel, shortcuts and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census102 2026-12-31: test extra::FamCensusHundredTwoSelectWindow in dino8-kernel/tests/extra/fam_censushundredtwo_tests.cpp, tables from tools/xo/family_harness/gen_censushundredtwo.py (oracle: exact rational arithmetic, set algebra and list surgery written independently of the C++); clauses c1, c2, c3, c4 all asserted; narrowed to the closed form select.window, remainder in open row D8-SKETCHUP-SPLITB-5134"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0162",
+  "split_id": "D8-SKETCHUP-SPLITB-5135",
+  "test": "extra::FamCensusHundredTwoSectionReverse",
+  "program": "sketchup",
+  "op": "section.reverse",
+  "statement": "Dino 8 keeps the closed-form core of Reverse (flip the cut side of a section plane) as the editing operation section.reverse of its layout editing table: on its fixed list of numbers it flips the cut side of a plane given as normal and offset by negating all four numbers, a zero normal is refused; it declares the operation by name, refuses malformed input (empty, wrong length, not finite or out of range) with a message that starts with the operation's name and an empty result, and gives the same answer as an exact rational computation for every offered input.",
+  "corpus": "fam_censushundredtwo_tests.cpp: section.reverse offered 8 inputs with the oracle's exact result, 6 refused inputs, 8 second applications to its own result, and for every accepted input one copy per position with a non-finite number and copies of the wrong length",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "every result number within 1e-12 relative (absolute 1e-12 below 1) of the exact rational result; whole-number results (identifiers, colour channels, packed colour) and result lengths exactly; a 0.1 percent change of any term of a closed form is far outside this"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+   },
+   {
+    "id": "c2",
+    "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+   },
+   {
+    "id": "c3",
+    "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+   },
+   {
+    "id": "c4",
+    "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+   }
+  ],
+  "rest": "what the operation does in the application beyond this closed form (flip the cut side of a section plane), the reference application's own behaviour, panel, shortcuts and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census102 2026-12-31: test extra::FamCensusHundredTwoSectionReverse in dino8-kernel/tests/extra/fam_censushundredtwo_tests.cpp, tables from tools/xo/family_harness/gen_censushundredtwo.py (oracle: exact rational arithmetic, set algebra and list surgery written independently of the C++); clauses c1, c2, c3, c4 all asserted; narrowed to the closed form section.reverse, remainder in open row D8-SKETCHUP-SPLITB-5135"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0656",
+  "split_id": "D8-SKETCHUP-SPLITB-5136",
+  "test": "extra::FamCensusHundredTwoTextureRotateQuarter",
+  "program": "sketchup",
+  "op": "texture.rotate_quarter",
+  "statement": "Dino 8 keeps the closed-form core of Rotate (texture context menu: rotate by 90, 180 or 270 degrees) as the editing operation texture.rotate_quarter of its layout editing table: on its fixed list of numbers it turns a texture point (u, v) by 90, 180 or 270 degrees anticlockwise about the middle of the image (0.5, 0.5), other angles refused; it declares the operation by name, refuses malformed input (empty, wrong length, not finite or out of range) with a message that starts with the operation's name and an empty result, and gives the same answer as an exact rational computation for every offered input.",
+  "corpus": "fam_censushundredtwo_tests.cpp: texture.rotate_quarter offered 21 inputs with the oracle's exact result, 11 refused inputs, 21 second applications to its own result, and for every accepted input one copy per position with a non-finite number and copies of the wrong length",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "every result number within 1e-12 relative (absolute 1e-12 below 1) of the exact rational result; whole-number results (identifiers, colour channels, packed colour) and result lengths exactly; a 0.1 percent change of any term of a closed form is far outside this"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operation is declared in the table of editing operations (the whole declared list is compared name by name), and a name outside the list is refused"
+   },
+   {
+    "id": "c2",
+    "text": "for every offered input the operation gives exactly the result of the closed form named in the statement (computed outside the program with exact rational arithmetic), including the edge cases of the list"
+   },
+   {
+    "id": "c3",
+    "text": "an input that is empty, of the wrong length, with a number that is not finite, outside the declared range or otherwise malformed is refused with a message that starts with the operation's name, and the result stays empty"
+   },
+   {
+    "id": "c4",
+    "text": "the closed form is applied again to its own result where that is meaningful (an idempotent, involutive or order-preserving relation named by the oracle) and gives the oracle's second result"
+   }
+  ],
+  "rest": "what the operation does in the application beyond this closed form (texture context menu: rotate by 90, 180 or 270 degrees), the reference application's own behaviour, panel, shortcuts and file format, and equality of any displayed or edited result with it",
+  "notes": "P2 census102 2026-12-31: test extra::FamCensusHundredTwoTextureRotateQuarter in dino8-kernel/tests/extra/fam_censushundredtwo_tests.cpp, tables from tools/xo/family_harness/gen_censushundredtwo.py (oracle: exact rational arithmetic, set algebra and list surgery written independently of the C++); clauses c1, c2, c3, c4 all asserted; narrowed to the closed form texture.rotate_quarter, remainder in open row D8-SKETCHUP-SPLITB-5136"
+ }
+]
