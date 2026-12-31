@@ -1,0 +1,660 @@
+{
+ "batch_id": "p2-census15",
+ "branch": "w0-p2-census15",
+ "scope_note": "These credits cover 21 Blender census rows about armatures, rigs and constraints (two-bone inverse kinematics with a pole, IK chain length, rotation and scale inheritance, bendy bone points, envelope weights and scaling, skinning with the deform flag, the vertex mask of selected bones, vertex weights, push away from the rest pose, and five rows run on the existing rig mathematics tables), each rewritten into a measurable clause set and pinned by tables from independent Python oracles (law of cosines in exact decimals, rotation matrices, de Casteljau with exact fractions, exact-fraction envelope distances); none claims equality with the reference application output.",
+ "claim_map": {
+  "file": "three source files, see the groups",
+  "note": "Claimed code: the whole new rig solver file (rigsolve_fifteen.cpp), the weight storage and read functions of vertex_weights.cpp, and the functions of the rig mathematics model (rigmath_sq31.cpp) that the five alias rows and the push-from-rest row run. Each group is gated with every mutant the tool generates for the listed lines (--max-per-line 100, --max 3000, both above the candidate count, so nothing is sampled out), at the branch tip. Only lines executed by the tests get a mutant.",
+  "tests_run": "the tests of the rows of the group",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census15_gate/solve.json",
+    "file": "dino8-kernel/src/rigsolve_fifteen.cpp",
+    "lines": "1-215",
+    "what": "SolveTwoBoneIk, IkChain, EvaluateChain with its matrix helpers, BendyBonePoints, EnvelopeWeight, ScaleEnvelopeRadii, ScaleEnvelopeFalloff, SkinPoint, MaskedVertices and the vector helpers",
+    "excluded": "nothing: the whole file is in range",
+    "rows": [
+     "D8-BLENDER-CENSUS-2009",
+     "D8-BLENDER-CENSUS-2011",
+     "D8-BLENDER-CENSUS-2010",
+     "D8-BLENDER-CENSUS-2012",
+     "D8-BLENDER-CENSUS-2013",
+     "D8-BLENDER-CENSUS-2005",
+     "D8-BLENDER-CENSUS-2006",
+     "D8-BLENDER-CENSUS-2007",
+     "D8-BLENDER-CENSUS-2008",
+     "D8-BLENDER-CENSUS-2004",
+     "D8-BLENDER-CENSUS-0555",
+     "D8-BLENDER-CENSUS-0556",
+     "D8-BLENDER-CENSUS-2016",
+     "D8-BLENDER-CENSUS-1649"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census15_gate/weights.json",
+    "file": "dino8-kernel/src/vertex_weights.cpp",
+    "lines": "50-57,67,69",
+    "what": "VertexGroupSet::Weight (the read of a stored weight and of membership) and the weight range check and the store of AssignToGroup",
+    "excluded": "lines 66 and 68 of AssignToGroup (group and vertex index checks; the rows do not claim index refusal) and the other functions of the file",
+    "rows": [
+     "D8-BLENDER-CENSUS-1327",
+     "D8-BLENDER-CENSUS-1649"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census15_gate/rigmath.json",
+    "file": "dino8-kernel/src/rigmath_sq31.cpp",
+    "lines": "17-549",
+    "what": "the whole rig mathematics file as executed by the six tests of the group: CalculateRoll, BoneFrame, ConvertRotation with its Euler and axis-angle helpers, SymmetrizeBone, ConnectChild, BlendWithRest, PushPose with Reference, Mix and Slerp",
+    "excluded": "nothing in the claimed functions; lines of other functions of the file that the six tests never execute get no mutant",
+    "rows": [
+     "D8-BLENDER-CENSUS-0008",
+     "D8-BLENDER-CENSUS-0007",
+     "D8-BLENDER-CENSUS-0009",
+     "D8-BLENDER-CENSUS-2021",
+     "D8-BLENDER-CENSUS-2018",
+     "D8-BLENDER-CENSUS-2014"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-BLENDER-CENSUS-2009",
+   "tests": [
+    "extra::FamRigCensusFifteenIkSolver"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the end and middle joint equal the closed form (law of cosines) on every main case: lengths, positions, reach flag"
+    },
+    {
+     "id": "c2",
+     "text": "the boundaries of the reach interval on both sides (exactly extended, exactly folded with either bone longer, just inside, just beyond, a target 2e-9 away) are right and out-of-reach targets are clamped on the target line"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census15_gate/solve.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7501"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2011",
+   "tests": [
+    "extra::FamRigCensusFifteenIkPole"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the middle joint is on the pole side, with the exact bend plane, on every main case"
+    },
+    {
+     "id": "c2",
+     "text": "pole angles of a quarter, a half, a full and minus a quarter turn, 40 and -70 degrees, and a fully extended chain (where the angle cannot matter) are right"
+    },
+    {
+     "id": "c3",
+     "text": "a pole on the line, behind the root, at the root, 5e-10 off the line or not finite is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census15_gate/solve.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7502"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2010",
+   "tests": [
+    "extra::FamRigCensusFifteenIkChainLength"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the chain lists the right bones, in order from the root side, for chains of 1, 2 and 3 bones, from a middle tip and along a branch of a tree"
+    },
+    {
+     "id": "c2",
+     "text": "length 0, a length equal to, one above and far above the depth, and a tip that is the root bone give the whole available chain"
+    },
+    {
+     "id": "c3",
+     "text": "a tip below 0 or past the end, an empty list, a negative length and parent indices that are not before their child or below -1 are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census15_gate/solve.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7503"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2012",
+   "tests": [
+    "extra::FamRigCensusFifteenInheritRotation"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "with the flag set, heads, tails and x axes equal the matrix-product closed form, also through a chain of three bones"
+    },
+    {
+     "id": "c2",
+     "text": "with the flag off the child's turn is its own alone while its head still follows the parent, the root flag is ignored, and non-unit quaternions are normalised"
+    },
+    {
+     "id": "c3",
+     "text": "a parent index not before its child, a zero quaternion and a length that is not a number are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census15_gate/solve.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7504"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2013",
+   "tests": [
+    "extra::FamRigCensusFifteenInheritScale"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "with the flag set, scales, heads and tails equal the closed form, also through three bones"
+    },
+    {
+     "id": "c2",
+     "text": "with the flag off the child keeps its own scale while its head still follows the parent scale; a root flag is ignored and scale 0 collapses the bone"
+    },
+    {
+     "id": "c3",
+     "text": "a parent index not before its child and a scale that is not finite are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census15_gate/solve.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7505"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2005",
+   "tests": [
+    "extra::FamRigCensusFifteenBendyCurve"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the sampled points equal de Casteljau's closed form on every main case: straight, S curve, bow and a curve out of plane"
+    },
+    {
+     "id": "c2",
+     "text": "the one- and two-segment curves and a closed loop (head equal to tail) are right; the first and last points are exactly the head and the tail"
+    },
+    {
+     "id": "c3",
+     "text": "a head, tail or handle that is not finite is refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census15_gate/solve.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7506"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2006",
+   "tests": [
+    "extra::FamRigCensusFifteenBendySegments"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the number and the positions of the points are right for 1, 2, 3, 5, 8, 16, 31 and 32 segments on a straight bone and for a curved bone"
+    },
+    {
+     "id": "c2",
+     "text": "one segment and the largest accepted count 32 (curved) are right, with first and last points equal to the head and tail"
+    },
+    {
+     "id": "c3",
+     "text": "0, a negative count and 33 segments are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census15_gate/solve.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7507"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2007",
+   "tests": [
+    "extra::FamRigCensusFifteenBendyHandles"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "an outgoing handle alone, an incoming handle alone and both handles give the closed-form points; each handle is measured from its own end"
+    },
+    {
+     "id": "c2",
+     "text": "mirrored handles and a handle of size 100 are right"
+    },
+    {
+     "id": "c3",
+     "text": "an outgoing or incoming handle that is not finite is refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census15_gate/solve.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7508"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2008",
+   "tests": [
+    "extra::FamRigCensusFifteenBendyEase"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "eases of 1, 0.5, 2 on both ends and different eases for each end give the closed-form points"
+    },
+    {
+     "id": "c2",
+     "text": "ease 0 on both or one end gives the straight or half straightened curve, and a very small ease (1e-9) is nearly straight but not zero"
+    },
+    {
+     "id": "c3",
+     "text": "a negative ease (also -1e-9), a not-a-number and an infinite ease are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census15_gate/solve.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7509"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2004",
+   "tests": [
+    "extra::FamRigCensusFifteenEnvelopeWeight"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the weight equals the closed form (exact fractions and decimals) inside, in the falloff at a quarter, half and three quarters, and outside, with the radius varying along the bone and an oblique bone"
+    },
+    {
+     "id": "c2",
+     "text": "exactly on the radius, exactly at the end of the falloff, 0.001 inside it, beyond head and tail, falloff 0, radius 0 and a zero-length bone are right"
+    },
+    {
+     "id": "c3",
+     "text": "negative radii or falloff, not-a-number and infinite values for radius, falloff, point or bone end are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census15_gate/solve.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7510"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0555",
+   "tests": [
+    "extra::FamRigCensusFifteenEnvelopeRadiusScale"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "radii are multiplied by the factor on every main case and the falloff and bone ends are unchanged"
+    },
+    {
+     "id": "c2",
+     "text": "factors 1, 0, 1e-9 and an envelope that is already 0 are right"
+    },
+    {
+     "id": "c3",
+     "text": "a negative, not-a-number or infinite factor is refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census15_gate/solve.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7511"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0556",
+   "tests": [
+    "extra::FamRigCensusFifteenEnvelopeFalloffScale"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the falloff is multiplied by the factor on every main case and the radii and bone ends are unchanged"
+    },
+    {
+     "id": "c2",
+     "text": "factors 1, 0, 1e-9 and an envelope that is already 0 are right"
+    },
+    {
+     "id": "c3",
+     "text": "a negative, not-a-number or infinite factor is refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census15_gate/solve.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7512"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2016",
+   "tests": [
+    "extra::FamRigCensusFifteenDeformBone"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "single and blended bones, weights not adding to 1 and three bones equal the closed form"
+    },
+    {
+     "id": "c2",
+     "text": "bones without the deform flag are dropped and the others scaled, no deforming bone, all weights 0, no bones and a very small total weight are right"
+    },
+    {
+     "id": "c3",
+     "text": "a negative or not-a-number weight, a missing weight, an infinite matrix entry and a point that is not finite are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census15_gate/solve.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7513"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1649",
+   "tests": [
+    "extra::FamRigCensusFifteenBoneMask"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "one, two and all selected groups give the union of the members with a positive weight, in ascending order"
+    },
+    {
+     "id": "c2",
+     "text": "weight 0 members, a weight below the 32-bit range (counts as 0), no selection, an empty mesh and ungrouped vertices are right and the order of the selection does not matter"
+    },
+    {
+     "id": "c3",
+     "text": "a group index past the last or negative, also next to a valid one, is refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census15_gate/solve.json",
+    "parity/qc/w0_p2_census15_gate/weights.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7514"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1327",
+   "tests": [
+    "extra::FamRigCensusFifteenVertexWeight"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "weights 0.25, 0.1 (rounded to 32 bits) and a replacement are stored and read back"
+    },
+    {
+     "id": "c2",
+     "text": "0, 1, just under 1, a tiny positive weight, another vertex that is not a member and vertex numbers -1 and past the last (not members) are right"
+    },
+    {
+     "id": "c3",
+     "text": "weights just below 0 and just above 1, far outside, not a number and infinite are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census15_gate/weights.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7515"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0008",
+   "tests": [
+    "extra::FamRigCensusFifteenPushRest"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "location, scale and rotation equal the closed form on every main case with factors 0.25, 0.5, 0.75 and 1"
+    },
+    {
+     "id": "c2",
+     "text": "factor 0, the rest pose itself, a push past a half turn and a 170 degree rotation with the largest factor are right"
+    },
+    {
+     "id": "c3",
+     "text": "a factor below 0, above 1, not a number or infinite, a zero quaternion and a non-finite location are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census15_gate/rigmath.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7516"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0007",
+   "tests": [
+    "extra::FamRigCensusFifteenCalcRoll"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Recalculating a bone's roll: the roll-0 frame of a bone is the shortest turn taking the y axis to the bone direction (a half turn about z when the direction points straight down, taken when its x and z parts have squared length under 1e-12 and y is negative), the roll turns that frame about the bone direction, and the roll that makes the frame's z axis point along the part of a target vector perpendicular to the bone is returned in radians in the range minus pi to pi; a bone shorter than 1e-9, a target with perpendicular part shorter than 1e-9 or a value that is not finite is refused"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    },
+    {
+     "id": "c4",
+     "text": "bones pointing straight down or within 1e-5 of it (both sides of the 1e-12 squared-length threshold) and along y give the closed-form roll, and every coordinate of head, tail and target that is not finite, a bone shorter than 1e-9 and a target along the bone are refused one at a time"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census15_gate/rigmath.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7517"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0009",
+   "tests": [
+    "extra::FamRigCensusFifteenRelaxRest"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Blending a pose toward the rest pose at a factor from 0 to 1: location moves linearly to (0,0,0), scale to (1,1,1) and the rotation (normalised first) along the shorter arc to the identity quaternion, factor 0 leaving the pose and 1 giving the rest pose; a factor outside 0 to 1 or an unusable channel value is refused"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    },
+    {
+     "id": "c4",
+     "text": "a half turn (a quaternion with w exactly 0) is relaxed along the arc to the rest pose, without a sign flip, with the closed-form result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census15_gate/rigmath.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7518"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2021",
+   "tests": [
+    "extra::FamRigCensusFifteenRotationModes"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Converting a rotation between modes: a rotation given as a quaternion (w, x, y, z; normalised on input), as Euler angles in one of the six axis orders (the first named axis is rotated about first) or as axis-angle (angle, then axis; a zero axis means no rotation) is converted through the unit quaternion with w not negative (a w of exactly zero keeps its sign) into the requested mode; Euler output has the middle angle within plus or minus a quarter turn and, when its sine is within 1e-9 of plus or minus one, the third angle is set to zero and the first takes the whole rotation; axis-angle output has an angle from 0 to a half turn and, when the vector part is at most 1e-12 long, is the angle 0 about the y axis; a mode outside 0 to 7, a zero quaternion or a value that is not finite is refused"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census15_gate/rigmath.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7519"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2018",
+   "tests": [
+    "extra::FamRigCensusFifteenMirrorEdit"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Symmetrizing a bone across the plane x = 0: the head and tail keep y and z and change the sign of x, and the roll becomes the roll that makes the new frame's z axis the mirror image (x sign changed) of the old frame's z axis; the selection is kept; a bone shorter than 1e-9 or a value that is not finite is refused"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census15_gate/rigmath.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7520"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-2014",
+   "tests": [
+    "extra::FamRigCensusFifteenBoneConnected"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals the closed form on every main table case: Making a parent with the connected option: the child's head moves to the parent's tail while its tail, roll and selection stay, and without the option the child is unchanged; a connection that would leave the child shorter than 1e-9 or a value that is not finite is refused"
+    },
+    {
+     "id": "c2",
+     "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+    },
+    {
+     "id": "c3",
+     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census15_gate/rigmath.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-7521"
+   ]
+  }
+ ]
+}

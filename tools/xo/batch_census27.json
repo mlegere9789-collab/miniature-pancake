@@ -1,0 +1,893 @@
+{
+ "batch_id": "p2-census27",
+ "branch": "w0-p2-census27",
+ "scope_note": "These credits cover 30 Blender animation-editor rows (dope sheet and graph editor key selection, animation channel selection, expansion, settings, visibility, renaming and grouping) whose feature the kernel has as small headless functions of the census27 model, each rewritten into a measurable clause set and pinned by tables from an independent exact-arithmetic Python oracle; none claims equality with the reference application output.",
+ "claim_map": {
+  "file": "dino8-kernel/include/dino8/kernel/census27_sq31.h",
+  "note": "Claimed code: every function of census27_sq31.h (key selection by action, rectangle, circle, polygon, side of a frame, column, more, less and linked; channel selection by action and range, expansion, settings, hide, reveal, rename, group and ungroup) with the helpers they rely on (Need, Combine, KeyY, Apply). The gate covers every mutant the tool generates for lines 31-301 (--max-per-line 100, --max 3000, both above the candidate count, so nothing is sampled out) at the branch tip.",
+  "tests_run": "all 30 tests of the family (filter FamCensusTwentySeven)",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census27_gate/census27.json",
+    "file": "dino8-kernel/include/dino8/kernel/census27_sq31.h",
+    "lines": "31-301",
+    "what": "all functions of the census27 model and their helpers",
+    "excluded": "none",
+    "rows": [
+     "D8-BLENDER-ACTION-0021",
+     "D8-BLENDER-GRAPH-0049",
+     "D8-BLENDER-ACTION-0025",
+     "D8-BLENDER-GRAPH-0052",
+     "D8-BLENDER-ACTION-0022",
+     "D8-BLENDER-GRAPH-0050",
+     "D8-BLENDER-ACTION-0024",
+     "D8-BLENDER-GRAPH-0051",
+     "D8-BLENDER-ACTION-0026",
+     "D8-BLENDER-GRAPH-0054",
+     "D8-BLENDER-ACTION-0027",
+     "D8-BLENDER-GRAPH-0055",
+     "D8-BLENDER-ACTION-0028",
+     "D8-BLENDER-GRAPH-0056",
+     "D8-BLENDER-ACTION-0029",
+     "D8-BLENDER-GRAPH-0057",
+     "D8-BLENDER-ACTION-0030",
+     "D8-BLENDER-GRAPH-0058",
+     "D8-BLENDER-ANIM-0015",
+     "D8-BLENDER-ANIM-0016",
+     "D8-BLENDER-ANIM-0007",
+     "D8-BLENDER-ANIM-0010",
+     "D8-BLENDER-ANIM-0018",
+     "D8-BLENDER-ANIM-0019",
+     "D8-BLENDER-ANIM-0020",
+     "D8-BLENDER-ANIM-0014",
+     "D8-BLENDER-ANIM-0012",
+     "D8-BLENDER-ANIM-0021",
+     "D8-BLENDER-GRAPH-0034",
+     "D8-BLENDER-GRAPH-0045"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-BLENDER-ACTION-0021",
+   "tests": [
+    "extra::FamCensusTwentySevenActionSelectAll"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "select all, deselect all, invert and toggle on mixed, empty-selection and full-selection lists, and an empty list"
+    },
+    {
+     "id": "c2",
+     "text": "toggle follows whether any key is selected, invert flips each key on its own"
+    },
+    {
+     "id": "c3",
+     "text": "an action of 4 or -1 is refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census27_gate/census27.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8001"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-GRAPH-0049",
+   "tests": [
+    "extra::FamCensusTwentySevenGraphSelectAll"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "select all, deselect all, invert and toggle on mixed, empty-selection and full-selection lists, and an empty list"
+    },
+    {
+     "id": "c2",
+     "text": "toggle follows whether any key is selected, invert flips each key on its own"
+    },
+    {
+     "id": "c3",
+     "text": "an action of 4 or -1 is refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census27_gate/census27.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8002"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-ACTION-0025",
+   "tests": [
+    "extra::FamCensusTwentySevenActionSelectColumn"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "mode 0 selects all keys on the frames of selected keys, nothing selected selects nothing, mode 1 selects the keys on the frame"
+    },
+    {
+     "id": "c2",
+     "text": "a frame with no key clears the selection in mode 1, frames compare exactly, an empty list is returned empty"
+    },
+    {
+     "id": "c3",
+     "text": "column modes 2 and -1 and a not-a-number or infinite frame (in both column modes) are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census27_gate/census27.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8003"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-GRAPH-0052",
+   "tests": [
+    "extra::FamCensusTwentySevenGraphSelectColumn"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "mode 0 selects all keys on the frames of selected keys, nothing selected selects nothing, mode 1 selects the keys on the frame"
+    },
+    {
+     "id": "c2",
+     "text": "a frame with no key clears the selection in mode 1, frames compare exactly, an empty list is returned empty"
+    },
+    {
+     "id": "c3",
+     "text": "column modes 2 and -1 and a not-a-number or infinite frame (in both column modes) are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census27_gate/census27.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8004"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-ACTION-0022",
+   "tests": [
+    "extra::FamCensusTwentySevenActionBoxSelect"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "rectangles over the middle, over everything, over nothing, a degenerate rectangle on one key and an empty list"
+    },
+    {
+     "id": "c2",
+     "text": "edges exactly on and just beside a key frame or row, the three modes, and no hit under each mode"
+    },
+    {
+     "id": "c3",
+     "text": "inverted rectangles, not-a-number and plus or minus infinite bounds in each of the four positions, modes 3, 4 and -1 and spaces 2 and -1 are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census27_gate/census27.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8005"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-GRAPH-0050",
+   "tests": [
+    "extra::FamCensusTwentySevenGraphBoxSelect"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "rectangles over the middle, over everything, over nothing, a degenerate rectangle on one key and an empty list"
+    },
+    {
+     "id": "c2",
+     "text": "edges exactly on and just beside a key frame or row, the three modes, and no hit under each mode"
+    },
+    {
+     "id": "c3",
+     "text": "inverted rectangles, not-a-number and plus or minus infinite bounds in each of the four positions, modes 3, 4 and -1 and spaces 2 and -1 are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census27_gate/census27.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8006"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-ACTION-0024",
+   "tests": [
+    "extra::FamCensusTwentySevenActionCircleSelect"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a radius that reaches keys exactly on its circle, a far centre and keys in several curves"
+    },
+    {
+     "id": "c2",
+     "text": "radius zero, radii 0.1 percent either side of a key distance (keys 5.003 and 4.997 away under radius 5), offsets along one axis and the extend and subtract modes"
+    },
+    {
+     "id": "c3",
+     "text": "a negative or not-a-number radius, an infinite centre or radius of either sign, modes 3, 4 and -1 and spaces 2 and -1 are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census27_gate/census27.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8007"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-GRAPH-0051",
+   "tests": [
+    "extra::FamCensusTwentySevenGraphCircleSelect"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a radius that reaches keys exactly on its circle, a far centre and keys in several curves"
+    },
+    {
+     "id": "c2",
+     "text": "radius zero, radii 0.1 percent either side of a key distance (keys 5.003 and 4.997 away under radius 5), offsets along one axis and the extend and subtract modes"
+    },
+    {
+     "id": "c3",
+     "text": "a negative or not-a-number radius, an infinite centre or radius of either sign, modes 3, 4 and -1 and spaces 2 and -1 are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census27_gate/census27.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8008"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-ACTION-0026",
+   "tests": [
+    "extra::FamCensusTwentySevenActionLassoSelect"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a square, a triangle, an L shape, a reversed winding order, a polygon holding no key and an empty list"
+    },
+    {
+     "id": "c2",
+     "text": "keys on each edge and level with a vertex follow the stated edge rule, and the extend and subtract modes"
+    },
+    {
+     "id": "c3",
+     "text": "two points, an odd coordinate count, a not-a-number or infinite coordinate of either sign at several positions, modes 3, 4 and -1 and spaces 2 and -1 are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census27_gate/census27.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8009"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-GRAPH-0054",
+   "tests": [
+    "extra::FamCensusTwentySevenGraphLassoSelect"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a square, a triangle, an L shape, a reversed winding order, a polygon holding no key and an empty list"
+    },
+    {
+     "id": "c2",
+     "text": "keys on each edge and level with a vertex follow the stated edge rule, and the extend and subtract modes"
+    },
+    {
+     "id": "c3",
+     "text": "two points, an odd coordinate count, a not-a-number or infinite coordinate of either sign at several positions, modes 3, 4 and -1 and spaces 2 and -1 are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census27_gate/census27.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8010"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-ACTION-0027",
+   "tests": [
+    "extra::FamCensusTwentySevenActionSelectLeftRight"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "both sides, a frame before and after every key and an empty list"
+    },
+    {
+     "id": "c2",
+     "text": "a key on the frame is not hit, frames just either side of a key, and the three modes"
+    },
+    {
+     "id": "c3",
+     "text": "a not-a-number or infinite frame, sides 2 and -1 and modes 3, 4 and -1 are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census27_gate/census27.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8011"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-GRAPH-0055",
+   "tests": [
+    "extra::FamCensusTwentySevenGraphSelectLeftRight"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "both sides, a frame before and after every key and an empty list"
+    },
+    {
+     "id": "c2",
+     "text": "a key on the frame is not hit, frames just either side of a key, and the three modes"
+    },
+    {
+     "id": "c3",
+     "text": "a not-a-number or infinite frame, sides 2 and -1 and modes 3, 4 and -1 are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census27_gate/census27.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8012"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-ACTION-0028",
+   "tests": [
+    "extra::FamCensusTwentySevenActionSelectLess"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "mixed patterns, nothing selected, everything selected and an empty list"
+    },
+    {
+     "id": "c2",
+     "text": "lone selected key stays, first, last and middle keys, runs of two and separated keys"
+    },
+    {
+     "id": "c3",
+     "text": "selection never crosses from one curve into another"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census27_gate/census27.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8013"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-GRAPH-0056",
+   "tests": [
+    "extra::FamCensusTwentySevenGraphSelectLess"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "mixed patterns, nothing selected, everything selected and an empty list"
+    },
+    {
+     "id": "c2",
+     "text": "lone selected key stays, first, last and middle keys, runs of two and separated keys"
+    },
+    {
+     "id": "c3",
+     "text": "selection never crosses from one curve into another"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census27_gate/census27.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8014"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-ACTION-0029",
+   "tests": [
+    "extra::FamCensusTwentySevenActionSelectLinked"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "mixed patterns, nothing selected, everything selected and an empty list"
+    },
+    {
+     "id": "c2",
+     "text": "lone keys, first, last and middle keys and runs"
+    },
+    {
+     "id": "c3",
+     "text": "other curves are left as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census27_gate/census27.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8015"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-GRAPH-0057",
+   "tests": [
+    "extra::FamCensusTwentySevenGraphSelectLinked"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "mixed patterns, nothing selected, everything selected and an empty list"
+    },
+    {
+     "id": "c2",
+     "text": "lone keys, first, last and middle keys and runs"
+    },
+    {
+     "id": "c3",
+     "text": "other curves are left as they were"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census27_gate/census27.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8016"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-ACTION-0030",
+   "tests": [
+    "extra::FamCensusTwentySevenActionSelectMore"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "mixed patterns, nothing selected, everything selected and an empty list"
+    },
+    {
+     "id": "c2",
+     "text": "lone keys, first, last and middle keys, runs and curves that do not influence one another"
+    },
+    {
+     "id": "c3",
+     "text": "selection never crosses from one curve into another"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census27_gate/census27.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8017"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-GRAPH-0058",
+   "tests": [
+    "extra::FamCensusTwentySevenGraphSelectMore"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "mixed patterns, nothing selected, everything selected and an empty list"
+    },
+    {
+     "id": "c2",
+     "text": "lone keys, first, last and middle keys, runs and curves that do not influence one another"
+    },
+    {
+     "id": "c3",
+     "text": "selection never crosses from one curve into another"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census27_gate/census27.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8018"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-ANIM-0015",
+   "tests": [
+    "extra::FamCensusTwentySevenAnimSelectAllChannels"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "select all, deselect all, invert and toggle on mixed, empty-selection and full-selection lists"
+    },
+    {
+     "id": "c2",
+     "text": "other flags and names are kept and an empty list is returned empty"
+    },
+    {
+     "id": "c3",
+     "text": "an action of 4 or -1 is refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census27_gate/census27.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8019"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-ANIM-0016",
+   "tests": [
+    "extra::FamCensusTwentySevenAnimBoxSelectChannels"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "ranges in the middle, a single row and all rows"
+    },
+    {
+     "id": "c2",
+     "text": "first and last rows, the three modes and other flags kept"
+    },
+    {
+     "id": "c3",
+     "text": "inverted, negative and too long ranges, modes 3, 4 and -1 and an empty list are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census27_gate/census27.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8020"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-ANIM-0007",
+   "tests": [
+    "extra::FamCensusTwentySevenAnimCollapseChannels"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "selected groups only, every group, and no selected group"
+    },
+    {
+     "id": "c2",
+     "text": "a list with one group, a selected curve channel is untouched and an empty list"
+    },
+    {
+     "id": "c3",
+     "text": "scope 2 and -1 are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census27_gate/census27.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8021"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-ANIM-0010",
+   "tests": [
+    "extra::FamCensusTwentySevenAnimExpandChannels"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "selected groups only, every group, and no selected group"
+    },
+    {
+     "id": "c2",
+     "text": "a list with one group, a selected curve channel is not expanded and an empty list"
+    },
+    {
+     "id": "c3",
+     "text": "scope 2 and -1 are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census27_gate/census27.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8022"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-ANIM-0018",
+   "tests": [
+    "extra::FamCensusTwentySevenAnimDisableChannelSetting"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "each of the three settings on a mixed list"
+    },
+    {
+     "id": "c2",
+     "text": "nothing selected, everything selected and unselected channels keep every flag"
+    },
+    {
+     "id": "c3",
+     "text": "setting 3, setting -1 and modes -1, 3 and 4 are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census27_gate/census27.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8023"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-ANIM-0019",
+   "tests": [
+    "extra::FamCensusTwentySevenAnimEnableChannelSetting"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "each of the three settings on a mixed list"
+    },
+    {
+     "id": "c2",
+     "text": "nothing selected, everything selected and unselected channels keep every flag"
+    },
+    {
+     "id": "c3",
+     "text": "setting 3, setting -1 and modes -1, 3 and 4 are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census27_gate/census27.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8024"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-ANIM-0020",
+   "tests": [
+    "extra::FamCensusTwentySevenAnimToggleChannelSetting"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "each of the three settings on a mixed list"
+    },
+    {
+     "id": "c2",
+     "text": "nothing selected, everything selected and unselected channels keep every flag"
+    },
+    {
+     "id": "c3",
+     "text": "setting 3, setting -1 and modes -1, 3 and 4 are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census27_gate/census27.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8025"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-ANIM-0014",
+   "tests": [
+    "extra::FamCensusTwentySevenAnimRenameChannel"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a curve channel and a group are renamed"
+    },
+    {
+     "id": "c2",
+     "text": "the same name again, a name of exactly 63 bytes and the other channels untouched"
+    },
+    {
+     "id": "c3",
+     "text": "a name of 64 bytes, an empty name, an unknown id and an empty list are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census27_gate/census27.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8026"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-ANIM-0012",
+   "tests": [
+    "extra::FamCensusTwentySevenAnimGroupChannels"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "two separated channels and one channel are grouped under a new group"
+    },
+    {
+     "id": "c2",
+     "text": "a selected group is left alone, members of another group are re-grouped, selected channels at the start and at the end"
+    },
+    {
+     "id": "c3",
+     "text": "no selected curve channel, only a selected group, a used id, an empty name and an empty list are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census27_gate/census27.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8027"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-ANIM-0021",
+   "tests": [
+    "extra::FamCensusTwentySevenAnimUngroupChannels"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "selected members leave their group and unselected members stay"
+    },
+    {
+     "id": "c2",
+     "text": "nothing selected, a selected group keeps its own group value, channels without a group and an empty list"
+    },
+    {
+     "id": "c3",
+     "text": "order, names and flags are unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census27_gate/census27.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8028"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-GRAPH-0034",
+   "tests": [
+    "extra::FamCensusTwentySevenGraphHideCurves"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "hide the selected and hide the unselected"
+    },
+    {
+     "id": "c2",
+     "text": "nothing or everything selected, a hidden channel stays hidden and an empty list"
+    },
+    {
+     "id": "c3",
+     "text": "the other flags and names are kept"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census27_gate/census27.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8029"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-GRAPH-0045",
+   "tests": [
+    "extra::FamCensusTwentySevenGraphRevealCurves"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "reveal with and without selection"
+    },
+    {
+     "id": "c2",
+     "text": "nothing hidden changes nothing, an already selected hidden channel stays selected and an empty list"
+    },
+    {
+     "id": "c3",
+     "text": "the other flags and names are kept"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census27_gate/census27.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8030"
+   ]
+  }
+ ]
+}
