@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 47,
+"original": "MkSwitch(\"keyframes.auto_keying\", false),",
+"mutated": "MkSwitch(\"keyframes.auto_keying\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 47,
+"original": "MkSwitch(\"keyframes.auto_keying\", false),",
+"mutated": "MkSwitch(\"keyframes.auto_keyingx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

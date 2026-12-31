@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 45,
+"original": "MkSwitch(\"extensions.check_updates_on_start\", false),",
+"mutated": "MkSwitch(\"extensions.check_updates_on_start\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 45,
+"original": "MkSwitch(\"extensions.check_updates_on_start\", false),",
+"mutated": "MkSwitch(\"extensions.check_updates_on_startx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

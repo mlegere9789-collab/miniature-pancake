@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 82,
+"original": "MkChoice(\"theme.preset\", {\"default\", \"light\", \"dark\", \"high_contrast\"}, \"default\"),",
+"mutated": "MkChoice(\"theme.preset\", {\"default\", \"light\", \"dark\", \"high_contrast\"}, \"light\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 82,
+"original": "MkChoice(\"theme.preset\", {\"default\", \"light\", \"dark\", \"high_contrast\"}, \"default\"),",
+"mutated": "MkChoice(\"theme.presetx\", {\"default\", \"light\", \"dark\", \"high_contrast\"}, \"default\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 82,
+"original": "MkChoice(\"theme.preset\", {\"default\", \"light\", \"dark\", \"high_contrast\"}, \"default\"),",
+"mutated": "MkChoice(\"theme.preset\", {\"defaultz\", \"light\", \"dark\", \"high_contrast\"}, \"default\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 82,
+"original": "MkChoice(\"theme.preset\", {\"default\", \"light\", \"dark\", \"high_contrast\"}, \"default\"),",
+"mutated": "MkChoice(\"theme.preset\", {\"default\", \"light\", \"dark\"}, \"default\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

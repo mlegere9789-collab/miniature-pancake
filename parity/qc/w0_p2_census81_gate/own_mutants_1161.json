@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 56,
+"original": "MkChoice(\"keymap.tool_keys\", {\"direct\", \"modifier\"}, \"direct\"),",
+"mutated": "MkChoice(\"keymap.tool_keys\", {\"direct\", \"modifier\"}, \"modifier\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 56,
+"original": "MkChoice(\"keymap.tool_keys\", {\"direct\", \"modifier\"}, \"direct\"),",
+"mutated": "MkChoice(\"keymap.tool_keysx\", {\"direct\", \"modifier\"}, \"direct\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 56,
+"original": "MkChoice(\"keymap.tool_keys\", {\"direct\", \"modifier\"}, \"direct\"),",
+"mutated": "MkChoice(\"keymap.tool_keys\", {\"directz\", \"modifier\"}, \"direct\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 56,
+"original": "MkChoice(\"keymap.tool_keys\", {\"direct\", \"modifier\"}, \"direct\"),",
+"mutated": "MkChoice(\"keymap.tool_keys\", {\"direct\"}, \"direct\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

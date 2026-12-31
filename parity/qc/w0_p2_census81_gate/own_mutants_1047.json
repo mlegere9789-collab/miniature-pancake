@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 58,
+"original": "MkChoice(\"material.link\", {\"data\", \"object\"}, \"data\"),",
+"mutated": "MkChoice(\"material.link\", {\"data\", \"object\"}, \"object\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 58,
+"original": "MkChoice(\"material.link\", {\"data\", \"object\"}, \"data\"),",
+"mutated": "MkChoice(\"material.linkx\", {\"data\", \"object\"}, \"data\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 58,
+"original": "MkChoice(\"material.link\", {\"data\", \"object\"}, \"data\"),",
+"mutated": "MkChoice(\"material.link\", {\"dataz\", \"object\"}, \"data\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_pref_setup_options.h",
+"line": 58,
+"original": "MkChoice(\"material.link\", {\"data\", \"object\"}, \"data\"),",
+"mutated": "MkChoice(\"material.link\", {\"data\"}, \"data\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]
