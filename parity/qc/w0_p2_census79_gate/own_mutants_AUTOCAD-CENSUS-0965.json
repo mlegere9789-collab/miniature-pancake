@@ -14,5 +14,45 @@
 "mutated": "MkColour(\"options.window_selection_colorx\", \"#3366FF\"),",
 "status": "killed",
 "round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 249,
+"original": "if (h.size() != 6) { msg = sp.key + \": expected six hexadecimal digits\"; return false; }",
+"mutated": "if (h.size() != 6 && h.size() != 8) { msg = sp.key + \": expected six hexadecimal digits\"; return false; }",
+"status": "killed",
+"round": "colour length also eight"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 249,
+"original": "if (h.size() != 6) { msg = sp.key + \": expected six hexadecimal digits\"; return false; }",
+"mutated": "if (h.size() != 6 && h.size() != 5) { msg = sp.key + \": expected six hexadecimal digits\"; return false; }",
+"status": "killed",
+"round": "colour length also five"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 249,
+"original": "if (h.size() != 6) { msg = sp.key + \": expected six hexadecimal digits\"; return false; }",
+"mutated": "if (h.size() != 6 && h.size() != 7) { msg = sp.key + \": expected six hexadecimal digits\"; return false; }",
+"status": "killed",
+"round": "colour length also seven"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 249,
+"original": "if (h.size() != 6) { msg = sp.key + \": expected six hexadecimal digits\"; return false; }",
+"mutated": "if (h.size() < 6) { msg = sp.key + \": expected six hexadecimal digits\"; return false; }",
+"status": "killed",
+"round": "colour length at least six"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 249,
+"original": "if (h.size() != 6) { msg = sp.key + \": expected six hexadecimal digits\"; return false; }",
+"mutated": "if (h.size() > 6) { msg = sp.key + \": expected six hexadecimal digits\"; return false; }",
+"status": "killed",
+"round": "colour length at most six"
 }
 ]

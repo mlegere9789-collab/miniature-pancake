@@ -1,5 +1,5 @@
 {
- "note": "Survivors of the mutgate2 runs at the branch tip (seed 7911 and 7912). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed by a library assertion abort (the standard library's string index check, enabled with -D_GLIBCXX_ASSERTIONS, in a build that also uses -fsanitize=address,undefined; the sanitizers alone do not abort on it). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
+ "note": "Survivors of the mutgate2 runs at the branch tip (seed 8131 and 8132). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed by a library assertion abort (the standard library's string index check, enabled with -D_GLIBCXX_ASSERTIONS, in a build that also uses -fsanitize=address,undefined; the sanitizers alone do not abort on it). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
  "gate_groups": {
   "draft79": {
    "tried": 105,
@@ -7,7 +7,7 @@
    "survived": 2,
    "compile_failed": 5,
    "kill_rate": 0.98,
-   "seed": "7911"
+   "seed": "8131"
   },
   "settings38": {
    "tried": 257,
@@ -15,7 +15,7 @@
    "survived": 8,
    "compile_failed": 16,
    "kill_rate": 0.9668,
-   "seed": "7912"
+   "seed": "8132"
   }
  },
  "sanitizer_runs": [
@@ -26,7 +26,7 @@
    "mutated": "  while (b >= a && (s[b - 1] == ' ' || s[b - 1] == '\\t')) --b;",
    "operator": "relational",
    "status": "killed (sanitizer or library assertion abort)",
-   "abort": "ok: D8-AUTOCAD-CENSUS-0998 [/usr/include/c++/13/bits/basic_string.h:1238: std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::const_reference std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::operator[](size_type) const [with _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocat",
+   "abort": "ok/usr/include/c++/13/bits/basic_string.h:1238: std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::const_reference std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::operator[](size_type) const [with _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>; const_reference ",
    "group": "settings38",
    "method": "the mutated file compiled with -fsanitize=address,undefined and -D_GLIBCXX_ASSERTIONS and linked with the family tests; the out-of-range read of the string is inside a library call that the sanitizers do not check, and it is the library's own index assertion that aborts (the sanitizers alone do not abort on it)"
   }

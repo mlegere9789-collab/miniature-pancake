@@ -3,6 +3,14 @@
 "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
 "line": 82,
 "original": "MkChoice(\"dimstyle.tolerance_vertical_position\", {\"top\", \"middle\", \"bottom\"}, \"middle\"),",
+"mutated": "MkChoice(\"dimstyle.tolerance_vertical_position\", {\"top\", \"middle\", \"bottom\", \"zzextra\"}, \"middle\"),",
+"status": "killed",
+"round": "one word added"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 82,
+"original": "MkChoice(\"dimstyle.tolerance_vertical_position\", {\"top\", \"middle\", \"bottom\"}, \"middle\"),",
 "mutated": "MkChoice(\"dimstyle.tolerance_vertical_position\", {\"top\", \"middle\", \"bottom\"}, \"top\"),",
 "status": "killed",
 "round": "default changed"

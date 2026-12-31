@@ -69,610 +69,610 @@
  "files": [
   "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h"
  ],
- "commit": "73fbd35ffdc27dbd666f27e2720fe3363a2f3b45",
- "seed": "7911",
+ "commit": "3d2f75734116ba6c68128f3b5a9889b595435c77",
+ "seed": "8131",
  "executed_line_count": 79,
  "candidate_mutants": 105,
  "baseline": {
   "extra::FamCensusSeventyNineSysvarAutocompletemode": {
    "seconds": 0.05,
-   "checks_ok": 3105,
+   "checks_ok": 3106,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineSysvarAutocompletemode"
    ],
-   "ok_hash": "739aea71255fb397"
+   "ok_hash": "6b006015ec1fa8a7"
   },
   "extra::FamCensusSeventyNineSysvarConstraintnameformat": {
    "seconds": 0.04,
-   "checks_ok": 1674,
+   "checks_ok": 1777,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineSysvarConstraintnameformat"
    ],
-   "ok_hash": "59d480bb4e3f66bc"
+   "ok_hash": "86fe79fc33b9634e"
   },
   "extra::FamCensusSeventyNineSysvarDefaultgizmo": {
-   "seconds": 0.05,
-   "checks_ok": 1730,
+   "seconds": 0.04,
+   "checks_ok": 1834,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineSysvarDefaultgizmo"
    ],
-   "ok_hash": "e1434992ced15085"
+   "ok_hash": "fbc6391800aa8e98"
   },
   "extra::FamCensusSeventyNineSysvarDefaultlayerzeroplotstyle": {
-   "seconds": 0.05,
-   "checks_ok": 1608,
+   "seconds": 0.04,
+   "checks_ok": 1738,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineSysvarDefaultlayerzeroplotstyle"
    ],
-   "ok_hash": "c032427386ced448"
+   "ok_hash": "989d0b2a3b6ea374"
   },
   "extra::FamCensusSeventyNineSysvarDraworderctl": {
-   "seconds": 0.12,
-   "checks_ok": 3100,
+   "seconds": 0.05,
+   "checks_ok": 3101,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineSysvarDraworderctl"
    ],
-   "ok_hash": "11ecac9f667e7c0a"
+   "ok_hash": "861eee695ab12245"
   },
   "extra::FamCensusSeventyNineSysvarExportpagesetup": {
-   "seconds": 0.05,
-   "checks_ok": 1674,
+   "seconds": 0.04,
+   "checks_ok": 1777,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineSysvarExportpagesetup"
    ],
-   "ok_hash": "2982cb3ec4f75110"
+   "ok_hash": "e666c1ac5ade8361"
   },
   "extra::FamCensusSeventyNineSysvarGeolatlongformat": {
-   "seconds": 0.04,
-   "checks_ok": 1622,
+   "seconds": 0.06,
+   "checks_ok": 1724,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineSysvarGeolatlongformat"
    ],
-   "ok_hash": "569891b2d22629c2"
+   "ok_hash": "de22ea12ebea94ac"
   },
   "extra::FamCensusSeventyNineSysvarGripmultifunctional": {
    "seconds": 0.05,
-   "checks_ok": 3100,
+   "checks_ok": 3101,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineSysvarGripmultifunctional"
    ],
-   "ok_hash": "b7632d49c7ba54de"
+   "ok_hash": "b0aa38f47bbe594a"
   },
   "extra::FamCensusSeventyNineSysvarGtauto": {
-   "seconds": 0.08,
-   "checks_ok": 1679,
+   "seconds": 0.04,
+   "checks_ok": 1680,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineSysvarGtauto"
    ],
-   "ok_hash": "52b276df0746143c"
+   "ok_hash": "15f270e05a21fd7a"
   },
   "extra::FamCensusSeventyNineSysvarGtdefault": {
    "seconds": 0.04,
-   "checks_ok": 1679,
+   "checks_ok": 1680,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineSysvarGtdefault"
    ],
-   "ok_hash": "013090b8ce1b76c0"
+   "ok_hash": "bde53a4d7647427b"
   },
   "extra::FamCensusSeventyNineSysvarInputhistorymode": {
    "seconds": 0.05,
-   "checks_ok": 3105,
+   "checks_ok": 3106,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineSysvarInputhistorymode"
    ],
-   "ok_hash": "6ba86f8b0cf74786"
+   "ok_hash": "0bb9f0da5e835dc1"
   },
   "extra::FamCensusSeventyNineSysvarInsunitsdeftarget": {
-   "seconds": 0.09,
-   "checks_ok": 3105,
+   "seconds": 0.05,
+   "checks_ok": 3106,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineSysvarInsunitsdeftarget"
    ],
-   "ok_hash": "918e4edae8408790"
+   "ok_hash": "8451a649aa72aed3"
   },
   "extra::FamCensusSeventyNineSysvarIntersectiondisplay": {
    "seconds": 0.04,
-   "checks_ok": 1679,
+   "checks_ok": 1680,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineSysvarIntersectiondisplay"
    ],
-   "ok_hash": "f9425cc723a5452f"
+   "ok_hash": "2f948946b95e14ca"
   },
   "extra::FamCensusSeventyNineSysvarLayerevalctl": {
-   "seconds": 0.05,
-   "checks_ok": 3095,
+   "seconds": 0.04,
+   "checks_ok": 3096,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineSysvarLayerevalctl"
    ],
-   "ok_hash": "2abe20980f7b6071"
+   "ok_hash": "b7f7a4154eeb6d40"
   },
   "extra::FamCensusSeventyNineSysvarLayerfilteralert": {
-   "seconds": 0.05,
-   "checks_ok": 3100,
+   "seconds": 0.04,
+   "checks_ok": 3101,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineSysvarLayerfilteralert"
    ],
-   "ok_hash": "8d0cfdf2149e39fe"
+   "ok_hash": "5d100ba7c4a36547"
   },
   "extra::FamCensusSeventyNineSysvarLoftparam": {
-   "seconds": 0.05,
-   "checks_ok": 3105,
+   "seconds": 0.04,
+   "checks_ok": 3106,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineSysvarLoftparam"
    ],
-   "ok_hash": "3250f5e68018e3c7"
+   "ok_hash": "b60775b3cbbbf55b"
   },
   "extra::FamCensusSeventyNineSysvarMenuctl": {
-   "seconds": 0.05,
-   "checks_ok": 1679,
+   "seconds": 0.04,
+   "checks_ok": 1680,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineSysvarMenuctl"
    ],
-   "ok_hash": "3439a46ae460522f"
+   "ok_hash": "7a0080580d46d465"
   },
   "extra::FamCensusSeventyNineSysvarMenuecho": {
-   "seconds": 0.06,
-   "checks_ok": 3105,
+   "seconds": 0.05,
+   "checks_ok": 3106,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineSysvarMenuecho"
    ],
-   "ok_hash": "989e00e819631582"
+   "ok_hash": "b8dd9045c7061ade"
   },
   "extra::FamCensusSeventyNineSysvarNavswheelmode": {
-   "seconds": 0.08,
-   "checks_ok": 1730,
+   "seconds": 0.04,
+   "checks_ok": 1834,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineSysvarNavswheelmode"
    ],
-   "ok_hash": "59d31f4dc901667f"
+   "ok_hash": "3c52298ad9b9cf98"
   },
   "extra::FamCensusSeventyNineSysvarRecoverymode": {
-   "seconds": 0.08,
-   "checks_ok": 3095,
+   "seconds": 0.04,
+   "checks_ok": 3096,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineSysvarRecoverymode"
    ],
-   "ok_hash": "7a2c18cca2fed192"
+   "ok_hash": "6fc5a39f03efd12d"
   },
   "extra::FamCensusSeventyNineSysvarSelectionarea": {
    "seconds": 0.04,
-   "checks_ok": 1679,
+   "checks_ok": 1680,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineSysvarSelectionarea"
    ],
-   "ok_hash": "02c43d5490c34812"
+   "ok_hash": "40373e63eeff8a1c"
   },
   "extra::FamCensusSeventyNineSysvarSelectsimilarmode": {
-   "seconds": 0.06,
-   "checks_ok": 3105,
+   "seconds": 0.04,
+   "checks_ok": 3106,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineSysvarSelectsimilarmode"
    ],
-   "ok_hash": "5863dc0fd2f7ecb8"
+   "ok_hash": "51a5fffc18549741"
   },
   "extra::FamCensusSeventyNineSysvarSetbylayermode": {
-   "seconds": 0.13,
-   "checks_ok": 3105,
+   "seconds": 0.05,
+   "checks_ok": 3106,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineSysvarSetbylayermode"
    ],
-   "ok_hash": "01823981dd5dfb44"
+   "ok_hash": "6c8468660114dd8d"
   },
   "extra::FamCensusSeventyNineSysvarSortents": {
-   "seconds": 0.04,
-   "checks_ok": 3105,
+   "seconds": 0.05,
+   "checks_ok": 3106,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineSysvarSortents"
    ],
-   "ok_hash": "5583a9b5e43e6ab0"
+   "ok_hash": "bd8333a481cf3720"
   },
   "extra::FamCensusSeventyNineSysvarSplframe": {
    "seconds": 0.04,
-   "checks_ok": 1679,
+   "checks_ok": 1680,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineSysvarSplframe"
    ],
-   "ok_hash": "1e93c0ed29e31d09"
+   "ok_hash": "43bdfd50c3b6b9de"
   },
   "extra::FamCensusSeventyNineSysvarSsmautoopen": {
-   "seconds": 0.03,
-   "checks_ok": 1679,
+   "seconds": 0.04,
+   "checks_ok": 1680,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineSysvarSsmautoopen"
    ],
-   "ok_hash": "6d9c3fa154682378"
+   "ok_hash": "de3c289f020f19c5"
   },
   "extra::FamCensusSeventyNineSysvarSsmsheetstatus": {
    "seconds": 0.05,
-   "checks_ok": 3095,
+   "checks_ok": 3096,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineSysvarSsmsheetstatus"
    ],
-   "ok_hash": "37d6445fcea7014e"
+   "ok_hash": "7dae7aa177b985d2"
   },
   "extra::FamCensusSeventyNineSysvarTableindicator": {
    "seconds": 0.04,
-   "checks_ok": 1679,
+   "checks_ok": 1680,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineSysvarTableindicator"
    ],
-   "ok_hash": "b82299fee7d2dead"
+   "ok_hash": "4bde75c442e7a273"
   },
   "extra::FamCensusSeventyNineSysvarTempprefix": {
-   "seconds": 0.06,
-   "checks_ok": 1573,
+   "seconds": 0.04,
+   "checks_ok": 1703,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineSysvarTempprefix"
    ],
-   "ok_hash": "a650de1270a419c7"
+   "ok_hash": "eae529131ccd898a"
   },
   "extra::FamCensusSeventyNineSysvarTexted": {
    "seconds": 0.04,
-   "checks_ok": 1622,
+   "checks_ok": 1724,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineSysvarTexted"
    ],
-   "ok_hash": "bbef08414cf06c07"
+   "ok_hash": "48d0516afad926a6"
   },
   "extra::FamCensusSeventyNineSysvarTrackpath": {
-   "seconds": 0.06,
-   "checks_ok": 3100,
+   "seconds": 0.05,
+   "checks_ok": 3101,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineSysvarTrackpath"
    ],
-   "ok_hash": "5f0e2c98a81790d5"
+   "ok_hash": "2ba77766ab737073"
   },
   "extra::FamCensusSeventyNineSysvarTreedepth": {
    "seconds": 0.05,
-   "checks_ok": 3088,
+   "checks_ok": 3089,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineSysvarTreedepth"
    ],
-   "ok_hash": "37126d14caeed0f7"
+   "ok_hash": "be8e9e8116b7ca98"
   },
   "extra::FamCensusSeventyNineSysvarTreemax": {
-   "seconds": 0.06,
-   "checks_ok": 3105,
+   "seconds": 0.05,
+   "checks_ok": 3106,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineSysvarTreemax"
    ],
-   "ok_hash": "8c42d4c2e40e9871"
+   "ok_hash": "a4bf7502299fdfaa"
   },
   "extra::FamCensusSeventyNineSysvarVshideprecision": {
    "seconds": 0.04,
-   "checks_ok": 1622,
+   "checks_ok": 1724,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineSysvarVshideprecision"
    ],
-   "ok_hash": "d20829d5fdb3fc52"
+   "ok_hash": "2bd7ed1bda7849d4"
   },
   "extra::FamCensusSeventyNineSysvarXfadectl": {
    "seconds": 0.05,
-   "checks_ok": 3105,
+   "checks_ok": 3106,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineSysvarXfadectl"
    ],
-   "ok_hash": "bf86b07d55be80d1"
+   "ok_hash": "0bcca53640ff03fc"
   },
   "extra::FamCensusSeventyNineSysvarXloadpath": {
-   "seconds": 0.09,
-   "checks_ok": 1573,
+   "seconds": 0.04,
+   "checks_ok": 1703,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineSysvarXloadpath"
    ],
-   "ok_hash": "7b568faef47e8efc"
+   "ok_hash": "ff786ea78c368119"
   },
   "extra::FamCensusSeventyNineOptionsInplaceEditFade": {
-   "seconds": 0.05,
-   "checks_ok": 3105,
+   "seconds": 0.04,
+   "checks_ok": 3106,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineOptionsInplaceEditFade"
    ],
-   "ok_hash": "5c5d3c428dd2b93e"
+   "ok_hash": "854ee6be0c56ce7e"
   },
   "extra::FamCensusSeventyNineOptionsKeepLayoutPaperSize": {
-   "seconds": 0.08,
-   "checks_ok": 1679,
+   "seconds": 0.04,
+   "checks_ok": 1680,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineOptionsKeepLayoutPaperSize"
    ],
-   "ok_hash": "04eb8da898c52009"
+   "ok_hash": "f1a39f136a606f74"
   },
   "extra::FamCensusSeventyNineOptionsUsePlotDevicePaperSize": {
-   "seconds": 0.07,
-   "checks_ok": 1679,
+   "seconds": 0.04,
+   "checks_ok": 1680,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineOptionsUsePlotDevicePaperSize"
    ],
-   "ok_hash": "2730b6cfde17eaf1"
+   "ok_hash": "4a708c63f2c48ebd"
   },
   "extra::FamCensusSeventyNineOptionsRegenOnLayoutSwitch": {
    "seconds": 0.04,
-   "checks_ok": 1679,
+   "checks_ok": 1680,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineOptionsRegenOnLayoutSwitch"
    ],
-   "ok_hash": "c4206e1ca67a11fa"
+   "ok_hash": "264029cda3721e1e"
   },
   "extra::FamCensusSeventyNineOptionsAutotrackFullScreenVector": {
    "seconds": 0.04,
-   "checks_ok": 1679,
+   "checks_ok": 1680,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineOptionsAutotrackFullScreenVector"
    ],
-   "ok_hash": "87ec366c7c050b4a"
+   "ok_hash": "b1f72c58092dff39"
   },
   "extra::FamCensusSeventyNineOptionsPressAndDragWindow": {
-   "seconds": 0.08,
-   "checks_ok": 1679,
+   "seconds": 0.04,
+   "checks_ok": 1680,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineOptionsPressAndDragWindow"
    ],
-   "ok_hash": "f5c4dbb4c5dd2cbc"
+   "ok_hash": "1f0244bac029dd90"
   },
   "extra::FamCensusSeventyNineOptionsWindowSelectionColor": {
-   "seconds": 0.1,
-   "checks_ok": 1615,
+   "seconds": 0.04,
+   "checks_ok": 1737,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineOptionsWindowSelectionColor"
    ],
-   "ok_hash": "5b83f6e0d7f2623d"
+   "ok_hash": "5fcc7cbf0d4089d8"
   },
   "extra::FamCensusSeventyNineDimstyleDimensionLineColor": {
-   "seconds": 0.09,
-   "checks_ok": 1615,
+   "seconds": 0.04,
+   "checks_ok": 1737,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineDimstyleDimensionLineColor"
    ],
-   "ok_hash": "888b97a41feb0106"
+   "ok_hash": "2ad8734680738a57"
   },
   "extra::FamCensusSeventyNineDimstyleTickExtension": {
-   "seconds": 0.05,
-   "checks_ok": 2513,
+   "seconds": 0.04,
+   "checks_ok": 2514,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineDimstyleTickExtension"
    ],
-   "ok_hash": "8fb7af4d12593c62"
+   "ok_hash": "d3512bde74a5ae8a"
   },
   "extra::FamCensusSeventyNineDimstyleSuppressDimensionLine2": {
    "seconds": 0.04,
-   "checks_ok": 1679,
+   "checks_ok": 1680,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineDimstyleSuppressDimensionLine2"
    ],
-   "ok_hash": "71d905c125432623"
+   "ok_hash": "8d629fff60af1c7f"
   },
   "extra::FamCensusSeventyNineDimstyleExtensionLineColor": {
    "seconds": 0.04,
-   "checks_ok": 1615,
+   "checks_ok": 1737,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineDimstyleExtensionLineColor"
    ],
-   "ok_hash": "a67cbc8a2815c094"
+   "ok_hash": "802b296df2b86f95"
   },
   "extra::FamCensusSeventyNineDimstyleExtensionLine1Linetype": {
    "seconds": 0.04,
-   "checks_ok": 1608,
+   "checks_ok": 1738,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineDimstyleExtensionLine1Linetype"
    ],
-   "ok_hash": "a81645bdb622d9ab"
+   "ok_hash": "cb28a9e30877dcdf"
   },
   "extra::FamCensusSeventyNineDimstyleExtensionLine2Linetype": {
-   "seconds": 0.08,
-   "checks_ok": 1608,
+   "seconds": 0.04,
+   "checks_ok": 1738,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineDimstyleExtensionLine2Linetype"
    ],
-   "ok_hash": "a0ab80da2b548b45"
+   "ok_hash": "e0adae7794b4aa2c"
   },
   "extra::FamCensusSeventyNineDimstyleSuppressExtensionLine1": {
-   "seconds": 0.06,
-   "checks_ok": 1697,
+   "seconds": 0.04,
+   "checks_ok": 1698,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineDimstyleSuppressExtensionLine1"
    ],
-   "ok_hash": "83d47138c0c67ef7"
+   "ok_hash": "4caa47552f56053c"
   },
   "extra::FamCensusSeventyNineDimstyleSuppressExtensionLine2": {
-   "seconds": 0.11,
-   "checks_ok": 1697,
+   "seconds": 0.04,
+   "checks_ok": 1698,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineDimstyleSuppressExtensionLine2"
    ],
-   "ok_hash": "5699e7489ea6ae1b"
+   "ok_hash": "f09b3cfb147466d4"
   },
   "extra::FamCensusSeventyNineDimstyleExtensionBeyondDimensionLine": {
    "seconds": 0.05,
-   "checks_ok": 2609,
+   "checks_ok": 2610,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineDimstyleExtensionBeyondDimensionLine"
    ],
-   "ok_hash": "ec0ca367ceb7d9b0"
+   "ok_hash": "4b5e4a65a32b5bc4"
   },
   "extra::FamCensusSeventyNineDimstyleRadiusJogAngle": {
-   "seconds": 0.04,
-   "checks_ok": 2681,
+   "seconds": 0.05,
+   "checks_ok": 2682,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineDimstyleRadiusJogAngle"
    ],
-   "ok_hash": "09e025999891d334"
+   "ok_hash": "21bcd1630ecadbc9"
   },
   "extra::FamCensusSeventyNineDimstyleLinearJogHeightFactor": {
    "seconds": 0.04,
-   "checks_ok": 2567,
+   "checks_ok": 2568,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineDimstyleLinearJogHeightFactor"
    ],
-   "ok_hash": "77c01dfa72e5dd5b"
+   "ok_hash": "a7806990dc2ffb09"
   },
   "extra::FamCensusSeventyNineDimstylePlaceTextManually": {
-   "seconds": 0.04,
-   "checks_ok": 1679,
+   "seconds": 0.06,
+   "checks_ok": 1680,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineDimstylePlaceTextManually"
    ],
-   "ok_hash": "cc43b63bda041685"
+   "ok_hash": "8d4c51b8b2343659"
   },
   "extra::FamCensusSeventyNineDimstyleForceDimensionLineInside": {
    "seconds": 0.04,
-   "checks_ok": 1679,
+   "checks_ok": 1680,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineDimstyleForceDimensionLineInside"
    ],
-   "ok_hash": "72f1f5e4f7f3a162"
+   "ok_hash": "29ef3dfc49984873"
   },
   "extra::FamCensusSeventyNineDimstyleScaleLayoutDimensionsOnly": {
    "seconds": 0.04,
-   "checks_ok": 1679,
+   "checks_ok": 1680,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineDimstyleScaleLayoutDimensionsOnly"
    ],
-   "ok_hash": "af1fa18722ff8a58"
+   "ok_hash": "d43b8b16084c215a"
   },
   "extra::FamCensusSeventyNineDimstyleToleranceVerticalPosition": {
-   "seconds": 0.05,
-   "checks_ok": 1674,
+   "seconds": 0.04,
+   "checks_ok": 1777,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineDimstyleToleranceVerticalPosition"
    ],
-   "ok_hash": "6cdd792b126fb7cb"
+   "ok_hash": "08df3c7ebc5f9b2f"
   },
   "extra::FamCensusSeventyNineLayersInvertFilter": {
-   "seconds": 0.08,
-   "checks_ok": 1703,
+   "seconds": 0.05,
+   "checks_ok": 1704,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineLayersInvertFilter"
    ],
-   "ok_hash": "afeaa0cdf1ca898e"
+   "ok_hash": "9c2454286ac4155b"
   },
   "extra::FamCensusSeventyNineLayersNewViewportFrozen": {
-   "seconds": 0.08,
-   "checks_ok": 1679,
+   "seconds": 0.04,
+   "checks_ok": 1680,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::FamCensusSeventyNineLayersNewViewportFrozen"
    ],
-   "ok_hash": "fe8db101a32494d4"
+   "ok_hash": "a1cc1c09fa5dd5ee"
   }
  },
  "mutants_tried": 105,
@@ -720,6 +720,18 @@
    "line": 95,
    "function": "dino8::kernel::censusseventyninesettings::FindSpec(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
    "original": "    if (s.key == key) return &s;",
+   "mutated": "    if (!(s.key == key)) return &s;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [sysvar.autocompletemode] kind letter i",
+   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+   "line": 95,
+   "function": "dino8::kernel::censusseventyninesettings::FindSpec(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    if (s.key == key) return &s;",
    "mutated": "    if (s.key != key) return &s;",
    "operator": "relational",
    "desc": "== -> !=",
@@ -737,18 +749,6 @@
    "desc": "return <expr> -> return {}",
    "tag": "check",
    "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [sysvar.autocompletemode] the setting is declared",
-   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
-   "line": 95,
-   "function": "dino8::kernel::censusseventyninesettings::FindSpec(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "original": "    if (s.key == key) return &s;",
-   "mutated": "    if (!(s.key == key)) return &s;",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [sysvar.autocompletemode] kind letter i",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode"
   },
   {
@@ -804,18 +804,6 @@
    "line": 113,
    "function": "dino8::kernel::censusseventyninesettings::Store::Set(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
    "original": "    if (!sp) { msg = key + \": no such setting\"; return false; }",
-   "mutated": "    if (!sp) { msg = key + \": no such setting\"; return true; }",
-   "operator": "bool-literal",
-   "desc": "false -> true",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [unknown] a key that is not declared is refused with a message naming it",
-   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
-   "line": 113,
-   "function": "dino8::kernel::censusseventyninesettings::Store::Set(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
-   "original": "    if (!sp) { msg = key + \": no such setting\"; return false; }",
    "mutated": "    if (sp) { msg = key + \": no such setting\"; return false; }",
    "operator": "negation",
    "desc": "remove !",
@@ -825,14 +813,14 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
-   "line": 115,
+   "line": 113,
    "function": "dino8::kernel::censusseventyninesettings::Store::Set(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
-   "original": "    if (!ms::Canonical(*sp, text, canon, msg)) return false;",
-   "mutated": "    if (ms::Canonical(*sp, text, canon, msg)) return false;",
-   "operator": "negation",
-   "desc": "remove !",
+   "original": "    if (!sp) { msg = key + \": no such setting\"; return false; }",
+   "mutated": "    if (!sp) { msg = key + \": no such setting\"; return true; }",
+   "operator": "bool-literal",
+   "desc": "false -> true",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [0] the text is accepted:",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [unknown] a key that is not declared is refused with a message naming it",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode"
   },
   {
@@ -849,14 +837,14 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
-   "line": 117,
+   "line": 115,
    "function": "dino8::kernel::censusseventyninesettings::Store::Set(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
-   "original": "    if (canon == cur) return true;  // unchanged: accepted, nothing to undo",
-   "mutated": "    if (canon == cur) return false;  // unchanged: accepted, nothing to undo",
-   "operator": "bool-literal",
-   "desc": "true -> false",
+   "original": "    if (!ms::Canonical(*sp, text, canon, msg)) return false;",
+   "mutated": "    if (ms::Canonical(*sp, text, canon, msg)) return false;",
+   "operator": "negation",
+   "desc": "remove !",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [3] the text is accepted:",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [0] the text is accepted:",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode"
   },
   {
@@ -869,6 +857,18 @@
    "desc": "== -> !=",
    "tag": "check",
    "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [0] stored as 0, got 3",
+   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+   "line": 117,
+   "function": "dino8::kernel::censusseventyninesettings::Store::Set(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "original": "    if (canon == cur) return true;  // unchanged: accepted, nothing to undo",
+   "mutated": "    if (canon == cur) return false;  // unchanged: accepted, nothing to undo",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [3] the text is accepted:",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode"
   },
   {
@@ -972,11 +972,11 @@
    "line": 126,
    "function": "dino8::kernel::censusseventyninesettings::Store::Undo()",
    "original": "    if (cursor_ == 0) return false;",
-   "mutated": "    if (cursor_ == 0) return true;",
-   "operator": "bool-literal",
-   "desc": "false -> true",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [step 0] result false",
+   "mutated": "    if (!(cursor_ == 0)) return false;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode"
   },
   {
@@ -984,11 +984,11 @@
    "line": 126,
    "function": "dino8::kernel::censusseventyninesettings::Store::Undo()",
    "original": "    if (cursor_ == 0) return false;",
-   "mutated": "    if (!(cursor_ == 0)) return false;",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11",
+   "mutated": "    if (cursor_ == 0) return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [step 0] result false",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode"
   },
   {
@@ -1020,11 +1020,11 @@
    "line": 132,
    "function": "dino8::kernel::censusseventyninesettings::Store::Redo()",
    "original": "    if (cursor_ >= journal_.size()) return false;",
-   "mutated": "    if (cursor_ <= journal_.size()) return false;",
-   "operator": "relational",
-   "desc": ">= -> <=",
+   "mutated": "    if (cursor_ >= journal_.size()) return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [step 8] result true",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [step 1] result false",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode"
   },
   {
@@ -1032,11 +1032,11 @@
    "line": 132,
    "function": "dino8::kernel::censusseventyninesettings::Store::Redo()",
    "original": "    if (cursor_ >= journal_.size()) return false;",
-   "mutated": "    if (cursor_ >= journal_.size()) return true;",
-   "operator": "bool-literal",
-   "desc": "false -> true",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [step 1] result false",
+   "mutated": "    if (cursor_ > journal_.size()) return false;",
+   "operator": "relational",
+   "desc": ">= -> >",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode"
   },
   {
@@ -1056,11 +1056,11 @@
    "line": 132,
    "function": "dino8::kernel::censusseventyninesettings::Store::Redo()",
    "original": "    if (cursor_ >= journal_.size()) return false;",
-   "mutated": "    if (cursor_ > journal_.size()) return false;",
+   "mutated": "    if (cursor_ <= journal_.size()) return false;",
    "operator": "relational",
-   "desc": ">= -> >",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11",
+   "desc": ">= -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [step 8] result true",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode"
   },
   {
@@ -1176,9 +1176,9 @@
    "line": 154,
    "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
    "original": "      if (nl == std::string::npos) nl = text.size();",
-   "mutated": "      if (nl != std::string::npos) nl = text.size();",
-   "operator": "relational",
-   "desc": "== -> !=",
+   "mutated": "      if (!(nl == std::string::npos)) nl = text.size();",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
    "tag": "timeout",
    "first_failing_check": "timeout after 20s",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode"
@@ -1188,9 +1188,9 @@
    "line": 154,
    "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
    "original": "      if (nl == std::string::npos) nl = text.size();",
-   "mutated": "      if (!(nl == std::string::npos)) nl = text.size();",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
+   "mutated": "      if (nl != std::string::npos) nl = text.size();",
+   "operator": "relational",
+   "desc": "== -> !=",
    "tag": "timeout",
    "first_failing_check": "timeout after 20s",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode"
@@ -1212,23 +1212,11 @@
    "line": 156,
    "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
    "original": "      pos = nl + 1;",
-   "mutated": "      pos = nl - 1;",
-   "operator": "arith",
-   "desc": "+ -> -",
+   "mutated": "      pos = nl + 0;",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
    "tag": "timeout",
    "first_failing_check": "timeout after 20s",
-   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
-   "line": 156,
-   "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "original": "      pos = nl + 1;",
-   "mutated": "      pos = nl + 2;",
-   "operator": "literal-int",
-   "desc": "1 -> 2",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [load] the saved text loads without a bad line",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode"
   },
   {
@@ -1260,23 +1248,23 @@
    "line": 156,
    "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
    "original": "      pos = nl + 1;",
-   "mutated": "      pos = nl + 0;",
-   "operator": "literal-int",
-   "desc": "1 -> 0",
+   "mutated": "      pos = nl - 1;",
+   "operator": "arith",
+   "desc": "+ -> -",
    "tag": "timeout",
    "first_failing_check": "timeout after 20s",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
-   "line": 157,
+   "line": 156,
    "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "original": "      if (!line.empty() && line.back() == '\\r') line.pop_back();",
-   "mutated": "      if (!(!line.empty() && line.back() == '\\r')) line.pop_back();",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11: FAILED: D8-AUTOCAD-CENSUS-0211 [load] the saved text loads without a bad line",
+   "original": "      pos = nl + 1;",
+   "mutated": "      pos = nl + 2;",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [load] the saved text loads without a bad line",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode"
   },
   {
@@ -1289,6 +1277,18 @@
    "desc": "== -> !=",
    "tag": "check",
    "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [load] the saved text loads without a bad line",
+   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+   "line": 157,
+   "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      if (!line.empty() && line.back() == '\\r') line.pop_back();",
+   "mutated": "      if (!(!line.empty() && line.back() == '\\r')) line.pop_back();",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: D8-AUTOCAD-CENSUS-0211 [load] the saved text loads without a bad line",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode"
   },
   {
@@ -1320,33 +1320,9 @@
    "line": 159,
    "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
    "original": "      if (t.empty() || t[0] == '#') continue;",
-   "mutated": "      if (t.empty() && t[0] == '#') continue;",
-   "operator": "logical",
-   "desc": "|| -> &&",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [text   sysvar.autocompletemod...] bad lines 0, got 3",
-   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
-   "line": 159,
-   "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "original": "      if (t.empty() || t[0] == '#') continue;",
    "mutated": "      if (t.empty() || t[0] != '#') continue;",
    "operator": "relational",
    "desc": "== -> !=",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [load] the value comes back as 0, got 3",
-   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
-   "line": 159,
-   "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "original": "      if (t.empty() || t[0] == '#') continue;",
-   "mutated": "      if (!(t.empty() || t[0] == '#')) continue;",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
    "tag": "check",
    "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [load] the value comes back as 0, got 3",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode"
@@ -1368,6 +1344,18 @@
    "line": 159,
    "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
    "original": "      if (t.empty() || t[0] == '#') continue;",
+   "mutated": "      if (!(t.empty() || t[0] == '#')) continue;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [load] the value comes back as 0, got 3",
+   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+   "line": 159,
+   "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      if (t.empty() || t[0] == '#') continue;",
    "mutated": "      if (t.empty() || t[1] == '#') continue;",
    "operator": "literal-int",
    "desc": "0 -> 1",
@@ -1377,12 +1365,24 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+   "line": 159,
+   "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      if (t.empty() || t[0] == '#') continue;",
+   "mutated": "      if (t.empty() && t[0] == '#') continue;",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [text   sysvar.autocompletemod...] bad lines 0, got 3",
+   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
    "line": 161,
    "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
    "original": "      if (eq == std::string::npos) { ++bad; continue; }",
-   "mutated": "      if (eq != std::string::npos) { ++bad; continue; }",
-   "operator": "relational",
-   "desc": "== -> !=",
+   "mutated": "      if (!(eq == std::string::npos)) { ++bad; continue; }",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
    "tag": "check",
    "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [load] the saved text loads without a bad line",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode"
@@ -1404,9 +1404,9 @@
    "line": 161,
    "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
    "original": "      if (eq == std::string::npos) { ++bad; continue; }",
-   "mutated": "      if (!(eq == std::string::npos)) { ++bad; continue; }",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
+   "mutated": "      if (eq != std::string::npos) { ++bad; continue; }",
+   "operator": "relational",
+   "desc": "== -> !=",
    "tag": "check",
    "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [load] the saved text loads without a bad line",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode"
@@ -1428,47 +1428,11 @@
    "line": 164,
    "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
    "original": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
-   "mutated": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; break; }",
-   "operator": "break-continue",
-   "desc": "continue -> break",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [text nosuch.key=1?sysvar.auto...] value 0, got 3",
-   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
-   "line": 164,
-   "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "original": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
-   "mutated": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 0), canon, msg)) { ++bad; continue; }",
-   "operator": "literal-int",
-   "desc": "1 -> 0",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [load] the saved text loads without a bad line",
-   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
-   "line": 164,
-   "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "original": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
-   "mutated": "      if (sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
+   "mutated": "      if (!(!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg))) { ++bad; continue; }",
    "operator": "negation",
-   "desc": "remove !",
+   "desc": "if (cond) -> if (!(cond))",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: D8-AUTOCAD-CENSUS-0211 [load] the saved text loads without a bad line",
-   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
-   "line": 164,
-   "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "original": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
-   "mutated": "      if (!sp || !ms::Canonical(*sp, t.substr(eq - 1), canon, msg)) { ++bad; continue; }",
-   "operator": "arith",
-   "desc": "+ -> -",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [load] the saved text loads without a bad line",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode"
   },
   {
@@ -1488,21 +1452,9 @@
    "line": 164,
    "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
    "original": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
-   "mutated": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + -1), canon, msg)) { ++bad; continue; }",
-   "operator": "unary-minus",
-   "desc": "insert unary minus before 1",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [load] the saved text loads without a bad line",
-   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
-   "line": 164,
-   "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "original": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
-   "mutated": "      if (!sp || ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
-   "operator": "negation",
-   "desc": "remove !",
+   "mutated": "      if (!sp || !ms::Canonical(*sp, t.substr(eq - 1), canon, msg)) { ++bad; continue; }",
+   "operator": "arith",
+   "desc": "+ -> -",
    "tag": "check",
    "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [load] the saved text loads without a bad line",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode"
@@ -1524,11 +1476,59 @@
    "line": 164,
    "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
    "original": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
-   "mutated": "      if (!(!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg))) { ++bad; continue; }",
+   "mutated": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + -1), canon, msg)) { ++bad; continue; }",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [load] the saved text loads without a bad line",
+   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+   "line": 164,
+   "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
+   "mutated": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; break; }",
+   "operator": "break-continue",
+   "desc": "continue -> break",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [text nosuch.key=1?sysvar.auto...] value 0, got 3",
+   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+   "line": 164,
+   "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
+   "mutated": "      if (!sp || ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
    "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [load] the saved text loads without a bad line",
+   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+   "line": 164,
+   "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
+   "mutated": "      if (sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
+   "operator": "negation",
+   "desc": "remove !",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: D8-AUTOCAD-CENSUS-0211 [load] the saved text loads without a bad line",
+   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+   "line": 164,
+   "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
+   "mutated": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 0), canon, msg)) { ++bad; continue; }",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [load] the saved text loads without a bad line",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode"
   },
   {
@@ -1596,18 +1596,6 @@
    "line": 189,
    "function": "dino8::kernel::censusseventyninesettings::LayerShown(dino8::kernel::censusseventyninesettings::Store const&, bool)",
    "original": "inline bool LayerShown(const Store& m, bool matches) { return matches != (m.Get(\"layers.invert_filter\") == \"true\"); }",
-   "mutated": "inline bool LayerShown(const Store& m, bool matches) { return matches == (m.Get(\"layers.invert_filter\") == \"true\"); }",
-   "operator": "relational",
-   "desc": "!= -> ==",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1185 [invert true matches 0] the layer is shown or hidden as the oracle says",
-   "killed_by": "extra::FamCensusSeventyNineLayersInvertFilter"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
-   "line": 189,
-   "function": "dino8::kernel::censusseventyninesettings::LayerShown(dino8::kernel::censusseventyninesettings::Store const&, bool)",
-   "original": "inline bool LayerShown(const Store& m, bool matches) { return matches != (m.Get(\"layers.invert_filter\") == \"true\"); }",
    "mutated": "inline bool LayerShown(const Store& m, bool matches) { return matches != (m.Get(\"layers.invert_filter\") != \"true\"); }",
    "operator": "relational",
    "desc": "== -> !=",
@@ -1617,12 +1605,24 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+   "line": 189,
+   "function": "dino8::kernel::censusseventyninesettings::LayerShown(dino8::kernel::censusseventyninesettings::Store const&, bool)",
+   "original": "inline bool LayerShown(const Store& m, bool matches) { return matches != (m.Get(\"layers.invert_filter\") == \"true\"); }",
+   "mutated": "inline bool LayerShown(const Store& m, bool matches) { return matches == (m.Get(\"layers.invert_filter\") == \"true\"); }",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1185 [invert true matches 0] the layer is shown or hidden as the oracle says",
+   "killed_by": "extra::FamCensusSeventyNineLayersInvertFilter"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
    "line": 193,
    "function": "dino8::kernel::censusseventyninesettings::ExtensionLineDrawn(dino8::kernel::censusseventyninesettings::Store const&, int)",
    "original": "  return m.Get(which == 1 ? \"dimstyle.suppress_extension_line_1\" : \"dimstyle.suppress_extension_line_2\") != \"true\";",
-   "mutated": "  return m.Get(which == -1 ? \"dimstyle.suppress_extension_line_1\" : \"dimstyle.suppress_extension_line_2\") != \"true\";",
-   "operator": "unary-minus",
-   "desc": "insert unary minus before 1",
+   "mutated": "  return m.Get(which == 2 ? \"dimstyle.suppress_extension_line_1\" : \"dimstyle.suppress_extension_line_2\") != \"true\";",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
    "tag": "check",
    "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1005 [suppress true] the line is drawn or not as the oracle says",
    "killed_by": "extra::FamCensusSeventyNineDimstyleSuppressExtensionLine1"
@@ -1632,9 +1632,9 @@
    "line": 193,
    "function": "dino8::kernel::censusseventyninesettings::ExtensionLineDrawn(dino8::kernel::censusseventyninesettings::Store const&, int)",
    "original": "  return m.Get(which == 1 ? \"dimstyle.suppress_extension_line_1\" : \"dimstyle.suppress_extension_line_2\") != \"true\";",
-   "mutated": "  return m.Get(which != 1 ? \"dimstyle.suppress_extension_line_1\" : \"dimstyle.suppress_extension_line_2\") != \"true\";",
+   "mutated": "  return m.Get(which == 1 ? \"dimstyle.suppress_extension_line_1\" : \"dimstyle.suppress_extension_line_2\") == \"true\";",
    "operator": "relational",
-   "desc": "== -> !=",
+   "desc": "!= -> ==",
    "tag": "check",
    "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1005 [suppress true] the line is drawn or not as the oracle says",
    "killed_by": "extra::FamCensusSeventyNineDimstyleSuppressExtensionLine1"
@@ -1656,9 +1656,9 @@
    "line": 193,
    "function": "dino8::kernel::censusseventyninesettings::ExtensionLineDrawn(dino8::kernel::censusseventyninesettings::Store const&, int)",
    "original": "  return m.Get(which == 1 ? \"dimstyle.suppress_extension_line_1\" : \"dimstyle.suppress_extension_line_2\") != \"true\";",
-   "mutated": "  return m.Get(which == 2 ? \"dimstyle.suppress_extension_line_1\" : \"dimstyle.suppress_extension_line_2\") != \"true\";",
-   "operator": "literal-int",
-   "desc": "1 -> 2",
+   "mutated": "  return m.Get(which == -1 ? \"dimstyle.suppress_extension_line_1\" : \"dimstyle.suppress_extension_line_2\") != \"true\";",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
    "tag": "check",
    "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1005 [suppress true] the line is drawn or not as the oracle says",
    "killed_by": "extra::FamCensusSeventyNineDimstyleSuppressExtensionLine1"
@@ -1680,24 +1680,12 @@
    "line": 193,
    "function": "dino8::kernel::censusseventyninesettings::ExtensionLineDrawn(dino8::kernel::censusseventyninesettings::Store const&, int)",
    "original": "  return m.Get(which == 1 ? \"dimstyle.suppress_extension_line_1\" : \"dimstyle.suppress_extension_line_2\") != \"true\";",
-   "mutated": "  return m.Get(which == 1 ? \"dimstyle.suppress_extension_line_1\" : \"dimstyle.suppress_extension_line_2\") == \"true\";",
+   "mutated": "  return m.Get(which != 1 ? \"dimstyle.suppress_extension_line_1\" : \"dimstyle.suppress_extension_line_2\") != \"true\";",
    "operator": "relational",
-   "desc": "!= -> ==",
+   "desc": "== -> !=",
    "tag": "check",
    "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1005 [suppress true] the line is drawn or not as the oracle says",
    "killed_by": "extra::FamCensusSeventyNineDimstyleSuppressExtensionLine1"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
-   "line": 203,
-   "function": "dino8::kernel::censusseventyninesettings::ExtensionLineEnd(dino8::kernel::censusseventyninesettings::Store const&, dino8::kernel::censusseventyninesettings::Point const&, dino8::kernel::censusseventyninesettings::Point const&)",
-   "original": "  const double dx = on_dimension_line.x - origin.x, dy = on_dimension_line.y - origin.y;",
-   "mutated": "  const double dx = on_dimension_line.x - origin.x, dy = on_dimension_line.y + origin.y;",
-   "operator": "arith",
-   "desc": "- -> +",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1007 [extend 1.25 from (1.0, 1.0) to (1.0, 1.0)] end point (1.000000, 1.000000), got (1.000000, 2.250000)",
-   "killed_by": "extra::FamCensusSeventyNineDimstyleExtensionBeyondDimensionLine"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
@@ -1709,6 +1697,18 @@
    "desc": "- -> +",
    "tag": "check",
    "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1007 [extend 1.25 from (1.0, 1.0) to (1.0, 1.0)] end point (1.000000, 1.000000), got (2.250000, 1.000000)",
+   "killed_by": "extra::FamCensusSeventyNineDimstyleExtensionBeyondDimensionLine"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+   "line": 203,
+   "function": "dino8::kernel::censusseventyninesettings::ExtensionLineEnd(dino8::kernel::censusseventyninesettings::Store const&, dino8::kernel::censusseventyninesettings::Point const&, dino8::kernel::censusseventyninesettings::Point const&)",
+   "original": "  const double dx = on_dimension_line.x - origin.x, dy = on_dimension_line.y - origin.y;",
+   "mutated": "  const double dx = on_dimension_line.x - origin.x, dy = on_dimension_line.y + origin.y;",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1007 [extend 1.25 from (1.0, 1.0) to (1.0, 1.0)] end point (1.000000, 1.000000), got (1.000000, 2.250000)",
    "killed_by": "extra::FamCensusSeventyNineDimstyleExtensionBeyondDimensionLine"
   },
   {
@@ -1764,18 +1764,6 @@
    "line": 205,
    "function": "dino8::kernel::censusseventyninesettings::ExtensionLineEnd(dino8::kernel::censusseventyninesettings::Store const&, dino8::kernel::censusseventyninesettings::Point const&, dino8::kernel::censusseventyninesettings::Point const&)",
    "original": "  if (len == 0) return on_dimension_line;",
-   "mutated": "  if (len != 0) return on_dimension_line;",
-   "operator": "relational",
-   "desc": "== -> !=",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1007 [extend 0 from (1.0, 1.0) to (1.0, 1.0)] end point (1.000000, 1.000000), got (-nan, -nan)",
-   "killed_by": "extra::FamCensusSeventyNineDimstyleExtensionBeyondDimensionLine"
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
-   "line": 205,
-   "function": "dino8::kernel::censusseventyninesettings::ExtensionLineEnd(dino8::kernel::censusseventyninesettings::Store const&, dino8::kernel::censusseventyninesettings::Point const&, dino8::kernel::censusseventyninesettings::Point const&)",
-   "original": "  if (len == 0) return on_dimension_line;",
    "mutated": "  if (len == 0) return {};",
    "operator": "return-default",
    "desc": "return <expr> -> return {}",
@@ -1797,14 +1785,14 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
-   "line": 207,
+   "line": 205,
    "function": "dino8::kernel::censusseventyninesettings::ExtensionLineEnd(dino8::kernel::censusseventyninesettings::Store const&, dino8::kernel::censusseventyninesettings::Point const&, dino8::kernel::censusseventyninesettings::Point const&)",
-   "original": "  return {on_dimension_line.x + e * dx / len, on_dimension_line.y + e * dy / len};",
-   "mutated": "  return {on_dimension_line.x - e * dx / len, on_dimension_line.y + e * dy / len};",
-   "operator": "arith",
-   "desc": "+ -> -",
+   "original": "  if (len == 0) return on_dimension_line;",
+   "mutated": "  if (len != 0) return on_dimension_line;",
+   "operator": "relational",
+   "desc": "== -> !=",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1007 [extend 1.25 from (0.0, 0.0) to (3.0, 4.0)] end point (3.750000, 5.000000), got (2.250000, 5.000000)",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1007 [extend 0 from (1.0, 1.0) to (1.0, 1.0)] end point (1.000000, 1.000000), got (-nan, -nan)",
    "killed_by": "extra::FamCensusSeventyNineDimstyleExtensionBeyondDimensionLine"
   },
   {
@@ -1848,11 +1836,23 @@
    "line": 207,
    "function": "dino8::kernel::censusseventyninesettings::ExtensionLineEnd(dino8::kernel::censusseventyninesettings::Store const&, dino8::kernel::censusseventyninesettings::Point const&, dino8::kernel::censusseventyninesettings::Point const&)",
    "original": "  return {on_dimension_line.x + e * dx / len, on_dimension_line.y + e * dy / len};",
-   "mutated": "  return {on_dimension_line.x + e * dx / len, on_dimension_line.y + e / dy / len};",
+   "mutated": "  return {on_dimension_line.x + e * dx * len, on_dimension_line.y + e * dy / len};",
    "operator": "arith",
-   "desc": "* -> /",
+   "desc": "/ -> *",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1007 [extend 0 from (0.0, 0.0) to (-0.001, 0.0)] end point (-0.001000, 0.000000), got (-0.001000, -nan)",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1007 [extend 1.25 from (0.0, 0.0) to (3.0, 4.0)] end point (3.750000, 5.000000), got (21.750000, 5.000000)",
+   "killed_by": "extra::FamCensusSeventyNineDimstyleExtensionBeyondDimensionLine"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+   "line": 207,
+   "function": "dino8::kernel::censusseventyninesettings::ExtensionLineEnd(dino8::kernel::censusseventyninesettings::Store const&, dino8::kernel::censusseventyninesettings::Point const&, dino8::kernel::censusseventyninesettings::Point const&)",
+   "original": "  return {on_dimension_line.x + e * dx / len, on_dimension_line.y + e * dy / len};",
+   "mutated": "  return {on_dimension_line.x - e * dx / len, on_dimension_line.y + e * dy / len};",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1007 [extend 1.25 from (0.0, 0.0) to (3.0, 4.0)] end point (3.750000, 5.000000), got (2.250000, 5.000000)",
    "killed_by": "extra::FamCensusSeventyNineDimstyleExtensionBeyondDimensionLine"
   },
   {
@@ -1872,11 +1872,11 @@
    "line": 207,
    "function": "dino8::kernel::censusseventyninesettings::ExtensionLineEnd(dino8::kernel::censusseventyninesettings::Store const&, dino8::kernel::censusseventyninesettings::Point const&, dino8::kernel::censusseventyninesettings::Point const&)",
    "original": "  return {on_dimension_line.x + e * dx / len, on_dimension_line.y + e * dy / len};",
-   "mutated": "  return {on_dimension_line.x + e * dx * len, on_dimension_line.y + e * dy / len};",
+   "mutated": "  return {on_dimension_line.x + e * dx / len, on_dimension_line.y + e / dy / len};",
    "operator": "arith",
-   "desc": "/ -> *",
+   "desc": "* -> /",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1007 [extend 1.25 from (0.0, 0.0) to (3.0, 4.0)] end point (3.750000, 5.000000), got (21.750000, 5.000000)",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1007 [extend 0 from (0.0, 0.0) to (-0.001, 0.0)] end point (-0.001000, 0.000000), got (-0.001000, -nan)",
    "killed_by": "extra::FamCensusSeventyNineDimstyleExtensionBeyondDimensionLine"
   }
  ],
@@ -1894,8 +1894,8 @@
    "line": 143,
    "operator": "arith",
    "desc": "+ -> -",
-   "mutated": "    for (const auto& kv : values_) out += kv.first - \"=\" + kv.second + \"\\n\";",
-   "message": "../src/dino8-kernel/include/dino8/kernel/drafting_settings_census79.h:143:52: error: no match for \u2018operator-\u2019 (operand types are \u2018const std::__cxx11::basic_string<char>\u2019 and \u2018const char [2]\u2019)"
+   "mutated": "    for (const auto& kv : values_) out += kv.first + \"=\" + kv.second - \"\\n\";",
+   "message": "../src/dino8-kernel/include/dino8/kernel/drafting_settings_census79.h:143:70: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const char [2]\u2019)"
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
@@ -1918,8 +1918,8 @@
    "line": 143,
    "operator": "arith",
    "desc": "+ -> -",
-   "mutated": "    for (const auto& kv : values_) out += kv.first + \"=\" + kv.second - \"\\n\";",
-   "message": "../src/dino8-kernel/include/dino8/kernel/drafting_settings_census79.h:143:70: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const char [2]\u2019)"
+   "mutated": "    for (const auto& kv : values_) out += kv.first - \"=\" + kv.second + \"\\n\";",
+   "message": "../src/dino8-kernel/include/dino8/kernel/drafting_settings_census79.h:143:52: error: no match for \u2018operator-\u2019 (operand types are \u2018const std::__cxx11::basic_string<char>\u2019 and \u2018const char [2]\u2019)"
   }
  ],
  "by_operator": {
@@ -1928,14 +1928,14 @@
    "survived": 1,
    "compile_failed": 0
   },
-  "relational": {
-   "killed": 17,
-   "survived": 1,
-   "compile_failed": 0
-  },
   "negation": {
    "killed": 15,
    "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 17,
+   "survived": 1,
    "compile_failed": 0
   },
   "literal-int": {
@@ -1943,15 +1943,15 @@
    "survived": 0,
    "compile_failed": 0
   },
-  "bool-literal": {
-   "killed": 8,
-   "survived": 0,
-   "compile_failed": 0
-  },
   "arith": {
    "killed": 15,
    "survived": 0,
    "compile_failed": 5
+  },
+  "bool-literal": {
+   "killed": 8,
+   "survived": 0,
+   "compile_failed": 0
   },
   "delete-statement": {
    "killed": 11,
@@ -2052,15 +2052,15 @@
   }
  },
  "seconds": {
-  "wall_total": 194.0,
-  "per_mutant_wall": 1.85,
-  "per_mutant_worker_mean": 1.97,
-  "build_mean": 1.3,
-  "test_mean": 2.0,
-  "baseline_tests": 3.5,
+  "wall_total": 179.8,
+  "per_mutant_wall": 1.71,
+  "per_mutant_worker_mean": 1.95,
+  "build_mean": 1.5,
+  "test_mean": 1.96,
+  "baseline_tests": 2.6,
   "jobs": 2,
-  "schemata_build_total": 9.2,
-  "end_to_end": 214.4
+  "schemata_build_total": 7.6,
+  "end_to_end": 201.8
  },
  "jobs": 2,
  "max": 3000,
@@ -2090,14 +2090,32 @@
    "desc": "return <expr> -> return {}",
    "original": "  return r;",
    "mutated": "  return {};",
-   "mutant_id": 4,
+   "mutant_id": 9,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.08,
+   "seconds": 0.08
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+   "line": 95,
+   "function": "dino8::kernel::censusseventyninesettings::FindSpec(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (s.key == key) return &s;",
+   "mutated": "    if (!(s.key == key)) return &s;",
+   "mutant_id": 11,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [sysvar.autocompletemode] kind letter i",
    "test_seconds": 0.05,
-   "seconds": 0.05
+   "seconds": 0.05,
+   "confirmed_alone": true
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
@@ -2107,14 +2125,14 @@
    "desc": "== -> !=",
    "original": "    if (s.key == key) return &s;",
    "mutated": "    if (s.key != key) return &s;",
-   "mutant_id": 10,
+   "mutant_id": 53,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [sysvar.autocompletemode] kind letter i",
-   "test_seconds": 0.06,
-   "seconds": 0.06,
+   "test_seconds": 0.04,
+   "seconds": 0.04,
    "confirmed_alone": true
   },
   {
@@ -2125,32 +2143,14 @@
    "desc": "return <expr> -> return {}",
    "original": "    if (s.key == key) return &s;",
    "mutated": "    if (s.key == key) return {};",
-   "mutant_id": 53,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [sysvar.autocompletemode] the setting is declared",
-   "test_seconds": 0.07,
-   "seconds": 0.07,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
-   "line": 95,
-   "function": "dino8::kernel::censusseventyninesettings::FindSpec(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
-   "original": "    if (s.key == key) return &s;",
-   "mutated": "    if (!(s.key == key)) return &s;",
    "mutant_id": 72,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [sysvar.autocompletemode] kind letter i",
-   "test_seconds": 0.06,
-   "seconds": 0.06,
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [sysvar.autocompletemode] the setting is declared",
+   "test_seconds": 0.05,
+   "seconds": 0.05,
    "confirmed_alone": true
   },
   {
@@ -2161,13 +2161,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return nullptr;",
    "mutated": "  return {};",
-   "mutant_id": 20,
+   "mutant_id": 19,
    "path": "schemata",
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 5.68,
-   "seconds": 5.72
+   "test_seconds": 3.7,
+   "seconds": 3.75
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
@@ -2177,7 +2177,7 @@
    "desc": "0 -> 1",
    "original": "  bool Has(const std::string& key) const { return values_.count(key) != 0; }",
    "mutated": "  bool Has(const std::string& key) const { return values_.count(key) != 1; }",
-   "mutant_id": 6,
+   "mutant_id": 7,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
@@ -2195,7 +2195,7 @@
    "desc": "!= -> ==",
    "original": "  bool Has(const std::string& key) const { return values_.count(key) != 0; }",
    "mutated": "  bool Has(const std::string& key) const { return values_.count(key) == 0; }",
-   "mutant_id": 49,
+   "mutant_id": 51,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
@@ -2213,14 +2213,14 @@
    "desc": "return <expr> -> return {}",
    "original": "    return it == values_.end() ? std::string() : it->second;",
    "mutated": "    return {};",
-   "mutant_id": 8,
+   "mutant_id": 10,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [sysvar.autocompletemode] a new model holds the default 3, got",
-   "test_seconds": 0.09,
-   "seconds": 0.09,
+   "test_seconds": 0.05,
+   "seconds": 0.05,
    "confirmed_alone": true
   },
   {
@@ -2231,32 +2231,14 @@
    "desc": "== -> !=",
    "original": "    return it == values_.end() ? std::string() : it->second;",
    "mutated": "    return it != values_.end() ? std::string() : it->second;",
-   "mutant_id": 51,
+   "mutant_id": 52,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [sysvar.autocompletemode] a new model holds the default 3, got",
-   "test_seconds": 0.08,
-   "seconds": 0.08,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
-   "line": 113,
-   "function": "dino8::kernel::censusseventyninesettings::Store::Set(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
-   "operator": "bool-literal",
-   "desc": "false -> true",
-   "original": "    if (!sp) { msg = key + \": no such setting\"; return false; }",
-   "mutated": "    if (!sp) { msg = key + \": no such setting\"; return true; }",
-   "mutant_id": 35,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [unknown] a key that is not declared is refused with a message naming it",
-   "test_seconds": 0.1,
-   "seconds": 0.1,
+   "test_seconds": 0.05,
+   "seconds": 0.05,
    "confirmed_alone": true
   },
   {
@@ -2267,14 +2249,14 @@
    "desc": "remove !",
    "original": "    if (!sp) { msg = key + \": no such setting\"; return false; }",
    "mutated": "    if (sp) { msg = key + \": no such setting\"; return false; }",
-   "mutant_id": 58,
+   "mutant_id": 18,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: D8-AUTOCAD-CENSUS-0211 [0] the text is accepted: sysvar.autocompletemode: no such setting",
-   "test_seconds": 0.07,
-   "seconds": 0.07
+   "test_seconds": 0.03,
+   "seconds": 0.03
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
@@ -2284,30 +2266,30 @@
    "desc": "+ -> -",
    "original": "    if (!sp) { msg = key + \": no such setting\"; return false; }",
    "mutated": "    if (!sp) { msg = key - \": no such setting\"; return false; }",
-   "mutant_id": 69,
+   "mutant_id": 59,
    "path": "fallback",
    "fallback_reason": "guarded form did not compile",
-   "build_seconds": 1.34,
+   "build_seconds": 1.57,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/include/dino8/kernel/drafting_settings_census79.h:113:26: error: no match for \u2018operator-\u2019 (operand types are \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019} and \u2018const char [18]\u2019)",
-   "seconds": 1.38
+   "seconds": 1.66
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
-   "line": 115,
+   "line": 113,
    "function": "dino8::kernel::censusseventyninesettings::Store::Set(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
-   "operator": "negation",
-   "desc": "remove !",
-   "original": "    if (!ms::Canonical(*sp, text, canon, msg)) return false;",
-   "mutated": "    if (ms::Canonical(*sp, text, canon, msg)) return false;",
-   "mutant_id": 16,
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "    if (!sp) { msg = key + \": no such setting\"; return false; }",
+   "mutated": "    if (!sp) { msg = key + \": no such setting\"; return true; }",
+   "mutant_id": 78,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [0] the text is accepted:",
-   "test_seconds": 0.09,
-   "seconds": 0.09,
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [unknown] a key that is not declared is refused with a message naming it",
+   "test_seconds": 0.05,
+   "seconds": 0.05,
    "confirmed_alone": true
   },
   {
@@ -2318,32 +2300,32 @@
    "desc": "false -> true",
    "original": "    if (!ms::Canonical(*sp, text, canon, msg)) return false;",
    "mutated": "    if (!ms::Canonical(*sp, text, canon, msg)) return true;",
-   "mutant_id": 46,
+   "mutant_id": 30,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [refused text #-1] the text is refused",
-   "test_seconds": 0.09,
-   "seconds": 0.09,
+   "test_seconds": 0.05,
+   "seconds": 0.05,
    "confirmed_alone": true
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
-   "line": 117,
+   "line": 115,
    "function": "dino8::kernel::censusseventyninesettings::Store::Set(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
-   "operator": "bool-literal",
-   "desc": "true -> false",
-   "original": "    if (canon == cur) return true;  // unchanged: accepted, nothing to undo",
-   "mutated": "    if (canon == cur) return false;  // unchanged: accepted, nothing to undo",
-   "mutant_id": 37,
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "    if (!ms::Canonical(*sp, text, canon, msg)) return false;",
+   "mutated": "    if (ms::Canonical(*sp, text, canon, msg)) return false;",
+   "mutant_id": 62,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [3] the text is accepted:",
-   "test_seconds": 0.09,
-   "seconds": 0.09,
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [0] the text is accepted:",
+   "test_seconds": 0.07,
+   "seconds": 0.07,
    "confirmed_alone": true
   },
   {
@@ -2354,14 +2336,32 @@
    "desc": "== -> !=",
    "original": "    if (canon == cur) return true;  // unchanged: accepted, nothing to undo",
    "mutated": "    if (canon != cur) return true;  // unchanged: accepted, nothing to undo",
-   "mutant_id": 61,
+   "mutant_id": 4,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [0] stored as 0, got 3",
-   "test_seconds": 0.08,
-   "seconds": 0.08,
+   "test_seconds": 0.05,
+   "seconds": 0.05,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+   "line": 117,
+   "function": "dino8::kernel::censusseventyninesettings::Store::Set(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "    if (canon == cur) return true;  // unchanged: accepted, nothing to undo",
+   "mutated": "    if (canon == cur) return false;  // unchanged: accepted, nothing to undo",
+   "mutant_id": 48,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [3] the text is accepted:",
+   "test_seconds": 0.05,
+   "seconds": 0.05,
    "confirmed_alone": true
   },
   {
@@ -2372,14 +2372,14 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (canon == cur) return true;  // unchanged: accepted, nothing to undo",
    "mutated": "    if (!(canon == cur)) return true;  // unchanged: accepted, nothing to undo",
-   "mutant_id": 77,
+   "mutant_id": 70,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [0] stored as 0, got 3",
-   "test_seconds": 0.09,
-   "seconds": 0.09,
+   "test_seconds": 0.05,
+   "seconds": 0.05,
    "confirmed_alone": true
   },
   {
@@ -2390,14 +2390,14 @@
    "desc": "delete statement",
    "original": "    journal_.resize(cursor_);",
    "mutated": "    ;",
-   "mutant_id": 31,
+   "mutant_id": 32,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [step 12] undo depth 2, got 3",
-   "test_seconds": 0.08,
-   "seconds": 0.08,
+   "test_seconds": 0.05,
+   "seconds": 0.05,
    "confirmed_alone": true
   },
   {
@@ -2408,14 +2408,14 @@
    "desc": "delete statement",
    "original": "    journal_.push_back({key, cur, canon});",
    "mutated": "    ;",
-   "mutant_id": 33,
+   "mutant_id": 36,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [0] the undo list holds 1 entries",
-   "test_seconds": 0.07,
-   "seconds": 0.07,
+   "test_seconds": 0.05,
+   "seconds": 0.05,
    "confirmed_alone": true
   },
   {
@@ -2426,7 +2426,7 @@
    "desc": "delete statement",
    "original": "    cursor_ = journal_.size();",
    "mutated": "    ;",
-   "mutant_id": 24,
+   "mutant_id": 25,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
@@ -2444,14 +2444,14 @@
    "desc": "delete statement",
    "original": "    cur = canon;",
    "mutated": "    ;",
-   "mutant_id": 29,
+   "mutant_id": 38,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [0] stored as 0, got 3",
-   "test_seconds": 0.05,
-   "seconds": 0.05,
+   "test_seconds": 0.07,
+   "seconds": 0.07,
    "confirmed_alone": true
   },
   {
@@ -2462,14 +2462,14 @@
    "desc": "true -> false",
    "original": "    return true;",
    "mutated": "    return false;",
-   "mutant_id": 2,
+   "mutant_id": 34,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [0] the text is accepted:",
    "test_seconds": 0.05,
-   "seconds": 0.05,
+   "seconds": 0.06,
    "confirmed_alone": true
   },
   {
@@ -2480,14 +2480,14 @@
    "desc": "== -> !=",
    "original": "    if (cursor_ == 0) return false;",
    "mutated": "    if (cursor_ != 0) return false;",
-   "mutant_id": 12,
+   "mutant_id": 20,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
-   "test_seconds": 0.08,
-   "seconds": 0.08
+   "test_seconds": 0.07,
+   "seconds": 0.07
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
@@ -2497,7 +2497,7 @@
    "desc": "0 -> 1",
    "original": "    if (cursor_ == 0) return false;",
    "mutated": "    if (cursor_ == 1) return false;",
-   "mutant_id": 55,
+   "mutant_id": 54,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
@@ -2505,24 +2505,6 @@
    "first_failing_check": "terminated by signal 11",
    "test_seconds": 0.04,
    "seconds": 0.04
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
-   "line": 126,
-   "function": "dino8::kernel::censusseventyninesettings::Store::Undo()",
-   "operator": "bool-literal",
-   "desc": "false -> true",
-   "original": "    if (cursor_ == 0) return false;",
-   "mutated": "    if (cursor_ == 0) return true;",
-   "mutant_id": 74,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [step 0] result false",
-   "test_seconds": 0.1,
-   "seconds": 0.1,
-   "confirmed_alone": true
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
@@ -2532,14 +2514,32 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (cursor_ == 0) return false;",
    "mutated": "    if (!(cursor_ == 0)) return false;",
-   "mutant_id": 88,
+   "mutant_id": 73,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
-   "test_seconds": 0.04,
-   "seconds": 0.04
+   "test_seconds": 0.05,
+   "seconds": 0.05
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+   "line": 126,
+   "function": "dino8::kernel::censusseventyninesettings::Store::Undo()",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "    if (cursor_ == 0) return false;",
+   "mutated": "    if (cursor_ == 0) return true;",
+   "mutant_id": 87,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [step 0] result false",
+   "test_seconds": 0.07,
+   "seconds": 0.07,
+   "confirmed_alone": true
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
@@ -2549,14 +2549,14 @@
    "desc": "delete statement",
    "original": "    --cursor_;",
    "mutated": "    ;",
-   "mutant_id": 22,
+   "mutant_id": 12,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: extra::FamCensusSeventyNineSysvarAutocompletemode threw an uncaught exception instead of completing (basic_string::_M_create)",
-   "test_seconds": 0.09,
-   "seconds": 0.09,
+   "test_seconds": 0.05,
+   "seconds": 0.05,
    "confirmed_alone": true
   },
   {
@@ -2567,32 +2567,14 @@
    "desc": "true -> false",
    "original": "    return true;",
    "mutated": "    return false;",
-   "mutant_id": 27,
+   "mutant_id": 26,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [step 5] result true",
-   "test_seconds": 0.05,
-   "seconds": 0.05,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
-   "line": 132,
-   "function": "dino8::kernel::censusseventyninesettings::Store::Redo()",
-   "operator": "relational",
-   "desc": ">= -> <=",
-   "original": "    if (cursor_ >= journal_.size()) return false;",
-   "mutated": "    if (cursor_ <= journal_.size()) return false;",
-   "mutant_id": 11,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [step 8] result true",
-   "test_seconds": 0.05,
-   "seconds": 0.05,
+   "test_seconds": 0.06,
+   "seconds": 0.06,
    "confirmed_alone": true
   },
   {
@@ -2603,32 +2585,15 @@
    "desc": "false -> true",
    "original": "    if (cursor_ >= journal_.size()) return false;",
    "mutated": "    if (cursor_ >= journal_.size()) return true;",
-   "mutant_id": 54,
+   "mutant_id": 27,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [step 1] result false",
    "test_seconds": 0.05,
-   "seconds": 0.05,
+   "seconds": 0.06,
    "confirmed_alone": true
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
-   "line": 132,
-   "function": "dino8::kernel::censusseventyninesettings::Store::Redo()",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
-   "original": "    if (cursor_ >= journal_.size()) return false;",
-   "mutated": "    if (!(cursor_ >= journal_.size())) return false;",
-   "mutant_id": 73,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
-   "status": "killed",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11",
-   "test_seconds": 0.09,
-   "seconds": 0.09
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
@@ -2638,14 +2603,49 @@
    "desc": ">= -> >",
    "original": "    if (cursor_ >= journal_.size()) return false;",
    "mutated": "    if (cursor_ > journal_.size()) return false;",
-   "mutant_id": 87,
+   "mutant_id": 56,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
-   "test_seconds": 0.1,
-   "seconds": 0.1
+   "test_seconds": 0.04,
+   "seconds": 0.04
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+   "line": 132,
+   "function": "dino8::kernel::censusseventyninesettings::Store::Redo()",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (cursor_ >= journal_.size()) return false;",
+   "mutated": "    if (!(cursor_ >= journal_.size())) return false;",
+   "mutant_id": 75,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.04,
+   "seconds": 0.04
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+   "line": 132,
+   "function": "dino8::kernel::censusseventyninesettings::Store::Redo()",
+   "operator": "relational",
+   "desc": ">= -> <=",
+   "original": "    if (cursor_ >= journal_.size()) return false;",
+   "mutated": "    if (cursor_ <= journal_.size()) return false;",
+   "mutant_id": 89,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [step 8] result true",
+   "test_seconds": 0.06,
+   "seconds": 0.06,
+   "confirmed_alone": true
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
@@ -2655,14 +2655,14 @@
    "desc": "delete statement",
    "original": "    ++cursor_;",
    "mutated": "    ;",
-   "mutant_id": 26,
+   "mutant_id": 22,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [step 8] undo depth 1, got 0",
-   "test_seconds": 0.05,
-   "seconds": 0.05,
+   "test_seconds": 0.06,
+   "seconds": 0.06,
    "confirmed_alone": true
   },
   {
@@ -2673,14 +2673,14 @@
    "desc": "true -> false",
    "original": "    return true;",
    "mutated": "    return false;",
-   "mutant_id": 21,
+   "mutant_id": 14,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [step 8] result true",
-   "test_seconds": 0.1,
-   "seconds": 0.1,
+   "test_seconds": 0.05,
+   "seconds": 0.06,
    "confirmed_alone": true
   },
   {
@@ -2691,14 +2691,14 @@
    "desc": "- -> +",
    "original": "  size_t RedoDepth() const { return journal_.size() - cursor_; }",
    "mutated": "  size_t RedoDepth() const { return journal_.size() + cursor_; }",
-   "mutant_id": 13,
+   "mutant_id": 8,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [refused text #-1] the lists are unchanged",
-   "test_seconds": 0.08,
-   "seconds": 0.08,
+   "test_seconds": 0.05,
+   "seconds": 0.05,
    "confirmed_alone": true
   },
   {
@@ -2708,14 +2708,14 @@
    "operator": "arith",
    "desc": "+ -> -",
    "original": "    for (const auto& kv : values_) out += kv.first + \"=\" + kv.second + \"\\n\";",
-   "mutated": "    for (const auto& kv : values_) out += kv.first - \"=\" + kv.second + \"\\n\";",
-   "mutant_id": 7,
+   "mutated": "    for (const auto& kv : values_) out += kv.first + \"=\" + kv.second - \"\\n\";",
+   "mutant_id": 21,
    "path": "fallback",
    "fallback_reason": "guarded form did not compile",
-   "build_seconds": 1.06,
+   "build_seconds": 1.66,
    "status": "compile_failed",
-   "message": "../src/dino8-kernel/include/dino8/kernel/drafting_settings_census79.h:143:52: error: no match for \u2018operator-\u2019 (operand types are \u2018const std::__cxx11::basic_string<char>\u2019 and \u2018const char [2]\u2019)",
-   "seconds": 1.09
+   "message": "../src/dino8-kernel/include/dino8/kernel/drafting_settings_census79.h:143:70: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const char [2]\u2019)",
+   "seconds": 1.74
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
@@ -2725,13 +2725,13 @@
    "desc": "+= -> -=",
    "original": "    for (const auto& kv : values_) out += kv.first + \"=\" + kv.second + \"\\n\";",
    "mutated": "    for (const auto& kv : values_) out -= kv.first + \"=\" + kv.second + \"\\n\";",
-   "mutant_id": 50,
+   "mutant_id": 55,
    "path": "fallback",
    "fallback_reason": "guarded form did not compile",
-   "build_seconds": 1.24,
+   "build_seconds": 1.54,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/include/dino8/kernel/drafting_settings_census79.h:143:40: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018std::__cxx11::basic_string<char>\u2019)",
-   "seconds": 1.26
+   "seconds": 1.56
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
@@ -2741,13 +2741,13 @@
    "desc": "+ -> -",
    "original": "    for (const auto& kv : values_) out += kv.first + \"=\" + kv.second + \"\\n\";",
    "mutated": "    for (const auto& kv : values_) out += kv.first + \"=\" - kv.second + \"\\n\";",
-   "mutant_id": 71,
+   "mutant_id": 74,
    "path": "fallback",
    "fallback_reason": "guarded form did not compile",
-   "build_seconds": 1.57,
+   "build_seconds": 1.49,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/include/dino8/kernel/drafting_settings_census79.h:143:58: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const std::__cxx11::basic_string<char>\u2019)",
-   "seconds": 1.58
+   "seconds": 1.52
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
@@ -2756,14 +2756,14 @@
    "operator": "arith",
    "desc": "+ -> -",
    "original": "    for (const auto& kv : values_) out += kv.first + \"=\" + kv.second + \"\\n\";",
-   "mutated": "    for (const auto& kv : values_) out += kv.first + \"=\" + kv.second - \"\\n\";",
-   "mutant_id": 86,
+   "mutated": "    for (const auto& kv : values_) out += kv.first - \"=\" + kv.second + \"\\n\";",
+   "mutant_id": 88,
    "path": "fallback",
    "fallback_reason": "guarded form did not compile",
-   "build_seconds": 1.2,
+   "build_seconds": 1.24,
    "status": "compile_failed",
-   "message": "../src/dino8-kernel/include/dino8/kernel/drafting_settings_census79.h:143:70: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const char [2]\u2019)",
-   "seconds": 1.21
+   "message": "../src/dino8-kernel/include/dino8/kernel/drafting_settings_census79.h:143:52: error: no match for \u2018operator-\u2019 (operand types are \u2018const std::__cxx11::basic_string<char>\u2019 and \u2018const char [2]\u2019)",
+   "seconds": 1.26
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
@@ -2773,14 +2773,14 @@
    "desc": "return <expr> -> return {}",
    "original": "    return out;",
    "mutated": "    return {};",
-   "mutant_id": 19,
+   "mutant_id": 13,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [lines] one saved line per declared setting",
    "test_seconds": 0.05,
-   "seconds": 0.06,
+   "seconds": 0.05,
    "confirmed_alone": true
   },
   {
@@ -2791,14 +2791,14 @@
    "desc": "delete statement",
    "original": "    Reset();",
    "mutated": "    ;",
-   "mutant_id": 43,
+   "mutant_id": 41,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [text ] value 3, got 0",
-   "test_seconds": 0.08,
-   "seconds": 0.08,
+   "test_seconds": 0.05,
+   "seconds": 0.05,
    "confirmed_alone": true
   },
   {
@@ -2809,14 +2809,14 @@
    "desc": "0 -> 1",
    "original": "    int bad = 0;",
    "mutated": "    int bad = 1;",
-   "mutant_id": 30,
+   "mutant_id": 35,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [load] the saved text loads without a bad line",
-   "test_seconds": 0.09,
-   "seconds": 0.09,
+   "test_seconds": 0.05,
+   "seconds": 0.05,
    "confirmed_alone": true
   },
   {
@@ -2827,14 +2827,14 @@
    "desc": "0 -> 1",
    "original": "    size_t pos = 0;",
    "mutated": "    size_t pos = 1;",
-   "mutant_id": 40,
+   "mutant_id": 1,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [load] the saved text loads without a bad line",
-   "test_seconds": 0.08,
-   "seconds": 0.08,
+   "test_seconds": 0.05,
+   "seconds": 0.05,
    "confirmed_alone": true
   },
   {
@@ -2845,13 +2845,13 @@
    "desc": "< -> <=",
    "original": "    while (pos < text.size()) {",
    "mutated": "    while (pos <= text.size()) {",
-   "mutant_id": 36,
+   "mutant_id": 23,
    "path": "schemata",
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 4.48,
-   "seconds": 4.52
+   "test_seconds": 3.39,
+   "seconds": 3.43
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
@@ -2861,7 +2861,7 @@
    "desc": "loop bound: last iteration dropped (i + 1 < n)",
    "original": "    while (pos < text.size()) {",
    "mutated": "    while (pos + 1 < text.size()) {",
-   "mutant_id": 65,
+   "mutant_id": 57,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
@@ -2879,32 +2879,15 @@
    "desc": "< -> >",
    "original": "    while (pos < text.size()) {",
    "mutated": "    while (pos > text.size()) {",
-   "mutant_id": 81,
+   "mutant_id": 76,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [load] the value comes back as 0, got 3",
-   "test_seconds": 0.08,
-   "seconds": 0.08,
+   "test_seconds": 0.05,
+   "seconds": 0.05,
    "confirmed_alone": true
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
-   "line": 154,
-   "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "relational",
-   "desc": "== -> !=",
-   "original": "      if (nl == std::string::npos) nl = text.size();",
-   "mutated": "      if (nl != std::string::npos) nl = text.size();",
-   "mutant_id": 25,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
-   "status": "killed",
-   "tag": "timeout",
-   "first_failing_check": "timeout after 20s",
-   "test_seconds": 20.1,
-   "seconds": 20.1
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
@@ -2914,7 +2897,7 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "      if (nl == std::string::npos) nl = text.size();",
    "mutated": "      if (!(nl == std::string::npos)) nl = text.size();",
-   "mutant_id": 59,
+   "mutant_id": 42,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
@@ -2925,13 +2908,30 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+   "line": 154,
+   "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "      if (nl == std::string::npos) nl = text.size();",
+   "mutated": "      if (nl != std::string::npos) nl = text.size();",
+   "mutant_id": 67,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
+   "status": "killed",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "test_seconds": 20.01,
+   "seconds": 20.01
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
    "line": 155,
    "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
    "operator": "arith",
    "desc": "- -> +",
    "original": "      std::string line = text.substr(pos, nl - pos);",
    "mutated": "      std::string line = text.substr(pos, nl + pos);",
-   "mutant_id": 44,
+   "mutant_id": 37,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
@@ -2940,75 +2940,6 @@
    "test_seconds": 0.05,
    "seconds": 0.05,
    "confirmed_alone": true
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
-   "line": 156,
-   "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "arith",
-   "desc": "+ -> -",
-   "original": "      pos = nl + 1;",
-   "mutated": "      pos = nl - 1;",
-   "mutant_id": 39,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
-   "status": "killed",
-   "tag": "timeout",
-   "first_failing_check": "timeout after 20s",
-   "test_seconds": 20.12,
-   "seconds": 20.12
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
-   "line": 156,
-   "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "literal-int",
-   "desc": "1 -> 2",
-   "original": "      pos = nl + 1;",
-   "mutated": "      pos = nl + 2;",
-   "mutant_id": 66,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [load] the saved text loads without a bad line",
-   "test_seconds": 0.05,
-   "seconds": 0.05,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
-   "line": 156,
-   "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "unary-minus",
-   "desc": "insert unary minus before 1",
-   "original": "      pos = nl + 1;",
-   "mutated": "      pos = nl + -1;",
-   "mutant_id": 82,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
-   "status": "killed",
-   "tag": "timeout",
-   "first_failing_check": "timeout after 20s",
-   "test_seconds": 20.11,
-   "seconds": 20.11
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
-   "line": 156,
-   "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "      pos = nl + 1;",
-   "mutated": "      ;",
-   "mutant_id": 92,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
-   "status": "killed",
-   "tag": "timeout",
-   "first_failing_check": "timeout after 20s",
-   "test_seconds": 20.11,
-   "seconds": 20.11
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
@@ -3018,14 +2949,101 @@
    "desc": "1 -> 0",
    "original": "      pos = nl + 1;",
    "mutated": "      pos = nl + 0;",
-   "mutant_id": 97,
+   "mutant_id": 39,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
    "tag": "timeout",
    "first_failing_check": "timeout after 20s",
-   "test_seconds": 20.12,
+   "test_seconds": 20.11,
    "seconds": 20.12
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+   "line": 156,
+   "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      pos = nl + 1;",
+   "mutated": "      pos = nl + -1;",
+   "mutant_id": 66,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
+   "status": "killed",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "test_seconds": 20.1,
+   "seconds": 20.1
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+   "line": 156,
+   "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      pos = nl + 1;",
+   "mutated": "      ;",
+   "mutant_id": 83,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
+   "status": "killed",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "test_seconds": 20.1,
+   "seconds": 20.1
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+   "line": 156,
+   "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "      pos = nl + 1;",
+   "mutated": "      pos = nl - 1;",
+   "mutant_id": 93,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
+   "status": "killed",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "test_seconds": 20.1,
+   "seconds": 20.1
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+   "line": 156,
+   "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      pos = nl + 1;",
+   "mutated": "      pos = nl + 2;",
+   "mutant_id": 98,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [load] the saved text loads without a bad line",
+   "test_seconds": 0.05,
+   "seconds": 0.05,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+   "line": 157,
+   "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "      if (!line.empty() && line.back() == '\\r') line.pop_back();",
+   "mutated": "      if (!line.empty() && line.back() != '\\r') line.pop_back();",
+   "mutant_id": 31,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [load] the saved text loads without a bad line",
+   "test_seconds": 0.05,
+   "seconds": 0.05,
+   "confirmed_alone": true
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
@@ -3035,7 +3053,7 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "      if (!line.empty() && line.back() == '\\r') line.pop_back();",
    "mutated": "      if (!(!line.empty() && line.back() == '\\r')) line.pop_back();",
-   "mutant_id": 34,
+   "mutant_id": 63,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
@@ -3048,29 +3066,11 @@
    "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
    "line": 157,
    "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "relational",
-   "desc": "== -> !=",
-   "original": "      if (!line.empty() && line.back() == '\\r') line.pop_back();",
-   "mutated": "      if (!line.empty() && line.back() != '\\r') line.pop_back();",
-   "mutant_id": 64,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [load] the saved text loads without a bad line",
-   "test_seconds": 0.05,
-   "seconds": 0.05,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
-   "line": 157,
-   "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
    "operator": "logical",
    "desc": "&& -> ||",
    "original": "      if (!line.empty() && line.back() == '\\r') line.pop_back();",
    "mutated": "      if (!line.empty() || line.back() == '\\r') line.pop_back();",
-   "mutant_id": 80,
+   "mutant_id": 81,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
@@ -3088,97 +3088,7 @@
    "desc": "remove !",
    "original": "      if (!line.empty() && line.back() == '\\r') line.pop_back();",
    "mutated": "      if (line.empty() && line.back() == '\\r') line.pop_back();",
-   "mutant_id": 91,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [text   sysvar.autocompletemod...] bad lines 0, got 1",
-   "test_seconds": 0.09,
-   "seconds": 0.09,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
-   "line": 159,
-   "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "logical",
-   "desc": "|| -> &&",
-   "original": "      if (t.empty() || t[0] == '#') continue;",
-   "mutated": "      if (t.empty() && t[0] == '#') continue;",
-   "mutant_id": 41,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [text   sysvar.autocompletemod...] bad lines 0, got 3",
-   "test_seconds": 0.1,
-   "seconds": 0.1,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
-   "line": 159,
-   "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "relational",
-   "desc": "== -> !=",
-   "original": "      if (t.empty() || t[0] == '#') continue;",
-   "mutated": "      if (t.empty() || t[0] != '#') continue;",
-   "mutant_id": 67,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [load] the value comes back as 0, got 3",
-   "test_seconds": 0.11,
-   "seconds": 0.11,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
-   "line": 159,
-   "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
-   "original": "      if (t.empty() || t[0] == '#') continue;",
-   "mutated": "      if (!(t.empty() || t[0] == '#')) continue;",
-   "mutant_id": 83,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [load] the value comes back as 0, got 3",
-   "test_seconds": 0.11,
-   "seconds": 0.11,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
-   "line": 159,
-   "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "break-continue",
-   "desc": "continue -> break",
-   "original": "      if (t.empty() || t[0] == '#') continue;",
-   "mutated": "      if (t.empty() || t[0] == '#') break;",
-   "mutant_id": 93,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [text ?sysvar.autocompletemode...] value 0, got 3",
-   "test_seconds": 0.08,
-   "seconds": 0.08,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
-   "line": 159,
-   "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "literal-int",
-   "desc": "0 -> 1",
-   "original": "      if (t.empty() || t[0] == '#') continue;",
-   "mutated": "      if (t.empty() || t[1] == '#') continue;",
-   "mutant_id": 98,
+   "mutant_id": 90,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
@@ -3190,13 +3100,103 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
-   "line": 161,
+   "line": 159,
    "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
    "operator": "relational",
    "desc": "== -> !=",
+   "original": "      if (t.empty() || t[0] == '#') continue;",
+   "mutated": "      if (t.empty() || t[0] != '#') continue;",
+   "mutant_id": 28,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [load] the value comes back as 0, got 3",
+   "test_seconds": 0.05,
+   "seconds": 0.05,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+   "line": 159,
+   "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "break-continue",
+   "desc": "continue -> break",
+   "original": "      if (t.empty() || t[0] == '#') continue;",
+   "mutated": "      if (t.empty() || t[0] == '#') break;",
+   "mutant_id": 60,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [text ?sysvar.autocompletemode...] value 0, got 3",
+   "test_seconds": 0.05,
+   "seconds": 0.05,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+   "line": 159,
+   "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (t.empty() || t[0] == '#') continue;",
+   "mutated": "      if (!(t.empty() || t[0] == '#')) continue;",
+   "mutant_id": 79,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [load] the value comes back as 0, got 3",
+   "test_seconds": 0.05,
+   "seconds": 0.05,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+   "line": 159,
+   "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      if (t.empty() || t[0] == '#') continue;",
+   "mutated": "      if (t.empty() || t[1] == '#') continue;",
+   "mutant_id": 84,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [text   sysvar.autocompletemod...] bad lines 0, got 1",
+   "test_seconds": 0.05,
+   "seconds": 0.05,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+   "line": 159,
+   "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "      if (t.empty() || t[0] == '#') continue;",
+   "mutated": "      if (t.empty() && t[0] == '#') continue;",
+   "mutant_id": 94,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [text   sysvar.autocompletemod...] bad lines 0, got 3",
+   "test_seconds": 0.05,
+   "seconds": 0.05,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+   "line": 161,
+   "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
    "original": "      if (eq == std::string::npos) { ++bad; continue; }",
-   "mutated": "      if (eq != std::string::npos) { ++bad; continue; }",
-   "mutant_id": 32,
+   "mutated": "      if (!(eq == std::string::npos)) { ++bad; continue; }",
+   "mutant_id": 15,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
@@ -3214,43 +3214,25 @@
    "desc": "continue -> break",
    "original": "      if (eq == std::string::npos) { ++bad; continue; }",
    "mutated": "      if (eq == std::string::npos) { ++bad; break; }",
-   "mutant_id": 62,
+   "mutant_id": 45,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [text junk?sysvar.autocomplete...] value 0, got 3",
-   "test_seconds": 0.05,
-   "seconds": 0.05,
+   "test_seconds": 0.06,
+   "seconds": 0.06,
    "confirmed_alone": true
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
    "line": 161,
    "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
+   "operator": "relational",
+   "desc": "== -> !=",
    "original": "      if (eq == std::string::npos) { ++bad; continue; }",
-   "mutated": "      if (!(eq == std::string::npos)) { ++bad; continue; }",
-   "mutant_id": 78,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [load] the saved text loads without a bad line",
-   "test_seconds": 0.05,
-   "seconds": 0.05,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
-   "line": 162,
-   "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "literal-int",
-   "desc": "0 -> 1",
-   "original": "      const ms::Spec* sp = FindSpec(ms::TrimBlanks(t.substr(0, eq)));",
-   "mutated": "      const ms::Spec* sp = FindSpec(ms::TrimBlanks(t.substr(1, eq)));",
-   "mutant_id": 17,
+   "mutated": "      if (eq != std::string::npos) { ++bad; continue; }",
+   "mutant_id": 68,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
@@ -3262,38 +3244,20 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
-   "line": 164,
-   "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "break-continue",
-   "desc": "continue -> break",
-   "original": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
-   "mutated": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; break; }",
-   "mutant_id": 3,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [text nosuch.key=1?sysvar.auto...] value 0, got 3",
-   "test_seconds": 0.09,
-   "seconds": 0.09,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
-   "line": 164,
+   "line": 162,
    "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
    "operator": "literal-int",
-   "desc": "1 -> 0",
-   "original": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
-   "mutated": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 0), canon, msg)) { ++bad; continue; }",
-   "mutant_id": 47,
+   "desc": "0 -> 1",
+   "original": "      const ms::Spec* sp = FindSpec(ms::TrimBlanks(t.substr(0, eq)));",
+   "mutated": "      const ms::Spec* sp = FindSpec(ms::TrimBlanks(t.substr(1, eq)));",
+   "mutant_id": 43,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [load] the saved text loads without a bad line",
-   "test_seconds": 0.08,
-   "seconds": 0.09,
+   "test_seconds": 0.05,
+   "seconds": 0.05,
    "confirmed_alone": true
   },
   {
@@ -3301,10 +3265,10 @@
    "line": 164,
    "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
    "operator": "negation",
-   "desc": "remove !",
+   "desc": "if (cond) -> if (!(cond))",
    "original": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
-   "mutated": "      if (sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
-   "mutant_id": 70,
+   "mutated": "      if (!(!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg))) { ++bad; continue; }",
+   "mutant_id": 33,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
@@ -3317,29 +3281,11 @@
    "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
    "line": 164,
    "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "arith",
-   "desc": "+ -> -",
-   "original": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
-   "mutated": "      if (!sp || !ms::Canonical(*sp, t.substr(eq - 1), canon, msg)) { ++bad; continue; }",
-   "mutant_id": 85,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [load] the saved text loads without a bad line",
-   "test_seconds": 0.06,
-   "seconds": 0.06,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
-   "line": 164,
-   "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
    "operator": "logical",
    "desc": "|| -> &&",
    "original": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
    "mutated": "      if (!sp && !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
-   "mutant_id": 95,
+   "mutant_id": 65,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
@@ -3352,11 +3298,11 @@
    "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
    "line": 164,
    "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "unary-minus",
-   "desc": "insert unary minus before 1",
+   "operator": "arith",
+   "desc": "+ -> -",
    "original": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
-   "mutated": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + -1), canon, msg)) { ++bad; continue; }",
-   "mutant_id": 100,
+   "mutated": "      if (!sp || !ms::Canonical(*sp, t.substr(eq - 1), canon, msg)) { ++bad; continue; }",
+   "mutant_id": 82,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
@@ -3370,16 +3316,16 @@
    "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
    "line": 164,
    "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "negation",
-   "desc": "remove !",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
    "original": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
-   "mutated": "      if (!sp || ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
-   "mutant_id": 103,
+   "mutated": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 2), canon, msg)) { ++bad; continue; }",
+   "mutant_id": 92,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [load] the saved text loads without a bad line",
+   "first_failing_check": "FAILED: extra::FamCensusSeventyNineSysvarAutocompletemode threw an uncaught exception instead of completing (basic_string::substr: __pos (which is 19) > this->size() (which is 18))",
    "test_seconds": 0.05,
    "seconds": 0.05,
    "confirmed_alone": true
@@ -3388,16 +3334,52 @@
    "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
    "line": 164,
    "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
-   "operator": "literal-int",
-   "desc": "1 -> 2",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
    "original": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
-   "mutated": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 2), canon, msg)) { ++bad; continue; }",
-   "mutant_id": 104,
+   "mutated": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + -1), canon, msg)) { ++bad; continue; }",
+   "mutant_id": 97,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: extra::FamCensusSeventyNineSysvarAutocompletemode threw an uncaught exception instead of completing (basic_string::substr: __pos (which is 19) > this->size() (which is 18))",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [load] the saved text loads without a bad line",
+   "test_seconds": 0.07,
+   "seconds": 0.07,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+   "line": 164,
+   "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "break-continue",
+   "desc": "continue -> break",
+   "original": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
+   "mutated": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; break; }",
+   "mutant_id": 99,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [text nosuch.key=1?sysvar.auto...] value 0, got 3",
+   "test_seconds": 0.05,
+   "seconds": 0.05,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+   "line": 164,
+   "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
+   "mutated": "      if (!sp || ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
+   "mutant_id": 102,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [load] the saved text loads without a bad line",
    "test_seconds": 0.04,
    "seconds": 0.04,
    "confirmed_alone": true
@@ -3407,17 +3389,35 @@
    "line": 164,
    "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
    "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
+   "desc": "remove !",
    "original": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
-   "mutated": "      if (!(!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg))) { ++bad; continue; }",
-   "mutant_id": 105,
+   "mutated": "      if (sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
+   "mutant_id": 104,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: D8-AUTOCAD-CENSUS-0211 [load] the saved text loads without a bad line",
-   "test_seconds": 0.03,
+   "test_seconds": 0.04,
    "seconds": 0.04
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+   "line": 164,
+   "function": "dino8::kernel::censusseventyninesettings::Store::Load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 1), canon, msg)) { ++bad; continue; }",
+   "mutated": "      if (!sp || !ms::Canonical(*sp, t.substr(eq + 0), canon, msg)) { ++bad; continue; }",
+   "mutant_id": 105,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [load] the saved text loads without a bad line",
+   "test_seconds": 0.04,
+   "seconds": 0.04,
+   "confirmed_alone": true
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
@@ -3427,7 +3427,7 @@
    "desc": "delete statement",
    "original": "      values_[sp->key] = canon;",
    "mutated": "      ;",
-   "mutant_id": 38,
+   "mutant_id": 40,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
@@ -3445,7 +3445,7 @@
    "desc": "return <expr> -> return {}",
    "original": "    return bad;",
    "mutated": "    return {};",
-   "mutant_id": 42,
+   "mutant_id": 44,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
@@ -3463,14 +3463,14 @@
    "desc": "delete statement",
    "original": "    journal_.clear();",
    "mutated": "    ;",
-   "mutant_id": 18,
+   "mutant_id": 2,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [text ] the lists are empty after a load",
-   "test_seconds": 0.04,
-   "seconds": 0.05,
+   "test_seconds": 0.07,
+   "seconds": 0.07,
    "confirmed_alone": true
   },
   {
@@ -3481,14 +3481,14 @@
    "desc": "0 -> 1",
    "original": "    cursor_ = 0;",
    "mutated": "    cursor_ = 1;",
-   "mutant_id": 5,
+   "mutant_id": 16,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: D8-AUTOCAD-CENSUS-0211 [sysvar.autocompletemode] a new model has empty lists",
-   "test_seconds": 0.04,
-   "seconds": 0.04
+   "test_seconds": 0.05,
+   "seconds": 0.05
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
@@ -3498,32 +3498,14 @@
    "desc": "delete statement",
    "original": "    cursor_ = 0;",
    "mutated": "    ;",
-   "mutant_id": 48,
+   "mutant_id": 46,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineSysvarAutocompletemode",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-0211 [text ] the lists are empty after a load",
-   "test_seconds": 0.06,
-   "seconds": 0.06,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
-   "line": 189,
-   "function": "dino8::kernel::censusseventyninesettings::LayerShown(dino8::kernel::censusseventyninesettings::Store const&, bool)",
-   "operator": "relational",
-   "desc": "!= -> ==",
-   "original": "inline bool LayerShown(const Store& m, bool matches) { return matches != (m.Get(\"layers.invert_filter\") == \"true\"); }",
-   "mutated": "inline bool LayerShown(const Store& m, bool matches) { return matches == (m.Get(\"layers.invert_filter\") == \"true\"); }",
-   "mutant_id": 9,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusSeventyNineLayersInvertFilter",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1185 [invert true matches 0] the layer is shown or hidden as the oracle says",
-   "test_seconds": 3.68,
-   "seconds": 3.72,
+   "test_seconds": 0.05,
+   "seconds": 0.05,
    "confirmed_alone": true
   },
   {
@@ -3534,68 +3516,32 @@
    "desc": "== -> !=",
    "original": "inline bool LayerShown(const Store& m, bool matches) { return matches != (m.Get(\"layers.invert_filter\") == \"true\"); }",
    "mutated": "inline bool LayerShown(const Store& m, bool matches) { return matches != (m.Get(\"layers.invert_filter\") != \"true\"); }",
-   "mutant_id": 52,
+   "mutant_id": 6,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineLayersInvertFilter",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1185 [invert true matches 0] the layer is shown or hidden as the oracle says",
-   "test_seconds": 3.49,
-   "seconds": 3.53,
+   "test_seconds": 2.74,
+   "seconds": 2.78,
    "confirmed_alone": true
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
-   "line": 193,
-   "function": "dino8::kernel::censusseventyninesettings::ExtensionLineDrawn(dino8::kernel::censusseventyninesettings::Store const&, int)",
-   "operator": "unary-minus",
-   "desc": "insert unary minus before 1",
-   "original": "  return m.Get(which == 1 ? \"dimstyle.suppress_extension_line_1\" : \"dimstyle.suppress_extension_line_2\") != \"true\";",
-   "mutated": "  return m.Get(which == -1 ? \"dimstyle.suppress_extension_line_1\" : \"dimstyle.suppress_extension_line_2\") != \"true\";",
-   "mutant_id": 14,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusSeventyNineDimstyleSuppressExtensionLine1",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1005 [suppress true] the line is drawn or not as the oracle says",
-   "test_seconds": 3.26,
-   "seconds": 3.29,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
-   "line": 193,
-   "function": "dino8::kernel::censusseventyninesettings::ExtensionLineDrawn(dino8::kernel::censusseventyninesettings::Store const&, int)",
+   "line": 189,
+   "function": "dino8::kernel::censusseventyninesettings::LayerShown(dino8::kernel::censusseventyninesettings::Store const&, bool)",
    "operator": "relational",
-   "desc": "== -> !=",
-   "original": "  return m.Get(which == 1 ? \"dimstyle.suppress_extension_line_1\" : \"dimstyle.suppress_extension_line_2\") != \"true\";",
-   "mutated": "  return m.Get(which != 1 ? \"dimstyle.suppress_extension_line_1\" : \"dimstyle.suppress_extension_line_2\") != \"true\";",
-   "mutant_id": 56,
+   "desc": "!= -> ==",
+   "original": "inline bool LayerShown(const Store& m, bool matches) { return matches != (m.Get(\"layers.invert_filter\") == \"true\"); }",
+   "mutated": "inline bool LayerShown(const Store& m, bool matches) { return matches == (m.Get(\"layers.invert_filter\") == \"true\"); }",
+   "mutant_id": 50,
    "path": "schemata",
-   "killed_by": "extra::FamCensusSeventyNineDimstyleSuppressExtensionLine1",
+   "killed_by": "extra::FamCensusSeventyNineLayersInvertFilter",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1005 [suppress true] the line is drawn or not as the oracle says",
-   "test_seconds": 3.48,
-   "seconds": 3.51,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
-   "line": 193,
-   "function": "dino8::kernel::censusseventyninesettings::ExtensionLineDrawn(dino8::kernel::censusseventyninesettings::Store const&, int)",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}",
-   "original": "  return m.Get(which == 1 ? \"dimstyle.suppress_extension_line_1\" : \"dimstyle.suppress_extension_line_2\") != \"true\";",
-   "mutated": "  return {};",
-   "mutant_id": 75,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusSeventyNineDimstyleSuppressExtensionLine1",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1005 [suppress true] the other extension line is still drawn",
-   "test_seconds": 2.91,
-   "seconds": 2.95,
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1185 [invert true matches 0] the layer is shown or hidden as the oracle says",
+   "test_seconds": 2.76,
+   "seconds": 2.8,
    "confirmed_alone": true
   },
   {
@@ -3606,14 +3552,68 @@
    "desc": "1 -> 2",
    "original": "  return m.Get(which == 1 ? \"dimstyle.suppress_extension_line_1\" : \"dimstyle.suppress_extension_line_2\") != \"true\";",
    "mutated": "  return m.Get(which == 2 ? \"dimstyle.suppress_extension_line_1\" : \"dimstyle.suppress_extension_line_2\") != \"true\";",
-   "mutant_id": 89,
+   "mutant_id": 5,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineDimstyleSuppressExtensionLine1",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1005 [suppress true] the line is drawn or not as the oracle says",
-   "test_seconds": 2.75,
-   "seconds": 2.78,
+   "test_seconds": 2.29,
+   "seconds": 2.32,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+   "line": 193,
+   "function": "dino8::kernel::censusseventyninesettings::ExtensionLineDrawn(dino8::kernel::censusseventyninesettings::Store const&, int)",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "  return m.Get(which == 1 ? \"dimstyle.suppress_extension_line_1\" : \"dimstyle.suppress_extension_line_2\") != \"true\";",
+   "mutated": "  return m.Get(which == 1 ? \"dimstyle.suppress_extension_line_1\" : \"dimstyle.suppress_extension_line_2\") == \"true\";",
+   "mutant_id": 49,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusSeventyNineDimstyleSuppressExtensionLine1",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1005 [suppress true] the line is drawn or not as the oracle says",
+   "test_seconds": 2.4,
+   "seconds": 2.44,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+   "line": 193,
+   "function": "dino8::kernel::censusseventyninesettings::ExtensionLineDrawn(dino8::kernel::censusseventyninesettings::Store const&, int)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return m.Get(which == 1 ? \"dimstyle.suppress_extension_line_1\" : \"dimstyle.suppress_extension_line_2\") != \"true\";",
+   "mutated": "  return {};",
+   "mutant_id": 71,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusSeventyNineDimstyleSuppressExtensionLine1",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1005 [suppress true] the other extension line is still drawn",
+   "test_seconds": 2.31,
+   "seconds": 2.34,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+   "line": 193,
+   "function": "dino8::kernel::censusseventyninesettings::ExtensionLineDrawn(dino8::kernel::censusseventyninesettings::Store const&, int)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "  return m.Get(which == 1 ? \"dimstyle.suppress_extension_line_1\" : \"dimstyle.suppress_extension_line_2\") != \"true\";",
+   "mutated": "  return m.Get(which == -1 ? \"dimstyle.suppress_extension_line_1\" : \"dimstyle.suppress_extension_line_2\") != \"true\";",
+   "mutant_id": 86,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusSeventyNineDimstyleSuppressExtensionLine1",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1005 [suppress true] the line is drawn or not as the oracle says",
+   "test_seconds": 2.16,
+   "seconds": 2.2,
    "confirmed_alone": true
   },
   {
@@ -3630,8 +3630,8 @@
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1005 [suppress true] the line is drawn or not as the oracle says",
-   "test_seconds": 3.01,
-   "seconds": 3.05,
+   "test_seconds": 2.7,
+   "seconds": 2.74,
    "confirmed_alone": true
   },
   {
@@ -3639,35 +3639,17 @@
    "line": 193,
    "function": "dino8::kernel::censusseventyninesettings::ExtensionLineDrawn(dino8::kernel::censusseventyninesettings::Store const&, int)",
    "operator": "relational",
-   "desc": "!= -> ==",
+   "desc": "== -> !=",
    "original": "  return m.Get(which == 1 ? \"dimstyle.suppress_extension_line_1\" : \"dimstyle.suppress_extension_line_2\") != \"true\";",
-   "mutated": "  return m.Get(which == 1 ? \"dimstyle.suppress_extension_line_1\" : \"dimstyle.suppress_extension_line_2\") == \"true\";",
+   "mutated": "  return m.Get(which != 1 ? \"dimstyle.suppress_extension_line_1\" : \"dimstyle.suppress_extension_line_2\") != \"true\";",
    "mutant_id": 101,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineDimstyleSuppressExtensionLine1",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1005 [suppress true] the line is drawn or not as the oracle says",
-   "test_seconds": 2.85,
-   "seconds": 2.88,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
-   "line": 203,
-   "function": "dino8::kernel::censusseventyninesettings::ExtensionLineEnd(dino8::kernel::censusseventyninesettings::Store const&, dino8::kernel::censusseventyninesettings::Point const&, dino8::kernel::censusseventyninesettings::Point const&)",
-   "operator": "arith",
-   "desc": "- -> +",
-   "original": "  const double dx = on_dimension_line.x - origin.x, dy = on_dimension_line.y - origin.y;",
-   "mutated": "  const double dx = on_dimension_line.x - origin.x, dy = on_dimension_line.y + origin.y;",
-   "mutant_id": 15,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusSeventyNineDimstyleExtensionBeyondDimensionLine",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1007 [extend 1.25 from (1.0, 1.0) to (1.0, 1.0)] end point (1.000000, 1.000000), got (1.000000, 2.250000)",
-   "test_seconds": 3.18,
-   "seconds": 3.21,
+   "test_seconds": 2.54,
+   "seconds": 2.57,
    "confirmed_alone": true
   },
   {
@@ -3678,14 +3660,32 @@
    "desc": "- -> +",
    "original": "  const double dx = on_dimension_line.x - origin.x, dy = on_dimension_line.y - origin.y;",
    "mutated": "  const double dx = on_dimension_line.x + origin.x, dy = on_dimension_line.y - origin.y;",
-   "mutant_id": 57,
+   "mutant_id": 3,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineDimstyleExtensionBeyondDimensionLine",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1007 [extend 1.25 from (1.0, 1.0) to (1.0, 1.0)] end point (1.000000, 1.000000), got (2.250000, 1.000000)",
-   "test_seconds": 2.88,
-   "seconds": 2.91,
+   "test_seconds": 2.2,
+   "seconds": 2.24,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+   "line": 203,
+   "function": "dino8::kernel::censusseventyninesettings::ExtensionLineEnd(dino8::kernel::censusseventyninesettings::Store const&, dino8::kernel::censusseventyninesettings::Point const&, dino8::kernel::censusseventyninesettings::Point const&)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  const double dx = on_dimension_line.x - origin.x, dy = on_dimension_line.y - origin.y;",
+   "mutated": "  const double dx = on_dimension_line.x - origin.x, dy = on_dimension_line.y + origin.y;",
+   "mutant_id": 47,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusSeventyNineDimstyleExtensionBeyondDimensionLine",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1007 [extend 1.25 from (1.0, 1.0) to (1.0, 1.0)] end point (1.000000, 1.000000), got (1.000000, 2.250000)",
+   "test_seconds": 2.26,
+   "seconds": 2.3,
    "confirmed_alone": true
   },
   {
@@ -3696,14 +3696,14 @@
    "desc": "* -> /",
    "original": "  const double len = std::sqrt(dx * dx + dy * dy);",
    "mutated": "  const double len = std::sqrt(dx / dx + dy * dy);",
-   "mutant_id": 1,
+   "mutant_id": 24,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineDimstyleExtensionBeyondDimensionLine",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1007 [extend 0 from (0.0, 0.0) to (0.0, 10.0)] end point (0.000000, 10.000000), got (-nan, -nan)",
-   "test_seconds": 2.72,
-   "seconds": 2.75,
+   "test_seconds": 2.63,
+   "seconds": 2.67,
    "confirmed_alone": true
   },
   {
@@ -3714,14 +3714,14 @@
    "desc": "+ -> -",
    "original": "  const double len = std::sqrt(dx * dx + dy * dy);",
    "mutated": "  const double len = std::sqrt(dx * dx - dy * dy);",
-   "mutant_id": 45,
+   "mutant_id": 61,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineDimstyleExtensionBeyondDimensionLine",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1007 [extend 0 from (0.0, 0.0) to (0.0, 10.0)] end point (0.000000, 10.000000), got (-nan, -nan)",
-   "test_seconds": 2.89,
-   "seconds": 2.92,
+   "test_seconds": 3.13,
+   "seconds": 3.16,
    "confirmed_alone": true
   },
   {
@@ -3732,14 +3732,14 @@
    "desc": "* -> /",
    "original": "  const double len = std::sqrt(dx * dx + dy * dy);",
    "mutated": "  const double len = std::sqrt(dx * dx + dy / dy);",
-   "mutant_id": 68,
+   "mutant_id": 77,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineDimstyleExtensionBeyondDimensionLine",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1007 [extend 0 from (1.0, 1.0) to (1.0, 1.0)] end point (1.000000, 1.000000), got (-nan, -nan)",
-   "test_seconds": 3.29,
-   "seconds": 3.32,
+   "test_seconds": 2.86,
+   "seconds": 2.9,
    "confirmed_alone": true
   },
   {
@@ -3750,32 +3750,14 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (len == 0) return on_dimension_line;",
    "mutated": "  if (!(len == 0)) return on_dimension_line;",
-   "mutant_id": 28,
+   "mutant_id": 17,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineDimstyleExtensionBeyondDimensionLine",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1007 [extend 0 from (1.0, 1.0) to (1.0, 1.0)] end point (1.000000, 1.000000), got (-nan, -nan)",
-   "test_seconds": 2.22,
-   "seconds": 2.25,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
-   "line": 205,
-   "function": "dino8::kernel::censusseventyninesettings::ExtensionLineEnd(dino8::kernel::censusseventyninesettings::Store const&, dino8::kernel::censusseventyninesettings::Point const&, dino8::kernel::censusseventyninesettings::Point const&)",
-   "operator": "relational",
-   "desc": "== -> !=",
-   "original": "  if (len == 0) return on_dimension_line;",
-   "mutated": "  if (len != 0) return on_dimension_line;",
-   "mutant_id": 63,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusSeventyNineDimstyleExtensionBeyondDimensionLine",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1007 [extend 0 from (1.0, 1.0) to (1.0, 1.0)] end point (1.000000, 1.000000), got (-nan, -nan)",
-   "test_seconds": 2.15,
-   "seconds": 2.18,
+   "test_seconds": 2.87,
+   "seconds": 2.9,
    "confirmed_alone": true
   },
   {
@@ -3786,14 +3768,14 @@
    "desc": "return <expr> -> return {}",
    "original": "  if (len == 0) return on_dimension_line;",
    "mutated": "  if (len == 0) return {};",
-   "mutant_id": 79,
+   "mutant_id": 58,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineDimstyleExtensionBeyondDimensionLine",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1007 [extend 0 from (1.0, 1.0) to (1.0, 1.0)] end point (1.000000, 1.000000), got (0.000000, 0.000000)",
-   "test_seconds": 2.22,
-   "seconds": 2.25,
+   "test_seconds": 2.79,
+   "seconds": 2.83,
    "confirmed_alone": true
   },
   {
@@ -3804,32 +3786,32 @@
    "desc": "0 -> 1",
    "original": "  if (len == 0) return on_dimension_line;",
    "mutated": "  if (len == 1) return on_dimension_line;",
-   "mutant_id": 90,
+   "mutant_id": 69,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineDimstyleExtensionBeyondDimensionLine",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1007 [extend 0 from (1.0, 1.0) to (1.0, 1.0)] end point (1.000000, 1.000000), got (-nan, -nan)",
-   "test_seconds": 2.2,
-   "seconds": 2.23,
+   "test_seconds": 2.65,
+   "seconds": 2.68,
    "confirmed_alone": true
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
-   "line": 207,
+   "line": 205,
    "function": "dino8::kernel::censusseventyninesettings::ExtensionLineEnd(dino8::kernel::censusseventyninesettings::Store const&, dino8::kernel::censusseventyninesettings::Point const&, dino8::kernel::censusseventyninesettings::Point const&)",
-   "operator": "arith",
-   "desc": "+ -> -",
-   "original": "  return {on_dimension_line.x + e * dx / len, on_dimension_line.y + e * dy / len};",
-   "mutated": "  return {on_dimension_line.x - e * dx / len, on_dimension_line.y + e * dy / len};",
-   "mutant_id": 23,
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  if (len == 0) return on_dimension_line;",
+   "mutated": "  if (len != 0) return on_dimension_line;",
+   "mutant_id": 85,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineDimstyleExtensionBeyondDimensionLine",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1007 [extend 1.25 from (0.0, 0.0) to (3.0, 4.0)] end point (3.750000, 5.000000), got (2.250000, 5.000000)",
-   "test_seconds": 2.23,
-   "seconds": 2.26,
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1007 [extend 0 from (1.0, 1.0) to (1.0, 1.0)] end point (1.000000, 1.000000), got (-nan, -nan)",
+   "test_seconds": 2.76,
+   "seconds": 2.8,
    "confirmed_alone": true
   },
   {
@@ -3840,14 +3822,14 @@
    "desc": "return <expr> -> return {}",
    "original": "  return {on_dimension_line.x + e * dx / len, on_dimension_line.y + e * dy / len};",
    "mutated": "  return {};",
-   "mutant_id": 60,
+   "mutant_id": 29,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineDimstyleExtensionBeyondDimensionLine",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1007 [extend 0 from (0.0, 0.0) to (0.0, 10.0)] end point (0.000000, 10.000000), got (0.000000, 0.000000)",
-   "test_seconds": 2.16,
-   "seconds": 2.19,
+   "test_seconds": 2.93,
+   "seconds": 2.97,
    "confirmed_alone": true
   },
   {
@@ -3858,14 +3840,14 @@
    "desc": "* -> /",
    "original": "  return {on_dimension_line.x + e * dx / len, on_dimension_line.y + e * dy / len};",
    "mutated": "  return {on_dimension_line.x + e / dx / len, on_dimension_line.y + e * dy / len};",
-   "mutant_id": 76,
+   "mutant_id": 64,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineDimstyleExtensionBeyondDimensionLine",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1007 [extend 0 from (0.0, 0.0) to (0.0, 10.0)] end point (0.000000, 10.000000), got (-nan, 10.000000)",
-   "test_seconds": 2.19,
-   "seconds": 2.23,
+   "test_seconds": 3.43,
+   "seconds": 3.47,
    "confirmed_alone": true
   },
   {
@@ -3876,50 +3858,14 @@
    "desc": "/ -> *",
    "original": "  return {on_dimension_line.x + e * dx / len, on_dimension_line.y + e * dy / len};",
    "mutated": "  return {on_dimension_line.x + e * dx / len, on_dimension_line.y + e * dy * len};",
-   "mutant_id": 84,
+   "mutant_id": 80,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineDimstyleExtensionBeyondDimensionLine",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1007 [extend 1.25 from (0.0, 0.0) to (0.0, 10.0)] end point (0.000000, 11.250000), got (0.000000, 135.000000)",
-   "test_seconds": 2.1,
-   "seconds": 2.13,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
-   "line": 207,
-   "function": "dino8::kernel::censusseventyninesettings::ExtensionLineEnd(dino8::kernel::censusseventyninesettings::Store const&, dino8::kernel::censusseventyninesettings::Point const&, dino8::kernel::censusseventyninesettings::Point const&)",
-   "operator": "arith",
-   "desc": "* -> /",
-   "original": "  return {on_dimension_line.x + e * dx / len, on_dimension_line.y + e * dy / len};",
-   "mutated": "  return {on_dimension_line.x + e * dx / len, on_dimension_line.y + e / dy / len};",
-   "mutant_id": 94,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusSeventyNineDimstyleExtensionBeyondDimensionLine",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1007 [extend 0 from (0.0, 0.0) to (-0.001, 0.0)] end point (-0.001000, 0.000000), got (-0.001000, -nan)",
-   "test_seconds": 2.23,
-   "seconds": 2.26,
-   "confirmed_alone": true
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
-   "line": 207,
-   "function": "dino8::kernel::censusseventyninesettings::ExtensionLineEnd(dino8::kernel::censusseventyninesettings::Store const&, dino8::kernel::censusseventyninesettings::Point const&, dino8::kernel::censusseventyninesettings::Point const&)",
-   "operator": "arith",
-   "desc": "+ -> -",
-   "original": "  return {on_dimension_line.x + e * dx / len, on_dimension_line.y + e * dy / len};",
-   "mutated": "  return {on_dimension_line.x + e * dx / len, on_dimension_line.y - e * dy / len};",
-   "mutant_id": 99,
-   "path": "schemata",
-   "killed_by": "extra::FamCensusSeventyNineDimstyleExtensionBeyondDimensionLine",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1007 [extend 1.25 from (0.0, 0.0) to (0.0, 10.0)] end point (0.000000, 11.250000), got (0.000000, 8.750000)",
-   "test_seconds": 2.13,
-   "seconds": 2.16,
+   "test_seconds": 3.22,
+   "seconds": 3.26,
    "confirmed_alone": true
   },
   {
@@ -3930,14 +3876,68 @@
    "desc": "/ -> *",
    "original": "  return {on_dimension_line.x + e * dx / len, on_dimension_line.y + e * dy / len};",
    "mutated": "  return {on_dimension_line.x + e * dx * len, on_dimension_line.y + e * dy / len};",
-   "mutant_id": 102,
+   "mutant_id": 91,
    "path": "schemata",
    "killed_by": "extra::FamCensusSeventyNineDimstyleExtensionBeyondDimensionLine",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1007 [extend 1.25 from (0.0, 0.0) to (3.0, 4.0)] end point (3.750000, 5.000000), got (21.750000, 5.000000)",
-   "test_seconds": 2.16,
-   "seconds": 2.19,
+   "test_seconds": 3.08,
+   "seconds": 3.11,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+   "line": 207,
+   "function": "dino8::kernel::censusseventyninesettings::ExtensionLineEnd(dino8::kernel::censusseventyninesettings::Store const&, dino8::kernel::censusseventyninesettings::Point const&, dino8::kernel::censusseventyninesettings::Point const&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  return {on_dimension_line.x + e * dx / len, on_dimension_line.y + e * dy / len};",
+   "mutated": "  return {on_dimension_line.x - e * dx / len, on_dimension_line.y + e * dy / len};",
+   "mutant_id": 95,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusSeventyNineDimstyleExtensionBeyondDimensionLine",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1007 [extend 1.25 from (0.0, 0.0) to (3.0, 4.0)] end point (3.750000, 5.000000), got (2.250000, 5.000000)",
+   "test_seconds": 3.15,
+   "seconds": 3.19,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+   "line": 207,
+   "function": "dino8::kernel::censusseventyninesettings::ExtensionLineEnd(dino8::kernel::censusseventyninesettings::Store const&, dino8::kernel::censusseventyninesettings::Point const&, dino8::kernel::censusseventyninesettings::Point const&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  return {on_dimension_line.x + e * dx / len, on_dimension_line.y + e * dy / len};",
+   "mutated": "  return {on_dimension_line.x + e * dx / len, on_dimension_line.y - e * dy / len};",
+   "mutant_id": 100,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusSeventyNineDimstyleExtensionBeyondDimensionLine",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1007 [extend 1.25 from (0.0, 0.0) to (0.0, 10.0)] end point (0.000000, 11.250000), got (0.000000, 8.750000)",
+   "test_seconds": 2.6,
+   "seconds": 2.64,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+   "line": 207,
+   "function": "dino8::kernel::censusseventyninesettings::ExtensionLineEnd(dino8::kernel::censusseventyninesettings::Store const&, dino8::kernel::censusseventyninesettings::Point const&, dino8::kernel::censusseventyninesettings::Point const&)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  return {on_dimension_line.x + e * dx / len, on_dimension_line.y + e * dy / len};",
+   "mutated": "  return {on_dimension_line.x + e * dx / len, on_dimension_line.y + e / dy / len};",
+   "mutant_id": 103,
+   "path": "schemata",
+   "killed_by": "extra::FamCensusSeventyNineDimstyleExtensionBeyondDimensionLine",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-CENSUS-1007 [extend 0 from (0.0, 0.0) to (-0.001, 0.0)] end point (-0.001000, 0.000000), got (-0.001000, -nan)",
+   "test_seconds": 2.53,
+   "seconds": 2.57,
    "confirmed_alone": true
   }
  ]

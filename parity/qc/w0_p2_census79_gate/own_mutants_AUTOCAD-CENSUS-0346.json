@@ -3,6 +3,14 @@
 "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
 "line": 30,
 "original": "MkChoice(\"sysvar.exportpagesetup\", {\"current\", \"prompt\", \"default\"}, \"current\"),",
+"mutated": "MkChoice(\"sysvar.exportpagesetup\", {\"current\", \"prompt\", \"default\", \"zzextra\"}, \"current\"),",
+"status": "killed",
+"round": "one word added"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 30,
+"original": "MkChoice(\"sysvar.exportpagesetup\", {\"current\", \"prompt\", \"default\"}, \"current\"),",
 "mutated": "MkChoice(\"sysvar.exportpagesetup\", {\"current\", \"prompt\", \"default\"}, \"prompt\"),",
 "status": "killed",
 "round": "default changed"

@@ -4,7 +4,7 @@
  "scope_note": "These credits cover 60 AutoCAD census rows (system variables, Options dialog switches, dimension style settings and layer-filter switches) whose feature the kernel has as a typed settings table; each row is rewritten into a measurable clause set (declared kind and default, accepted and refused texts, save and reload, load counting, undo and redo, and for four rows a closed-form effect) and pinned by tables from an independent Python model; none claims equality with the reference application.",
  "claim_map": {
   "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
-  "note": "Claimed code: all of drafting_settings_census79.h from the declared settings table (line 22) to the end of the file (line 210): the table, FindSpec, the Store (Set, Undo, Redo, Save, Load) and the three closed-form effects (LayerShown, ExtensionLineDrawn, ExtensionLineEnd); and the part of model_settings_table.h that the table and the store use: TrimBlanks and Lower (lines 36-46), the builders MkSwitch, MkChoice, MkWhole, MkReal, MkColour and MkText with RealText (lines 48-108), AllDigits and Canonical for every kind (lines 184-267). Not claimed and not run by these tests: the sketch registry of that header (lines 111-182) and its Model class. Every mutant the tool generates (--max-per-line 100, --max 3000 above the candidate count, nothing sampled out), at the branch code tip, run with a clean worktree. Only lines executed by the tests get a mutant. The initialiser lines of the table and the precision literal of RealText are also covered by 259 own mutants (tools/xo/family_harness/own_mutants_censusseventynine.py: default, key, bounds, word list, length limit, empty-text flag, exclusive-bound flag and real text precision, for every setting at once). Survivors are labelled in censusseventynine_survivor_labels.json; undefined-behaviour survivors (line 39 of model_settings_table.h) are killed by a library assertion abort (-D_GLIBCXX_ASSERTIONS together with -fsanitize=address,undefined).",
+  "note": "Claimed code: all of drafting_settings_census79.h from the declared settings table (line 22) to the end of the file (line 210): the table, FindSpec, the Store (Set, Undo, Redo, Save, Load) and the three closed-form effects (LayerShown, ExtensionLineDrawn, ExtensionLineEnd); and the part of model_settings_table.h that the table and the store use: TrimBlanks and Lower (lines 36-46), the builders MkSwitch, MkChoice, MkWhole, MkReal, MkColour and MkText with RealText (lines 48-108), AllDigits and Canonical for every kind (lines 184-267). Not claimed and not run by these tests: the sketch registry of that header (lines 111-182) and its Model class. Every mutant the tool generates (--max-per-line 100, --max 3000 above the candidate count, nothing sampled out), at the branch code tip, run with a clean worktree. Only lines executed by the tests get a mutant. The initialiser lines of the table and the precision literal of RealText are also covered by 302 own mutants (tools/xo/family_harness/own_mutants_censusseventynine.py: default, key, bounds, word list including one word added, length limit, empty-text flag, exclusive-bound flag, real text precision, the control-character bounds of text and the digit count of colours, for every setting at once). Survivors are labelled in censusseventynine_survivor_labels.json; undefined-behaviour survivors (line 39 of model_settings_table.h) are killed by a library assertion abort (-D_GLIBCXX_ASSERTIONS together with -fsanitize=address,undefined).",
   "tests_run": "all 60 tests of the family",
   "groups": [
    {
@@ -224,8 +224,8 @@
     "parity/qc/w0_p2_census79_gate/draft79.json",
     "parity/qc/w0_p2_census79_gate/settings38.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-1931"
    ]
@@ -265,8 +265,8 @@
     "parity/qc/w0_p2_census79_gate/draft79.json",
     "parity/qc/w0_p2_census79_gate/settings38.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-1932"
    ]
@@ -306,8 +306,8 @@
     "parity/qc/w0_p2_census79_gate/draft79.json",
     "parity/qc/w0_p2_census79_gate/settings38.json"
    ],
-   "own_mutants": 5,
-   "own_killed": 5,
+   "own_mutants": 9,
+   "own_killed": 9,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-1933"
    ]
@@ -388,8 +388,8 @@
     "parity/qc/w0_p2_census79_gate/draft79.json",
     "parity/qc/w0_p2_census79_gate/settings38.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-1935"
    ]
@@ -429,8 +429,8 @@
     "parity/qc/w0_p2_census79_gate/draft79.json",
     "parity/qc/w0_p2_census79_gate/settings38.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-1936"
    ]
@@ -921,8 +921,8 @@
     "parity/qc/w0_p2_census79_gate/draft79.json",
     "parity/qc/w0_p2_census79_gate/settings38.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-1948"
    ]
@@ -1331,8 +1331,8 @@
     "parity/qc/w0_p2_census79_gate/draft79.json",
     "parity/qc/w0_p2_census79_gate/settings38.json"
    ],
-   "own_mutants": 5,
-   "own_killed": 5,
+   "own_mutants": 9,
+   "own_killed": 9,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-1958"
    ]
@@ -1372,8 +1372,8 @@
     "parity/qc/w0_p2_census79_gate/draft79.json",
     "parity/qc/w0_p2_census79_gate/settings38.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-1959"
    ]
@@ -1536,8 +1536,8 @@
     "parity/qc/w0_p2_census79_gate/draft79.json",
     "parity/qc/w0_p2_census79_gate/settings38.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-1963"
    ]
@@ -1618,8 +1618,8 @@
     "parity/qc/w0_p2_census79_gate/draft79.json",
     "parity/qc/w0_p2_census79_gate/settings38.json"
    ],
-   "own_mutants": 5,
-   "own_killed": 5,
+   "own_mutants": 9,
+   "own_killed": 9,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-1965"
    ]
@@ -1905,8 +1905,8 @@
     "parity/qc/w0_p2_census79_gate/draft79.json",
     "parity/qc/w0_p2_census79_gate/settings38.json"
    ],
-   "own_mutants": 2,
-   "own_killed": 2,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-1972"
    ]
@@ -1946,8 +1946,8 @@
     "parity/qc/w0_p2_census79_gate/draft79.json",
     "parity/qc/w0_p2_census79_gate/settings38.json"
    ],
-   "own_mutants": 2,
-   "own_killed": 2,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-1973"
    ]
@@ -2069,8 +2069,8 @@
     "parity/qc/w0_p2_census79_gate/draft79.json",
     "parity/qc/w0_p2_census79_gate/settings38.json"
    ],
-   "own_mutants": 2,
-   "own_killed": 2,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-1976"
    ]
@@ -2110,8 +2110,8 @@
     "parity/qc/w0_p2_census79_gate/draft79.json",
     "parity/qc/w0_p2_census79_gate/settings38.json"
    ],
-   "own_mutants": 5,
-   "own_killed": 5,
+   "own_mutants": 9,
+   "own_killed": 9,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-1977"
    ]
@@ -2151,8 +2151,8 @@
     "parity/qc/w0_p2_census79_gate/draft79.json",
     "parity/qc/w0_p2_census79_gate/settings38.json"
    ],
-   "own_mutants": 5,
-   "own_killed": 5,
+   "own_mutants": 9,
+   "own_killed": 9,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-1978"
    ]
@@ -2532,8 +2532,8 @@
     "parity/qc/w0_p2_census79_gate/draft79.json",
     "parity/qc/w0_p2_census79_gate/settings38.json"
    ],
-   "own_mutants": 4,
-   "own_killed": 4,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-1987"
    ]

@@ -3,6 +3,14 @@
 "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
 "line": 26,
 "original": "MkChoice(\"sysvar.constraintnameformat\", {\"name\", \"value\", \"name_and_value\"}, \"name_and_value\"),",
+"mutated": "MkChoice(\"sysvar.constraintnameformat\", {\"name\", \"value\", \"name_and_value\", \"zzextra\"}, \"name_and_value\"),",
+"status": "killed",
+"round": "one word added"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 26,
+"original": "MkChoice(\"sysvar.constraintnameformat\", {\"name\", \"value\", \"name_and_value\"}, \"name_and_value\"),",
 "mutated": "MkChoice(\"sysvar.constraintnameformat\", {\"name\", \"value\", \"name_and_value\"}, \"name\"),",
 "status": "killed",
 "round": "default changed"

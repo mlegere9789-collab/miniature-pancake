@@ -3,6 +3,14 @@
 "file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
 "line": 58,
 "original": "MkChoice(\"sysvar.vshideprecision\", {\"single\", \"double\"}, \"single\"),",
+"mutated": "MkChoice(\"sysvar.vshideprecision\", {\"single\", \"double\", \"zzextra\"}, \"single\"),",
+"status": "killed",
+"round": "one word added"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/drafting_settings_census79.h",
+"line": 58,
+"original": "MkChoice(\"sysvar.vshideprecision\", {\"single\", \"double\"}, \"single\"),",
 "mutated": "MkChoice(\"sysvar.vshideprecision\", {\"single\", \"double\"}, \"double\"),",
 "status": "killed",
 "round": "default changed"
