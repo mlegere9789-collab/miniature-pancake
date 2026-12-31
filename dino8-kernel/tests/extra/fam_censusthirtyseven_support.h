@@ -154,7 +154,7 @@ inline void CheckPersistence(const char* row) {
     std::string load_text = "junk without an equals sign\nNOSUCHSETTING37=1\n";
     if (!s.ro) load_text += std::string(s.name) + "=" + s.seed_after + "\n";
     else if (s.saved) load_text += std::string(s.save_line) + "\n";
-    if (!s.ro && !refused.empty() && s.saved) load_text += std::string(s.name) + "=" + refused + "\n";
+    if (!s.ro && !refused.empty() && s.saved) load_text += std::string(s.name) + "=" + refused + "\n" + s.name + "=" + refused + "\n";
     const int applied = loader.LoadDrawing(load_text);
     Ck(applied == (applies ? 1 : 0), row, "applied", "the loader applied " + std::to_string(applied) + " lines, expected " + (applies ? "1" : "0"));
     Ck(Shown(loader, s) == (applies ? s.seed_after : s.default_imperial), row, "loaded", "after the load the value is " + Shown(loader, s));
