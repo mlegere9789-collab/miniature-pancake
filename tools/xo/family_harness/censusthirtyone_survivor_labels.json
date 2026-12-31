@@ -34,14 +34,5 @@
   "mutation": "return <expr> -> return {}",
   "label": "equivalent",
   "reason": "ParseDouble/ParseInt: `return {}` of a std::optional return type is a disengaged optional, which is exactly what `return std::nullopt` is, so the returned value is the same object state"
- },
- {
-  "gate": "doc",
-  "file": "dino8-kernel/include/dino8/kernel/editor_operators.h",
-  "line": 117,
-  "operator": "literal-int",
-  "mutation": "0 -> 1",
-  "label": "equivalent",
-  "reason": "Load: `w[3].rfind(\"next=\", 0) == 0` (and the same test of \"active=\") asks whether the word starts with the prefix; rfind(prefix, 1) returns the last match at position 0 or 1, and a match at position 1 together with one at position 0 would need the first two letters of the prefix to be equal, which they are not for \"active=\" and \"next=\"; a match at 1 alone gives 1, not 0, as a no-match gives npos, so the comparison with 0 gives the same truth value for every word"
  }
 ]
