@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
+"line": 71,
+"original": "mst::MkText(\"scene.background_scene\", \"\", 64, true),",
+"mutated": "mst::MkText(\"scene.background_scene\", \"X\", 64, true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
+"line": 71,
+"original": "mst::MkText(\"scene.background_scene\", \"\", 64, true),",
+"mutated": "mst::MkText(\"scene.background_scenex\", \"\", 64, true),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
+"line": 71,
+"original": "mst::MkText(\"scene.background_scene\", \"\", 64, true),",
+"mutated": "mst::MkText(\"scene.background_scene\", \"\", 65, true),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
+"line": 71,
+"original": "mst::MkText(\"scene.background_scene\", \"\", 64, true),",
+"mutated": "mst::MkText(\"scene.background_scene\", \"\", 63, true),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
+"line": 71,
+"original": "mst::MkText(\"scene.background_scene\", \"\", 64, true),",
+"mutated": "mst::MkText(\"scene.background_scene\", \"\", 64, false),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

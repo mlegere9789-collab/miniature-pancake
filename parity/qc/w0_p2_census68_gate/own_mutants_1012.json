@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
+"line": 40,
+"original": "mst::MkChoice(\"camera.lens_type\", {\"perspective\", \"orthographic\", \"panoramic\"}, \"perspective\"),",
+"mutated": "mst::MkChoice(\"camera.lens_type\", {\"perspective\", \"orthographic\", \"panoramic\"}, \"orthographic\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
+"line": 40,
+"original": "mst::MkChoice(\"camera.lens_type\", {\"perspective\", \"orthographic\", \"panoramic\"}, \"perspective\"),",
+"mutated": "mst::MkChoice(\"camera.lens_typex\", {\"perspective\", \"orthographic\", \"panoramic\"}, \"perspective\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
+"line": 40,
+"original": "mst::MkChoice(\"camera.lens_type\", {\"perspective\", \"orthographic\", \"panoramic\"}, \"perspective\"),",
+"mutated": "mst::MkChoice(\"camera.lens_type\", {\"perspectivez\", \"orthographic\", \"panoramic\"}, \"perspective\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
+"line": 40,
+"original": "mst::MkChoice(\"camera.lens_type\", {\"perspective\", \"orthographic\", \"panoramic\"}, \"perspective\"),",
+"mutated": "mst::MkChoice(\"camera.lens_type\", {\"perspective\", \"orthographic\"}, \"perspective\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

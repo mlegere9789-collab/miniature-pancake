@@ -1,0 +1,82 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
+"line": 52,
+"original": "mst::MkReal(\"camera.interocular_distance\", 0.065, 0, 100, false),",
+"mutated": "mst::MkReal(\"camera.interocular_distance\", 0.565, 0, 100, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
+"line": 52,
+"original": "mst::MkReal(\"camera.interocular_distance\", 0.065, 0, 100, false),",
+"mutated": "mst::MkReal(\"camera.interocular_distancex\", 0.065, 0, 100, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
+"line": 52,
+"original": "mst::MkReal(\"camera.interocular_distance\", 0.065, 0, 100, false),",
+"mutated": "mst::MkReal(\"camera.interocular_distance\", 0.065, 0.001, 100, false),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
+"line": 52,
+"original": "mst::MkReal(\"camera.interocular_distance\", 0.065, 0, 100, false),",
+"mutated": "mst::MkReal(\"camera.interocular_distance\", 0.065, -0.001, 100, false),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
+"line": 52,
+"original": "mst::MkReal(\"camera.interocular_distance\", 0.065, 0, 100, false),",
+"mutated": "mst::MkReal(\"camera.interocular_distance\", 0.065, 0, 100.1, false),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
+"line": 52,
+"original": "mst::MkReal(\"camera.interocular_distance\", 0.065, 0, 100, false),",
+"mutated": "mst::MkReal(\"camera.interocular_distance\", 0.065, 0, 99.9, false),",
+"status": "killed",
+"round": "upper bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
+"line": 52,
+"original": "mst::MkReal(\"camera.interocular_distance\", 0.065, 0, 100, false),",
+"mutated": "mst::MkReal(\"camera.interocular_distance\", 0.065, 0, 100, true),",
+"status": "killed",
+"round": "exclusive bound flag flipped"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 77,
+"original": "std::snprintf(b, sizeof b, \"%.10g\", v);",
+"mutated": "std::snprintf(b, sizeof b, \"%.11g\", v);",
+"status": "killed",
+"round": "real text precision raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 77,
+"original": "std::snprintf(b, sizeof b, \"%.10g\", v);",
+"mutated": "std::snprintf(b, sizeof b, \"%.9g\", v);",
+"status": "killed",
+"round": "real text precision lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 77,
+"original": "std::snprintf(b, sizeof b, \"%.10g\", v);",
+"mutated": "std::snprintf(b, sizeof b, \"%.17g\", v);",
+"status": "killed",
+"round": "real text precision raised far"
+}
+]
