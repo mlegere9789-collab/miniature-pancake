@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 147,
+"original": "MkSwitch(\"prefs.hardware_accel\", true),",
+"mutated": "MkSwitch(\"prefs.hardware_accel\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 147,
+"original": "MkSwitch(\"prefs.hardware_accel\", true),",
+"mutated": "MkSwitch(\"prefs.hardware_accelx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]
