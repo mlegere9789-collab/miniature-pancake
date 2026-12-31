@@ -77,7 +77,7 @@ for grp, s in asan_used:
     run = [r for r in asan_runs if (os.path.basename(r["file"]), r["line"], r["mutated"].strip()) == key and r.get("status", "").startswith("killed")][0]
     run = dict(run)
     run["group"] = grp
-    run["method"] = ("the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
+    run["method"] = ("the mutated file compiled with -fsanitize=address and linked with the family tests; this is an assertion kill only: the out-of-range read is inside an uninstrumented library call, plain -fsanitize=address,undefined does not abort and an ordinary build passes, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
                      if "assertion" in run["status"] else "the mutated file compiled with -fsanitize=address and linked with the family tests (abort = kill)")
     out["sanitizer_runs"].append(run)
 os.makedirs(os.path.dirname(a.out), exist_ok=True)
