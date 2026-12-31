@@ -60,7 +60,7 @@ def row_gates(rid):
 
 
 manifest = {"batch_id": a.batch_id, "branch": a.branch,
-            "scope_note": "These credits cover 48 Register rows for drafting, hatch, gradient, linetype, interface and export settings of the 2D drafting registry (cad2d_sysvars.h): each setting exists with a declared type, defaults in both unit systems and a declared value domain, refuses other input with a distinct error, and is or is not written to the drawing text and restored by a reload; the table of every case comes from an independent Python oracle with its own copy of the setting table; none claims equality with the reference application or says what the interface does with the setting.",
+            "scope_note": "These credits cover %d Register rows for drafting, hatch, gradient, linetype, interface and export settings of the 2D drafting registry (cad2d_sysvars.h): each setting exists with a declared type, defaults in both unit systems and a declared value domain, refuses other input with a distinct error, and is or is not written to the drawing text and restored by a reload; the table of every case comes from an independent Python oracle with its own copy of the setting table; none claims equality with the reference application or says what the interface does with the setting." % len(rows),
             "claim_map": claims, "rows": []}
 lines = []
 for r in rows:

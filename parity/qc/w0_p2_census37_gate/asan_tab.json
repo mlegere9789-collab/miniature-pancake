@@ -1,14 +1,6 @@
 [
  {
   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
-  "line": 75,
-  "original": "  while (b > a && std::isspace(static_cast<unsigned char>(s[b - 1]))) --b;",
-  "mutated": "  while (b >= a && std::isspace(static_cast<unsigned char>(s[b - 1]))) --b;",
-  "status": "killed (test failed)",
-  "detail": ""
- },
- {
-  "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
   "line": 74,
   "original": "  while (a < b && std::isspace(static_cast<unsigned char>(s[a]))) ++a;",
   "mutated": "  while (a <= b && std::isspace(static_cast<unsigned char>(s[a]))) ++a;",
@@ -29,6 +21,14 @@
   "original": "  while (a < b && std::isspace(static_cast<unsigned char>(s[a]))) ++a;",
   "mutated": "  while (a > b && std::isspace(static_cast<unsigned char>(s[a]))) ++a;",
   "status": "survived (clean under address and undefined-behaviour sanitizers)",
+  "detail": ""
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+  "line": 75,
+  "original": "  while (b > a && std::isspace(static_cast<unsigned char>(s[b - 1]))) --b;",
+  "mutated": "  while (b >= a && std::isspace(static_cast<unsigned char>(s[b - 1]))) --b;",
+  "status": "killed (test failed)",
   "detail": ""
  }
 ]

@@ -1,17 +1,17 @@
 {
  "batch_id": "p2-census37",
  "branch": "w0-p2-census37",
- "scope_note": "These credits cover 48 Register rows for drafting, hatch, gradient, linetype, interface and export settings of the 2D drafting registry (cad2d_sysvars.h): each setting exists with a declared type, defaults in both unit systems and a declared value domain, refuses other input with a distinct error, and is or is not written to the drawing text and restored by a reload; the table of every case comes from an independent Python oracle with its own copy of the setting table; none claims equality with the reference application or says what the interface does with the setting.",
+ "scope_note": "These credits cover 39 Register rows for drafting, hatch, gradient, linetype, interface and export settings of the 2D drafting registry (cad2d_sysvars.h): each setting exists with a declared type, defaults in both unit systems and a declared value domain, refuses other input with a distinct error, and is or is not written to the drawing text and restored by a reload; the table of every case comes from an independent Python oracle with its own copy of the setting table; none claims equality with the reference application or says what the interface does with the setting.",
  "claim_map": {
   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
-  "note": "Claimed code: the three text rules of cad2d_census37_rules.h (all lines), the census37 block of the setting table in cad2d_sysvars.h (lines 311-358 except the nine lines of the settings withdrawn from this batch, every one of the 39 settings), the Def struct with its builders Min, MinExcl, Max, Metric, Ro, Saved and TextRule and the constructors MkInt, MkReal and MkText (lines 37-51, 54-55, 60-61, 63-65), the text and number parsers and Trim they use (lines 68-95), Find (363-368) and the plain-setting paths of the registry class: the three setters, the two readers and the short readers, SaveDrawing and LoadDrawing for settings that are not per viewport or per space, Format and Key and Current for plain settings, NumberOk without the extra value rule, and Put for the text, whole-number and real kinds. Not claimed (no census37 setting uses them): the builders MetricPt, MetricText, PerVp, PerSpace, Mirror and Rule and MkPt (lines 52-53, 56-59, 66), per-viewport and per-space settings (SaveDrawing lines 443 and 445-449, LoadDrawing lines 459-465, 476-485 and 488-491, 493-494, Key lines 508-509), point settings (Format line 503, Put lines 530-532, ParsePoint), mirrored settings (Current line 513) and the extra value rule of NumberOk (line 521). Every other mutant the tool generates in the claimed lines was run (--max-per-line 100, --max 3000, both above the candidate count) at the branch tip.",
-  "tests_run": "all 48 tests of the family (filter FamCensusThirtySeven)",
+  "note": "Claimed code: the two text rules of cad2d_census37_rules.h (all lines), the census37 block of the setting table in cad2d_sysvars.h (lines 311-350, every one of the 39 settings; the nine settings withdrawn from this batch have no line in the table), the Def struct with its builders Min, MinExcl, Max, Metric, Ro, Saved and TextRule and the constructors MkInt, MkReal and MkText (lines 37-51, 54-55, 60-61, 63-65), the text and number parsers and Trim they use (lines 68-95), Find (354-359) and the plain-setting paths of the registry class: the three setters, the two readers and the short readers, SaveDrawing and LoadDrawing for settings that are not per viewport or per space, Format and Key and Current for plain settings, NumberOk without the extra value rule, and Put for the text, whole-number and real kinds. Not claimed (no census37 setting uses them): the builders MetricPt, MetricText, PerVp, PerSpace, Mirror and Rule and MkPt (lines 52-53, 56-59, 66), per-viewport and per-space settings (SaveDrawing lines 434 and 436-440, LoadDrawing lines 450-456, 467-476 and 479-482, 484-485, Key lines 499-500), point settings (Format line 494, Put lines 521-523, ParsePoint), mirrored settings (Current line 504) and the extra value rule of NumberOk (line 512). Every other mutant the tool generates in the claimed lines was run (--max-per-line 100, --max 3000, both above the candidate count) at the branch tip.",
+  "tests_run": "all 39 tests of the family (filter FamCensusThirtySeven)",
   "groups": [
    {
     "gate": "parity/qc/w0_p2_census37_gate/rules.json",
     "file": "dino8-kernel/include/dino8/kernel/cad2d_census37_rules.h",
     "lines": "all",
-    "what": "the linetype name, gradient colour and workspace name rules",
+    "what": "the linetype name and gradient colour rules",
     "excluded": "none",
     "rows": [
      "D8-AUTOCAD-CENSUS-0196",
@@ -58,7 +58,7 @@
    {
     "gate": "parity/qc/w0_p2_census37_gate/tab.json",
     "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
-    "lines": "37-51,54-55,60-61,63-65,68-95,311-312,314-316,318-326,329-330,332-335,337-339,341-346,348-358,363-368",
+    "lines": "37-51,54-55,60-61,63-65,68-95,311-350,354-359",
     "what": "the Def struct and its builders (Min, MinExcl, Max, Metric, Ro, Saved, TextRule) and MkInt, MkReal, MkText, the census37 setting table lines, the parsers and Trim, Find",
     "excluded": "none",
     "rows": [
@@ -106,7 +106,7 @@
    {
     "gate": "parity/qc/w0_p2_census37_gate/store.json",
     "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
-    "lines": "383-398,408-425,435-436,439-442,444,450-452,455-458,466-475,486-487,492,495-497,500-502,504-507,510-512,514-517,518-520,522-529,533-544",
+    "lines": "374-389,399-416,426-427,430-433,435,441-443,446-449,457-466,477-478,483,486-488,491-493,495-498,501-503,505-508,509-511,513-520,524-535",
     "what": "setters, readers, SaveDrawing, LoadDrawing, Format, Key, Current, NumberOk and Put for plain settings",
     "excluded": "per-viewport, per-space, point, mirrored settings and the extra value rule (see note)",
     "rows": [
@@ -174,7 +174,7 @@
     },
     {
      "id": "c4",
-     "text": "the drawing text does not hold the setting and a reload gives the setting as it was, a reload leaves it alone"
+     "text": "the drawing text does not hold the setting and a reload gives the setting as it was, with the session value untouched"
     }
    ],
    "gate_files": [
@@ -242,7 +242,7 @@
     },
     {
      "id": "c4",
-     "text": "the drawing text does not hold the setting and a reload gives the setting as it was, a reload leaves it alone"
+     "text": "the drawing text does not hold the setting and a reload gives the setting as it was, with the session value untouched"
     }
    ],
    "gate_files": [
@@ -412,7 +412,7 @@
     },
     {
      "id": "c4",
-     "text": "the drawing text does not hold the setting and a reload gives the setting as it was, a reload leaves it alone"
+     "text": "the drawing text does not hold the setting and a reload gives the setting as it was, with the session value untouched"
     }
    ],
    "gate_files": [
@@ -684,7 +684,7 @@
     },
     {
      "id": "c4",
-     "text": "the drawing text does not hold the setting and a reload gives the setting as it was, a reload leaves it alone"
+     "text": "the drawing text does not hold the setting and a reload gives the setting as it was, with the session value untouched"
     }
    ],
    "gate_files": [
@@ -718,7 +718,7 @@
     },
     {
      "id": "c4",
-     "text": "the drawing text does not hold the setting and a reload gives the setting as it was, a reload leaves it alone"
+     "text": "the drawing text does not hold the setting and a reload gives the setting as it was, with the session value untouched"
     }
    ],
    "gate_files": [
@@ -888,7 +888,7 @@
     },
     {
      "id": "c4",
-     "text": "the drawing text does not hold the setting and a reload gives the setting as it was, a reload leaves it alone"
+     "text": "the drawing text does not hold the setting and a reload gives the setting as it was, with the session value untouched"
     }
    ],
    "gate_files": [
@@ -922,7 +922,7 @@
     },
     {
      "id": "c4",
-     "text": "the drawing text does not hold the setting and a reload gives the setting as it was, a reload leaves it alone"
+     "text": "the drawing text does not hold the setting and a reload gives the setting as it was, with the session value untouched"
     }
    ],
    "gate_files": [
@@ -956,7 +956,7 @@
     },
     {
      "id": "c4",
-     "text": "the drawing text does not hold the setting and a reload gives the setting as it was, a reload leaves it alone"
+     "text": "the drawing text does not hold the setting and a reload gives the setting as it was, with the session value untouched"
     }
    ],
    "gate_files": [
@@ -990,7 +990,7 @@
     },
     {
      "id": "c4",
-     "text": "the drawing text does not hold the setting and a reload gives the setting as it was, a reload leaves it alone"
+     "text": "the drawing text does not hold the setting and a reload gives the setting as it was, with the session value untouched"
     }
    ],
    "gate_files": [
@@ -1058,7 +1058,7 @@
     },
     {
      "id": "c4",
-     "text": "the drawing text does not hold the setting and a reload gives the setting as it was, a reload leaves it alone"
+     "text": "the drawing text does not hold the setting and a reload gives the setting as it was, with the session value untouched"
     }
    ],
    "gate_files": [
@@ -1092,7 +1092,7 @@
     },
     {
      "id": "c4",
-     "text": "the drawing text does not hold the setting and a reload gives the setting as it was, a reload leaves it alone"
+     "text": "the drawing text does not hold the setting and a reload gives the setting as it was, with the session value untouched"
     }
    ],
    "gate_files": [
@@ -1126,7 +1126,7 @@
     },
     {
      "id": "c4",
-     "text": "the drawing text does not hold the setting and a reload gives the setting as it was, a reload leaves it alone"
+     "text": "the drawing text does not hold the setting and a reload gives the setting as it was, with the session value untouched"
     }
    ],
    "gate_files": [
@@ -1262,7 +1262,7 @@
     },
     {
      "id": "c4",
-     "text": "the drawing text does not hold the setting and a reload gives the setting as it was, a reload leaves it alone"
+     "text": "the drawing text does not hold the setting and a reload gives the setting as it was, with the session value untouched"
     }
    ],
    "gate_files": [
@@ -1296,7 +1296,7 @@
     },
     {
      "id": "c4",
-     "text": "the drawing text does not hold the setting and a reload gives the setting as it was, a reload leaves it alone"
+     "text": "the drawing text does not hold the setting and a reload gives the setting as it was, with the session value untouched"
     }
    ],
    "gate_files": [
@@ -1330,7 +1330,7 @@
     },
     {
      "id": "c4",
-     "text": "the drawing text does not hold the setting and a reload gives the setting as it was, a reload leaves it alone"
+     "text": "the drawing text does not hold the setting and a reload gives the setting as it was, with the session value untouched"
     }
    ],
    "gate_files": [
@@ -1466,7 +1466,7 @@
     },
     {
      "id": "c4",
-     "text": "the drawing text does not hold the setting and a reload gives the setting as it was, a reload leaves it alone"
+     "text": "the drawing text does not hold the setting and a reload gives the setting as it was, with the session value untouched"
     }
    ],
    "gate_files": [
