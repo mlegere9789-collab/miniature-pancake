@@ -249,9 +249,9 @@ inline vo::StdView StdOf(const std::string& n) {
   return vo::StdView::Iso;
 }
 
-inline const ViewVec& Oracle(const ViewCase& c, const std::string& name) {
+inline const ViewVec& Oracle(const ViewCase& c, const char* name) {
   for (const ViewVec& v : c.all)
-    if (name == v.name) return v;
+    if (std::string(name) == v.name) return v;
   d8test::Check(false, "the oracle names the view");
   return c.all.front();
 }
