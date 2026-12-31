@@ -273,9 +273,9 @@ KINDS = [
               ("weight", "r", "0.25", (0.0, 100.0, True))]),
     ("surface", [("colour", "k", "#D2D2D2", None), ("roughness", "r", "0.5", (0.0, 1.0, False)),
                  ("transparency", "r", "0", (0.0, 1.0, False))]),
-    ("profile", [("width", "r", "1", (0.0, 100000.0, True)), ("depth", "r", "1", (0.0, 100000.0, True))]),
+    ("profile", [("width", "r", "1", (0.0, 100000.0, True)), ("depth", "r", "1", (0.0, 100000.0, True)), ("rotation", "r", "0", (-180.0, 180.0, False))]),
     ("pen_table", [("pen_count", "i", "16", (1, 255)), ("background", "k", "#FFFFFF", None), ("unit", "c", "mm", ["mm", "pt"])]),
-    ("zone_category", [("colour", "k", "#C8C8C8", None), ("code", "t", "Z", (16, False)), ("min_area", "r", "0", (0.0, 1000000.0, False))]),
+    ("zone_category", [("colour", "k", "#C8C8C8", None), ("code", "t", "Z", (16, False)), ("min_area", "r", "0", (0.0, 1000000.0, False)), ("note", "t", "", (32, True))]),
 ]
 KIND = dict(KINDS)
 REAL_RE = re.compile(r"[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?")

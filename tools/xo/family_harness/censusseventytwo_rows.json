@@ -655,9 +655,9 @@
   "split_id": "D8-ARCHICAD-SPLITB-3120",
   "test": "extra::FamCensusSeventyTwoGetProfileAttributes",
   "program": "archicad",
-  "op": "the attribute records of kind profile (name, width and depth above 0 up to 100000, area width times depth) read by index from the kernel AttributeStore",
-  "statement": "Dino 8 models the API.GetProfileAttributes call as the attribute records of kind profile (name, width and depth above 0 up to 100000, area width times depth) read by index from the kernel AttributeStore: a record created with no field named reads back with every field at its declared default, in the kind's field order, under its name and its one-based index, and the kind's list shows the names in index order; every accepted spelling of every field (letter case, blanks, sign, leading zeros, both ends of the range) is stored in its canonical spelling and read back; every refused text (just outside either bound, empty, malformed) is refused with a message that names the field, an unknown field, record or kind is refused, and nothing is added or changed; a read with an index below 1 or above the count, or of an unknown kind, is refused with a message and nothing changes; the store saved as text and loaded back reads the same, loading counts the lines it cannot apply and skips them, and both undo lists are emptied; a field change is undone and redone, a change that keeps the value adds no entry, and a refused change adds none.",
-  "corpus": "fam_censusseventytwo_tests.cpp: 9 cases of the attr_kind family offered to the kernel and compared with the oracle's table",
+  "op": "the attribute records of kind profile (name, width and depth above 0 up to 100000, rotation -180 to 180, area width times depth) read by index from the kernel AttributeStore",
+  "statement": "Dino 8 models the API.GetProfileAttributes call as the attribute records of kind profile (name, width and depth above 0 up to 100000, rotation -180 to 180, area width times depth) read by index from the kernel AttributeStore: a record created with no field named reads back with every field at its declared default, in the kind's field order, under its name and its one-based index, and the kind's list shows the names in index order; every accepted spelling of every field (letter case, blanks, sign, leading zeros, both ends of the range) is stored in its canonical spelling and read back; every refused text (just outside either bound, empty, malformed) is refused with a message that names the field, an unknown field, record or kind is refused, and nothing is added or changed; a read with an index below 1 or above the count, or of an unknown kind, is refused with a message and nothing changes; the store saved as text and loaded back reads the same, loading counts the lines it cannot apply and skips them, and both undo lists are emptied; a field change is undone and redone, a change that keeps the value adds no entry, and a refused change adds none.",
+  "corpus": "fam_censusseventytwo_tests.cpp: 11 cases of the attr_kind family offered to the kernel and compared with the oracle's table",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
@@ -689,7 +689,7 @@
    }
   ],
   "rest": "the reference application's own definition, panel, values and file format for this feature",
-  "notes": "P2 census72 2026-12-31: test extra::FamCensusSeventyTwoGetProfileAttributes in dino8-kernel/tests/extra/fam_censusseventytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusseventytwo.py (oracle: independent Python models in gen_censusseventytwo_models.py, exchange formats from python csv, html and xml.sax.saxutils); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the attribute records of kind profile (name, width and depth above 0 up to 100000, area width times depth) read by index from the kernel AttributeStore, remainder in open row D8-ARCHICAD-SPLITB-3120"
+  "notes": "P2 census72 2026-12-31: test extra::FamCensusSeventyTwoGetProfileAttributes in dino8-kernel/tests/extra/fam_censusseventytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusseventytwo.py (oracle: independent Python models in gen_censusseventytwo_models.py, exchange formats from python csv, html and xml.sax.saxutils); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the attribute records of kind profile (name, width and depth above 0 up to 100000, rotation -180 to 180, area width times depth) read by index from the kernel AttributeStore, remainder in open row D8-ARCHICAD-SPLITB-3120"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0528",
@@ -737,9 +737,9 @@
   "split_id": "D8-ARCHICAD-SPLITB-3122",
   "test": "extra::FamCensusSeventyTwoGetZoneCategoryAttributes",
   "program": "archicad",
-  "op": "the attribute records of kind zone_category (name, colour, code of 1 to 16 characters, minimum area 0 to 1000000) read by index from the kernel AttributeStore",
-  "statement": "Dino 8 models the API.GetZoneCategoryAttributes call as the attribute records of kind zone_category (name, colour, code of 1 to 16 characters, minimum area 0 to 1000000) read by index from the kernel AttributeStore: a record created with no field named reads back with every field at its declared default, in the kind's field order, under its name and its one-based index, and the kind's list shows the names in index order; every accepted spelling of every field (letter case, blanks, sign, leading zeros, both ends of the range) is stored in its canonical spelling and read back; every refused text (just outside either bound, empty, malformed) is refused with a message that names the field, an unknown field, record or kind is refused, and nothing is added or changed; a read with an index below 1 or above the count, or of an unknown kind, is refused with a message and nothing changes; the store saved as text and loaded back reads the same, loading counts the lines it cannot apply and skips them, and both undo lists are emptied; a field change is undone and redone, a change that keeps the value adds no entry, and a refused change adds none.",
-  "corpus": "fam_censusseventytwo_tests.cpp: 11 cases of the attr_kind family offered to the kernel and compared with the oracle's table",
+  "op": "the attribute records of kind zone_category (name, colour, code of 1 to 16 characters, minimum area 0 to 1000000, note of at most 32 characters that may be empty) read by index from the kernel AttributeStore",
+  "statement": "Dino 8 models the API.GetZoneCategoryAttributes call as the attribute records of kind zone_category (name, colour, code of 1 to 16 characters, minimum area 0 to 1000000, note of at most 32 characters that may be empty) read by index from the kernel AttributeStore: a record created with no field named reads back with every field at its declared default, in the kind's field order, under its name and its one-based index, and the kind's list shows the names in index order; every accepted spelling of every field (letter case, blanks, sign, leading zeros, both ends of the range) is stored in its canonical spelling and read back; every refused text (just outside either bound, empty, malformed) is refused with a message that names the field, an unknown field, record or kind is refused, and nothing is added or changed; a read with an index below 1 or above the count, or of an unknown kind, is refused with a message and nothing changes; the store saved as text and loaded back reads the same, loading counts the lines it cannot apply and skips them, and both undo lists are emptied; a field change is undone and redone, a change that keeps the value adds no entry, and a refused change adds none.",
+  "corpus": "fam_censusseventytwo_tests.cpp: 13 cases of the attr_kind family offered to the kernel and compared with the oracle's table",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
@@ -771,7 +771,7 @@
    }
   ],
   "rest": "the reference application's own definition, panel, values and file format for this feature",
-  "notes": "P2 census72 2026-12-31: test extra::FamCensusSeventyTwoGetZoneCategoryAttributes in dino8-kernel/tests/extra/fam_censusseventytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusseventytwo.py (oracle: independent Python models in gen_censusseventytwo_models.py, exchange formats from python csv, html and xml.sax.saxutils); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the attribute records of kind zone_category (name, colour, code of 1 to 16 characters, minimum area 0 to 1000000) read by index from the kernel AttributeStore, remainder in open row D8-ARCHICAD-SPLITB-3122"
+  "notes": "P2 census72 2026-12-31: test extra::FamCensusSeventyTwoGetZoneCategoryAttributes in dino8-kernel/tests/extra/fam_censusseventytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusseventytwo.py (oracle: independent Python models in gen_censusseventytwo_models.py, exchange formats from python csv, html and xml.sax.saxutils); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the attribute records of kind zone_category (name, colour, code of 1 to 16 characters, minimum area 0 to 1000000, note of at most 32 characters that may be empty) read by index from the kernel AttributeStore, remainder in open row D8-ARCHICAD-SPLITB-3122"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0530",
@@ -1263,7 +1263,7 @@
   "program": "archicad",
   "op": "the beams schedule: length between the end points, section and volume length times width times depth, with totals (kernel BeamSchedule)",
   "statement": "Dino 8 models the Beam Schedule as the beams schedule: length between the end points, section and volume length times width times depth, with totals (kernel BeamSchedule): the schedule lists beams in ascending id order with length the Euclidean distance between the end points and volume length times width times depth, and one total row; an element that breaks a rule (see the refusal cases: empty or unclean id, an id used twice in any letter case, a size of 0 or below or beyond 1000000 or not a number) is refused with a message and no table results; both sides of every limit are pinned: values exactly at the limit are accepted and values just beyond it refused; an empty element list gives the header and a total row of zeros.",
-  "corpus": "fam_censusseventytwo_tests.cpp: 12 cases of the sched family offered to the kernel and compared with the oracle's table",
+  "corpus": "fam_censusseventytwo_tests.cpp: 13 cases of the sched family offered to the kernel and compared with the oracle's table",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"
@@ -1395,7 +1395,7 @@
   "program": "archicad",
   "op": "the reading of comma-separated schedule text into a table (kernel ImportCsv)",
   "statement": "Dino 8 models Open Spreadsheet Data as the reading of comma-separated schedule text into a table (kernel ImportCsv): text written by the exporter, and plain text with LF or CR LF ends, reads back with the first record as header and the others as rows; quoted fields hold commas, doubled quotes and line breaks, and a quote inside an unquoted field is kept as text; a missing final line end, blank lines, empty fields, a trailing comma and spaces around fields are read as the text says; empty text, a record with another number of fields than the header, an unclosed quote and text after a closing quote are refused with a message.",
-  "corpus": "fam_censusseventytwo_tests.cpp: 23 cases of the import family offered to the kernel and compared with the oracle's table",
+  "corpus": "fam_censusseventytwo_tests.cpp: 32 cases of the import family offered to the kernel and compared with the oracle's table",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every expected text and number compared exactly; reals are printed with %.10g by both sides (ten significant digits); both sides of each bound are offered"

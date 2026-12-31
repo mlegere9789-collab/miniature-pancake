@@ -31,17 +31,19 @@ inline bool Dim(double v) { return std::isfinite(v) && v > 0 && v <= 1000000.0; 
 
 // Checks the ids (clean, none twice) and returns the order that sorts them ascending by bytes.
 inline bool OrderById(const std::vector<std::string>& ids, std::vector<size_t>& order, std::vector<std::string>& clean, std::string& msg) {
-  clean.clear();
+  std::vector<std::string> names;
   for (const std::string& id : ids) {
     std::string c;
     if (!CleanName(id, "schedule", c, msg)) return false;
-    for (const std::string& e : clean)
+    for (const std::string& e : names)
       if (SameName(e) == SameName(c)) { msg = "schedule: the id " + c + " is used twice"; return false; }
-    clean.push_back(c);
+    names.push_back(c);
   }
-  order.clear();
-  for (size_t i = 0; i < clean.size(); ++i) order.push_back(i);
-  std::stable_sort(order.begin(), order.end(), [&](size_t a, size_t b) { return clean[a] < clean[b]; });
+  std::vector<size_t> idx;
+  for (size_t i = 0; i < names.size(); ++i) idx.push_back(i);
+  std::stable_sort(idx.begin(), idx.end(), [&](size_t a, size_t b) { return names[a] < names[b]; });
+  order = idx;
+  clean = names;
   return true;
 }
 
@@ -347,7 +349,6 @@ inline bool ImportCsv(const std::string& text, Table& out, std::string& msg) {
     }
     if (after_quote) { msg = "csv: text after a closing quote in line " + std::to_string(line); return false; }
     field += c;
-    any = true;
   }
   if (in_quote) { msg = "csv: a quoted field is not closed"; return false; }
   if (!cur.empty() || !field.empty() || any) {

@@ -223,7 +223,7 @@ def probes(spec):
         return [w[0], w[-1].upper(), " " + w[1] + " "], ["", w[0] + "x", w[0][:-1] if len(w[0]) > 1 else "zz", "none", w[0] + " " + w[1]]
     if kd == "i":
         lo, hi = par
-        return [str(lo), str(hi), "+%d" % hi, "00%d" % lo, str((lo + hi) // 2)], [str(lo - 1), str(hi + 1), "", "1.5", "1e1", "abc", "- 3", "%d0" % hi, "99999999999999999999"]
+        return [str(lo), str(hi), "+%d" % hi, "00%d" % lo, str((lo + hi) // 2)], [str(lo - 1), str(hi + 1), "", "1.5", "1e1", "abc", "- 3", "%d0" % hi, "99999999999999999999", "x5", "%dx" % lo]
     if kd == "r":
         lo, hi, ex = par
         acc = [g for g in [("%g" % hi), ("%g" % (hi / 2)), "%g" % (lo + (hi - lo) / 4), "+%g" % (hi / 4), " %g " % (hi / 8), "%ge0" % (hi / 4)]]
@@ -233,7 +233,7 @@ def probes(spec):
             acc.append("%g" % (lo + hi * 0.001))
         if ex or lo > 0:
             pass
-        refuse = ["%g" % (hi * 1.001), "%g" % (hi + 1), "", "abc", "1.2.3", ".", "1e", "nan", "inf", "-inf", "1,5", "%gx" % (hi / 2)]
+        refuse = ["%g" % (hi * 1.001), "%g" % (hi + 1), "", "abc", "1.2.3", ".", "1e", "nan", "inf", "-inf", "1,5", "%gx" % (hi / 2), "x1", "1e0x", "1e999"]
         refuse.append("%g" % (lo - 0.001 * (hi - lo)))
         if ex:
             refuse.append("%g" % lo)
@@ -583,6 +583,7 @@ def sched_rows():
     r = P + "0695"
     sched(r, "c1", "beams", "beam", [("b2", [0.0, 0.0, 3.0, 4.0, 0.0, 3.0], 0.2, 0.4), ("b1", [0.0, 0.0, 0.0, 3.0, 4.0, 12.0], 0.3, 0.3)])
     sched(r, "c1", "negative direction and far point", "beam", [("b", [10.0, -5.0, 2.5, -2.0, -5.0, 2.5], 0.25, 0.5)])
+    sched(r, "c1", "all coordinates differ", "beam", [("b", [1.0, 2.0, 3.0, 4.0, 6.0, 15.0], 0.5, 0.25), ("a", [-1.0, 2.0, -3.0, 3.0, -1.0, 9.0], 0.1, 0.2)])
     sched(r, "c4", "no beams", "beam", [])
     sched(r, "c3", "limits", "beam", [("a", [-1000000.0, 0.0, 0.0, 1000000.0, 0.0, 0.0], 1000000.0, 1e-3)])
     for lab, e in [("zero length", ("b", [1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 0.2, 0.2)), ("end over limit", ("b", [0.0, 0.0, 0.0, 1000000.5, 0.0, 0.0], 0.2, 0.2)),
@@ -619,8 +620,10 @@ def export_rows():
     table(P + "0250", "c4", "unequal row lengths", "Ragged", ["a", "b"], [["1", "2", "3"], ["4"]], [["t"]])
 
 
-def import_case(row, clause, label, text):
+def import_case(row, clause, label, text, token=None):
     ok, tok, out = M.import_csv(text)
+    if not ok and token:
+        tok = token  # the position of a bad quote is stated by hand: python's reader does not report it
     CASES["imp"].append({"row": row, "clause": clause, "label": label, "text": text, "ok": ok, "out": out, "msg": tok})
 
 
@@ -648,7 +651,16 @@ def import_rows():
     import_case(r, "c4", "only blank lines", "\n\n")
     import_case(r, "c4", "short record", "a,b,c\n1,2\n")
     import_case(r, "c4", "long record", "a,b\n1,2,3\n")
-    import_case(r, "c4", "unclosed quote", 'a,b\n"1,2\n')
-    import_case(r, "c4", "text after closing quote", 'a,b\n"1"x,2\n')
+    import_case(r, "c4", "unclosed quote", 'a,b\n"1,2\n', "not closed")
+    import_case(r, "c4", "text after closing quote", 'a,b\n"1"x,2\n', "in line 2")
+    import_case(r, "c4", "text after closing quote after a quoted line break", 'a,b\n"x\ny",1\n"z"w,2\n', "in line 4")
+    import_case(r, "c4", "text after closing quote after blank lines", 'a,b\n\n\n1,"2"x\n', "in line 4")
+    import_case(r, "c4", "text after closing quote after CR LF ends", 'a,b\r\n1,2\r\n"3"x,4\r\n', "in line 3")
+    import_case(r, "c4", "text after closing quote in the header", '"a"b,c\n', "in line 1")
+    import_case(r, "c3", "doubled quote as the very last characters", 'a\n"x"""')
+    import_case(r, "c3", "leading CR LF", "\r\na,b\r\n1,2\r\n")
+    import_case(r, "c3", "single column without final newline", "h\nx")
+    import_case(r, "c3", "several records, last without newline", "a,b\n1,2\n3,4")
+    import_case(r, "c3", "quoted field then end of text", 'a,b\n1,"2"')
     import_case(r, "c4", "doubled quote at the end", 'a\n"x"""\n')
     import_case(r, "c4", "third record wrong", "a,b\n1,2\n3\n")

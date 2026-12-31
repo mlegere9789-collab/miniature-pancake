@@ -137,9 +137,9 @@ for num, kind, title in [("0521", "layer", "the API.GetLayerAttributes call"), (
             "fill": "name, type one of four words, angle 0 to 360, spacing above 0 up to 1000",
             "line": "name, type one of four words, period above 0 up to 1000, weight above 0 up to 100",
             "surface": "name, colour six hex digits, roughness 0 to 1, transparency 0 to 1",
-            "profile": "name, width and depth above 0 up to 100000, area width times depth",
+            "profile": "name, width and depth above 0 up to 100000, rotation -180 to 180, area width times depth",
             "pen_table": "name, pen count 1 to 255, background colour, unit mm or pt",
-            "zone_category": "name, colour, code of 1 to 16 characters, minimum area 0 to 1000000"}[kind]
+            "zone_category": "name, colour, code of 1 to 16 characters, minimum area 0 to 1000000, note of at most 32 characters that may be empty"}[kind]
     d = ar(kind, title, "the attribute records of kind %s (%s) read by index from the kernel AttributeStore" % (kind, desc))
     ROWS.append(dict(id=A + num, program="archicad", suffix="Get" + "".join(w.capitalize() for w in kind.split("_")) + "Attributes", title=title, op=d["op"], clauses=d["clauses"],
                      family="attr_kind", rest=REST, kind=kind))

@@ -309,7 +309,7 @@ inline int RunImportCase(const ImportCase& c) {
   if (c.ok) {
     CkText(c.row, c.label, "table", Dump(t), c.out);
   } else {
-    Ck(Has(msg, c.msg) || Has(msg, "csv"), c.row, c.label, "the message names the csv problem, got '" + Short(msg) + "'");
+    Ck(Has(msg, c.msg), c.row, c.label, "the message holds '" + c.msg + "', got '" + Short(msg) + "'");
     Ck(t.name == "untouched" && t.head.empty(), c.row, c.label, "no table results from a refusal");
   }
   return 1;
