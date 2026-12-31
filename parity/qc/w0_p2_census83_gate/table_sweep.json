@@ -1,7 +1,7 @@
 {
  "tool": "sweep_census83_table.py",
- "mutants": 70,
- "killed": 70,
+ "mutants": 48,
+ "killed": 48,
  "survived": 0,
  "compile_failed": 0,
  "records": [
@@ -195,94 +195,6 @@
   },
   {
    "desc": "colour default changed 'colour BackgroundColour #808080'",
-   "status": "killed"
-  },
-  {
-   "desc": "integer: part 2 of 'integer Version 8 2 8'",
-   "status": "killed"
-  },
-  {
-   "desc": "integer: part 3 of 'integer Version 8 2 8'",
-   "status": "killed"
-  },
-  {
-   "desc": "integer: part 4 of 'integer Version 8 2 8'",
-   "status": "killed"
-  },
-  {
-   "desc": "toggle default flipped 'toggle SaveSmall off'",
-   "status": "killed"
-  },
-  {
-   "desc": "toggle default flipped 'toggle SaveTextures on'",
-   "status": "killed"
-  },
-  {
-   "desc": "toggle default flipped 'toggle SaveNotes on'",
-   "status": "killed"
-  },
-  {
-   "desc": "choice 'choice ImportMode merge merge|replace|layers': last word dropped",
-   "status": "killed"
-  },
-  {
-   "desc": "choice 'choice ImportMode merge merge|replace|layers': other default",
-   "status": "killed"
-  },
-  {
-   "desc": "toggle default flipped 'toggle UpdateLayers on'",
-   "status": "killed"
-  },
-  {
-   "desc": "toggle default flipped 'toggle ReadViews on'",
-   "status": "killed"
-  },
-  {
-   "desc": "number: part 2 of 'number UnitScale 1 0.000001 1000000'",
-   "status": "killed"
-  },
-  {
-   "desc": "number: part 3 of 'number UnitScale 1 0.000001 1000000'",
-   "status": "killed"
-  },
-  {
-   "desc": "number: part 4 of 'number UnitScale 1 0.000001 1000000'",
-   "status": "killed"
-  },
-  {
-   "desc": "toggle default flipped 'toggle SelectedOnly off'",
-   "status": "killed"
-  },
-  {
-   "desc": "toggle default flipped 'toggle Compress on'",
-   "status": "killed"
-  },
-  {
-   "desc": "integer: part 2 of 'integer Precision 10 1 15'",
-   "status": "killed"
-  },
-  {
-   "desc": "integer: part 3 of 'integer Precision 10 1 15'",
-   "status": "killed"
-  },
-  {
-   "desc": "integer: part 4 of 'integer Precision 10 1 15'",
-   "status": "killed"
-  },
-  {
-   "desc": "choice 'choice Format text text|binary': last word dropped",
-   "status": "killed"
-  },
-  {
-   "desc": "choice 'choice Format text text|binary': other default",
-   "status": "killed"
-  },
-  {
-   "desc": "option name limit 24 -> 23",
-   "status": "killed"
-  },
-  {
-   "desc": "option name limit 24 -> 25",
    "status": "killed"
   }
  ]

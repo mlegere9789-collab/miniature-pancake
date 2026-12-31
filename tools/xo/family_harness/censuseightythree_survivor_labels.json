@@ -7,7 +7,7 @@
   "mutation": "< -> <=",
   "mutated": "  while (i <= s.size() && IsDigit(s[i])) { ++i; ++digits; }",
   "label": "equivalent",
-  "reason": "std::string operator[] at size() returns the terminating zero character, which is no digit, point, letter e or E, or sign, so the scan stops exactly where it stops with the strict bound"
+  "reason": "std::string operator[] at size() returns the terminating zero character, which no scan step in this loop or test accepts, and a position at the end of the text gives an empty last line (skipped), so the result is the same with the non-strict bound"
  },
  {
   "gate": "census83",
@@ -17,7 +17,7 @@
   "mutation": "< -> <=",
   "mutated": "  if (i <= s.size() && s[i] == '.') {",
   "label": "equivalent",
-  "reason": "std::string operator[] at size() returns the terminating zero character, which is no digit, point, letter e or E, or sign, so the scan stops exactly where it stops with the strict bound"
+  "reason": "std::string operator[] at size() returns the terminating zero character, which no scan step in this loop or test accepts, and a position at the end of the text gives an empty last line (skipped), so the result is the same with the non-strict bound"
  },
  {
   "gate": "census83",
@@ -27,7 +27,7 @@
   "mutation": "< -> <=",
   "mutated": "    while (i <= s.size() && IsDigit(s[i])) { ++i; ++frac; }",
   "label": "equivalent",
-  "reason": "std::string operator[] at size() returns the terminating zero character, which is no digit, point, letter e or E, or sign, so the scan stops exactly where it stops with the strict bound"
+  "reason": "std::string operator[] at size() returns the terminating zero character, which no scan step in this loop or test accepts, and a position at the end of the text gives an empty last line (skipped), so the result is the same with the non-strict bound"
  },
  {
   "gate": "census83",
@@ -37,7 +37,7 @@
   "mutation": "< -> <=",
   "mutated": "  if (i <= s.size() && (s[i] == 'e' || s[i] == 'E')) {",
   "label": "equivalent",
-  "reason": "std::string operator[] at size() returns the terminating zero character, which is no digit, point, letter e or E, or sign, so the scan stops exactly where it stops with the strict bound"
+  "reason": "std::string operator[] at size() returns the terminating zero character, which no scan step in this loop or test accepts, and a position at the end of the text gives an empty last line (skipped), so the result is the same with the non-strict bound"
  },
  {
   "gate": "census83",
@@ -47,7 +47,7 @@
   "mutation": "< -> <=",
   "mutated": "    if (i <= s.size() && (s[i] == '+' || s[i] == '-')) ++i;",
   "label": "equivalent",
-  "reason": "std::string operator[] at size() returns the terminating zero character, which is no digit, point, letter e or E, or sign, so the scan stops exactly where it stops with the strict bound"
+  "reason": "std::string operator[] at size() returns the terminating zero character, which no scan step in this loop or test accepts, and a position at the end of the text gives an empty last line (skipped), so the result is the same with the non-strict bound"
  },
  {
   "gate": "census83",
@@ -57,7 +57,7 @@
   "mutation": "< -> <=",
   "mutated": "    while (i <= s.size() && IsDigit(s[i])) { ++i; ++ex; }",
   "label": "equivalent",
-  "reason": "std::string operator[] at size() returns the terminating zero character, which is no digit, point, letter e or E, or sign, so the scan stops exactly where it stops with the strict bound"
+  "reason": "std::string operator[] at size() returns the terminating zero character, which no scan step in this loop or test accepts, and a position at the end of the text gives an empty last line (skipped), so the result is the same with the non-strict bound"
  },
  {
   "gate": "census83",
@@ -67,7 +67,57 @@
   "mutation": "delete statement",
   "mutated": "  ;",
   "label": "equivalent",
-  "reason": "both callers of ParseIndex (the document load and vlist-edit) initialise the out value to 0 themselves"
+  "reason": "out-parameter or local initial value that is always overwritten before it is read (every path that reaches a read first assigns it), so the changed initial value cannot be seen"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 171,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "mutated": "      if (n != 2) return {};",
+  "label": "outside the claim",
+  "reason": "refusal forms of the saveas command: the statement of D8-GH-CENSUS-0056 is held by branch w0-p2-census82 and is not claimed here"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 172,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "mutated": "      if (!ValidName(w[1])) return {};",
+  "label": "outside the claim",
+  "reason": "refusal forms of the saveas command: the statement of D8-GH-CENSUS-0056 is held by branch w0-p2-census82 and is not claimed here"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 172,
+  "operator": "literal-int",
+  "mutation": "1 -> 2",
+  "mutated": "      if (!ValidName(w[2])) return Err(\"invalid name\");",
+  "label": "outside the claim",
+  "reason": "refusal forms of the saveas command: the statement of D8-GH-CENSUS-0056 is held by branch w0-p2-census82 and is not claimed here"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 172,
+  "operator": "literal-int",
+  "mutation": "1 -> 0",
+  "mutated": "      if (!ValidName(w[0])) return Err(\"invalid name\");",
+  "label": "outside the claim",
+  "reason": "refusal forms of the saveas command: the statement of D8-GH-CENSUS-0056 is held by branch w0-p2-census82 and is not claimed here"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 173,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "mutated": "      if (!OneOf(w[2], kFormats)) return {};",
+  "label": "outside the claim",
+  "reason": "refusal forms of the saveas command: the statement of D8-GH-CENSUS-0056 is held by branch w0-p2-census82 and is not claimed here"
  },
  {
   "gate": "census83",
@@ -77,27 +127,7 @@
   "mutation": "< -> <=",
   "mutated": "    while (pos <= text.size()) {",
   "label": "equivalent",
-  "reason": "at pos == size the search finds no newline, the empty line has no words and is skipped, and the loop ends: no difference in count or state"
- },
- {
-  "gate": "census83",
-  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
-  "line": 270,
-  "operator": "literal-int",
-  "mutation": "0 -> 1",
-  "mutated": "    double a = 0, b = 1, s = 0;",
-  "label": "equivalent",
-  "reason": "the initial value of the out variable is never read: the parse function writes it whenever it returns true and the caller reads it only after true"
- },
- {
-  "gate": "census83",
-  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
-  "line": 270,
-  "operator": "literal-int",
-  "mutation": "0 -> 1",
-  "mutated": "    double a = 1, b = 0, s = 0;",
-  "label": "equivalent",
-  "reason": "the initial value of the out variable is never read: the parse function writes it whenever it returns true and the caller reads it only after true"
+  "reason": "std::string operator[] at size() returns the terminating zero character, which no scan step in this loop or test accepts, and a position at the end of the text gives an empty last line (skipped), so the result is the same with the non-strict bound"
  },
  {
   "gate": "census83",
@@ -107,7 +137,27 @@
   "mutation": "0 -> 1",
   "mutated": "    double a = 0, b = 0, s = 1;",
   "label": "equivalent",
-  "reason": "the initial value of the out variable is never read: the parse function writes it whenever it returns true and the caller reads it only after true"
+  "reason": "out-parameter or local initial value that is always overwritten before it is read (every path that reaches a read first assigns it), so the changed initial value cannot be seen"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 270,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "mutated": "    double a = 0, b = 1, s = 0;",
+  "label": "equivalent",
+  "reason": "out-parameter or local initial value that is always overwritten before it is read (every path that reaches a read first assigns it), so the changed initial value cannot be seen"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 270,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "mutated": "    double a = 1, b = 0, s = 0;",
+  "label": "equivalent",
+  "reason": "out-parameter or local initial value that is always overwritten before it is read (every path that reaches a read first assigns it), so the changed initial value cannot be seen"
  },
  {
   "gate": "census83",
@@ -117,7 +167,7 @@
   "mutation": "0 -> 1",
   "mutated": "      size_t sol = 1;",
   "label": "equivalent",
-  "reason": "the initial value of the out variable is never read: the parse function writes it whenever it returns true and the caller reads it only after true"
+  "reason": "out-parameter or local initial value that is always overwritten before it is read (every path that reaches a read first assigns it), so the changed initial value cannot be seen"
  },
  {
   "gate": "census83",
@@ -127,7 +177,7 @@
   "mutation": "0 -> 1",
   "mutated": "      size_t run = 1;",
   "label": "equivalent",
-  "reason": "the initial value of the out variable is never read: the parse function writes it whenever it returns true and the caller reads it only after true"
+  "reason": "out-parameter or local initial value that is always overwritten before it is read (every path that reaches a read first assigns it), so the changed initial value cannot be seen"
  },
  {
   "gate": "census83",
@@ -137,7 +187,7 @@
   "mutation": "return <expr> -> return {}",
   "mutated": "    return {};",
   "label": "equivalent",
-  "reason": "return {} of a pointer type is the null pointer: identical value"
+  "reason": "the function returns a pointer; returning {} for a pointer is nullptr, the same value"
  },
  {
   "gate": "census83",
@@ -147,7 +197,7 @@
   "mutation": "0 -> 1",
   "mutated": "    double x = 1, y = 0;",
   "label": "equivalent",
-  "reason": "the initial value of the out variable is never read: the parse function writes it whenever it returns true and the caller reads it only after true"
+  "reason": "out-parameter or local initial value that is always overwritten before it is read (every path that reaches a read first assigns it), so the changed initial value cannot be seen"
  },
  {
   "gate": "census83",
@@ -157,7 +207,7 @@
   "mutation": "0 -> 1",
   "mutated": "    double x = 0, y = 1;",
   "label": "equivalent",
-  "reason": "the initial value of the out variable is never read: the parse function writes it whenever it returns true and the caller reads it only after true"
+  "reason": "out-parameter or local initial value that is always overwritten before it is read (every path that reaches a read first assigns it), so the changed initial value cannot be seen"
  },
  {
   "gate": "census83",
@@ -167,7 +217,7 @@
   "mutation": "2 -> 1",
   "mutated": "      for (size_t j = 1; j < i; ++j)",
   "label": "equivalent",
-  "reason": "j = 1 would compare the cluster name with the member name; a member exists and the cluster name is not an existing name (NameTaken is checked first), so they never match"
+  "reason": "j starting at 1 compares the new cluster name w[1] with member w[i]; w[i] is an existing object name and w[1] was refused earlier when taken, so the two are never equal"
  },
  {
   "gate": "census83",
@@ -177,7 +227,7 @@
   "mutation": "2 -> 1",
   "mutated": "      for (size_t j = 1; j < w.size(); ++j)",
   "label": "equivalent",
-  "reason": "j = 1 would list the cluster name as a member; no object has the cluster name (NameTaken is checked first)"
+  "reason": "j starting at 1 compares the new cluster name w[1] with object names; w[1] was refused earlier when it is the name of an object, so it never equals one"
  },
  {
   "gate": "census83",
@@ -187,7 +237,7 @@
   "mutation": "0 -> 1",
   "mutated": "    double v = 1;",
   "label": "equivalent",
-  "reason": "the initial value of the out variable is never read: the parse function writes it whenever it returns true and the caller reads it only after true"
+  "reason": "out-parameter or local initial value that is always overwritten before it is read (every path that reaches a read first assigns it), so the changed initial value cannot be seen"
  },
  {
   "gate": "census83",
@@ -197,7 +247,7 @@
   "mutation": "0 -> 1",
   "mutated": "    size_t idx = 1;",
   "label": "equivalent",
-  "reason": "the initial value of the out variable is never read: the parse function writes it whenever it returns true and the caller reads it only after true"
+  "reason": "out-parameter or local initial value that is always overwritten before it is read (every path that reaches a read first assigns it), so the changed initial value cannot be seen"
  },
  {
   "gate": "census83",
@@ -207,7 +257,7 @@
   "mutation": "0 -> 1",
   "mutated": "    double v = 1;",
   "label": "equivalent",
-  "reason": "the initial value of the out variable is never read: the parse function writes it whenever it returns true and the caller reads it only after true"
+  "reason": "out-parameter or local initial value that is always overwritten before it is read (every path that reaches a read first assigns it), so the changed initial value cannot be seen"
  },
  {
   "gate": "census83",
@@ -217,7 +267,7 @@
   "mutation": "1e300 -> 2.0000000000000001e+300",
   "mutated": "      scale = 2.0000000000000001e+300;",
   "label": "equivalent",
-  "reason": "the start value is always replaced: inside the branch at least one finite minimum (at most 8e5/1.2 times 1e-9 bounds) is applied, and any finite value of this size is far below it"
+  "reason": "scale starts at 1e300 and is lowered by every box side above zero; at least one side is above zero here and a side of at least 1e-9 (the smallest the number form allows) gives a scale below 7e12, so the start value is never the result"
  },
  {
   "gate": "census83",
@@ -227,7 +277,7 @@
   "mutation": "> -> >=",
   "mutated": "      if (w >= 0) scale = std::min(scale, kViewW / (w * kMargin));",
   "label": "equivalent",
-  "reason": "for a zero side the term is 800/0 or 600/0 = +infinity in IEEE arithmetic and std::min leaves the scale unchanged"
+  "reason": "a zero side gives 800/0 = infinity (or a division the std::min ignores), which never wins the minimum against the other side that is above zero; both orders give the same scale"
  },
  {
   "gate": "census83",
@@ -237,7 +287,147 @@
   "mutation": "> -> >=",
   "mutated": "      if (h >= 0) scale = std::min(scale, kViewH / (h * kMargin));",
   "label": "equivalent",
-  "reason": "for a zero side the term is 800/0 or 600/0 = +infinity in IEEE arithmetic and std::min leaves the scale unchanged"
+  "reason": "a zero side gives 800/0 = infinity (or a division the std::min ignores), which never wins the minimum against the other side that is above zero; both orders give the same scale"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 677,
+  "operator": "logical",
+  "mutation": "|| -> &&",
+  "mutated": "  if (s.empty() && s.size() > 24 || s[0] < 'A' || s[0] > 'Z') return false;",
+  "label": "outside the claim",
+  "reason": "option name rule (length, first letter, case folding for the duplicate-name test): the definition commands of the option rows held by branch w0-p2-census88 are not claimed here"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 677,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 24",
+  "mutated": "  if (s.empty() || s.size() > -24 || s[0] < 'A' || s[0] > 'Z') return false;",
+  "label": "outside the claim",
+  "reason": "option name rule (length, first letter, case folding for the duplicate-name test): the definition commands of the option rows held by branch w0-p2-census88 are not claimed here"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 677,
+  "operator": "bool-literal",
+  "mutation": "false -> true",
+  "mutated": "  if (s.empty() || s.size() > 24 || s[0] < 'A' || s[0] > 'Z') return true;",
+  "label": "outside the claim",
+  "reason": "option name rule (length, first letter, case folding for the duplicate-name test): the definition commands of the option rows held by branch w0-p2-census88 are not claimed here"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 677,
+  "operator": "literal-int",
+  "mutation": "24 -> 23",
+  "mutated": "  if (s.empty() || s.size() > 23 || s[0] < 'A' || s[0] > 'Z') return false;",
+  "label": "outside the claim",
+  "reason": "option name rule (length, first letter, case folding for the duplicate-name test): the definition commands of the option rows held by branch w0-p2-census88 are not claimed here"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 677,
+  "operator": "logical",
+  "mutation": "|| -> &&",
+  "mutated": "  if (s.empty() || s.size() > 24 && s[0] < 'A' || s[0] > 'Z') return false;",
+  "label": "outside the claim",
+  "reason": "option name rule (length, first letter, case folding for the duplicate-name test): the definition commands of the option rows held by branch w0-p2-census88 are not claimed here"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 677,
+  "operator": "literal-int",
+  "mutation": "24 -> 25",
+  "mutated": "  if (s.empty() || s.size() > 25 || s[0] < 'A' || s[0] > 'Z') return false;",
+  "label": "outside the claim",
+  "reason": "option name rule (length, first letter, case folding for the duplicate-name test): the definition commands of the option rows held by branch w0-p2-census88 are not claimed here"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 677,
+  "operator": "logical",
+  "mutation": "|| -> &&",
+  "mutated": "  if (s.empty() || s.size() > 24 || s[0] < 'A' && s[0] > 'Z') return false;",
+  "label": "outside the claim",
+  "reason": "option name rule (length, first letter, case folding for the duplicate-name test): the definition commands of the option rows held by branch w0-p2-census88 are not claimed here"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 677,
+  "operator": "relational",
+  "mutation": "> -> >=",
+  "mutated": "  if (s.empty() || s.size() > 24 || s[0] < 'A' || s[0] >= 'Z') return false;",
+  "label": "outside the claim",
+  "reason": "option name rule (length, first letter, case folding for the duplicate-name test): the definition commands of the option rows held by branch w0-p2-census88 are not claimed here"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 677,
+  "operator": "relational",
+  "mutation": "> -> >=",
+  "mutated": "  if (s.empty() || s.size() >= 24 || s[0] < 'A' || s[0] > 'Z') return false;",
+  "label": "outside the claim",
+  "reason": "option name rule (length, first letter, case folding for the duplicate-name test): the definition commands of the option rows held by branch w0-p2-census88 are not claimed here"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 679,
+  "operator": "relational",
+  "mutation": "<= -> <",
+  "mutated": "    if (!(c >= 'A' && c < 'Z') && !IsLower(c) && !IsDigit(c)) return false;",
+  "label": "outside the claim",
+  "reason": "option name rule (length, first letter, case folding for the duplicate-name test): the definition commands of the option rows held by branch w0-p2-census88 are not claimed here"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 679,
+  "operator": "negation",
+  "mutation": "remove !",
+  "mutated": "    if (!(c >= 'A' && c <= 'Z') && !IsLower(c) && IsDigit(c)) return false;",
+  "label": "outside the claim",
+  "reason": "option name rule (length, first letter, case folding for the duplicate-name test): the definition commands of the option rows held by branch w0-p2-census88 are not claimed here"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 679,
+  "operator": "bool-literal",
+  "mutation": "false -> true",
+  "mutated": "    if (!(c >= 'A' && c <= 'Z') && !IsLower(c) && !IsDigit(c)) return true;",
+  "label": "outside the claim",
+  "reason": "option name rule (length, first letter, case folding for the duplicate-name test): the definition commands of the option rows held by branch w0-p2-census88 are not claimed here"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 679,
+  "operator": "logical",
+  "mutation": "&& -> ||",
+  "mutated": "    if (!(c >= 'A' || c <= 'Z') && !IsLower(c) && !IsDigit(c)) return false;",
+  "label": "outside the claim",
+  "reason": "option name rule (length, first letter, case folding for the duplicate-name test): the definition commands of the option rows held by branch w0-p2-census88 are not claimed here"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 685,
+  "operator": "relational",
+  "mutation": "<= -> <",
+  "mutated": "    if (c >= 'A' && c < 'Z') c = static_cast<char>(c - 'A' + 'a');",
+  "label": "outside the claim",
+  "reason": "option name rule (length, first letter, case folding for the duplicate-name test): the definition commands of the option rows held by branch w0-p2-census88 are not claimed here"
  },
  {
   "gate": "census83",
@@ -247,7 +437,7 @@
   "mutation": "0 -> 1",
   "mutated": "    long v = 1;",
   "label": "equivalent",
-  "reason": "the initial value of the out variable is never read: the parse function writes it whenever it returns true and the caller reads it only after true"
+  "reason": "out-parameter or local initial value that is always overwritten before it is read (every path that reaches a read first assigns it), so the changed initial value cannot be seen"
  },
  {
   "gate": "census83",
@@ -257,7 +447,37 @@
   "mutation": "0 -> 1",
   "mutated": "    double v = 1;",
   "label": "equivalent",
-  "reason": "the initial value of the out variable is never read: the parse function writes it whenever it returns true and the caller reads it only after true"
+  "reason": "out-parameter or local initial value that is always overwritten before it is read (every path that reaches a read first assigns it), so the changed initial value cannot be seen"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 754,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "mutated": "    if (p == \"write3d\") return {};",
+  "label": "outside the claim",
+  "reason": "preset tables write3d, read and write belong to D8-RHINO-CENSUS-0320, 0321 and 0322, held by branch w0-p2-census88"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 755,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "mutated": "    if (p == \"read\") return {};",
+  "label": "outside the claim",
+  "reason": "preset tables write3d, read and write belong to D8-RHINO-CENSUS-0320, 0321 and 0322, held by branch w0-p2-census88"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 756,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "mutated": "    if (p == \"write\") return {};",
+  "label": "outside the claim",
+  "reason": "preset tables write3d, read and write belong to D8-RHINO-CENSUS-0320, 0321 and 0322, held by branch w0-p2-census88"
  },
  {
   "gate": "census83",
@@ -267,7 +487,7 @@
   "mutation": "< -> <=",
   "mutated": "    while (pos <= text.size()) {",
   "label": "equivalent",
-  "reason": "at pos == size the search finds no newline, the empty line has no words and is skipped, and the loop ends: no difference in count or state"
+  "reason": "std::string operator[] at size() returns the terminating zero character, which no scan step in this loop or test accepts, and a position at the end of the text gives an empty last line (skipped), so the result is the same with the non-strict bound"
  },
  {
   "gate": "census83",
@@ -277,7 +497,87 @@
   "mutation": "return <expr> -> return {}",
   "mutated": "    return {};",
   "label": "equivalent",
-  "reason": "return {} of a pointer type is the null pointer: identical value"
+  "reason": "the function returns a pointer; returning {} for a pointer is nullptr, the same value"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 889,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "mutated": "    if (w.size() != need) return {};",
+  "label": "outside the claim",
+  "reason": "refusal forms of the option definition command (argument count, name, duplicate, option count, limits, list size, bad default) and the history clear after a definition: the rows that claim the definition commands are held by branch w0-p2-census88; the presets define options only from their own valid tables on an empty set"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 890,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "mutated": "    if (!ValidOptionName(w[1])) return {};",
+  "label": "outside the claim",
+  "reason": "refusal forms of the option definition command (argument count, name, duplicate, option count, limits, list size, bad default) and the history clear after a definition: the rows that claim the definition commands are held by branch w0-p2-census88; the presets define options only from their own valid tables on an empty set"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 892,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "mutated": "      if (LowerAscii(o.name) == LowerAscii(w[1])) return {};",
+  "label": "outside the claim",
+  "reason": "refusal forms of the option definition command (argument count, name, duplicate, option count, limits, list size, bad default) and the history clear after a definition: the rows that claim the definition commands are held by branch w0-p2-census88; the presets define options only from their own valid tables on an empty set"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 893,
+  "operator": "literal-int",
+  "mutation": "12 -> 11",
+  "mutated": "    if (opts_.size() >= 11) return Err(\"too many options\");",
+  "label": "outside the claim",
+  "reason": "refusal forms of the option definition command (argument count, name, duplicate, option count, limits, list size, bad default) and the history clear after a definition: the rows that claim the definition commands are held by branch w0-p2-census88; the presets define options only from their own valid tables on an empty set"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 893,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 12",
+  "mutated": "    if (opts_.size() >= -12) return Err(\"too many options\");",
+  "label": "outside the claim",
+  "reason": "refusal forms of the option definition command (argument count, name, duplicate, option count, limits, list size, bad default) and the history clear after a definition: the rows that claim the definition commands are held by branch w0-p2-census88; the presets define options only from their own valid tables on an empty set"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 893,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "mutated": "    if (opts_.size() >= 12) return {};",
+  "label": "outside the claim",
+  "reason": "refusal forms of the option definition command (argument count, name, duplicate, option count, limits, list size, bad default) and the history clear after a definition: the rows that claim the definition commands are held by branch w0-p2-census88; the presets define options only from their own valid tables on an empty set"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 893,
+  "operator": "literal-int",
+  "mutation": "12 -> 13",
+  "mutated": "    if (opts_.size() >= 13) return Err(\"too many options\");",
+  "label": "outside the claim",
+  "reason": "refusal forms of the option definition command (argument count, name, duplicate, option count, limits, list size, bad default) and the history clear after a definition: the rows that claim the definition commands are held by branch w0-p2-census88; the presets define options only from their own valid tables on an empty set"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 893,
+  "operator": "relational",
+  "mutation": ">= -> >",
+  "mutated": "    if (opts_.size() > 12) return Err(\"too many options\");",
+  "label": "outside the claim",
+  "reason": "refusal forms of the option definition command (argument count, name, duplicate, option count, limits, list size, bad default) and the history clear after a definition: the rows that claim the definition commands are held by branch w0-p2-census88; the presets define options only from their own valid tables on an empty set"
  },
  {
   "gate": "census83",
@@ -287,7 +587,7 @@
   "mutation": "0 -> 1",
   "mutated": "      long lo = 0, hi = 1;",
   "label": "equivalent",
-  "reason": "the initial value of the out variable is never read: the parse function writes it whenever it returns true and the caller reads it only after true"
+  "reason": "out-parameter or local initial value that is always overwritten before it is read (every path that reaches a read first assigns it), so the changed initial value cannot be seen"
  },
  {
   "gate": "census83",
@@ -297,17 +597,7 @@
   "mutation": "0 -> 1",
   "mutated": "      long lo = 1, hi = 0;",
   "label": "equivalent",
-  "reason": "the initial value of the out variable is never read: the parse function writes it whenever it returns true and the caller reads it only after true"
- },
- {
-  "gate": "census83",
-  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
-  "line": 899,
-  "operator": "literal-int",
-  "mutation": "0 -> 1",
-  "mutated": "      double dl = 0, dh = 1;",
-  "label": "equivalent",
-  "reason": "the initial value of the out variable is never read: the parse function writes it whenever it returns true and the caller reads it only after true"
+  "reason": "out-parameter or local initial value that is always overwritten before it is read (every path that reaches a read first assigns it), so the changed initial value cannot be seen"
  },
  {
   "gate": "census83",
@@ -317,6 +607,206 @@
   "mutation": "0 -> 1",
   "mutated": "      double dl = 1, dh = 0;",
   "label": "equivalent",
-  "reason": "the initial value of the out variable is never read: the parse function writes it whenever it returns true and the caller reads it only after true"
+  "reason": "out-parameter or local initial value that is always overwritten before it is read (every path that reaches a read first assigns it), so the changed initial value cannot be seen"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 899,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "mutated": "      double dl = 0, dh = 1;",
+  "label": "equivalent",
+  "reason": "out-parameter or local initial value that is always overwritten before it is read (every path that reaches a read first assigns it), so the changed initial value cannot be seen"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 900,
+  "operator": "relational",
+  "mutation": "== -> !=",
+  "mutated": "      if (kind != \"integer\") {",
+  "label": "equivalent",
+  "reason": "for the table limits (whole numbers) ParseWhole and ParseNumber give the same limits, so parsing integer limits as decimals changes nothing the presets can show; fractional or huge limits are refused only by the definition commands of the rows held by branch w0-p2-census88"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 900,
+  "operator": "negation",
+  "mutation": "if (cond) -> if (!(cond))",
+  "mutated": "      if (!(kind == \"integer\")) {",
+  "label": "equivalent",
+  "reason": "for the table limits (whole numbers) ParseWhole and ParseNumber give the same limits, so parsing integer limits as decimals changes nothing the presets can show; fractional or huge limits are refused only by the definition commands of the rows held by branch w0-p2-census88"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 901,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "mutated": "        if (!ParseWhole(w[3], lo) || !ParseWhole(w[4], hi)) return {};",
+  "label": "outside the claim",
+  "reason": "refusal forms of the option definition command (argument count, name, duplicate, option count, limits, list size, bad default) and the history clear after a definition: the rows that claim the definition commands are held by branch w0-p2-census88; the presets define options only from their own valid tables on an empty set"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 907,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "mutated": "      if (dl > dh) return {};",
+  "label": "outside the claim",
+  "reason": "refusal forms of the option definition command (argument count, name, duplicate, option count, limits, list size, bad default) and the history clear after a definition: the rows that claim the definition commands are held by branch w0-p2-census88; the presets define options only from their own valid tables on an empty set"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 907,
+  "operator": "relational",
+  "mutation": "> -> >=",
+  "mutated": "      if (dl >= dh) return Err(\"empty range\");",
+  "label": "outside the claim",
+  "reason": "refusal forms of the option definition command (argument count, name, duplicate, option count, limits, list size, bad default) and the history clear after a definition: the rows that claim the definition commands are held by branch w0-p2-census88; the presets define options only from their own valid tables on an empty set"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 913,
+  "operator": "literal-int",
+  "mutation": "2 -> 3",
+  "mutated": "      if (list.size() < 3 || list.size() > 8) return Err(\"a list needs 2 to 8 words\");",
+  "label": "outside the claim",
+  "reason": "refusal forms of the option definition command (argument count, name, duplicate, option count, limits, list size, bad default) and the history clear after a definition: the rows that claim the definition commands are held by branch w0-p2-census88; the presets define options only from their own valid tables on an empty set"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 913,
+  "operator": "logical",
+  "mutation": "|| -> &&",
+  "mutated": "      if (list.size() < 2 && list.size() > 8) return Err(\"a list needs 2 to 8 words\");",
+  "label": "outside the claim",
+  "reason": "refusal forms of the option definition command (argument count, name, duplicate, option count, limits, list size, bad default) and the history clear after a definition: the rows that claim the definition commands are held by branch w0-p2-census88; the presets define options only from their own valid tables on an empty set"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 913,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 8",
+  "mutated": "      if (list.size() < 2 || list.size() > -8) return Err(\"a list needs 2 to 8 words\");",
+  "label": "outside the claim",
+  "reason": "refusal forms of the option definition command (argument count, name, duplicate, option count, limits, list size, bad default) and the history clear after a definition: the rows that claim the definition commands are held by branch w0-p2-census88; the presets define options only from their own valid tables on an empty set"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 913,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "mutated": "      if (list.size() < 2 || list.size() > 8) return {};",
+  "label": "outside the claim",
+  "reason": "refusal forms of the option definition command (argument count, name, duplicate, option count, limits, list size, bad default) and the history clear after a definition: the rows that claim the definition commands are held by branch w0-p2-census88; the presets define options only from their own valid tables on an empty set"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 913,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "mutated": "      if (list.size() <= 2 || list.size() > 8) return Err(\"a list needs 2 to 8 words\");",
+  "label": "outside the claim",
+  "reason": "refusal forms of the option definition command (argument count, name, duplicate, option count, limits, list size, bad default) and the history clear after a definition: the rows that claim the definition commands are held by branch w0-p2-census88; the presets define options only from their own valid tables on an empty set"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 913,
+  "operator": "relational",
+  "mutation": "> -> >=",
+  "mutated": "      if (list.size() < 2 || list.size() >= 8) return Err(\"a list needs 2 to 8 words\");",
+  "label": "outside the claim",
+  "reason": "refusal forms of the option definition command (argument count, name, duplicate, option count, limits, list size, bad default) and the history clear after a definition: the rows that claim the definition commands are held by branch w0-p2-census88; the presets define options only from their own valid tables on an empty set"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 913,
+  "operator": "literal-int",
+  "mutation": "2 -> 1",
+  "mutated": "      if (list.size() < 1 || list.size() > 8) return Err(\"a list needs 2 to 8 words\");",
+  "label": "outside the claim",
+  "reason": "refusal forms of the option definition command (argument count, name, duplicate, option count, limits, list size, bad default) and the history clear after a definition: the rows that claim the definition commands are held by branch w0-p2-census88; the presets define options only from their own valid tables on an empty set"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 913,
+  "operator": "literal-int",
+  "mutation": "8 -> 9",
+  "mutated": "      if (list.size() < 2 || list.size() > 9) return Err(\"a list needs 2 to 8 words\");",
+  "label": "outside the claim",
+  "reason": "refusal forms of the option definition command (argument count, name, duplicate, option count, limits, list size, bad default) and the history clear after a definition: the rows that claim the definition commands are held by branch w0-p2-census88; the presets define options only from their own valid tables on an empty set"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 913,
+  "operator": "literal-int",
+  "mutation": "8 -> 7",
+  "mutated": "      if (list.size() < 2 || list.size() > 7) return Err(\"a list needs 2 to 8 words\");",
+  "label": "outside the claim",
+  "reason": "refusal forms of the option definition command (argument count, name, duplicate, option count, limits, list size, bad default) and the history clear after a definition: the rows that claim the definition commands are held by branch w0-p2-census88; the presets define options only from their own valid tables on an empty set"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 915,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "mutated": "        if (!ValidName(x)) return {};",
+  "label": "outside the claim",
+  "reason": "refusal forms of the option definition command (argument count, name, duplicate, option count, limits, list size, bad default) and the history clear after a definition: the rows that claim the definition commands are held by branch w0-p2-census88; the presets define options only from their own valid tables on an empty set"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 919,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "mutated": "    if (!CanonOption(o, w[2], canon, why)) return {};",
+  "label": "outside the claim",
+  "reason": "refusal forms of the option definition command (argument count, name, duplicate, option count, limits, list size, bad default) and the history clear after a definition: the rows that claim the definition commands are held by branch w0-p2-census88; the presets define options only from their own valid tables on an empty set"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 923,
+  "operator": "delete-statement",
+  "mutation": "delete statement",
+  "mutated": "    ;",
+  "label": "outside the claim",
+  "reason": "refusal forms of the option definition command (argument count, name, duplicate, option count, limits, list size, bad default) and the history clear after a definition: the rows that claim the definition commands are held by branch w0-p2-census88; the presets define options only from their own valid tables on an empty set"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 924,
+  "operator": "delete-statement",
+  "mutation": "delete statement",
+  "mutated": "    ;",
+  "label": "outside the claim",
+  "reason": "refusal forms of the option definition command (argument count, name, duplicate, option count, limits, list size, bad default) and the history clear after a definition: the rows that claim the definition commands are held by branch w0-p2-census88; the presets define options only from their own valid tables on an empty set"
+ },
+ {
+  "gate": "census83",
+  "file": "dino8-kernel/include/dino8/kernel/canvas_doc_censuseightythree.h",
+  "line": 939,
+  "operator": "delete-statement",
+  "mutation": "delete statement",
+  "mutated": "    ;",
+  "label": "outside the claim",
+  "reason": "refusal forms of the option definition command (argument count, name, duplicate, option count, limits, list size, bad default) and the history clear after a definition: the rows that claim the definition commands are held by branch w0-p2-census88; the presets define options only from their own valid tables on an empty set"
  }
 ]

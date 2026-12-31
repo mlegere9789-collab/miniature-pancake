@@ -42,12 +42,15 @@ for spec in a.gate:
     files.update(g.get("files", []))
 rate = killed / float(killed + survived)
 own = {}
+excl = set(claims.get("excluded_lines", []))
 for spec in a.own_mutants:
     rid, path = spec.split("=", 1)
-    recs = json.load(open(path, encoding="utf-8"))
-    dest = "parity/qc/w0_p2_census83_gate/own_mutants_%s.json" % rid.split("-")[-1]
-    shutil.copyfile(path, os.path.join(ROOT, dest))
-    own[rid] = (len(recs), sum(1 for r in recs if r["status"].startswith("killed")))
+    og = json.load(open(path, encoding="utf-8"))
+    recs = [m for m in og["all_mutants"] if m["status"] != "compile_failed" and m["line"] not in excl]
+    dest = "parity/qc/w0_p2_census83_gate/own_%s.json" % rid.split("-")[-1]
+    if os.path.abspath(path) != os.path.abspath(os.path.join(ROOT, dest)):
+        shutil.copyfile(path, os.path.join(ROOT, dest))
+    own[rid] = (len(recs), sum(1 for r in recs if r["status"] == "killed"))
 gate_data = {}
 for rel in gates:
     gate_data[rel] = json.load(open(os.path.join(ROOT, rel), encoding="utf-8"))
@@ -60,7 +63,7 @@ def row_gates(rid):
 
 
 manifest = {"batch_id": a.batch_id, "branch": a.branch,
-            "scope_note": "These credits cover 32 census rows: 21 Grasshopper canvas commands (new, open, save, save as, cut and paste, delete, select all, three zoom commands, named views, recompute, wire add and remove, ungroup, explode cluster, value list item edit, script and remote-function parameter definitions) and 11 Rhino typed option objects (option prompt, switch, whole number, decimal number and colour options, six presets of parameters), which the kernel holds in two small typed models (canvas_doc_censuseightythree.h: a canvas document with command lines, undo and redo, save and load; an option set with the same style of commands); each row is rewritten into a measurable clause set (the command exists; accepted forms give the expected state text; every refused form gets the stated message and changes nothing; save and reload round trip; undo and redo; closed-form view fits, cluster centroid, canonical number text) and pinned by tables from an independent Python model written from the convention text; none claims equality with the reference programs, which stays in the open remainder rows D8-GH-SPLITB-3710 to 3730 and D8-RHINO-SPLITB-3731 to 3741.",
+            "scope_note": "These credits cover 23 census rows: 20 Grasshopper canvas commands (new, open, save, cut and paste, delete, select all, three zoom commands, named views, recompute, wire add and remove, ungroup, explode cluster, value list item edit, script and remote-function parameter definitions) and 3 Rhino typed option objects (three presets of parameters: meshing, subd display and application settings), which the kernel holds in two small typed models (canvas_doc_censuseightythree.h: a canvas document with command lines, undo and redo, save and load; an option set with the same style of commands); each row is rewritten into a measurable clause set (the command exists; accepted forms give the expected state text; every refused form gets the stated message and changes nothing; save and reload round trip; undo and redo; closed-form view fits, cluster centroid, canonical number text) and pinned by tables from an independent Python model written from the convention text; none claims equality with the reference programs, which stays in the open remainder rows D8-GH-SPLITB-3710 to 3730 (3713 is not used: D8-GH-CENSUS-0056 was withdrawn) and D8-RHINO-SPLITB-3731 to 3733; the rows D8-GH-CENSUS-0056 and D8-RHINO-CENSUS-0295, 0297, 0298, 0299, 0300, 0320, 0321, 0322 are not claimed here because other branches hold them.",
             "claim_map": claims, "rows": []}
 lines = []
 for r in rows:
