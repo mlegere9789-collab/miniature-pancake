@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 53,
+"original": "ms::MkSwitch(\"fog.use_background_color\", true),",
+"mutated": "ms::MkSwitch(\"fog.use_background_color\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 53,
+"original": "ms::MkSwitch(\"fog.use_background_color\", true),",
+"mutated": "ms::MkSwitch(\"fog.use_background_colorx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

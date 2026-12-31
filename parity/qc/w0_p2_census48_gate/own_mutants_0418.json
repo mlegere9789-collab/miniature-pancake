@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 57,
+"original": "ms::MkText(\"tag.untagged_name\", \"Untagged\", 64, false),",
+"mutated": "ms::MkText(\"tag.untagged_name\", \"UntaggedX\", 64, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 57,
+"original": "ms::MkText(\"tag.untagged_name\", \"Untagged\", 64, false),",
+"mutated": "ms::MkText(\"tag.untagged_namex\", \"Untagged\", 64, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 57,
+"original": "ms::MkText(\"tag.untagged_name\", \"Untagged\", 64, false),",
+"mutated": "ms::MkText(\"tag.untagged_name\", \"Untagged\", 65, false),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 57,
+"original": "ms::MkText(\"tag.untagged_name\", \"Untagged\", 64, false),",
+"mutated": "ms::MkText(\"tag.untagged_name\", \"Untagged\", 63, false),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 57,
+"original": "ms::MkText(\"tag.untagged_name\", \"Untagged\", 64, false),",
+"mutated": "ms::MkText(\"tag.untagged_name\", \"Untagged\", 64, true),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

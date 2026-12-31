@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 30,
+"original": "ms::MkText(\"prefs.image_editor_path\", \"\", 260, true),",
+"mutated": "ms::MkText(\"prefs.image_editor_path\", \"X\", 260, true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 30,
+"original": "ms::MkText(\"prefs.image_editor_path\", \"\", 260, true),",
+"mutated": "ms::MkText(\"prefs.image_editor_pathx\", \"\", 260, true),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 30,
+"original": "ms::MkText(\"prefs.image_editor_path\", \"\", 260, true),",
+"mutated": "ms::MkText(\"prefs.image_editor_path\", \"\", 261, true),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 30,
+"original": "ms::MkText(\"prefs.image_editor_path\", \"\", 260, true),",
+"mutated": "ms::MkText(\"prefs.image_editor_path\", \"\", 259, true),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 30,
+"original": "ms::MkText(\"prefs.image_editor_path\", \"\", 260, true),",
+"mutated": "ms::MkText(\"prefs.image_editor_path\", \"\", 260, false),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 31,
+"original": "ms::MkChoice(\"prefs.draw_click_mode\", {\"auto\", \"click_drag\", \"click_move_click\"}, \"auto\"),",
+"mutated": "ms::MkChoice(\"prefs.draw_click_mode\", {\"auto\", \"click_drag\", \"click_move_click\"}, \"click_drag\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 31,
+"original": "ms::MkChoice(\"prefs.draw_click_mode\", {\"auto\", \"click_drag\", \"click_move_click\"}, \"auto\"),",
+"mutated": "ms::MkChoice(\"prefs.draw_click_modex\", {\"auto\", \"click_drag\", \"click_move_click\"}, \"auto\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 31,
+"original": "ms::MkChoice(\"prefs.draw_click_mode\", {\"auto\", \"click_drag\", \"click_move_click\"}, \"auto\"),",
+"mutated": "ms::MkChoice(\"prefs.draw_click_mode\", {\"autoz\", \"click_drag\", \"click_move_click\"}, \"auto\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 31,
+"original": "ms::MkChoice(\"prefs.draw_click_mode\", {\"auto\", \"click_drag\", \"click_move_click\"}, \"auto\"),",
+"mutated": "ms::MkChoice(\"prefs.draw_click_mode\", {\"auto\", \"click_drag\"}, \"auto\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

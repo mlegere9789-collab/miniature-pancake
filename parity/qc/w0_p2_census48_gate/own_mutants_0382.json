@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 42,
+"original": "ms::MkSwitch(\"style.watermark_stretch_to_fit\", false),",
+"mutated": "ms::MkSwitch(\"style.watermark_stretch_to_fit\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 42,
+"original": "ms::MkSwitch(\"style.watermark_stretch_to_fit\", false),",
+"mutated": "ms::MkSwitch(\"style.watermark_stretch_to_fitx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

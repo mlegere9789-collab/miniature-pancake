@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 72,
+"original": "ms::MkSwitch(\"import.orient_faces\", true),",
+"mutated": "ms::MkSwitch(\"import.orient_faces\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 72,
+"original": "ms::MkSwitch(\"import.orient_faces\", true),",
+"mutated": "ms::MkSwitch(\"import.orient_facesx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

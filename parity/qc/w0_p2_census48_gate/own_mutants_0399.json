@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 46,
+"original": "ms::MkSwitch(\"scene.include_in_animation\", true),",
+"mutated": "ms::MkSwitch(\"scene.include_in_animation\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 46,
+"original": "ms::MkSwitch(\"scene.include_in_animation\", true),",
+"mutated": "ms::MkSwitch(\"scene.include_in_animationx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

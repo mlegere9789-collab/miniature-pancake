@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 77,
+"original": "ms::MkColour(\"layout.page_color\", \"#FFFFFF\"),",
+"mutated": "ms::MkColour(\"layout.page_color\", \"#0FFFFF\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_more.h",
+"line": 77,
+"original": "ms::MkColour(\"layout.page_color\", \"#FFFFFF\"),",
+"mutated": "ms::MkColour(\"layout.page_colorx\", \"#FFFFFF\"),",
+"status": "killed",
+"round": "key renamed"
+}
+]
