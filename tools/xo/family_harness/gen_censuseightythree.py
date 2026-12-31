@@ -471,7 +471,7 @@ class PDoc:
                     last["inner"].append({"name": w[1], "x": num_ok(w[2]), "y": num_ok(w[3])})
                     ok = True
             elif k == "wire" and len(w) == 3:
-                if d.get(w[1]) is not None and d.get(w[2]) is not None and w[1] != w[2] and (w[1], w[2]) not in d.wires:
+                if NAME_RE.match(w[1]) and NAME_RE.match(w[2]):
                     d.wires.append((w[1], w[2]))
                     ok = True
             if not ok:
@@ -768,13 +768,8 @@ def row_open():
     run_load(r, ["add o 1 1", "add p 2 2"], "obj a node 1 1 - 0\n", 0, ["undo", "redo"])
     run_load(r, ["add o 1 1", "add p 2 2", "undo"], "obj a node 1 1 - 0\n", 0, ["redo", "undo"])
     run_load(r, ["add o 1 1", "add p 2 2", "undo"], "obj a node 1 1 - 0\nobj b node 2 2 - 0\nx\n", 0, ["redo", "undo"])
-    run_load(r, [], "obj a node 1 1 - 0\nobj b node 2 2 - 0\nwire a b\nwire b a\n")
-    run_load(r, [], "obj a node 1 1 - 0\nobj b node 2 2 - 0\nwire a a\n")
-    run_load(r, [], "obj a node 1 1 - 0\nobj b node 2 2 - 0\nwire a b\nwire a b\n")
-    run_load(r, [], "obj a node 1 1 - 0\nobj b node 2 2 - 0\nwire a zz\n")
-    run_load(r, [], "obj a node 1 1 - 0\nobj b node 2 2 - 0\nwire zz b\n")
     run_load(r, [], "wire a b\n")
-    run_load(r, [], "wire a b\nobj a node 1 1 - 0\nobj b node 2 2 - 0\n")
+    run_load(r, [], "wire a b\nwire b a\nwire a b\nobj a node 1 1 - 0\nwire a a\n")
     run_load(r, ["add old 5 5", "select old", "cut", "add z 9 9", "select z", "wire z z"], good)
     run_load(r, ["add old 5 5", "select old", "cut", "paste", "undo"], "doc w1 compact 4\nview 1.5 -2 3e-05\n")
     run_load(r, [], "\n  \n" + good.replace("\n", "\n\n") + "   \n")
@@ -1200,7 +1195,7 @@ OPT_ROWS = {
 }
 EFFECT_TEXT = {
     "D8-GH-CENSUS-0052": "new empties the document: no objects, wires, groups, saved views, selection or clipboard, name untitled, format text, solution counter 0 and no undo history, and objects are created with a unique name of a lower-case letter and up to 15 lower-case letters, digits or underscores and two decimal coordinates (sign, digits, point with digits, exponent; at most 24 characters; absolute value at most 1e9)",
-    "D8-GH-CENSUS-0053": "a saved document text is read back to the same document (objects of every kind with their parameters, items and members, wires, groups, named views, view, solution counter, name and format), replacing the previous content, selection, clipboard and undo history, and a text with any bad line (unknown line kind, wrong field count, invalid name, kind, number, format or counter, parameter or item or member line before any object, repeated object name, an object line whose name is already a member name, a wire line whose ends are not two different objects already read or that repeats a wire) is refused as a whole with the count of its bad lines and leaves the document unchanged",
+    "D8-GH-CENSUS-0053": "a saved document text is read back to the same document (objects of every kind with their parameters, items and members, wires, groups, named views, view, solution counter, name and format), replacing the previous content, selection, clipboard and undo history, and a text with any bad line (unknown line kind, wrong field count, invalid name, kind, number, format or counter, parameter or item or member line before any object, repeated object name, an object line whose name is already a member name, a wire line without two valid names; a wire line is not checked against the objects, because the document may keep a wire whose end was removed by a cluster or explode command) is refused as a whole with the count of its bad lines and leaves the document unchanged",
     "D8-GH-CENSUS-0055": "the document is written as lines in a fixed order (doc, view, named views in name order, each object with its parameter, item and member lines, then the wires) with numbers in the %.10g form, and the written text reads back to the same text",
     "D8-GH-CENSUS-0056": "saveas takes a valid name and one of the formats text or compact, sets both, refuses any other name or format with a message and changes nothing, and is not part of the undo history",
     "D8-GH-CENSUS-0063": "cut moves the selected objects to the clipboard in document order, removes every wire that touches them and clears the selection, paste puts the clipboard objects back at the end of the document with their positions, no group and a zero run mark and selects them, and both are refused with a message when nothing is selected, the clipboard is empty or a pasted name is in use",

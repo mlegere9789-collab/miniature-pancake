@@ -319,10 +319,8 @@ class Doc {
       return true;
     }
     if (k == "wire") {
-      if (w.size() != 3 || Find(w[1]) == nullptr || Find(w[2]) == nullptr || w[1] == w[2]) return false;
-      const std::pair<std::string, std::string> key(w[1], w[2]);
-      if (std::find(st_.wires.begin(), st_.wires.end(), key) != st_.wires.end()) return false;
-      st_.wires.push_back(key);
+      if (w.size() != 3 || !ValidName(w[1]) || !ValidName(w[2])) return false;
+      st_.wires.push_back({w[1], w[2]});
       return true;
     }
     return false;
