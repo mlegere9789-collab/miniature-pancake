@@ -856,6 +856,8 @@ def row_selectall():
 
 def row_zoomext():
     r = "D8-GH-CENSUS-0066"
+    run_case(r, "effect", ["add a 50 50", "add b -20 -10", "add c 120 90", "zoom-extents"])
+    run_case(r, "effect", ["add a 120 90", "add b 50 50", "add c -20 -10", "zoom-extents"])
     run_case(r, "effect", ["add a 3 4", "zoom-extents"])
     run_case(r, "effect", ["add a 0 0", "add b 100 0", "zoom-extents"])
     run_case(r, "effect", ["add a 0 0", "add b 0 100", "zoom-extents"])
@@ -1099,7 +1101,7 @@ def preset_cases(pname, rid):
             acc.append("set %s %s" % (n, mid))
             ext.append("pick %s %s" % (n, lo))
             if k == "integer":
-                ext += ["set %s %09d" % (n, int(mid)), "set %s +%d" % (n, int(lo))]
+                ext += ["set %s %09d" % (n, int(mid)), "set %s +%d" % (n, int(lo)), "set %s +%09d" % (n, int(mid))]
         elif k == "toggle":
             acc += ["pick " + n, "pick " + n, "set %s on" % n, "set %s off" % n]
             rej += ["set %s maybe" % n]
@@ -1121,8 +1123,10 @@ def preset_cases(pname, rid):
     run_case(rid, "undo", ["preset " + pname] + acc[:4] + ["undo", "undo", "redo", "reset", "undo", "undo", "undo", "undo", "undo", "redo", "redo"] + acc[4:6] + ["reset", "reset", "undo", "redo"], 1)
     run_case(rid, "undo", ["preset " + pname] + lastacc + ["undo", "undo", "redo", "undo", "undo", "undo", "redo", "reset", "undo", "redo"], 1)
     run_case(rid, "undo", ["preset " + pname, acc[0], acc[1], "undo", acc[2], "redo", "undo", "undo", "redo", "redo", "redo"], 1)
+    run_case(rid, "undo", ["preset " + pname, acc[0], acc[1], "reset", "undo"], 1)
     run_case(rid, "effect", ["preset " + pname, "reset"] + acc[:3] + ["reset", "reset", "undo"], 1)
     run_case(rid, "effect", ["preset " + pname] + acc + ["pick %s" % lines[-1].split()[1]], 1)
+    run_case(rid, "effect", ["preset " + pname] + ["pick " + l.split()[1] for l in lines if l.split()[0] == "toggle"], 1)
     o = POptions()
     for l in ["preset " + pname] + acc[:3] + lastacc:
         o.exec(l)
@@ -1133,6 +1137,11 @@ def preset_cases(pname, rid):
     run_load(rid, ["toggle Old on", "set Old off"], good + "set Zz 1\n", 1, ["undo"])
     run_load(rid, ["toggle Old on"], good + "frob\n" + good, 1)
     run_load(rid, ["toggle Old on"], "", 1)
+    run_load(rid, ["toggle Old on"], good.rstrip("\n"), 1)
+    run_load(rid, ["toggle Old on"], good + "frob", 1)
+    run_load(rid, ["toggle Old on", "set Old off"], "undo\nredo\nreset\npick A\npreset meshing\n", 1)
+    run_load(rid, ["toggle Old on", "set Old off"], "toggle A on\npick A\n", 1)
+    run_load(rid, ["toggle Old on"], good + "reset\n", 1)
 
 
 def option_loads():

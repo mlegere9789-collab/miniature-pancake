@@ -230,7 +230,7 @@
   "program": "grasshopper",
   "op": "the typed model of canvas_doc_censuseightythree.h",
   "statement": "Dino 8 provides Zoom Extents (canvas command) as the canvas document command zoom-extents of its document model: zoom-extents centres the view on the middle of the bounding box of all objects with scale = the smaller of 800/(1.2 w) and 600/(1.2 h) over the box sides that are above zero (scale 1 when the box is a point), and is refused on an empty document; the text grammar, messages and limits are this model's own choice, pinned by the tests, and no statement about any other program.",
-  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 17 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), each also saved and reloaded",
+  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 19 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), each also saved and reloaded",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "result words, messages, saved and dumped texts, counts equal exactly; numbers are compared as the %.10g text of the oracle's value"
@@ -760,7 +760,7 @@
   "program": "rhino",
   "op": "the typed model of canvas_doc_censuseightythree.h",
   "statement": "Dino 8 provides the Rhino.ApplicationSettings item (namespace for application settings) as a typed option object of its option model: the preset application fills an empty option set with the options AutosaveMinutes, UndoSteps, Language, ShowGrid, BackgroundColour, each with its own kind, default and limits (the table in the generator), whose values accept the declared range edges and words and refuse the values just outside them and wrong shapes with a message that starts with the option name, with pick, reset, undo and redo as for any option; the text grammar, messages and limits are this model's own choice, pinned by the tests, and no statement about any other program.",
-  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 10 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), 6 load texts with their bad-line counts, each also saved and reloaded",
+  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 12 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), 11 load texts with their bad-line counts, each also saved and reloaded",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "result words, messages, saved and dumped texts, counts equal exactly; numbers are compared as the %.10g text of the oracle's value"
@@ -799,7 +799,7 @@
   "program": "rhino",
   "op": "the typed model of canvas_doc_censuseightythree.h",
   "statement": "Dino 8 provides the MeshingParameters item (parameters controlling mesh generation) as a typed option object of its option model: the preset meshing fills an empty option set with the options Density, MinimumEdgeLength, MaximumAngle, RefineMesh, SimplePlanes, GridAspectRatio, each with its own kind, default and limits (the table in the generator), whose values accept the declared range edges and words and refuse the values just outside them and wrong shapes with a message that starts with the option name, with pick, reset, undo and redo as for any option; the text grammar, messages and limits are this model's own choice, pinned by the tests, and no statement about any other program.",
-  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 10 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), 6 load texts with their bad-line counts, each also saved and reloaded",
+  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 12 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), 11 load texts with their bad-line counts, each also saved and reloaded",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "result words, messages, saved and dumped texts, counts equal exactly; numbers are compared as the %.10g text of the oracle's value"
@@ -838,7 +838,7 @@
   "program": "rhino",
   "op": "the typed model of canvas_doc_censuseightythree.h",
   "statement": "Dino 8 provides the SubDDisplayParameters item (display settings for SubD) as a typed option object of its option model: the preset subd fills an empty option set with the options Level, Smooth, ShowControlNet, Style, each with its own kind, default and limits (the table in the generator), whose values accept the declared range edges and words and refuse the values just outside them and wrong shapes with a message that starts with the option name, with pick, reset, undo and redo as for any option; the text grammar, messages and limits are this model's own choice, pinned by the tests, and no statement about any other program.",
-  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 10 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), 6 load texts with their bad-line counts, each also saved and reloaded",
+  "corpus": "fam_censuseightythree_tests.cpp with data/fam_censuseightythree_data.h (gen_censuseightythree.py): 12 scripted command-line cases (accepted forms with the expected document or option text, refused forms with the expected messages and unchanged state, undo and redo scripts), 11 load texts with their bad-line counts, each also saved and reloaded",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "result words, messages, saved and dumped texts, counts equal exactly; numbers are compared as the %.10g text of the oracle's value"
