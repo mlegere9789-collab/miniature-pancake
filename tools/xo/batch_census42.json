@@ -1,0 +1,2506 @@
+{
+ "batch_id": "p2-census42",
+ "branch": "w0-p2-census42",
+ "scope_note": "These credits cover 60 census rows (render window, project and proposal, physics and preference settings), each rewritten into the measurable clause set of one typed setting of the Dino 8 settings model (declaration, accepted values, refusals with a message, save and reload, undo and redo, and for six of them one closed-form helper) and pinned by tables from an independent Python oracle; none claims equality with the reference application or any effect of the setting on the program.",
+ "claim_map": {
+  "file": "dino8-kernel/include/dino8/kernel/census42_models.h",
+  "note": "Claimed code: every line of the new self-contained header (the value parser with its plain-number reader, ShortestText and message builder, the settings table with every default, bound and name list, the Store with Set, Reset, Undo, Redo, Save and Load, and the six closed-form helpers), gated with every mutant the tool generates (max 12 per line) over the whole file, run on all 60 tests of the family; no claimed line is excluded; survivors are labelled in tools/xo/family_harness/censusfortytwo_survivor_labels.json.",
+  "tests_run": "all 60 tests of the family",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census42_gate/models.json",
+    "file": "dino8-kernel/include/dino8/kernel/census42_models.h",
+    "lines": "1-377",
+    "what": "Kind, Spec, Num, Describe, detail::PlainNumber, detail::ShortestText, detail::Message, Canonicalise (the value parser), Table (60 declared settings), Store (Find, Get, Set, Reset, Undo, Redo, Save, Load), TurnDegrees, OpacityOf, WrappedCoordinate, DampedSpeed, ExplodedCoordinate, Snaps",
+    "rows": [
+     "D8-ENSCAPE-CENSUS-0005",
+     "D8-ENSCAPE-CENSUS-0006",
+     "D8-ENSCAPE-CENSUS-0007",
+     "D8-ENSCAPE-CENSUS-0008",
+     "D8-ENSCAPE-CENSUS-0009",
+     "D8-ENSCAPE-CENSUS-0012",
+     "D8-ENSCAPE-CENSUS-0013",
+     "D8-ENSCAPE-CENSUS-0014",
+     "D8-FORMA-CENSUS-0005",
+     "D8-FORMA-CENSUS-0008",
+     "D8-FORMA-CENSUS-0009",
+     "D8-FORMA-CENSUS-0022",
+     "D8-FORMA-CENSUS-0041",
+     "D8-FORMA-CENSUS-0042",
+     "D8-FORMA-CENSUS-0046",
+     "D8-FORMA-CENSUS-0054",
+     "D8-BLENDER-CENSUS-0296",
+     "D8-BLENDER-CENSUS-0297",
+     "D8-BLENDER-CENSUS-0299",
+     "D8-BLENDER-CENSUS-0300",
+     "D8-BLENDER-CENSUS-0305",
+     "D8-BLENDER-CENSUS-0306",
+     "D8-BLENDER-CENSUS-0308",
+     "D8-BLENDER-CENSUS-0309",
+     "D8-BLENDER-CENSUS-0310",
+     "D8-BLENDER-CENSUS-0313",
+     "D8-BLENDER-CENSUS-0314",
+     "D8-BLENDER-CENSUS-0316",
+     "D8-BLENDER-CENSUS-0317",
+     "D8-BLENDER-CENSUS-0319",
+     "D8-BLENDER-CENSUS-0322",
+     "D8-BLENDER-CENSUS-0325",
+     "D8-BLENDER-CENSUS-0328",
+     "D8-BLENDER-CENSUS-0332",
+     "D8-BLENDER-CENSUS-0333",
+     "D8-BLENDER-CENSUS-0334",
+     "D8-BLENDER-CENSUS-0335",
+     "D8-BLENDER-CENSUS-0336",
+     "D8-BLENDER-CENSUS-0338",
+     "D8-BLENDER-CENSUS-0339",
+     "D8-BLENDER-CENSUS-0340",
+     "D8-BLENDER-CENSUS-0341",
+     "D8-BLENDER-CENSUS-0342",
+     "D8-BLENDER-CENSUS-0343",
+     "D8-BLENDER-CENSUS-0344",
+     "D8-BLENDER-CENSUS-0348",
+     "D8-BLENDER-CENSUS-0353",
+     "D8-BLENDER-CENSUS-0358",
+     "D8-BLENDER-CENSUS-0361",
+     "D8-BLENDER-CENSUS-0364",
+     "D8-BLENDER-CENSUS-0368",
+     "D8-BLENDER-CENSUS-0374",
+     "D8-BLENDER-CENSUS-0382",
+     "D8-BLENDER-CENSUS-1174",
+     "D8-BLENDER-CENSUS-1175",
+     "D8-BLENDER-CENSUS-1178",
+     "D8-BLENDER-CENSUS-1180",
+     "D8-BLENDER-CENSUS-1181",
+     "D8-BLENDER-CENSUS-1182",
+     "D8-BLENDER-CENSUS-1186"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-ENSCAPE-CENSUS-0005",
+   "tests": [
+    "extra::FamCensusFortyTwoEnscape0005"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting mouse_sensitivity is declared with its kind, default and range"
+    },
+    {
+     "id": "c2",
+     "text": "10 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    },
+    {
+     "id": "c7",
+     "text": "the view turns by movement * sensitivity / 10 degrees, reversed in sign when the vertical look is inverted (third number: 1 inverted, 0 not)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-9601"
+   ]
+  },
+  {
+   "id": "D8-ENSCAPE-CENSUS-0006",
+   "tests": [
+    "extra::FamCensusFortyTwoEnscape0006"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting invert_vertical_look is declared with its kind, default and two values"
+    },
+    {
+     "id": "c2",
+     "text": "4 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "9 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 3 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-9602"
+   ]
+  },
+  {
+   "id": "D8-ENSCAPE-CENSUS-0007",
+   "tests": [
+    "extra::FamCensusFortyTwoEnscape0007"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting controls_overlay_visible is declared with its kind, default and two values"
+    },
+    {
+     "id": "c2",
+     "text": "4 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "9 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 3 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-9603"
+   ]
+  },
+  {
+   "id": "D8-ENSCAPE-CENSUS-0008",
+   "tests": [
+    "extra::FamCensusFortyTwoEnscape0008"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting hide_screen_controls is declared with its kind, default and two values"
+    },
+    {
+     "id": "c2",
+     "text": "4 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "9 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 3 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-9604"
+   ]
+  },
+  {
+   "id": "D8-ENSCAPE-CENSUS-0009",
+   "tests": [
+    "extra::FamCensusFortyTwoEnscape0009"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting interface_language is declared with its kind, default and names"
+    },
+    {
+     "id": "c2",
+     "text": "6 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "10 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-9605"
+   ]
+  },
+  {
+   "id": "D8-ENSCAPE-CENSUS-0012",
+   "tests": [
+    "extra::FamCensusFortyTwoEnscape0012"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting material_type is declared with its kind, default and names"
+    },
+    {
+     "id": "c2",
+     "text": "5 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "10 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-9606"
+   ]
+  },
+  {
+   "id": "D8-ENSCAPE-CENSUS-0013",
+   "tests": [
+    "extra::FamCensusFortyTwoEnscape0013"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting transparency_amount is declared with its kind, default and range"
+    },
+    {
+     "id": "c2",
+     "text": "12 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    },
+    {
+     "id": "c7",
+     "text": "the opacity of a surface is one minus the transparency amount"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-9607"
+   ]
+  },
+  {
+   "id": "D8-ENSCAPE-CENSUS-0014",
+   "tests": [
+    "extra::FamCensusFortyTwoEnscape0014"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting texture_offset_u is declared with its kind, default and range"
+    },
+    {
+     "id": "c2",
+     "text": "14 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    },
+    {
+     "id": "c7",
+     "text": "a texture coordinate moved by the offset is wrapped back into the range from 0 up to below 1"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-9608"
+   ]
+  },
+  {
+   "id": "D8-FORMA-CENSUS-0005",
+   "tests": [
+    "extra::FamCensusFortyTwoForma0005"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting default_member_role is declared with its kind, default and names"
+    },
+    {
+     "id": "c2",
+     "text": "4 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "10 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-FORMA-SPLITB-9609"
+   ]
+  },
+  {
+   "id": "D8-FORMA-CENSUS-0008",
+   "tests": [
+    "extra::FamCensusFortyTwoForma0008"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting layer_terrain_visible is declared with its kind, default and two values"
+    },
+    {
+     "id": "c2",
+     "text": "4 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "9 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 3 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-FORMA-SPLITB-9610"
+   ]
+  },
+  {
+   "id": "D8-FORMA-CENSUS-0009",
+   "tests": [
+    "extra::FamCensusFortyTwoForma0009"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting tint_buildings_by_function is declared with its kind, default and two values"
+    },
+    {
+     "id": "c2",
+     "text": "4 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "9 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 3 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-FORMA-SPLITB-9611"
+   ]
+  },
+  {
+   "id": "D8-FORMA-CENSUS-0022",
+   "tests": [
+    "extra::FamCensusFortyTwoForma0022"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting snap_distance_pixels is declared with its kind, default and range"
+    },
+    {
+     "id": "c2",
+     "text": "11 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    },
+    {
+     "id": "c7",
+     "text": "a cursor at a distance from a snap target is pulled onto it exactly when the distance does not exceed the limit (1 snaps, 0 does not)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-FORMA-SPLITB-9612"
+   ]
+  },
+  {
+   "id": "D8-FORMA-CENSUS-0041",
+   "tests": [
+    "extra::FamCensusFortyTwoForma0041"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting section_plane_offset is declared with its kind, default and range"
+    },
+    {
+     "id": "c2",
+     "text": "14 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-FORMA-SPLITB-9613"
+   ]
+  },
+  {
+   "id": "D8-FORMA-CENSUS-0042",
+   "tests": [
+    "extra::FamCensusFortyTwoForma0042"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting explode_amount is declared with its kind, default and range"
+    },
+    {
+     "id": "c2",
+     "text": "12 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    },
+    {
+     "id": "c7",
+     "text": "a coordinate of a part moves away from the centre of the model to centre + (part - centre) * (1 + amount)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-FORMA-SPLITB-9614"
+   ]
+  },
+  {
+   "id": "D8-FORMA-CENSUS-0046",
+   "tests": [
+    "extra::FamCensusFortyTwoForma0046"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting notification_channel is declared with its kind, default and names"
+    },
+    {
+     "id": "c2",
+     "text": "4 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "10 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-FORMA-SPLITB-9615"
+   ]
+  },
+  {
+   "id": "D8-FORMA-CENSUS-0054",
+   "tests": [
+    "extra::FamCensusFortyTwoForma0054"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting invitation_role is declared with its kind, default and names"
+    },
+    {
+     "id": "c2",
+     "text": "3 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "10 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-FORMA-SPLITB-9616"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0296",
+   "tests": [
+    "extra::FamCensusFortyTwoBlender0296"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting wind_force_strength is declared with its kind, default and range"
+    },
+    {
+     "id": "c2",
+     "text": "14 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9617"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0297",
+   "tests": [
+    "extra::FamCensusFortyTwoBlender0297"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting vortex_force_strength is declared with its kind, default and range"
+    },
+    {
+     "id": "c2",
+     "text": "14 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9618"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0299",
+   "tests": [
+    "extra::FamCensusFortyTwoBlender0299"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting harmonic_force_stiffness is declared with its kind, default and range"
+    },
+    {
+     "id": "c2",
+     "text": "13 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9619"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0300",
+   "tests": [
+    "extra::FamCensusFortyTwoBlender0300"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting charge_force_strength is declared with its kind, default and range"
+    },
+    {
+     "id": "c2",
+     "text": "14 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9620"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0305",
+   "tests": [
+    "extra::FamCensusFortyTwoBlender0305"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting turbulence_noise_size is declared with its kind, default and range"
+    },
+    {
+     "id": "c2",
+     "text": "11 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9621"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0306",
+   "tests": [
+    "extra::FamCensusFortyTwoBlender0306"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting drag_linear_coefficient is declared with its kind, default and range"
+    },
+    {
+     "id": "c2",
+     "text": "12 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9622"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0308",
+   "tests": [
+    "extra::FamCensusFortyTwoBlender0308"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting collision_damping is declared with its kind, default and range"
+    },
+    {
+     "id": "c2",
+     "text": "12 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9623"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0309",
+   "tests": [
+    "extra::FamCensusFortyTwoBlender0309"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting cloth_quality_steps is declared with its kind, default and range"
+    },
+    {
+     "id": "c2",
+     "text": "7 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "15 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9624"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0310",
+   "tests": [
+    "extra::FamCensusFortyTwoBlender0310"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting cloth_pin_stiffness is declared with its kind, default and range"
+    },
+    {
+     "id": "c2",
+     "text": "13 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9625"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0313",
+   "tests": [
+    "extra::FamCensusFortyTwoBlender0313"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting cloth_pressure is declared with its kind, default and range"
+    },
+    {
+     "id": "c2",
+     "text": "14 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9626"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0314",
+   "tests": [
+    "extra::FamCensusFortyTwoBlender0314"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting cloth_self_collision_distance is declared with its kind, default and range"
+    },
+    {
+     "id": "c2",
+     "text": "9 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9627"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0316",
+   "tests": [
+    "extra::FamCensusFortyTwoBlender0316"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting soft_body_goal_strength is declared with its kind, default and range"
+    },
+    {
+     "id": "c2",
+     "text": "12 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9628"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0317",
+   "tests": [
+    "extra::FamCensusFortyTwoBlender0317"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting soft_body_edge_stiffness is declared with its kind, default and range"
+    },
+    {
+     "id": "c2",
+     "text": "12 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9629"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0319",
+   "tests": [
+    "extra::FamCensusFortyTwoBlender0319"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting fluid_domain_resolution is declared with its kind, default and range"
+    },
+    {
+     "id": "c2",
+     "text": "7 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "15 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9630"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0322",
+   "tests": [
+    "extra::FamCensusFortyTwoBlender0322"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting fluid_domain_type is declared with its kind, default and names"
+    },
+    {
+     "id": "c2",
+     "text": "2 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "10 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 3 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9631"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0325",
+   "tests": [
+    "extra::FamCensusFortyTwoBlender0325"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting fluid_viscosity is declared with its kind, default and range"
+    },
+    {
+     "id": "c2",
+     "text": "13 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9632"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0328",
+   "tests": [
+    "extra::FamCensusFortyTwoBlender0328"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting fluid_noise_scale is declared with its kind, default and range"
+    },
+    {
+     "id": "c2",
+     "text": "7 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "15 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9633"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0332",
+   "tests": [
+    "extra::FamCensusFortyTwoBlender0332"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting fluid_border_collision is declared with its kind, default and names"
+    },
+    {
+     "id": "c2",
+     "text": "4 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "10 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9634"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0333",
+   "tests": [
+    "extra::FamCensusFortyTwoBlender0333"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting fluid_surface_tension is declared with its kind, default and range"
+    },
+    {
+     "id": "c2",
+     "text": "13 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9635"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0334",
+   "tests": [
+    "extra::FamCensusFortyTwoBlender0334"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting rigid_body_world_substeps is declared with its kind, default and range"
+    },
+    {
+     "id": "c2",
+     "text": "7 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "15 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9636"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0335",
+   "tests": [
+    "extra::FamCensusFortyTwoBlender0335"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting rigid_body_enabled is declared with its kind, default and two values"
+    },
+    {
+     "id": "c2",
+     "text": "4 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "9 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 3 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9637"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0336",
+   "tests": [
+    "extra::FamCensusFortyTwoBlender0336"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting rigid_body_type is declared with its kind, default and names"
+    },
+    {
+     "id": "c2",
+     "text": "2 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "10 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 3 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9638"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0338",
+   "tests": [
+    "extra::FamCensusFortyTwoBlender0338"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting rigid_body_mass is declared with its kind, default and range"
+    },
+    {
+     "id": "c2",
+     "text": "11 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9639"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0339",
+   "tests": [
+    "extra::FamCensusFortyTwoBlender0339"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting rigid_body_friction is declared with its kind, default and range"
+    },
+    {
+     "id": "c2",
+     "text": "12 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9640"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0340",
+   "tests": [
+    "extra::FamCensusFortyTwoBlender0340"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting rigid_body_bounciness is declared with its kind, default and range"
+    },
+    {
+     "id": "c2",
+     "text": "12 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9641"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0341",
+   "tests": [
+    "extra::FamCensusFortyTwoBlender0341"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting rigid_body_collision_shape is declared with its kind, default and names"
+    },
+    {
+     "id": "c2",
+     "text": "7 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "10 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9642"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0342",
+   "tests": [
+    "extra::FamCensusFortyTwoBlender0342"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting rigid_body_margin is declared with its kind, default and range"
+    },
+    {
+     "id": "c2",
+     "text": "12 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9643"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0343",
+   "tests": [
+    "extra::FamCensusFortyTwoBlender0343"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting rigid_body_linear_damping is declared with its kind, default and range"
+    },
+    {
+     "id": "c2",
+     "text": "12 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    },
+    {
+     "id": "c7",
+     "text": "the speed left after some seconds is the speed times (1 - damping) to the power of the seconds"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9644"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0344",
+   "tests": [
+    "extra::FamCensusFortyTwoBlender0344"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting rigid_body_deactivation is declared with its kind, default and two values"
+    },
+    {
+     "id": "c2",
+     "text": "4 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "9 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 3 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9645"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0348",
+   "tests": [
+    "extra::FamCensusFortyTwoBlender0348"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting hinge_limit_angle is declared with its kind, default and range"
+    },
+    {
+     "id": "c2",
+     "text": "22 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "11 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9646"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0353",
+   "tests": [
+    "extra::FamCensusFortyTwoBlender0353"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting motor_target_velocity is declared with its kind, default and range"
+    },
+    {
+     "id": "c2",
+     "text": "14 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9647"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0358",
+   "tests": [
+    "extra::FamCensusFortyTwoBlender0358"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting particle_count is declared with its kind, default and range"
+    },
+    {
+     "id": "c2",
+     "text": "7 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "15 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9648"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0361",
+   "tests": [
+    "extra::FamCensusFortyTwoBlender0361"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting particle_initial_speed is declared with its kind, default and range"
+    },
+    {
+     "id": "c2",
+     "text": "13 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9649"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0364",
+   "tests": [
+    "extra::FamCensusFortyTwoBlender0364"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting particle_gravity_factor is declared with its kind, default and range"
+    },
+    {
+     "id": "c2",
+     "text": "14 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "18 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9650"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0368",
+   "tests": [
+    "extra::FamCensusFortyTwoBlender0368"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting particle_render_as is declared with its kind, default and names"
+    },
+    {
+     "id": "c2",
+     "text": "7 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "10 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9651"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0374",
+   "tests": [
+    "extra::FamCensusFortyTwoBlender0374"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting particle_child_count is declared with its kind, default and range"
+    },
+    {
+     "id": "c2",
+     "text": "8 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "14 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9652"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0382",
+   "tests": [
+    "extra::FamCensusFortyTwoBlender0382"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting point_cache_frame_start is declared with its kind, default and range"
+    },
+    {
+     "id": "c2",
+     "text": "8 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "14 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9653"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1174",
+   "tests": [
+    "extra::FamCensusFortyTwoBlender1174"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting undo_memory_limit_mb is declared with its kind, default and range"
+    },
+    {
+     "id": "c2",
+     "text": "8 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "14 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9654"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1175",
+   "tests": [
+    "extra::FamCensusFortyTwoBlender1175"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting sequencer_disk_cache is declared with its kind, default and two values"
+    },
+    {
+     "id": "c2",
+     "text": "4 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "9 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 3 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9655"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1178",
+   "tests": [
+    "extra::FamCensusFortyTwoBlender1178"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting audio_sample_rate is declared with its kind, default and names"
+    },
+    {
+     "id": "c2",
+     "text": "4 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "8 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9656"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1180",
+   "tests": [
+    "extra::FamCensusFortyTwoBlender1180"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting graphics_backend is declared with its kind, default and names"
+    },
+    {
+     "id": "c2",
+     "text": "2 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "10 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 3 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9657"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1181",
+   "tests": [
+    "extra::FamCensusFortyTwoBlender1181"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting viewport_antialiasing is declared with its kind, default and names"
+    },
+    {
+     "id": "c2",
+     "text": "5 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "10 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9658"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1182",
+   "tests": [
+    "extra::FamCensusFortyTwoBlender1182"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting anisotropic_filtering is declared with its kind, default and names"
+    },
+    {
+     "id": "c2",
+     "text": "5 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "10 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 4 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9659"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1186",
+   "tests": [
+    "extra::FamCensusFortyTwoBlender1186"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting allow_online_access is declared with its kind, default and two values"
+    },
+    {
+     "id": "c2",
+     "text": "4 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    },
+    {
+     "id": "c3",
+     "text": "9 refused texts give the message that names the setting and leave the held value and the saved text unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "after 3 change sequences (and a change of another setting) the saved text is the declared lines in order, and loading it into a fresh store gives the same values and the same saved text"
+    },
+    {
+     "id": "c5",
+     "text": "loading a text with a bad value, no equals sign, an unknown or repeated key or an empty line fails with the line number and changes nothing; a good text replaces all values (unnamed settings take their defaults)"
+    },
+    {
+     "id": "c6",
+     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census42_gate/models.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-9660"
+   ]
+  }
+ ]
+}
