@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 71,
+"original": "MkSwitch(\"workbench.outline\", false),",
+"mutated": "MkSwitch(\"workbench.outline\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 71,
+"original": "MkSwitch(\"workbench.outline\", false),",
+"mutated": "MkSwitch(\"workbench.outlinex\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

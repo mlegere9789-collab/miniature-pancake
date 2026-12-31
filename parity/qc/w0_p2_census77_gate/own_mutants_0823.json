@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 69,
+"original": "MkSwitch(\"workbench.depth_of_field\", false),",
+"mutated": "MkSwitch(\"workbench.depth_of_field\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 69,
+"original": "MkSwitch(\"workbench.depth_of_field\", false),",
+"mutated": "MkSwitch(\"workbench.depth_of_fieldx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

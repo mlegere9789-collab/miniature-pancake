@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 53,
+"original": "MkChoice(\"view.lighting_scheme\", {\"sun_only\", \"artificial_only\", \"sun_and_artificial\"}, \"sun_and_artificial\"),",
+"mutated": "MkChoice(\"view.lighting_scheme\", {\"sun_only\", \"artificial_only\", \"sun_and_artificial\"}, \"sun_only\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 53,
+"original": "MkChoice(\"view.lighting_scheme\", {\"sun_only\", \"artificial_only\", \"sun_and_artificial\"}, \"sun_and_artificial\"),",
+"mutated": "MkChoice(\"view.lighting_schemex\", {\"sun_only\", \"artificial_only\", \"sun_and_artificial\"}, \"sun_and_artificial\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 53,
+"original": "MkChoice(\"view.lighting_scheme\", {\"sun_only\", \"artificial_only\", \"sun_and_artificial\"}, \"sun_and_artificial\"),",
+"mutated": "MkChoice(\"view.lighting_scheme\", {\"sun_onlyz\", \"artificial_only\", \"sun_and_artificial\"}, \"sun_and_artificial\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 53,
+"original": "MkChoice(\"view.lighting_scheme\", {\"sun_only\", \"artificial_only\", \"sun_and_artificial\"}, \"sun_and_artificial\"),",
+"mutated": "MkChoice(\"view.lighting_scheme\", {\"artificial_only\", \"sun_and_artificial\"}, \"sun_and_artificial\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

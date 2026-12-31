@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 39,
+"original": "MkWhole(\"export.image_long_edge_pixels\", 1920, 16, 16384),",
+"mutated": "MkWhole(\"export.image_long_edge_pixels\", 1921, 16, 16384),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 39,
+"original": "MkWhole(\"export.image_long_edge_pixels\", 1920, 16, 16384),",
+"mutated": "MkWhole(\"export.image_long_edge_pixelsx\", 1920, 16, 16384),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 39,
+"original": "MkWhole(\"export.image_long_edge_pixels\", 1920, 16, 16384),",
+"mutated": "MkWhole(\"export.image_long_edge_pixels\", 1920, 17, 16384),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 39,
+"original": "MkWhole(\"export.image_long_edge_pixels\", 1920, 16, 16384),",
+"mutated": "MkWhole(\"export.image_long_edge_pixels\", 1920, 15, 16384),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 39,
+"original": "MkWhole(\"export.image_long_edge_pixels\", 1920, 16, 16384),",
+"mutated": "MkWhole(\"export.image_long_edge_pixels\", 1920, 16, 16385),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/render_visual_settings.h",
+"line": 39,
+"original": "MkWhole(\"export.image_long_edge_pixels\", 1920, 16, 16384),",
+"mutated": "MkWhole(\"export.image_long_edge_pixels\", 1920, 16, 16383),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]
