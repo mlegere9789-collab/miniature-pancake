@@ -38,5 +38,45 @@
 "mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
 "status": "killed",
 "round": "Load first non-default line of a key wins"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/exchange_options.h",
+"line": 106,
+"original": "journal_.resize(cursor_);",
+"mutated": "journal_.clear();",
+"status": "killed",
+"round": "Set clears the journal"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 38,
+"original": "while (a < b && (s[a] == ' ' || s[a] == '\\t')) ++a;",
+"mutated": "while (a < b && (s[a] == ' ')) ++a;",
+"status": "killed",
+"round": "TrimBlanks does not trim a leading tab"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 39,
+"original": "while (b > a && (s[b - 1] == ' ' || s[b - 1] == '\\t')) --b;",
+"mutated": "while (b > a && (s[b - 1] == ' ')) --b;",
+"status": "killed",
+"round": "TrimBlanks does not trim a trailing tab"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 38,
+"original": "while (a < b && (s[a] == ' ' || s[a] == '\\t')) ++a;",
+"mutated": "while (a < b && (s[a] == ' ' || s[a] == '\\t' || s[a] == '\\v')) ++a;",
+"status": "killed",
+"round": "TrimBlanks also trims a leading vertical tab"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 39,
+"original": "while (b > a && (s[b - 1] == ' ' || s[b - 1] == '\\t')) --b;",
+"mutated": "while (b > a && (s[b - 1] == ' ' || s[b - 1] == '\\t' || s[b - 1] == '\\v')) --b;",
+"status": "killed",
+"round": "TrimBlanks also trims a trailing vertical tab"
 }
 ]
