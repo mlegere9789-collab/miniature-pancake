@@ -158,7 +158,7 @@ struct UnitFactor {
   double factor;
 };
 
-inline bool ParseQuantity(const std::string& raw, const UnitFactor* table, size_t count, const char* what, double& si, std::string& msg) {
+inline bool ParseQuantity(const std::string& raw, const std::vector<UnitFactor>& table, const char* what, double& si, std::string& msg) {
   const std::string t = ms::TrimBlanks(raw);
   size_t i = 0;
   if (i < t.size() && (t[i] == '+' || t[i] == '-')) ++i;
@@ -181,8 +181,8 @@ inline bool ParseQuantity(const std::string& raw, const UnitFactor* table, size_
   double factor = 0;
   bool found = unit.empty();
   if (unit.empty()) factor = 1;
-  for (size_t k = 0; k < count && !found; ++k)
-    if (unit == table[k].unit) { factor = table[k].factor; found = true; }
+  for (const UnitFactor& u : table)
+    if (!found && unit == u.unit) { factor = u.factor; found = true; }
   if (!found) { msg = std::string(what) + ": unknown unit"; return false; }
   const double out = v * factor;
   if (!std::isfinite(out)) { msg = std::string(what) + ": value is not finite"; return false; }
@@ -191,14 +191,14 @@ inline bool ParseQuantity(const std::string& raw, const UnitFactor* table, size_
 }
 
 inline bool ParseLength(const std::string& raw, double& metres, std::string& msg) {
-  static const UnitFactor k[] = {{"mm", 0.001}, {"cm", 0.01}, {"m", 1.0}, {"in", 0.0254}, {"ft", 0.3048}};
-  return ParseQuantity(raw, k, 5, "length", metres, msg);
+  static const std::vector<UnitFactor> k = {{"mm", 0.001}, {"cm", 0.01}, {"m", 1.0}, {"in", 0.0254}, {"ft", 0.3048}};
+  return ParseQuantity(raw, k, "length", metres, msg);
 }
 
 inline bool ParseArea(const std::string& raw, double& square_metres, std::string& msg) {
-  static const UnitFactor k[] = {{"mm2", 1e-6}, {"cm2", 1e-4}, {"m2", 1.0}, {"in2", 0.00064516}, {"ft2", 0.09290304}};
+  static const std::vector<UnitFactor> k = {{"mm2", 1e-6}, {"cm2", 1e-4}, {"m2", 1.0}, {"in2", 0.00064516}, {"ft2", 0.09290304}};
   double v = 0;
-  if (!ParseQuantity(raw, k, 5, "area", v, msg)) return false;
+  if (!ParseQuantity(raw, k, "area", v, msg)) return false;
   if (v < 0) { msg = "area: must not be negative"; return false; }
   square_metres = v;
   return true;

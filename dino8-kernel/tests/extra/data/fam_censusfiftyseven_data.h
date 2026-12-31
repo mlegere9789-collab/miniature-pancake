@@ -231,6 +231,11 @@ inline const std::vector<QuantityCase> k_quantities = {
     {"1ftm", false, false, 0.0, "unit"},
     {"nan", false, false, 0.0, "number"},
     {"inf m", false, false, 0.0, "number"},
+    {"1e0 m", false, true, 1.0, ""},
+    {"1e05 mm", false, true, 100.0, ""},
+    {"2e-0 ft", false, true, 0.6096, ""},
+    {"1e9 cm", false, true, 10000000.0, ""},
+    {"7E0in", false, true, 0.17779999999999999, ""},
     {"1", true, true, 1.0, ""},
     {"1 m2", true, true, 1.0, ""},
     {"2.5m2", true, true, 2.5, ""},
@@ -289,6 +294,10 @@ inline const std::vector<QuantityCase> k_quantities = {
     {"1 ft22", true, false, 0.0, "unit"},
     {"nan", true, false, 0.0, "number"},
     {"inf m2", true, false, 0.0, "number"},
+    {"1e0 m2", true, true, 1.0, ""},
+    {"1e05 mm2", true, true, 0.09999999999999999, ""},
+    {"2e-0 ft2", true, true, 0.18580608, ""},
+    {"7E0in2", true, true, 0.00451612, ""},
 };
 
 inline const std::vector<PercentCase> k_percents = {

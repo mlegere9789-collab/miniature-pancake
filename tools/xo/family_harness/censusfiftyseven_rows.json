@@ -1072,7 +1072,7 @@
   "program": "revit",
   "op": "the typed length value reader (ParseLength / ParseArea style: number with optional unit mm, cm, in, ft, m, result in SI)",
   "statement": "Dino 8 reads a typed length value for the Parameter Type: Length (parameter value type for lengths): a decimal number with blanks and one of the units mm, cm, m, in, ft (no unit means metres) becomes length in SI with inch = 0.0254 m and foot = 0.3048 m exact, and any other text is refused with a message naming the quantity and the reason.",
-  "corpus": "fam_censusfiftyseven_tests.cpp: 60 typed length texts (every unit, blanks, signs, exponents, overflow, wrong unit case and malformed numbers) with SI values computed by the Python oracle",
+  "corpus": "fam_censusfiftyseven_tests.cpp: 65 typed length texts (every unit, blanks, signs, exponents, overflow, wrong unit case and malformed numbers) with SI values computed by the Python oracle",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -1097,7 +1097,7 @@
   "program": "revit",
   "op": "the typed area value reader (ParseLength / ParseArea style: number with optional unit mm2, cm2, in2, ft2, m2, result in SI)",
   "statement": "Dino 8 reads a typed area value for the Parameter Type: Area (parameter value type for areas): a decimal number with blanks and one of the units mm2, cm2, m2, in2, ft2 (no unit means square metres) becomes area in SI with inch = 0.0254 m and foot = 0.3048 m exact, and any other text is refused with a message naming the quantity and the reason.",
-  "corpus": "fam_censusfiftyseven_tests.cpp: 58 typed area texts (every unit, blanks, signs, exponents, overflow, wrong unit case and malformed numbers) with SI values computed by the Python oracle",
+  "corpus": "fam_censusfiftyseven_tests.cpp: 62 typed area texts (every unit, blanks, signs, exponents, overflow, wrong unit case and malformed numbers) with SI values computed by the Python oracle",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
