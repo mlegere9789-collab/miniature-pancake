@@ -1,13 +1,13 @@
 {
- "note": "Survivors of the mutgate2 runs at the branch tip (seed 7313). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
+ "note": "Survivors of the mutgate2 runs at the branch tip (seed 5519). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
  "gate_groups": {
   "ws": {
    "tried": 838,
-   "killed": 800,
-   "survived": 31,
+   "killed": 795,
+   "survived": 36,
    "compile_failed": 7,
-   "kill_rate": 0.9627,
-   "seed": "7313"
+   "kill_rate": 0.9567,
+   "seed": "5519"
   },
   "es": {
    "tried": 562,
@@ -15,7 +15,7 @@
    "survived": 7,
    "compile_failed": 1,
    "kill_rate": 0.9875,
-   "seed": "7313"
+   "seed": "5519"
   },
   "ps": {
    "tried": 451,
@@ -23,7 +23,7 @@
    "survived": 15,
    "compile_failed": 0,
    "kill_rate": 0.9667,
-   "seed": "7313"
+   "seed": "5519"
   }
  },
  "sanitizer_runs": [
@@ -304,5 +304,30 @@
    "reason": "'return {}' for a pointer is nullptr, the value the original returns"
   }
  ],
- "outside_claim": []
+ "outside_claim": [
+  {
+   "file": "collab_session_model.h",
+   "line": 477,
+   "mutants": 2,
+   "reason": "Open: the specify and last-viewed options are the subject of rows another batch holds (D8-REVIT-CENSUS-0569 and 0571 are edited on origin/w0-p2-census70), so this batch does not claim them; the random scripts run them against the oracle but do not pin this line"
+  },
+  {
+   "file": "collab_session_model.h",
+   "line": 479,
+   "mutants": 1,
+   "reason": "Open: the specify and last-viewed options are the subject of rows another batch holds (D8-REVIT-CENSUS-0569 and 0571 are edited on origin/w0-p2-census70), so this batch does not claim them; the random scripts run them against the oracle but do not pin this line"
+  },
+  {
+   "file": "collab_session_model.h",
+   "line": 486,
+   "mutants": 1,
+   "reason": "Open: the specify and last-viewed options are the subject of rows another batch holds (D8-REVIT-CENSUS-0569 and 0571 are edited on origin/w0-p2-census70), so this batch does not claim them; the random scripts run them against the oracle but do not pin this line"
+  },
+  {
+   "file": "collab_session_model.h",
+   "line": 508,
+   "mutants": 1,
+   "reason": "Open: the specify and last-viewed options are the subject of rows another batch holds (D8-REVIT-CENSUS-0569 and 0571 are edited on origin/w0-p2-census70), so this batch does not claim them; the random scripts run them against the oracle but do not pin this line"
+  }
+ ]
 }

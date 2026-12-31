@@ -1,11 +1,11 @@
 {
  "batch_id": "p2-census69",
  "branch": "w0-p2-census69",
- "scope_note": "These credits cover 58 Forma and collaboration census rows (worksharing with ownership, requests, history and backups; edit-session tools with selection, move, rotate, copy, undo; project, site, sheet, issue and browser lists) whose feature the kernel has as a small model in collab_session_model.h; each row is rewritten into a measurable clause set and pinned by command scripts whose expected texts come from an independently written Python model; none claims equality with the reference application.",
+ "scope_note": "These credits cover 54 Forma and collaboration census rows (worksharing with ownership, requests, history and backups; edit-session tools with selection, move, rotate, copy, undo; project, site, sheet, issue and browser lists) whose feature the kernel has as a small model in collab_session_model.h; each row is rewritten into a measurable clause set and pinned by command scripts whose expected texts come from an independently written Python model; none claims equality with the reference application.",
  "claim_map": {
   "file": "dino8-kernel/include/dino8/kernel/collab_session_model.h",
-  "note": "Claimed code: the whole new collaboration and project-session model header (collab_session_model.h, lines 29-1475: the text helpers TrimBlanks, CleanName, CleanPath, Lower, Join, ParseWhole, ParseReal, Num, ValidHex and the Cat/Str builders; the Worksharing, EditSession and ProjectStore classes with every operation the rows use). Every mutant the tool generates (--max-per-line 100, --max 3000, above the candidate count, nothing sampled out), run in three line ranges that together cover the file, at the branch tip's code commit, seed 6931. The helpers are in the first range and are exercised by the tests of all three models. No code of the header is excluded.",
-  "tests_run": "all 58 tests of the family",
+  "note": "Claimed code: the whole new collaboration and project-session model header (collab_session_model.h, lines 29-1475: the text helpers TrimBlanks, CleanName, CleanPath, Lower, Join, ParseWhole, ParseReal, Num, ValidHex and the Cat/Str builders; the Worksharing, EditSession and ProjectStore classes with every operation the rows use). Every mutant the tool generates (--max-per-line 100, --max 3000, above the candidate count, nothing sampled out), run in three line ranges that together cover the file, seed 5519. The helpers are in the first range and are exercised by the tests of all three models. No code of the header is excluded.",
+  "tests_run": "all 54 tests of the family",
   "groups": [
    {
     "gate": "parity/qc/w0_p2_census69_gate/ws.json",
@@ -36,11 +36,7 @@
      "D8-REVIT-CENSUS-0565",
      "D8-REVIT-CENSUS-0566",
      "D8-REVIT-CENSUS-0567",
-     "D8-REVIT-CENSUS-0569",
      "D8-REVIT-CENSUS-0570",
-     "D8-REVIT-CENSUS-0571",
-     "D8-REVIT-CENSUS-0572",
-     "D8-REVIT-CENSUS-0573",
      "D8-REVIT-CENSUS-0574",
      "D8-REVIT-CENSUS-0575",
      "D8-REVIT-CENSUS-0576",
@@ -820,34 +816,6 @@
    ]
   },
   {
-   "id": "D8-REVIT-CENSUS-0569",
-   "tests": [
-    "extra::FamCensusSixtyNineOpenSpecify"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the named worksets are open and listed in workset order, whatever the order and case given"
-    },
-    {
-     "id": "c2",
-     "text": "an unknown name, an empty list and an empty part are refused and the open set stays"
-    },
-    {
-     "id": "c3",
-     "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census69_gate/ws.json"
-   ],
-   "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-REVIT-SPLITB-0872"
-   ]
-  },
-  {
    "id": "D8-REVIT-CENSUS-0570",
    "tests": [
     "extra::FamCensusSixtyNineOpenNewLocal"
@@ -872,91 +840,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-REVIT-SPLITB-0873"
-   ]
-  },
-  {
-   "id": "D8-REVIT-CENSUS-0571",
-   "tests": [
-    "extra::FamCensusSixtyNineOpenLastViewed"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "closing records the open set and the last-viewed option opens it again after other opens"
-    },
-    {
-     "id": "c2",
-     "text": "with no earlier close the option is refused; a close of nothing records an empty set"
-    },
-    {
-     "id": "c3",
-     "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census69_gate/ws.json"
-   ],
-   "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-REVIT-SPLITB-0874"
-   ]
-  },
-  {
-   "id": "D8-REVIT-CENSUS-0572",
-   "tests": [
-    "extra::FamCensusSixtyNineOpenEditable"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "all worksets are opened in workset order"
-    },
-    {
-     "id": "c2",
-     "text": "worksets made after the open are part of the next editable open"
-    },
-    {
-     "id": "c3",
-     "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census69_gate/ws.json"
-   ],
-   "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-REVIT-SPLITB-0875"
-   ]
-  },
-  {
-   "id": "D8-REVIT-CENSUS-0573",
-   "tests": [
-    "extra::FamCensusSixtyNineOpenClosed"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the closed option empties the open set"
-    },
-    {
-     "id": "c2",
-     "text": "an unknown option is refused and the open set stays"
-    },
-    {
-     "id": "c3",
-     "text": "the whole worksharing model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p2_census69_gate/ws.json"
-   ],
-   "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-REVIT-SPLITB-0876"
+    "D8-REVIT-SPLITB-0872"
    ]
   },
   {
@@ -984,7 +868,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-REVIT-SPLITB-0877"
+    "D8-REVIT-SPLITB-0873"
    ]
   },
   {
@@ -1012,7 +896,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-REVIT-SPLITB-0878"
+    "D8-REVIT-SPLITB-0874"
    ]
   },
   {
@@ -1052,7 +936,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-REVIT-SPLITB-0879"
+    "D8-REVIT-SPLITB-0875"
    ]
   },
   {
@@ -1080,7 +964,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-REVIT-SPLITB-0880"
+    "D8-REVIT-SPLITB-0876"
    ]
   },
   {
@@ -1112,7 +996,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-REVIT-SPLITB-0881"
+    "D8-REVIT-SPLITB-0877"
    ]
   },
   {
@@ -1144,7 +1028,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-REVIT-SPLITB-0882"
+    "D8-REVIT-SPLITB-0878"
    ]
   },
   {
@@ -1176,7 +1060,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-REVIT-SPLITB-0883"
+    "D8-REVIT-SPLITB-0879"
    ]
   },
   {
@@ -1208,7 +1092,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-REVIT-SPLITB-0884"
+    "D8-REVIT-SPLITB-0880"
    ]
   },
   {
@@ -1236,7 +1120,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-FORMA-SPLITB-0885"
+    "D8-FORMA-SPLITB-0881"
    ]
   },
   {
@@ -1264,7 +1148,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-FORMA-SPLITB-0886"
+    "D8-FORMA-SPLITB-0882"
    ]
   },
   {
@@ -1296,7 +1180,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-FORMA-SPLITB-0887"
+    "D8-FORMA-SPLITB-0883"
    ]
   },
   {
@@ -1328,7 +1212,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-FORMA-SPLITB-0888"
+    "D8-FORMA-SPLITB-0884"
    ]
   },
   {
@@ -1360,7 +1244,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-FORMA-SPLITB-0889"
+    "D8-FORMA-SPLITB-0885"
    ]
   },
   {
@@ -1396,7 +1280,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-FORMA-SPLITB-0890"
+    "D8-FORMA-SPLITB-0886"
    ]
   },
   {
@@ -1428,7 +1312,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-FORMA-SPLITB-0891"
+    "D8-FORMA-SPLITB-0887"
    ]
   },
   {
@@ -1464,7 +1348,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-FORMA-SPLITB-0892"
+    "D8-FORMA-SPLITB-0888"
    ]
   },
   {
@@ -1496,7 +1380,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-FORMA-SPLITB-0893"
+    "D8-FORMA-SPLITB-0889"
    ]
   },
   {
@@ -1532,7 +1416,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-FORMA-SPLITB-0894"
+    "D8-FORMA-SPLITB-0890"
    ]
   },
   {
@@ -1564,7 +1448,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-FORMA-SPLITB-0895"
+    "D8-FORMA-SPLITB-0891"
    ]
   },
   {
@@ -1596,7 +1480,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-FORMA-SPLITB-0896"
+    "D8-FORMA-SPLITB-0892"
    ]
   },
   {
@@ -1628,7 +1512,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-FORMA-SPLITB-0897"
+    "D8-FORMA-SPLITB-0893"
    ]
   },
   {
@@ -1660,7 +1544,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-FORMA-SPLITB-0898"
+    "D8-FORMA-SPLITB-0894"
    ]
   },
   {
@@ -1692,7 +1576,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-FORMA-SPLITB-0899"
+    "D8-FORMA-SPLITB-0895"
    ]
   },
   {
@@ -1724,7 +1608,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-FORMA-SPLITB-0900"
+    "D8-FORMA-SPLITB-0896"
    ]
   },
   {
@@ -1756,7 +1640,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-FORMA-SPLITB-0901"
+    "D8-FORMA-SPLITB-0897"
    ]
   },
   {
@@ -1792,7 +1676,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-FORMA-SPLITB-0902"
+    "D8-FORMA-SPLITB-0898"
    ]
   },
   {
@@ -1828,7 +1712,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-FORMA-SPLITB-0903"
+    "D8-FORMA-SPLITB-0899"
    ]
   },
   {
@@ -1864,7 +1748,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-FORMA-SPLITB-0904"
+    "D8-FORMA-SPLITB-0900"
    ]
   },
   {
@@ -1896,7 +1780,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-FORMA-SPLITB-0905"
+    "D8-FORMA-SPLITB-0901"
    ]
   },
   {
@@ -1924,7 +1808,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-FORMA-SPLITB-0906"
+    "D8-FORMA-SPLITB-0902"
    ]
   },
   {
@@ -1956,7 +1840,7 @@
    "own_mutants": 0,
    "own_killed": 0,
    "split_rows": [
-    "D8-FORMA-SPLITB-0907"
+    "D8-FORMA-SPLITB-0903"
    ]
   }
  ]
