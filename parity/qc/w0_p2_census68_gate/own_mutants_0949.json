@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
+"line": 60,
+"original": "mst::MkSwitch(\"world.ambient_occlusion\", false),",
+"mutated": "mst::MkSwitch(\"world.ambient_occlusion\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
+"line": 60,
+"original": "mst::MkSwitch(\"world.ambient_occlusion\", false),",
+"mutated": "mst::MkSwitch(\"world.ambient_occlusionx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

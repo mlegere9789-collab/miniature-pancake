@@ -1,0 +1,34 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
+"line": 49,
+"original": "mst::MkChoice(\"camera.panorama_type\", {\"equirectangular\", \"fisheye\", \"mirror_ball\"}, \"equirectangular\"),",
+"mutated": "mst::MkChoice(\"camera.panorama_type\", {\"equirectangular\", \"fisheye\", \"mirror_ball\"}, \"fisheye\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
+"line": 49,
+"original": "mst::MkChoice(\"camera.panorama_type\", {\"equirectangular\", \"fisheye\", \"mirror_ball\"}, \"equirectangular\"),",
+"mutated": "mst::MkChoice(\"camera.panorama_typex\", {\"equirectangular\", \"fisheye\", \"mirror_ball\"}, \"equirectangular\"),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
+"line": 49,
+"original": "mst::MkChoice(\"camera.panorama_type\", {\"equirectangular\", \"fisheye\", \"mirror_ball\"}, \"equirectangular\"),",
+"mutated": "mst::MkChoice(\"camera.panorama_type\", {\"equirectangularz\", \"fisheye\", \"mirror_ball\"}, \"equirectangular\"),",
+"status": "killed",
+"round": "first word changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
+"line": 49,
+"original": "mst::MkChoice(\"camera.panorama_type\", {\"equirectangular\", \"fisheye\", \"mirror_ball\"}, \"equirectangular\"),",
+"mutated": "mst::MkChoice(\"camera.panorama_type\", {\"equirectangular\", \"fisheye\"}, \"equirectangular\"),",
+"status": "killed",
+"round": "last word dropped"
+}
+]

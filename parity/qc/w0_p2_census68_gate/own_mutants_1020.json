@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
+"line": 45,
+"original": "mst::MkSwitch(\"camera.depth_of_field\", false),",
+"mutated": "mst::MkSwitch(\"camera.depth_of_field\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
+"line": 45,
+"original": "mst::MkSwitch(\"camera.depth_of_field\", false),",
+"mutated": "mst::MkSwitch(\"camera.depth_of_fieldx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

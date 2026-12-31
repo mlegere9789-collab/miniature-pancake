@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
+"line": 87,
+"original": "mst::MkSwitch(\"output.post_sequencer\", false),",
+"mutated": "mst::MkSwitch(\"output.post_sequencer\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
+"line": 87,
+"original": "mst::MkSwitch(\"output.post_sequencer\", false),",
+"mutated": "mst::MkSwitch(\"output.post_sequencerx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

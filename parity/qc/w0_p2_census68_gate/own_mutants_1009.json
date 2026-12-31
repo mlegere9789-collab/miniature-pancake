@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
+"line": 37,
+"original": "mst::MkSwitch(\"light.multiple_importance\", true),",
+"mutated": "mst::MkSwitch(\"light.multiple_importance\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/blender_options_ext_table.h",
+"line": 37,
+"original": "mst::MkSwitch(\"light.multiple_importance\", true),",
+"mutated": "mst::MkSwitch(\"light.multiple_importancex\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]
