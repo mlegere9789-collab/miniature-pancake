@@ -1,0 +1,82 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 45,
+  "original": "MkChoice(\"physics.fluid.cache_mode\", {\"replay\", \"modular\", \"all\"}, \"replay\"),",
+  "mutated": "MkChoice(\"physics.fluid.cache_modex\", {\"replay\", \"modular\", \"all\"}, \"replay\"),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 45,
+  "original": "MkChoice(\"physics.fluid.cache_mode\", {\"replay\", \"modular\", \"all\"}, \"replay\"),",
+  "mutated": "MkChoice(\"physics.fluid.cache_mode\", {\"modular\", \"all\"}, \"modular\"),",
+  "status": "killed",
+  "round": "word replay removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 45,
+  "original": "MkChoice(\"physics.fluid.cache_mode\", {\"replay\", \"modular\", \"all\"}, \"replay\"),",
+  "mutated": "MkChoice(\"physics.fluid.cache_mode\", {\"replayx\", \"modular\", \"all\"}, \"replayx\"),",
+  "status": "killed",
+  "round": "word replay renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 45,
+  "original": "MkChoice(\"physics.fluid.cache_mode\", {\"replay\", \"modular\", \"all\"}, \"replay\"),",
+  "mutated": "MkChoice(\"physics.fluid.cache_mode\", {\"replay\", \"all\"}, \"replay\"),",
+  "status": "killed",
+  "round": "word modular removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 45,
+  "original": "MkChoice(\"physics.fluid.cache_mode\", {\"replay\", \"modular\", \"all\"}, \"replay\"),",
+  "mutated": "MkChoice(\"physics.fluid.cache_mode\", {\"replay\", \"modularx\", \"all\"}, \"replay\"),",
+  "status": "killed",
+  "round": "word modular renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 45,
+  "original": "MkChoice(\"physics.fluid.cache_mode\", {\"replay\", \"modular\", \"all\"}, \"replay\"),",
+  "mutated": "MkChoice(\"physics.fluid.cache_mode\", {\"replay\", \"modular\"}, \"replay\"),",
+  "status": "killed",
+  "round": "word all removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 45,
+  "original": "MkChoice(\"physics.fluid.cache_mode\", {\"replay\", \"modular\", \"all\"}, \"replay\"),",
+  "mutated": "MkChoice(\"physics.fluid.cache_mode\", {\"replay\", \"modular\", \"allx\"}, \"replay\"),",
+  "status": "killed",
+  "round": "word all renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 45,
+  "original": "MkChoice(\"physics.fluid.cache_mode\", {\"replay\", \"modular\", \"all\"}, \"replay\"),",
+  "mutated": "MkChoice(\"physics.fluid.cache_mode\", {\"replay\", \"modular\", \"all\"}, \"modular\"),",
+  "status": "killed",
+  "round": "default changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 149,
+  "original": "values_[sp->key] = canon;",
+  "mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+  "status": "killed",
+  "round": "load: first valid line wins"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 149,
+  "original": "values_[sp->key] = canon;",
+  "mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+  "status": "killed",
+  "round": "load: a later line equal to the default is ignored"
+ }
+]

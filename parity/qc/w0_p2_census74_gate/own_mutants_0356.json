@@ -1,0 +1,66 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 51,
+  "original": "MkChoice(\"physics.paint.surface_format\", {\"image_sequence\", \"vertex\"}, \"image_sequence\"),",
+  "mutated": "MkChoice(\"physics.paint.surface_formatx\", {\"image_sequence\", \"vertex\"}, \"image_sequence\"),",
+  "status": "killed",
+  "round": "key renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 51,
+  "original": "MkChoice(\"physics.paint.surface_format\", {\"image_sequence\", \"vertex\"}, \"image_sequence\"),",
+  "mutated": "MkChoice(\"physics.paint.surface_format\", {\"vertex\"}, \"vertex\"),",
+  "status": "killed",
+  "round": "word image_sequence removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 51,
+  "original": "MkChoice(\"physics.paint.surface_format\", {\"image_sequence\", \"vertex\"}, \"image_sequence\"),",
+  "mutated": "MkChoice(\"physics.paint.surface_format\", {\"image_sequencex\", \"vertex\"}, \"image_sequencex\"),",
+  "status": "killed",
+  "round": "word image_sequence renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 51,
+  "original": "MkChoice(\"physics.paint.surface_format\", {\"image_sequence\", \"vertex\"}, \"image_sequence\"),",
+  "mutated": "MkChoice(\"physics.paint.surface_format\", {\"image_sequence\"}, \"image_sequence\"),",
+  "status": "killed",
+  "round": "word vertex removed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 51,
+  "original": "MkChoice(\"physics.paint.surface_format\", {\"image_sequence\", \"vertex\"}, \"image_sequence\"),",
+  "mutated": "MkChoice(\"physics.paint.surface_format\", {\"image_sequence\", \"vertexx\"}, \"image_sequence\"),",
+  "status": "killed",
+  "round": "word vertex renamed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 51,
+  "original": "MkChoice(\"physics.paint.surface_format\", {\"image_sequence\", \"vertex\"}, \"image_sequence\"),",
+  "mutated": "MkChoice(\"physics.paint.surface_format\", {\"image_sequence\", \"vertex\"}, \"vertex\"),",
+  "status": "killed",
+  "round": "default changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 149,
+  "original": "values_[sp->key] = canon;",
+  "mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+  "status": "killed",
+  "round": "load: first valid line wins"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 149,
+  "original": "values_[sp->key] = canon;",
+  "mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+  "status": "killed",
+  "round": "load: a later line equal to the default is ignored"
+ }
+]
