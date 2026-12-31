@@ -1,0 +1,2620 @@
+{
+ "batch_id": "p2-census80",
+ "branch": "w0-p2-census80",
+ "scope_note": "These credits cover 60 Revit rows (revisions, text notes, dimensions, sheets and viewports, schedules, parameters, keynotes, export and print options) whose feature the kernel now has as a typed settings table; each row is rewritten into a measurable clause set (declared kind and default, accepted and refused texts, save and reload, load counting, undo and redo) and pinned by tables from an independent Python model; none claims equality with the reference application.",
+ "claim_map": {
+  "file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+  "note": "Claimed code: the whole annotation, sheet, schedule, parameter, keynote, export and print settings table header (BuildRegistry with every declared setting, Registry, FindSpec and the Model class: Has/Get/Number/Set/Undo/Redo/UndoDepth/RedoDepth/Save/Load/Reset), lines 20-184, and the code of model_settings_table.h the rows rely on: TrimBlanks, Lower and the Mk builders with RealText (lines 34-109), AllDigits and Canonical for all six kinds (lines 184-267); every mutant the tool generates (--max-per-line 100 --max 3000, above the candidate counts, nothing sampled out), at the branch code tip, seeds 8021 and 8022. The Mk builder calls in BuildRegistry (defaults, bounds, words, limits, keys) and the %.10g format string are additionally covered by hand-made mutants (own_mutants_*.json; twelve kinds of change applied to every setting line plus three precisions of the real text format string, all killed). The sketchup BuildRegistry, Registry, FindSpec and Model of model_settings_table.h are not used by these rows and are not claimed.",
+  "tests_run": "all 60 tests of the family",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census80_gate/revit.json",
+    "file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+    "lines": "20-184",
+    "what": "the whole annotation, sheet, schedule, parameter, export and print settings table header",
+    "excluded": "nothing",
+    "rows": [
+     "D8-REVIT-CENSUS-0436",
+     "D8-REVIT-CENSUS-0437",
+     "D8-REVIT-CENSUS-0438",
+     "D8-REVIT-CENSUS-0439",
+     "D8-REVIT-CENSUS-0440",
+     "D8-REVIT-CENSUS-0446",
+     "D8-REVIT-CENSUS-0449",
+     "D8-REVIT-CENSUS-0451",
+     "D8-REVIT-CENSUS-0452",
+     "D8-REVIT-CENSUS-0453",
+     "D8-REVIT-CENSUS-0454",
+     "D8-REVIT-CENSUS-0455",
+     "D8-REVIT-CENSUS-0456",
+     "D8-REVIT-CENSUS-0458",
+     "D8-REVIT-CENSUS-0380",
+     "D8-REVIT-CENSUS-0381",
+     "D8-REVIT-CENSUS-0385",
+     "D8-REVIT-CENSUS-0386",
+     "D8-REVIT-CENSUS-0387",
+     "D8-REVIT-CENSUS-0389",
+     "D8-REVIT-CENSUS-1134",
+     "D8-REVIT-CENSUS-0735",
+     "D8-REVIT-CENSUS-0737",
+     "D8-REVIT-CENSUS-0738",
+     "D8-REVIT-CENSUS-0739",
+     "D8-REVIT-CENSUS-0729",
+     "D8-REVIT-CENSUS-0730",
+     "D8-REVIT-CENSUS-0733",
+     "D8-REVIT-CENSUS-0776",
+     "D8-REVIT-CENSUS-1328",
+     "D8-REVIT-CENSUS-1335",
+     "D8-REVIT-CENSUS-1340",
+     "D8-REVIT-CENSUS-1345",
+     "D8-REVIT-CENSUS-1354",
+     "D8-REVIT-CENSUS-1355",
+     "D8-REVIT-CENSUS-1356",
+     "D8-REVIT-CENSUS-1357",
+     "D8-REVIT-CENSUS-1358",
+     "D8-REVIT-CENSUS-1202",
+     "D8-REVIT-CENSUS-1203",
+     "D8-REVIT-CENSUS-1205",
+     "D8-REVIT-CENSUS-1014",
+     "D8-REVIT-CENSUS-0434",
+     "D8-REVIT-CENSUS-0430",
+     "D8-REVIT-CENSUS-1030",
+     "D8-REVIT-CENSUS-1083",
+     "D8-REVIT-CENSUS-2450",
+     "D8-REVIT-CENSUS-2452",
+     "D8-REVIT-CENSUS-2453",
+     "D8-REVIT-CENSUS-2454",
+     "D8-REVIT-CENSUS-2457",
+     "D8-REVIT-CENSUS-2458",
+     "D8-REVIT-CENSUS-2459",
+     "D8-REVIT-CENSUS-2460",
+     "D8-REVIT-CENSUS-2461",
+     "D8-REVIT-CENSUS-2462",
+     "D8-REVIT-CENSUS-1099",
+     "D8-REVIT-CENSUS-1100",
+     "D8-REVIT-CENSUS-1101",
+     "D8-REVIT-CENSUS-1095"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census80_gate/model.json",
+    "file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+    "lines": "34-109,184-267",
+    "what": "the shared setting rules: TrimBlanks, Lower, Mk builders, RealText, AllDigits, Canonical",
+    "excluded": "BuildRegistry, Registry, FindSpec and Model of that header (a different registry the rows do not use)",
+    "rows": [
+     "D8-REVIT-CENSUS-0436",
+     "D8-REVIT-CENSUS-0437",
+     "D8-REVIT-CENSUS-0438",
+     "D8-REVIT-CENSUS-0439",
+     "D8-REVIT-CENSUS-0440",
+     "D8-REVIT-CENSUS-0446",
+     "D8-REVIT-CENSUS-0449",
+     "D8-REVIT-CENSUS-0451",
+     "D8-REVIT-CENSUS-0452",
+     "D8-REVIT-CENSUS-0453",
+     "D8-REVIT-CENSUS-0454",
+     "D8-REVIT-CENSUS-0455",
+     "D8-REVIT-CENSUS-0456",
+     "D8-REVIT-CENSUS-0458",
+     "D8-REVIT-CENSUS-0380",
+     "D8-REVIT-CENSUS-0381",
+     "D8-REVIT-CENSUS-0385",
+     "D8-REVIT-CENSUS-0386",
+     "D8-REVIT-CENSUS-0387",
+     "D8-REVIT-CENSUS-0389",
+     "D8-REVIT-CENSUS-1134",
+     "D8-REVIT-CENSUS-0735",
+     "D8-REVIT-CENSUS-0737",
+     "D8-REVIT-CENSUS-0738",
+     "D8-REVIT-CENSUS-0739",
+     "D8-REVIT-CENSUS-0729",
+     "D8-REVIT-CENSUS-0730",
+     "D8-REVIT-CENSUS-0733",
+     "D8-REVIT-CENSUS-0776",
+     "D8-REVIT-CENSUS-1328",
+     "D8-REVIT-CENSUS-1335",
+     "D8-REVIT-CENSUS-1340",
+     "D8-REVIT-CENSUS-1345",
+     "D8-REVIT-CENSUS-1354",
+     "D8-REVIT-CENSUS-1355",
+     "D8-REVIT-CENSUS-1356",
+     "D8-REVIT-CENSUS-1357",
+     "D8-REVIT-CENSUS-1358",
+     "D8-REVIT-CENSUS-1202",
+     "D8-REVIT-CENSUS-1203",
+     "D8-REVIT-CENSUS-1205",
+     "D8-REVIT-CENSUS-1014",
+     "D8-REVIT-CENSUS-0434",
+     "D8-REVIT-CENSUS-0430",
+     "D8-REVIT-CENSUS-1030",
+     "D8-REVIT-CENSUS-1083",
+     "D8-REVIT-CENSUS-2450",
+     "D8-REVIT-CENSUS-2452",
+     "D8-REVIT-CENSUS-2453",
+     "D8-REVIT-CENSUS-2454",
+     "D8-REVIT-CENSUS-2457",
+     "D8-REVIT-CENSUS-2458",
+     "D8-REVIT-CENSUS-2459",
+     "D8-REVIT-CENSUS-2460",
+     "D8-REVIT-CENSUS-2461",
+     "D8-REVIT-CENSUS-2462",
+     "D8-REVIT-CENSUS-1099",
+     "D8-REVIT-CENSUS-1100",
+     "D8-REVIT-CENSUS-1101",
+     "D8-REVIT-CENSUS-1095"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-REVIT-CENSUS-0436",
+   "tests": [
+    "extra::FamCensusEightyRevisionIssued"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7240"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0437",
+   "tests": [
+    "extra::FamCensusEightyRevisionNumbering"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7241"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0438",
+   "tests": [
+    "extra::FamCensusEightyRevisionDate"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7242"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0439",
+   "tests": [
+    "extra::FamCensusEightyRevisionDescription"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7243"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0440",
+   "tests": [
+    "extra::FamCensusEightyRevisionShow"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7244"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0446",
+   "tests": [
+    "extra::FamCensusEightyTextnoteLeaderStyle"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7245"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0449",
+   "tests": [
+    "extra::FamCensusEightyTextnoteType"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7246"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0451",
+   "tests": [
+    "extra::FamCensusEightyTextnoteWidthFactor"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 10,
+   "own_killed": 10,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7247"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0452",
+   "tests": [
+    "extra::FamCensusEightyTextnoteLeaderArrow"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7248"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0453",
+   "tests": [
+    "extra::FamCensusEightyTextnoteLeaderAttach"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7249"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0454",
+   "tests": [
+    "extra::FamCensusEightyTextnoteAlign"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7250"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0455",
+   "tests": [
+    "extra::FamCensusEightyTextnoteValign"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7251"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0456",
+   "tests": [
+    "extra::FamCensusEightyTextnoteJustify"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7252"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0458",
+   "tests": [
+    "extra::FamCensusEightyTextnoteSizeMm"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 10,
+   "own_killed": 10,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7253"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0380",
+   "tests": [
+    "extra::FamCensusEightyDimensionEqDisplay"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7254"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0381",
+   "tests": [
+    "extra::FamCensusEightyDimensionLocked"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7255"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0385",
+   "tests": [
+    "extra::FamCensusEightyDimensionPrefix"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7256"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0386",
+   "tests": [
+    "extra::FamCensusEightyDimensionReplaceText"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7257"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0387",
+   "tests": [
+    "extra::FamCensusEightyDimensionLeader"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7258"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0389",
+   "tests": [
+    "extra::FamCensusEightyDimensionTickMark"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7259"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1134",
+   "tests": [
+    "extra::FamCensusEightyDimensionTempTextSize"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 10,
+   "own_killed": 10,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7260"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0735",
+   "tests": [
+    "extra::FamCensusEightySheetNumber"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7261"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0737",
+   "tests": [
+    "extra::FamCensusEightySheetReference"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7262"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0738",
+   "tests": [
+    "extra::FamCensusEightySheetPlaceholder"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7263"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0739",
+   "tests": [
+    "extra::FamCensusEightyViewportRotationDegrees"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 10,
+   "own_killed": 10,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7264"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0729",
+   "tests": [
+    "extra::FamCensusEightyViewportTitleShown"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7265"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0730",
+   "tests": [
+    "extra::FamCensusEightyViewportLabel"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7266"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0733",
+   "tests": [
+    "extra::FamCensusEightySheetGuideGridOffsetMm"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7267"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0776",
+   "tests": [
+    "extra::FamCensusEightyViewCropSize"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7268"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1328",
+   "tests": [
+    "extra::FamCensusEightyScheduleBlankLines"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7269"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1335",
+   "tests": [
+    "extra::FamCensusEightyScheduleCalculatedFormula"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7270"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1340",
+   "tests": [
+    "extra::FamCensusEightyScheduleColumnHidden"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7271"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1345",
+   "tests": [
+    "extra::FamCensusEightyScheduleHeaderGroup"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7272"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1354",
+   "tests": [
+    "extra::FamCensusEightyScheduleIsKey"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7273"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1355",
+   "tests": [
+    "extra::FamCensusEightyScheduleKeyName"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7274"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1356",
+   "tests": [
+    "extra::FamCensusEightyScheduleCategory"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7275"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1357",
+   "tests": [
+    "extra::FamCensusEightyScheduleMultiCategory"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7276"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1358",
+   "tests": [
+    "extra::FamCensusEightyScheduleMaterialTakeoff"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7277"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1202",
+   "tests": [
+    "extra::FamCensusEightyParamScopeInstance"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the word instance is one of the declared words: it is accepted, stored and written to the saved text under this key"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7278"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1203",
+   "tests": [
+    "extra::FamCensusEightyParamScopeType"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    },
+    {
+     "id": "c7",
+     "text": "the word type is one of the declared words: it is accepted, stored and written to the saved text under this key"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7279"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1205",
+   "tests": [
+    "extra::FamCensusEightyParamFormula"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7280"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1014",
+   "tests": [
+    "extra::FamCensusEightyParamShared"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7281"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0434",
+   "tests": [
+    "extra::FamCensusEightyParamLabel"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7282"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0430",
+   "tests": [
+    "extra::FamCensusEightyKeynoteTableFile"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7283"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1030",
+   "tests": [
+    "extra::FamCensusEightyKeynoteNumbering"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7284"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1083",
+   "tests": [
+    "extra::FamCensusEightyExportPdfPaper"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7285"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2450",
+   "tests": [
+    "extra::FamCensusEightyExportImagePath"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7286"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2452",
+   "tests": [
+    "extra::FamCensusEightyExportImageZoom"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 6,
+   "own_killed": 6,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7287"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2453",
+   "tests": [
+    "extra::FamCensusEightyExportImageFormat"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7288"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2454",
+   "tests": [
+    "extra::FamCensusEightyExportImageScope"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7289"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2457",
+   "tests": [
+    "extra::FamCensusEightyExportNwcConvertProperties"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7290"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2458",
+   "tests": [
+    "extra::FamCensusEightyExportNwcConvertLinks"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7291"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2459",
+   "tests": [
+    "extra::FamCensusEightyExportNwcCoordinates"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7292"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2460",
+   "tests": [
+    "extra::FamCensusEightyExportNwcDivideLevels"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7293"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2461",
+   "tests": [
+    "extra::FamCensusEightyExportNwcRoomGeometry"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7294"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2462",
+   "tests": [
+    "extra::FamCensusEightyExportNwcParts"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7295"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1099",
+   "tests": [
+    "extra::FamCensusEightyPrintRange"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7296"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1100",
+   "tests": [
+    "extra::FamCensusEightyPrintToFile"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7297"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1101",
+   "tests": [
+    "extra::FamCensusEightyPrintCombine"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 2,
+   "own_killed": 2,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7298"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1095",
+   "tests": [
+    "extra::FamCensusEightyPrintRasterQuality"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the setting is declared with its kind and default, listed with all the other declared settings in the saved text in key order, and the default is what a new model holds"
+    },
+    {
+     "id": "c2",
+     "text": "every offered text that fits the declared kind and range is accepted (letter case, blanks, sign and leading zeros as the kind allows) and stored in its canonical spelling, including both ends of the range"
+    },
+    {
+     "id": "c3",
+     "text": "every other text (wrong kind, just outside a bound, empty, malformed or too long) is refused with a message that names the setting, and the stored value and the undo list stay as they were"
+    },
+    {
+     "id": "c4",
+     "text": "a changed value is written as its key=value line in the saved text with every other setting at its default, and a model loading that text holds the same value"
+    },
+    {
+     "id": "c5",
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+    },
+    {
+     "id": "c6",
+     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census80_gate/revit.json",
+    "parity/qc/w0_p2_census80_gate/model.json"
+   ],
+   "own_mutants": 4,
+   "own_killed": 4,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7299"
+   ]
+  }
+ ]
+}

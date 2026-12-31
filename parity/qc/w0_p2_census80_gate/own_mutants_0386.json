@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 30,
+"original": "MkText(\"dimension.replace_text\", \"\", 40, true),",
+"mutated": "MkText(\"dimension.replace_text\", \"X\", 40, true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 30,
+"original": "MkText(\"dimension.replace_text\", \"\", 40, true),",
+"mutated": "MkText(\"dimension.replace_textx\", \"\", 40, true),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 30,
+"original": "MkText(\"dimension.replace_text\", \"\", 40, true),",
+"mutated": "MkText(\"dimension.replace_text\", \"\", 41, true),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 30,
+"original": "MkText(\"dimension.replace_text\", \"\", 40, true),",
+"mutated": "MkText(\"dimension.replace_text\", \"\", 39, true),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 30,
+"original": "MkText(\"dimension.replace_text\", \"\", 40, true),",
+"mutated": "MkText(\"dimension.replace_text\", \"\", 40, false),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

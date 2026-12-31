@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 63,
+"original": "MkText(\"schedule.header_group\", \"\", 40, true),",
+"mutated": "MkText(\"schedule.header_group\", \"X\", 40, true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 63,
+"original": "MkText(\"schedule.header_group\", \"\", 40, true),",
+"mutated": "MkText(\"schedule.header_groupx\", \"\", 40, true),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 63,
+"original": "MkText(\"schedule.header_group\", \"\", 40, true),",
+"mutated": "MkText(\"schedule.header_group\", \"\", 41, true),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 63,
+"original": "MkText(\"schedule.header_group\", \"\", 40, true),",
+"mutated": "MkText(\"schedule.header_group\", \"\", 39, true),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 63,
+"original": "MkText(\"schedule.header_group\", \"\", 40, true),",
+"mutated": "MkText(\"schedule.header_group\", \"\", 40, false),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

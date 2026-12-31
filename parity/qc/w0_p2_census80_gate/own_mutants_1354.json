@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 64,
+"original": "MkSwitch(\"schedule.is_key\", false),",
+"mutated": "MkSwitch(\"schedule.is_key\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 64,
+"original": "MkSwitch(\"schedule.is_key\", false),",
+"mutated": "MkSwitch(\"schedule.is_keyx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

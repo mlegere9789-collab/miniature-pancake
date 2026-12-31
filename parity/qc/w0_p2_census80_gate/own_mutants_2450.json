@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 34,
+"original": "MkText(\"export.image_path\", \"\", 120, true),",
+"mutated": "MkText(\"export.image_path\", \"X\", 120, true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 34,
+"original": "MkText(\"export.image_path\", \"\", 120, true),",
+"mutated": "MkText(\"export.image_pathx\", \"\", 120, true),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 34,
+"original": "MkText(\"export.image_path\", \"\", 120, true),",
+"mutated": "MkText(\"export.image_path\", \"\", 121, true),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 34,
+"original": "MkText(\"export.image_path\", \"\", 120, true),",
+"mutated": "MkText(\"export.image_path\", \"\", 119, true),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 34,
+"original": "MkText(\"export.image_path\", \"\", 120, true),",
+"mutated": "MkText(\"export.image_path\", \"\", 120, false),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

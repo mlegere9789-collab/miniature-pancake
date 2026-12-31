@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 41,
+"original": "MkSwitch(\"export.nwc_parts\", false),",
+"mutated": "MkSwitch(\"export.nwc_parts\", true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 41,
+"original": "MkSwitch(\"export.nwc_parts\", false),",
+"mutated": "MkSwitch(\"export.nwc_partsx\", false),",
+"status": "killed",
+"round": "key renamed"
+}
+]

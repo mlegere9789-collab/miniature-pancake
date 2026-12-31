@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 46,
+"original": "MkText(\"param.formula\", \"\", 128, true),",
+"mutated": "MkText(\"param.formula\", \"X\", 128, true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 46,
+"original": "MkText(\"param.formula\", \"\", 128, true),",
+"mutated": "MkText(\"param.formulax\", \"\", 128, true),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 46,
+"original": "MkText(\"param.formula\", \"\", 128, true),",
+"mutated": "MkText(\"param.formula\", \"\", 129, true),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 46,
+"original": "MkText(\"param.formula\", \"\", 128, true),",
+"mutated": "MkText(\"param.formula\", \"\", 127, true),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 46,
+"original": "MkText(\"param.formula\", \"\", 128, true),",
+"mutated": "MkText(\"param.formula\", \"\", 128, false),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

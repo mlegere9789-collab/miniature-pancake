@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 45,
+"original": "MkText(\"keynote.table_file\", \"\", 120, true),",
+"mutated": "MkText(\"keynote.table_file\", \"X\", 120, true),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 45,
+"original": "MkText(\"keynote.table_file\", \"\", 120, true),",
+"mutated": "MkText(\"keynote.table_filex\", \"\", 120, true),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 45,
+"original": "MkText(\"keynote.table_file\", \"\", 120, true),",
+"mutated": "MkText(\"keynote.table_file\", \"\", 121, true),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 45,
+"original": "MkText(\"keynote.table_file\", \"\", 120, true),",
+"mutated": "MkText(\"keynote.table_file\", \"\", 119, true),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 45,
+"original": "MkText(\"keynote.table_file\", \"\", 120, true),",
+"mutated": "MkText(\"keynote.table_file\", \"\", 120, false),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

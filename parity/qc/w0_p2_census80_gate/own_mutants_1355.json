@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 65,
+"original": "MkText(\"schedule.key_name\", \"Key 1\", 40, false),",
+"mutated": "MkText(\"schedule.key_name\", \"Key 1X\", 40, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 65,
+"original": "MkText(\"schedule.key_name\", \"Key 1\", 40, false),",
+"mutated": "MkText(\"schedule.key_namex\", \"Key 1\", 40, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 65,
+"original": "MkText(\"schedule.key_name\", \"Key 1\", 40, false),",
+"mutated": "MkText(\"schedule.key_name\", \"Key 1\", 41, false),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 65,
+"original": "MkText(\"schedule.key_name\", \"Key 1\", 40, false),",
+"mutated": "MkText(\"schedule.key_name\", \"Key 1\", 39, false),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 65,
+"original": "MkText(\"schedule.key_name\", \"Key 1\", 40, false),",
+"mutated": "MkText(\"schedule.key_name\", \"Key 1\", 40, true),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]

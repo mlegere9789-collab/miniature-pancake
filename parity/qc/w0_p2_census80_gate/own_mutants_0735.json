@@ -1,0 +1,42 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 69,
+"original": "MkText(\"sheet.number\", \"A101\", 40, false),",
+"mutated": "MkText(\"sheet.number\", \"A101X\", 40, false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 69,
+"original": "MkText(\"sheet.number\", \"A101\", 40, false),",
+"mutated": "MkText(\"sheet.numberx\", \"A101\", 40, false),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 69,
+"original": "MkText(\"sheet.number\", \"A101\", 40, false),",
+"mutated": "MkText(\"sheet.number\", \"A101\", 41, false),",
+"status": "killed",
+"round": "text length limit raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 69,
+"original": "MkText(\"sheet.number\", \"A101\", 40, false),",
+"mutated": "MkText(\"sheet.number\", \"A101\", 39, false),",
+"status": "killed",
+"round": "text length limit lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/revit_sheetsched_options.h",
+"line": 69,
+"original": "MkText(\"sheet.number\", \"A101\", 40, false),",
+"mutated": "MkText(\"sheet.number\", \"A101\", 40, true),",
+"status": "killed",
+"round": "empty text flag flipped"
+}
+]
