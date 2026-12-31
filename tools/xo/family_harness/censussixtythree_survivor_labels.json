@@ -38,5 +38,15 @@
   "mutated": "for (std::size_t i = 0; i <= kSpecCount; ++i) {",
   "label": "UB (aborts under AddressSanitizer)",
   "reason": "UB survivor: the loop reads kSpecs[kSpecCount], one past the table; aborts under AddressSanitizer (SEGV in the string copy of the garbage pointer), see asan_survivors.txt"
+ },
+ {
+  "gate": "table_sweep",
+  "file": "dino8-kernel/include/dino8/kernel/option_settings_census63.h",
+  "line": "ParseReal character set",
+  "operator": "literal-string",
+  "mutation": "character set with a comma added",
+  "mutated": "\"+-0123456789.eE,\"",
+  "label": "equivalent",
+  "reason": "a comma is not consumed by strtod in the C locale, so the end-of-text check after strtod refuses every text that contains one, with or without the comma in the character set (the pre-check only gives an early exit)"
  }
 ]
