@@ -7,7 +7,7 @@
 
 namespace fam_censusfiftyfour {
 
-// One scripted call of the document model: the command line, whether it is accepted, the refusal message wanted (empty when accepted), the index
+// One scripted call of the document model: the command line, whether it is accepted, the message wanted (the refusal, or the model's answer to an accepted call), the index
 // of the expected document text after it and before it, the undo and redo depths after it and before it, and whether it is an undo step.
 struct DocStep {
   const char* cmd;

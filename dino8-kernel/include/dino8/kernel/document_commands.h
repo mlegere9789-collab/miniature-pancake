@@ -73,6 +73,7 @@ inline std::string LowerAscii(std::string s) {
 
 // A whole number of at most 9 digits with an optional leading '-' (so every sum stays far from overflow).
 inline bool ParseInt(const std::string& t, long long& out) {
+  out = 0;
   size_t i = (!t.empty() && t[0] == '-') ? 1 : 0;
   if (i >= t.size() || t.size() - i > 9) return false;
   for (size_t k = i; k < t.size(); ++k)
@@ -223,7 +224,7 @@ class Document {
   // Parses ids; false if one is not a positive whole number.
   static bool ParseIds(const std::vector<std::string>& w, size_t from, std::vector<int>& ids) {
     for (size_t i = from; i < w.size(); ++i) {
-      long long v = 0;
+      long long v{};
       if (!ParseInt(w[i], v) || v < 1) return false;
       if (std::find(ids.begin(), ids.end(), static_cast<int>(v)) == ids.end()) ids.push_back(static_cast<int>(v));
     }
@@ -237,14 +238,8 @@ class Document {
     if (w.empty()) return {false, "empty command"};
     const std::string& c = w[0];
     const State before = state_;
-    const std::vector<Entity> clip_before = clipboard_;
-    Reply r = Dispatch(w);
-    if (!r.ok) {
-      state_ = before;
-      clipboard_ = clip_before;
-      return r;
-    }
-    if (record && IsRecorded(c)) Record(before);
+    const Reply r = Dispatch(w);   // every command checks all its arguments before it changes anything
+    if (r.ok && record && IsRecorded(c)) Record(before);
     return r;
   }
 
@@ -279,8 +274,8 @@ class Document {
     if (c == "scene_add") return SceneAdd(w);
     if (c == "scene_delete") return SceneDelete(w);
     if (c == "scene_remove") return SceneRemove(w);
-    if (c == "scene_move_up") return SceneMove(w, -1);
-    if (c == "scene_move_down") return SceneMove(w, 1);
+    if (c == "scene_move_up") return SceneMove(w, false);
+    if (c == "scene_move_down") return SceneMove(w, true);
     if (c == "scene_prev") return SceneStep(w, -1);
     if (c == "scene_next") return SceneStep(w, 1);
     if (c == "story_add") return StoryAdd(w);
@@ -291,8 +286,8 @@ class Document {
     if (c == "page_delete") return PageDelete(w);
     if (c == "page_duplicate") return PageDuplicate(w);
     if (c == "page_item_add") return PageItemAdd(w);
-    if (c == "page_next") return PageStep(w, 1);
-    if (c == "page_prev") return PageStep(w, -1);
+    if (c == "page_next") return PageStep(w, true);
+    if (c == "page_prev") return PageStep(w, false);
     if (c == "undo") return UndoRedo(w, true);
     if (c == "redo") return UndoRedo(w, false);
     return {false, "unknown command " + c};
@@ -304,7 +299,7 @@ class Document {
     if (w.size() < 4 || (w.size() - 1) % 3 != 0) return Refuse(c, "needs one or more x y z triples");
     std::vector<long long> v;
     for (size_t i = 1; i < w.size(); ++i) {
-      long long n = 0;
+      long long n{};
       if (!ParseInt(w[i], n)) return Refuse(c, "bad number " + w[i]);
       v.push_back(n);
     }
@@ -354,13 +349,12 @@ class Document {
     state_.selection = sel;
     return Done(w[0]);
   }
-  static bool ParseVec(const std::vector<std::string>& w, long long v[3]) {
-    for (int i = 0; i < 3; ++i)
-      if (!ParseInt(w[static_cast<size_t>(i) + 1], v[i])) return false;
-    return true;
-  }
+  struct Vec {
+    long long x{}, y{}, z{};
+  };
+  static bool ParseVec(const std::vector<std::string>& w, Vec& v) { return ParseInt(w[1], v.x) && ParseInt(w[2], v.y) && ParseInt(w[3], v.z); }
   Reply MoveIds(const std::vector<std::string>& w) {
-    long long d[3] = {0, 0, 0};
+    Vec d;
     std::vector<int> ids;
     if (w.size() < 5 || !ParseVec(w, d) || !ParseIds(w, 4, ids)) return Refuse(w[0], "needs dx dy dz and ids");
     for (int id : ids) {
@@ -370,9 +364,9 @@ class Document {
     }
     for (int id : ids) {
       Entity* e = Find(id);
-      e->x += d[0];
-      e->y += d[1];
-      e->z += d[2];
+      e->x += d.x;
+      e->y += d.y;
+      e->z += d.z;
     }
     return Done(w[0]);
   }
@@ -448,16 +442,16 @@ class Document {
     return Done(w[0]);
   }
   Reply Paste(const std::vector<std::string>& w, bool in_place) {
-    long long d[3] = {0, 0, 0};
+    Vec d;
     if (in_place ? w.size() != 1 : (w.size() != 4 || !ParseVec(w, d))) return Refuse(w[0], in_place ? "takes no arguments" : "needs dx dy dz");
     if (clipboard_.empty()) return Refuse(w[0], "clipboard is empty");
     state_.selection.clear();
     for (const Entity& src : clipboard_) {
       Entity e = src;
       e.id = state_.next_id++;
-      e.x += d[0];
-      e.y += d[1];
-      e.z += d[2];
+      e.x += d.x;
+      e.y += d.y;
+      e.z += d.z;
       e.hidden = false;
       e.locked = false;
       e.group = 0;
@@ -592,12 +586,12 @@ class Document {
     SceneRemoved(at);
     return Done(w[0]);
   }
-  Reply SceneMove(const std::vector<std::string>& w, int dir) {
+  Reply SceneMove(const std::vector<std::string>& w, bool later) {
     if (w.size() != 2) return Refuse(w[0], "needs one scene name");
     const int at = FindName(state_.scenes, w[1]);
     if (at < 0) return Refuse(w[0], "unknown scene " + w[1]);
-    const int to = at + dir;
-    if (to < 0 || to >= static_cast<int>(state_.scenes.size())) return Refuse(w[0], dir < 0 ? "scene is already first" : "scene is already last");
+    const int to = later ? at + 1 : at - 1;
+    if (to < 0 || to >= static_cast<int>(state_.scenes.size())) return Refuse(w[0], later ? "scene is already last" : "scene is already first");
     std::swap(state_.scenes[static_cast<size_t>(at)], state_.scenes[static_cast<size_t>(to)]);
     if (state_.scene_current == at) state_.scene_current = to;
     else if (state_.scene_current == to) state_.scene_current = at;
@@ -614,7 +608,7 @@ class Document {
   // ---- stories
   static bool ParseHeight(const std::string& t, long long& h) { return ParseInt(t, h) && h >= 1 && h <= 100000; }
   Reply StoryAdd(const std::vector<std::string>& w) {
-    long long h = 0;
+    long long h{};
     if (w.size() != 4 || (w[1] != "above" && w[1] != "below") || !GoodName(w[2]) || !ParseHeight(w[3], h))
       return Refuse(w[0], "needs above or below, a name and a height from 1 to 100000");
     if (FindStoryName(w[2]) >= 0) return Refuse(w[0], "story " + w[2] + " exists");
@@ -628,7 +622,7 @@ class Document {
     return Done(w[0]);
   }
   Reply StoryInsert(const std::vector<std::string>& w) {
-    long long at = 0, h = 0;
+    long long at{}, h{};
     if (w.size() != 4 || !ParseInt(w[1], at) || !GoodName(w[2]) || !ParseHeight(w[3], h)) return Refuse(w[0], "needs an index, a name and a height from 1 to 100000");
     if (at < 0 || at > static_cast<long long>(state_.stories.size())) return Refuse(w[0], "index out of range");
     if (FindStoryName(w[2]) >= 0) return Refuse(w[0], "story " + w[2] + " exists");
@@ -637,7 +631,7 @@ class Document {
     return Done(w[0]);
   }
   Reply StoryDelete(const std::vector<std::string>& w) {
-    long long at = 0;
+    long long at{};
     if (w.size() != 2 || !ParseInt(w[1], at)) return Refuse(w[0], "needs an index");
     if (at < 0 || at >= static_cast<long long>(state_.stories.size())) return Refuse(w[0], "index out of range");
     if (state_.stories.size() == 1) return Refuse(w[0], "the last story cannot be deleted");
@@ -648,7 +642,7 @@ class Document {
     return Done(w[0]);
   }
   Reply StorySwitch(const std::vector<std::string>& w) {
-    long long at = 0;
+    long long at{};
     if (w.size() != 2 || !ParseInt(w[1], at)) return Refuse(w[0], "needs an index");
     if (at < 0 || at >= static_cast<long long>(state_.stories.size())) return Refuse(w[0], "index out of range");
     state_.story_active = static_cast<int>(at);
@@ -683,10 +677,10 @@ class Document {
     state_.pages[static_cast<size_t>(state_.page_current)].items += 1;
     return Done(w[0]);
   }
-  Reply PageStep(const std::vector<std::string>& w, int dir) {
+  Reply PageStep(const std::vector<std::string>& w, bool forward) {
     if (w.size() != 1) return Refuse(w[0], "takes no arguments");
-    const int to = state_.page_current + dir;
-    if (to < 0 || to >= static_cast<int>(state_.pages.size())) return Refuse(w[0], dir > 0 ? "already on the last page" : "already on the first page");
+    const int to = forward ? state_.page_current + 1 : state_.page_current - 1;
+    if (to < 0 || to >= static_cast<int>(state_.pages.size())) return Refuse(w[0], forward ? "already on the last page" : "already on the first page");
     state_.page_current = to;
     return Done(w[0]);
   }

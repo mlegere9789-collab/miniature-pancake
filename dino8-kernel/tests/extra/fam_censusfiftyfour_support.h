@@ -39,6 +39,7 @@ inline void CheckDoc(const char* row, int clause) {
       const dc::Reply rep = doc.Run(s.cmd);
       if (clause == 1 && s.ok) {
         Ck(rep.ok, row, label, "is accepted");
+        Ck(rep.message == s.msg, row, label, "answers the model's message");
         Ck(doc.Dump() == k_texts[static_cast<size_t>(s.dump)], row, label, "leaves the document text the model gives");
       }
       if (clause == 2 && !s.ok) {

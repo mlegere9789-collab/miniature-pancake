@@ -37,7 +37,7 @@ def create_cases(c):
     return [S(c + " 1 2 3"), S(c + " 0 0 0 10 -20 30 999999999 -999999999 0"), S(E8, c + " 4 5 6"), S(c + " -1 -2 -3", "undo", c + " 7 8 9"),
             S(c), S(c + " 1 2"), S(c + " 1 2 3 4"), S(c + " 1 2 x"), S(c + " 1.5 2 3"), S(c + " 1234567890 0 0"), S(c + " -1234567890 0 0"),
             S(c + " - 0 0"), S(c + " 1 2 3", "undo", "undo"), S(c + " 1 2 3", c + " 4 5 6", "undo", c + " 7 8 9", "redo"), S(c + " 1 2 3 4 5 6 7 8"),
-            S(c + " 1 2 3", "undo", "redo", "redo"), S("create_edge 1 1 1", "create_face 2 2 2", "create_group 3 3 3", "create_component 4 4 4", c + " 5 5 5")]
+            S(c + " 1 2 3", "undo", "redo", "redo"), S("create_wall 1 2 3"), S("create_ 1 2 3"), S("create_edgex 1 2 3"), S("create_edge 1 1 1", "create_face 2 2 2", "create_group 3 3 3", "create_component 4 4 4", "create_slab 5 5 5", "create_mesh 6 6 6", "create_polyline 7 7 7", "create_object 8 8 8", "create_zone 9 9 9", "create_column 1 1 1"), S("create_edge 1 1 1", "create_face 2 2 2", "create_group 3 3 3", "create_component 4 4 4", c + " 5 5 5")]
 
 
 def delete_cases(c):
@@ -121,7 +121,7 @@ for n, nm, cmd, eff, rest, cs in [
     (23, "InsertStory", "story_insert", "with an index from 0 to the number of stories, a name and a height from 1 to 100000 inserts a story at that index (stories from there on move up, the new story becomes the active one) and is refused for an index outside that range, a used name or a bad height, in one undo step",
      "inserted stories' effect on elements and views in the reference program",
      [S("story_insert 0 B 2500"), S("story_insert 1 Top 2500"), S(ST3, "story_insert 1 X 700"), S(ST3, "story_insert 4 Y 800"), S(ST3, "story_insert 5 Z 800"), S("story_insert -1 Q 800"), S("story_insert x Q 800"),
-      S("story_insert 0 Ground 800"), S("story_insert 0 Q 0"), S("story_insert 0 Q"), S("story_insert 0 Q 100000", "undo", "redo"), S(ST3, "story_insert 0 First 600", "story_insert 5 Last 600")]),
+      S("story_insert 0 Ground 800"), S("story_insert 0 Q 0"), S("story_insert 0 a!b 100"), S("story_insert 0 a,b 100"), S("story_insert 0 ground 100"), S(ST3, "story_insert 3 Roof 100"), S("story_insert 0 " + "n" * 33 + " 100"), S("story_insert 0 Q"), S("story_insert 0 Q 100000", "undo", "redo"), S(ST3, "story_insert 0 First 600", "story_insert 5 Last 600")]),
     (22, "DeleteStory", "story_delete", "with a story index removes that story (the heights above it come down; the active story follows its story, or the nearest one when it was the removed one) and is refused for the last remaining story or an index outside the list, in one undo step",
      "elements living on a deleted story in the reference program",
      [S("story_delete 0"), S(ST3, "story_delete 0"), S(ST3, "story_delete 3"), S(ST3, "story_delete 1"), S(ST3, "story_switch 3", "story_delete 1"), S(ST3, "story_switch 1", "story_delete 1"), S(ST3, "story_switch 3", "story_delete 3"),
@@ -218,7 +218,7 @@ row("D8-SKETCHUP-CENSUS-0037", "SketchupDeleteScene", "scene_delete", "Delete Sc
     "removes the current scene from the ordered scene list, after which the current one is the scene that took its place (the last one when the removed scene was last, none when the list is empty), refuses when there is no scene or an argument, in one undo step",
     "scene thumbnails, saved camera and style properties and tabs of the reference program",
     [S(SC3, "scene_delete"), S(SC3, "scene_prev", "scene_delete"), S(SC3, "scene_prev", "scene_prev", "scene_delete"), S("scene_add A", "scene_delete"), S("scene_delete"), S(SC3, "scene_delete x"),
-     S(SC3, "scene_delete", "scene_delete", "scene_delete", "scene_delete"), S(SC3, "scene_prev", "scene_delete", "undo", "redo"), S(SC3, "scene_delete", "scene_add D")])
+     S(SC3, "scene_delete", "scene_delete", "scene_delete", "scene_delete"), S(SC3, "scene_prev", "scene_delete", "undo", "redo"), S(SC3, "scene_delete", "scene_add D"), S("scene_add"), S("scene_add a b"), S("scene_add a!"), S("scene_add A", "scene_add A"), S(SC3, "scene_add a"), S(SC3, "scene_add c"), S("scene_add " + "s" * 32), S("scene_add " + "s" * 33), S("scene_add A-b_9")])
 row("D8-SKETCHUP-CENSUS-0394", "SketchupRemoveScene", "scene_remove", "Remove Scene (command, SketchUp > Scenes panel) that does this: delete a scene in the panel",
     "removes the scene with the given name (letter case ignored), keeping the current scene on the same scene, or on the scene that takes the removed place when it was the current one (none when the list becomes empty), refuses an unknown name or a wrong number of words, in one undo step",
     "the panel itself, the scene thumbnails and animation order of the reference program",
@@ -382,7 +382,7 @@ def main():
         for lines in r["cases"]:
             if r["kind"] == "doc":
                 st = run_doc_case(lines)
-                cases.append("{" + ", ".join('{%s, %s, %s, %d, %d, %d, %d, %d, %d, %d, %s}' % (cstr(s["cmd"]), "true" if s["ok"] else "false", cstr("" if s["ok"] else s["msg"]), pid(s["dump"]), pid(s["prev"]), pid(s["uprev"]), s["u"], s["r"], s["pu"], s["pr"], "true" if s["rec"] else "false") for s in st) + "}")
+                cases.append("{" + ", ".join('{%s, %s, %s, %d, %d, %d, %d, %d, %d, %d, %s}' % (cstr(s["cmd"]), "true" if s["ok"] else "false", cstr(s["msg"]), pid(s["dump"]), pid(s["prev"]), pid(s["uprev"]), s["u"], s["r"], s["pu"], s["pr"], "true" if s["rec"] else "false") for s in st) + "}")
             else:
                 st, pts = run_gdl_case(lines)
                 cases.append("{{" + ", ".join('{%s, %s, %s, %d}' % (cstr(s["cmd"]), "true" if s["ok"] else "false", cstr(s["msg"]), s["n"]) for s in st) + "}, {" +
@@ -397,9 +397,9 @@ def main():
         feat = r["desc"].split(" that ")[0]
         what = "document model" if kinds == "doc" else "transformation script"
         stmt = "Dino 8 keeps the %s feature as the command %s of its %s: it %s; it takes only the declared arguments and refuses every other call with a message that starts with the command name%s." % (
-            feat, r["cmd"], what, r["effect"], ", leaving the document and the undo list as they were" if kinds == "doc" else " and leaving the step stack as it was")
+            feat, r["cmd"], what, r["effect"], ", leaving the document and the undo list as they were" if kinds == "doc" else ", leaving the step stack as it was")
         rows_out.append({"id": r["id"], "test": "extra::FamCensusFiftyFour" + r["test"], "program": r["id"].split("-")[1].lower(), "op": "the model command %s: %s" % (r["cmd"], r["effect"]),
-                         "statement": stmt, "split_id": None, "rest": r["rest"],
+                         "statement": stmt, "split_id": "D8-%s-SPLITB-%d" % (r["id"].split("-")[1], 7901 + len(rows_out)), "rest": r["rest"],
                          "corpus": "fam_censusfiftyfour_tests.cpp: %d scripted calls of the model command %s (accepted, refused, undone, redone) replayed against the independent model's texts" % (nref, r["cmd"]) if kinds == "doc" else
                          "fam_censusfiftyfour_tests.cpp: %d scripted lines of the transformation script command %s with three probe points each, replayed against the independent model" % (nref, r["cmd"]),
                          "tolerance": {"class": "EXACT", "threshold": "document texts, refusal messages and depths compared exactly" if kinds == "doc" else "messages and step counts exactly; probe points within 1e-9 relative (and absolute 1e-9 near zero)"},
