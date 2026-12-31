@@ -1,0 +1,50 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 54,
+"original": "ms::MkWhole(\"analysisdisplay.marker_size\", 6, 1, 100),",
+"mutated": "ms::MkWhole(\"analysisdisplay.marker_size\", 7, 1, 100),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 54,
+"original": "ms::MkWhole(\"analysisdisplay.marker_size\", 6, 1, 100),",
+"mutated": "ms::MkWhole(\"analysisdisplay.marker_sizex\", 6, 1, 100),",
+"status": "killed",
+"round": "key renamed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 54,
+"original": "ms::MkWhole(\"analysisdisplay.marker_size\", 6, 1, 100),",
+"mutated": "ms::MkWhole(\"analysisdisplay.marker_size\", 6, 2, 100),",
+"status": "killed",
+"round": "lower bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 54,
+"original": "ms::MkWhole(\"analysisdisplay.marker_size\", 6, 1, 100),",
+"mutated": "ms::MkWhole(\"analysisdisplay.marker_size\", 6, 0, 100),",
+"status": "killed",
+"round": "lower bound lowered"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 54,
+"original": "ms::MkWhole(\"analysisdisplay.marker_size\", 6, 1, 100),",
+"mutated": "ms::MkWhole(\"analysisdisplay.marker_size\", 6, 1, 101),",
+"status": "killed",
+"round": "upper bound raised"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 54,
+"original": "ms::MkWhole(\"analysisdisplay.marker_size\", 6, 1, 100),",
+"mutated": "ms::MkWhole(\"analysisdisplay.marker_size\", 6, 1, 99),",
+"status": "killed",
+"round": "upper bound lowered"
+}
+]

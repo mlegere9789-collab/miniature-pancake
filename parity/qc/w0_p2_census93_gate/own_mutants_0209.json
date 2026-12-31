@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 41,
+"original": "ms::MkSwitch(\"analytical.check_supports\", true),",
+"mutated": "ms::MkSwitch(\"analytical.check_supports\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/mep_analysis_settings_census93.h",
+"line": 41,
+"original": "ms::MkSwitch(\"analytical.check_supports\", true),",
+"mutated": "ms::MkSwitch(\"analytical.check_supportsx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]
