@@ -61,7 +61,7 @@ inline std::vector<Spec> BuildRegistry() {
       ms::MkSwitch("graphics.invert_background", false),
       ms::MkSwitch("steering.text_visible", true),
       ms::MkSwitch("select.editable_only", false),
-      ms::MkSwitch("select.by_face", false),
+      ms::MkWhole("view_range.offset_mm", 0, -10000, 10000),
       ms::MkSwitch("select.links", true),
       ms::MkSwitch("select.drag_on_selection", true),
       ms::MkSwitch("move.constrain", false),

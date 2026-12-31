@@ -72,7 +72,7 @@ SPEC = [
     ("1132", "graphics.invert_background", "b", False, None),
     ("1147", "steering.text_visible", "b", True, None),
     ("0578", "select.editable_only", "b", False, None),
-    ("0842", "select.by_face", "b", False, None),
+    ("0783", "view_range.offset_mm", "i", 0, (-10000, 10000)),
     ("0843", "select.links", "b", True, None),
     ("0846", "select.drag_on_selection", "b", True, None),
     ("0873", "move.constrain", "b", False, None),

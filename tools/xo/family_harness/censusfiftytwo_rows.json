@@ -1987,13 +1987,13 @@
   "notes": "P2 census52 2026-12-31: test extra::FamCensusFiftyTwoSelectEditableOnly in dino8-kernel/tests/extra/fam_censusfiftytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftytwo.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting select.editable_only as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-REVIT-SPLITB-3047"
  },
  {
-  "id": "D8-REVIT-CENSUS-0842",
+  "id": "D8-REVIT-CENSUS-0783",
   "split_id": "D8-REVIT-SPLITB-3048",
-  "test": "extra::FamCensusFiftyTwoSelectByFace",
+  "test": "extra::FamCensusFiftyTwoViewRangeOffsetMm",
   "program": "revit",
-  "op": "the model setting select.by_face as a switch (true, false, 1, 0, on or off in any letter case), default false",
-  "statement": "Dino 8 keeps the Select Elements by Face setting (status bar option selecting by face) as the model setting select.by_face, a switch (true, false, 1, 0, on or off in any letter case), default false: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
-  "corpus": "fam_censusfiftytwo_tests.cpp: select.by_face offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
+  "op": "the model setting view_range.offset_mm as a whole number from -10000 to 10000, default 0",
+  "statement": "Dino 8 keeps the View Range: Offset setting (offset from the associated level of a view range plane) as the model setting view_range.offset_mm, a whole number from -10000 to 10000, default 0: it takes only values so declared, refuses every other text with a message naming the setting and leaves the stored value unchanged, writes it as one line of the saved settings text and restores it on reload, and undoes and redoes each change.",
+  "corpus": "fam_censusfiftytwo_tests.cpp: view_range.offset_mm offered the oracle's accepted and refused texts, saved and reloaded, loaded from ten settings texts, and walked through an undo and redo script",
   "tolerance": {
    "class": "EXACT",
    "threshold": "canonical text and refusal of every offer compared exactly; canonical real text is the number printed with %.10g (a rounding to ten significant digits, so inputs with more digits lose the rest); both sides of every bound are offered"
@@ -2024,8 +2024,8 @@
     "text": "undo restores the value before the last change, redo applies it again, both report false at the ends of the list, a change that keeps the value adds no entry, and a new change after an undo discards the redo list"
    }
   ],
-  "rest": "what the setting does in the application (status bar option selecting by face), the reference application's own panel, values, ranges and defaults, and its own file format",
-  "notes": "P2 census52 2026-12-31: test extra::FamCensusFiftyTwoSelectByFace in dino8-kernel/tests/extra/fam_censusfiftytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftytwo.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting select.by_face as a switch (true, false, 1, 0, on or off in any letter case), default false, remainder in open row D8-REVIT-SPLITB-3048"
+  "rest": "what the setting does in the application (offset from the associated level of a view range plane), the reference application's own panel, values, ranges and defaults, and its own file format",
+  "notes": "P2 census52 2026-12-31: test extra::FamCensusFiftyTwoViewRangeOffsetMm in dino8-kernel/tests/extra/fam_censusfiftytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusfiftytwo.py (oracle: a Python model of the setting kinds: word, whole number, decimal grammar, hex colour, text rules, key=value lines and an undo journal); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the model setting view_range.offset_mm as a whole number from -10000 to 10000, default 0, remainder in open row D8-REVIT-SPLITB-3048"
  },
  {
   "id": "D8-REVIT-CENSUS-0843",
