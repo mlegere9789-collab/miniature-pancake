@@ -1290,6 +1290,18 @@ inline const std::vector<OutlineRow> k_outline_rows = {
         {"linear 1 1 1 0 0 1 1 1 0 1", true, "linear: done", "node 1 component Co parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,1,0,0,1,1,1,0,1,0,0,0 pts=-\ncontext -\n", 2, 0},
         {"point 1 1 2 3", true, "point: done", "node 1 component Co parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,1,0,0,1,1,1,0,1,0,0,0 pts=1,2,3\ncontext -\n", 3, 0},
         {"change_axes 1 1 1 1", true, "change_axes: done", "node 1 component Co parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,1,0,0,1,1,1,0,1,1,1,1 pts=0.5,1.5,2.5\ncontext -\n", 4, 0}}},
+       {"axes_at_the_limit", {
+        {"add component Co 0", true, "add: done", "node 1 component Co parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\ncontext -\n", 1, 0},
+        {"linear 1 1 0 0 0 1 0 0 0 1e-9", true, "linear: done", "node 1 component Co parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1e-09,0,0,0 pts=-\ncontext -\n", 2, 0},
+        {"change_axes 1 4 5 6", true, "change_axes: done", "node 1 component Co parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1e-09,4,5,6 pts=-\ncontext -\n", 3, 0}}},
+       {"axes_at_the_limit_mirrored", {
+        {"add component Co 0", true, "add: done", "node 1 component Co parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\ncontext -\n", 1, 0},
+        {"linear 1 1 0 0 0 1 0 0 0 -1e-9", true, "linear: done", "node 1 component Co parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,-1e-09,0,0,0 pts=-\ncontext -\n", 2, 0},
+        {"change_axes 1 4 5 6", true, "change_axes: done", "node 1 component Co parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,-1e-09,4,5,6 pts=-\ncontext -\n", 3, 0}}},
+       {"axes_above_the_limit", {
+        {"add component Co 0", true, "add: done", "node 1 component Co parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\ncontext -\n", 1, 0},
+        {"linear 1 1 0 0 0 1 0 0 0 1e-8", true, "linear: done", "node 1 component Co parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1e-08,0,0,0 pts=-\ncontext -\n", 2, 0},
+        {"change_axes 1 4 5 6", true, "change_axes: done", "node 1 component Co parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1e-08,4,5,6 pts=-\ncontext -\n", 3, 0}}},
        {"group_too", {
         {"add group Gr 0", true, "add: done", "node 1 group Gr parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\ncontext -\n", 1, 0},
         {"linear 1 0 1 0 -1 0 0 0 0 2", true, "linear: done", "node 1 group Gr parent=0 expanded=1 hidden=0 locked=0 glued=0 m=0,1,0,-1,0,0,0,0,2,0,0,0 pts=-\ncontext -\n", 2, 0},
@@ -1299,7 +1311,15 @@ inline const std::vector<OutlineRow> k_outline_rows = {
         {"add component Co 0", true, "add: done", "node 1 component Co parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\ncontext -\n", 1, 0},
         {"linear 1 1 0 0 2 0 0 0 0 1", true, "linear: done", "node 1 component Co parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,2,0,0,0,0,1,0,0,0 pts=-\ncontext -\n", 2, 0},
         {"point 1 1 1 1", true, "point: done", "node 1 component Co parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,2,0,0,0,0,1,0,0,0 pts=1,1,1\ncontext -\n", 3, 0},
-        {"change_axes 1 1 1 1", false, "change_axes: the axes of node 1 are flat", "", 3, 0}}},
+        {"change_axes 1 4 5 6", false, "change_axes: the axes of node 1 are flat", "", 3, 0}}},
+       {"axes_just_below_the_limit", {
+        {"add component Co 0", true, "add: done", "node 1 component Co parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\ncontext -\n", 1, 0},
+        {"linear 1 1 0 0 0 1 0 0 0 9e-10", true, "linear: done", "node 1 component Co parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,9e-10,0,0,0 pts=-\ncontext -\n", 2, 0},
+        {"change_axes 1 4 5 6", false, "change_axes: the axes of node 1 are flat", "", 2, 0}}},
+       {"axes_just_below_the_limit_mirrored", {
+        {"add component Co 0", true, "add: done", "node 1 component Co parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\ncontext -\n", 1, 0},
+        {"linear 1 1 0 0 0 1 0 0 0 -9e-10", true, "linear: done", "node 1 component Co parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,-9e-10,0,0,0 pts=-\ncontext -\n", 2, 0},
+        {"change_axes 1 4 5 6", false, "change_axes: the axes of node 1 are flat", "", 2, 0}}},
        {"not_an_instance", {
         {"add edge E 0", true, "add: done", "node 1 edge E parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\ncontext -\n", 1, 0},
         {"change_axes 1 0 0 0", false, "change_axes: node 1 is not a group or component", "", 1, 0}}},
@@ -1991,22 +2011,49 @@ inline const std::vector<OScript> k_common_ref = {
         {"point 1 1 1", false, "point: wrong number of arguments", "", 1, 0}}},
     {"point_on_an_edge", {
         {"add edge E 0", true, "add: done", "node 1 edge E parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\ncontext -\n", 1, 0},
-        {"point 1 1 1 1", false, "point: node 1 is not a group or component", "", 1, 0}}},
+        {"point 1 7 8 9", false, "point: node 1 is not a group or component", "", 1, 0}}},
     {"linear_on_an_edge", {
         {"add edge E 0", true, "add: done", "node 1 edge E parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\ncontext -\n", 1, 0},
-        {"linear 1 1 0 0 0 1 0 0 0 1", false, "linear: node 1 is not a group or component", "", 1, 0}}},
+        {"linear 1 2 0 0 0 1 0 0 0 1", false, "linear: node 1 is not a group or component", "", 1, 0}}},
     {"linear_too_few_numbers", {
         {"add group Gr 0", true, "add: done", "node 1 group Gr parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\ncontext -\n", 1, 0},
         {"linear 1 1 0 0 0 1 0 0 0", false, "linear: wrong number of arguments", "", 1, 0}}},
     {"linear_last_number_bad", {
         {"add group Gr 0", true, "add: done", "node 1 group Gr parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\ncontext -\n", 1, 0},
-        {"linear 1 1 0 0 0 1 0 0 q", false, "linear: wrong number of arguments", "", 1, 0}}},
+        {"linear 1 1 0 0 0 1 0 0 q9", false, "linear: wrong number of arguments", "", 1, 0}}},
+    {"linear_first_number_bad", {
+        {"add group Gr 0", true, "add: done", "node 1 group Gr parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\ncontext -\n", 1, 0},
+        {"linear 1 q1 0 0 0 1 0 0 0", false, "linear: wrong number of arguments", "", 1, 0}}},
+    {"linear_middle_number_bad", {
+        {"add group Gr 0", true, "add: done", "node 1 group Gr parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\ncontext -\n", 1, 0},
+        {"linear 1 1 0 0 0 q5 0 0 0", false, "linear: wrong number of arguments", "", 1, 0}}},
+    {"point_first_number_bad", {
+        {"add group Gr 0", true, "add: done", "node 1 group Gr parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\ncontext -\n", 1, 0},
+        {"point 1 q1 2 3", false, "point: bad number q1", "", 1, 0}}},
+    {"point_second_number_bad", {
+        {"add group Gr 0", true, "add: done", "node 1 group Gr parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\ncontext -\n", 1, 0},
+        {"point 1 1 q2 3", false, "point: bad number q2", "", 1, 0}}},
+    {"point_third_number_bad", {
+        {"add group Gr 0", true, "add: done", "node 1 group Gr parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\ncontext -\n", 1, 0},
+        {"point 1 1 2 q3", false, "point: bad number q3", "", 1, 0}}},
+    {"place_first_number_bad", {
+        {"add group Gr 0", true, "add: done", "node 1 group Gr parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\ncontext -\n", 1, 0},
+        {"place 1 q1 2 3", false, "place: bad number q1", "", 1, 0}}},
+    {"place_third_number_bad", {
+        {"add group Gr 0", true, "add: done", "node 1 group Gr parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\ncontext -\n", 1, 0},
+        {"place 1 1 2 q3", false, "place: bad number q3", "", 1, 0}}},
+    {"change_axes_first_number_bad", {
+        {"add group Gr 0", true, "add: done", "node 1 group Gr parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\ncontext -\n", 1, 0},
+        {"change_axes 1 q1 2 3", false, "change_axes: bad number q1", "", 1, 0}}},
+    {"change_axes_third_number_bad", {
+        {"add group Gr 0", true, "add: done", "node 1 group Gr parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\ncontext -\n", 1, 0},
+        {"change_axes 1 1 2 q3", false, "change_axes: bad number q3", "", 1, 0}}},
     {"linear_missing_node", {
         {"add group Gr 0", true, "add: done", "node 1 group Gr parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\ncontext -\n", 1, 0},
         {"linear 4 1 0 0 0 1 0 0 0 1", false, "linear: no node 4", "", 1, 0}}},
     {"place_on_a_face", {
         {"add face F 0", true, "add: done", "node 1 face F parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\ncontext -\n", 1, 0},
-        {"place 1 1 1 1", false, "place: node 1 is not a group or component", "", 1, 0}}},
+        {"place 1 7 8 9", false, "place: node 1 is not a group or component", "", 1, 0}}},
     {"place_bad_number", {
         {"add group Gr 0", true, "add: done", "node 1 group Gr parent=0 expanded=1 hidden=0 locked=0 glued=0 m=1,0,0,0,1,0,0,0,1,0,0,0 pts=-\ncontext -\n", 1, 0},
         {"place 1 1 2 z", false, "place: bad number z", "", 1, 0}}},
