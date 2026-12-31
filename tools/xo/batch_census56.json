@@ -4,7 +4,7 @@
  "scope_note": "These credits cover 60 Rhino census rows about settings and command options (39 entries and 21 single words of choice entries) that the kernel now holds in one small typed settings model (option_settings_census56.h); each row is rewritten into a measurable clause set (the entry exists with a declared kind, range or words and default; only declared values are accepted; every other value is refused with a message and changes nothing; save and reload round trip; undo and redo; a closed-form effect for some) and pinned by tables from an independent Python oracle; none claims equality with the reference application, which stays in the open remainder rows D8-RHINO-SPLITB-1101 and up.",
  "claim_map": {
   "file": "dino8-kernel/include/dino8/kernel/option_settings_census56.h",
-  "note": "Claimed code: the whole header option_settings_census56.h from the settings table (line 39) to the last effect function (line 305): the table kSpecs, the readers and range check in detail, Validate, Settings (Set, Get, IndexOf, Undo, Redo, Save, Load) and the four material effect functions; no line is excluded. One gate group over all 60 tests of the family, every mutant the tool generates (--max-per-line 100, --max 3000 above the candidate count, so nothing is sampled out), final seed 4417 on the code tip 4365b088d (a tuning run used seed 101). Only lines executed by the tests get a mutant. The 6 survivors are labelled in censusfiftysix_survivor_labels.json: 4 are provably equivalent and 2 are out-of-bounds reads that abort under AddressSanitizer (parity/qc/w0_p2_census56_gate/asan_survivors.txt). Printf precision: replacing %.15g by %.12g, %.13g, %.14g, %.16g or %.17g was run by hand and fails 53, 51, 51, 60 and 124 checks.",
+  "note": "Claimed code: the whole header option_settings_census56.h from the settings table (line 39) to the last effect function (line 305): the table kSpecs, the readers and range check in detail, Validate, Settings (Set, Get, IndexOf, Undo, Redo, Save, Load) and the four material effect functions; no line is excluded. One gate group over all 60 tests of the family, every mutant the tool generates (--max-per-line 100, --max 3000 above the candidate count, so nothing is sampled out), final seed 5521 on the code tip 32be665f7 (a tuning run used seed 101, the first final run seed 4417 on 4365b088d; the generator output changed only in the rows json at the new tip, the code and tests are identical). Only lines executed by the tests get a mutant. The 6 survivors are labelled in censusfiftysix_survivor_labels.json: 4 are provably equivalent and 2 are out-of-bounds reads that abort under AddressSanitizer (parity/qc/w0_p2_census56_gate/asan_survivors.txt). Printf precision: replacing %.15g by %.12g, %.13g, %.14g, %.16g or %.17g was run by hand and fails 53, 51, 51, 60 and 124 checks.",
   "tests_run": "all 60 tests of the family",
   "groups": [
    {
@@ -76,7 +76,12 @@
      "D8-RHINO-CENSUS-0569"
     ]
    }
-  ]
+  ],
+  "table_sweep": {
+   "record": "parity/qc/w0_p2_census56_gate/table_sweep.json",
+   "script": "tools/xo/family_harness/sweep_census56_table.py",
+   "what": "the table kSpecs (lines 39-86) is data, so the mutation tool makes no mutants there; 106 hand-built mutants of it (per non-switch entry: low bound +1, high bound -1, each exclusive flag flipped; per choice entry: last word dropped, first word dropped, first word changed; per entry: default changed or swapped) were compiled against the family tests in a standalone runner: 106 valid, 106 killed, 0 survived, unmutated control passes."
+  }
  },
  "rows": [
   {
