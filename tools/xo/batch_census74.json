@@ -172,7 +172,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -183,8 +183,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 8,
-   "own_killed": 8,
+   "own_mutants": 10,
+   "own_killed": 10,
    "split_rows": [
     "D8-BLENDER-SPLITB-0201"
    ]
@@ -213,7 +213,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -228,8 +228,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 18,
-   "own_killed": 18,
+   "own_mutants": 20,
+   "own_killed": 20,
    "split_rows": [
     "D8-BLENDER-SPLITB-0202"
    ]
@@ -258,7 +258,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -273,8 +273,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 18,
-   "own_killed": 18,
+   "own_mutants": 20,
+   "own_killed": 20,
    "split_rows": [
     "D8-BLENDER-SPLITB-0203"
    ]
@@ -303,7 +303,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -318,8 +318,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 18,
-   "own_killed": 18,
+   "own_mutants": 20,
+   "own_killed": 20,
    "split_rows": [
     "D8-BLENDER-SPLITB-0204"
    ]
@@ -348,7 +348,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -363,8 +363,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 18,
-   "own_killed": 18,
+   "own_mutants": 20,
+   "own_killed": 20,
    "split_rows": [
     "D8-BLENDER-SPLITB-0205"
    ]
@@ -393,7 +393,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -408,8 +408,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 18,
-   "own_killed": 18,
+   "own_mutants": 20,
+   "own_killed": 20,
    "split_rows": [
     "D8-BLENDER-SPLITB-0206"
    ]
@@ -438,7 +438,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -453,8 +453,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 18,
-   "own_killed": 18,
+   "own_mutants": 20,
+   "own_killed": 20,
    "split_rows": [
     "D8-BLENDER-SPLITB-0207"
    ]
@@ -483,7 +483,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -494,8 +494,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 2,
-   "own_killed": 2,
+   "own_mutants": 4,
+   "own_killed": 4,
    "split_rows": [
     "D8-BLENDER-SPLITB-0208"
    ]
@@ -524,7 +524,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -535,8 +535,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 2,
-   "own_killed": 2,
+   "own_mutants": 4,
+   "own_killed": 4,
    "split_rows": [
     "D8-BLENDER-SPLITB-0209"
    ]
@@ -565,7 +565,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -576,8 +576,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 2,
-   "own_killed": 2,
+   "own_mutants": 4,
+   "own_killed": 4,
    "split_rows": [
     "D8-BLENDER-SPLITB-0210"
    ]
@@ -606,7 +606,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -617,8 +617,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 2,
-   "own_killed": 2,
+   "own_mutants": 4,
+   "own_killed": 4,
    "split_rows": [
     "D8-BLENDER-SPLITB-0211"
    ]
@@ -647,7 +647,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -658,8 +658,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 8,
-   "own_killed": 8,
+   "own_mutants": 10,
+   "own_killed": 10,
    "split_rows": [
     "D8-BLENDER-SPLITB-0212"
    ]
@@ -688,7 +688,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -699,8 +699,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 2,
-   "own_killed": 2,
+   "own_mutants": 4,
+   "own_killed": 4,
    "split_rows": [
     "D8-BLENDER-SPLITB-0213"
    ]
@@ -729,7 +729,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -744,8 +744,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 6,
-   "own_killed": 6,
+   "own_mutants": 8,
+   "own_killed": 8,
    "split_rows": [
     "D8-BLENDER-SPLITB-0214"
    ]
@@ -774,7 +774,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -785,8 +785,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 2,
-   "own_killed": 2,
+   "own_mutants": 4,
+   "own_killed": 4,
    "split_rows": [
     "D8-BLENDER-SPLITB-0215"
    ]
@@ -815,7 +815,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -826,8 +826,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 8,
-   "own_killed": 8,
+   "own_mutants": 10,
+   "own_killed": 10,
    "split_rows": [
     "D8-BLENDER-SPLITB-0216"
    ]
@@ -856,7 +856,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -867,8 +867,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 2,
-   "own_killed": 2,
+   "own_mutants": 4,
+   "own_killed": 4,
    "split_rows": [
     "D8-BLENDER-SPLITB-0217"
    ]
@@ -897,7 +897,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -908,8 +908,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 2,
-   "own_killed": 2,
+   "own_mutants": 4,
+   "own_killed": 4,
    "split_rows": [
     "D8-BLENDER-SPLITB-0218"
    ]
@@ -938,7 +938,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -949,8 +949,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 10,
-   "own_killed": 10,
+   "own_mutants": 12,
+   "own_killed": 12,
    "split_rows": [
     "D8-BLENDER-SPLITB-0219"
    ]
@@ -979,7 +979,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -990,8 +990,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 8,
-   "own_killed": 8,
+   "own_mutants": 10,
+   "own_killed": 10,
    "split_rows": [
     "D8-BLENDER-SPLITB-0220"
    ]
@@ -1020,7 +1020,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -1035,8 +1035,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 6,
-   "own_killed": 6,
+   "own_mutants": 8,
+   "own_killed": 8,
    "split_rows": [
     "D8-BLENDER-SPLITB-0221"
    ]
@@ -1065,7 +1065,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -1076,8 +1076,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 2,
-   "own_killed": 2,
+   "own_mutants": 4,
+   "own_killed": 4,
    "split_rows": [
     "D8-BLENDER-SPLITB-0222"
    ]
@@ -1106,7 +1106,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -1121,8 +1121,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 16,
-   "own_killed": 16,
+   "own_mutants": 18,
+   "own_killed": 18,
    "split_rows": [
     "D8-BLENDER-SPLITB-0223"
    ]
@@ -1151,7 +1151,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -1166,8 +1166,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 16,
-   "own_killed": 16,
+   "own_mutants": 18,
+   "own_killed": 18,
    "split_rows": [
     "D8-BLENDER-SPLITB-0224"
    ]
@@ -1196,7 +1196,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -1211,8 +1211,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 16,
-   "own_killed": 16,
+   "own_mutants": 18,
+   "own_killed": 18,
    "split_rows": [
     "D8-BLENDER-SPLITB-0225"
    ]
@@ -1241,7 +1241,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -1256,8 +1256,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 16,
-   "own_killed": 16,
+   "own_mutants": 18,
+   "own_killed": 18,
    "split_rows": [
     "D8-BLENDER-SPLITB-0226"
    ]
@@ -1286,7 +1286,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -1301,8 +1301,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 16,
-   "own_killed": 16,
+   "own_mutants": 18,
+   "own_killed": 18,
    "split_rows": [
     "D8-BLENDER-SPLITB-0227"
    ]
@@ -1331,7 +1331,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -1346,8 +1346,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 16,
-   "own_killed": 16,
+   "own_mutants": 18,
+   "own_killed": 18,
    "split_rows": [
     "D8-BLENDER-SPLITB-0228"
    ]
@@ -1376,7 +1376,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -1387,8 +1387,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 2,
-   "own_killed": 2,
+   "own_mutants": 4,
+   "own_killed": 4,
    "split_rows": [
     "D8-BLENDER-SPLITB-0229"
    ]
@@ -1417,7 +1417,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -1428,8 +1428,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 2,
-   "own_killed": 2,
+   "own_mutants": 4,
+   "own_killed": 4,
    "split_rows": [
     "D8-BLENDER-SPLITB-0230"
    ]
@@ -1458,7 +1458,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -1469,8 +1469,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 6,
-   "own_killed": 6,
+   "own_mutants": 8,
+   "own_killed": 8,
    "split_rows": [
     "D8-BLENDER-SPLITB-0231"
    ]
@@ -1499,7 +1499,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -1510,8 +1510,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 10,
-   "own_killed": 10,
+   "own_mutants": 12,
+   "own_killed": 12,
    "split_rows": [
     "D8-BLENDER-SPLITB-0232"
    ]
@@ -1540,7 +1540,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -1555,8 +1555,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 6,
-   "own_killed": 6,
+   "own_mutants": 8,
+   "own_killed": 8,
    "split_rows": [
     "D8-BLENDER-SPLITB-0233"
    ]
@@ -1585,7 +1585,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -1596,8 +1596,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 7,
-   "own_killed": 7,
+   "own_mutants": 9,
+   "own_killed": 9,
    "split_rows": [
     "D8-BLENDER-SPLITB-0234"
    ]
@@ -1626,7 +1626,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -1637,8 +1637,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 7,
-   "own_killed": 7,
+   "own_mutants": 9,
+   "own_killed": 9,
    "split_rows": [
     "D8-BLENDER-SPLITB-0235"
    ]
@@ -1667,7 +1667,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -1682,8 +1682,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 12,
-   "own_killed": 12,
+   "own_mutants": 14,
+   "own_killed": 14,
    "split_rows": [
     "D8-BLENDER-SPLITB-0236"
    ]
@@ -1712,7 +1712,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -1727,8 +1727,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 12,
-   "own_killed": 12,
+   "own_mutants": 14,
+   "own_killed": 14,
    "split_rows": [
     "D8-BLENDER-SPLITB-0237"
    ]
@@ -1757,7 +1757,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -1772,8 +1772,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 12,
-   "own_killed": 12,
+   "own_mutants": 14,
+   "own_killed": 14,
    "split_rows": [
     "D8-BLENDER-SPLITB-0238"
    ]
@@ -1802,7 +1802,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -1817,8 +1817,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 12,
-   "own_killed": 12,
+   "own_mutants": 14,
+   "own_killed": 14,
    "split_rows": [
     "D8-BLENDER-SPLITB-0239"
    ]
@@ -1847,7 +1847,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -1862,8 +1862,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 16,
-   "own_killed": 16,
+   "own_mutants": 18,
+   "own_killed": 18,
    "split_rows": [
     "D8-BLENDER-SPLITB-0240"
    ]
@@ -1892,7 +1892,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -1907,8 +1907,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 16,
-   "own_killed": 16,
+   "own_mutants": 18,
+   "own_killed": 18,
    "split_rows": [
     "D8-BLENDER-SPLITB-0241"
    ]
@@ -1937,7 +1937,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -1952,8 +1952,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 16,
-   "own_killed": 16,
+   "own_mutants": 18,
+   "own_killed": 18,
    "split_rows": [
     "D8-BLENDER-SPLITB-0242"
    ]
@@ -1982,7 +1982,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -1997,8 +1997,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 16,
-   "own_killed": 16,
+   "own_mutants": 18,
+   "own_killed": 18,
    "split_rows": [
     "D8-BLENDER-SPLITB-0243"
    ]
@@ -2027,7 +2027,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -2042,8 +2042,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 16,
-   "own_killed": 16,
+   "own_mutants": 18,
+   "own_killed": 18,
    "split_rows": [
     "D8-BLENDER-SPLITB-0244"
    ]
@@ -2072,7 +2072,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -2087,8 +2087,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 8,
-   "own_killed": 8,
+   "own_mutants": 10,
+   "own_killed": 10,
    "split_rows": [
     "D8-BLENDER-SPLITB-0245"
    ]
@@ -2117,7 +2117,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -2128,8 +2128,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 8,
-   "own_killed": 8,
+   "own_mutants": 10,
+   "own_killed": 10,
    "split_rows": [
     "D8-BLENDER-SPLITB-0246"
    ]
@@ -2158,7 +2158,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -2169,8 +2169,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 2,
-   "own_killed": 2,
+   "own_mutants": 4,
+   "own_killed": 4,
    "split_rows": [
     "D8-BLENDER-SPLITB-0247"
    ]
@@ -2199,7 +2199,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -2210,8 +2210,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 5,
-   "own_killed": 5,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-BLENDER-SPLITB-0248"
    ]
@@ -2240,7 +2240,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -2251,8 +2251,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 18,
-   "own_killed": 18,
+   "own_mutants": 20,
+   "own_killed": 20,
    "split_rows": [
     "D8-BLENDER-SPLITB-0249"
    ]
@@ -2281,7 +2281,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -2292,8 +2292,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 5,
-   "own_killed": 5,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-BLENDER-SPLITB-0250"
    ]
@@ -2322,7 +2322,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -2333,8 +2333,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 14,
-   "own_killed": 14,
+   "own_mutants": 16,
+   "own_killed": 16,
    "split_rows": [
     "D8-BLENDER-SPLITB-0251"
    ]
@@ -2363,7 +2363,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -2378,8 +2378,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 14,
-   "own_killed": 14,
+   "own_mutants": 16,
+   "own_killed": 16,
    "split_rows": [
     "D8-BLENDER-SPLITB-0252"
    ]
@@ -2408,7 +2408,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -2423,8 +2423,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 14,
-   "own_killed": 14,
+   "own_mutants": 16,
+   "own_killed": 16,
    "split_rows": [
     "D8-BLENDER-SPLITB-0253"
    ]
@@ -2453,7 +2453,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -2468,8 +2468,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 14,
-   "own_killed": 14,
+   "own_mutants": 16,
+   "own_killed": 16,
    "split_rows": [
     "D8-BLENDER-SPLITB-0254"
    ]
@@ -2498,7 +2498,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -2513,8 +2513,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 14,
-   "own_killed": 14,
+   "own_mutants": 16,
+   "own_killed": 16,
    "split_rows": [
     "D8-BLENDER-SPLITB-0255"
    ]
@@ -2543,7 +2543,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -2558,8 +2558,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 14,
-   "own_killed": 14,
+   "own_mutants": 16,
+   "own_killed": 16,
    "split_rows": [
     "D8-BLENDER-SPLITB-0256"
    ]
@@ -2588,7 +2588,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -2599,8 +2599,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 16,
-   "own_killed": 16,
+   "own_mutants": 18,
+   "own_killed": 18,
    "split_rows": [
     "D8-BLENDER-SPLITB-0257"
    ]
@@ -2629,7 +2629,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -2640,8 +2640,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 14,
-   "own_killed": 14,
+   "own_mutants": 16,
+   "own_killed": 16,
    "split_rows": [
     "D8-BLENDER-SPLITB-0258"
    ]
@@ -2670,7 +2670,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -2681,8 +2681,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 2,
-   "own_killed": 2,
+   "own_mutants": 4,
+   "own_killed": 4,
    "split_rows": [
     "D8-BLENDER-SPLITB-0259"
    ]
@@ -2711,7 +2711,7 @@
     },
     {
      "id": "c5",
-     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key, ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
+     "text": "loading settings text counts the lines it cannot apply (no equals sign, unknown key, refused value), applies the later of two lines for one key (also when the later line holds the default), ignores blank and comment lines, and resets everything else to the defaults and the undo list to empty"
     },
     {
      "id": "c6",
@@ -2722,8 +2722,8 @@
     "parity/qc/w0_p2_census74_gate/store.json",
     "parity/qc/w0_p2_census74_gate/shared.json"
    ],
-   "own_mutants": 10,
-   "own_killed": 10,
+   "own_mutants": 12,
+   "own_killed": 12,
    "split_rows": [
     "D8-BLENDER-SPLITB-0260"
    ]

@@ -142,5 +142,21 @@
   "mutated": "MkChoice(\"physics.boids.rule\", {\"goal\", \"avoid\", \"avoid_collision\", \"separate\", \"flock\", \"follow_leader\", \"average_speed\", \"fight\"}, \"goal\"),",
   "status": "killed",
   "round": "default changed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 149,
+  "original": "values_[sp->key] = canon;",
+  "mutated": "if (values_[sp->key] == sp->def) values_[sp->key] = canon;",
+  "status": "killed",
+  "round": "load: first valid line wins"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sim_perf_settings_census74.h",
+  "line": 149,
+  "original": "values_[sp->key] = canon;",
+  "mutated": "if (canon != sp->def) values_[sp->key] = canon;",
+  "status": "killed",
+  "round": "load: a later line equal to the default is ignored"
  }
 ]
