@@ -1,5 +1,5 @@
 {
- "note": "Survivors of the mutgate2 runs at the branch tip (seed 5519). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
+ "note": "Survivors of the mutgate2 runs at the branch tip (seed 6107). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
  "gate_groups": {
   "ws": {
    "tried": 838,
@@ -7,7 +7,7 @@
    "survived": 36,
    "compile_failed": 7,
    "kill_rate": 0.9567,
-   "seed": "5519"
+   "seed": "6107"
   },
   "es": {
    "tried": 562,
@@ -15,7 +15,7 @@
    "survived": 7,
    "compile_failed": 1,
    "kill_rate": 0.9875,
-   "seed": "5519"
+   "seed": "6107"
   },
   "ps": {
    "tried": 451,
@@ -23,7 +23,7 @@
    "survived": 15,
    "compile_failed": 0,
    "kill_rate": 0.9667,
-   "seed": "5519"
+   "seed": "6107"
   }
  },
  "sanitizer_runs": [
@@ -33,7 +33,7 @@
    "original": "  while (b > a && (s[b - 1] == ' ' || s[b - 1] == '\\t')) --b;",
    "mutated": "  while (b >= a && (s[b - 1] == ' ' || s[b - 1] == '\\t')) --b;",
    "operator": "relational",
-   "status": "killed (sanitizer or library assertion abort)",
+   "status": "killed (library assertion abort, -D_GLIBCXX_ASSERTIONS)",
    "abort": "ok: D8-FORMA-CENSUS-0024 [c4 fuzze00 step 39] movev|6|1|-3|abc gives 'element 6 is not in the p/usr/include/c++/13/bits/basic_string.h:1238: std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::const_reference std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::operator[](size_type) const [with _Ch",
    "group": "ws",
    "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
@@ -44,7 +44,7 @@
    "original": "    for (size_t i = 0; i < hubs_.size(); ++i)",
    "mutated": "    for (size_t i = 0; i <= hubs_.size(); ++i)",
    "operator": "relational",
-   "status": "killed (sanitizer or library assertion abort)",
+   "status": "killed (library assertion abort, -D_GLIBCXX_ASSERTIONS)",
    "abort": "ok: D8-REVIT-CENSUS-0587 [c4 fuzzp00 step 0] addhub|H gives 'H', got 'H'/usr/include/c++/13/bits/stl_vector.h:1128: std::vector<_Tp, _Alloc>::reference std::vector<_Tp, _Alloc>::operator[](size_type) [with _Tp = std::__cxx11::basic_string<char>; _Alloc = std::allocator<std::__cxx11::basic_string<cha",
    "group": "ps",
    "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"

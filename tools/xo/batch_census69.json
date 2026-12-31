@@ -1087,7 +1087,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census69_gate/ps.json"
+    "parity/qc/w0_p2_census69_gate/ps.json",
+    "parity/qc/w0_p2_census69_gate/ws.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1115,7 +1116,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census69_gate/ps.json"
+    "parity/qc/w0_p2_census69_gate/ps.json",
+    "parity/qc/w0_p2_census69_gate/ws.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1143,7 +1145,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census69_gate/ps.json"
+    "parity/qc/w0_p2_census69_gate/ps.json",
+    "parity/qc/w0_p2_census69_gate/ws.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1175,7 +1178,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census69_gate/es.json"
+    "parity/qc/w0_p2_census69_gate/es.json",
+    "parity/qc/w0_p2_census69_gate/ws.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1207,7 +1211,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census69_gate/es.json"
+    "parity/qc/w0_p2_census69_gate/es.json",
+    "parity/qc/w0_p2_census69_gate/ws.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1239,7 +1244,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census69_gate/es.json"
+    "parity/qc/w0_p2_census69_gate/es.json",
+    "parity/qc/w0_p2_census69_gate/ws.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1263,19 +1269,24 @@
     },
     {
      "id": "c3",
-     "text": "an empty selection, bad numbers, a zero or negative grid are refused"
+     "text": "a negative half of the grid in x rounds up too, alone and mixed with a half in y"
     },
     {
      "id": "c4",
-     "text": "a decimal number is at most 20 bytes, digits with an optional minus and one point with digits after it; other forms are refused"
+     "text": "an empty selection, bad numbers, a zero or negative grid are refused"
     },
     {
      "id": "c5",
+     "text": "a decimal number is at most 20 bytes, digits with an optional minus and one point with digits after it; other forms are refused"
+    },
+    {
+     "id": "c6",
      "text": "the whole edit-session model agrees with the oracle on 14 shared random scripts of 70 commands each, valid and refused alike"
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census69_gate/es.json"
+    "parity/qc/w0_p2_census69_gate/es.json",
+    "parity/qc/w0_p2_census69_gate/ws.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1307,7 +1318,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census69_gate/es.json"
+    "parity/qc/w0_p2_census69_gate/es.json",
+    "parity/qc/w0_p2_census69_gate/ws.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1343,7 +1355,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census69_gate/es.json"
+    "parity/qc/w0_p2_census69_gate/es.json",
+    "parity/qc/w0_p2_census69_gate/ws.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1375,7 +1388,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census69_gate/es.json"
+    "parity/qc/w0_p2_census69_gate/es.json",
+    "parity/qc/w0_p2_census69_gate/ws.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1411,7 +1425,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census69_gate/es.json"
+    "parity/qc/w0_p2_census69_gate/es.json",
+    "parity/qc/w0_p2_census69_gate/ws.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1443,7 +1458,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census69_gate/es.json"
+    "parity/qc/w0_p2_census69_gate/es.json",
+    "parity/qc/w0_p2_census69_gate/ws.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1475,7 +1491,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census69_gate/es.json"
+    "parity/qc/w0_p2_census69_gate/es.json",
+    "parity/qc/w0_p2_census69_gate/ws.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1507,7 +1524,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census69_gate/es.json"
+    "parity/qc/w0_p2_census69_gate/es.json",
+    "parity/qc/w0_p2_census69_gate/ws.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1539,7 +1557,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census69_gate/es.json"
+    "parity/qc/w0_p2_census69_gate/es.json",
+    "parity/qc/w0_p2_census69_gate/ws.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1571,7 +1590,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census69_gate/es.json"
+    "parity/qc/w0_p2_census69_gate/es.json",
+    "parity/qc/w0_p2_census69_gate/ws.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1603,7 +1623,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census69_gate/es.json"
+    "parity/qc/w0_p2_census69_gate/es.json",
+    "parity/qc/w0_p2_census69_gate/ws.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1635,7 +1656,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census69_gate/ps.json"
+    "parity/qc/w0_p2_census69_gate/ps.json",
+    "parity/qc/w0_p2_census69_gate/ws.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1671,7 +1693,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census69_gate/ps.json"
+    "parity/qc/w0_p2_census69_gate/ps.json",
+    "parity/qc/w0_p2_census69_gate/ws.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1707,7 +1730,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census69_gate/ps.json"
+    "parity/qc/w0_p2_census69_gate/ps.json",
+    "parity/qc/w0_p2_census69_gate/ws.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1743,7 +1767,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census69_gate/ps.json"
+    "parity/qc/w0_p2_census69_gate/ps.json",
+    "parity/qc/w0_p2_census69_gate/ws.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1775,7 +1800,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census69_gate/ps.json"
+    "parity/qc/w0_p2_census69_gate/ps.json",
+    "parity/qc/w0_p2_census69_gate/ws.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1803,7 +1829,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census69_gate/ps.json"
+    "parity/qc/w0_p2_census69_gate/ps.json",
+    "parity/qc/w0_p2_census69_gate/ws.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -1835,7 +1862,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census69_gate/ps.json"
+    "parity/qc/w0_p2_census69_gate/ps.json",
+    "parity/qc/w0_p2_census69_gate/ws.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
